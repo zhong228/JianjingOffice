@@ -248,7 +248,7 @@ const FILTERS: { key: string; label: StringKey }[] = [
   { key: 'pdf', label: 'filterPdf' },
   { key: 'md', label: 'filterMd' },
   { key: 'html', label: 'filterHtml' },
-  { key: 'whiteboard', label: 'newWhiteboard' },
+  { key: 'whiteboard', label: 'filterWhiteboard' },
 ]
 
 /** sidebar filter keys that stand for a family of extensions (mirrors recent-files.ts) */
@@ -1555,13 +1555,10 @@ export function Home() {
   const [confirmMissing, setConfirmMissing] = useState<RecentEntry | null>(null)
   // name in the greeting; omitted when logged out
   const [accountName, setAccountName] = useState('')
-  // JianjiOffice Projects is web-account data, so its nav entry only shows when logged in
-  const [loggedIn, setLoggedIn] = useState(false)
   // single source of account state: AccountEntry reports every change (initial
-  // load, login, logout), keeping the greeting name and the nav entry in sync
+  // load, login, logout), keeping the greeting name in sync
   const handleAccountStatus = useCallback((s: AccountStatus | null) => {
     const on = s?.loggedIn ?? false
-    setLoggedIn(on)
     if (!on) setCloudMode(false)
     const name = on ? (s?.email ?? '').split('@')[0] : ''
     setAccountName(name ? name[0].toUpperCase() + name.slice(1) : '')
@@ -1579,6 +1576,16 @@ export function Home() {
   const [panelDrop, setPanelDrop] = useState(false)
   const [treeState] = useState(readTreeState)
   const [selectedFolder, setSelectedFolder] = useState<string | null>(null)
+  // Tray / menu "AI Ask" opens the same panel as the sidebar's AI Ask nav item.
+  useEffect(
+    () =>
+      window.aiOffice.onOpenAiAsk?.(() => {
+        setAskMode(true)
+        setSelectedFolder(null)
+        setCloudMode(false)
+      }),
+    [],
+  )
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(treeState.expanded))
   // a root without a saved layout of its own is opened once when first seen
   const seededRoot = useRef<string | null>(null)
@@ -2296,7 +2303,9 @@ export function Home() {
       >
         {NEW_ITEMS.map((item) => (
           <button key={item.ext} className="quick-card" onClick={() => void item.action()}>
-            <FileBadge ext={item.ext} size={30} />
+            <span className="quick-badge" data-ext={item.ext}>
+              <FileBadge ext={item.ext} size={34} />
+            </span>
             <span className="quick-text">
               <span className="quick-title-row">
                 <span className="quick-title">{item.title}</span>
@@ -2309,8 +2318,8 @@ export function Home() {
           onClick={() => void window.aiOffice.browse()}
           data-tip={OPEN_LOCAL_EXTENSIONS}
         >
-          <span className="quick-folder">
-            <FolderIcon size={18} />
+          <span className="quick-badge quick-badge-folder">
+            <FolderIcon size={22} />
           </span>
           <span className="quick-text">
             <span className="quick-title-row">
@@ -3294,10 +3303,18 @@ export function Home() {
       <main className="content">
         <section className="quick-start" aria-label={t('secQuickStart')}>
           <div className="home-hero">
-            <h1 className="hero-title">
-              {greeting}
-              <span className="hero-ask">{t(greetAskKey)}</span>
-            </h1>
+            <div className="hero-copy">
+              <h1 className="hero-title">
+                {greeting}
+                <span className="hero-ask">{t(greetAskKey)}</span>
+              </h1>
+            </div>
+            <div className="hero-search" role="search">
+              {renderSearchBox()}
+            </div>
+          </div>
+          <div className="section-head">
+            <span className="section-label">{t('secQuickStart')}</span>
           </div>
           {renderQuickCards()}
         </section>
@@ -3378,7 +3395,6 @@ export function Home() {
                 )}
               </div>
             )}
-            <div className="file-search-group">{renderSearchBox()}</div>
           </div>
 
           {searchActive ? (

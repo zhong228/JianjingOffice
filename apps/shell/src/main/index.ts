@@ -29,7 +29,13 @@ import {
   shell,
   webContents,
 } from 'electron'
-import type { MenuItemConstructorOptions, NativeImage, Rectangle, WebContents } from 'electron'
+import type {
+  MenuItemConstructorOptions,
+  NativeImage,
+  Rectangle,
+  Tray,
+  WebContents,
+} from 'electron'
 import { atomicCopyFile, atomicWriteFile } from './atomic-write'
 import { openTrash } from './trash'
 import { registerAiNamingIpc } from './ai-naming-service'
@@ -73,7 +79,14 @@ import menuHomeIcon1x from './assets/menu-home.png?asset'
 import menuHomeIcon2x from './assets/menu-home@2x.png?asset'
 import menuWhiteboardIcon1x from './assets/menu-whiteboard.png?asset'
 import menuWhiteboardIcon2x from './assets/menu-whiteboard@2x.png?asset'
-import { createI18n, htmlLang, isLang, normalizeLang, setUiLang, type Lang } from '@jianjioffice/i18n'
+import {
+  createI18n,
+  htmlLang,
+  isLang,
+  normalizeLang,
+  setUiLang,
+  type Lang,
+} from '@jianjioffice/i18n'
 import {
   EXCLUDED_FOLDERS_KEY,
   isUnderExcludedFolder,
@@ -467,7 +480,8 @@ import {
   SHELL_WINDOW_MIN_HEIGHT,
   SHELL_WINDOW_MIN_WIDTH,
 } from './window-bounds'
-import { installShellCloseGuard } from './window-close-guard'
+import { installShellCloseGuard, shellQuitTracker } from './window-close-guard'
+import { installTray, refreshTrayMenu, type TrayActions, type TrayLabels } from './tray'
 import {
   activateDetached,
   closeDetachedForWebContents,
@@ -1037,8 +1051,8 @@ const tMain = createI18n({
     menuFile: '文件',
     menuSectionNew: '新建',
     menuOpenInNewWindow: '在新窗口中打开',
-    menuNewDoc: 'AI Docs',
-    menuNewSheet: 'AI Sheets',
+    menuNewDoc: '新建文档',
+    menuNewSheet: '新建表格',
     untitledSheet: '未命名表格',
     untitledDoc: '未命名文档',
     untitledDeck: '未命名演示文稿',
@@ -1046,14 +1060,14 @@ const tMain = createI18n({
     untitledHtml: '未命名 HTML',
     untitledWhiteboard: '未命名白板',
     untitledPdf: '未命名 PDF',
-    menuNewSlide: 'AI Slides',
-    menuNewMarkdown: 'AI Markdown',
-    menuNewHtml: 'AI HTML',
-    menuNewPdf: 'AI PDF',
+    menuNewSlide: '新建演示',
+    menuNewMarkdown: '新建 Markdown',
+    menuNewHtml: '新建网页',
+    menuNewPdf: '新建 PDF',
     menuExportPdf: '导出为 PDF…',
     menuExportImages: '导出为图片…',
     menuExportHtml: '导出为单文件 HTML…',
-    menuOpenInDocs: '转换为 Docs 文档并打开',
+    menuOpenInDocs: '转换为简极文档并打开',
     menuPrint: '打印…',
     menuOpen: '打开…',
     menuSave: '保存',
@@ -4319,6 +4333,8 @@ const tm = (key: Parameters<typeof tMain>[1], params?: Parameters<typeof tMain>[
 
 let shellWindow: BrowserWindow | null = null
 let tabManager: TabManager | null = null
+/** Windows/Linux tray icon; null on macOS (Dock menu instead). */
+let shellTray: Tray | null = null
 /** the shell window's tab hover card (a click-through window of its own) */
 let tabHoverCard: TabHoverCard | null = null
 let boardInsertHost: InsertHost<BoardPicture> | undefined
@@ -5083,10 +5099,12 @@ function createShellWindow(): void {
     openDocumentPath(path)
   })
 
-  // Closing the whole window walks every dirty sheets/pdf/slides/docs tab through
-  // the same save/don't-save/cancel prompt; any cancel aborts the close. An
-  // all-clean close is left untouched, so ⌘Q keeps quitting the app.
-  installShellCloseGuard(win, manager)
+  // Clicking the window's close button hides the shell to the tray (Windows/Linux)
+  // so open documents stay alive; a real quit walks every dirty sheets/pdf/slides/
+  // docs tab through the same save/don't-save/cancel prompt before exiting.
+  installShellCloseGuard(win, manager, shellQuitTracker(), {
+    hideToTray: () => !shellQuitTracker().quitting() && !!shellTray,
+  })
 
   win.on('closed', () => {
     if (shellWindow === win) shellWindow = null
@@ -6140,6 +6158,7 @@ function registerHomeIpc(): void {
     // the switcher lives on the home page, so the home menu is the active one
     buildHomeMenu()
     installDockMenu()
+    refreshTrayMenu(shellTray, trayLabels(), trayActions())
     installBackToHomeItems()
     for (const wc of webContents.getAllWebContents()) {
       wc.send('app:language-changed', lang)
@@ -6571,7 +6590,10 @@ function registerHomeIpc(): void {
       const displaced: string[] = []
       const result = movePathsInto(sources, targetDir, conflictPolicy, folderErrors(), {
         replaceExisting: (path) => {
-          const parked = join(dirname(path), `.jianjioffice-replaced-${Date.now()}-${basename(path)}`)
+          const parked = join(
+            dirname(path),
+            `.jianjioffice-replaced-${Date.now()}-${basename(path)}`,
+          )
           const files = isDir(path) ? trackedFilesUnder(path) : [path]
           renameSync(path, parked)
           return {
@@ -6671,7 +6693,8 @@ function registerHomeIpc(): void {
     const docOpens = state.docOpens ?? 0
     // dev preview of the card without waiting out the value thresholds
     // (same pattern as JIANJIOFFICE_FAKE_UPDATE); nothing is recorded
-    if (!app.isPackaged && process.env.JIANJIOFFICE_FORCE_STAR_PROMPT) return { show: true, docOpens }
+    if (!app.isPackaged && process.env.JIANJIOFFICE_FORCE_STAR_PROMPT)
+      return { show: true, docOpens }
     const grant = (): StarPromptShow => {
       writeStarPrompt(withShown(state, now))
       starPromptSessionGrant = { show: true, docOpens }
@@ -8092,6 +8115,80 @@ function installDockMenu(): void {
   )
 }
 
+/** Windows/Linux taskbar tray labels: reuse the app menu's localized strings
+ *  where they exist, and provide Chinese/English for the tray-specific ones. */
+function trayLabels(): TrayLabels {
+  const zh = currentLang() === 'zh'
+  return {
+    title: '简极Office',
+    showWindow: zh ? '打开主窗口' : 'Show JianjiOffice',
+    newDoc: tm('menuNewDoc'),
+    newSheet: tm('menuNewSheet'),
+    newSlide: tm('menuNewSlide'),
+    newMarkdown: tm('menuNewMarkdown'),
+    newPdf: tm('menuNewPdf'),
+    openFile: tm('menuOpen'),
+    aiAsk: zh ? 'AI 问答' : 'AI Ask',
+    settings: zh ? '设置…' : 'Settings…',
+    quit: zh ? '退出简极Office' : 'Quit JianjiOffice',
+  }
+}
+
+function trayActions(): TrayActions {
+  return {
+    reveal: () => {
+      revealShellWindow()
+    },
+    newDoc: () => {
+      revealShellWindow()
+      newDocTab()
+    },
+    newSheet: () => {
+      revealShellWindow()
+      void newSheetTab()
+    },
+    newSlide: () => {
+      revealShellWindow()
+      newSlideTab()
+    },
+    newMarkdown: () => {
+      revealShellWindow()
+      newMarkdownTab()
+    },
+    newPdf: () => {
+      revealShellWindow()
+      void newPdfTab()
+    },
+    openFile: () => {
+      const win = revealShellWindow()
+      if (!win) return
+      void showOpenDialogWithMemory(dialog, win, {
+        title: tm('dlgOpenTitle'),
+        filters: [{ name: tm('filterSupported'), extensions: OPEN_DIALOG_EXTENSIONS }],
+        properties: ['openFile', 'multiSelections'],
+      }).then((result) => {
+        if (!result.canceled) for (const path of result.filePaths) openDocumentPath(path)
+      })
+    },
+    aiAsk: () => {
+      revealShellWindow()
+      tabManager?.openHomeTab()
+      shellWindow?.webContents.send(HOME_CHANNELS.openAiAsk)
+    },
+    settings: () => openSettingsView(),
+    quit: () => app.quit(),
+  }
+}
+
+function installShellTray(): void {
+  try {
+    shellTray = installTray(trayLabels(), trayActions())
+  } catch (err) {
+    console.warn('[tray] system tray unavailable:', err)
+    shellTray = null
+  }
+}
+
 // On mainland-China networks the main process's Node fetch (undici) bypasses the system proxy,
 // so direct calls to overseas LLM/image-search APIs time out or get region-blocked (403).
 // Prefer proxy env vars (terminal launch); a packaged app launched from Finder inherits no shell
@@ -8143,11 +8240,12 @@ let controlServer: ControlServer | null = null
 
 // show() does not un-minimize, and on macOS ⌘W destroys the shell window while the
 // app keeps running — either way a file opened from Finder would land out of sight.
-function revealShellWindow(): void {
+function revealShellWindow(): BrowserWindow | null {
   if (!shellWindow) createShellWindow()
   if (shellWindow?.isMinimized()) shellWindow.restore()
   shellWindow?.show()
   shellWindow?.focus()
+  return shellWindow
 }
 
 function openLaunchPaths(paths: readonly string[]): void {
@@ -8596,6 +8694,7 @@ app.whenReady().then(async () => {
   // deferred to ready: labels need currentLang(), which reads app.getLocale()
   installBackToHomeItems()
   installDockMenu()
+  installShellTray()
   setUpdateCheckInvoker(() => void checkForUpdatesNow())
   // every app's Settings entry (⌘, / Ctrl+,) lands on the shell's Settings view
   setSettingsInvoker(() => openSettingsView())
@@ -8714,6 +8813,12 @@ app.whenReady().then(async () => {
   )
 
   app.on('activate', () => {
+    // The shell window may be hidden to the tray rather than destroyed: a taskbar
+    // / Dock click must bring it back instead of leaving the app seemingly gone.
+    if (shellWindow && !shellWindow.isDestroyed()) {
+      revealShellWindow()
+      return
+    }
     if (BrowserWindow.getAllWindows().length > 0) return
     createShellWindow()
     openWithLastSession([])
@@ -8797,6 +8902,12 @@ app.on('window-all-closed', () => {
   // A headless export destroys its hidden window between documents; only
   // runHeadlessExportEntry decides when that run is over.
   if (headlessArgv.kind !== 'none') return
+  // With a tray installed the shell hides instead of closing, so reaching here
+  // means an unexpected window shutdown: keep the app alive and restore Home.
+  if (process.platform !== 'darwin' && !shellQuitTracker().quitting() && shellTray) {
+    revealShellWindow()
+    return
+  }
   if (process.platform !== 'darwin') app.quit()
 })
 
@@ -8815,6 +8926,8 @@ app.on('before-quit', () => {
 
 // after every window has closed, so the shell window's own 'closed' republish cannot revive the file
 app.on('will-quit', () => {
+  if (shellTray && !shellTray.isDestroyed()) shellTray.destroy()
+  shellTray = null
   fileIndexer?.stop()
   fileIndexStore?.close()
   stopAuthWatch?.()

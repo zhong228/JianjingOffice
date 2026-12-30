@@ -4,7 +4,12 @@ import { access, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { delimiter, dirname, isAbsolute, join, resolve, sep } from 'node:path'
 import { tmpdir } from 'node:os'
 import { StringDecoder } from 'node:string_decoder'
-import type { AgentImage, AgentMessage, AgentToolCall, AgentToolDef } from '@jianjioffice/agent-core'
+import type {
+  AgentImage,
+  AgentMessage,
+  AgentToolCall,
+  AgentToolDef,
+} from '@jianjioffice/agent-core'
 import type { AiChatResponse, AiProviderConfig, CodexModelCatalog } from './types'
 import {
   parseToolInput,
@@ -472,7 +477,7 @@ class CodexAppServerClient {
 
   private async initialize(): Promise<void> {
     await this.requestWire('initialize', {
-      clientInfo: { name: 'jianjioffice', title: 'JianjiOffice', version: '0.1.0' },
+      clientInfo: { name: 'jianjioffice', title: 'JianjiOffice', version: '0.2.0' },
       capabilities: { experimentalApi: false, requestAttestation: false },
     })
     this.notify('initialized')

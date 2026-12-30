@@ -36,16 +36,16 @@
 
 ## 功能特性
 
-| 模块 | 能力 |
-| --- | --- |
-| **文档 Docs** | 富文本排版、表格、脚注、样式与修订，原生 `.docx` 读写 |
-| **表格 Sheets** | 公式计算、单元格样式、图表与批量数据处理，原生 `.xlsx` 读写 |
-| **演示 Slides** | 幻灯片编排、母版与元素编辑，原生 `.pptx` 读写 |
-| **PDF** | 阅读、批注、表单与格式转换 |
-| **Markdown / HTML** | 所见即所得编辑、主题与导出 |
-| **白板 Whiteboard** | 自由画布与图形协作 |
-| **AI 助手** | 自带 API Key（BYOK），支持文档内容感知与可审阅的编辑 |
-| **命令行 / MCP** | `jianjioffice` CLI 与 MCP 工具，面向自动化与智能体工作流 |
+| 模块                | 能力                                                        |
+| ------------------- | ----------------------------------------------------------- |
+| **文档 Docs**       | 富文本排版、表格、脚注、样式与修订，原生 `.docx` 读写       |
+| **表格 Sheets**     | 公式计算、单元格样式、图表与批量数据处理，原生 `.xlsx` 读写 |
+| **演示 Slides**     | 幻灯片编排、母版与元素编辑，原生 `.pptx` 读写               |
+| **PDF**             | 阅读、批注、表单与格式转换                                  |
+| **Markdown / HTML** | 所见即所得编辑、主题与导出                                  |
+| **白板 Whiteboard** | 自由画布与图形协作                                          |
+| **AI 助手**         | 自带 API Key（BYOK），支持文档内容感知与可审阅的编辑        |
+| **命令行 / MCP**    | `jianjioffice` CLI 与 MCP 工具，面向自动化与智能体工作流    |
 
 支持 macOS、Windows 与 Linux 桌面平台。
 
@@ -62,7 +62,7 @@
 ```bash
 git clone https://github.com/zhong228/Jianjioffice.git
 cd Jianjioffice
-npm install
+npm ci               # 按 package-lock.json 精确安装依赖
 npm run dev          # 启动开发模式
 ```
 
@@ -80,6 +80,8 @@ npm run dist:mac
 npm run dist:win
 npm run dist:linux
 ```
+
+也可以直接在 GitHub 仓库的 **Actions → Build Windows Installer** 中手动触发打包，无需本地配置构建环境；推送 `v*` 标签时会自动构建并把安装包附到对应测试版 Release。
 
 ### 命令行
 

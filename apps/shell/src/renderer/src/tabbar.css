@@ -526,3 +526,71 @@ body.overlay-title-bar .tab-bar-drag-spacer {
   padding: 1px 4px;
   outline: none;
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   简极Office · WPS × iOS 顶栏（保留 40px 高度与 caption overlay 对齐）
+   ═══════════════════════════════════════════════════════════════════ */
+.tab-bar {
+  --tabstrip-bg: #f2f4f8;
+  --tabstrip-line: rgba(16, 24, 40, 0.08);
+  --tab-tint: rgba(16, 24, 40, 0.045);
+  --tab-tint-hover: rgba(16, 24, 40, 0.08);
+  --tab-active-bg: #ffffff;
+  --tab-active-ring: 0 1px 3px rgba(16, 24, 40, 0.1), 0 0 0 1px rgba(16, 24, 40, 0.04);
+  --tabstrip-text: #5d636d;
+  --tabstrip-text-active: #162033;
+}
+
+[data-theme='dark'] .tab-bar {
+  --tabstrip-bg: #1b1d22;
+  --tabstrip-line: rgba(255, 255, 255, 0.08);
+  --tab-tint: rgba(255, 255, 255, 0.05);
+  --tab-tint-hover: rgba(255, 255, 255, 0.09);
+  --tab-active-bg: #282b32;
+  --tab-active-ring: 0 1px 4px rgb(0 0 0 / 40%);
+  --tabstrip-text: #a8adb6;
+  --tabstrip-text-active: #f4f6f9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) .tab-bar {
+    --tabstrip-bg: #1b1d22;
+    --tabstrip-line: rgba(255, 255, 255, 0.08);
+    --tab-tint: rgba(255, 255, 255, 0.05);
+    --tab-tint-hover: rgba(255, 255, 255, 0.09);
+    --tab-active-bg: #282b32;
+    --tab-active-ring: 0 1px 4px rgb(0 0 0 / 40%);
+    --tabstrip-text: #a8adb6;
+    --tabstrip-text-active: #f4f6f9;
+  }
+}
+
+.tab-item {
+  height: 30px;
+  border-radius: 9px;
+}
+
+.tab-item.active {
+  font-weight: 600;
+  box-shadow:
+    var(--tab-active-ring),
+    inset 0 2px 0 #0a6cff;
+}
+
+.tab-item.tab-home.active .tab-icon {
+  color: #0a6cff;
+}
+
+.tab-app-menu-btn,
+.tab-new-btn {
+  border-radius: 8px;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.tab-app-menu-btn:hover,
+.tab-new-btn:hover {
+  background: rgba(10, 108, 255, 0.1);
+  color: #0a6cff;
+}

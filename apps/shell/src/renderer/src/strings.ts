@@ -80,13 +80,13 @@ export const strings = {
     colModified: '修改时间',
     colSize: '大小',
     // Quick start
-    newDoc: 'AI Docs',
-    newSheet: 'AI Sheets',
-    newSlide: 'AI Slides',
-    newMarkdown: 'AI Markdown',
-    newHtml: 'AI HTML',
-    newWhiteboard: WHITEBOARD_NAME,
-    newPdf: 'AI PDF',
+    newDoc: '新建文档',
+    newSheet: '新建表格',
+    newSlide: '新建演示',
+    newMarkdown: '新建 Markdown',
+    newHtml: '新建网页',
+    newWhiteboard: '新建白板',
+    newPdf: '新建 PDF',
     openLocal: '打开本地文件',
     dropToOpenTitle: '松开以打开文件',
     greetMorning: '早上好',
@@ -105,6 +105,7 @@ export const strings = {
     filterSlides: '演示',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: '白板',
     filterHtml: 'HTML',
     filterAria: '按类型筛选',
     // List / bulk actions
@@ -443,6 +444,9 @@ export const strings = {
       '自动查找并使用当前 Codex CLI，更新后无需重新选择；也可填写自定义路径。无需 API Key。',
     setAiByokNote:
       '对话使用你自己的 API Key；生图、媒体解析与网页搜索可在「生图、媒体与搜索」中单独配置。',
+    setAiFreeHint:
+      '推荐默认：智谱 GLM 免费模型国内直连，手机号注册即可获取 Key，无需充值；' +
+      'glm-4.7-flash 等免费模型可长期 0 元调用。',
     setAiSave: '保存',
     setAiSaved: '已保存',
     setAiTest: '测试连接',
@@ -454,8 +458,7 @@ export const strings = {
       '一次回合的输出预算。推理模型会先消耗预算用于思考，预算用完时回复可能变成空白，遇到这种情况请调大此项。',
     setSecAiMedia: '生图、媒体与搜索',
     setAiMediaJianjiOfficeHint: '生图与媒体解析请在设置中配置对应的服务商与 API Key。',
-    setAiSearchJianjiOfficeHint:
-      '网页与图片搜索请在设置中配置搜索服务商与 API Key。',
+    setAiSearchJianjiOfficeHint: '网页与图片搜索请在设置中配置搜索服务商与 API Key。',
     setAiSearchSerperHint: 'Serper 用你的 key 同时提供网页与图片搜索。',
     setAiSearchSerplyHint: 'Serply 用你的 key 同时提供网页与图片搜索。',
     setAiSearchSearchApiHint: 'SearchApi 用你的 key 同时提供网页与图片搜索。',
@@ -471,8 +474,7 @@ export const strings = {
     setAiCapFileSearch: '本机文件搜索',
     setAiSharedKeyHint: '同一服务商的 key 与 Base URL 在各项能力间共用，只需填一次。',
     setAiGskTools: '自定义云服务',
-    setAiGskToolsDesc:
-      '启用后，网页搜索、生图与媒体解析将使用你在设置中配置的第三方云服务与密钥。',
+    setAiGskToolsDesc: '启用后，网页搜索、生图与媒体解析将使用你在设置中配置的第三方云服务与密钥。',
     setGithub: '开源项目',
     starOnGitHub: '去 GitHub 点 Star',
     starPromptTitle: '喜欢简极Office吗？',
@@ -642,8 +644,7 @@ export const strings = {
     askExportNone: 'No conversations to export yet',
     askUnknownError: 'The AI request failed. Try again.',
     navCloud: '本地项目',
-    cloudSubtitle:
-      'Your documents are stored locally on this device.',
+    cloudSubtitle: 'Your documents are stored locally on this device.',
     cloudSearchPlaceholder: 'Search {n} projects…',
     cloudNoResults: 'No matching projects.',
     cloudSortRecent: 'Recent',
@@ -686,6 +687,7 @@ export const strings = {
     filterSlides: 'Slides',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: 'Whiteboard',
     filterHtml: 'HTML',
     filterAria: 'Filter by type',
     fileCount: '{n} files',
@@ -779,8 +781,7 @@ export const strings = {
     waitingShort: 'Waiting…',
     loggingOut: 'Signing out…',
     confirmSignOutTitle: 'Leave local mode?',
-    confirmSignOutBody:
-      'AI features stop working until you configure an API key again.',
+    confirmSignOutBody: 'AI features stop working until you configure an API key again.',
     logout: 'Sign out',
     credits: 'Credits',
     creditsTip: 'View credit usage details',
@@ -1035,6 +1036,9 @@ export const strings = {
       'Automatically finds the current signed-in Codex CLI after updates; a custom path is optional. No API key is needed.',
     setAiByokNote:
       'Chats use your own API key. Image generation, media analysis and web search can be configured separately in AI Media & Search.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Save',
     setAiSaved: 'Saved',
     setAiTest: 'Test connection',
@@ -1045,7 +1049,8 @@ export const strings = {
     setAiMaxTokensDesc:
       'Output budget for one turn. Reasoning models spend part of it thinking, so an answer can come back empty once the budget runs out; raise this value if that happens.',
     setSecAiMedia: 'AI Media & Search',
-    setAiMediaJianjiOfficeHint: 'Configure your image and media provider with an API key in Settings.',
+    setAiMediaJianjiOfficeHint:
+      'Configure your image and media provider with an API key in Settings.',
     setAiSearchJianjiOfficeHint:
       'Web and image search use your JianjiOffice sign-in; signed out or with cloud tools off they fall back to free sources.',
     setAiSearchSerperHint: 'Serper serves both web and image search with your key.',
@@ -1095,8 +1100,7 @@ export const strings = {
     onbBody1:
       'Create docs, build sheets, make slides, and review PDFs. AI is built into every step.',
     onbTitle2: 'This is just the beginning',
-    onbBody2:
-      'JianjiOffice is an early release. Your feedback helps shape what comes next.',
+    onbBody2: 'JianjiOffice is an early release. Your feedback helps shape what comes next.',
     onbCredits: 'Open source, local-first, and free to use',
     onbJoinGenTeam: 'Join GenTeam',
     onbSkip: 'Skip',
@@ -1286,6 +1290,7 @@ export const strings = {
     filterSlides: 'Bản trình bày',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Lọc theo loại',
     fileCount: '{n} tệp',
@@ -1637,6 +1642,9 @@ export const strings = {
       'Tự động tìm CLI Codex đã đăng nhập hiện tại sau các bản cập nhật; đường dẫn tùy chỉnh là không bắt buộc. Không cần khóa API.',
     setAiByokNote:
       'Các cuộc trò chuyện sử dụng khóa của riêng bạn. Việc tạo hình ảnh và phân tích phương tiện tuân theo phần Phương tiện AI; tìm kiếm web vẫn sử dụng đăng nhập JianjiOffice hoặc các nguồn miễn phí.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Lưu',
     setAiSaved: 'Đã lưu',
     setAiTest: 'Kiểm tra kết nối',
@@ -1853,7 +1861,8 @@ export const strings = {
     cloudSortRecent: 'En yeni',
     cloudSortOldest: 'En eski',
     cloudRefresh: 'Yenile',
-    cloudLoginHint: 'Web’de oluşturduğunuz projeleri görmek için JianjiOffice hesabınıza giriş yapın.',
+    cloudLoginHint:
+      'Web’de oluşturduğunuz projeleri görmek için JianjiOffice hesabınıza giriş yapın.',
     cloudEmpty: 'Henüz web projesi yok.',
     cloudError: 'Yüklenemedi. Daha sonra yeniden deneyin.',
     cloudRetry: 'Yeniden dene',
@@ -1890,6 +1899,7 @@ export const strings = {
     filterSlides: 'Slides',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Türe göre filtrele',
     fileCount: '{n} dosya',
@@ -2067,7 +2077,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       '.doc, .odt, .hwp, .ods veya .odp dosyalarını açmadan önce nelerin aktarılacağını açıklar. Kapalıyken doğrudan Farklı Kaydet açılır.',
     setDefaultApp: 'Office belgeleri için varsayılan uygulama',
-    setDefaultAppDesc: '.docx, .xlsx ve .pptx dosyalarını çift tıklandığında JianjiOffice ile açar.',
+    setDefaultAppDesc:
+      '.docx, .xlsx ve .pptx dosyalarını çift tıklandığında JianjiOffice ile açar.',
     setDefaultAppIs: 'JianjiOffice zaten varsayılan.',
     setDefaultAppOther: 'Geçerli varsayılan: {app}',
     setDefaultAppSet: 'Varsayılan yap',
@@ -2244,6 +2255,9 @@ export const strings = {
       'Güncellemelerden sonra oturum açılmış geçerli Codex CLI’yi otomatik bulur; özel yol isteğe bağlıdır. API anahtarı gerekmez.',
     setAiByokNote:
       'Sohbetler kendi anahtarınızı kullanır. Görüntü oluşturma ve medya analizi AI Medya bölümünü izler; web araması yine JianjiOffice girişini veya ücretsiz kaynakları kullanır.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Kaydet',
     setAiSaved: 'Kaydedildi',
     setAiTest: 'Bağlantıyı sına',
@@ -2499,6 +2513,7 @@ export const strings = {
     filterSlides: 'Slides',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Szűrés típus szerint',
     fileCount: '{n} fájl',
@@ -2589,7 +2604,8 @@ export const strings = {
     loginReopenPage: 'Bejelentkezési oldal újranyitása',
     loginRetry: 'Bejelentkezés újra',
     loginCopied: 'Másolva',
-    loginNetworkError: 'A JianjiOffice nem érhető el — ellenőrizd a hálózati vagy proxybeállításokat',
+    loginNetworkError:
+      'A JianjiOffice nem érhető el — ellenőrizd a hálózati vagy proxybeállításokat',
     loginExpired: 'A bejelentkezés lejárt — kattints az újrapróbálkozáshoz',
     loginFailed: 'A bejelentkezés nem sikerült — kattints az újrapróbálkozáshoz',
     waitingShort: 'Várakozás…',
@@ -2859,6 +2875,9 @@ export const strings = {
       'A frissítések után automatikusan megkeresi az aktuálisan bejelentkezett Codex CLI-t; egyéni útvonal megadása nem kötelező. Nincs szükség API-kulcsra.',
     setAiByokNote:
       'A csevegések a saját kulcsodat használják. A képgenerálásra és a médiaelemzésre az AI média és keresés szakasz beállításai vonatkoznak; a webes keresés továbbra is a JianjiOffice-bejelentkezést vagy ingyenes forrásokat használja.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Mentés',
     setAiSaved: 'Elmentve',
     setAiTest: 'Kapcsolat tesztelése',
@@ -3117,6 +3136,7 @@ export const strings = {
     filterSlides: 'プレゼンテーション',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: '種類で絞り込み',
     // List / bulk actions
@@ -3298,8 +3318,7 @@ export const strings = {
     setLegacyImportPromptDesc:
       '.doc、.odt、.hwp、.ods、.odp を開く前に、引き継がれる内容を説明します。オフにすると直接「名前を付けて保存」が開きます。',
     setDefaultApp: 'Office 文書の既定のアプリ',
-    setDefaultAppDesc:
-      '.docx、.xlsx、.pptx ファイルをダブルクリックしたとき简极Officeで開きます。',
+    setDefaultAppDesc: '.docx、.xlsx、.pptx ファイルをダブルクリックしたとき简极Officeで開きます。',
     setDefaultAppIs: '简极Officeはすでに既定のアプリです。',
     setDefaultAppOther: '現在の既定：{app}',
     setDefaultAppSet: '既定にする',
@@ -3474,6 +3493,9 @@ export const strings = {
     setAiCodexHint: 'ローカルでサインイン済みの Codex CLI を使用します。API キーは不要です。',
     setAiByokNote:
       'チャットは自分のキーを使用します。画像生成とメディア解析は「AI メディア」の設定に従い、Web 検索は引き続き简极Officeのサインインまたは無料ソースを使用します。',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: '保存',
     setAiSaved: '保存しました',
     setAiTest: '接続テスト',
@@ -3730,6 +3752,7 @@ export const strings = {
     filterSlides: '프레젠테이션',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: '유형별 필터',
     // List / bulk actions
@@ -4077,6 +4100,9 @@ export const strings = {
     setAiCodexHint: '로컬에서 로그인된 Codex CLI를 사용하므로 API 키가 필요 없습니다.',
     setAiByokNote:
       '채팅은 내 키를 사용합니다. 이미지 생성과 미디어 분석은 「AI 미디어」 설정을 따르며, 웹 검색은 여전히 JianjiOffice 로그인 또는 무료 소스를 사용합니다.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: '저장',
     setAiSaved: '저장됨',
     setAiTest: '연결 테스트',
@@ -4087,7 +4113,8 @@ export const strings = {
     setAiMaxTokensDesc:
       '한 턴의 출력 예산입니다. 추론 모델은 생각하는 데 소모하므로 예산이 떨어지면 응답이 비어 올 수 있습니다. 그럴 때 값을 키우세요.',
     setSecAiMedia: 'AI 미디어 및 검색',
-    setAiMediaJianjiOfficeHint: '이미지 생성과 이미지/동영상 분석은 JianjiOffice 로그인을 사용합니다.',
+    setAiMediaJianjiOfficeHint:
+      '이미지 생성과 이미지/동영상 분석은 JianjiOffice 로그인을 사용합니다.',
     setAiSearchJianjiOfficeHint:
       '웹 검색과 이미지 검색은 JianjiOffice 로그인을 사용합니다. 로그아웃 상태거나 클라우드 도구가 꺼져 있으면 무료 소스로 대체됩니다.',
     setAiSearchSerperHint: 'Serper는 내 키로 웹 검색과 이미지 검색을 모두 제공합니다.',
@@ -4337,6 +4364,7 @@ export const strings = {
     filterSlides: 'Présentations',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Filtrer par type',
     // List / bulk actions
@@ -4425,7 +4453,8 @@ export const strings = {
     loginOpenManually: 'Le navigateur ne s’est pas ouvert ? Cliquez pour ouvrir manuellement',
     loginOpenShort: 'Ouvrir la page de connexion',
     loginCopyUrl: 'Copier le lien de connexion',
-    accountSignInLead: 'Connectez-vous à JianjiOffice pour utiliser les fonctions IA et les crédits',
+    accountSignInLead:
+      'Connectez-vous à JianjiOffice pour utiliser les fonctions IA et les crédits',
     accountWaitingLead: 'En attente de la connexion dans le navigateur…',
     loginReopenPage: 'Rouvrir la page de connexion',
     loginRetry: 'Se reconnecter',
@@ -4520,7 +4549,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Explique ce qui est conservé avant d’ouvrir un fichier .doc, .odt, .hwp, .ods ou .odp. Désactivé, Enregistrer sous s’ouvre directement.',
     setDefaultApp: 'Application par défaut pour les documents Office',
-    setDefaultAppDesc: 'Ouvrir les fichiers .docx, .xlsx et .pptx dans JianjiOffice par double-clic.',
+    setDefaultAppDesc:
+      'Ouvrir les fichiers .docx, .xlsx et .pptx dans JianjiOffice par double-clic.',
     setDefaultAppIs: 'JianjiOffice est déjà l’application par défaut.',
     setDefaultAppOther: 'Par défaut actuellement : {app}',
     setDefaultAppSet: 'Définir par défaut',
@@ -4698,6 +4728,9 @@ export const strings = {
     setAiCodexHint: 'Utilise le CLI Codex connecté localement ; aucune clé API requise.',
     setAiByokNote:
       "Les conversations utilisent votre propre clé. La génération d'images et l'analyse de médias suivent la section « Médias IA » ; la recherche web utilise toujours la connexion JianjiOffice ou des sources gratuites.",
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Enregistrer',
     setAiSaved: 'Enregistré',
     setAiTest: 'Tester la connexion',
@@ -4963,6 +4996,7 @@ export const strings = {
     filterSlides: 'Präsentationen',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Nach Typ filtern',
     // List / bulk actions
@@ -5326,6 +5360,9 @@ export const strings = {
     setAiCodexHint: 'Verwendet die lokal angemeldete Codex CLI; kein API-Schlüssel nötig.',
     setAiByokNote:
       'Chats nutzen deinen eigenen Schlüssel. Bildgenerierung und Medienanalyse folgen dem Abschnitt „KI-Medien“; die Websuche nutzt weiterhin die JianjiOffice-Anmeldung oder kostenlose Quellen.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Speichern',
     setAiSaved: 'Gespeichert',
     setAiTest: 'Verbindung testen',
@@ -5411,7 +5448,8 @@ export const strings = {
     intgSkillsImportDone: '{name} importiert',
     intgSkillsImportFailed: 'Import fehlgeschlagen: {reason}',
     intgSkillsRemove: 'Entfernen',
-    intgSkillsRemoveConfirm: 'Skill „{name}“ entfernen? Sein Ordner wird aus JianjiOffice gelöscht.',
+    intgSkillsRemoveConfirm:
+      'Skill „{name}“ entfernen? Sein Ordner wird aus JianjiOffice gelöscht.',
     intgSkillsRemoved: '{name} entfernt',
     skillDetailClose: 'Schließen',
     skillDetailLoading: 'Anleitung wird geladen…',
@@ -5586,6 +5624,7 @@ export const strings = {
     filterSlides: 'Presentaciones',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Filtrar por tipo',
     // List / bulk actions
@@ -5915,7 +5954,8 @@ export const strings = {
     intgSaveZipTitle: 'Guardar skill',
     intgSavedTo: 'Guardado en {path}',
     intgCopied: 'Copiado',
-    intgCliEphemeral: 'Arrastra primero JianjiOffice a Aplicaciones y luego usa la línea de comandos.',
+    intgCliEphemeral:
+      'Arrastra primero JianjiOffice a Aplicaciones y luego usa la línea de comandos.',
     intgCopyPath: 'Copiar ruta',
     intgCliNeedsUpdate:
       'Este skill necesita la línea de comandos {v} o superior; actualiza JianjiOffice.',
@@ -5946,6 +5986,9 @@ export const strings = {
     setAiCodexHint: 'Usa la CLI de Codex con sesión local; no se necesita clave de API.',
     setAiByokNote:
       'Los chats usan tu propia clave. La generación de imágenes y el análisis de medios siguen la sección «Medios de IA»; la búsqueda web sigue usando el inicio de sesión de JianjiOffice o fuentes gratuitas.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Guardar',
     setAiSaved: 'Guardado',
     setAiTest: 'Probar conexión',
@@ -6031,7 +6074,8 @@ export const strings = {
     intgSkillsImportDone: '{name} importada',
     intgSkillsImportFailed: 'Error al importar: {reason}',
     intgSkillsRemove: 'Quitar',
-    intgSkillsRemoveConfirm: '¿Quitar la habilidad "{name}"? Su carpeta se eliminará de JianjiOffice.',
+    intgSkillsRemoveConfirm:
+      '¿Quitar la habilidad "{name}"? Su carpeta se eliminará de JianjiOffice.',
     intgSkillsRemoved: '{name} quitada',
     skillDetailClose: 'Cerrar',
     skillDetailLoading: 'Cargando instrucciones…',
@@ -6204,6 +6248,7 @@ export const strings = {
     filterSlides: 'งานนำเสนอ',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'กรองตามชนิด',
     // List / bulk actions
@@ -6294,12 +6339,14 @@ export const strings = {
     loginReopenPage: 'เปิดหน้าเข้าสู่ระบบอีกครั้ง',
     loginRetry: 'เข้าสู่ระบบอีกครั้ง',
     loginCopied: 'คัดลอกแล้ว',
-    loginNetworkError: 'ไม่สามารถเชื่อมต่อ JianjiOffice ได้ โปรดตรวจสอบเครือข่ายหรือการตั้งค่าพร็อกซี',
+    loginNetworkError:
+      'ไม่สามารถเชื่อมต่อ JianjiOffice ได้ โปรดตรวจสอบเครือข่ายหรือการตั้งค่าพร็อกซี',
     loginExpired: 'การอนุญาตหมดอายุ — คลิกเพื่อลองอีกครั้ง',
     loginFailed: 'การลงชื่อเข้าใช้ล้มเหลว — คลิกเพื่อลองอีกครั้ง',
     loggingOut: 'กำลังออกจากระบบ…',
     confirmSignOutTitle: 'ออกจากระบบ JianjiOffice หรือไม่',
-    confirmSignOutBody: 'ฟีเจอร์ AI ที่ใช้บัญชี JianjiOffice จะหยุดทำงานจนกว่าคุณจะเข้าสู่ระบบอีกครั้ง',
+    confirmSignOutBody:
+      'ฟีเจอร์ AI ที่ใช้บัญชี JianjiOffice จะหยุดทำงานจนกว่าคุณจะเข้าสู่ระบบอีกครั้ง',
     logout: 'ออกจากระบบ',
     credits: 'เครดิต',
     creditsTip: 'ดูรายละเอียดการใช้เครดิต',
@@ -6472,7 +6519,8 @@ export const strings = {
     intgExample1: 'แปลง ~/Downloads/report.md เป็นเอกสาร Word',
     intgExample2: 'ทำสไลด์ 6 หน้าเกี่ยวกับผลประกอบการไตรมาส 3 ของเรา',
     intgExample3: 'แปลง budget.xlsx เป็น PDF แล้วเปิดใน JianjiOffice',
-    intgStep2Note: 'ผู้ช่วยจะเรียก JianjiOffice เองผ่านบรรทัดคำสั่งหรือ MCP คุณไม่ต้องพิมพ์คำสั่งใด ๆ',
+    intgStep2Note:
+      'ผู้ช่วยจะเรียก JianjiOffice เองผ่านบรรทัดคำสั่งหรือ MCP คุณไม่ต้องพิมพ์คำสั่งใด ๆ',
     intgCliPartTitle: 'CLI · บรรทัดคำสั่ง + skill',
     intgCliPartDesc:
       'สำหรับผู้ช่วยที่รันคำสั่งเทอร์มินัลได้ (Claude Code, Codex, Cursor และอื่น ๆ) เมื่อติดตั้ง skill แล้ว ผู้ช่วยจะเรียกบรรทัดคำสั่ง jianjioffice เองเพื่อสร้าง แปลง อ่าน และแก้ไขไฟล์ คุณไม่ต้องพิมพ์คำสั่งใด ๆ',
@@ -6549,6 +6597,9 @@ export const strings = {
     setAiCodexHint: 'ใช้ Codex CLI ที่เข้าสู่ระบบไว้ในเครื่อง โดยไม่ต้องใช้คีย์ API',
     setAiByokNote:
       'การแชทใช้คีย์ของคุณเอง การสร้างภาพและการวิเคราะห์สื่อเป็นไปตามส่วน "สื่อ AI" ส่วนการค้นหาเว็บยังใช้การลงชื่อเข้าใช้ JianjiOffice หรือแหล่งข้อมูลฟรี',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'บันทึก',
     setAiSaved: 'บันทึกแล้ว',
     setAiTest: 'ทดสอบการเชื่อมต่อ',
@@ -6805,6 +6856,7 @@ export const strings = {
     filterSlides: 'Presentasi',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Filter menurut jenis',
     // List / bulk actions
@@ -7159,6 +7211,9 @@ export const strings = {
     setAiCodexHint: 'Menggunakan Codex CLI yang sudah login secara lokal; tanpa kunci API.',
     setAiByokNote:
       'Chat memakai kunci Anda sendiri. Pembuatan gambar dan analisis media mengikuti bagian "Media AI"; pencarian web tetap memakai login JianjiOffice atau sumber gratis.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Simpan',
     setAiSaved: 'Tersimpan',
     setAiTest: 'Uji koneksi',
@@ -7244,7 +7299,8 @@ export const strings = {
     intgSkillsImportDone: '{name} diimpor',
     intgSkillsImportFailed: 'Impor gagal: {reason}',
     intgSkillsRemove: 'Hapus',
-    intgSkillsRemoveConfirm: 'Hapus keterampilan "{name}"? Foldernya akan dihapus dari JianjiOffice.',
+    intgSkillsRemoveConfirm:
+      'Hapus keterampilan "{name}"? Foldernya akan dihapus dari JianjiOffice.',
     intgSkillsRemoved: '{name} dihapus',
     skillDetailClose: 'Tutup',
     skillDetailLoading: 'Memuat instruksi…',
@@ -7418,6 +7474,7 @@ export const strings = {
     filterSlides: 'Презентации',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Фильтр по типу',
     // List / bulk actions
@@ -7509,7 +7566,8 @@ export const strings = {
     loginReopenPage: 'Снова открыть страницу входа',
     loginRetry: 'Войти снова',
     loginCopied: 'Скопировано',
-    loginNetworkError: 'Не удаётся подключиться к JianjiOffice — проверьте сеть или настройки прокси',
+    loginNetworkError:
+      'Не удаётся подключиться к JianjiOffice — проверьте сеть или настройки прокси',
     loginExpired: 'Срок авторизации истёк — нажмите, чтобы повторить',
     loginFailed: 'Не удалось войти — нажмите, чтобы повторить',
     loggingOut: 'Выход…',
@@ -7771,6 +7829,9 @@ export const strings = {
     setAiCodexHint: 'Использует локально авторизованный Codex CLI; ключ API не нужен.',
     setAiByokNote:
       'Чаты используют ваш собственный ключ. Генерация изображений и анализ медиа настраиваются в разделе «Медиа ИИ»; веб-поиск по-прежнему использует вход в JianjiOffice или бесплатные источники.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Сохранить',
     setAiSaved: 'Сохранено',
     setAiTest: 'Проверить подключение',
@@ -8030,6 +8091,7 @@ export const strings = {
     filterSlides: 'عروض تقديمية',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'تصفية حسب النوع',
     // List / bulk actions
@@ -8379,6 +8441,9 @@ export const strings = {
     setAiCodexHint: 'يستخدم Codex CLI المسجل محليًا؛ لا حاجة إلى مفتاح API.',
     setAiByokNote:
       'تستخدم المحادثات مفتاحك الخاص. يتبع توليد الصور وتحليل الوسائط قسم «وسائط الذكاء الاصطناعي»؛ ولا يزال البحث في الويب يستخدم تسجيل دخول JianjiOffice أو مصادر مجانية.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'حفظ',
     setAiSaved: 'تم الحفظ',
     setAiTest: 'اختبار الاتصال',
@@ -8389,7 +8454,8 @@ export const strings = {
     setAiMaxTokensDesc:
       'ميزانية الإخراج في الدورة الواحدة. نماذج الاستدلال تصرفها على التفكير، فإذا نفدت جاء الرد فارغًا؛ ارفع هذه القيمة عندئذ.',
     setSecAiMedia: 'وسائط الذكاء الاصطناعي والبحث',
-    setAiMediaJianjiOfficeHint: 'يستخدم توليد الصور وتحليل الصور/الفيديو تسجيل دخولك إلى JianjiOffice.',
+    setAiMediaJianjiOfficeHint:
+      'يستخدم توليد الصور وتحليل الصور/الفيديو تسجيل دخولك إلى JianjiOffice.',
     setAiSearchJianjiOfficeHint:
       'يستخدم البحث في الويب والصور تسجيل دخولك إلى JianjiOffice؛ وعند الخروج أو إيقاف الأدوات السحابية يعود إلى مصادر مجانية.',
     setAiSearchSerperHint: 'يوفّر Serper البحث في الويب والصور بمفتاحك.',
@@ -8632,6 +8698,7 @@ export const strings = {
     filterSlides: 'Apresentações',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Filtrar por tipo',
     fileCount: '{n} arquivos',
@@ -8987,6 +9054,9 @@ export const strings = {
     setAiCodexHint: 'Usa o Codex CLI conectado localmente; nenhuma chave de API é necessária.',
     setAiByokNote:
       'Os chats usam a sua própria chave. A geração de imagens e a análise de mídia seguem a seção «Mídia de IA»; a busca na web continua usando o login do JianjiOffice ou fontes gratuitas.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Salvar',
     setAiSaved: 'Salvo',
     setAiTest: 'Testar conexão',
@@ -9242,6 +9312,7 @@ export const strings = {
     filterSlides: 'Presentazioni',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Filtra per tipo',
     fileCount: '{n} file',
@@ -9597,6 +9668,9 @@ export const strings = {
     setAiCodexHint: 'Usa Codex CLI con accesso locale; non è richiesta alcuna chiave API.',
     setAiByokNote:
       "Le chat usano la tua chiave. La generazione di immagini e l'analisi dei media seguono la sezione «Media IA»; la ricerca web usa ancora l'accesso JianjiOffice o fonti gratuite.",
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Salva',
     setAiSaved: 'Salvato',
     setAiTest: 'Prova connessione',
@@ -9851,6 +9925,7 @@ export const strings = {
     filterSlides: 'Prezentacje',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Filtruj według typu',
     fileCount: 'Pliki: {n}',
@@ -10030,7 +10105,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Wyjaśnia, co zostanie przeniesione przed otwarciem plików .doc, .odt, .hwp, .ods lub .odp. Po wyłączeniu od razu otwiera się Zapisz jako.',
     setDefaultApp: 'Domyślna aplikacja dla dokumentów Office',
-    setDefaultAppDesc: 'Otwieraj pliki .docx, .xlsx i .pptx w JianjiOffice po dwukrotnym kliknięciu.',
+    setDefaultAppDesc:
+      'Otwieraj pliki .docx, .xlsx i .pptx w JianjiOffice po dwukrotnym kliknięciu.',
     setDefaultAppIs: 'JianjiOffice jest już aplikacją domyślną.',
     setDefaultAppOther: 'Obecnie domyślna: {app}',
     setDefaultAppSet: 'Ustaw jako domyślną',
@@ -10175,7 +10251,8 @@ export const strings = {
     intgCopied: 'Skopiowano',
     intgCliEphemeral: 'Najpierw przenieś JianjiOffice do Aplikacji, potem użyj wiersza poleceń.',
     intgCopyPath: 'Kopiuj ścieżkę',
-    intgCliNeedsUpdate: 'Ten skill wymaga wiersza poleceń {v} lub nowszego; zaktualizuj JianjiOffice.',
+    intgCliNeedsUpdate:
+      'Ten skill wymaga wiersza poleceń {v} lub nowszego; zaktualizuj JianjiOffice.',
     intgLoading: 'Sprawdzanie…',
     intgUpdateDue: 'Dostępna aktualizacja skilla',
     setSecAiModel: 'Model AI',
@@ -10204,6 +10281,9 @@ export const strings = {
     setAiCodexHint: 'Używa lokalnie zalogowanego Codex CLI; klucz API nie jest potrzebny.',
     setAiByokNote:
       'Czaty używają Twojego klucza. Generowanie obrazów i analiza mediów zależą od sekcji „Media AI”; wyszukiwanie w sieci nadal korzysta z logowania JianjiOffice lub darmowych źródeł.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Zapisz',
     setAiSaved: 'Zapisano',
     setAiTest: 'Testuj połączenie',
@@ -10458,6 +10538,7 @@ export const strings = {
     filterSlides: 'Slides',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Filtrovat podle typu',
     fileCount: '{n} souborů',
@@ -10711,7 +10792,8 @@ export const strings = {
     intgSaveZipTitle: 'Uložit skill',
     intgSavedTo: 'Uloženo do {path}',
     intgCopied: 'Zkopírováno',
-    intgCliEphemeral: 'Nejprve přetáhněte JianjiOffice do Aplikací a poté použijte příkazový řádek.',
+    intgCliEphemeral:
+      'Nejprve přetáhněte JianjiOffice do Aplikací a poté použijte příkazový řádek.',
     intgCopyPath: 'Kopírovat cestu',
     intgCliNeedsUpdate:
       'Tento skill vyžaduje příkazový řádek {v} nebo novější; aktualizujte JianjiOffice.',
@@ -10743,6 +10825,9 @@ export const strings = {
       'Automaticky najde a použije aktuální Codex CLI, po aktualizaci není třeba nic měnit; lze zadat i vlastní cestu. API klíč není potřeba.',
     setAiByokNote:
       'Chaty používají váš vlastní klíč. Generování obrázků a analýza médií se řídí sekcí AI média; webové vyhledávání dál používá přihlášení ke JianjiOffice nebo bezplatné zdroje.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Uložit',
     setAiSaved: 'Uloženo',
     setAiTest: 'Otestovat připojení',
@@ -11060,6 +11145,7 @@ export const strings = {
     filterSlides: 'Presentaties',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Filteren op type',
     fileCount: '{n} bestanden',
@@ -11148,7 +11234,8 @@ export const strings = {
     loginReopenPage: 'Inlogpagina opnieuw openen',
     loginRetry: 'Opnieuw inloggen',
     loginCopied: 'Gekopieerd',
-    loginNetworkError: 'Kan JianjiOffice niet bereiken — controleer uw netwerk of proxyinstellingen',
+    loginNetworkError:
+      'Kan JianjiOffice niet bereiken — controleer uw netwerk of proxyinstellingen',
     loginExpired: 'Autorisatie verlopen — klik om het opnieuw te proberen',
     loginFailed: 'Inloggen mislukt — klik om het opnieuw te proberen',
     loggingOut: 'Uitloggen…',
@@ -11236,7 +11323,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Legt uit wat behouden blijft voordat een .doc-, .odt-, .hwp-, .ods- of .odp-bestand wordt geopend. Uitgeschakeld opent direct Opslaan als.',
     setDefaultApp: 'Standaardapp voor Office-documenten',
-    setDefaultAppDesc: '.docx-, .xlsx- en .pptx-bestanden in JianjiOffice openen bij dubbelklikken.',
+    setDefaultAppDesc:
+      '.docx-, .xlsx- en .pptx-bestanden in JianjiOffice openen bij dubbelklikken.',
     setDefaultAppIs: 'JianjiOffice is al de standaardapp.',
     setDefaultAppOther: 'Huidige standaard: {app}',
     setDefaultAppSet: 'Als standaard instellen',
@@ -11381,7 +11469,8 @@ export const strings = {
     intgSaveZipTitle: 'Skill opslaan',
     intgSavedTo: 'Opgeslagen in {path}',
     intgCopied: 'Gekopieerd',
-    intgCliEphemeral: "Sleep JianjiOffice eerst naar Programma's en gebruik daarna de opdrachtregel.",
+    intgCliEphemeral:
+      "Sleep JianjiOffice eerst naar Programma's en gebruik daarna de opdrachtregel.",
     intgCopyPath: 'Pad kopiëren',
     intgCliNeedsUpdate: 'Deze skill vereist opdrachtregel {v} of nieuwer; werk JianjiOffice bij.',
     intgLoading: 'Controleren…',
@@ -11411,6 +11500,9 @@ export const strings = {
     setAiCodexHint: 'Gebruikt de lokaal aangemelde Codex CLI; geen API-sleutel nodig.',
     setAiByokNote:
       'Chats gebruiken je eigen sleutel. Afbeeldingen genereren en media-analyse volgen de sectie "AI-media"; zoeken op het web gebruikt nog steeds de JianjiOffice-aanmelding of gratis bronnen.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Opslaan',
     setAiSaved: 'Opgeslagen',
     setAiTest: 'Verbinding testen',
@@ -11665,6 +11757,7 @@ export const strings = {
     filterSlides: 'Persembahan',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'Tapis mengikut jenis',
     fileCount: '{n} fail',
@@ -11843,7 +11936,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Terangkan apa yang dikekalkan sebelum membuka fail .doc, .odt, .hwp, .ods atau .odp. Jika dimatikan, Simpan Sebagai terus dibuka.',
     setDefaultApp: 'Apl lalai untuk dokumen Office',
-    setDefaultAppDesc: 'Buka fail .docx, .xlsx dan .pptx dalam JianjiOffice apabila diklik dua kali.',
+    setDefaultAppDesc:
+      'Buka fail .docx, .xlsx dan .pptx dalam JianjiOffice apabila diklik dua kali.',
     setDefaultAppIs: 'JianjiOffice sudah menjadi apl lalai.',
     setDefaultAppOther: 'Lalai semasa: {app}',
     setDefaultAppSet: 'Jadikan lalai',
@@ -12020,6 +12114,9 @@ export const strings = {
       'Menggunakan Codex CLI yang telah log masuk secara setempat; tiada kunci API diperlukan.',
     setAiByokNote:
       'Sembang menggunakan kunci anda sendiri. Penjanaan imej dan analisis media mengikut bahagian "Media AI"; carian web masih menggunakan log masuk JianjiOffice atau sumber percuma.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'Simpan',
     setAiSaved: 'Disimpan',
     setAiTest: 'Uji sambungan',
@@ -12103,7 +12200,8 @@ export const strings = {
     intgSkillsImportDone: '{name} diimport',
     intgSkillsImportFailed: 'Import gagal: {reason}',
     intgSkillsRemove: 'Buang',
-    intgSkillsRemoveConfirm: 'Buang kemahiran "{name}"? Foldernya akan dipadam daripada JianjiOffice.',
+    intgSkillsRemoveConfirm:
+      'Buang kemahiran "{name}"? Foldernya akan dipadam daripada JianjiOffice.',
     intgSkillsRemoved: '{name} dibuang',
     skillDetailClose: 'Tutup',
     skillDetailLoading: 'Memuatkan arahan…',
@@ -12271,6 +12369,7 @@ export const strings = {
     filterSlides: 'מצגות',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'סינון לפי סוג',
     fileCount: '{n} קבצים',
@@ -12509,7 +12608,8 @@ export const strings = {
     intgStep1Title: 'התקינו את ה-skill בעוזר שלכם',
     intgStep1Desc:
       'מוצגים רק עוזרים שנמצאו במחשב הזה. התקינו בזה שבו אתם משתמשים באמת; אין צורך בכולם.',
-    intgStep1Update: 'כשעדכון של JianjiOffice מביא skill חדש יותר, ליד אותו עוזר יופיע כפתור עדכון.',
+    intgStep1Update:
+      'כשעדכון של JianjiOffice מביא skill חדש יותר, ליד אותו עוזר יופיע כפתור עדכון.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'ה-skill לא מותקן',
     intgSharedReaders: 'תיקיית skills משותפת שנקראת על ידי {list}',
@@ -12612,6 +12712,9 @@ export const strings = {
     setAiCodexHint: 'משתמש ב-Codex CLI המחובר מקומית; אין צורך במפתח API.',
     setAiByokNote:
       'הצ׳אטים משתמשים במפתח שלך. יצירת תמונות וניתוח מדיה נקבעים בקטע "מדיה AI"; חיפוש באינטרנט עדיין משתמש בהתחברות JianjiOffice או במקורות חינמיים.',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'שמירה',
     setAiSaved: 'נשמר',
     setAiTest: 'בדיקת חיבור',
@@ -12622,7 +12725,8 @@ export const strings = {
     setAiMaxTokensDesc:
       'תקציב פלט לסיבוב אחד. מודלי היסק מנצלים חלק ממנו לחשיבה, ואם הוא נגמר התשובה עלולה לחזור ריקה — במקרה כזה העלו את הערך.',
     setSecAiMedia: 'מדיה וחיפוש AI',
-    setAiMediaJianjiOfficeHint: 'יצירת תמונות וניתוח תמונות/וידאו משתמשים בהתחברות JianjiOffice שלך.',
+    setAiMediaJianjiOfficeHint:
+      'יצירת תמונות וניתוח תמונות/וידאו משתמשים בהתחברות JianjiOffice שלך.',
     setAiSearchJianjiOfficeHint:
       'חיפוש באינטרנט ובתמונות משתמש בהתחברות JianjiOffice שלך; כשלא מחוברים או כשכלי הענן כבויים הוא חוזר למקורות חינמיים.',
     setAiSearchSerperHint: 'Serper מספק חיפוש באינטרנט ובתמונות עם המפתח שלך.',
@@ -12823,7 +12927,8 @@ export const strings = {
     cloudSortRecent: 'हाल के',
     cloudSortOldest: 'सबसे पुराने',
     cloudRefresh: 'रीफ़्रेश',
-    cloudLoginHint: 'वेब पर बनाए गए प्रोजेक्ट देखने के लिए अपने JianjiOffice खाते में साइन इन करें।',
+    cloudLoginHint:
+      'वेब पर बनाए गए प्रोजेक्ट देखने के लिए अपने JianjiOffice खाते में साइन इन करें।',
     cloudEmpty: 'अभी तक कोई वेब प्रोजेक्ट नहीं है।',
     cloudError: 'लोड नहीं हो सका। बाद में फिर से कोशिश करें।',
     cloudRetry: 'फिर से कोशिश करें',
@@ -12860,6 +12965,7 @@ export const strings = {
     filterSlides: 'प्रस्तुतियाँ',
     filterPdf: 'PDF',
     filterMd: 'Markdown',
+    filterWhiteboard: WHITEBOARD_NAME,
     filterHtml: 'HTML',
     filterAria: 'प्रकार के अनुसार फ़िल्टर करें',
     fileCount: '{n} फ़ाइलें',
@@ -13202,7 +13308,8 @@ export const strings = {
     setAiEndpointAdd: 'एंडपॉइंट जोड़ें',
     setAiEndpointRemove: 'हटाएँ',
     setAiEndpointName: 'नाम',
-    setAiJianjiOfficeHint: 'आपके JianjiOffice साइन-इन का उपयोग करता है; API कुंजी की आवश्यकता नहीं।',
+    setAiJianjiOfficeHint:
+      'आपके JianjiOffice साइन-इन का उपयोग करता है; API कुंजी की आवश्यकता नहीं।',
     setAiCodexPath: 'Codex निष्पादन फ़ाइल',
     setAiCodexPathHint: 'केवल कस्टम इंस्टॉलेशन के लिए भरें; स्वतः पहचान के लिए खाली छोड़ें।',
     setAiCodexAutoPlaceholder: 'स्वतः पहचान (अनुशंसित)',
@@ -13210,6 +13317,9 @@ export const strings = {
       'स्थानीय रूप से साइन-इन किए गए Codex CLI का उपयोग करता है; API कुंजी की आवश्यकता नहीं।',
     setAiByokNote:
       'चैट आपकी अपनी कुंजी का उपयोग करती हैं। इमेज जनरेशन और मीडिया विश्लेषण "AI मीडिया" अनुभाग के अनुसार होते हैं; वेब खोज अभी भी JianjiOffice साइन-इन या मुफ़्त स्रोतों का उपयोग करती है।',
+    setAiFreeHint:
+      'Recommended: Zhipu GLM free models work directly in mainland China. ' +
+      'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
     setAiSave: 'सहेजें',
     setAiSaved: 'सहेजा गया',
     setAiTest: 'कनेक्शन परखें',
@@ -13440,6 +13550,7 @@ export const strings = {
     newHtml: 'AI HTML',
     newWhiteboard: WHITEBOARD_NAME,
     newPdf: 'AI PDF',
+    filterWhiteboard: WHITEBOARD_NAME,
     openLocal: '開啟本機檔案',
     dropToOpenTitle: '放開以開啟檔案',
     greetMorning: '早安',
@@ -13792,6 +13903,9 @@ export const strings = {
       '自動尋找目前的 Codex CLI，更新後無需重新選擇；也可填寫自訂路徑。無需 API Key。',
     setAiByokNote:
       '對話使用你自己的 key；生圖與媒體解析依「生圖與媒體」設定；網頁搜尋仍走简极Office登入或免費來源。',
+    setAiFreeHint:
+      '建議預設：智譜 GLM 免費模型中國大陸直連，手機號註冊即可取得 Key，無需儲值；' +
+      'glm-4.7-flash 等免費模型可長期 0 元呼叫。',
     setAiSave: '儲存',
     setAiSaved: '已儲存',
     setAiTest: '測試連線',

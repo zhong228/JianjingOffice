@@ -113,31 +113,97 @@
 }
 
 .ai-reply-style {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   flex-shrink: 0;
-  color: var(--color-text-tertiary);
-  font-size: var(--text-caption);
 }
 
-.ai-reply-style select {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
+.ai-reply-style-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  max-width: 132px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--ai-chip-border);
+  border-radius: var(--radius-30);
+  background: none;
+  color: var(--color-text-secondary, var(--color-text-tertiary));
+  font-family: inherit;
+  font-size: var(--text-small);
+  font-weight: 400;
   cursor: pointer;
-  padding: 2px 0;
+  transition: all var(--transition-fast);
+}
+
+.ai-reply-style-pill:hover,
+.ai-reply-style-pill.open {
+  background: var(--hover);
+  border-color: var(--ai-chip-border-hover);
+  color: var(--color-text-primary);
+}
+
+.ai-reply-style-pill:focus-visible {
   outline: none;
+  border-color: var(--accent);
 }
 
-.ai-reply-style select:hover {
-  color: var(--color-text-primary);
+.ai-reply-style-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.ai-reply-style select option {
+.ai-reply-style-caret {
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: transform var(--transition-fast);
+}
+
+.ai-reply-style-pill.open .ai-reply-style-caret {
+  transform: rotate(180deg);
+}
+
+.ai-reply-style-pop {
+  position: fixed;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  min-width: 148px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-menu);
+  font-size: 12px;
+}
+
+.ai-reply-style-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--color-text-primary);
-  background: var(--color-bg-page);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ai-reply-style-item:hover {
+  background: var(--hover);
+}
+
+.ai-reply-style-item.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
 }
 
 /* when the row runs out of room the model name gives way first */

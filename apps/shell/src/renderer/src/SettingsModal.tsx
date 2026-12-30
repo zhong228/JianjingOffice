@@ -10,7 +10,11 @@ import {
   clampAiCustomFontSize,
 } from '@jianjioffice/ui'
 import type { AiFontSize, AiPanelPrefs, AiPanelSide } from '@jianjioffice/ui'
-import { getProviderAdapter, liveModelList, thinkingShapeFor } from '@jianjioffice/ai-provider/browser'
+import {
+  getProviderAdapter,
+  liveModelList,
+  thinkingShapeFor,
+} from '@jianjioffice/ai-provider/browser'
 import type {
   DecisionEndpoint,
   DefaultAppStatus,
@@ -64,7 +68,7 @@ import { ProviderLogo } from './provider-logos'
 import { IntegrationsPane, skillUpdateDue } from './IntegrationsPane'
 import { VoiceSettingsSection } from './voice/shell-entry'
 import { FoundSkills } from './FoundSkills'
-import { CountUp, useSlidingIndicator } from './settings-fx'
+import { useSlidingIndicator } from './settings-fx'
 import {
   MEASUREMENT_UNITS,
   isMeasurementUnit,
@@ -81,7 +85,6 @@ const UNIT_LABEL_KEYS = {
   pt: 'setUnitPt',
   pi: 'setUnitPi',
 } as const satisfies Record<MeasurementUnit, string>
-import { PersonIcon } from './PersonIcon'
 import './settings.css'
 import './settings-skin.css'
 import './settings-fx.css'
@@ -802,8 +805,15 @@ function AiModelPane({ t }: { t: TFunc }) {
         />
       </div>
       <div className="set-field-desc set-ai-note">
-        {isJianjiOffice ? t('setAiJianjiOfficeHint') : isCodex ? t('setAiCodexHint') : t('setAiByokNote')}
+        {isJianjiOffice
+          ? t('setAiJianjiOfficeHint')
+          : isCodex
+            ? t('setAiCodexHint')
+            : t('setAiByokNote')}
       </div>
+      {(provider === 'glm' || provider === 'siliconflow') && (
+        <div className="set-field-desc set-ai-note">{t('setAiFreeHint')}</div>
+      )}
       {meta?.needsBaseUrl && (
         <>
           <div className="set-field">
@@ -1887,18 +1897,8 @@ export interface SettingsModalProps {
 }
 
 export function SettingsModal({
-  status,
-  loggingOut,
-  loginWaiting,
-  loginUrl,
-  urlCopied,
-  loginErrorText = null,
-  onOpenLoginUrl,
-  onCopyLoginUrl,
   onClose,
   onFileSearchChange,
-  onLogin,
-  onLogout,
   skillUpdateDue: updateDue = false,
   onSkillUpdateDue,
   target,
@@ -2111,9 +2111,6 @@ export function SettingsModal({
     return t('setDefaultAppDesc')
   })()
 
-  const loggedIn = status?.loggedIn ?? false
-  const email = status?.email ?? ''
-
   return (
     <div
       className="set-overlay"
@@ -2160,12 +2157,12 @@ export function SettingsModal({
                 )}
               </button>
             ))}
-            </nav>
-            <div
-              className={'set-pane' + (section === 'aiModel' ? ' set-pane-ai-model' : '')}
-              data-section={section}
-              key={section}
-            >
+          </nav>
+          <div
+            className={'set-pane' + (section === 'aiModel' ? ' set-pane-ai-model' : '')}
+            data-section={section}
+            key={section}
+          >
             {section === 'aiModel' && <AiModelPane t={t} />}
             {section === 'aiMedia' && (
               <AiMediaPane

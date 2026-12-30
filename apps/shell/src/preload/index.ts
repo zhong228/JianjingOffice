@@ -126,6 +126,11 @@ const pendingOpenSettings: Array<{ section: string }> = []
 ipcRenderer.on(HOME_CHANNELS.openSettings, (_event, target: { section: string }) => {
   if (ipcRenderer.listenerCount(HOME_CHANNELS.openSettings) === 1) pendingOpenSettings.push(target)
 })
+// same for a tray "AI Ask" request
+const pendingOpenAiAsk: unknown[] = []
+ipcRenderer.on(HOME_CHANNELS.openAiAsk, () => {
+  if (ipcRenderer.listenerCount(HOME_CHANNELS.openAiAsk) === 1) pendingOpenAiAsk.push(true)
+})
 
 const homeApi: HomeApi = {
   async recents(query) {
@@ -398,6 +403,12 @@ const homeApi: HomeApi = {
     ipcRenderer.on(HOME_CHANNELS.openSettings, listener)
     for (const target of pendingOpenSettings.splice(0)) handler(target)
     return () => ipcRenderer.removeListener(HOME_CHANNELS.openSettings, listener)
+  },
+  onOpenAiAsk(handler) {
+    const listener = () => handler()
+    ipcRenderer.on(HOME_CHANNELS.openAiAsk, listener)
+    for (const _ of pendingOpenAiAsk.splice(0)) handler()
+    return () => ipcRenderer.removeListener(HOME_CHANNELS.openAiAsk, listener)
   },
   onAccountLogin(handler) {
     const listener = (_event: IpcRendererEvent, ev: AccountLoginEvent) => handler(ev)

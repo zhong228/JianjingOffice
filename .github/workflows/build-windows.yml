@@ -1,0 +1,57 @@
+name: Build Windows Installer
+
+# Anyone with a fresh checkout can produce a usable Windows installer either by
+# running this workflow manually or by pushing a v* tag. The installer is also
+# attached to the tag's prerelease so testers never need a local build toolchain.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and package Windows installer
+        run: npm run dist:win
+
+      - name: Stage ASCII-named installer
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $src = Get-ChildItem -Path apps/shell/release -Filter '*Setup*.exe' |
+            Where-Object { $_.Name -notlike '*uninstaller*' } |
+            Select-Object -First 1
+          if (-not $src) { throw 'Windows NSIS installer was not produced' }
+          $dst = "JianjiOffice-Setup-$version-x64.exe"
+          Copy-Item $src.FullName $dst
+          Write-Host "Staged $dst"
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JianjiOffice-Windows-x64
+          path: JianjiOffice-Setup-*.exe
+
+      - name: Attach installer to prerelease
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: JianjiOffice-Setup-*.exe
+          prerelease: true

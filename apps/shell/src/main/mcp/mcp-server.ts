@@ -75,7 +75,7 @@ export class McpServerService {
     this.toolsFactory = options.toolsFactory
     this.port = options.port
     this.logger = options.logger ?? (() => undefined)
-    this.version = options.version ?? '0.1.0'
+    this.version = options.version ?? '0.2.0'
     this.maxListenAttempts = options.maxListenAttempts ?? 5
     this.listenRetryDelayMs = options.listenRetryDelayMs ?? LISTEN_RETRY_DELAY_MS
   }

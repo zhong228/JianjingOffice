@@ -77,10 +77,18 @@ export function shellQuitTracker(): QuitTracker {
   return (shared ??= electronQuitTracker())
 }
 
+export interface ShellCloseGuardOptions {
+  /** Return true to hide the shell window to the tray instead of closing it.
+   *  Never consulted while a real app.quit() is in progress, and never on macOS
+   *  (where the app uses the Dock menu instead of a tray). */
+  readonly hideToTray?: () => boolean
+}
+
 export function installShellCloseGuard(
   win: BrowserWindow,
   manager: TabManager,
   quitTracker: QuitTracker = shellQuitTracker(),
+  options: ShellCloseGuardOptions = {},
 ): void {
   let closeConfirmed = false
   // a second close event while the save prompts are still open (double ⌘Q, an
@@ -89,6 +97,15 @@ export function installShellCloseGuard(
   let holdingQuit = false
 
   win.on('close', (event) => {
+    // User clicked the window's close button: hide to the tray and keep every
+    // document tab alive. A real quit (tray Quit, ⌘Q, OS shutdown) has
+    // before-quit latched quitting(), so it flows through the unsaved-changes
+    // guard below and exits normally.
+    if (!quitTracker.quitting() && options.hideToTray?.()) {
+      event.preventDefault()
+      if (!win.isDestroyed()) win.hide()
+      return
+    }
     if (closeConfirmed) return
     const dirtySheets = manager.dirtySheetsTabs()
     const dirtyPdf = manager.dirtyPdfTabs()

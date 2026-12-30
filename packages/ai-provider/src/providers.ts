@@ -164,15 +164,24 @@ export const AI_PROVIDERS: AiProviderMeta[] = [
   },
   {
     id: 'glm',
-    label: 'GLM',
-    // bigmodel.cn text-model lineup (2026-08); 5.3 and 5.2 share a base model.
-    // 5.3-Flash is the first multimodal GLM-5 and the documented successor to
-    // 5-Turbo, which Z.ai delisted from its price card in late August and
-    // Tencent CloudBase retires on 2026-10-30 with migration advice pointing
-    // here. 5.2 is marked deprecated on third-party catalogues but is still
-    // sold pay-as-you-go, so it stays listed.
-    models: ['glm-5.3', 'glm-5.3-flash', 'glm-5.2'],
-    defaultModel: 'glm-5.3',
+    label: '智谱 GLM（国内免费）',
+    // Free, mainland-China-direct models first (docs.bigmodel.cn/cn/guide/start/pricing):
+    // glm-4.7-flash offers a 200K context / 128K output with tools, streaming and
+    // structured output; glm-4-flash-250414, glm-z1-flash and glm-4.6v-flash are
+    // also listed as free. Paid models stay at the end for optional upgrades.
+    // Create a key at https://open.bigmodel.cn with a phone number; no top-up needed.
+    models: [
+      'glm-4.7-flash',
+      'glm-4-flash-250414',
+      'glm-z1-flash',
+      'glm-4.6v-flash',
+      'glm-4v-flash',
+      'glm-4.1v-thinking-flash',
+      'glm-5.3-flash',
+      'glm-5.3',
+      'glm-4.7',
+    ],
+    defaultModel: 'glm-4.7-flash',
     keyPlaceholder: 'xxxxxxxx.xxxxxxxx',
   },
   {
@@ -435,6 +444,11 @@ export const AI_PROVIDERS: AiProviderMeta[] = [
     // /chat/completions; docs: https://api-docs.siliconflow.cn. The CN and
     // global platforms (api.siliconflow.com) do not share keys or base URLs.
     models: [
+      // Free, mainland-China-direct models marked 0 CNY on the official pricing page (verification required)
+      'Qwen/Qwen3-8B',
+      'THUDM/GLM-4-9B-0414',
+      'THUDM/GLM-Z1-9B-0414',
+      'Qwen/Qwen2.5-7B-Instruct-Free',
       'deepseek-ai/DeepSeek-V4.1-Flash',
       'deepseek-ai/DeepSeek-V4-Pro',
       'deepseek-ai/DeepSeek-V3.2',
@@ -443,7 +457,7 @@ export const AI_PROVIDERS: AiProviderMeta[] = [
       'moonshotai/Kimi-K2.7-Code',
       'Qwen/Qwen3.8-27B',
     ],
-    defaultModel: 'deepseek-ai/DeepSeek-V4-Pro',
+    defaultModel: 'Qwen/Qwen3-8B',
     keyPlaceholder: 'sk-...',
   },
   {
@@ -586,7 +600,7 @@ export function defaultAiSettings(
     }
   }
   return {
-    provider: 'openai',
+    provider: 'glm',
     providers,
     gskToolsEnabled: false,
     media: defaultAiMediaSettings(),
@@ -604,25 +618,25 @@ export function cloudToolsEnabled(settings: Pick<AiSettings, 'gskToolsEnabled'>)
  * (api-key providers need a key and a model id; custom also needs a base URL).
  * Codex can auto-discover its executable. Anything else — including unknown
  * ids from a hand-edited
- * settings file — falls back to openai, so a half-filled setup does not
+ * settings file — falls back to glm (the free domestic default), so a half-filled setup does not
  * silently disable AI.
  */
 export function activeProvider(settings: AiSettings): AiProviderId {
   const provider = settings.provider
   const meta = AI_PROVIDERS.find((m) => m.id === provider)
   const config = settings.providers?.[provider]
-  if (!meta || !config) return 'openai'
+  if (!meta || !config) return 'glm'
   if (meta.needsCliPath) return provider
   // Trim-aware: in-memory settings bypass the trimConfigs applied to
   // persisted files, and a whitespace-only key/URL/model is a 401, not a config.
-  if (!config.model?.trim()) return 'openai'
+  if (!config.model?.trim()) return 'glm'
   if (meta.needsBaseUrl) {
     // Custom OpenAI-compatible endpoints (Ollama, LM Studio, vLLM) accept
     // anonymous requests: base URL + model suffice, the key stays optional.
-    if (!config.baseUrl?.trim()) return 'openai'
+    if (!config.baseUrl?.trim()) return 'glm'
     return provider
   }
-  if (!config.apiKey?.trim()) return 'openai'
+  if (!config.apiKey?.trim()) return 'glm'
   return provider
 }
 
@@ -647,7 +661,11 @@ const RETIRED_MODELS: Partial<Record<AiProviderId, Record<string, string>>> = {
   // entirely (405), verified 2026-08-31; gemini selections fall back to
   // Opus, the provider default of that day, since no gemini id is served at all
   // 5-Turbo left the Z.ai price card late 2026-08; 5.3 Flash is the cheap tier now
-  glm: { 'glm-5-turbo': 'glm-5.3-flash' },
+  glm: {
+    'glm-5-turbo': 'glm-5.3-flash',
+    'glm-4.5-flash': 'glm-4.7-flash',
+    'glm-4-flash': 'glm-4-flash-250414',
+  },
   // Gemini 4 Argon routes to Carbon from 2026-12-15; 3.7 Flash (routed to 3.8
   // Flash since 2026-10-08) and the 2.5 pair (routed since 2026-12-01) are
   // rewritten here so old saved picks migrate to a listed model.

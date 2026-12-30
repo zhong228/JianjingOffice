@@ -417,6 +417,8 @@ export interface HomeApi {
   onAccountLogin(handler: (ev: AccountLoginEvent) => void): () => void
   /** a tab asked for the settings modal (composer model chip → AI Model section) */
   onOpenSettings(handler: (target: { section: string }) => void): () => void
+  /** the tray/menu asked to open the AI Ask panel on the Home tab */
+  onOpenAiAsk(handler: () => void): () => void
   /** re-open the pending login auth URL in the default browser (rescue when auto-open failed) */
   openLoginUrl(): Promise<void>
   /** log out (clears the saved API key; the login state is shared globally with the gsk CLI) */
@@ -744,6 +746,7 @@ export const HOME_CHANNELS = {
   accountLogin: 'home:account-login',
   accountLoginEvent: 'home:account-login-event',
   openSettings: 'home:open-settings',
+  openAiAsk: 'home:open-ai-ask',
   accountLoginOpenUrl: 'home:account-login-open-url',
   accountLogout: 'home:account-logout',
   getAppVersion: 'home:get-app-version',

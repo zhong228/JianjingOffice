@@ -1,42 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="160" viewBox="0 0 620 160" fill="none">
   <g transform="translate(8, 8) scale(0.28125)">
   <defs>
-    <linearGradient id="jjGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4338CA"/>
-      <stop offset="22%" stop-color="#9333EA"/>
-      <stop offset="48%" stop-color="#EC4899"/>
-      <stop offset="78%" stop-color="#F97316"/>
-      <stop offset="100%" stop-color="#FACC15"/>
+    <linearGradient id="jjInk" gradientUnits="userSpaceOnUse" x1="130" y1="100" x2="380" y2="420">
+      <stop offset="0%" stop-color="#2563EB"/><stop offset="52%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#8B5CF6"/>
     </linearGradient>
-    <linearGradient id="jjSlash" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EDE9FE" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#CFFAFE" stop-opacity="0.55"/>
-    </linearGradient>
+    <radialGradient id="jjHalo" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#EEF2FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="jjClip">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
   </defs>
-  <rect width="512" height="512" rx="116" fill="#FFFFFF"/>
-  <rect x="1.5" y="1.5" width="509" height="509" rx="114.5" fill="none" stroke="#E5E7EB" stroke-width="3"/>
-  <path d="M-20 396 L532 148 L532 250 L-20 498 Z" fill="url(#jjSlash)"/>
-  <circle cx="428" cy="92" r="56" fill="#FDE68A" opacity="0.55"/>
-  <circle cx="86" cy="424" r="44" fill="#A5F3FC" opacity="0.55"/>
-  <g transform="rotate(-8 256 256)">
-    <text x="290" y="416" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif"
-          font-size="404" font-weight="900" fill="#CBD5E1" opacity="0.85">简</text>
-    <text x="274" y="398" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif"
-          font-size="404" font-weight="900" fill="#06B6D4">简</text>
-    <text x="256" y="382" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif"
-          font-size="404" font-weight="900" fill="none" stroke="#0F172A"
-          stroke-width="24" stroke-linejoin="round">简</text>
-    <text x="256" y="382" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif"
-          font-size="404" font-weight="900" fill="url(#jjGrad)">简</text>
-    <text x="256" y="382" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif"
-          font-size="404" font-weight="900" fill="none" stroke="#FFFFFF"
-          stroke-width="3" opacity="0.65">简</text>
+  <g clip-path="url(#jjClip)">
+    <rect width="512" height="512" rx="112" fill="#FFFFFF"/>
+    <circle cx="256" cy="244" r="230" fill="url(#jjHalo)"/>
+    <g transform="rotate(-2 256 256)">
+      <text x="262" y="266" text-anchor="middle" dominant-baseline="central"
+            font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
+            fill="#C7D2FE" opacity="0.55">简</text>
+      <text x="256" y="256" text-anchor="middle" dominant-baseline="central"
+            font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
+            fill="url(#jjInk)">简</text>
+      <text x="256" y="256" text-anchor="middle" dominant-baseline="central"
+            font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
+            fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.35">简</text>
+    </g>
   </g>
-  <path d="M426 74l7 20 20 7-20 7-7 20-7-20-20-7 20-7z" fill="#F97316" stroke="#0F172A" stroke-width="3"/>
-  <path d="M92 98l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#EC4899" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="110.5"
+        fill="none" stroke="#E6E9F0" stroke-width="3"/>
 </g>
   <text x="166" y="88" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"
         font-size="60" font-weight="800" fill="#0F172A">简极Office</text>
-  <text x="168" y="126" font-family="'Noto Sans',sans-serif"
-        font-size="19" font-weight="600" fill="#64748B" letter-spacing="3">JIANJI OFFICE · 极简 · 高效</text>
+  <text x="168" y="126" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif"
+        font-size="19" font-weight="600" fill="#64748B" letter-spacing="3">极简 · 高效 · 本地优先</text>
 </svg>

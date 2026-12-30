@@ -175,7 +175,9 @@ const DRAG_GUTTER_PX = 48
 // .tab-strip's padding, either side
 const STRIP_PADDING = 8
 // Home around its label: two 12px insets, the 16px icon and the 6px gap
-const HOME_CHROME = 46
+// Room around the Home tab's label; sized so the full Chinese product name
+// fits without truncating to an ellipsis.
+const HOME_CHROME = 64
 // how long after the last resize step the tab widths go back to easing
 const RESIZE_SETTLE_MS = 200
 

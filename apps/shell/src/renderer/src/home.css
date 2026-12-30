@@ -18,7 +18,7 @@
   --shadow-pill: 0 1px 2px rgb(0 0 0 / 8%);
   --shadow-composer: 0 6px 30px rgb(0 0 0 / 8%);
 
-   /* jianjioffice-logo.svg is full-color; dark themes invert with hue compensation */
+  /* jianjioffice-logo.svg is full-color; dark themes invert with hue compensation */
   --logo-invert: 0;
   /* lift for the kb-ask composer box */
 }
@@ -3023,4 +3023,353 @@ button.kb-ask-card-name:hover {
 .kb-ask-thread-all:hover {
   background: var(--hover);
   color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   简极Office · WPS 布局 × iOS 质感（v0.2 主窗口重构）
+   保留原有语义类名与交互；只统一配色、圆角、层次、留白与卡片语言。
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  --jj-blue: #0a6cff;
+  --jj-blue-deep: #2563eb;
+  --jj-blue-soft: #eaf2ff;
+  --jj-sidebar: #f6f7fa;
+  --jj-content: #f5f6f9;
+  --jj-track: #eceef3;
+  --jj-card: #ffffff;
+  --jj-card-border: #e8ebf0;
+  --jj-shadow-sm: 0 1px 2px rgb(16 24 40 / 4%), 0 4px 14px rgb(16 24 40 / 4%);
+  --jj-shadow-md: 0 4px 12px rgb(16 24 40 / 7%), 0 12px 28px rgb(16 24 40 / 6%);
+  --jj-accent-ink: #ffffff;
+}
+
+[data-theme='dark'] {
+  --jj-blue: #4c9aff;
+  --jj-blue-deep: #3b82f6;
+  --jj-blue-soft: #20334f;
+  --jj-sidebar: #1a1c20;
+  --jj-content: #15171a;
+  --jj-track: #262930;
+  --jj-card: #22252a;
+  --jj-card-border: #30343b;
+  --jj-shadow-sm: 0 1px 2px rgb(0 0 0 / 24%), 0 4px 14px rgb(0 0 0 / 20%);
+  --jj-shadow-md: 0 4px 12px rgb(0 0 0 / 32%), 0 12px 28px rgb(0 0 0 / 28%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    --jj-blue: #4c9aff;
+    --jj-blue-deep: #3b82f6;
+    --jj-blue-soft: #20334f;
+    --jj-sidebar: #1a1c20;
+    --jj-content: #15171a;
+    --jj-track: #262930;
+    --jj-card: #22252a;
+    --jj-card-border: #30343b;
+    --jj-shadow-sm: 0 1px 2px rgb(0 0 0 / 24%), 0 4px 14px rgb(0 0 0 / 20%);
+    --jj-shadow-md: 0 4px 12px rgb(0 0 0 / 32%), 0 12px 28px rgb(0 0 0 / 28%);
+  }
+}
+
+/* ── Sidebar: iOS 分组底色 + WPS 导航层次 ── */
+.sidebar {
+  background: var(--jj-sidebar);
+  padding: 16px 12px 14px;
+  border-right: 1px solid var(--jj-card-border);
+}
+
+.sidebar-logo {
+  padding: 8px 10px;
+  margin-bottom: 16px;
+  border: 1px solid var(--jj-card-border);
+  border-radius: 12px;
+  background: var(--jj-card);
+  box-shadow: var(--jj-shadow-sm);
+}
+
+.logo-lockup {
+  height: 30px;
+}
+
+.sidebar-nav {
+  gap: 3px;
+}
+
+.nav-item {
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  transition:
+    background 0.14s,
+    color 0.14s;
+}
+
+.nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: var(--jj-blue-soft);
+  color: var(--jj-blue);
+  font-weight: 600;
+}
+
+.nav-item.active svg {
+  color: var(--jj-blue);
+}
+
+.nav-count {
+  font-size: 11.5px;
+}
+
+.account-entry {
+  padding-top: 10px;
+  border-top: none;
+}
+
+.account-btn {
+  border: 1px solid var(--jj-card-border);
+  border-radius: 12px;
+  background: var(--jj-card);
+  box-shadow: var(--jj-shadow-sm);
+  padding: 8px 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.account-btn:hover {
+  background: var(--jj-card);
+  border-color: var(--border-hover);
+}
+
+/* ── Content surface ── */
+.content {
+  padding: 26px 34px 40px;
+  background: var(--jj-content);
+}
+
+.home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 2px 0 22px;
+}
+
+.hero-title {
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+}
+
+.hero-ask {
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.hero-search {
+  flex: 0 0 320px;
+}
+
+.hero-search .file-search {
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.section-head {
+  margin-bottom: 11px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+}
+
+/* ── WPS 风格新建卡片：彩色圆角图标底板 + iOS 柔和卡片 ── */
+.quick-cards {
+  gap: 12px;
+}
+
+.quick-card {
+  gap: 11px;
+  padding: 16px 10px 14px;
+  border: 1px solid var(--jj-card-border);
+  border-radius: 15px;
+  background: var(--jj-card);
+  box-shadow: var(--jj-shadow-sm);
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+
+.quick-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--jj-blue) 35%, var(--jj-card-border));
+  box-shadow: var(--jj-shadow-md);
+}
+
+.quick-card:active {
+  transform: translateY(0);
+}
+
+.quick-badge {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--surface-subtle);
+}
+
+.quick-badge[data-ext='docx'] {
+  background: #eaf2ff;
+}
+.quick-badge[data-ext='xlsx'] {
+  background: #e8f7ee;
+}
+.quick-badge[data-ext='pptx'] {
+  background: #fff0e8;
+}
+.quick-badge[data-ext='md'] {
+  background: #f2ecff;
+}
+.quick-badge[data-ext='html'] {
+  background: #e7f7f6;
+}
+.quick-badge[data-ext='whiteboard'] {
+  background: #eef0ff;
+}
+.quick-badge[data-ext='pdf'] {
+  background: #ffeded;
+}
+
+.quick-badge-folder {
+  color: var(--jj-blue);
+  background: var(--jj-blue-soft);
+}
+
+.quick-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ── 最近文件：iOS 分段控件 + 卡片化列表 ── */
+.recents {
+  margin-top: 28px;
+}
+
+.recents-toolbar {
+  top: -26px;
+  padding: 10px 0 12px;
+  background: linear-gradient(var(--jj-content) 82%, transparent);
+}
+
+.filter-pills,
+.cloud-seg {
+  height: 36px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--jj-track);
+}
+
+.filter-pill,
+.cloud-seg button {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.recents-toolbar .filter-pills {
+  height: 36px;
+  gap: 2px;
+  padding: 3px;
+  background: var(--jj-track);
+}
+
+.recents-toolbar .filter-pill {
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+.recents-toolbar .filter-pill:hover {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.recents-toolbar .filter-pill.active {
+  background: var(--jj-card);
+  color: var(--jj-blue);
+  font-weight: 600;
+  box-shadow: var(--jj-shadow-sm);
+}
+
+.file-search {
+  height: 36px;
+  border-radius: 10px;
+  border-color: var(--jj-card-border);
+  background: var(--jj-card);
+  box-shadow: var(--jj-shadow-sm);
+}
+
+.recent-table {
+  border: 1px solid var(--jj-card-border);
+  border-radius: 14px;
+  box-shadow: var(--jj-shadow-sm);
+  overflow: visible;
+}
+
+.recent-list li:last-child .recent-item {
+  border-radius: 0 0 14px 14px;
+}
+
+/* ── AI 问答：iOS 蓝渐变图标 + 圆角步骤卡 + 胶囊按钮 ── */
+.kb-ask-hero-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #38bdf8, var(--jj-blue) 55%, #6366f1);
+  color: #fff;
+  box-shadow: 0 8px 22px rgb(10 108 255 / 24%);
+}
+
+.kb-ask-step {
+  background: var(--jj-card);
+  border: 1px solid var(--jj-card-border);
+  border-radius: 14px;
+  padding: 15px 16px;
+  box-shadow: var(--jj-shadow-sm);
+}
+
+.kb-ask-cta {
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, var(--jj-blue), var(--jj-blue-deep));
+  color: var(--jj-accent-ink);
+  box-shadow: 0 6px 18px rgb(10 108 255 / 22%);
+}
+
+.kb-ask-cta:hover {
+  background: linear-gradient(135deg, #0a60e0, #1d4fd8);
+}
+
+.kb-ask .ai-input-box {
+  border: 1px solid var(--jj-card-border);
+  border-radius: 20px;
+  background: var(--jj-card);
+  box-shadow: 0 8px 30px rgb(16 24 40 / 8%);
+}
+
+.kb-ask .ai-input-footer {
+  gap: 8px;
+  padding: 4px 10px 10px 12px;
 }
