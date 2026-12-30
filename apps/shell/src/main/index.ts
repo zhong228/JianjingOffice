@@ -158,6 +158,7 @@ import { controlHandler, gotoTabTarget, parseOpenPage } from './control-handlers
 import { installCliLinkBestEffort } from './cli-link'
 import { createDefaultAppService, execFileRunner } from './default-app'
 import { registerIntegrationsIpc } from './integrations-ipc'
+import { cloudSyncService, installCloudSync } from './cloud-sync'
 import { makeUserCliRunner, registerUserSkillsIpc } from './user-cli'
 import {
   ANALYTICS_ENABLED_KEY,
@@ -5210,6 +5211,7 @@ function openDocumentPath(
   const opened = routeDocumentPath(filePath, placement, background, deferReveal)
   if (opened) {
     recordStarPromptDocOpen()
+    cloudSyncService()?.notifyDocumentOpened(filePath)
     // extension only — never the file name or path
     analytics.track('file_open', { ext: extname(filePath).slice(1).toLowerCase() })
   }
@@ -6141,6 +6143,7 @@ function registerHomeIpc(): void {
     removeRecentFiles(list)
     // the files were deliberately destroyed — stars must not survive as ghosts
     removeStarredFiles(list)
+    for (const p of list) cloudSyncService()?.notifyDocumentDeleted(p)
   })
 
   ipcMain.handle(HOME_CHANNELS.openTrash, async () => {
@@ -8366,6 +8369,7 @@ async function runHeadlessExportEntry(
 }
 
 app.whenReady().then(async () => {
+  installCloudSync()
   configureWhiteboard({
     preloadPath: join(WHITEBOARD_OUT, 'preload', 'index.js'),
     rendererUrl: process.env.WHITEBOARD_RENDERER_URL,
@@ -8918,6 +8922,7 @@ app.on('before-quit', () => {
   // release the MCP port synchronously (macOS keeps the process alive after
   // the last window closes, so window-all-closed is not enough)
   stopMcpSync()
+  cloudSyncService()?.stop()
   // a quit path that skips the window 'closed' event must not leave a
   // still-armed restore behind: it would count as a crashed attempt at the
   // next launch (review of jianjioffice#2905). Idempotent with the closed-handler flush.

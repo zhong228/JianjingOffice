@@ -25,6 +25,7 @@ suite focused on a clean, restrained, local-first editing experience:
 - **Local by default** — open, edit and save on your own device; no mandatory account or cloud service.
 - **Real formats** — native `.docx`, `.xlsx` and `.pptx` read/write, plus PDF, Markdown, HTML and whiteboard.
 - **Bring your own key** — connect your own model provider (Zhipu GLM free models by default, SiliconFlow, OpenAI, Anthropic, Gemini, DeepSeek and OpenAI-compatible local endpoints) in Settings.
+- **Optional cloud sync** — a local sync folder works out of the box; for cross-device use, sign in to Guangya Cloud with an SMS code (no desktop client needed, 2 TB free) or connect any standard WebDAV service. Credentials stay encrypted on your device.
 - **Scriptable** — `jianjioffice` CLI and MCP server for automation and agent workflows.
 - **Apache-2.0** — free to use, customize and extend.
 
@@ -36,7 +37,7 @@ Download installers for macOS, Windows and Linux from
 ```bash
 git clone https://github.com/zhong228/Jianjioffice.git
 cd Jianjioffice
-npm install
+npm ci
 npm run dev
 ```
 

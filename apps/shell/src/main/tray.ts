@@ -6,8 +6,8 @@ import trayIconPath from './assets/tray-icon.png?asset'
  *
  * The shell window hides to the tray when the user clicks the window's close
  * button — the app stays alive and every open document tab keeps its state.
- * Right-clicking the tray icon exposes the WPS-like quick actions; "退出"
- * explicitly quits the app (with the normal unsaved-changes guard).
+ * Right-clicking the tray icon exposes the WPS-like quick actions; the Exit
+ * item explicitly quits the app (with the normal unsaved-changes guard).
  */
 export interface TrayLabels {
   readonly title: string

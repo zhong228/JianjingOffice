@@ -1,0 +1,717 @@
+import { createHmac, randomUUID } from 'node:crypto'
+import { readFile, rename, unlink, writeFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
+
+import { CloudSyncError, type WebDavItem, type WebDavProbeResult } from './webdav-client'
+
+export const GUANGYA_WEB_URL = 'https://www.guangyapan.com/'
+
+const ACCOUNT_BASE = 'https://account.guangyapan.com'
+const API_BASE = 'https://api.guangyapan.com'
+const CLIENT_ID = 'aMe-8VSlkrbQXpUR'
+const REQUEST_TIMEOUT_MS = 60_000
+const RATE_INTERVAL_MS = 500
+const MULTIPART_THRESHOLD = 100 * 1024 * 1024
+const MULTIPART_PART_SIZE = 2 * 1024 * 1024
+
+export interface GuangyaTokens {
+  accessToken: string
+  refreshToken: string
+  deviceId: string
+  phone: string
+}
+
+export interface GuangyaSmsSession {
+  verificationId: string
+  captchaToken: string
+}
+
+interface AccountErrorBody {
+  error?: string
+  error_description?: string
+  captcha_token?: string
+  verification_id?: string
+  access_token?: string
+  refresh_token?: string
+  verification_token?: string
+  sub?: string
+}
+
+interface CloudFile {
+  fileId?: string
+  fileName?: string
+  fileSize?: number
+  uTime?: number
+  cTime?: number
+  resType?: number
+}
+
+interface FileListBody extends ApiBody {
+  data?: {
+    total?: number
+    list?: CloudFile[]
+  }
+}
+
+interface ApiBody {
+  code?: number
+  msg?: string
+  error?: string
+  error_description?: string
+}
+
+interface CommonBody extends ApiBody {
+  data?: {
+    signedUrl?: string
+    downloadUrl?: string
+    taskId?: string
+    fileId?: string
+    status?: number
+    objectPath?: string
+    bucketName?: string
+    endPoint?: string
+    fullEndPoint?: string
+    accessKeyId?: string
+    secretAccessKey?: string
+    sessionToken?: string
+    creds?: {
+      accessKeyId?: string
+      secretAccessKey?: string
+      sessionToken?: string
+    }
+  }
+}
+
+interface UploadToken {
+  taskId: string
+  objectPath: string
+  bucketName: string
+  endPoint: string
+  accessKeyId: string
+  secretAccessKey: string
+  sessionToken: string
+}
+
+const lastRequestAt = new Map<string, number>()
+
+function normalizePhoneE164(phone: string): string {
+  const trimmed = (phone ?? '').trim()
+  if (!trimmed) return ''
+  const compact = trimmed.replace(/\s+/g, '')
+  if (compact.startsWith('+86') && compact.length > 3) return `+86 ${compact.slice(3)}`
+  if (compact.startsWith('+')) return compact
+  const digits = compact.replace(/\D/g, '')
+  if (digits.length === 11 && digits.startsWith('1')) return `+86 ${digits}`
+  return trimmed
+}
+
+function captchaUsername(phone: string): string {
+  const digits = (phone ?? '').replace(/\D/g, '')
+  return digits.startsWith('86') && digits.length > 11 ? digits.slice(2) : digits
+}
+
+function friendlyAccountError(body: AccountErrorBody, status: number): string {
+  const raw = `${body.error_description ?? ''} ${body.error ?? ''}`.trim()
+  const lower = raw.toLowerCase()
+  if (lower.includes('captcha') || lower.includes('shield')) {
+    return '光鸭需要人机验证，请先点「打开光鸭网页版」登录一次，再回来重试'
+  }
+  if (lower.includes('verification') || lower.includes('code') || lower.includes('sms')) {
+    return '验证码不对或已过期，请重新获取验证码'
+  }
+  if (lower.includes('phone') || lower.includes('user')) return '手机号不对，请检查后重试'
+  if (status === 429) return '操作太频繁了，请稍等一分钟再试'
+  if (status >= 500) return '光鸭服务暂时不可用，请稍后再试'
+  return raw ? `光鸭返回错误：${raw}` : '登录失败，请稍后重试'
+}
+
+function friendlyApiError(body: CommonBody, status: number): string {
+  const raw = `${body.error_description ?? ''} ${body.error ?? ''} ${body.msg ?? ''}`.trim()
+  const lower = raw.toLowerCase()
+  if (status === 401 || status === 403 || lower.includes('token')) {
+    return '光鸭登录已过期，请重新用手机号登录一次'
+  }
+  if (lower.includes('space') || lower.includes('capacity') || lower.includes('quota')) {
+    return '光鸭空间不足，无法保存文件'
+  }
+  if (status === 429) return '操作太频繁了，请稍后再试'
+  if (status >= 500) return '光鸭服务暂时不可用，请稍后再试'
+  return raw ? `光鸭返回错误：${raw}` : `同步失败（${status}），请稍后重试`
+}
+
+async function requestJson<T extends object>(
+  url: string,
+  body: Record<string, unknown>,
+  headers: Record<string, string>,
+  timeoutMs = REQUEST_TIMEOUT_MS,
+): Promise<{ status: number; data: T }> {
+  let response: Response
+  try {
+    response = await fetch(url, {
+      method: 'POST',
+      headers: { Accept: 'application/json, text/plain, */*', 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs),
+    })
+  } catch (err) {
+    const name = err instanceof Error ? err.name : ''
+    if (name === 'TimeoutError' || name === 'AbortError') {
+      throw new CloudSyncError('连接光鸭超时，请检查网络后重试')
+    }
+    throw new CloudSyncError('连不上光鸭，请检查网络后重试')
+  }
+  let data: T
+  try {
+    data = (await response.json()) as T
+  } catch {
+    throw new CloudSyncError('光鸭返回了无法识别的内容，请稍后重试')
+  }
+  return { status: response.status, data }
+}
+
+function accountHeaders(deviceId: string, captchaToken?: string): Record<string, string> {
+  return {
+    'X-Device-Model': 'chrome%2F147.0.0.0',
+    'X-Device-Name': 'PC-Chrome',
+    'X-Device-Sign': `wdi10.${deviceId}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`,
+    'X-Net-Work-Type': 'NONE',
+    'X-OS-Version': 'Win32',
+    'X-Platform-Version': '1',
+    'X-Protocol-Version': '301',
+    'X-Provider-Name': 'NONE',
+    'X-SDK-Version': '9.0.2',
+    'X-Client-Id': CLIENT_ID,
+    'X-Client-Version': '0.0.1',
+    'X-Device-Id': deviceId,
+    ...(captchaToken ? { 'X-Captcha-Token': captchaToken } : {}),
+  }
+}
+
+function unixMs(value: number | undefined): number {
+  if (!value) return 0
+  return value < 1e12 ? value * 1000 : value
+}
+
+function xmlTag(xml: string, tag: string): string {
+  const match = new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'i').exec(xml)
+  return match ? match[1].trim() : ''
+}
+
+function ossHeaders(
+  method: string,
+  bucket: string,
+  objectPath: string,
+  creds: { accessKeyId: string; secretAccessKey: string; sessionToken: string },
+): Record<string, string> {
+  const contentType = 'application/octet-stream'
+  const date = new Date().toUTCString()
+  const canonicalHeaders = `x-oss-security-token:${creds.sessionToken}\n`
+  const resource = `/${bucket}/${objectPath}`
+  const stringToSign = `${method}\n\n${contentType}\n${date}\n${canonicalHeaders}${resource}`
+  const signature = createHmac('sha1', creds.secretAccessKey).update(stringToSign).digest('base64')
+  return {
+    Authorization: `OSS ${creds.accessKeyId}:${signature}`,
+    Date: date,
+    'Content-Type': contentType,
+    'x-oss-security-token': creds.sessionToken,
+  }
+}
+
+function ossOrigin(endPoint: string, fullEndPoint: string, bucketName: string): string {
+  const raw = (fullEndPoint || endPoint || '').trim()
+  const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`
+  const url = new URL(withScheme)
+  const prefix = `${bucketName}.`
+  if (url.host.startsWith(prefix)) url.host = url.host.slice(prefix.length)
+  return url.origin
+}
+
+async function ossRequest(
+  url: string,
+  method: string,
+  bucket: string,
+  objectPath: string,
+  creds: { accessKeyId: string; secretAccessKey: string; sessionToken: string },
+    body?: BodyInit | Buffer,
+    extraHeaders: Record<string, string> = {},
+  ): Promise<Response> {
+  let response: Response
+  try {
+    response = await fetch(url, {
+      method,
+      headers: { ...ossHeaders(method, bucket, objectPath, creds), ...extraHeaders },
+      body: body as BodyInit | undefined,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    })
+  } catch (err) {
+    const name = err instanceof Error ? err.name : ''
+    if (name === 'TimeoutError' || name === 'AbortError') {
+      throw new CloudSyncError('上传到光鸭超时，请检查网络后重试')
+    }
+    throw new CloudSyncError('上传到光鸭失败，请检查网络后重试')
+  }
+  if (response.status >= 400) {
+    const detail = await response.text().catch(() => '')
+    throw new CloudSyncError(
+      `上传到光鸭失败（${response.status}）${detail ? `：${detail.slice(0, 120)}` : ''}`,
+    )
+  }
+  return response
+}
+
+/** Guangya cloud client using its web/API endpoints; no desktop client required. */
+export class GuangyaCloudClient {
+  private accessToken = ''
+  private refreshToken = ''
+  private readonly deviceId: string
+  private readonly phone: string
+
+  constructor(tokens: GuangyaTokens) {
+    this.accessToken = tokens.accessToken
+    this.refreshToken = tokens.refreshToken
+    this.deviceId = tokens.deviceId || randomUUID().replace(/-/g, '')
+    this.phone = tokens.phone
+  }
+
+  private async rateLimit(path: string): Promise<void> {
+    const now = Date.now()
+    const last = lastRequestAt.get(path) ?? 0
+    const wait = RATE_INTERVAL_MS - (now - last)
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait))
+    lastRequestAt.set(path, Date.now())
+  }
+
+  private async accountRequest<T extends AccountErrorBody>(
+    path: string,
+    body: Record<string, unknown>,
+    headers: Record<string, string> = {},
+  ): Promise<{ status: number; data: T }> {
+    const result = await requestJson<T>(`${ACCOUNT_BASE}${path}`, body, accountHeaders(this.deviceId, headers['X-Captcha-Token']))
+    return result
+  }
+
+  private async apiRequest<T extends ApiBody>(
+    path: string,
+    body: Record<string, unknown>,
+    retry = true,
+  ): Promise<T> {
+    if (!this.accessToken) throw new CloudSyncError('光鸭登录已过期，请重新用手机号登录一次')
+    await this.rateLimit(path)
+    const { status, data } = await requestJson<T>(`${API_BASE}${path}`, body, {
+      Authorization: `Bearer ${this.accessToken}`,
+      Did: this.deviceId,
+      Dt: '4',
+    })
+    if ((status === 401 || status === 403) && retry && this.refreshToken) {
+      await this.refreshAccessToken()
+      return this.apiRequest(path, body, false)
+    }
+    if (status >= 400) throw new CloudSyncError(friendlyApiError(data, status))
+    return data
+  }
+
+  private async refreshAccessToken(): Promise<void> {
+    const { status, data } = await this.accountRequest<AccountErrorBody>('/v1/auth/token', {
+      client_id: CLIENT_ID,
+      grant_type: 'refresh_token',
+      refresh_token: this.refreshToken,
+    })
+    if (status >= 400 || !data.access_token) {
+      throw new CloudSyncError('光鸭登录已过期，请重新用手机号登录一次')
+    }
+    this.accessToken = data.access_token
+    if (data.refresh_token) this.refreshToken = data.refresh_token
+  }
+
+  /** Send an SMS code to the phone number and return the one-time verification session. */
+  static async sendSmsCode(phone: string): Promise<GuangyaSmsSession> {
+    const e164 = normalizePhoneE164(phone)
+    if (!e164) throw new CloudSyncError('请输入正确的手机号')
+    const deviceId = randomUUID().replace(/-/g, '')
+    const meta = {
+      username: captchaUsername(e164),
+      phone_number: captchaUsername(e164),
+      VERIFICATION_PHONE: captchaUsername(e164),
+    }
+    const init = await requestJson<AccountErrorBody>(
+      `${ACCOUNT_BASE}/v1/shield/captcha/init`,
+      { client_id: CLIENT_ID, action: 'POST:/v1/auth/verification', device_id: deviceId, meta },
+      accountHeaders(deviceId),
+    )
+    const captchaToken = init.data.captcha_token ?? ''
+    let verification = await requestJson<AccountErrorBody>(
+      `${ACCOUNT_BASE}/v1/auth/verification`,
+      { phone_number: e164, target: 'ANY', client_id: CLIENT_ID },
+      accountHeaders(deviceId, captchaToken),
+    )
+    if (
+      (verification.status >= 400 || !verification.data.verification_id) &&
+      (verification.data.error?.includes('captcha_invalid') ||
+        verification.data.error_description?.includes('captcha_token expired'))
+    ) {
+      const retryInit = await requestJson<AccountErrorBody>(
+        `${ACCOUNT_BASE}/v1/shield/captcha/init`,
+        { client_id: CLIENT_ID, action: 'POST:/v1/auth/verification', device_id: deviceId, meta },
+        accountHeaders(deviceId),
+      )
+      verification = await requestJson<AccountErrorBody>(
+        `${ACCOUNT_BASE}/v1/auth/verification`,
+        { phone_number: e164, target: 'ANY', client_id: CLIENT_ID },
+        accountHeaders(deviceId, retryInit.data.captcha_token),
+      )
+    }
+    if (verification.status >= 400 || !verification.data.verification_id) {
+      throw new CloudSyncError(friendlyAccountError(verification.data, verification.status))
+    }
+    return { verificationId: verification.data.verification_id, captchaToken }
+  }
+
+  /** Complete SMS login and obtain long-lived access/refresh tokens. */
+  static async loginWithSms(
+    phone: string,
+    session: GuangyaSmsSession,
+    code: string,
+  ): Promise<GuangyaTokens> {
+    const e164 = normalizePhoneE164(phone)
+    const smsCode = (code ?? '').trim()
+    if (!e164 || !smsCode) throw new CloudSyncError('请输入手机号和短信验证码')
+    if (!session.verificationId) throw new CloudSyncError('请先点「获取验证码」')
+    const deviceId = randomUUID().replace(/-/g, '')
+    const headers = accountHeaders(deviceId, session.captchaToken)
+    const verify = await requestJson<AccountErrorBody>(
+      `${ACCOUNT_BASE}/v1/auth/verification/verify`,
+      {
+        verification_id: session.verificationId,
+        verification_code: smsCode,
+        client_id: CLIENT_ID,
+      },
+      headers,
+    )
+    if (verify.status >= 400 || !verify.data.verification_token) {
+      throw new CloudSyncError(friendlyAccountError(verify.data, verify.status))
+    }
+    const signin = await requestJson<AccountErrorBody>(
+      `${ACCOUNT_BASE}/v1/auth/signin`,
+      {
+        verification_code: smsCode,
+        verification_token: verify.data.verification_token,
+        username: e164,
+        client_id: CLIENT_ID,
+      },
+      headers,
+    )
+    if (signin.status >= 400 || !signin.data.access_token) {
+      throw new CloudSyncError(friendlyAccountError(signin.data, signin.status))
+    }
+    return {
+      accessToken: signin.data.access_token,
+      refreshToken: signin.data.refresh_token ?? '',
+      deviceId,
+      phone: e164,
+    }
+  }
+
+  /** Validate credentials and read the signed-in account label. */
+  async probe(): Promise<WebDavProbeResult> {
+    let response: Response
+    try {
+      response = await fetch(`${ACCOUNT_BASE}/v1/user/me`, {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${this.accessToken}`,
+          ...accountHeaders(this.deviceId),
+        },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      })
+    } catch {
+      throw new CloudSyncError('连不上光鸭，请检查网络后重试')
+    }
+    const data = (await response.json().catch(() => ({}))) as AccountErrorBody
+    if (response.status >= 400 || !data.sub) {
+      throw new CloudSyncError('光鸭登录已过期，请重新用手机号登录一次')
+    }
+    return {}
+  }
+
+  private async findFolder(parentId: string, name: string): Promise<CloudFile | undefined> {
+    const pageSize = 100
+    for (let page = 0; ; page++) {
+      const data = await this.apiRequest<FileListBody>('/nd.bizuserres.s/v1/file/get_file_list', {
+        parentId,
+        page,
+        pageSize,
+        orderBy: 3,
+        sortType: 1,
+        fileTypes: [],
+      })
+      const list = data.data?.list ?? []
+      const found = list.find((item) => item.resType === 2 && item.fileName === name)
+      if (found) return found
+      if (list.length < pageSize || (data.data?.total && (page + 1) * pageSize >= data.data.total)) {
+        return undefined
+      }
+    }
+  }
+
+  private async folderId(name: string): Promise<string> {
+    const existing = await this.findFolder('', name)
+    if (existing?.fileId) return existing.fileId
+    const created = await this.apiRequest<CommonBody>('/nd.bizuserres.s/v1/file/create_dir', {
+      parentId: '',
+      dirName: name,
+    })
+    if (created.msg && created.msg.toLowerCase() !== 'success') {
+      throw new CloudSyncError(friendlyApiError(created, 400))
+    }
+    const after = await this.findFolder('', name)
+    if (!after?.fileId) throw new CloudSyncError('创建「简极Office」文件夹失败，请重试')
+    return after.fileId
+  }
+
+  async ensureDir(segments: readonly string[]): Promise<void> {
+    const name = segments.find((s) => s && s !== '.' && s !== '..')
+    if (name) await this.folderId(name)
+  }
+
+  async list(segments: readonly string[] = []): Promise<WebDavItem[]> {
+    const name = segments.find((s) => s && s !== '.' && s !== '..')
+    if (!name) return []
+    const parentId = await this.folderId(name)
+    const result: WebDavItem[] = []
+    const pageSize = 100
+    for (let page = 0; ; page++) {
+      const data = await this.apiRequest<FileListBody>('/userres/v1/file/get_file_list', {
+        parentId,
+        page,
+        pageSize,
+        orderBy: 3,
+        sortType: 1,
+        fileTypes: [],
+      })
+      const list = data.data?.list ?? []
+      for (const item of list) {
+        if (!item.fileId || !item.fileName) continue
+        result.push({
+          name: item.fileName,
+          path: `/${name}/${item.fileName}`,
+          isDir: item.resType === 2,
+          mtimeMs: unixMs(item.uTime ?? item.cTime),
+          sizeBytes: item.fileSize ?? 0,
+        })
+      }
+      if (list.length < pageSize || (data.data?.total && (page + 1) * pageSize >= data.data.total)) {
+        break
+      }
+    }
+    return result
+  }
+
+  private async waitTaskDone(taskId: string): Promise<void> {
+    for (let i = 0; i < 30; i++) {
+      const data = await this.apiRequest<CommonBody>('/nd.bizuserres.s/v1/get_task_status', {
+        taskId,
+      })
+      if (data.data?.status === 2) return
+      if (data.data?.status === -1 || data.data?.status === 3) {
+        throw new CloudSyncError('光鸭处理文件失败，请稍后重试')
+      }
+      await new Promise((resolve) => setTimeout(resolve, 300))
+    }
+    throw new CloudSyncError('光鸭处理文件超时，请稍后重试')
+  }
+
+  private async waitUploadTask(taskId: string): Promise<void> {
+    for (let i = 0; i < 120; i++) {
+      const data = await this.apiRequest<CommonBody>(
+        '/nd.bizuserres.s/v1/file/get_info_by_task_id',
+        { taskId },
+      )
+      if (data.data?.fileId) return
+      const code = data.code ?? 0
+      if (![0, 145, 146, 147, 155, 163].includes(code)) {
+        throw new CloudSyncError(data.msg ? friendlyApiError(data, 400) : '光鸭上传失败，请稍后重试')
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500))
+    }
+    throw new CloudSyncError('光鸭上传超时，请稍后重试')
+  }
+
+  private async getUploadToken(parentId: string, name: string, size: number): Promise<{ token: UploadToken; instant: boolean }> {
+    const data = await this.apiRequest<CommonBody>('/nd.bizuserres.s/v1/get_res_center_token', {
+      capacity: 2,
+      name,
+      parentId,
+      res: { fileSize: size },
+    })
+    const d = data.data
+    if (!d?.taskId) throw new CloudSyncError(friendlyApiError(data, 400))
+    if (data.code === 156) return { instant: true, token: {} as UploadToken }
+    const accessKeyId = d.accessKeyId || d.creds?.accessKeyId || ''
+    const secretAccessKey = d.secretAccessKey || d.creds?.secretAccessKey || ''
+    const sessionToken = d.sessionToken || d.creds?.sessionToken || ''
+    if (!d.objectPath || !d.bucketName || !accessKeyId || !secretAccessKey || !sessionToken) {
+      throw new CloudSyncError('光鸭上传凭证不完整，请打开光鸭网页版确认后重试')
+    }
+    return {
+      instant: false,
+      token: {
+        taskId: d.taskId,
+        objectPath: d.objectPath,
+        bucketName: d.bucketName,
+        endPoint: ossOrigin(d.endPoint ?? '', d.fullEndPoint ?? '', d.bucketName),
+        accessKeyId,
+        secretAccessKey,
+        sessionToken,
+      },
+    }
+  }
+
+  private async uploadToOss(token: UploadToken, buffer: Buffer): Promise<void> {
+    const objectUrl = `${token.endPoint}/${token.bucketName}/${token.objectPath}`
+    const creds = {
+      accessKeyId: token.accessKeyId,
+      secretAccessKey: token.secretAccessKey,
+      sessionToken: token.sessionToken,
+    }
+    if (buffer.length <= MULTIPART_THRESHOLD) {
+      await ossRequest(objectUrl, 'PUT', token.bucketName, token.objectPath, creds, buffer)
+      return
+    }
+    const init = await ossRequest(
+      `${objectUrl}?uploads`,
+      'POST',
+      token.bucketName,
+      token.objectPath,
+      creds,
+    )
+    const uploadId = xmlTag(await init.text(), 'UploadId')
+    if (!uploadId) throw new CloudSyncError('光鸭分片上传初始化失败，请稍后重试')
+    const parts: { partNumber: number; etag: string }[] = []
+    try {
+      for (let offset = 0, partNumber = 1; offset < buffer.length; offset += MULTIPART_PART_SIZE, partNumber++) {
+        const chunk = buffer.subarray(offset, Math.min(offset + MULTIPART_PART_SIZE, buffer.length))
+        const response = await ossRequest(
+          `${objectUrl}?partNumber=${partNumber}&uploadId=${encodeURIComponent(uploadId)}`,
+          'PUT',
+          token.bucketName,
+          token.objectPath,
+          creds,
+          chunk,
+        )
+        const etag = response.headers.get('etag') ?? ''
+        if (!etag) throw new CloudSyncError('光鸭分片上传失败，请稍后重试')
+        parts.push({ partNumber, etag })
+      }
+      const completeXml =
+        '<CompleteMultipartUpload>' +
+        parts.map((p) => `<Part><PartNumber>${p.partNumber}</PartNumber><ETag>${p.etag}</ETag></Part>`).join('') +
+        '</CompleteMultipartUpload>'
+      await ossRequest(
+        `${objectUrl}?uploadId=${encodeURIComponent(uploadId)}`,
+        'POST',
+        token.bucketName,
+        token.objectPath,
+        creds,
+        completeXml,
+      )
+    } catch (err) {
+      await ossRequest(
+        `${objectUrl}?uploadId=${encodeURIComponent(uploadId)}`,
+        'DELETE',
+        token.bucketName,
+        token.objectPath,
+        creds,
+      ).catch(() => {})
+      throw err
+    }
+  }
+
+  /** Guangya does not overwrite existing files, so delete before uploading when needed. */
+  async putFile(segments: readonly string[], localPath: string, replaceExisting = false): Promise<void> {
+    const folderName = segments[0]
+    const fileName = segments[1]
+    if (!folderName || !fileName) throw new CloudSyncError('同步路径无效')
+    const parentId = await this.folderId(folderName)
+    const existingId = await this.fileIdByName(parentId, fileName)
+    if (existingId) {
+      if (!replaceExisting) return
+      await this.delete(segments)
+    }
+    const buffer = await readFile(localPath)
+    const { token, instant } = await this.getUploadToken(parentId, fileName, buffer.length)
+    if (!instant) await this.uploadToOss(token, buffer)
+    await this.waitUploadTask(token.taskId)
+  }
+
+  /** Download through a signed URL and replace the local file atomically. */
+  async getFile(segments: readonly string[], localPath: string): Promise<void> {
+    const folderName = segments[0]
+    const fileName = segments[1]
+    if (!folderName || !fileName) throw new CloudSyncError('同步路径无效')
+    const parentId = await this.folderId(folderName)
+    const fileId = await this.fileIdByName(parentId, fileName)
+    if (!fileId) throw new CloudSyncError(`云端找不到文件「${fileName}」`)
+    let signedUrl = ''
+    for (const path of [
+      '/userres/v1/get_res_download_url',
+      '/nd.bizuserres.s/v1/get_res_download_url',
+    ]) {
+      const data = await this.apiRequest<CommonBody>(path, { fileId })
+      signedUrl = data.data?.signedUrl || data.data?.downloadUrl || ''
+      if (signedUrl) break
+    }
+    if (!signedUrl) throw new CloudSyncError('获取光鸭下载链接失败，请稍后重试')
+    let response: Response
+    try {
+      response = await fetch(signedUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
+    } catch {
+      throw new CloudSyncError('从光鸭下载文件失败，请检查网络后重试')
+    }
+    if (response.status >= 400) throw new CloudSyncError('从光鸭下载文件失败，请稍后重试')
+    const data = Buffer.from(await response.arrayBuffer())
+    const temp = join(dirname(localPath), `.jj-sync-${randomUUID()}.tmp`)
+    try {
+      await writeFile(temp, data)
+      await rename(temp, localPath)
+    } catch (err) {
+      await unlink(temp).catch(() => {})
+      throw err
+    }
+  }
+
+  private async fileIdByName(parentId: string, name: string): Promise<string | undefined> {
+    const pageSize = 100
+    for (let page = 0; ; page++) {
+      const data = await this.apiRequest<FileListBody>('/userres/v1/file/get_file_list', {
+        parentId,
+        page,
+        pageSize,
+        orderBy: 3,
+        sortType: 1,
+        fileTypes: [],
+      })
+      const list = data.data?.list ?? []
+      const found = list.find((item) => item.fileName === name && item.resType !== 2)
+      if (found?.fileId) return found.fileId
+      if (list.length < pageSize || (data.data?.total && (page + 1) * pageSize >= data.data.total)) {
+        return undefined
+      }
+    }
+  }
+
+  async delete(segments: readonly string[]): Promise<void> {
+    const folderName = segments[0]
+    const fileName = segments[1]
+    if (!folderName || !fileName) return
+    const parentId = await this.folderId(folderName)
+    const fileId = await this.fileIdByName(parentId, fileName)
+    if (!fileId) return
+    const data = await this.apiRequest<CommonBody>('/nd.bizuserres.s/v1/file/delete_file', {
+      fileIds: [fileId],
+    })
+    if (data.msg && data.msg.toLowerCase() !== 'success') {
+      throw new CloudSyncError(friendlyApiError(data, 400))
+    }
+    if (data.data?.taskId) await this.waitTaskDone(data.data.taskId)
+  }
+}

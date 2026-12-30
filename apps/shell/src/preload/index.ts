@@ -41,6 +41,8 @@ import {
   type VoiceShellApi,
 } from '../shared/voice-shell-api'
 import { INTEGRATIONS_CHANNELS } from '../shared/integrations-api'
+import { CLOUD_SYNC_CHANNELS } from '../shared/cloud-sync-api'
+import type { CloudSyncApi, CloudSyncStatus } from '../shared/cloud-sync-api'
 import type {
   IntegrationsApi,
   IntegrationsStatus,
@@ -885,6 +887,50 @@ const integrationsApi: IntegrationsApi = {
   },
 }
 contextBridge.exposeInMainWorld('aiOfficeIntegrations', integrationsApi)
+
+// Cloud sync (default local folder + guided WebDAV provider); separate global to avoid shadowing aiOffice
+const cloudSyncApi: CloudSyncApi = {
+  async getStatus() {
+    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.getStatus)) as CloudSyncStatus
+  },
+  async connect(input) {
+    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.connect, input)) as CloudSyncStatus
+  },
+  async sendSmsCode(phone) {
+    await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.sendSmsCode, phone)
+  },
+  async verifySmsCode(phone, code) {
+    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.verifySmsCode, phone, code)) as CloudSyncStatus
+  },
+  async openWebPage() {
+    await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.openWebPage)
+  },
+  async disconnect() {
+    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.disconnect)) as CloudSyncStatus
+  },
+  async setAutoSync(on) {
+    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.setAutoSync, on)) as CloudSyncStatus
+  },
+  async setLocalDir(dir) {
+    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.setLocalDir, dir)) as CloudSyncStatus
+  },
+  async pickLocalDir() {
+    const result: unknown = await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.pickLocalDir)
+    return typeof result === 'string' ? result : null
+  },
+  async openLocalDir() {
+    await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.openLocalDir)
+  },
+  async syncNow() {
+    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.syncNow)) as CloudSyncStatus
+  },
+  onChanged(handler) {
+    const listener = (_event: IpcRendererEvent, status: CloudSyncStatus) => handler(status)
+    ipcRenderer.on(CLOUD_SYNC_CHANNELS.changed, listener)
+    return () => ipcRenderer.removeListener(CLOUD_SYNC_CHANNELS.changed, listener)
+  },
+}
+contextBridge.exposeInMainWorld('aiOfficeCloudSync', cloudSyncApi)
 
 const tabsApi: TabsApi = {
   async list() {

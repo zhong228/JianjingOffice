@@ -25,6 +25,7 @@ import type {
   FileSearchRerank,
 } from '../../shared/home-api'
 import type { IntegrationsApi } from '../../shared/integrations-api'
+import type { CloudSyncApi, CloudSyncStatus } from '../../shared/cloud-sync-api'
 import { markText } from '../../shared/text-marks'
 import { useDismissablePopover, useEscapeToClose, isCommandKey } from '@jianjioffice/ui'
 import { visiblePageCount } from './counts'
@@ -46,6 +47,7 @@ declare global {
   interface Window {
     aiOffice: HomeApi
     aiOfficeIntegrations?: IntegrationsApi
+    aiOfficeCloudSync?: CloudSyncApi
     /** Optional: a build without the project bridge keeps the panel in memory. */
     projectApi?: ProjectApi
   }
@@ -1529,6 +1531,13 @@ export function Home() {
   // bumped when the Jev settings change so the current results are judged again (or the order dropped)
   const [rerankSettingsTick, setRerankSettingsTick] = useState(0)
   const [settingsRequest, setSettingsRequest] = useState<SettingsTarget | null>(null)
+  const [cloudStatus, setCloudStatus] = useState<CloudSyncStatus | null>(null)
+  useEffect(() => {
+    const api = window.aiOfficeCloudSync
+    if (!api) return
+    void api.getStatus().then(setCloudStatus).catch(() => {})
+    return api.onChanged(setCloudStatus)
+  }, [])
   useEffect(
     () =>
       window.aiOffice.onOpenSettings?.((target) =>
@@ -3551,6 +3560,39 @@ export function Home() {
             <span className="nav-label">{t('navAsk')}</span>
           </button>
         </nav>
+        <button
+          className="sidebar-cloud-card"
+          onClick={() => setSettingsRequest({ section: 'cloudSync' })}
+          title={t('setSecCloudSync')}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M4.7 12.6h6.6a2.9 2.9 0 0 0 .4-5.78A4.2 4.2 0 0 0 3.7 6.3a3.2 3.2 0 0 0 1 6.3Z"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="sidebar-cloud-text">
+            <strong>
+              {cloudStatus?.mode === 'webdav' || cloudStatus?.mode === 'guangya'
+                ? cloudStatus.label
+                : t('setSecCloudSync')}
+            </strong>
+            <small>
+              {cloudStatus?.mode === 'webdav' || cloudStatus?.mode === 'guangya'
+                ? cloudStatus.syncing
+                  ? '正在同步…'
+                  : '已连接 · 点击管理'
+                : '连接云盘，换电脑也能接着写'}
+            </small>
+          </span>
+          <span
+            className={`sidebar-cloud-dot${
+              cloudStatus?.mode === 'webdav' || cloudStatus?.mode === 'guangya' ? ' on' : ''
+            }`}
+          />
+        </button>
         <div className="sidebar-divider" />
         {renderFolderPanel()}
         <AccountEntry

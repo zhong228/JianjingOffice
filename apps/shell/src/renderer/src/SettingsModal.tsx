@@ -68,6 +68,7 @@ import { ProviderLogo } from './provider-logos'
 import { IntegrationsPane, skillUpdateDue } from './IntegrationsPane'
 import { VoiceSettingsSection } from './voice/shell-entry'
 import { FoundSkills } from './FoundSkills'
+import { CloudSyncPane } from './CloudSyncPane'
 import { useSlidingIndicator } from './settings-fx'
 import {
   MEASUREMENT_UNITS,
@@ -208,9 +209,10 @@ function CustomFontSizeInput({
 }
 
 export type SectionId =
-  'account' | 'aiModel' | 'aiMedia' | 'general' | 'integrations' | 'skills' | 'about'
+  'account' | 'cloudSync' | 'aiModel' | 'aiMedia' | 'general' | 'integrations' | 'skills' | 'about'
 
 const SECTIONS: readonly { id: SectionId; labelKey: StringKey }[] = [
+  { id: 'cloudSync', labelKey: 'setSecCloudSync' },
   { id: 'aiModel', labelKey: 'setSecAiModel' },
   { id: 'aiMedia', labelKey: 'setSecAiMedia' },
   { id: 'general', labelKey: 'setSecGeneral' },
@@ -220,6 +222,18 @@ const SECTIONS: readonly { id: SectionId; labelKey: StringKey }[] = [
 ]
 
 function SectionIcon({ id }: { id: SectionId }) {
+  if (id === 'cloudSync') {
+    return (
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M4.7 12.6h6.6a2.9 2.9 0 0 0 .4-5.78A4.2 4.2 0 0 0 3.7 6.3a3.2 3.2 0 0 0 1 6.3Z"
+          stroke="currentColor"
+          strokeWidth="1.3"
+          strokeLinejoin="round"
+        />
+      </svg>
+    )
+  }
   if (id === 'aiModel') {
     return (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -1904,7 +1918,7 @@ export function SettingsModal({
   target,
 }: SettingsModalProps) {
   const { lang, setLang, t } = useI18n()
-  const [section, setSection] = useState<SectionId>(target?.section ?? 'aiModel')
+  const [section, setSection] = useState<SectionId>(target?.section ?? 'cloudSync')
   const navRef = useRef<HTMLElement | null>(null)
   const navPill = useSlidingIndicator(navRef, '.set-nav-item.active', section)
   useEffect(() => {
@@ -2163,6 +2177,7 @@ export function SettingsModal({
             data-section={section}
             key={section}
           >
+            {section === 'cloudSync' && <CloudSyncPane />}
             {section === 'aiModel' && <AiModelPane t={t} />}
             {section === 'aiMedia' && (
               <AiMediaPane

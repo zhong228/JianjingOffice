@@ -7,6 +7,7 @@
 // text, zh-UI matchers), as are the AI prompt guides (runtime resources that
 // legitimately show CJK examples), translated READMEs under an i18n directory,
 // and the language-switcher line that names those translations.
+// The root READMEs and HTML UI markup are product copy, not code comments.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -24,14 +25,20 @@ const violations = []
 for (const file of git.stdout.trim().split('\n')) {
   const isCode = /\.(ts|tsx|mjs|cjs|js|rs)$/.test(file)
   const isHashCode = /\.(py|sh)$/.test(file)
-  const isDoc =
-    /\.(md|html?)$/.test(file) && !file.includes('/ai/prompts/') && !file.includes('/i18n/')
-  if (!isCode && !isHashCode && !isDoc) continue
+  const isMd =
+    /\.md$/.test(file) &&
+    !/^README(\.en)?\.md$/.test(file) &&
+    !file.includes('/ai/prompts/') &&
+    !file.includes('/i18n/')
+  const isHtml = /\.html?$/.test(file)
+  if (!isCode && !isHashCode && !isMd && !isHtml) continue
   const lines = readFileSync(join(root, file), 'utf8').split('\n')
   lines.forEach((line, index) => {
-    const text = isDoc
+    const text = isMd
       ? line
-      : isHashCode
+      : isHtml
+        ? line.match(/<!--(.*?)-->/)?.[1]
+        : isHashCode
         ? line.match(/(?:^|[^'"])#(.*)$/)?.[1]
         : (line.match(/(?:^|[^:'"])\/\/(.*)$/) ??
             line.match(/^\s*\*(.*)$/) ??

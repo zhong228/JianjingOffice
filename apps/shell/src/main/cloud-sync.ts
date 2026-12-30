@@ -1,0 +1,632 @@
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+
+import { basename, join } from 'node:path'
+import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell, webContents } from 'electron'
+import {
+  configuredDefaultSaveDir,
+  DEFAULT_SAVE_DIR_KEY,
+  mkdirDirs,
+} from '@jianjioffice/electron-utils/default-save-dir'
+import { writeAppSetting } from './app-settings'
+import { CloudSyncError, WebDavClient, type CloudRemote } from './webdav-client'
+import { GuangyaCloudClient, GUANGYA_WEB_URL, type GuangyaSmsSession, type GuangyaTokens } from './guangya-client'
+import {
+  CLOUD_FOLDER_NAME,
+  CLOUD_SYNC_CHANNELS,
+  CLOUD_SYNC_PRESETS,
+  type CloudConnectPreset,
+  type CloudSyncConnectInput,
+  type CloudSyncStatus,
+} from '../shared/cloud-sync-api'
+
+/**
+ * JianjiOffice cloud sync engine
+ *
+ * Design goals (beginner-friendly):
+ * - Default local sync folder works out of the box: documents live in <Documents>/JianjiOffice with no account needed
+ * - Once a provider is bound, create the JianjiOffice folder automatically and handle upload, timestamp comparison and restore of locally deleted files
+ * - Encrypt the secret with OS safeStorage on this device; only one provider is bound at a time
+ */
+
+const SYNC_EXTENSIONS = new Set([
+  '.docx',
+  '.xlsx',
+  '.pptx',
+  '.pdf',
+  '.md',
+  '.html',
+  '.htm',
+  '.txt',
+  '.csv',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+])
+
+const AUTO_SYNC_INTERVAL_MS = 60_000
+const SYNC_DEBOUNCE_MS = 1_200
+const MTIME_TOLERANCE_MS = 1_500
+
+interface StoredConfig {
+  mode: 'local' | 'webdav' | 'guangya'
+  preset: CloudConnectPreset
+  baseUrl: string
+  username: string
+  /** Encrypted secret (base64); empty when OS encryption is unavailable */
+  secretEnc: string
+  phone: string
+  accessTokenEnc: string
+  refreshTokenEnc: string
+  deviceId: string
+  localDir: string
+  autoSync: boolean
+  lastSyncAt: number
+  syncedFiles: number
+  lastLocalNames: string[]
+  lastSynced: Record<string, { localMtimeMs: number; remoteMtimeMs: number; sizeBytes: number }>
+}
+
+interface LocalFileInfo {
+  name: string
+  path: string
+  mtimeMs: number
+  sizeBytes: number
+}
+
+function defaultConfig(): StoredConfig {
+  return {
+    mode: 'local',
+    preset: 'guangya',
+    baseUrl: '',
+    username: '',
+    secretEnc: '',
+    phone: '',
+    accessTokenEnc: '',
+    refreshTokenEnc: '',
+    deviceId: '',
+    localDir: '',
+    autoSync: true,
+    lastSyncAt: 0,
+    syncedFiles: 0,
+    lastLocalNames: [],
+    lastSynced: {},
+  }
+}
+
+function configFile(): string {
+  return join(app.getPath('userData'), 'cloud-sync.json')
+}
+
+function readConfig(): StoredConfig {
+  try {
+    const raw = JSON.parse(readFileSync(configFile(), 'utf8')) as Partial<StoredConfig>
+    return { ...defaultConfig(), ...raw }
+  } catch {
+    return defaultConfig()
+  }
+}
+
+function saveConfig(config: StoredConfig): void {
+  try {
+    mkdirDirs(app.getPath('userData'))
+    writeFileSync(configFile(), JSON.stringify(config, null, 2), 'utf8')
+  } catch (err) {
+    console.warn('[cloud-sync] 保存配置失败', err)
+  }
+}
+
+function encryptSecret(secret: string): string {
+  if (!safeStorage.isEncryptionAvailable()) return ''
+  return safeStorage.encryptString(secret).toString('base64')
+}
+
+function decryptSecret(enc: string): string {
+  if (!enc || !safeStorage.isEncryptionAvailable()) return ''
+  try {
+    return safeStorage.decryptString(Buffer.from(enc, 'base64'))
+  } catch {
+    return ''
+  }
+}
+
+function isSyncableFile(name: string): boolean {
+  return !name.startsWith('.') && SYNC_EXTENSIONS.has(name.slice(name.lastIndexOf('.')).toLowerCase())
+}
+
+function scanLocalFiles(dir: string): LocalFileInfo[] {
+  if (!existsSync(dir)) return []
+  const result: LocalFileInfo[] = []
+  for (const name of readdirSync(dir)) {
+    if (!isSyncableFile(name)) continue
+    const path = join(dir, name)
+    try {
+      const st = statSync(path)
+      if (!st.isFile()) continue
+      result.push({ name, path, mtimeMs: st.mtimeMs, sizeBytes: st.size })
+    } catch {
+      // File is being written or vanished; skip this pass
+    }
+  }
+  return result
+}
+
+export class CloudSyncService {
+  private config: StoredConfig
+  private syncing = false
+  private timer: ReturnType<typeof setInterval> | null = null
+  private debounceTimer: ReturnType<typeof setTimeout> | null = null
+  private lastError: string | undefined
+  private quotaAvailableBytes: number | undefined
+  /** Recent open order; earlier names upload first */
+  private openOrder: string[] = []
+  /** File names awaiting restore from the cloud after local deletion */
+  private pendingPullNames: string[] = []
+  /** Fallback credentials when OS safeStorage is unavailable */
+  private sessionSecret = ''
+  private sessionTokens: GuangyaTokens | null = null
+  private smsSession: { phone: string; session: GuangyaSmsSession; createdAt: number } | null = null
+  private webWindow: BrowserWindow | null = null
+
+  constructor() {
+    this.config = readConfig()
+  }
+
+  private get localDir(): string {
+    return this.config.localDir || configuredDefaultSaveDir(app)
+  }
+
+  private ensureLocalDir(): string {
+    const dir = this.localDir
+    try {
+      mkdirDirs(dir)
+    } catch {
+      // Keep the path when the directory is unavailable; status reports the issue
+    }
+    return dir
+  }
+
+  private client(): CloudRemote | null {
+    if (this.config.mode === 'guangya') {
+      const accessToken = decryptSecret(this.config.accessTokenEnc) || this.sessionTokens?.accessToken || ''
+      if (!accessToken) return null
+      return new GuangyaCloudClient({
+        accessToken,
+        refreshToken: decryptSecret(this.config.refreshTokenEnc) || this.sessionTokens?.refreshToken || '',
+        deviceId: this.config.deviceId || this.sessionTokens?.deviceId || '',
+        phone: this.config.phone || this.sessionTokens?.phone || '',
+      })
+    }
+    if (this.config.mode === 'webdav' && this.config.baseUrl) {
+      const secret = decryptSecret(this.config.secretEnc) || this.sessionSecret
+      if (!secret) return null
+      return new WebDavClient(this.config.baseUrl, this.config.username, secret)
+    }
+    return null
+  }
+
+  status(): CloudSyncStatus {
+    const isCloud = this.config.mode !== 'local' && !!this.client()
+    const presetMeta = CLOUD_SYNC_PRESETS.find((p) => p.id === this.config.preset)
+    const label = isCloud ? (presetMeta?.label ?? '我的云盘') : '同步文件夹'
+    const localDir = this.ensureLocalDir()
+    const account = this.config.mode === 'guangya'
+      ? maskPhone(this.config.phone || this.sessionTokens?.phone || '')
+      : this.config.username
+    return {
+      mode: isCloud ? this.config.mode : 'local',
+      preset: isCloud ? this.config.preset : 'localFolder',
+      label,
+      account: isCloud ? (account || '已登录') : basename(localDir),
+      localDir,
+      remoteDir: isCloud ? `/${CLOUD_FOLDER_NAME}` : localDir,
+      connected: true,
+      syncing: this.syncing,
+      lastSyncAt: this.config.lastSyncAt,
+      syncedFiles: this.config.syncedFiles,
+      ...(isCloud && this.quotaAvailableBytes !== undefined
+        ? { quotaAvailableBytes: this.quotaAvailableBytes }
+        : {}),
+      ...(this.lastError ? { error: this.lastError } : {}),
+      autoSync: this.config.autoSync,
+    }
+  }
+
+  private broadcast(): void {
+    const status = this.status()
+    for (const contents of webContents.getAllWebContents()) {
+      if (!contents.isDestroyed()) contents.send(CLOUD_SYNC_CHANNELS.changed, status)
+    }
+  }
+
+  /** Start the periodic sync timer (every 60 seconds when auto sync is on) */
+  start(): void {
+    this.ensureLocalDir()
+    if (this.timer) clearInterval(this.timer)
+    this.timer = setInterval(() => {
+      if (this.config.autoSync && this.config.mode !== 'local') void this.syncOnce()
+    }, AUTO_SYNC_INTERVAL_MS)
+    this.timer.unref?.()
+    if (this.config.mode !== 'local' && this.config.autoSync) void this.syncOnce()
+  }
+
+  stop(): void {
+    if (this.timer) clearInterval(this.timer)
+    if (this.debounceTimer) clearTimeout(this.debounceTimer)
+    this.timer = null
+    this.debounceTimer = null
+  }
+
+  /** Debounce sync requests so opening several files in a row does not spam the provider */
+  scheduleSync(): void {
+    if (!this.config.autoSync || this.config.mode === 'local') return
+    if (this.debounceTimer) clearTimeout(this.debounceTimer)
+    this.debounceTimer = setTimeout(() => {
+      this.debounceTimer = null
+      void this.syncOnce()
+    }, SYNC_DEBOUNCE_MS)
+  }
+
+  /** Called when a document opens: records open order and prioritizes those files on upload */
+  notifyDocumentOpened(path: string): void {
+    const dir = this.localDir
+    if (!path.startsWith(dir + '\\') && !path.startsWith(dir + '/')) return
+    const name = basename(path)
+    if (!isSyncableFile(name)) return
+    this.openOrder = [name, ...this.openOrder.filter((n) => n !== name)].slice(0, 40)
+    this.scheduleSync()
+  }
+
+  /** Called after a local delete: the next sync restores the same file from the cloud */
+  notifyDocumentDeleted(path: string): void {
+    const dir = this.localDir
+    if (!path.startsWith(dir + '\\') && !path.startsWith(dir + '/')) return
+    const name = basename(path)
+    if (!isSyncableFile(name)) return
+    this.pendingPullNames = [...new Set([...this.pendingPullNames, name])]
+    this.scheduleSync()
+  }
+
+  async connect(input: CloudSyncConnectInput): Promise<CloudSyncStatus> {
+    const preset: CloudConnectPreset =
+      input.preset === 'jianguoyun' || input.preset === 'custom' ? input.preset : 'guangya'
+    const baseUrl = normalizeUrlOrThrow(input.baseUrl)
+    const username = (input.username ?? '').trim()
+    const secret = (input.secret ?? '').trim()
+    if (!username) throw new CloudSyncError('请填写云盘账号')
+    if (!secret) throw new CloudSyncError('请填写云盘密钥（不是登录密码）')
+
+    const client = new WebDavClient(baseUrl, username, secret)
+    const probe = await client.probe()
+    await client.ensureDir([CLOUD_FOLDER_NAME])
+    this.quotaAvailableBytes = probe.quotaAvailableBytes
+
+    const secretEnc = encryptSecret(secret)
+    this.sessionSecret = secretEnc ? '' : secret
+    this.sessionTokens = null
+    this.config = {
+      ...this.config,
+      mode: 'webdav',
+      preset,
+      baseUrl,
+      username,
+      secretEnc,
+      phone: '',
+      accessTokenEnc: '',
+      refreshTokenEnc: '',
+      deviceId: '',
+      autoSync: input.autoSync !== false,
+      lastSyncAt: 0,
+      syncedFiles: 0,
+      lastLocalNames: [],
+      lastSynced: {},
+    }
+    if (secretEnc) {
+      saveConfig(this.config)
+    } else {
+      console.warn('[cloud-sync] 系统安全存储不可用，密钥仅保存在本次会话')
+    }
+    this.lastError = undefined
+    this.broadcast()
+    await this.syncOnce()
+    return this.status()
+  }
+
+  async sendSmsCode(phone: string): Promise<void> {
+    const session = await GuangyaCloudClient.sendSmsCode(phone)
+    this.smsSession = { phone: (phone ?? '').trim(), session, createdAt: Date.now() }
+  }
+
+  async verifySmsCode(phone: string, code: string): Promise<CloudSyncStatus> {
+    const pending = this.smsSession
+    if (!pending || pending.phone !== (phone ?? '').trim() || Date.now() - pending.createdAt > 10 * 60_000) {
+      throw new CloudSyncError('验证码已过期，请重新获取验证码')
+    }
+    const tokens = await GuangyaCloudClient.loginWithSms(phone, pending.session, code)
+    const client = new GuangyaCloudClient(tokens)
+    await client.probe()
+    await client.ensureDir([CLOUD_FOLDER_NAME])
+    this.smsSession = null
+    const accessTokenEnc = encryptSecret(tokens.accessToken)
+    const refreshTokenEnc = encryptSecret(tokens.refreshToken)
+    this.sessionTokens = accessTokenEnc ? null : tokens
+    this.sessionSecret = ''
+    this.config = {
+      ...this.config,
+      mode: 'guangya',
+      preset: 'guangya',
+      baseUrl: '',
+      username: '',
+      secretEnc: '',
+      phone: tokens.phone,
+      accessTokenEnc,
+      refreshTokenEnc,
+      deviceId: tokens.deviceId,
+      autoSync: true,
+      lastSyncAt: 0,
+      syncedFiles: 0,
+      lastLocalNames: [],
+      lastSynced: {},
+    }
+    if (accessTokenEnc) saveConfig(this.config)
+    this.lastError = undefined
+    this.broadcast()
+    await this.syncOnce()
+    return this.status()
+  }
+
+  async openWebPage(): Promise<void> {
+    if (this.webWindow && !this.webWindow.isDestroyed()) {
+      this.webWindow.focus()
+      return
+    }
+    const win = new BrowserWindow({
+      width: 1120,
+      height: 760,
+      minWidth: 760,
+      minHeight: 520,
+      title: '光鸭云盘网页版',
+      autoHideMenuBar: true,
+      webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
+    })
+    this.webWindow = win
+    win.on('closed', () => {
+      this.webWindow = null
+    })
+    await win.loadURL(GUANGYA_WEB_URL)
+  }
+
+  async disconnect(): Promise<CloudSyncStatus> {
+    this.config = {
+      ...this.config,
+      mode: 'local',
+      secretEnc: '',
+      baseUrl: '',
+      username: '',
+      phone: '',
+      accessTokenEnc: '',
+      refreshTokenEnc: '',
+      deviceId: '',
+      lastSyncAt: 0,
+      syncedFiles: 0,
+      lastLocalNames: [],
+      lastSynced: {},
+    }
+    this.quotaAvailableBytes = undefined
+    this.lastError = undefined
+    this.sessionSecret = ''
+    this.sessionTokens = null
+    this.smsSession = null
+    saveConfig(this.config)
+    this.broadcast()
+    return this.status()
+  }
+
+  async setAutoSync(on: boolean): Promise<CloudSyncStatus> {
+    this.config.autoSync = on
+    saveConfig(this.config)
+    if (on) this.scheduleSync()
+    this.broadcast()
+    return this.status()
+  }
+
+  async setLocalDir(dir: string): Promise<CloudSyncStatus> {
+    if (!dir || !isAbsolutePath(dir)) throw new CloudSyncError('请选择有效的文件夹')
+    mkdirDirs(dir)
+    writeAppSetting(join(app.getPath('userData'), 'app-settings.json'), DEFAULT_SAVE_DIR_KEY, dir)
+    this.config.localDir = dir
+    this.config.lastLocalNames = []
+    this.config.lastSynced = {}
+    saveConfig(this.config)
+    this.broadcast()
+    return this.status()
+  }
+
+  async pickLocalDir(): Promise<string | null> {
+    const result = await dialog.showOpenDialog({
+      title: '选择简极Office的同步文件夹',
+      properties: ['openDirectory', 'createDirectory'],
+      defaultPath: this.localDir,
+    })
+    return result.canceled ? null : (result.filePaths[0] ?? null)
+  }
+
+  async openLocalDir(): Promise<void> {
+    await shell.openPath(this.ensureLocalDir())
+  }
+
+  async syncNow(): Promise<CloudSyncStatus> {
+    await this.syncOnce()
+    return this.status()
+  }
+
+  /** One sync pass: restore deleted files, upload in open order, then reconcile by timestamp */
+  async syncOnce(): Promise<void> {
+    const client = this.client()
+    if (!client || this.syncing) return
+    this.syncing = true
+    this.broadcast()
+    try {
+      this.ensureLocalDir()
+      await client.ensureDir([CLOUD_FOLDER_NAME])
+      const probe = await client.probe().catch(() => undefined)
+      if (probe?.quotaAvailableBytes !== undefined) {
+        this.quotaAvailableBytes = probe.quotaAvailableBytes
+      }
+      const remoteItems = await client.list([CLOUD_FOLDER_NAME])
+      const remoteFiles = new Map(
+        remoteItems.filter((item) => !item.isDir).map((item) => [item.name, item]),
+      )
+      const localFiles = scanLocalFiles(this.localDir)
+      const localMap = new Map(localFiles.map((f) => [f.name, f]))
+      const replaceExisting = this.config.mode === 'guangya'
+      let count = 0
+
+      // 1) Restore locally deleted files from the pending list and the previous local snapshot
+      const pullCandidates = new Set([...this.pendingPullNames, ...this.config.lastLocalNames])
+      for (const name of pullCandidates) {
+        if (localMap.has(name)) continue
+        const remote = remoteFiles.get(name)
+        if (!remote) continue
+        await client.getFile([CLOUD_FOLDER_NAME, name], join(this.localDir, name))
+        count++
+      }
+      this.pendingPullNames = []
+
+      // 2) Upload in open order first, then remaining files newest first
+      const ordered = [...localFiles.values()].sort((a, b) => {
+        const ai = this.openOrder.indexOf(a.name)
+        const bi = this.openOrder.indexOf(b.name)
+        if (ai !== -1 || bi !== -1) {
+          if (ai === -1) return 1
+          if (bi === -1) return -1
+          return ai - bi
+        }
+        return b.mtimeMs - a.mtimeMs
+      })
+
+      const nextSynced: typeof this.config.lastSynced = {}
+      for (const local of ordered) {
+        const remote = remoteFiles.get(local.name)
+        const prev = this.config.lastSynced[local.name]
+        if (!remote) {
+          await client.putFile([CLOUD_FOLDER_NAME, local.name], local.path, replaceExisting)
+          count++
+          continue
+        }
+        const localChanged =
+          !prev ||
+          Math.abs(local.mtimeMs - prev.localMtimeMs) > MTIME_TOLERANCE_MS ||
+          local.sizeBytes !== prev.sizeBytes
+        const remoteChanged =
+          !prev ||
+          Math.abs(remote.mtimeMs - prev.remoteMtimeMs) > MTIME_TOLERANCE_MS ||
+          remote.sizeBytes !== prev.sizeBytes
+        if (!localChanged && !remoteChanged) {
+          nextSynced[local.name] = prev
+          continue
+        }
+        if (localChanged && !remoteChanged) {
+          await client.putFile([CLOUD_FOLDER_NAME, local.name], local.path, replaceExisting)
+          count++
+        } else if (remoteChanged && !localChanged) {
+          await client.getFile([CLOUD_FOLDER_NAME, local.name], local.path)
+          count++
+        } else if (local.mtimeMs >= remote.mtimeMs) {
+          await client.putFile([CLOUD_FOLDER_NAME, local.name], local.path, replaceExisting)
+          count++
+        } else {
+          await client.getFile([CLOUD_FOLDER_NAME, local.name], local.path)
+          count++
+        }
+      }
+
+      // Refresh remote timestamps so server clock skew does not cause repeated overwrites
+      const refreshed = new Map(
+        (await client.list([CLOUD_FOLDER_NAME]))
+          .filter((item) => !item.isDir)
+          .map((item) => [item.name, item]),
+      )
+      for (const local of localFiles) {
+        const remote = refreshed.get(local.name)
+        if (remote) {
+          nextSynced[local.name] = {
+            localMtimeMs: local.mtimeMs,
+            remoteMtimeMs: remote.mtimeMs,
+            sizeBytes: local.sizeBytes,
+          }
+        }
+      }
+      this.config.lastSynced = nextSynced
+      this.config.lastLocalNames = localFiles.map((f) => f.name)
+      this.config.lastSyncAt = Date.now()
+      this.config.syncedFiles = count
+      this.lastError = undefined
+      saveConfig(this.config)
+    } catch (err) {
+      this.lastError = err instanceof CloudSyncError ? err.message : '同步失败，请稍后重试'
+      console.warn('[cloud-sync]', this.lastError, err)
+    } finally {
+      this.syncing = false
+      this.broadcast()
+    }
+  }
+}
+
+function normalizeUrlOrThrow(raw: string): string {
+  const value = (raw ?? '').trim()
+  if (!value) throw new CloudSyncError('请先粘贴云盘地址')
+  const withScheme = /^https?:\/\//i.test(value) ? value : `https://${value}`
+  try {
+    const url = new URL(withScheme)
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') throw new Error()
+    return url.toString()
+  } catch {
+    throw new CloudSyncError('云盘地址格式不对，请重新复制')
+  }
+}
+
+function isAbsolutePath(p: string): boolean {
+  return p.startsWith('/') || /^[a-zA-Z]:[\\/]/.test(p) || p.startsWith('\\\\')
+}
+
+function maskPhone(phone: string): string {
+  const digits = phone.replace(/\D/g, '')
+  if (digits.length >= 11) return `${digits.slice(0, 3)}****${digits.slice(-4)}`
+  return phone
+}
+
+let service: CloudSyncService | null = null
+
+/** Install cloud sync IPC handlers and the timer at main-process startup */
+export function installCloudSync(): CloudSyncService {
+  if (service) return service
+  service = new CloudSyncService()
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.getStatus, () => service?.status())
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.connect, (_event, input: unknown) =>
+    service?.connect(input as CloudSyncConnectInput),
+  )
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.sendSmsCode, (_event, phone: unknown) =>
+    service?.sendSmsCode(typeof phone === 'string' ? phone : ''),
+  )
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.verifySmsCode, (_event, phone: unknown, code: unknown) =>
+    service?.verifySmsCode(typeof phone === 'string' ? phone : '', typeof code === 'string' ? code : ''),
+  )
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.openWebPage, () => service?.openWebPage())
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.disconnect, () => service?.disconnect())
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.setAutoSync, (_event, on: unknown) =>
+    service?.setAutoSync(on === true),
+  )
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.setLocalDir, (_event, dir: unknown) =>
+    service?.setLocalDir(typeof dir === 'string' ? dir : ''),
+  )
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.pickLocalDir, () => service?.pickLocalDir())
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.openLocalDir, () => service?.openLocalDir())
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.syncNow, () => service?.syncNow())
+  service.start()
+  return service
+}
+
+export function cloudSyncService(): CloudSyncService | null {
+  return service
+}

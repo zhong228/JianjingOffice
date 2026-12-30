@@ -3394,3 +3394,59 @@ button.kb-ask-card-name:hover {
   gap: 8px;
   padding: 4px 10px 10px 12px;
 }
+
+/* ── 侧边栏云同步入口（一眼看懂是否已连上） ── */
+.sidebar-cloud-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin: 10px 0 6px;
+  padding: 9px 11px;
+  border: 1px solid var(--jj-card-border);
+  border-radius: 10px;
+  background: var(--jj-blue-soft);
+  color: var(--jj-blue);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.sidebar-cloud-card:hover {
+  background: var(--bg-hover);
+}
+
+.sidebar-cloud-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+  flex: 1;
+}
+
+.sidebar-cloud-text strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sidebar-cloud-text small {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-cloud-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--jj-blue);
+}
+
+.sidebar-cloud-dot.on {
+  background: var(--status-success, var(--jj-blue));
+}
