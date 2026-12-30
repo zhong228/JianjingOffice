@@ -12,7 +12,9 @@ import { tabStripHeight } from '../shared/tab-drag-geometry'
 
 export function tabStripOverlay(dark: boolean, uiScale = 1): TitleBarOverlay {
   const height = tabStripHeight(uiScale)
+  // Keep these in sync with --tabstrip-bg / --tabstrip-text in renderer/src/tabbar.css
+  // so the native caption buttons read as part of the same continuous bar.
   return dark
-    ? { color: '#2a2a2a', symbolColor: '#e4e4e4', height }
-    : { color: '#ebebeb', symbolColor: '#454746', height }
+    ? { color: '#1b1d22', symbolColor: '#a8adb6', height }
+    : { color: '#f2f4f8', symbolColor: '#5d636d', height }
 }

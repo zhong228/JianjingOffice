@@ -1,5 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="160" viewBox="0 0 620 160" fill="none">
-  <g transform="translate(8, 8) scale(0.28125)">
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="120" viewBox="0 0 620 120" fill="none">
   <defs>
     <linearGradient id="jjInk" gradientUnits="userSpaceOnUse" x1="130" y1="100" x2="380" y2="420">
       <stop offset="0%" stop-color="#2563EB"/><stop offset="52%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#8B5CF6"/>
@@ -12,26 +11,26 @@
       <rect width="512" height="512" rx="112"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#jjClip)">
-    <rect width="512" height="512" rx="112" fill="#FFFFFF"/>
-    <circle cx="256" cy="244" r="230" fill="url(#jjHalo)"/>
-    <g transform="rotate(-2 256 256)">
-      <text x="262" y="266" text-anchor="middle" dominant-baseline="central"
-            font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
-            fill="#C7D2FE" opacity="0.55">简</text>
-      <text x="256" y="256" text-anchor="middle" dominant-baseline="central"
-            font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
-            fill="url(#jjInk)">简</text>
-      <text x="256" y="256" text-anchor="middle" dominant-baseline="central"
-            font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
-            fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.35">简</text>
+  <g transform="translate(4, 4) scale(0.21875)">
+    <g clip-path="url(#jjClip)">
+      <rect width="512" height="512" rx="112" fill="#FFFFFF"/>
+      <circle cx="256" cy="244" r="230" fill="url(#jjHalo)"/>
+      <g transform="rotate(-2 256 256)">
+        <text x="262" y="266" text-anchor="middle" dominant-baseline="central"
+              font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
+              fill="#C7D2FE" opacity="0.55">简</text>
+        <text x="256" y="256" text-anchor="middle" dominant-baseline="central"
+              font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
+              fill="url(#jjInk)">简</text>
+        <text x="256" y="256" text-anchor="middle" dominant-baseline="central"
+              font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
+              fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.35">简</text>
+      </g>
     </g>
+    <rect x="1.5" y="1.5" width="509" height="509" rx="110.5"
+          fill="none" stroke="#E6E9F0" stroke-width="3"/>
   </g>
-  <rect x="1.5" y="1.5" width="509" height="509" rx="110.5"
-        fill="none" stroke="#E6E9F0" stroke-width="3"/>
-</g>
-  <text x="166" y="88" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"
-        font-size="60" font-weight="800" fill="#0F172A">简极Office</text>
-  <text x="168" y="126" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif"
-        font-size="19" font-weight="600" fill="#64748B" letter-spacing="3">极简 · 高效 · 本地优先</text>
+  <text x="148" y="60" text-anchor="start" dominant-baseline="central"
+        font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"
+        font-size="66" font-weight="700" fill="#0F172A" letter-spacing="-1">简极Office</text>
 </svg>

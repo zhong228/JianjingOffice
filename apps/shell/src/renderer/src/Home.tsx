@@ -2304,7 +2304,7 @@ export function Home() {
         {NEW_ITEMS.map((item) => (
           <button key={item.ext} className="quick-card" onClick={() => void item.action()}>
             <span className="quick-badge" data-ext={item.ext}>
-              <FileBadge ext={item.ext} size={34} />
+              <FileBadge ext={item.ext} size={22} />
             </span>
             <span className="quick-text">
               <span className="quick-title-row">

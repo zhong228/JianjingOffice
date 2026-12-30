@@ -567,18 +567,17 @@ body.overlay-title-bar .tab-bar-drag-spacer {
 
 .tab-item {
   height: 30px;
-  border-radius: 9px;
+  border-radius: 8px;
+  font-weight: 500;
 }
 
 .tab-item.active {
-  font-weight: 600;
-  box-shadow:
-    var(--tab-active-ring),
-    inset 0 2px 0 #0a6cff;
+  font-weight: 500;
+  box-shadow: var(--tab-active-ring);
 }
 
 .tab-item.tab-home.active .tab-icon {
-  color: #0a6cff;
+  color: var(--tabstrip-text-active);
 }
 
 .tab-app-menu-btn,
@@ -591,6 +590,12 @@ body.overlay-title-bar .tab-bar-drag-spacer {
 
 .tab-app-menu-btn:hover,
 .tab-new-btn:hover {
-  background: rgba(10, 108, 255, 0.1);
-  color: #0a6cff;
+  background: var(--tab-tint-hover);
+  color: var(--tabstrip-text-active);
+}
+
+/* No vertical divider before the tab-overview button: the whole top bar reads
+   as one continuous surface with the native caption buttons. */
+.tab-overflow-btn::before {
+  display: none;
 }
