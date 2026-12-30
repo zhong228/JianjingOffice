@@ -68,17 +68,22 @@ interface CommonBody extends ApiBody {
     taskId?: string
     fileId?: string
     status?: number
+    provider?: number
+    region?: string
     objectPath?: string
     bucketName?: string
     endPoint?: string
     fullEndPoint?: string
+    accessKeyID?: string
     accessKeyId?: string
     secretAccessKey?: string
     sessionToken?: string
     creds?: {
+      accessKeyID?: string
       accessKeyId?: string
       secretAccessKey?: string
       sessionToken?: string
+      expiration?: string
     }
   }
 }
@@ -572,33 +577,65 @@ export class GuangyaCloudClient {
   }
 
   private async getUploadToken(parentId: string, name: string, size: number): Promise<{ token: UploadToken; instant: boolean }> {
-    const data = await this.apiRequest<CommonBody>('/nd.bizuserres.s/v1/get_res_center_token', {
-      capacity: 2,
-      name,
-      parentId,
-      res: { fileSize: size },
-    })
-    const d = data.data
-    if (!d?.taskId) throw new CloudSyncError(friendlyApiError(data, 400))
-    if (data.code === 156) return { instant: true, token: {} as UploadToken }
-    const accessKeyId = d.accessKeyId || d.creds?.accessKeyId || ''
-    const secretAccessKey = d.secretAccessKey || d.creds?.secretAccessKey || ''
-    const sessionToken = d.sessionToken || d.creds?.sessionToken || ''
-    if (!d.objectPath || !d.bucketName || !accessKeyId || !secretAccessKey || !sessionToken) {
-      throw new CloudSyncError('光鸭上传凭证不完整，请打开光鸭网页版确认后重试')
+    // The web client uses /userres/v2/get_res_center_token with creds.accessKeyID
+    // (capital ID); capacity 2 selects Aliyun OSS, the backend this client signs for.
+    const body = { capacity: 2, name, parentId, res: { fileSize: size } }
+    let lastError: CloudSyncError | undefined
+    for (const path of [
+      '/userres/v2/get_res_center_token',
+      '/userres/v1/get_res_center_token',
+      '/nd.bizuserres.s/v1/get_res_center_token',
+    ]) {
+      let data: CommonBody
+      try {
+        data = await this.apiRequest<CommonBody>(path, body)
+      } catch (err) {
+        if (err instanceof CloudSyncError) lastError = err
+        continue
+      }
+      const d = data.data
+      if (!d?.taskId) {
+        if (data.code && data.code !== 156) {
+          lastError = new CloudSyncError(friendlyApiError(data, 400))
+        }
+        continue
+      }
+      if (data.code === 156) {
+        return {
+          instant: true,
+          token: {
+            taskId: d.taskId,
+            objectPath: '',
+            bucketName: '',
+            endPoint: '',
+            accessKeyId: '',
+            secretAccessKey: '',
+            sessionToken: '',
+          },
+        }
+      }
+      const creds = d.creds ?? {}
+      const accessKeyId =
+        d.accessKeyID || d.accessKeyId || creds.accessKeyID || creds.accessKeyId || ''
+      const secretAccessKey = d.secretAccessKey || creds.secretAccessKey || ''
+      const sessionToken = d.sessionToken || creds.sessionToken || ''
+      if (d.objectPath && d.bucketName && accessKeyId && secretAccessKey && sessionToken) {
+        return {
+          instant: false,
+          token: {
+            taskId: d.taskId,
+            objectPath: d.objectPath.replace(/^\/+/, ''),
+            bucketName: d.bucketName,
+            endPoint: ossOrigin(d.endPoint ?? '', d.fullEndPoint ?? '', d.bucketName),
+            accessKeyId,
+            secretAccessKey,
+            sessionToken,
+          },
+        }
+      }
+      lastError = new CloudSyncError('光鸭上传凭证不完整，请打开光鸭网页版确认后重试')
     }
-    return {
-      instant: false,
-      token: {
-        taskId: d.taskId,
-        objectPath: d.objectPath,
-        bucketName: d.bucketName,
-        endPoint: ossOrigin(d.endPoint ?? '', d.fullEndPoint ?? '', d.bucketName),
-        accessKeyId,
-        secretAccessKey,
-        sessionToken,
-      },
-    }
+    throw lastError ?? new CloudSyncError('获取光鸭上传凭证失败，请稍后重试')
   }
 
   private async uploadToOss(token: UploadToken, buffer: Buffer): Promise<void> {
