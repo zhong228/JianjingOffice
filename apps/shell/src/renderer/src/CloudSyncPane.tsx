@@ -329,7 +329,7 @@ export function CloudSyncPane() {
               <span className="cs-badge">免装客户端 · 免费 2TB</span>
             </div>
             <div className="cs-intro-desc">
-              不用下载光鸭客户端，也不用填任何密钥。输入手机号收个验证码，简极Office 就会自动建好「简极Office」文件夹并同步文档。
+              不用下载光鸭客户端，也不用填任何密钥。输入手机号收个验证码，简极Office 就会自动建好「简极Office」文件夹并同步文档；若短信验证被拦截，也可点下方「网页版登录一次」，登录后会自动连上同步。
             </div>
             <div className="cs-form">
               <label className="cs-label">
@@ -380,10 +380,10 @@ export function CloudSyncPane() {
                   disabled={busy}
                   onClick={() => void openWeb()}
                 >
-                  打开光鸭网页版
+                  网页版登录一次
                 </button>
               </div>
-              <div className="cs-hint">登录信息只加密保存在本机，不会上传到第三方服务器</div>
+              <div className="cs-hint">登录信息只加密保存在本机；在网页版登录成功后会自动连上同步，不用再填验证码</div>
             </div>
           </div>
 

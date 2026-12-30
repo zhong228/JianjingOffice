@@ -24,6 +24,7 @@ export interface GuangyaTokens {
 export interface GuangyaSmsSession {
   verificationId: string
   captchaToken: string
+  deviceId: string
 }
 
 interface AccountErrorBody {
@@ -105,22 +106,32 @@ function normalizePhoneE164(phone: string): string {
   return trimmed
 }
 
-function captchaUsername(phone: string): string {
-  const digits = (phone ?? '').replace(/\D/g, '')
-  return digits.startsWith('86') && digits.length > 11 ? digits.slice(2) : digits
+function captchaMeta(e164: string): Record<string, string> {
+  return {
+    username: e164,
+    phone_number: e164,
+    VERIFICATION_PHONE: e164,
+  }
+}
+
+function isCaptchaError(body: AccountErrorBody): boolean {
+  const raw = `${body.error_description ?? ''} ${body.error ?? ''}`.toLowerCase()
+  return raw.includes('captcha') || raw.includes('shield')
 }
 
 function friendlyAccountError(body: AccountErrorBody, status: number): string {
   const raw = `${body.error_description ?? ''} ${body.error ?? ''}`.trim()
   const lower = raw.toLowerCase()
-  if (lower.includes('captcha') || lower.includes('shield')) {
-    return '光鸭需要人机验证，请先点「打开光鸭网页版」登录一次，再回来重试'
+  if (lower.includes('too frequent') || lower.includes('rate limit') || status === 429) {
+    return '操作太频繁了，请稍等 1 分钟再试，期间不要反复点获取验证码'
+  }
+  if (isCaptchaError(body)) {
+    return '光鸭暂时要求人机验证，请等 1 分钟后再点「登录并自动同步」，或点「打开光鸭网页版」登录一次'
   }
   if (lower.includes('verification') || lower.includes('code') || lower.includes('sms')) {
     return '验证码不对或已过期，请重新获取验证码'
   }
   if (lower.includes('phone') || lower.includes('user')) return '手机号不对，请检查后重试'
-  if (status === 429) return '操作太频繁了，请稍等一分钟再试'
   if (status >= 500) return '光鸭服务暂时不可用，请稍后再试'
   return raw ? `光鸭返回错误：${raw}` : '登录失败，请稍后重试'
 }
@@ -328,17 +339,19 @@ export class GuangyaCloudClient {
     const e164 = normalizePhoneE164(phone)
     if (!e164) throw new CloudSyncError('请输入正确的手机号')
     const deviceId = randomUUID().replace(/-/g, '')
-    const meta = {
-      username: captchaUsername(e164),
-      phone_number: captchaUsername(e164),
-      VERIFICATION_PHONE: captchaUsername(e164),
+    const meta = captchaMeta(e164)
+    const initCaptcha = async (): Promise<string> => {
+      const init = await requestJson<AccountErrorBody>(
+        `${ACCOUNT_BASE}/v1/shield/captcha/init`,
+        { client_id: CLIENT_ID, action: 'POST:/v1/auth/verification', device_id: deviceId, meta },
+        accountHeaders(deviceId),
+      )
+      if (init.status >= 400 || !init.data.captcha_token) {
+        throw new CloudSyncError(friendlyAccountError(init.data, init.status))
+      }
+      return init.data.captcha_token
     }
-    const init = await requestJson<AccountErrorBody>(
-      `${ACCOUNT_BASE}/v1/shield/captcha/init`,
-      { client_id: CLIENT_ID, action: 'POST:/v1/auth/verification', device_id: deviceId, meta },
-      accountHeaders(deviceId),
-    )
-    const captchaToken = init.data.captcha_token ?? ''
+    let captchaToken = await initCaptcha()
     let verification = await requestJson<AccountErrorBody>(
       `${ACCOUNT_BASE}/v1/auth/verification`,
       { phone_number: e164, target: 'ANY', client_id: CLIENT_ID },
@@ -346,24 +359,21 @@ export class GuangyaCloudClient {
     )
     if (
       (verification.status >= 400 || !verification.data.verification_id) &&
-      (verification.data.error?.includes('captcha_invalid') ||
+      (isCaptchaError(verification.data) ||
+        verification.data.error?.includes('captcha_invalid') ||
         verification.data.error_description?.includes('captcha_token expired'))
     ) {
-      const retryInit = await requestJson<AccountErrorBody>(
-        `${ACCOUNT_BASE}/v1/shield/captcha/init`,
-        { client_id: CLIENT_ID, action: 'POST:/v1/auth/verification', device_id: deviceId, meta },
-        accountHeaders(deviceId),
-      )
+      captchaToken = await initCaptcha()
       verification = await requestJson<AccountErrorBody>(
         `${ACCOUNT_BASE}/v1/auth/verification`,
         { phone_number: e164, target: 'ANY', client_id: CLIENT_ID },
-        accountHeaders(deviceId, retryInit.data.captcha_token),
+        accountHeaders(deviceId, captchaToken),
       )
     }
     if (verification.status >= 400 || !verification.data.verification_id) {
       throw new CloudSyncError(friendlyAccountError(verification.data, verification.status))
     }
-    return { verificationId: verification.data.verification_id, captchaToken }
+    return { verificationId: verification.data.verification_id, captchaToken, deviceId }
   }
 
   /** Complete SMS login and obtain long-lived access/refresh tokens. */
@@ -376,30 +386,55 @@ export class GuangyaCloudClient {
     const smsCode = (code ?? '').trim()
     if (!e164 || !smsCode) throw new CloudSyncError('请输入手机号和短信验证码')
     if (!session.verificationId) throw new CloudSyncError('请先点「获取验证码」')
-    const deviceId = randomUUID().replace(/-/g, '')
-    const headers = accountHeaders(deviceId, session.captchaToken)
-    const verify = await requestJson<AccountErrorBody>(
-      `${ACCOUNT_BASE}/v1/auth/verification/verify`,
-      {
-        verification_id: session.verificationId,
-        verification_code: smsCode,
-        client_id: CLIENT_ID,
-      },
-      headers,
-    )
-    if (verify.status >= 400 || !verify.data.verification_token) {
+    const deviceId = session.deviceId || randomUUID().replace(/-/g, '')
+    const meta = captchaMeta(e164)
+    let captchaToken = session.captchaToken
+    const initCaptcha = async (action: string): Promise<string> => {
+      const init = await requestJson<AccountErrorBody>(
+        `${ACCOUNT_BASE}/v1/shield/captcha/init`,
+        { client_id: CLIENT_ID, action, device_id: deviceId, meta },
+        accountHeaders(deviceId),
+      )
+      return init.data.captcha_token ?? ''
+    }
+    const verifyRequest = async (token: string) =>
+      requestJson<AccountErrorBody>(
+        `${ACCOUNT_BASE}/v1/auth/verification/verify`,
+        {
+          verification_id: session.verificationId,
+          verification_code: smsCode,
+          client_id: CLIENT_ID,
+        },
+        accountHeaders(deviceId, token),
+      )
+    let verify = await verifyRequest(captchaToken)
+    if (verify.status >= 400 && isCaptchaError(verify.data)) {
+      const freshToken = await initCaptcha('POST:/v1/auth/verification/verify')
+      if (freshToken) {
+        captchaToken = freshToken
+        verify = await verifyRequest(freshToken)
+      }
+    }
+    const verificationToken = verify.data.verification_token ?? ''
+    if (verify.status >= 400 || !verificationToken) {
       throw new CloudSyncError(friendlyAccountError(verify.data, verify.status))
     }
-    const signin = await requestJson<AccountErrorBody>(
-      `${ACCOUNT_BASE}/v1/auth/signin`,
-      {
-        verification_code: smsCode,
-        verification_token: verify.data.verification_token,
-        username: e164,
-        client_id: CLIENT_ID,
-      },
-      headers,
-    )
+    const signinRequest = async (token: string) =>
+      requestJson<AccountErrorBody>(
+        `${ACCOUNT_BASE}/v1/auth/signin`,
+        {
+          verification_code: smsCode,
+          verification_token: verificationToken,
+          username: e164,
+          client_id: CLIENT_ID,
+        },
+        accountHeaders(deviceId, token),
+      )
+    let signin = await signinRequest(captchaToken)
+    if (signin.status >= 400 && isCaptchaError(signin.data)) {
+      const freshToken = await initCaptcha('POST:/v1/auth/signin')
+      if (freshToken) signin = await signinRequest(freshToken)
+    }
     if (signin.status >= 400 || !signin.data.access_token) {
       throw new CloudSyncError(friendlyAccountError(signin.data, signin.status))
     }

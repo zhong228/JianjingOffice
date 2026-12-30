@@ -387,13 +387,112 @@ export class CloudSyncService {
       minHeight: 520,
       title: '光鸭云盘网页版',
       autoHideMenuBar: true,
-      webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
+      webPreferences: {
+        sandbox: true,
+        contextIsolation: true,
+        nodeIntegration: false,
+        partition: 'persist:jianjioffice-guangya-web',
+      },
     })
     this.webWindow = win
     win.on('closed', () => {
       this.webWindow = null
     })
+    this.watchWebLogin(win)
     await win.loadURL(GUANGYA_WEB_URL)
+  }
+
+  /** Capture the sign-in token from the embedded web client so the user only logs in once. */
+  private watchWebLogin(win: BrowserWindow): void {
+    const wc = win.webContents
+    const requests = new Map<string, string>()
+    let handling = false
+    try {
+      wc.debugger.attach('1.3')
+    } catch {
+      return
+    }
+    const detach = () => {
+      try {
+        if (wc.debugger.isAttached()) wc.debugger.detach()
+      } catch {
+        // The window may already be closing.
+      }
+    }
+    wc.debugger.on('message', (_event, method, params) => {
+      if (method === 'Network.requestWillBeSent') {
+        const req = params as { requestId?: string; request?: { url?: string; headers?: Record<string, string> } }
+        if (req.requestId && req.request?.headers) {
+          const deviceId = req.request.headers['X-Device-Id'] ?? req.request.headers['x-device-id'] ?? ''
+          requests.set(req.requestId, deviceId)
+        }
+      }
+      if (method === 'Network.responseReceived') {
+        const res = params as { requestId?: string; response?: { url?: string; status?: number } }
+        const url = res.response?.url ?? ''
+        if (handling || res.response?.status !== 200) return
+        if (!/account\.guangyapan\.com\/v1\/auth\/(signin|token)/.test(url)) return
+        handling = true
+        void (async () => {
+          try {
+            const { body } = await wc.debugger.sendCommand('Network.getResponseBody', {
+              requestId: res.requestId ?? '',
+            })
+            const data = JSON.parse(body) as { access_token?: string; refresh_token?: string }
+            if (!data.access_token) return
+            await this.applyWebTokens(
+              data.access_token,
+              data.refresh_token ?? '',
+              requests.get(res.requestId ?? '') ?? '',
+            )
+            detach()
+            if (!win.isDestroyed()) win.close()
+          } catch {
+            // Ignore capture failures so the embedded web page keeps working normally.
+          } finally {
+            handling = false
+          }
+        })()
+      }
+    })
+    void wc.debugger.sendCommand('Network.enable').catch(() => detach())
+    win.on('closed', detach)
+  }
+
+  private async applyWebTokens(accessToken: string, refreshToken: string, deviceId: string): Promise<void> {
+    const client = new GuangyaCloudClient({
+      accessToken,
+      refreshToken,
+      deviceId,
+      phone: '',
+    })
+    await client.probe()
+    await client.ensureDir([CLOUD_FOLDER_NAME])
+    const accessTokenEnc = encryptSecret(accessToken)
+    const refreshTokenEnc = encryptSecret(refreshToken)
+    this.sessionTokens = accessTokenEnc ? null : { accessToken, refreshToken, deviceId, phone: '' }
+    this.sessionSecret = ''
+    this.config = {
+      ...this.config,
+      mode: 'guangya',
+      preset: 'guangya',
+      baseUrl: '',
+      username: '',
+      secretEnc: '',
+      phone: this.config.phone || '',
+      accessTokenEnc,
+      refreshTokenEnc,
+      deviceId,
+      autoSync: true,
+      lastSyncAt: 0,
+      syncedFiles: 0,
+      lastLocalNames: [],
+      lastSynced: {},
+    }
+    if (accessTokenEnc) saveConfig(this.config)
+    this.lastError = undefined
+    this.broadcast()
+    void this.syncOnce()
   }
 
   async disconnect(): Promise<CloudSyncStatus> {
