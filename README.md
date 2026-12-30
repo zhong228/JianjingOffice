@@ -57,6 +57,16 @@
 
 从 [Releases](https://github.com/zhong228/JianjingOffice/releases) 下载对应平台的安装包（macOS `.dmg`、Windows `.exe`、Linux `.AppImage` / `.deb`）。
 
+#### Windows 安装与安全提示
+
+新发布的 Windows 安装包在尚未积累足够下载信誉时，Microsoft Defender SmartScreen 可能提示「已保护你的电脑 / 无法识别的应用」，浏览器也可能提示「很少有人下载」。这是 Windows 对新文件的信誉机制，并非病毒。请按以下任一方式继续安装：
+
+1. 在蓝色提示窗口点击 **更多信息** → **仍要运行**；
+2. 或右键下载的安装包 → **属性** → 勾选 **解除锁定** → **应用 / 确定**，再双击安装；
+3. 或在 PowerShell 中执行：`Unblock-File -Path ".\JianjingOffice-Setup-1.0.0-x64.exe"`。
+
+可在 Release 页面的 `SHA256SUMS.txt` 获取安装包校验值，用 `Get-FileHash -Algorithm SHA256 <安装包路径>` 核对完整性。待项目完成代码签名并积累信誉后，该提示将逐步消失。
+
 ### 从源码构建
 
 需要 Node.js `>= 22.12.0` 与 npm `>= 10`：
@@ -125,6 +135,15 @@ npm run typecheck
 npm run test
 npm run check:theme-colors
 ```
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- Committers and reviewers: [zhong228](https://github.com/zhong228)
+- Approvers: [zhong228](https://github.com/zhong228)
+
+Windows 发行版由 GitHub Actions 在 GitHub 托管 runner 上从本仓库源码构建，签名请求在 SignPath 面板人工审批。本程序不会将任何信息传输到其他联网系统，除非用户主动启用云同步、AI 服务或其他明确的网络功能；详细说明见 [隐私说明 PRIVACY.md](PRIVACY.md)。
 
 ## 许可证
 

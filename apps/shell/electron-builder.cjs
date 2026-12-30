@@ -1008,6 +1008,13 @@ const config = {
 // static extraResources binaries before packaging, since electron-builder
 // does not sign those. Unset (release, local and fork builds):
 // electron-builder has no signing config and packages everything unsigned.
+// When a trusted certificate is supplied through CSC_LINK / CSC_KEY_PASSWORD,
+// always use SHA-256 plus an RFC3161 timestamp so signatures survive expiry.
+config.win.signtoolOptions = {
+  signingHashAlgorithms: ['sha256'],
+  rfc3161TimeStampServer: 'https://timestamp.digicert.com',
+}
+
 const winSignMode = process.env.JIANJINGOFFICE_WIN_SIGN_MODE
 if (winSignMode) {
   if (winSignMode !== 'test') {
