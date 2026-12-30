@@ -61,13 +61,14 @@ and can be deleted at any time.
 
 ## Usage analytics
 
-Usage analytics is enabled by default in packaged official builds, including
-the initial app launch before the onboarding notice is shown. Onboarding
-explains what is collected and where to turn it off.
+Usage analytics is **off by default** in every build, including packaged
+official builds. The Windows installer displays this privacy notice and offers
+an explicit opt-in checkbox ("Send anonymous usage statistics"); no analytics
+events are sent unless you check that box or turn the setting on later.
 
-You can disable reporting at any time under **Settings → General → Send
-anonymous usage statistics**. An explicit opt-out is remembered and stops all
-subsequent analytics events.
+You can enable or disable reporting at any time under **Settings → General →
+Send anonymous usage statistics**. Your choice is remembered and stops all
+subsequent analytics events when turned off.
 
 ### Events and parameters
 
@@ -123,3 +124,27 @@ The analytics metadata is injected only into packaged official builds and is
 not part of this repository. Source builds and forks without that packaged
 metadata install a no-op tracker and send no usage analytics; all features work
 the same.
+
+## Optional network features and third-party services
+
+All of the following are **off by default** and only contact external services
+after you explicitly enable them in the app:
+
+- **Guangya cloud sync / WebDAV**: uploads documents you choose to sync to the
+  cloud provider you bind. Phone numbers, SMS verification and cloud files are
+  handled by that provider under its own privacy policy (Guangya:
+  https://www.guangya.cn/; or the WebDAV server you configure).
+- **AI providers (BYOK)**: prompts and attached context are sent only to the
+  provider you select and configure with your own API key (Zhipu GLM, OpenAI,
+  Anthropic, Gemini, DeepSeek, Kimi, Qwen, or a local/custom endpoint). See
+  the selected provider's privacy policy.
+- **Downloadable font catalog**: if enabled, requests the curated catalog from
+  the configured font CDN; otherwise only local font files are used.
+- **Automatic update checks**: only active in official packages built with an
+  update feed URL; checks the configured release channel for updates and never
+  uploads document content.
+- **Google Analytics 4**: only when you opt in during installation or in
+  Settings → General; see "Network information" above and
+  https://policies.google.com/privacy.
+
+No account with JianjingOffice is required and no advertising SDK is included.

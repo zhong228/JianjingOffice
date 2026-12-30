@@ -409,6 +409,50 @@ Var jianjingofficeOldUninstall2
   !insertmacro UPDATEFILEASSOC
 !macroend
 
+; Privacy notice shown during installation, with an explicit opt-in for
+; anonymous usage statistics (off by default) so that no user data is sent
+; without the installer or the user choosing to enable it.
+!macro customPageAfterChangeDir
+  !ifndef BUILD_UNINSTALLER
+    Var jianjingOfficePrivacyDialog
+    Var jianjingOfficeAnalyticsCheckbox
+
+    Function JianjingOfficePrivacyPage
+      nsDialogs::Create 1018
+      Pop $jianjingOfficePrivacyDialog
+      ${If} $jianjingOfficePrivacyDialog == error
+        Abort
+      ${EndIf}
+
+      ${NSD_CreateLabel} 0 0 100% 62u "Privacy Notice / 隐私说明$\r$\nJianjingOffice runs locally by default. Cloud sync, AI providers, font downloads and anonymous usage statistics only send data after you explicitly enable them. No document content is sent without your action."
+      Pop $0
+
+      ${NSD_CreateLink} 0 68u 100% 14u "Read the full privacy policy (PRIVACY.md)"
+      Pop $0
+      ${NSD_OnClick} $0 JianjingOfficeOpenPrivacyPolicy
+
+      ${NSD_CreateCheckbox} 0 94u 100% 28u "Send anonymous usage statistics (off by default; changeable in Settings)"
+      Pop $jianjingOfficeAnalyticsCheckbox
+      nsDialogs::Show
+    FunctionEnd
+
+    Function JianjingOfficePrivacyPageLeave
+      ${NSD_GetState} $jianjingOfficeAnalyticsCheckbox $0
+      ${If} $0 == 1
+        FileOpen $1 "$INSTDIR\analytics-opt-in.txt" w
+        FileWrite $1 "opt-in$\r$\n"
+        FileClose $1
+      ${EndIf}
+    FunctionEnd
+
+    Function JianjingOfficeOpenPrivacyPolicy
+      ExecShell "open" "https://github.com/zhong228/JianjingOffice/blob/main/PRIVACY.md"
+    FunctionEnd
+
+    Page custom JianjingOfficePrivacyPage JianjingOfficePrivacyPageLeave
+  !endif
+!macroend
+
 !ifndef BUILD_UNINSTALLER
 ${StrStr}
 

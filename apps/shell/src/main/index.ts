@@ -891,7 +891,9 @@ let analytics: Analytics = { active: false, track: () => {} }
 let cachedAnalyticsEnabled: boolean | null = null
 
 function analyticsEnabled(): boolean {
-  cachedAnalyticsEnabled ??= analyticsEnabledFrom(readAppSettings(APP_SETTINGS_PATH()))
+  cachedAnalyticsEnabled ??=
+    analyticsEnabledFrom(readAppSettings(APP_SETTINGS_PATH())) ||
+    (app.isPackaged && existsSync(join(APPS_ROOT, '..', 'analytics-opt-in.txt')))
   return cachedAnalyticsEnabled
 }
 

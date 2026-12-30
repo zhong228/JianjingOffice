@@ -14,12 +14,13 @@ import { readAppSettings, writeAppSetting, writeAppSettings } from './app-settin
  * - events carry a random install id (client_id), never account identity
  * - country is the OS locale's ISO code; no city, region, or IP is added
  * - no document content, file names, or paths are ever sent
- * - official builds report by default; the user can turn reporting off in Settings → General
- *   (ANALYTICS_ENABLED_KEY in userData/app-settings.json)
+ * - reporting is off by default; the installer displays the privacy policy and
+ *   lets the user opt in, and the setting can be changed anytime in
+ *   Settings → General (ANALYTICS_ENABLED_KEY in userData/app-settings.json)
  * - sends are fire-and-forget with a short timeout; failures are swallowed
  */
 
-/** app-settings.json key: false = explicit opt-out; absent means enabled */
+/** app-settings.json key: true = explicit opt-in; absent or false means off */
 export const ANALYTICS_ENABLED_KEY = 'analyticsEnabled'
 /** app-settings.json key: random UUID identifying this install anonymously */
 export const ANALYTICS_CLIENT_ID_KEY = 'analyticsClientId'
@@ -68,9 +69,9 @@ export function extractPackagedAnalyticsKeys(
   return isPackaged ? extractAnalyticsKeys(pkg) : null
 }
 
-/** Reporting is on by default; only an explicit persisted false disables it. */
+/** Reporting is off by default; only an explicit persisted true enables it. */
 export function analyticsEnabledFrom(settings: Record<string, unknown>): boolean {
-  return settings[ANALYTICS_ENABLED_KEY] !== false
+  return settings[ANALYTICS_ENABLED_KEY] === true
 }
 
 /**

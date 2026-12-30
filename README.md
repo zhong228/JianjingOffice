@@ -138,12 +138,15 @@ npm run check:theme-colors
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
+- Authors: [zhong228](https://github.com/zhong228)
 - Committers and reviewers: [zhong228](https://github.com/zhong228)
 - Approvers: [zhong228](https://github.com/zhong228)
 
-Windows 发行版由 GitHub Actions 在 GitHub 托管 runner 上从本仓库源码构建，签名请求在 SignPath 面板人工审批。本程序不会将任何信息传输到其他联网系统，除非用户主动启用云同步、AI 服务或其他明确的网络功能；详细说明见 [隐私说明 PRIVACY.md](PRIVACY.md)。
+Windows 发行版由 GitHub Actions 在 GitHub 托管 runner 上从本仓库源码构建，签名请求在 SignPath 面板人工审批；所有团队成员的 GitHub 与 SignPath 账号均启用多因素认证（MFA）。
+
+本程序默认仅在本地处理文档，不会将任何信息传输到其他联网系统，除非用户在安装时或设置中主动启用云同步、AI 服务、字体下载、自动更新检查或匿名使用统计。Windows 安装程序会展示隐私政策，并提供匿名使用统计的启用/禁用选项（默认关闭）；用户可随时在「设置 → 常规」中更改。详见 [隐私说明 PRIVACY.md](PRIVACY.md)，其中也列出了 Google Analytics 4、光鸭云盘、AI 模型服务商等第三方服务的隐私政策。
 
 ## 许可证
 
