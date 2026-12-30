@@ -8,7 +8,7 @@ import { createRoot } from 'react-dom/client'
 import { Editor } from '@tiptap/core'
 import { TextSelection } from '@tiptap/pm/state'
 import { describe, expect, it, vi } from 'vitest'
-import type { Run } from '@jianjioffice/docx-engine'
+import type { Run } from '@jianjingoffice/docx-engine'
 import {
   FontDialog,
   selectionRanges,

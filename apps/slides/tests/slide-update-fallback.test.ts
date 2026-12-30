@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import {
   mergeBroadcastUpdate,
   mergeSlideUpdate,

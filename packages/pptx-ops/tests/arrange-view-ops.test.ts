@@ -13,8 +13,8 @@ import {
   readViewSettings,
   savePptx,
   type OpenedPptx,
-} from '@jianjioffice/pptx-engine'
-import { buildRenderSlide } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide } from '@jianjingoffice/pptx-render'
 import { runTxn } from '../src/ops/executor'
 import '../src/ops/index'
 

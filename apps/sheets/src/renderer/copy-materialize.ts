@@ -14,7 +14,7 @@
 import { CellValueType, numfmt } from '@univerjs/core'
 import { ISheetClipboardService } from '@univerjs/sheets-ui'
 
-import { formatAddress } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import { formatAddress } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import { FULL_LOAD_MAX_CELLS } from './app-constants'
 import { clipboardField } from './clipboard-tsv'
 import { emitCopyEmf } from './copy-emf'

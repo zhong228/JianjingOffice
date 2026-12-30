@@ -1,6 +1,6 @@
-# تثبيت JianjiOffice
+# تثبيت JianjingOffice
 
-كل نسخة منشورة على [صفحة الإصدارات](https://github.com/zhong228/Jianjioffice/releases/latest). وجميعها مبنية من `main`؛ وحزّامات التثبيت لنظامي macOS وWindows موقّعة.
+كل نسخة منشورة على [صفحة الإصدارات](https://github.com/zhong228/JianjingOffice/releases/latest). وجميعها مبنية من `main`؛ وحزّامات التثبيت لنظامي macOS وWindows موقّعة.
 
 ## اختر الملف المناسب لجهازك
 
@@ -18,32 +18,32 @@
 
 ## على macOS
 
-افتح ملف `.dmg` واسحب **JianjiOffice** إلى مجلد التطبيقات. وفي نسخة Intel يطلب منك أول تشغيل تأكيد الفتح: انقر نقرًا يمينًا على التطبيق داخل التطبيقات ▸ فتح. هذا Gatekeeper أمام صورة قرص تبدو غير موقّعة، لا تنزيلًا تالفًا.
+افتح ملف `.dmg` واسحب **JianjingOffice** إلى مجلد التطبيقات. وفي نسخة Intel يطلب منك أول تشغيل تأكيد الفتح: انقر نقرًا يمينًا على التطبيق داخل التطبيقات ▸ فتح. هذا Gatekeeper أمام صورة قرص تبدو غير موقّعة، لا تنزيلًا تالفًا.
 
 ## على Windows
 
-شغّل حزمة التثبيت `.exe`. فهي تضع JianjiOffice في قائمة ابدأ وتسجّل `.docx` و`.xlsx` و`.pptx` و`.pdf` وما شابهها، بحيث يفتح الملف بالنقر المزدوج.
+شغّل حزمة التثبيت `.exe`. فهي تضع JianjingOffice في قائمة ابدأ وتسجّل `.docx` و`.xlsx` و`.pptx` و`.pdf` وما شابهها، بحيث يفتح الملف بالنقر المزدوج.
 
 ## على Linux
 
 **Debian / Ubuntu**
 
 ```sh
-sudo apt install ./jianjioffice_<version>_amd64.deb
+sudo apt install ./jianjingoffice_<version>_amd64.deb
 ```
 
 **Fedora / RHEL / openSUSE**
 
 ```sh
-sudo dnf install ./jianjioffice-<version>.x86_64.rpm     # Fedora / RHEL family
-sudo zypper install ./jianjioffice-<version>.x86_64.rpm  # openSUSE
+sudo dnf install ./jianjingoffice-<version>.x86_64.rpm     # Fedora / RHEL family
+sudo zypper install ./jianjingoffice-<version>.x86_64.rpm  # openSUSE
 ```
 
 **AppImage** — يعمل من مكانه، بلا خطوة تثبيت:
 
 ```sh
-chmod +x JianjiOffice-<version>.AppImage
-./JianjiOffice-<version>.AppImage
+chmod +x JianjingOffice-<version>.AppImage
+./JianjingOffice-<version>.AppImage
 ```
 
 يحتاج إلى بيئة تشغيل FUSE 2. وإن لم تكن ترغب في تثبيتها فشغّله مع `--appimage-extract-and-run`، وتعمل البيئة المعزولة من المجلد المستخرج.
@@ -51,7 +51,6 @@ chmod +x JianjiOffice-<version>.AppImage
 ## النسخة التي تشغّلها
 
 **الإعدادات ▸ حول** هو المكان الذي يبلّغ فيه التطبيق عن نسختك، والقناة التي يتبعها، وموقع المشروع. فحين تُنشر نسخة أحدث على تلك القناة، تعرض اللوحة نفسها التحديث؛ أما تثبيت Flatpak أو Nix أو Docker فلا يفعل، لأن الأداة التي وضعته هناك تستبدله.
-
 
 ## ثلاث طرق أخرى
 
@@ -63,4 +62,4 @@ chmod +x JianjiOffice-<version>.AppImage
 
 ## سطر الأوامر يأتي معه
 
-كل تثبيت يشحن أمر `jianjioffice` يتحدث إلى المحركات نفسها التي تستخدمها النافذة، فلا يتناقض الطرفان حول أي ملف. وعلى macOS وWindows يوجد داخل حزمة التطبيق؛ و`jianjioffice install-cli` يضعه في `PATH` لديك. انظر **سطر الأوامر والوكلاء** لمعرفة ما يمكنه فعله.
+كل تثبيت يشحن أمر `jianjingoffice` يتحدث إلى المحركات نفسها التي تستخدمها النافذة، فلا يتناقض الطرفان حول أي ملف. وعلى macOS وWindows يوجد داخل حزمة التطبيق؛ و`jianjingoffice install-cli` يضعه في `PATH` لديك. انظر **سطر الأوامر والوكلاء** لمعرفة ما يمكنه فعله.

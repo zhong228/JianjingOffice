@@ -1,4 +1,4 @@
-import type { NoteInfo } from '@jianjioffice/docx-engine'
+import type { NoteInfo } from '@jianjingoffice/docx-engine'
 import { noteMarkText } from '../note-format'
 import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from 'react'
 import type { PageNoteItem } from '../pagination-types'

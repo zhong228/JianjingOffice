@@ -8,9 +8,9 @@ import {
   type ViewRequest,
   type ViewZoom,
   type ZoomResult,
-} from '@jianjioffice/ui/view-control'
+} from '@jianjingoffice/ui/view-control'
 
-/** Request/reply the shell relays from `jianjioffice open --page`, `jianjioffice selection` and voice control. */
+/** Request/reply the shell relays from `jianjingoffice open --page`, `jianjingoffice selection` and voice control. */
 export type ControlRequest =
   | { cmd: 'goto'; target: { kind: string; page?: number } }
   | { cmd: 'selection' }

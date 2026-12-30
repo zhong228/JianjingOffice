@@ -4,7 +4,7 @@
  */
 import { useState } from 'react'
 
-import { dialogTitle, fieldLabel, NumberSpin } from '@jianjioffice/ui'
+import { dialogTitle, fieldLabel, NumberSpin } from '@jianjingoffice/ui'
 import {
   DECIMALS,
   UNIT_SUFFIX,
@@ -13,8 +13,8 @@ import {
   twipsPerUnit,
   twipsToEmu,
   type MeasurementUnit,
-} from '@jianjioffice/ui/measurement'
-import { useMeasurementUnit } from '@jianjioffice/ui/use-measurement-unit'
+} from '@jianjingoffice/ui/measurement'
+import { useMeasurementUnit } from '@jianjingoffice/ui/use-measurement-unit'
 
 import type { WorkbookVisualObject } from '../shared/desktop-api'
 import { useI18n } from './i18n/locale'

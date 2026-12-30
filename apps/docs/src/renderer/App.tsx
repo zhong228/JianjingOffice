@@ -67,7 +67,7 @@ import {
   useAutoSavePref,
   useAiSidebarEnabled,
   isCommandKey,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { commentAnchors, commentIdsAt, wordRangeAtCaret } from './editor/comments'
 import { onSelectedParagraphs, onSelectedText } from './editor/multi-select'
 import { isCommandLetter } from './command-letter'
@@ -189,7 +189,7 @@ import {
   DEFAULT_MATH_PR,
   type KinsokuCustom,
   type DrawingGrid,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type {
   AiDocContent,
   AiSettings,
@@ -1579,7 +1579,7 @@ export function App() {
   const multipageActiveRef = useRef<number | null>(null)
   const mpFramesRef = useRef<PageFrame[]>([])
   // Word-style dark page (editor/dark-page.ts): the shell's document-page-theme
-  // setting (jianjioffice#1811) decides which theme the page follows; a light
+  // setting (jianjingoffice#1811) decides which theme the page follows; a light
   // page theme never shows a dark page, in the dark one it is on by default
   // until the user switches it off, and that choice sticks (dark-page-pref.ts)
   const themeDark = useUiThemeIsDark()
@@ -2251,8 +2251,8 @@ export function App() {
       setShowAi(true)
       setAiPreset({ text, nonce: Date.now(), autoRun: true, attachments: request?.attachments })
     }
-    window.addEventListener('jianjioffice:ask-assistant', ask)
-    return () => window.removeEventListener('jianjioffice:ask-assistant', ask)
+    window.addEventListener('jianjingoffice:ask-assistant', ask)
+    return () => window.removeEventListener('jianjingoffice:ask-assistant', ask)
   }, [setShowAi])
   // selection-scoped AI edit queue (anchors live as editor decorations)
   const [editQueue, setEditQueue] = useState<DocsEditQueueItem[]>([])
@@ -2565,7 +2565,7 @@ export function App() {
         // payload goes down the plain-text lane, formatting like typing.
         // Paste and Match Style (⌥⇧⌘V / Ctrl+Shift+V) joins it: the clipboard's
         // text goes in literally whatever flavors the event carries, never
-        // through the Markdown lane below (jianjioffice#2856). Both flags are one-shot and
+        // through the Markdown lane below (jianjingoffice#2856). Both flags are one-shot and
         // consumed before deciding, so an armed match-style can't leak into a
         // later plain Cmd+V.
         const matchStyle = takePlainPaste()
@@ -3447,7 +3447,7 @@ export function App() {
 
   // window title follows the document, so the OS window list and Switch Window show file names
   useEffect(() => {
-    document.title = doc ? doc.fileName : 'JianjiOffice Docs'
+    document.title = doc ? doc.fileName : 'JianjingOffice Docs'
   }, [doc])
 
   useEffect(() => window.desktop.onTeardown?.(() => setTornDown(true)), [])
@@ -3851,7 +3851,7 @@ export function App() {
         bootHandledRef.current = true
         // A failed open (corrupt file etc.) falls back to a blank document —
         // otherwise the tab shows "Opening…" forever with only a status-bar
-        // line explaining why (github.com/zhong228/Jianjioffice issue #102).
+        // line explaining why (github.com/zhong228/JianjingOffice issue #102).
         // 'password': the prompt is up; its cancel path lands on blank instead.
         const outcome = pending ? await loadFile(pending) : 'canceled'
         if (outcome === 'canceled') await resetFile()
@@ -4817,7 +4817,7 @@ export function App() {
       window.desktop.onZoteroRequest(async (request) => {
         try {
           const activeEditor = editorRef.current
-          if (!activeEditor) throw new Error('No active JianjiOffice document')
+          if (!activeEditor) throw new Error('No active JianjingOffice document')
           // a session belongs to the document it started on: its field ids mean nothing in the next
           const generation = currentDocGeneration()
           if (request.command === 'Application_getActiveDocument')
@@ -6302,7 +6302,7 @@ export function App() {
     // pixels, so block heights read under a 10% (or 88%) canvas zoom differ from
     // the 100% layout by up to a pixel per line — enough to move page breaks and
     // to park a paragraph in the wrong column of an unequal-width section
-    // (jianjioffice#1970). Passes measure the canvas at zoom 1 and restore the
+    // (jianjingoffice#1970). Passes measure the canvas at zoom 1 and restore the
     // view zoom before the viewport-dependent reads (locate). What a pass
     // lays out is therefore the same at every zoom: a zoom change keeps this
     // effect and only locates again.
@@ -8971,7 +8971,7 @@ export function App() {
     () => revisionAuthorCss(reviewAuthors, revisionFilter.hiddenAuthors, movesByAuthor(tcOptions)),
     [reviewAuthors, revisionFilter.hiddenAuthors, tcOptions],
   )
-  // the story view's two-ink split (own / others; jianjioffice#2654), scoped under
+  // the story view's two-ink split (own / others; jianjingoffice#2654), scoped under
   // .view-story so the page view's per-author rainbow is untouched
   const [ownAuthor, setOwnAuthor] = useState(authorName())
   useEffect(() => onAuthorNameChanged(() => setOwnAuthor(authorName())), [])
@@ -10251,7 +10251,7 @@ export function App() {
     [runCommand],
   )
   // the menu's paste-and-match-style arms the plain-paste flag just before its
-  // paste event fires, so the editor skips the Markdown lane (see jianjioffice#2856)
+  // paste event fires, so the editor skips the Markdown lane (see jianjingoffice#2856)
   useEffect(() => window.desktop.onPastePlain(armPlainPaste), [])
   useEffect(() => {
     setKeyLayerRunner(runCommand)
@@ -11014,9 +11014,11 @@ export function App() {
     [editor],
   )
 
-  // jianjioffice CLI (`open --block`, `selection`): the shell evaluates this hook
+  // jianjingoffice CLI (`open --block`, `selection`): the shell evaluates this hook
   useEffect(() => {
-    ;(window as unknown as Record<string, unknown>).__jianjiofficeControl = (req: ControlRequest) =>
+    ;(window as unknown as Record<string, unknown>).__jianjingofficeControl = (
+      req: ControlRequest,
+    ) =>
       handleDocsControl(req, editor, doc !== null, {
         scroller: () => scrollContainerRef.current,
         pageTops: () => {
@@ -13209,7 +13211,7 @@ export function App() {
 
       <div className="app-main" data-panels-aside={[...room.hidden].join(' ') || undefined}>
         {doc && (
-          // collapsed, the panel leaves no rail behind: the ribbon's JianjiOffice AI button reopens it
+          // collapsed, the panel leaves no rail behind: the ribbon's JianjingOffice AI button reopens it
           <div className={`ai-dock${showAi ? '' : ' collapsed ai-dock-off'}`}>
             {/* always mounted: collapse must not drop state or in-flight runs */}
             <AiPanel

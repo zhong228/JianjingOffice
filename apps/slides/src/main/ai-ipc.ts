@@ -38,11 +38,11 @@ import {
   type AiSettings,
   type AiStreamChunk,
   type AiStreamRequest,
-  type JianjiOfficeAccountStatus,
+  type JianjingOfficeAccountStatus,
   type LegacyAiSettings,
-} from '@jianjioffice/ai-provider'
-import { shutdownCodexAppServers } from '@jianjioffice/ai-provider/codex-app-server'
-import { startAiTrace } from '@jianjioffice/ai-provider/trace'
+} from '@jianjingoffice/ai-provider'
+import { shutdownCodexAppServers } from '@jianjingoffice/ai-provider/codex-app-server'
+import { startAiTrace } from '@jianjingoffice/ai-provider/trace'
 import {
   abortOnDestroyed,
   MAX_REMOTE_IMAGE_BYTES,
@@ -50,26 +50,26 @@ import {
   readBodyCapped,
   writeJsonAtomic,
   restrictFileToOwner,
-} from '@jianjioffice/electron-utils'
+} from '@jianjingoffice/electron-utils'
 import {
   webSearchTool,
   imageSearchTool,
-  ensureJianjiOfficeLogin,
+  ensureJianjingOfficeLogin,
   noteGskCallFailure,
-  setJianjiOfficeLoginOpener,
+  setJianjingOfficeLoginOpener,
   gskApiKey,
   generateImageTool,
   analyzeMediaTool,
   documentMediaRoots,
   gskLoginInfo,
   hasGskAuth,
-} from '@jianjioffice/ai-search'
-import { addPicture, editPictureSrcRect, replacePictureBytes } from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/ai-search'
+import { addPicture, editPictureSrcRect, replacePictureBytes } from '@jianjingoffice/pptx-engine'
 import { rasterImageExt } from './media-mime'
-import { matchesElementRef } from '@jianjioffice/pptx-engine/identity'
-import { coverCropFractions } from '@jianjioffice/pipelines/slides'
+import { matchesElementRef } from '@jianjingoffice/pptx-engine/identity'
+import { coverCropFractions } from '@jianjingoffice/pipelines/slides'
 import type { AiRunFailure } from '../shared/ipc'
-import { EMU_PER_PX_96 } from '@jianjioffice/pptx-render'
+import { EMU_PER_PX_96 } from '@jianjingoffice/pptx-render'
 import { tm } from './i18n-main'
 import {
   pushHistory,
@@ -79,7 +79,7 @@ import {
   sessions,
 } from './session-state'
 
-// ---- AI settings + streaming proxy (the main process does the networking to avoid renderer CORS; implementation shared via @jianjioffice/ai-provider) ----
+// ---- AI settings + streaming proxy (the main process does the networking to avoid renderer CORS; implementation shared via @jianjingoffice/ai-provider) ----
 
 const AI_SETTINGS_PATH = () => join(app.getPath('userData'), 'ai-settings.json')
 
@@ -91,7 +91,10 @@ const AI_SETTINGS_PATH = () => join(app.getPath('userData'), 'ai-settings.json')
  * user put next to the deck they are editing, and nothing else.
  */
 function slidesMediaRoots(wcId: number): string[] {
-  return documentMediaRoots(sessions.get(wcId)?.path, join(app.getPath('temp'), 'jianjioffice-pasted'))
+  return documentMediaRoots(
+    sessions.get(wcId)?.path,
+    join(app.getPath('temp'), 'jianjingoffice-pasted'),
+  )
 }
 
 function readJson<T>(path: string, fallback: T): T {
@@ -136,7 +139,7 @@ export function registerAiIpc(): void {
   app.once('before-quit', shutdownCodexAppServers)
   // Node fetch (undici) direct connections get reset under VPN/tun setups; retry over Chromium's stack
   setRescueFetch((url, init) => net.fetch(url, init))
-  setAiUserAgent(`JianjiOffice/${app.getVersion()}`)
+  setAiUserAgent(`JianjingOffice/${app.getVersion()}`)
 
   ipcMain.handle('ai:get-settings', (): AiSettings => {
     const stored = readJson<Partial<AiSettings> & LegacyAiSettings>(AI_SETTINGS_PATH(), {})
@@ -144,15 +147,15 @@ export function registerAiIpc(): void {
     // are credentials and must not stay readable by other local accounts
     restrictFileToOwner(AI_SETTINGS_PATH())
     const settings = resolveAiSettings(stored, defaultAiSettings())
-    // a stored BYOK provider is honored when usable; half-filled configs fall back to jianjioffice
+    // a stored BYOK provider is honored when usable; half-filled configs fall back to jianjingoffice
     settings.provider = activeProvider(settings)
     return settings
   })
 
-  // JianjiOffice account (gsk login state): the auth source for AI features; when logged out the frontend uses this to guide login
+  // JianjingOffice account (gsk login state): the auth source for AI features; when logged out the frontend uses this to guide login
   ipcMain.handle(
     'ai:gsk-status',
-    async (_event, withEmail?: boolean): Promise<JianjiOfficeAccountStatus> => {
+    async (_event, withEmail?: boolean): Promise<JianjingOfficeAccountStatus> => {
       if (!hasGskAuth()) return { loggedIn: false }
       if (!withEmail) return { loggedIn: true }
       const info = await gskLoginInfo()
@@ -160,11 +163,11 @@ export function registerAiIpc(): void {
     },
   )
 
-  // a 401 on the gsk key opens the device-code login once (jianjioffice-auth recovery)
-  setJianjiOfficeLoginOpener((url) => void shell.openExternal(url))
+  // a 401 on the gsk key opens the device-code login once (jianjingoffice-auth recovery)
+  setJianjingOfficeLoginOpener((url) => void shell.openExternal(url))
 
   ipcMain.handle('ai:gsk-login', () => {
-    ensureJianjiOfficeLogin((url) => void shell.openExternal(url))
+    ensureJianjingOfficeLogin((url) => void shell.openExternal(url))
   })
 
   ipcMain.handle('ai:set-settings', (_event, settings: AiSettings) => {
@@ -203,10 +206,10 @@ export function registerAiIpc(): void {
     const maxTokens = request.maxTokens ?? maxOutputTokensOf(settings)
     const provider = settings.provider
     let config = settings.providers?.[provider]
-    // The jianjioffice key never enters the settings file; it is fetched from the gsk login state per request
+    // The jianjingoffice key never enters the settings file; it is fetched from the gsk login state per request
     // set only when the gsk key was injected: a 401 then means that key expired
     let gskKey = ''
-    if (provider === 'jianjioffice' && config && !config.apiKey) {
+    if (provider === 'jianjingoffice' && config && !config.apiKey) {
       gskKey = gskApiKey()
       config = { ...config, apiKey: gskKey }
     }
@@ -219,7 +222,8 @@ export function registerAiIpc(): void {
       send({
         requestId,
         type: 'error',
-        error: provider === 'jianjioffice' ? tm('errGskNotLoggedIn') : tm('errNoApiKey', { provider }),
+        error:
+          provider === 'jianjingoffice' ? tm('errGskNotLoggedIn') : tm('errNoApiKey', { provider }),
       })
       return
     }
@@ -370,7 +374,7 @@ export function registerSlidesOnlyAiIpc(): void {
     },
   )
 
-  // gsk (JianjiOffice CLI) capabilities: AI image generation / media analysis. Returns an error prompt when not logged in.
+  // gsk (JianjingOffice CLI) capabilities: AI image generation / media analysis. Returns an error prompt when not logged in.
   ipcMain.handle(
     'ai:generate-image',
     async (

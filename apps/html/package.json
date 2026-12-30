@@ -1,7 +1,7 @@
 {
-  "name": "@jianjioffice/html",
-  "productName": "简极Office HTML",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/html",
+  "productName": "简境Office HTML",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "description": "HTML editor module: source-of-truth HTML editing with live preview, hosted by shell tabs",
@@ -22,14 +22,14 @@
     "@codemirror/state": "^6.7.4",
     "@codemirror/view": "^6.43.11",
     "@fluentui/svg-icons": "1.1.346",
-    "@jianjioffice/agent-core": "*",
-    "@jianjioffice/ai-provider": "*",
-    "@jianjioffice/ai-search": "*",
-    "@jianjioffice/electron-utils": "*",
-    "@jianjioffice/file-parse": "*",
-    "@jianjioffice/i18n": "*",
-    "@jianjioffice/project-store": "*",
-    "@jianjioffice/ui": "*",
+    "@jianjingoffice/agent-core": "*",
+    "@jianjingoffice/ai-provider": "*",
+    "@jianjingoffice/ai-search": "*",
+    "@jianjingoffice/electron-utils": "*",
+    "@jianjingoffice/file-parse": "*",
+    "@jianjingoffice/i18n": "*",
+    "@jianjingoffice/project-store": "*",
+    "@jianjingoffice/ui": "*",
     "@lezer/highlight": "^1.2.3",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -44,5 +44,5 @@
     "vite": "^7.3.8",
     "vitest": "^4.1.12"
   },
-  "author": "JianjiOffice"
+  "author": "JianjingOffice"
 }

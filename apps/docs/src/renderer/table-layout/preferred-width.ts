@@ -1,4 +1,4 @@
-import type { TableAutoFitMode, TableModel, TablePreferredWidth } from '@jianjioffice/docx-engine'
+import type { TableAutoFitMode, TableModel, TablePreferredWidth } from '@jianjingoffice/docx-engine'
 import { expandAutofitColWidths } from './column-widths'
 
 type TableAttrs = Record<string, unknown>

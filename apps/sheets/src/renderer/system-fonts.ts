@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 
-import type { Lang } from '@jianjioffice/i18n'
-import { fontFamiliesFor, systemFamiliesBesidesCandidates } from '@jianjioffice/ui'
+import type { Lang } from '@jianjingoffice/i18n'
+import { fontFamiliesFor, systemFamiliesBesidesCandidates } from '@jianjingoffice/ui'
 
 let cached: readonly string[] | null = null
 let pending: Promise<readonly string[]> | null = null

@@ -1,4 +1,4 @@
-import type { Block } from '@jianjioffice/docx-engine'
+import type { Block } from '@jianjingoffice/docx-engine'
 import { Extension } from '@tiptap/core'
 import { Fragment, Mark, type Node as ProseMirrorNode, type Schema } from '@tiptap/pm/model'
 import { Plugin, PluginKey } from '@tiptap/pm/state'

@@ -1,4 +1,4 @@
-import type { Run } from '@jianjioffice/docx-engine'
+import type { Run } from '@jianjingoffice/docx-engine'
 import { latinLineFactor } from '../text-layout/font-rules'
 import { holdsNoMarkup, isFontName } from './pasted-values'
 

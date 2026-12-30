@@ -190,7 +190,7 @@ const keep = (docPath: string, name: string) => {
 
 test('Restart each page numbers a dozen footnotes page by page: screen, print, file, reopen, edits', async () => {
   test.setTimeout(300_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-footnote-each-page-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-footnote-each-page-')))
   const docPath = join(dir, 'each-page.docx')
   // a short line, then twelve paragraphs with a note each, four to a page; the last one refers to the sixth note
   const body =
@@ -344,7 +344,7 @@ test('Restart each page numbers a dozen footnotes page by page: screen, print, f
 
 test('This section restarts on each page while the section before it counts on; start value and format follow', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-footnote-each-page-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-footnote-each-page-')))
   const docPath = join(dir, 'each-page-section.docx')
   // six notes over two pages, a next-page section break, then six more over two pages
   const body =

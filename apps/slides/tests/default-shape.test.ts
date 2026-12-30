@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import type { RenderNode } from '@jianjioffice/pptx-render'
+import type { RenderNode } from '@jianjingoffice/pptx-render'
 import {
   defaultShapeStyle,
   defaultTextBoxStyle,

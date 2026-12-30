@@ -1,4 +1,4 @@
-import '@jianjioffice/ui/tokens.css'
+import '@jianjingoffice/ui/tokens.css'
 import {
   VOICE_SAMPLE_RATE,
   type VoiceConfirm,
@@ -9,7 +9,7 @@ import {
   type VoiceSpeechReport,
   type VoiceWindowApi,
 } from '../../../shared/voice-api'
-import { isLang, type Lang } from '@jianjioffice/i18n'
+import { isLang, type Lang } from '@jianjingoffice/i18n'
 import { applyDocumentLang, voiceUiStrings, windowLang } from './i18n/strings-voice-ui'
 import {
   type SpeechDecoder,
@@ -20,7 +20,7 @@ import {
 import { type SpeechScorer, loadSpeechScorer } from './speech-model'
 import { createVad, toPcm16 } from './vad'
 
-const api = (window as unknown as { jianjiofficeVoice: VoiceWindowApi }).jianjiofficeVoice
+const api = (window as unknown as { jianjingofficeVoice: VoiceWindowApi }).jianjingofficeVoice
 
 const el = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T
 const mic = el<HTMLButtonElement>('mic')

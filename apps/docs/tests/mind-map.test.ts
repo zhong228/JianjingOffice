@@ -12,9 +12,9 @@ import {
   mindMapToMermaid,
   parseMindMapTree,
   wrapLabel,
-} from '@jianjioffice/agent-core/mind-map'
+} from '@jianjingoffice/agent-core/mind-map'
 import { AGENT_SYSTEM_PROMPT } from '../src/renderer/ai/protocol'
-import type { MindMapTreeNode } from '@jianjioffice/agent-core'
+import type { MindMapTreeNode } from '@jianjingoffice/agent-core'
 
 const NUM_IDS = { bullet: null, ordered: null }
 
@@ -38,7 +38,7 @@ function fixtureEditor(): Editor {
       type: 'doc',
       content: [
         heading('Chapter 1 Overview'),
-        para('JianjiOffice is an AI office suite.'),
+        para('JianjingOffice is an AI office suite.'),
         heading('Risk Notes'),
         para('This document is for reference only.'),
       ],
@@ -420,7 +420,7 @@ describe('generate_mindmap tool', () => {
 
 describe('MIND_MAP_TOOL schema', () => {
   it('gives every array an items schema (Gemini refuses the whole request without one)', () => {
-    // jianjioffice#2059: the leaf `children` array carried only a description,
+    // jianjingoffice#2059: the leaf `children` array carried only a description,
     // and the API answered "...properties[children].items: missing field".
     const walk = (node: unknown): void => {
       if (typeof node !== 'object' || node === null) return

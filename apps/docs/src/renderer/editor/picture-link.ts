@@ -5,7 +5,7 @@
 import type { Editor } from '@tiptap/core'
 import type { Node as PmNode } from '@tiptap/pm/model'
 import { NodeSelection, type Transaction } from '@tiptap/pm/state'
-import { samePictureHyperlink, type PictureHyperlink } from '@jianjioffice/docx-engine'
+import { samePictureHyperlink, type PictureHyperlink } from '@jianjingoffice/docx-engine'
 import { changePictureEditor } from './picture-bytes'
 
 export interface PictureLinkTarget {

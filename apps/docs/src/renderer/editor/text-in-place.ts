@@ -1,4 +1,4 @@
-import { mapParagraphText, type ParagraphTextEdit, type Run } from '@jianjioffice/docx-engine'
+import { mapParagraphText, type ParagraphTextEdit, type Run } from '@jianjingoffice/docx-engine'
 
 export interface RunIdentity {
   /** everything a save compares about the run except its text */
@@ -113,7 +113,7 @@ function hunksOf(a: number[], b: number[]): Hunk[] {
 
 /**
  * A paragraph whose edit changed text only, written as its own XML with that text put into the
- * w:t elements it sits in (jianjioffice#3311): run properties, comment and bookmark anchors,
+ * w:t elements it sits in (jianjingoffice#3311): run properties, comment and bookmark anchors,
  * revision records and run boundaries are the file's own bytes. The XML itself when no text
  * changed; null when the edit is more than text in runs that are already there (new formatting,
  * a tracked change, a tab or break, a field or picture touched), or when the XML does not read

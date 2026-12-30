@@ -35,11 +35,11 @@ vi.mock('electron', () => ({
   },
 }))
 
-vi.mock('@jianjioffice/cli/agent-skills', () => {
+vi.mock('@jianjingoffice/cli/agent-skills', () => {
   const skillsDir = '/home/me/.claude/skills'
   return {
     LEDGER_KEY: 'agentSkillInstalls',
-    bundledSkillFrom: () => ({ name: 'jianjioffice', version: '1.0.0', text: 'x' }),
+    bundledSkillFrom: () => ({ name: 'jianjingoffice', version: '1.0.0', text: 'x' }),
     buildSkillZip: async () => Buffer.alloc(0),
     detectAgents: () => [{ id: 'claude-code', label: 'Claude Code', skillsDir }],
     agentTarget: (id: string) =>
@@ -49,14 +49,17 @@ vi.mock('@jianjioffice/cli/agent-skills', () => {
     },
     uninstallSkill: () => false,
     ledgerFromSettings: () => ({ version: '1.0.0', installs: {} }),
-    readInstallState: (dir: string) => ({ status: 'missing', path: `${dir}/jianjioffice/SKILL.md` }),
+    readInstallState: (dir: string) => ({
+      status: 'missing',
+      path: `${dir}/jianjingoffice/SKILL.md`,
+    }),
     findLegacySkillCopies: () => [],
     sweepLegacySkillCopies: () => ({ removed: [], kept: [] }),
     currentSkillInstalled: () => false,
   }
 })
 
-vi.mock('@jianjioffice/cli/install', () => ({ inspectCliLink: () => ({ linked: false }) }))
+vi.mock('@jianjingoffice/cli/install', () => ({ inspectCliLink: () => ({ linked: false }) }))
 
 import { registerIntegrationsIpc } from '../src/main/integrations-ipc'
 import { INTEGRATIONS_CHANNELS } from '../src/shared/integrations-api'
@@ -81,12 +84,12 @@ beforeEach(() => {
   h.handlers.clear()
   h.installed.length = 0
   h.dialogResult = { canceled: true, filePaths: [] }
-  dir = mkdtempSync(join(tmpdir(), 'jianjioffice-integrations-'))
-  userData = mkdtempSync(join(tmpdir(), 'jianjioffice-userdata-'))
-  fakeHome = mkdtempSync(join(tmpdir(), 'jianjioffice-fakehome-'))
+  dir = mkdtempSync(join(tmpdir(), 'jianjingoffice-integrations-'))
+  userData = mkdtempSync(join(tmpdir(), 'jianjingoffice-userdata-'))
+  fakeHome = mkdtempSync(join(tmpdir(), 'jianjingoffice-fakehome-'))
   realHome = process.env.HOME
   process.env.HOME = fakeHome
-  writeFileSync(join(dir, 'SKILL.md'), '---\nname: jianjioffice\n---\n')
+  writeFileSync(join(dir, 'SKILL.md'), '---\nname: jianjingoffice\n---\n')
   writeFileSync(join(dir, 'package.json'), JSON.stringify({ version: '0.0.0' }))
   registerIntegrationsIpc({
     settingsPath: () => join(dir, 'app-settings.json'),

@@ -15,11 +15,11 @@ export const pl = {
   micOffState: 'Mikrofon wyłączony — kliknij, aby zacząć',
   noDocument: 'Brak otwartego dokumentu',
   fastNotReady:
-    'Szybki model nie jest skonfigurowany. Zaloguj się do JianjiOffice albo uzupełnij go w Ustawienia \u203a Ogólne \u203a Modele sterowania głosem.',
+    'Szybki model nie jest skonfigurowany. Zaloguj się do JianjingOffice albo uzupełnij go w Ustawienia \u203a Ogólne \u203a Modele sterowania głosem.',
   asrNotReady:
-    'Rozpoznawanie mowy nie jest skonfigurowane, więc działają tylko wpisywane polecenia. Zaloguj się do JianjiOffice albo uzupełnij je w Ustawienia \u203a Ogólne \u203a Modele sterowania głosem.',
+    'Rozpoznawanie mowy nie jest skonfigurowane, więc działają tylko wpisywane polecenia. Zaloguj się do JianjingOffice albo uzupełnij je w Ustawienia \u203a Ogólne \u203a Modele sterowania głosem.',
   ttsNotReady:
-    'Odpowiedzi głosowe nie są skonfigurowane, więc odpowiedzi pojawiają się tylko jako tekst. Zaloguj się do JianjiOffice albo uzupełnij je w Ustawienia \u203a Ogólne \u203a Modele sterowania głosem.',
+    'Odpowiedzi głosowe nie są skonfigurowane, więc odpowiedzi pojawiają się tylko jako tekst. Zaloguj się do JianjingOffice albo uzupełnij je w Ustawienia \u203a Ogólne \u203a Modele sterowania głosem.',
   micDenied: 'Odmówiono dostępu do mikrofonu.',
   micMissing: 'Nie znaleziono mikrofonu. Podłącz mikrofon i spróbuj ponownie.',
   micBusy: 'Nie można otworzyć mikrofonu. Być może używa go inna aplikacja.',
@@ -55,26 +55,26 @@ export const pl = {
   asr: 'Rozpoznawanie mowy',
   tts: 'Odpowiedzi głosowe',
   fast: 'Szybki model',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'Model główny',
   custom: 'Własny (zgodny z OpenAI)',
   voice: 'Głos',
-  asrJianjiOffice: 'Rozpoznaje na bieżąco, gdy mówisz, przez Twoje konto JianjiOffice.',
-  ttsJianjiOffice: 'Głosy przez Twoje konto JianjiOffice.',
-  fastJianjiOffice:
-    'DeepSeek V4.1 Flash Ultra-fast przez Twoje konto JianjiOffice. Rozumie każde polecenie i wybiera działanie.',
+  asrJianjingOffice: 'Rozpoznaje na bieżąco, gdy mówisz, przez Twoje konto JianjingOffice.',
+  ttsJianjingOffice: 'Głosy przez Twoje konto JianjingOffice.',
+  fastJianjingOffice:
+    'DeepSeek V4.1 Flash Ultra-fast przez Twoje konto JianjingOffice. Rozumie każde polecenie i wybiera działanie.',
   fastMain:
     'Używa modelu wybranego w sekcji „Model AI” (teraz: {model}). Musi obsługiwać wywołania narzędzi i obrazy na wejściu; wolniejszy model spowalnia każde polecenie.',
   fastMainNone: 'W sekcji „Model AI” nie skonfigurowano jeszcze żadnego modelu.',
   fastMainSignIn:
-    'Model wybrany w sekcji „Model AI” należy do JianjiOffice. Zaloguj się do JianjiOffice albo wybierz tam inny model.',
+    'Model wybrany w sekcji „Model AI” należy do JianjingOffice. Zaloguj się do JianjingOffice albo wybierz tam inny model.',
   asrUrlHint: 'Musi obsługiwać /audio/transcriptions',
   ttsUrlHint: 'Musi obsługiwać /audio/speech',
   fastUrlHint: 'Musi obsługiwać /chat/completions z wywołaniami narzędzi i obrazami na wejściu',
   signedOut:
-    'Nie jesteś zalogowany do JianjiOffice. Zaloguj się, aby używać JianjiOffice we wszystkich trzech, albo wpisz poniżej własnych dostawców.',
+    'Nie jesteś zalogowany do JianjingOffice. Zaloguj się, aby używać JianjingOffice we wszystkich trzech, albo wpisz poniżej własnych dostawców.',
   notSetUp: 'Nie skonfigurowano',
-  needsSignIn: 'Zaloguj się do JianjiOffice',
+  needsSignIn: 'Zaloguj się do JianjingOffice',
   needs: 'Nie skonfigurowano: {blocks}',
   prefsTitle: 'Preferencje sterowania głosem',
   shortcut: 'Skrót',

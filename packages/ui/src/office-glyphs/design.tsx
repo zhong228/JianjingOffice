@@ -4,7 +4,7 @@ import type { Glyph } from '../word-glyph'
 export const DESIGN_GLYPHS = {
   // ---- Document Formatting ----
   // Themes: Word's composition - a large "Aa" over a row of three theme
-  // colour squares (red, orange, blue) - set on the JianjiOffice page, with a
+  // colour squares (red, orange, blue) - set on the JianjingOffice page, with a
   // clean letterform and evenly spaced squares
   designThemes: {
     box: 32,
@@ -129,7 +129,7 @@ export const DESIGN_GLYPHS = {
     ),
   },
   // Page Borders: Word's composition - an orange frame that follows the page
-  // outline, fold included - set inside the JianjiOffice page silhouette. The
+  // outline, fold included - set inside the JianjingOffice page silhouette. The
   // frame steps round the fold, one unit of paper clear of its lines.
   designPageBorders: {
     box: 32,

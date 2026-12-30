@@ -1,5 +1,5 @@
-import { PENCIL_GRAIN_ALPHA, pencilGrain } from '@jianjioffice/ui'
-import type { PictureRenderNode, RenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import { PENCIL_GRAIN_ALPHA, pencilGrain } from '@jianjingoffice/ui'
+import type { PictureRenderNode, RenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 import type { InkPartOp, InkStrokeOp } from '../shared/ipc'
 
 /**

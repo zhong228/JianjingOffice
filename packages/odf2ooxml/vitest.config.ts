@@ -7,17 +7,17 @@ export default defineConfig({
       // resolve the sibling source packages by exact path (not via node_modules), so
       // a git worktree whose node_modules is linked to another checkout still
       // tests against the local engine edits. Exact regexes: a string find would
-      // also swallow the engine's own '@jianjioffice/pptx-engine/custgeom' subpath.
+      // also swallow the engine's own '@jianjingoffice/pptx-engine/custgeom' subpath.
       {
-        find: /^@jianjioffice\/docx-engine$/,
+        find: /^@jianjingoffice\/docx-engine$/,
         replacement: fileURLToPath(new URL('../docx-engine/src/index.ts', import.meta.url)),
       },
       {
-        find: /^@jianjioffice\/pptx-engine$/,
+        find: /^@jianjingoffice\/pptx-engine$/,
         replacement: fileURLToPath(new URL('../pptx-engine/src/index.ts', import.meta.url)),
       },
       {
-        find: /^@jianjioffice\/pptx-engine\/custgeom$/,
+        find: /^@jianjingoffice\/pptx-engine\/custgeom$/,
         replacement: fileURLToPath(new URL('../pptx-engine/src/custgeom.ts', import.meta.url)),
       },
     ],

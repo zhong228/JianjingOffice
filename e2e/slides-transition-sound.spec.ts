@@ -94,7 +94,7 @@ async function launch(
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()
@@ -161,7 +161,7 @@ const WAV = Buffer.concat([
 
 test('a transition sound is kept in the deck through a change of transition, and plays in the show', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-trans-sound-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-trans-sound-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const pick = { timeout: 15_000 }

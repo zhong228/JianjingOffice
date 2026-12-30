@@ -15,7 +15,7 @@ export interface QuickWords {
   zoomFit: string[]
   undo: string[]
   redo: string[]
-  /** JianjiOffice's home page, in words that cannot mean the start of a document */
+  /** JianjingOffice's home page, in words that cannot mean the start of a document */
   home: string[]
   again: string[]
   save: string[]

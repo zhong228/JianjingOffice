@@ -1,4 +1,4 @@
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import type { SlideUpdate } from './ipc'
 
 let refreshDeck: (() => void) | null = null

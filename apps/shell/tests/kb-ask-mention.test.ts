@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { KbFileInfo } from '@jianjioffice/agent-core'
+import type { KbFileInfo } from '@jianjingoffice/agent-core'
 import {
   matchMentionFiles,
   mentionToken,

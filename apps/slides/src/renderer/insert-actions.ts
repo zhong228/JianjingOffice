@@ -24,7 +24,7 @@ import {
 } from './TextEditOverlay'
 import { FIT_WIDTH } from './app-constants'
 import { fileExt } from '../shared/media-kinds'
-import type { WordArtPreset } from '@jianjioffice/ui'
+import type { WordArtPreset } from '@jianjingoffice/ui'
 import {
   chartInsertDefaults,
   chartSampleData,

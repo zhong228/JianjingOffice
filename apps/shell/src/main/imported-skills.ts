@@ -15,12 +15,12 @@ import {
 import { readFile, readdir } from 'node:fs/promises'
 import { basename, dirname, isAbsolute, join, resolve, sep } from 'node:path'
 import JSZip from 'jszip'
-import { classifySkill, parseSkillFrontmatter } from '@jianjioffice/agent-core'
-import { getUiLang } from '@jianjioffice/i18n'
+import { classifySkill, parseSkillFrontmatter } from '@jianjingoffice/agent-core'
+import { getUiLang } from '@jianjingoffice/i18n'
 import type { FoundSkill, RecommendedSkill } from '../shared/found-skill'
 
 /**
- * The skills a user installed into JianjiOffice.
+ * The skills a user installed into JianjingOffice.
  *
  * Only `<userData>/skills/<name>/SKILL.md` counts. Nothing is scanned from a
  * coding agent's directories: a developer's `.claude` holds git, test and
@@ -341,7 +341,7 @@ export function isKnownSkillPath(path: unknown, root: string): path is string {
   return resolve(root) === dirname(dirname(file))
 }
 
-/** `metadata:\n  version: x` in the frontmatter, the same shape skills/jianjioffice uses */
+/** `metadata:\n  version: x` in the frontmatter, the same shape skills/jianjingoffice uses */
 export function skillVersion(path: string): string {
   try {
     const fm = parseSkillFrontmatter(readFileSync(path, 'utf8'))

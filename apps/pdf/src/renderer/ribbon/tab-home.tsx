@@ -1,14 +1,14 @@
 // Home: App passes its state and handlers in `h`.
 import { PdfGroup } from './group'
-import { IconAiKeyPoints, IconAiSummarize } from '@jianjioffice/ui/chrome-icons'
+import { IconAiKeyPoints, IconAiSummarize } from '@jianjingoffice/ui/chrome-icons'
 import { RbCaret } from './caret'
 import { AiSplit } from './ai-split'
 import { DocsGlyph, PdfGlyph } from './pdf-glyphs'
-import { platformShortcuts } from '@jianjioffice/i18n'
+import { platformShortcuts } from '@jianjingoffice/i18n'
 import type { PdfRibbonHost } from './host'
 import type { SharedGroups } from './shared-groups'
 
-/** JianjiOffice on a card of its own beside the band, on every tab: one split button, as in Docs */
+/** JianjingOffice on a card of its own beside the band, on every tab: one split button, as in Docs */
 export function AiCard({ h }: { h: PdfRibbonHost }) {
   const { aiCollapsed, aiSelection, runAiPreset, setAiCollapsed, t } = h
   return (

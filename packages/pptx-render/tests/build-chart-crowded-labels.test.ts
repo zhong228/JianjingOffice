@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import * as opentype from 'opentype.js'
 import { describe, expect, it } from 'vitest'
-import { buildChartSpaceXml, parseChartXml, type ChartModel } from '@jianjioffice/pptx-engine'
+import { buildChartSpaceXml, parseChartXml, type ChartModel } from '@jianjingoffice/pptx-engine'
 import {
   STAGE_AXIS_FILL,
   buildChartNode,

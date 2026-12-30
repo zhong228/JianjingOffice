@@ -1,11 +1,11 @@
-import { elementDurableId, openPptx, slideDurableId } from '@jianjioffice/pptx-engine'
+import { elementDurableId, openPptx, slideDurableId } from '@jianjingoffice/pptx-engine'
 import {
   buildRenderSlide,
   EMU_PER_PX_96,
   imageSizeFromBytes,
   type FontMetricsProvider,
   type ImageSize,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import { auditSlideFindings, type AuditFinding } from './layout-audit'
 
 export interface DeckAuditPage {

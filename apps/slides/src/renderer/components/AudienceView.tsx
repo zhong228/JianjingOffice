@@ -12,7 +12,7 @@
  */
 import type Konva from 'konva'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { RenderFill, RenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderFill, RenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 import type {
   AnimationItem,
   ShapeKey,

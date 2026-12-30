@@ -2,7 +2,7 @@
  * Drawing side of the behaviour-driven animation effects: the reveal filters of
  * <p:animEffect> as clip paths, and the colour effects as a recoloured copy of the node.
  */
-import type { RenderFill, RenderNode, ShapeRenderNode } from '@jianjioffice/pptx-render'
+import type { RenderFill, RenderNode, ShapeRenderNode } from '@jianjingoffice/pptx-render'
 import type { AnimTint, NodeAnimState } from './animation-play'
 
 interface Rect {

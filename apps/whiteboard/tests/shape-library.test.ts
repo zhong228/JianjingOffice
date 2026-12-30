@@ -64,7 +64,7 @@ describe('shape library', () => {
 
   it('opens a file written before the library without changing it', () => {
     const old = {
-      format: 'jianjioffice-whiteboard',
+      format: 'jianjingoffice-whiteboard',
       version: 1,
       title: 'Old',
       shapes: [

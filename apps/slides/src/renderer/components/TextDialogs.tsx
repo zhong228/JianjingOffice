@@ -9,14 +9,14 @@ import {
   stepOnGrid,
   type DropdownOption,
   type StepDirection,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   EMU_PER,
   TWIPS_PER,
   UNIT_STEP,
   formatLength,
   parseLengthEmu,
-} from '@jianjioffice/ui/measurement'
+} from '@jianjingoffice/ui/measurement'
 import { ColorDropdown } from './ColorDropdown'
 import { FieldError } from './FieldError'
 import { useModalDialog } from './modal-dialog'

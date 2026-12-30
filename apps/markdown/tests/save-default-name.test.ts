@@ -79,12 +79,12 @@ vi.mock('electron', () => ({
   },
 }))
 
-vi.mock('@jianjioffice/electron-utils', () => ({
+vi.mock('@jianjingoffice/electron-utils', () => ({
   configuredDefaultSaveDir: vi.fn(() => tmpdir()),
   contextMenuLabels: vi.fn(() => ({})),
   installContextMenu: vi.fn(),
   installNavigationGuard: vi.fn(),
-  rendererUrl: vi.fn(() => 'jianjioffice-app://markdown/index.html'),
+  rendererUrl: vi.fn(() => 'jianjingoffice-app://markdown/index.html'),
   safeExternalUrl: vi.fn(() => null),
   showOpenDialogWithMemory: vi.fn(),
   showSaveDialogWithMemory: (...args: unknown[]) => showSaveDialogWithMemory(...args),

@@ -1,4 +1,4 @@
-import { NumberSpin } from '@jianjioffice/ui'
+import { NumberSpin } from '@jianjingoffice/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { McpStatus } from '../../shared/home-api'
@@ -11,11 +11,11 @@ import type { TFunc } from './locale'
 
 /**
  * mcp.json snippet a client needs to reach the local server. Named apart from
- * the stdio `jianjioffice` entry (part A) so both can live in one config file.
+ * the stdio `jianjingoffice` entry (part A) so both can live in one config file.
  */
 export function mcpConfigExample(port: string): string {
   return JSON.stringify(
-    { mcpServers: { 'jianjioffice-editor': { url: `http://127.0.0.1:${port}/mcp` } } },
+    { mcpServers: { 'jianjingoffice-editor': { url: `http://127.0.0.1:${port}/mcp` } } },
     null,
     2,
   )

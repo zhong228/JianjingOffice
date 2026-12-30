@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 test('text is underlined and stood at the top or bottom of its box, and a box is placed by number', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-text-stand-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-text-stand-'))
   const source = join(dir, 'stand.whiteboard')
   await writeFile(
     source,

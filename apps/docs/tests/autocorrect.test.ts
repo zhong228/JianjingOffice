@@ -5,7 +5,7 @@ import {
   parseDocx,
   type BlankDocxOptions,
   type StyleUpsert,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { blocksToPmDoc } from '../src/renderer/editor/convert'
 import {
   AUTOCORRECT_KEY,

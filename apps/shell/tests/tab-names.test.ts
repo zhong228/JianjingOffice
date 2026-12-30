@@ -22,7 +22,7 @@ describe('tabFolderLabels', () => {
     const labels = tabFolderLabels([
       tab('a', '/Users/me/ProjectA/report.docx'),
       tab('b', '/Users/me/ProjectA/budget.xlsx'),
-      tab('home', undefined, 'JianjiOffice'),
+      tab('home', undefined, 'JianjingOffice'),
     ])
     expect(labels.size).toBe(0)
   })

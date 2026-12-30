@@ -8,9 +8,9 @@ export const cs = {
   aiStarterPolishAll: 'Upravit tón na profesionálnější',
   aiStarterContinue: 'Pokračovat v psaní od konce',
   aiStarterFillTemplate: 'Vyplnit zástupné texty',
-  aiGskLoginBtn: 'Přihlásit se ke JianjiOffice',
-  aiGskLoginOk: 'Přihlášeno ke JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Přihlásit se ke JianjingOffice',
+  aiGskLoginOk: 'Přihlášeno ke JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'Otevřít asistenta AI',
   aiSummarizeBtn: 'Shrnutí AI',
   aiSummarizePrompt: 'Shrňte hlavní obsah a klíčové body tohoto dokumentu',
@@ -135,8 +135,7 @@ export const cs = {
   aiOverloadedError: 'Služba AI je právě zaneprázdněna – zkuste to prosím za chvíli znovu',
   aiNetworkError:
     'Problém se sítí: nepodařilo se připojit ke službě AI. Zkontrolujte připojení a zkuste to znovu',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiSumReadAttachment: 'Přečtena příloha',
   aiSumImageAttachment: 'Obrázková příloha {name}',
   aiSumRead: 'Přečteno {name}',

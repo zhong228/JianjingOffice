@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 
 import type { ScreenSourcesResult } from '../shared/desktop-api'
 import { useI18n } from './i18n/locale'

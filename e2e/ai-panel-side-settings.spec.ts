@@ -45,7 +45,7 @@ test('AI panel side persists across restart and updates an open Docs tab without
     await editor.mouse.up()
     await expect.poll(async () => (await dock.boundingBox())!.width).toBeGreaterThan(before + 30)
     await editor.getByRole('button', { name: 'Collapse panel', exact: true }).click()
-    // collapsed, the panel leaves no rail: the ribbon's JianjiOffice AI button brings it back
+    // collapsed, the panel leaves no rail: the ribbon's JianjingOffice AI button brings it back
     await expect.poll(async () => Math.round((await dock.boundingBox())!.width)).toBe(0)
     await editor.locator('.ribbon-body .ai-entry').click()
     await expect(draft).toBeVisible()

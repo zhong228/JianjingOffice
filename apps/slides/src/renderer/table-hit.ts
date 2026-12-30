@@ -1,4 +1,4 @@
-import type { TableRenderNode } from '@jianjioffice/pptx-render'
+import type { TableRenderNode } from '@jianjingoffice/pptx-render'
 
 export function tableLocalPointFromStage(
   stagePoint: { x: number; y: number },

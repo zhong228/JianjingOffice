@@ -5,7 +5,7 @@
  */
 import { memo, useMemo, useState } from 'react'
 import type { ReactElement } from 'react'
-import { useImeEnterGuard } from '@jianjioffice/ui'
+import { useImeEnterGuard } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 import type { ParseMap } from '../document/parse-map'
 import {

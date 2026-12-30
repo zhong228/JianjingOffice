@@ -15,7 +15,7 @@
  * screen, W/, white screen; digits + Enter go to that slide number; Esc exit.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import type {
   ActionTargetOp,
   AnimationItem,

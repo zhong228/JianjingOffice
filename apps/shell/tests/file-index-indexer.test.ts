@@ -16,8 +16,8 @@ let store: FileIndexStore
 let indexer: FileIndexer | null
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'jianjioffice-indexer-'))
-  storeDir = mkdtempSync(join(tmpdir(), 'jianjioffice-indexer-db-'))
+  dir = mkdtempSync(join(tmpdir(), 'jianjingoffice-indexer-'))
+  storeDir = mkdtempSync(join(tmpdir(), 'jianjingoffice-indexer-db-'))
   mkdirSync(join(dir, 'hang'))
   writeFileSync(join(dir, 'hang', 'poison.pdf'), 'unparseable')
   mkdirSync(join(dir, 'good'))

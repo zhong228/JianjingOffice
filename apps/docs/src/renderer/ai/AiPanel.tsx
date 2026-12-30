@@ -15,11 +15,11 @@ import {
   useAiStreamScroll,
   useChatRunQueue,
   aiReplyStyleSuffix,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { aiRevisionAuthor } from './revision-author'
 import type { Editor } from '@tiptap/core'
-import type { Block } from '@jianjioffice/docx-engine'
+import type { Block } from '@jianjingoffice/docx-engine'
 import {
   AgentLoop,
   composeSkills,
@@ -29,9 +29,12 @@ import {
   type AgentImage,
   type KbFileInfo,
   type MindMapTreeNode,
-} from '@jianjioffice/agent-core'
+} from '@jianjingoffice/agent-core'
 import { redactTextBetween, type RedactableNode } from './redact-view'
-import { imageGenerationAvailable, mediaAnalysisAvailable } from '@jianjioffice/ai-provider/browser'
+import {
+  imageGenerationAvailable,
+  mediaAnalysisAvailable,
+} from '@jianjingoffice/ai-provider/browser'
 import type { AiSettings, AttachmentAddResult, AttachmentMeta } from '../../shared/ipc'
 import { ATTACHMENT_IMAGE_EXTS } from '../../shared/ipc'
 import {
@@ -44,7 +47,7 @@ import {
   saveAiPanelWidth,
   SentAttachments,
   truncateCardName,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import type { PmNode } from '../editor/convert'
 import { TABLE_TRAILING_SKIP } from '../editor/extensions'
 import { PERM_REGIONS_LOAD } from '../editor/perm-regions'
@@ -91,15 +94,15 @@ import { createSkillsSkill } from './skills-skill'
 import { boundChatHistory } from './chat-retention'
 import { createElectronTransport } from './transport'
 import { useI18n, t as tModule, aiLangDirective, type StringKey } from '../i18n/locale'
-import { createFileNav, Markdown } from '@jianjioffice/ui'
+import { createFileNav, Markdown } from '@jianjingoffice/ui'
 import {
-  JianjiOfficeChat,
-  JianjiOfficeComposer,
-  JianjiOfficeEmptyState,
-  JianjiOfficeLoginButton,
-  JianjiOfficeMark,
-  JianjiOfficePanel,
-  JianjiOfficeRetryIcon,
+  JianjingOfficeChat,
+  JianjingOfficeComposer,
+  JianjingOfficeEmptyState,
+  JianjingOfficeLoginButton,
+  JianjingOfficeMark,
+  JianjingOfficePanel,
+  JianjingOfficeRetryIcon,
   AiRollbackButton,
   AiRolledBackNote,
   AiScopeQuote,
@@ -108,7 +111,7 @@ import {
   settleRolledBack,
   unmarkRolledBack,
   type AiScopeQuoteData,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { IconNewChat, IconSidebarCollapse, IconTrackChangesPill } from '../components/icons'
 
 const jsonByDoc = new WeakMap<object, RedactableNode>()
@@ -215,7 +218,7 @@ interface ChatEntry {
   error?: string
   streaming?: boolean
   turnLimit?: boolean
-  /** the run failed because JianjiOffice is signed out — render an inline sign-in button */
+  /** the run failed because JianjingOffice is signed out — render an inline sign-in button */
   loginRequired?: boolean
   /** tool executions performed during this assistant turn */
   tools?: ToolActivity[]
@@ -268,7 +271,7 @@ const PASTE_MIME_EXT: Record<string, string> = {
   'image/webp': 'webp',
 }
 
-/** File-type icons for attachment cards (JianjiOffice attachment icon set); exts the
+/** File-type icons for attachment cards (JianjingOffice attachment icon set); exts the
  *  attachment allowlist doesn't accept yet are mapped ahead so they light up when added */
 
 export { aiRevisionAuthor }
@@ -450,7 +453,7 @@ export function AiPanel({
   const [attachments, setAttachments] = useState<AttachmentMeta[]>([])
   const [attachedSkills, setAttachedSkills] = useState<string[]>([])
   const [attachNotice, setAttachNotice] = useState<string | null>(null)
-  /** data-URL previews for image attachments, keyed by path (JianjiOffice composer thumbnails) */
+  /** data-URL previews for image attachments, keyed by path (JianjingOffice composer thumbnails) */
   const [attachmentPreviews, setAttachmentPreviews] = useState<Record<string, string>>({})
   /** image paths with a read already issued — one readAttachmentImage per attach, even while pending */
   const previewRequestedRef = useRef(new Set<string>())
@@ -462,7 +465,7 @@ export function AiPanel({
     void refreshKbFiles()
   }, [])
 
-  // A browser-approved JianjiOffice login landed (from this panel's sign-in button
+  // A browser-approved JianjingOffice login landed (from this panel's sign-in button
   // or any other surface): confirm it where the user is and retire the inline
   // sign-in buttons — nothing else in an editor view changes visibly on login.
   useEffect(
@@ -619,7 +622,7 @@ export function AiPanel({
   }
   const trackChangesRef = useRef(trackChanges)
   trackChangesRef.current = trackChanges
-  /** "Selection only" (jianjioffice#3161): off by default; a send with a selection then carries only that selection */
+  /** "Selection only" (jianjingoffice#3161): off by default; a send with a selection then carries only that selection */
   const [selectionOnly, setSelectionOnly] = useState(false)
   const selectionOnlyRef = useRef(selectionOnly)
   selectionOnlyRef.current = selectionOnly
@@ -1016,13 +1019,13 @@ export function AiPanel({
           })
           // Signed-out failures get an inline sign-in button; detected via
           // gsk status rather than matching the localized error text — but only
-          // when JianjiOffice is the provider: a BYOK user's error (e.g. their own
-          // provider's rate limit) must not advertise a JianjiOffice sign-in (jianjioffice#1948)
+          // when JianjingOffice is the provider: a BYOK user's error (e.g. their own
+          // provider's rate limit) must not advertise a JianjingOffice sign-in (jianjingoffice#1948)
           void window.desktop
             .aiGskStatus()
             .then((status) => {
               if (status.loggedIn) return
-              if ((settingsRef.current?.provider ?? 'jianjioffice') !== 'jianjioffice') return
+              if ((settingsRef.current?.provider ?? 'jianjingoffice') !== 'jianjingoffice') return
               setChat((prev) => {
                 const next = [...prev]
                 const last = next.at(-1)
@@ -1509,7 +1512,7 @@ export function AiPanel({
         aria-label={t('appExpandAiPanel')}
         onClick={onExpand}
       >
-        <JianjiOfficeMark size={22} />
+        <JianjingOfficeMark size={22} />
       </button>
     )
   }
@@ -1518,7 +1521,7 @@ export function AiPanel({
   const workPlan = planWorkSessions(chat)
 
   return (
-    <JianjiOfficePanel
+    <JianjingOfficePanel
       ref={asideRef}
       title={t('aiPanelTitle')}
       style={{ width: '100%' }}
@@ -1569,7 +1572,7 @@ export function AiPanel({
         </>
       }
     >
-      <JianjiOfficeChat ref={logRef} onScroll={onLogScroll}>
+      <JianjingOfficeChat ref={logRef} onScroll={onLogScroll}>
         {/* past conversation (read-only transcript, not fed to the model), shown continuously with the current turn */}
         {historicChat.length > 0 && (
           <>
@@ -1602,7 +1605,7 @@ export function AiPanel({
           </>
         )}
         {chat.length === 0 && historicChat.length === 0 && (
-          <JianjiOfficeEmptyState
+          <JianjingOfficeEmptyState
             title={t(docEmpty ? 'aiEmptyDraftTitle' : 'aiEmptyTitle')}
             body={
               <>
@@ -1719,9 +1722,9 @@ export function AiPanel({
                 <div className="ai-msg-error">{t('aiErrorPrefix', { error: entry.error })}</div>
               )}
               {entry.loginRequired && (
-                <JianjiOfficeLoginButton onClick={() => void window.desktop.aiGskLogin()}>
+                <JianjingOfficeLoginButton onClick={() => void window.desktop.aiGskLogin()}>
                   {t('aiGskLoginBtn')}
-                </JianjiOfficeLoginButton>
+                </JianjingOfficeLoginButton>
               )}
               {/* reply footer: actions lead, the request's token total rests at the far end */}
               {(showToolbar || showUsage) && (
@@ -1769,7 +1772,7 @@ export function AiPanel({
                       aria-label={t('aiRegenerateTitle')}
                       data-tip={t('aiRegenerateTitle')}
                     >
-                      <JianjiOfficeRetryIcon />
+                      <JianjingOfficeRetryIcon />
                     </button>
                   )}
                   {entry.rolledBack && !entry.rollbackUndo && (
@@ -1814,7 +1817,7 @@ export function AiPanel({
             </div>
           )
         })}
-      </JianjiOfficeChat>
+      </JianjingOfficeChat>
 
       <div className="ai-composer">
         {attachNotice && <div className="ai-attach-notice">{attachNotice}</div>}
@@ -1952,7 +1955,7 @@ export function AiPanel({
           onSend={sendQueue}
           onFocus={(qid) => onQueueFocus?.(qid)}
         />
-        <JianjiOfficeComposer
+        <JianjingOfficeComposer
           replyStyleLang={lang}
           queueStrip={
             <AiQueueStrip
@@ -2113,7 +2116,7 @@ export function AiPanel({
                 disabled={trackChangesLocked}
                 data-tip={trackChanges ? t('aiTrackOnTitle') : t('aiTrackOffTitle')}
               >
-                {/* 18px: draws about 14 x 15px, the size (and area) of the lined icons in JianjiOffice's pills */}
+                {/* 18px: draws about 14 x 15px, the size (and area) of the lined icons in JianjingOffice's pills */}
                 <IconTrackChangesPill size={18} />
                 <span className="ai-track-label">{t('aiTrackChanges')}</span>
               </button>
@@ -2121,6 +2124,6 @@ export function AiPanel({
           }
         />
       </div>
-    </JianjiOfficePanel>
+    </JianjingOfficePanel>
   )
 }

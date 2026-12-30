@@ -92,20 +92,20 @@ interface Facade {
 }
 
 test('sheets: a row inserted into a table keeps its formats and the dropdown lists right', async () => {
-  const path = join(await mkdtemp(join(tmpdir(), 'jianjioffice-rules-e2e-')), 'tasks.xlsx')
+  const path = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-rules-e2e-')), 'tasks.xlsx')
   await writeFile(path, await workbook())
   const launched = await launchShell({
     onboardingSeen: true,
     videoDir: 'sheets-rules-after-insert',
     openFile: path,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
   })
   try {
     const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
     const rules = (step?: 'show Plan' | 'insert rows'): Promise<unknown[]> =>
       sheets.evaluate((step) => {
-        const debug = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+          .__jianjingofficeDebug
         const book = debug?.univerAPI.getActiveWorkbook()
         const [tasks, plan] = ['Tasks', 'Plan'].map((name) => book?.getSheetByName(name))
         if (step === 'show Plan') book!.setActiveSheet(plan!)

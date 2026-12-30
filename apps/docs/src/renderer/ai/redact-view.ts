@@ -2,7 +2,7 @@ import {
   redactTextBetween as redactRangeTextBetween,
   type WithheldMark,
   type WithheldNode,
-} from '@jianjioffice/agent-core/redact-range'
+} from '@jianjingoffice/agent-core/redact-range'
 import { REDACT_MARK, placeholderSource } from './redact'
 
 /**

@@ -3,7 +3,7 @@
 /// receive (one paper-sized box per page), shown one page at a time.
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { Dropdown, NumberSpin, dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { Dropdown, NumberSpin, dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 
 import type { PrinterInfo } from '../shared/desktop-api'
 import type { PageSetupJournalState } from './edit-journal'

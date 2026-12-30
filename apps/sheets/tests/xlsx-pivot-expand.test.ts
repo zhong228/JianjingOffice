@@ -10,10 +10,10 @@ import {
   PivotExpandError,
   createBufferEntrySource,
   planCellEditsToXlsx,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { PivotRefreshUpdate } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import { parsePivotDefinition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-pivot'
-import { recomputePivotData } from '@jianjioffice/xlsx-gateway/domain/pivot-engine'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { PivotRefreshUpdate } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import { parsePivotDefinition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-pivot'
+import { recomputePivotData } from '@jianjingoffice/xlsx-gateway/domain/pivot-engine'
 
 // ─── Minimal workbook fixture with one pivot table ───────────────────────────
 

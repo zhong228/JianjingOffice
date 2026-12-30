@@ -1,82 +1,82 @@
-# @jianjioffice/cli
+# @jianjingoffice/cli
 
-`jianjioffice` is the JianjiOffice command line. It exposes the suite's document engines
+`jianjingoffice` is the JianjingOffice command line. It exposes the suite's document engines
 to scripts and AI agents without opening a window: the packaged app runs the
 bundled CLI on its own Node runtime (`ELECTRON_RUN_AS_NODE`), so nothing extra
 has to be installed.
 
 ```
-jianjioffice info report.docx
-jianjioffice convert scan.pdf --to docx
-jianjioffice convert data.csv --to xlsx --out out/data.xlsx
-jianjioffice open report.docx
-jianjioffice convert scan.pdf --to pptx --json
-jianjioffice guide slides                         # op groups; `jianjioffice guide slides insert` for one group, `jianjioffice guide slides setText` for one op
-jianjioffice slides read deck.pptx [--full] [--comments] --json # durable ids + geometry an agent targets ops at; --full: whole text, tables, notes; charts carry `chart` (title, categories, series values; 24 points unless --full); --comments lists every review comment (slide, slideId, authorId, idx, author, date, text; authorId + idx feed deleteComment) while each page carries commentCount; text elements add `effective` (displayed style of the first run + `src` = the inheritance layer each value comes from)
-jianjioffice slides read deck.pptx --units in --json # box and size in inches (or cm, pt, px at 96 dpi) with `unit` named; default emu
-jianjioffice create --type pptx --ops deck.json --out deck.pptx
-jianjioffice create --type pptx --spec deck/pages --outline deck/outline.json --out deck.pptx   # one page spec file per slide (`jianjioffice guide slides design|spec`)
-jianjioffice create --type pptx --spec deck.json --out deck.pptx --render deck/previews --audit   # plus one PNG per slide (detail.previews) and the geometry audit (detail.audit) in the same call
-jianjioffice slides check deck/outline.json | deck/pages/03.json   # outline rules (exit 1 on errors) / build + audit one page file
-jianjioffice slides images deck/outline.json [--page n]   # the photos the outline plans: searched once, saved under deck/assets, one suggested per page, a contact sheet per query; after a look at a sheet, --page n --pick "3, 1" [--query "<the search>"] (or --pick "none: plainer words") says which candidates fit; with image generation configured, the pictures in image_prompts are made too
-jianjioffice slides replace deck.pptx --slide 2 --spec deck/pages/03.json   # rebuild one slide from its page file
-jianjioffice slides apply deck.pptx --ops edit.json [--dry-run] [--out copy.pptx]
-jianjioffice slides prompt request.json --stage style|outline|page|repair   # the system and user text of one generation request, as the app sends it
-jianjioffice slides audit deck.pptx [--slide 0] --json            # out_of_bounds / off_slide / text_overflow / text_overflow_width / overlap / picture_distorted: typed issues with durable ids and a setTransform `suggest` where geometry fixes it
-jianjioffice slides render deck.pptx --out shots/ [--scale 2]     # one PNG per slide through the app's PDF export
-jianjioffice render report.docx|book.xlsx|page.html|file.pdf --out shots/ [--page 3] [--scale 2]   # one PNG per page of any document, to look at what was made
-jianjioffice render deck.pptx --out shots/ --el e_12 [--pad 16]   # plus the page cropped to that element (<stem>-NN-e_12.png)
-jianjioffice render deck.pptx --out shots/ --grid [--cols 4] [--tile 320]   # plus <stem>-grid.png: every page on one contact sheet
-jianjioffice create --type whiteboard --out plan.board [--title "Launch plan"] [--ops ops.json]   # a blank board, or one built from ops (`jianjioffice guide whiteboard`)
-jianjioffice whiteboard read plan.board [--full] --json   # every object: durable id, kind, x/y/width/height in board pixels, color, text, lock state, connector ends
-jianjioffice whiteboard apply plan.board --ops edit.json [--dry-run] [--out copy.board]   # add, update, move, resize, delete, connect, disconnect, lock, unlock, order
-jianjioffice create --type xlsx --from table.json --out book.xlsx   # 2-D array or {sheets:[{name,rows}]}; "=..." cells are formulas
-jianjioffice create --type xlsx --from data.csv --out data.xlsx [--header] [--decimal ,]   # ISO dates become real dates; sep= lines are honoured
-jianjioffice sheet read book.xlsx [--sheet Data] [--range A1:D20] [--formats] [--notes] --json   # values, formulas, sheet features; --formats adds styles, widths, heights; --notes lists the sheet's notes and threaded comments (sheet, A1 address, author, text; threads add id, parentId, date, done)
-jianjioffice sheet apply book.xlsx --cells cells.json    # [{cell:"B2", value|formula, style?, sheet?}]
-jianjioffice sheet apply book.xlsx --ops ops.json [--dry-run]   # workbook DSL: cells, formats, charts, tables, filters, conditional formats, validation, links, notes, panes, page setup, sheets (`jianjioffice guide sheets`)
-jianjioffice sheet check book.xlsx --json                # formula errors, missing-sheet references, broken defined names, chart ranges off the data, ### columns (suggest: set_col_width), placeholder text, existing rules; exit 0
-jianjioffice sheet links book.xlsx                       # external [n] links: stored path, resolved path, reachable, source sheets
-jianjioffice sheet links book.xlsx --update              # re-read reachable sources and write the computed values as the formulas' cached <v> (formulas untouched; unreachable links keep their cache)
-jianjioffice sheet links book.xlsx --break 1,2           # break links: formulas become their cached values, the links' parts are removed and surviving links renumber
-jianjioffice sheet recalc book.xlsx --json               # recalculate every formula and write the results as their cached <v> (formulas untouched): what a workbook written by a library without values needs; reports the errors the formulas compute, and any formula the engine could not compute
-jianjioffice create --type docx --from report.md --out report.docx      # or --from fragment.html (restricted HTML); the new file carries Word-like docProps/core.xml + app.xml; --no-generator-fields drops the Application / AppVersion stamps
-jianjioffice convert notes.md --to docx|html
-jianjioffice convert report.docx --to html               # the Word editor's standalone-HTML export
-jianjioffice convert page.html --to docx                 # html2docx, same as the HTML app's Export as Word
-jianjioffice convert report.docx --to md                 # GFM via the markdown editor's serializer
-jianjioffice convert letter.doc --to docx                # Word 97-2003 .doc/.dot through the in-process doc2docx importer
-jianjioffice convert book.xlsx --to csv [--sheet Data] [--neutralize-formulas]   # one sheet, cell text as displayed, UTF-8 BOM, CRLF; --neutralize-formulas prefixes formula-like cells (=, @/+/- function calls, DDE) with an apostrophe — off by default so ordinary data keeps its bytes
-jianjioffice capabilities --json                        # which cloud features JianjiOffice has configured (no network call)
-jianjioffice search "electron headless export" [--images] [--max 6] --json
-jianjioffice image "isometric office, soft light" --aspect 16:9 --out hero.png
-jianjioffice media photo.jpg --ask "What text is in this picture?" --json
-jianjioffice docs read report.docx [--range 0-9] [--html] [--full] [--comments] [--revisions] [--header-footer] [--properties] --json   # blocks (--full: whole text; charts carry `chart` with their data, other protected blocks a `label` and their text; contentControls chain + inlineContentControls for w:sdt controls), comment threads, tracked changes, header/footer text, document properties (custom values plus their vt customTypes)
-jianjioffice docs apply report.docx --ops ops.json [--dry-run]           # apply_ops entries + insert_content / replace_blocks / insert_image / insert_chart / edit_chart / set_header_footer / reply_comment / resolve_comment / set_properties (document metadata; numeric/boolean custom values keep or take a typed vt type) / wrap_content_control / unwrap_content_control (nested tags unwrap level by level) / remove_parts (strip customXml + web-extension parts); findReplace reaches headers, footers and comments with target {"scope": ["document", "headers", "footers", "comments"]}
-jianjioffice docs check report.docx --json                               # fields without results, broken bookmark references, stale TOC, missing images, empty charts/headings, heading level skips, placeholder text, pending revisions, open comments; exit 0
-jianjioffice docs compare original.docx revised.docx --out redline.docx [--author name] [--date iso] [--granularity word|char] [--ignore formatting,case,whitespace]   # redline: the revised document with the differences marked as tracked insertions and deletions; --json reports the counts
-jianjioffice merge invoice-template.docx --data values.json --out invoice.docx [--force] [--strict]   # fill {{key}} placeholders in a docx/pptx/xlsx template; reports used, unused and unresolved keys (or --data '{"name":"Ada"}')
-jianjioffice pdf read scan.pdf [--page 3 | --range 1-5] [--full] --json     # text layer page by page (pages 1-20 by default, 4000 characters each) with page sizes and metadata; headless pdfium, no app process
-jianjioffice guide docs                                                   # op signatures + restricted-HTML rules (`guide <domain> --json` = the catalog with each op's schema and a fingerprint)
-jianjioffice selection report.docx --json   # what the user has selected in the editor showing the file
-jianjioffice skill list   # coding agents found on this machine and the skill version each has
-jianjioffice skill install --dir ./skills --force   # copy the bundled skill into a skills directory
-jianjioffice install-cli   # put jianjioffice on the PATH
-jianjioffice mcp --http 3000 [--host 127.0.0.1] [--token secret]   # Streamable HTTP for clients on other machines; omit --http for stdio
-jianjioffice mcp --compact-schemas   # advertise ops/cells/data as plain arrays instead of the per-op schema (smaller tools/list; also JIANJIOFFICE_MCP_COMPACT_SCHEMAS=1)
-jianjioffice mcp install all   # register the stdio server with every coding agent found (or one: claude-code, codex, cursor, gemini, copilot, opencode, windsurf, dsh, atomcode)
-jianjioffice mcp list          # each agent's MCP config and whether jianjioffice is registered; `mcp uninstall <agent>` removes the entry
+jianjingoffice info report.docx
+jianjingoffice convert scan.pdf --to docx
+jianjingoffice convert data.csv --to xlsx --out out/data.xlsx
+jianjingoffice open report.docx
+jianjingoffice convert scan.pdf --to pptx --json
+jianjingoffice guide slides                         # op groups; `jianjingoffice guide slides insert` for one group, `jianjingoffice guide slides setText` for one op
+jianjingoffice slides read deck.pptx [--full] [--comments] --json # durable ids + geometry an agent targets ops at; --full: whole text, tables, notes; charts carry `chart` (title, categories, series values; 24 points unless --full); --comments lists every review comment (slide, slideId, authorId, idx, author, date, text; authorId + idx feed deleteComment) while each page carries commentCount; text elements add `effective` (displayed style of the first run + `src` = the inheritance layer each value comes from)
+jianjingoffice slides read deck.pptx --units in --json # box and size in inches (or cm, pt, px at 96 dpi) with `unit` named; default emu
+jianjingoffice create --type pptx --ops deck.json --out deck.pptx
+jianjingoffice create --type pptx --spec deck/pages --outline deck/outline.json --out deck.pptx   # one page spec file per slide (`jianjingoffice guide slides design|spec`)
+jianjingoffice create --type pptx --spec deck.json --out deck.pptx --render deck/previews --audit   # plus one PNG per slide (detail.previews) and the geometry audit (detail.audit) in the same call
+jianjingoffice slides check deck/outline.json | deck/pages/03.json   # outline rules (exit 1 on errors) / build + audit one page file
+jianjingoffice slides images deck/outline.json [--page n]   # the photos the outline plans: searched once, saved under deck/assets, one suggested per page, a contact sheet per query; after a look at a sheet, --page n --pick "3, 1" [--query "<the search>"] (or --pick "none: plainer words") says which candidates fit; with image generation configured, the pictures in image_prompts are made too
+jianjingoffice slides replace deck.pptx --slide 2 --spec deck/pages/03.json   # rebuild one slide from its page file
+jianjingoffice slides apply deck.pptx --ops edit.json [--dry-run] [--out copy.pptx]
+jianjingoffice slides prompt request.json --stage style|outline|page|repair   # the system and user text of one generation request, as the app sends it
+jianjingoffice slides audit deck.pptx [--slide 0] --json            # out_of_bounds / off_slide / text_overflow / text_overflow_width / overlap / picture_distorted: typed issues with durable ids and a setTransform `suggest` where geometry fixes it
+jianjingoffice slides render deck.pptx --out shots/ [--scale 2]     # one PNG per slide through the app's PDF export
+jianjingoffice render report.docx|book.xlsx|page.html|file.pdf --out shots/ [--page 3] [--scale 2]   # one PNG per page of any document, to look at what was made
+jianjingoffice render deck.pptx --out shots/ --el e_12 [--pad 16]   # plus the page cropped to that element (<stem>-NN-e_12.png)
+jianjingoffice render deck.pptx --out shots/ --grid [--cols 4] [--tile 320]   # plus <stem>-grid.png: every page on one contact sheet
+jianjingoffice create --type whiteboard --out plan.board [--title "Launch plan"] [--ops ops.json]   # a blank board, or one built from ops (`jianjingoffice guide whiteboard`)
+jianjingoffice whiteboard read plan.board [--full] --json   # every object: durable id, kind, x/y/width/height in board pixels, color, text, lock state, connector ends
+jianjingoffice whiteboard apply plan.board --ops edit.json [--dry-run] [--out copy.board]   # add, update, move, resize, delete, connect, disconnect, lock, unlock, order
+jianjingoffice create --type xlsx --from table.json --out book.xlsx   # 2-D array or {sheets:[{name,rows}]}; "=..." cells are formulas
+jianjingoffice create --type xlsx --from data.csv --out data.xlsx [--header] [--decimal ,]   # ISO dates become real dates; sep= lines are honoured
+jianjingoffice sheet read book.xlsx [--sheet Data] [--range A1:D20] [--formats] [--notes] --json   # values, formulas, sheet features; --formats adds styles, widths, heights; --notes lists the sheet's notes and threaded comments (sheet, A1 address, author, text; threads add id, parentId, date, done)
+jianjingoffice sheet apply book.xlsx --cells cells.json    # [{cell:"B2", value|formula, style?, sheet?}]
+jianjingoffice sheet apply book.xlsx --ops ops.json [--dry-run]   # workbook DSL: cells, formats, charts, tables, filters, conditional formats, validation, links, notes, panes, page setup, sheets (`jianjingoffice guide sheets`)
+jianjingoffice sheet check book.xlsx --json                # formula errors, missing-sheet references, broken defined names, chart ranges off the data, ### columns (suggest: set_col_width), placeholder text, existing rules; exit 0
+jianjingoffice sheet links book.xlsx                       # external [n] links: stored path, resolved path, reachable, source sheets
+jianjingoffice sheet links book.xlsx --update              # re-read reachable sources and write the computed values as the formulas' cached <v> (formulas untouched; unreachable links keep their cache)
+jianjingoffice sheet links book.xlsx --break 1,2           # break links: formulas become their cached values, the links' parts are removed and surviving links renumber
+jianjingoffice sheet recalc book.xlsx --json               # recalculate every formula and write the results as their cached <v> (formulas untouched): what a workbook written by a library without values needs; reports the errors the formulas compute, and any formula the engine could not compute
+jianjingoffice create --type docx --from report.md --out report.docx      # or --from fragment.html (restricted HTML); the new file carries Word-like docProps/core.xml + app.xml; --no-generator-fields drops the Application / AppVersion stamps
+jianjingoffice convert notes.md --to docx|html
+jianjingoffice convert report.docx --to html               # the Word editor's standalone-HTML export
+jianjingoffice convert page.html --to docx                 # html2docx, same as the HTML app's Export as Word
+jianjingoffice convert report.docx --to md                 # GFM via the markdown editor's serializer
+jianjingoffice convert letter.doc --to docx                # Word 97-2003 .doc/.dot through the in-process doc2docx importer
+jianjingoffice convert book.xlsx --to csv [--sheet Data] [--neutralize-formulas]   # one sheet, cell text as displayed, UTF-8 BOM, CRLF; --neutralize-formulas prefixes formula-like cells (=, @/+/- function calls, DDE) with an apostrophe — off by default so ordinary data keeps its bytes
+jianjingoffice capabilities --json                        # which cloud features JianjingOffice has configured (no network call)
+jianjingoffice search "electron headless export" [--images] [--max 6] --json
+jianjingoffice image "isometric office, soft light" --aspect 16:9 --out hero.png
+jianjingoffice media photo.jpg --ask "What text is in this picture?" --json
+jianjingoffice docs read report.docx [--range 0-9] [--html] [--full] [--comments] [--revisions] [--header-footer] [--properties] --json   # blocks (--full: whole text; charts carry `chart` with their data, other protected blocks a `label` and their text; contentControls chain + inlineContentControls for w:sdt controls), comment threads, tracked changes, header/footer text, document properties (custom values plus their vt customTypes)
+jianjingoffice docs apply report.docx --ops ops.json [--dry-run]           # apply_ops entries + insert_content / replace_blocks / insert_image / insert_chart / edit_chart / set_header_footer / reply_comment / resolve_comment / set_properties (document metadata; numeric/boolean custom values keep or take a typed vt type) / wrap_content_control / unwrap_content_control (nested tags unwrap level by level) / remove_parts (strip customXml + web-extension parts); findReplace reaches headers, footers and comments with target {"scope": ["document", "headers", "footers", "comments"]}
+jianjingoffice docs check report.docx --json                               # fields without results, broken bookmark references, stale TOC, missing images, empty charts/headings, heading level skips, placeholder text, pending revisions, open comments; exit 0
+jianjingoffice docs compare original.docx revised.docx --out redline.docx [--author name] [--date iso] [--granularity word|char] [--ignore formatting,case,whitespace]   # redline: the revised document with the differences marked as tracked insertions and deletions; --json reports the counts
+jianjingoffice merge invoice-template.docx --data values.json --out invoice.docx [--force] [--strict]   # fill {{key}} placeholders in a docx/pptx/xlsx template; reports used, unused and unresolved keys (or --data '{"name":"Ada"}')
+jianjingoffice pdf read scan.pdf [--page 3 | --range 1-5] [--full] --json     # text layer page by page (pages 1-20 by default, 4000 characters each) with page sizes and metadata; headless pdfium, no app process
+jianjingoffice guide docs                                                   # op signatures + restricted-HTML rules (`guide <domain> --json` = the catalog with each op's schema and a fingerprint)
+jianjingoffice selection report.docx --json   # what the user has selected in the editor showing the file
+jianjingoffice skill list   # coding agents found on this machine and the skill version each has
+jianjingoffice skill install --dir ./skills --force   # copy the bundled skill into a skills directory
+jianjingoffice install-cli   # put jianjingoffice on the PATH
+jianjingoffice mcp --http 3000 [--host 127.0.0.1] [--token secret]   # Streamable HTTP for clients on other machines; omit --http for stdio
+jianjingoffice mcp --compact-schemas   # advertise ops/cells/data as plain arrays instead of the per-op schema (smaller tools/list; also JIANJINGOFFICE_MCP_COMPACT_SCHEMAS=1)
+jianjingoffice mcp install all   # register the stdio server with every coding agent found (or one: claude-code, codex, cursor, gemini, copilot, opencode, windsurf, dsh, atomcode)
+jianjingoffice mcp list          # each agent's MCP config and whether jianjingoffice is registered; `mcp uninstall <agent>` removes the entry
 ```
 
 Word and Markdown commands run the docs and markdown editors under jsdom (installed once per process, loaded lazily). Those modules are imported from the app renderers by relative path until they move into packages of their own.
 
-Workbook writes go through `@jianjioffice/xlsx-gateway` (the app's save path). The in-memory workbook validates and applies the cell, format and structure ops; ops the snapshot cannot hold (charts, images, tables, filters, conditional formats, validation, hyperlinks, notes, panes, page setup, protection, defined names, tab order) become the gateway's declarative save payloads, as the app's edit journal does. `add_pivot` and `add_sparkline` run headless too; only `refresh_pivot` and edits to objects created in an editor session (`add_table_row` / `add_table_column`, `delete_table_row` / `delete_table_column` / `delete_table`, `edit_shape`, `delete_visual`) are refused headless. After writing formulas jianjioffice evaluates them with the xlsx sidecar and stores the results as cached values, so `sheet read` and plain readers see numbers, not blanks.
+Workbook writes go through `@jianjingoffice/xlsx-gateway` (the app's save path). The in-memory workbook validates and applies the cell, format and structure ops; ops the snapshot cannot hold (charts, images, tables, filters, conditional formats, validation, hyperlinks, notes, panes, page setup, protection, defined names, tab order) become the gateway's declarative save payloads, as the app's edit journal does. `add_pivot` and `add_sparkline` run headless too; only `refresh_pivot` and edits to objects created in an editor session (`add_table_row` / `add_table_column`, `delete_table_row` / `delete_table_column` / `delete_table`, `edit_shape`, `delete_visual`) are refused headless. After writing formulas jianjingoffice evaluates them with the xlsx sidecar and stores the results as cached values, so `sheet read` and plain readers see numbers, not blanks.
 
-`create --type whiteboard`/`whiteboard apply` take the ops the JianjiOffice panel of the whiteboard editor uses (one op list, defined in `apps/whiteboard/src/ops`): objects are addressed by the ids `whiteboard read` prints, an `add` op may name its object with `id` for later ops in the same list, connectors stay attached and follow the objects they join, and a locked object is refused until an `unlock` op. Atomic by default; `--best-effort` and `--stop-on-error` write what applied and answer `status: "partial"`. There is no whiteboard render: drawing a board needs the editor.
+`create --type whiteboard`/`whiteboard apply` take the ops the JianjingOffice panel of the whiteboard editor uses (one op list, defined in `apps/whiteboard/src/ops`): objects are addressed by the ids `whiteboard read` prints, an `add` op may name its object with `id` for later ops in the same list, connectors stay attached and follow the objects they join, and a locked object is refused until an `unlock` op. Atomic by default; `--best-effort` and `--stop-on-error` write what applied and answer `status: "partial"`. There is no whiteboard render: drawing a board needs the editor.
 
-`create`/`slides apply` take the same ops the in-app AI uses (`@jianjioffice/pptx-ops`), as a JSON array or `{ "ops": [...] }`; `--ops -` reads stdin. Image ops accept a local file path in their `bytes` field. A rejected op comes back with the guided error and its usage line so the caller can fix and retry; atomic transactions leave the file untouched.
+`create`/`slides apply` take the same ops the in-app AI uses (`@jianjingoffice/pptx-ops`), as a JSON array or `{ "ops": [...] }`; `--ops -` reads stdin. Image ops accept a local file path in their `bytes` field. A rejected op comes back with the guided error and its usage line so the caller can fix and retry; atomic transactions leave the file untouched.
 
-`create --type pptx --spec` is the CLI end of the app's deck generation pipeline (`@jianjioffice/pipelines`): the caller's agent does the design work following `jianjioffice guide slides design`, writing the deck style, the outline and one page spec file per slide (`jianjioffice guide slides spec`), and the same page builder the app uses turns them into a pptx, measuring every text box and growing it to its content. Where the app separates the stages into model calls, the CLI separates them into files: `slides check` validates the outline against the planning rules and builds and audits a single page file, then checks it against its outline entry and the deck style's palette (both found beside the page files), `create --spec <dir>` runs the same checks on every file and refuses to assemble a deck with pages missing or disagreeing with the outline, and `slides replace` rebuilds one slide from its file. A deck that is not 16:9 names its size once, as `"size": [width, height]` in `outline.json`, and every page file is checked and built on that canvas; a deck built from one spec file gets the same per-page findings back in `detail.fix`. As in the app, a font name the machine does not have under that spelling is settled onto a family it has before a page is measured (`detail.fonts.replaced` of a check or build names each), and the text boxes of a built deck grow with their text when it is edited. `slides audit` runs the app's deterministic layout audit; `slides render` gives the agent PNGs to look at. No model call happens inside jianjioffice.
+`create --type pptx --spec` is the CLI end of the app's deck generation pipeline (`@jianjingoffice/pipelines`): the caller's agent does the design work following `jianjingoffice guide slides design`, writing the deck style, the outline and one page spec file per slide (`jianjingoffice guide slides spec`), and the same page builder the app uses turns them into a pptx, measuring every text box and growing it to its content. Where the app separates the stages into model calls, the CLI separates them into files: `slides check` validates the outline against the planning rules and builds and audits a single page file, then checks it against its outline entry and the deck style's palette (both found beside the page files), `create --spec <dir>` runs the same checks on every file and refuses to assemble a deck with pages missing or disagreeing with the outline, and `slides replace` rebuilds one slide from its file. A deck that is not 16:9 names its size once, as `"size": [width, height]` in `outline.json`, and every page file is checked and built on that canvas; a deck built from one spec file gets the same per-page findings back in `detail.fix`. As in the app, a font name the machine does not have under that spelling is settled onto a family it has before a page is measured (`detail.fonts.replaced` of a check or build names each), and the text boxes of a built deck grow with their text when it is edited. `slides audit` runs the app's deterministic layout audit; `slides render` gives the agent PNGs to look at. No model call happens inside jianjingoffice.
 
 Every command prints a one-line human summary by default or a single JSON
 object with `--json` (`{ status, command, summary, output_path?, warnings?, detail? }`);
@@ -93,7 +93,7 @@ ranges, available ids, sheet names, usage lines) come back as fields in
 
 ## Template merge
 
-`jianjioffice merge <template> --data <values> --out <file>` fills `{{key}}`
+`jianjingoffice merge <template> --data <values> --out <file>` fills `{{key}}`
 placeholders in a `.docx`, `.pptx` or `.xlsx` template from a JSON object
 (a file, inline JSON or `-` for stdin). Nested objects flatten to dotted keys
 (`{{a.b}}`); arrays are not expanded and come back in `detail.ignored_keys`;
@@ -115,36 +115,36 @@ it in one run); `unreachable_nested` sits inside a nested pptx group or a
 table in a group, which deck-level `findReplace` does not reach (ungroup it). Unresolved placeholders stay in place and the result carries an
 `unresolved_placeholder` warning; `--strict` turns them into an error of the
 same name and writes nothing. The output is written atomically, an existing
-file needs `--force`, and the GUI-open check and `JIANJIOFFICE_ALLOWED_ROOTS`
+file needs `--force`, and the GUI-open check and `JIANJINGOFFICE_ALLOWED_ROOTS`
 apply as for every other write.
 
 ## MCP server
 
-`jianjioffice mcp` serves the same commands as Model Context Protocol tools on
+`jianjingoffice mcp` serves the same commands as Model Context Protocol tools on
 stdio, for clients that cannot run a shell or should not (Claude Desktop,
 Cursor, sandboxed agents). Nothing else is needed on the machine: the process
-runs on the app's Node runtime like every other command, and JianjiOffice itself
+runs on the app's Node runtime like every other command, and JianjingOffice itself
 only starts, hidden, for the conversions that need its renderer.
 
 ```bash
-claude mcp add --transport stdio jianjioffice -- jianjioffice mcp
+claude mcp add --transport stdio jianjingoffice -- jianjingoffice mcp
 ```
 
 ```json
-{ "mcpServers": { "jianjioffice": { "command": "jianjioffice", "args": ["mcp"] } } }
+{ "mcpServers": { "jianjingoffice": { "command": "jianjingoffice", "args": ["mcp"] } } }
 ```
 
-`jianjioffice mcp install <agent|all> [--dir <path>] [--force]` writes that entry
-for you, pointing at the absolute launcher path so it works without `jianjioffice`
+`jianjingoffice mcp install <agent|all> [--dir <path>] [--force]` writes that entry
+for you, pointing at the absolute launcher path so it works without `jianjingoffice`
 on the PATH (on Windows, where MCP clients spawn without a shell, the entry
-runs `JianjiOffice.exe` as Node on the bundled `jianjioffice.cjs` with
+runs `JianjingOffice.exe` as Node on the bundled `jianjingoffice.cjs` with
 `ELECTRON_RUN_AS_NODE=1`, the same entry the app's Settings snippet shows): `~/.claude.json` (Claude Code, user scope; `CLAUDE_CONFIG_DIR`
-honoured), `~/.codex/config.toml` (`[mcp_servers.jianjioffice]`; `CODEX_HOME`),
+honoured), `~/.codex/config.toml` (`[mcp_servers.jianjingoffice]`; `CODEX_HOME`),
 `~/.cursor/mcp.json`, `~/.gemini/settings.json`, `~/.copilot/mcp-config.json`
 (Copilot CLI), `~/.config/opencode/opencode.json`,
 `~/.codeium/windsurf/mcp_config.json`,
 `~/.dsh/cordis.patch.yml` (DeepSeek Harness) and `~/.atomcode/mcp.json`
-(AtomCode; `ATOMCODE_HOME`). Only the `jianjioffice` key is touched; an
+(AtomCode; `ATOMCODE_HOME`). Only the `jianjingoffice` key is touched; an
 entry of that name starting another program is reported as `occupied` and left
 alone unless `--force`, a file that cannot be parsed is reported as `manual`
 with the snippet to paste. `--dir` names the agent's config folder for one
@@ -161,10 +161,10 @@ in a scratch directory for the length of the call; `render` and
 envelope `--json` prints; an error comes back with `isError` and the same
 `error` reason. The `ops`, `cells` and `data` parameters carry the per-op
 schema of `guide <domain> --json` (one variant per op with its fields), so a
-client sees the fields without reading the guide; `jianjioffice mcp
---compact-schemas` (or `JIANJIOFFICE_MCP_COMPACT_SCHEMAS=1`) advertises them as
+client sees the fields without reading the guide; `jianjingoffice mcp
+--compact-schemas` (or `JIANJINGOFFICE_MCP_COMPACT_SCHEMAS=1`) advertises them as
 plain arrays for clients with a small context budget. The op references are
-also resources (`jianjioffice://guide/docs`, `…/sheets`, `…/slides`,
+also resources (`jianjingoffice://guide/docs`, `…/sheets`, `…/slides`,
 `…/slides/design`, `…/slides/spec`).
 
 A new deck goes through `guide slides design` / `guide slides spec` (read
@@ -180,11 +180,11 @@ palette; a rewrite with more to fix than the page on disk is not kept),
 command line's staged flow, so a deck started from either side can be finished
 from the other.
 
-Behind a reverse proxy, set `JIANJIOFFICE_TRUST_PROXY_HEADERS=1` so the download
+Behind a reverse proxy, set `JIANJINGOFFICE_TRUST_PROXY_HEADERS=1` so the download
 URLs the server hands out use the forwarded host and scheme; by default the
 `X-Forwarded-*` headers are ignored.
 
-`jianjioffice mcp --http <port> [--host <addr>] [--token <secret>]` serves the
+`jianjingoffice mcp --http <port> [--host <addr>] [--token <secret>]` serves the
 same tools over Streamable HTTP for clients on other machines (`src/mcp/http.ts`).
 Files travel with the calls: `PUT /files/<name>` uploads one and returns a URL,
 every path parameter also takes an http(s) URL (fetched into the session's
@@ -193,18 +193,18 @@ scratch directory, `src/mcp/files.ts`), and a tool that writes a file returns
 `resource_link` otherwise (`src/mcp/remote.ts`). Each session has its own
 scratch directory, working directory and deck state; `open` and `selection`
 are not registered;
-with `JIANJIOFFICE_ALLOWED_ROOTS` unset the tools are confined to the server's
+with `JIANJINGOFFICE_ALLOWED_ROOTS` unset the tools are confined to the server's
 file store.
 
-## Putting jianjioffice on the PATH
+## Putting jianjingoffice on the PATH
 
-- **macOS**: the app tries to symlink `/usr/local/bin/jianjioffice` (or `/opt/homebrew/bin/jianjioffice`) on every launch until one succeeds. If neither directory is writable it stays silent; run `jianjioffice install-cli` from the launcher, or `sudo mkdir -p /usr/local/bin && sudo ln -sf "/Applications/JianjiOffice.app/Contents/Resources/cli/jianjioffice" /usr/local/bin/jianjioffice`.
-- **Windows**: the installer appends `<install dir>\resources\cli` to the user PATH (`apps/shell/build/installer.nsh`, REG_EXPAND_SZ preserved, removed on uninstall) and the app re-checks once per version; new terminals see `jianjioffice`. The directory holds `jianjioffice.cmd` for cmd / PowerShell and the extension-less `jianjioffice` for Git Bash.
-- **Linux**: the deb/rpm post-install links `/usr/bin/jianjioffice`; the AppImage relies on the first-launch symlink into `/usr/local/bin` when it is writable.
+- **macOS**: the app tries to symlink `/usr/local/bin/jianjingoffice` (or `/opt/homebrew/bin/jianjingoffice`) on every launch until one succeeds. If neither directory is writable it stays silent; run `jianjingoffice install-cli` from the launcher, or `sudo mkdir -p /usr/local/bin && sudo ln -sf "/Applications/JianjingOffice.app/Contents/Resources/cli/jianjingoffice" /usr/local/bin/jianjingoffice`.
+- **Windows**: the installer appends `<install dir>\resources\cli` to the user PATH (`apps/shell/build/installer.nsh`, REG_EXPAND_SZ preserved, removed on uninstall) and the app re-checks once per version; new terminals see `jianjingoffice`. The directory holds `jianjingoffice.cmd` for cmd / PowerShell and the extension-less `jianjingoffice` for Git Bash.
+- **Linux**: the deb/rpm post-install links `/usr/bin/jianjingoffice`; the AppImage relies on the first-launch symlink into `/usr/local/bin` when it is writable.
 
-`jianjioffice install-cli` repeats the attempt and prints the manual command when it cannot finish. jsdom (for Word/Markdown) ships beside the bundle as `Resources/cli/node_modules`, collected by `collect-deps.mjs` at build time.
+`jianjingoffice install-cli` repeats the attempt and prints the manual command when it cannot finish. jsdom (for Word/Markdown) ships beside the bundle as `Resources/cli/node_modules`, collected by `collect-deps.mjs` at build time.
 
-Independently of the PATH, every launch of the packaged app writes the launcher directory to `~/.jianjioffice/launcher` (`JIANJIOFFICE_AUTH_DIR` overrides the directory, as for `auth.json`). The `jianjioffice` agent skill (`skills/jianjioffice/SKILL.md`) reads it when `jianjioffice` is not on the PATH. `jianjioffice --version` prints this package's version, inlined by `build.mjs`.
+Independently of the PATH, every launch of the packaged app writes the launcher directory to `~/.jianjingoffice/launcher` (`JIANJINGOFFICE_AUTH_DIR` overrides the directory, as for `auth.json`). The `jianjingoffice` agent skill (`skills/jianjingoffice/SKILL.md`) reads it when `jianjingoffice` is not on the PATH. `jianjingoffice --version` prints this package's version, inlined by `build.mjs`.
 
 ## Layout
 
@@ -214,42 +214,42 @@ Independently of the PATH, every launch of the packaged app writes the launcher 
 - `src/commands/` — `info`, `convert`, `create`, `render`, `slides`, `sheet`, `docs`,
   `guide`, `open`, `capabilities`, `search`, `image`, `media`, `install-cli`.
 - `src/dom.ts` — the jsdom bootstrap the Word/Markdown paths need.
-- `src/formats/` — thin adapters over `@jianjioffice/pdf2docx`, the xlsx sidecar
+- `src/formats/` — thin adapters over `@jianjingoffice/pdf2docx`, the xlsx sidecar
   and the sheets CSV importer.
 - `src/resources.ts` — locates pdfium wasm, the xlsx sidecar and the OCR
   helper in both the packaged `Resources/` layout and the dev checkout.
-- `bin/jianjioffice`, `bin/jianjioffice.cmd` — launchers copied next to `jianjioffice.cjs` in the
+- `bin/jianjingoffice`, `bin/jianjingoffice.cmd` — launchers copied next to `jianjingoffice.cjs` in the
   packaged app.
 
 ## Path policy and audit log
 
-- `JIANJIOFFICE_ALLOWED_ROOTS` (PATH-style list of directories) confines every file jianjioffice
+- `JIANJINGOFFICE_ALLOWED_ROOTS` (PATH-style list of directories) confines every file jianjingoffice
   reads or writes to those trees; symlinks are resolved before the check. A path
   outside exits 2 with the roots in `detail.allowed_roots`. Unset means
   unrestricted.
 - `apply --out` onto another existing file needs `--force`, like `create` / `convert`;
   editing in place never does. Unknown options are rejected instead of ignored.
-- A file the running JianjiOffice shell has open in a tab is not rewritten in place
+- A file the running JianjingOffice shell has open in a tab is not rewritten in place
   (exit 2, `detail.gui_pid`): the shell publishes its open tabs to
-  `userData/open-documents.json` and jianjioffice reads it (`JIANJIOFFICE_USER_DATA`
+  `userData/open-documents.json` and jianjingoffice reads it (`JIANJINGOFFICE_USER_DATA`
   overrides the location). `--force` writes anyway; the editor then warns about
   the on-disk change at its next save (Word, Excel) or may overwrite it (PowerPoint).
 - Every executed command appends one JSON line (`ts`, `command`, `argv`,
   `status`, `code`, `output_path`, `ms`, `cwd`) to
-  `~/.jianjioffice/cli-audit.jsonl`, rotated at 2 MB. `JIANJIOFFICE_AUDIT_LOG=<path>`
-  redirects it, `JIANJIOFFICE_AUDIT_LOG=off` disables it.
+  `~/.jianjingoffice/cli-audit.jsonl`, rotated at 2 MB. `JIANJINGOFFICE_AUDIT_LOG=<path>`
+  redirects it, `JIANJINGOFFICE_AUDIT_LOG=off` disables it.
 
 ## Cloud commands
 
 `search`, `image` and `media` reuse the editors' provider routing. Search uses
 the selected Serper / Serply / SearchApi / Tavily / Parallel provider when its key is configured;
-otherwise JianjiOffice is the default when signed in (`~/.jianjioffice/auth.json`)
+otherwise JianjingOffice is the default when signed in (`~/.jianjingoffice/auth.json`)
 and cloud tools are on, then Parallel's free, rate-limited Search MCP, then
 DuckDuckGo. Parallel
 and Tavily provide web search only. Image generation and media analysis use
 the corresponding provider chosen in the app's AI settings
-(`JianjiOffice/ai-settings.json` in the platform config directory, override with
-`JIANJIOFFICE_AI_SETTINGS`). `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` are honoured.
+(`JianjingOffice/ai-settings.json` in the platform config directory, override with
+`JIANJINGOFFICE_AI_SETTINGS`). `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` are honoured.
 Search results, image bytes and analysis text come back in the JSON `detail`;
 `image` also writes the file. These are the only commands that send data off
 the machine.
@@ -257,13 +257,13 @@ the machine.
 ## Build and run in a checkout
 
 ```
-npm run build -w @jianjioffice/cli       # esbuild → dist/jianjioffice.cjs
-packages/cli/bin/jianjioffice info file.docx  # falls back to the system node
+npm run build -w @jianjingoffice/cli       # esbuild → dist/jianjingoffice.cjs
+packages/cli/bin/jianjingoffice info file.docx  # falls back to the system node
 ```
 
 Conversions that need an app renderer (Word/PowerPoint/Excel/HTML/Markdown → PDF,
-Word → HTML, HTML → Word, `create --type pdf`) run inside the JianjiOffice binary
-through its hidden `--headless-export` mode: jianjioffice spawns it (Dock hidden, no
+Word → HTML, HTML → Word, `create --type pdf`) run inside the JianjingOffice binary
+through its hidden `--headless-export` mode: jianjingoffice spawns it (Dock hidden, no
 window), reads the JSON envelope it prints and maps its exit code. Set
-`JIANJIOFFICE_APP_BIN` to point at a specific executable; in a checkout the dev Electron
+`JIANJINGOFFICE_APP_BIN` to point at a specific executable; in a checkout the dev Electron
 plus `apps/shell` is used, so `npm run build:all` first.

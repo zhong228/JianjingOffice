@@ -1,10 +1,10 @@
 /**
  * "Selection only" and "Select region for AI" in the PDF app
- * (zhong228/Jianjioffice#3161): the context of a scoped request, the pages its
+ * (zhong228/JianjingOffice#3161): the context of a scoped request, the pages its
  * tools may change, and the region helpers.
  */
 import { describe, expect, it } from 'vitest'
-import type { AgentToolCall } from '@jianjioffice/agent-core'
+import type { AgentToolCall } from '@jianjingoffice/agent-core'
 import { createPdfSkill } from '../src/renderer/ai/pdf-skill'
 import type { PdfAiDeps } from '../src/renderer/ai/tools'
 import { SCOPE_OFF_TOOLS, scopeRefusal } from '../src/renderer/ai/selection-scope'

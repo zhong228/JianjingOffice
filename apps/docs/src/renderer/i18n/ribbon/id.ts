@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonId } from '@jianjioffice/i18n'
+import { ribbonCommonId } from '@jianjingoffice/i18n'
 
 export const id = {
   ...ribbonCommonId,

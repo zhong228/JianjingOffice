@@ -1,8 +1,8 @@
 /**
- * JianjiOffice's own JianjiOffice identity: device-code login (office_addin_auth,
- * app_type=jianjioffice) minting a gsk API key named "jianjioffice" — the key_name
+ * JianjingOffice's own JianjingOffice identity: device-code login (office_addin_auth,
+ * app_type=jianjingoffice) minting a gsk API key named "jianjingoffice" — the key_name
  * lands in billing as billing_tag, attributing all traffic (incl. gsk CLI
- * subprocesses) to JianjiOffice. Stored in ~/.jianjioffice/auth.json, deliberately
+ * subprocesses) to JianjingOffice. Stored in ~/.jianjingoffice/auth.json, deliberately
  * NOT the shared config.json that Claw Desktop overwrites on every launch.
  *
  * Flow: POST /device_code → browser approve → poll /token for a 30-day Bearer
@@ -26,8 +26,8 @@ export interface GskLoginProgress {
   error?: string
 }
 
-const APP_TYPE = 'jianjioffice'
-const KEY_NAME = 'jianjioffice'
+const APP_TYPE = 'jianjingoffice'
+const KEY_NAME = 'jianjingoffice'
 const HTTP_TIMEOUT_MS = 30_000
 
 /** https on the endpoint's registrable domain only; IP literals and single-label
@@ -49,7 +49,7 @@ export function isAllowedAuthUrl(raw: string, origin: string): URL | null {
 }
 
 function baseUrl(): string {
-  return (process.env.GSK_BASE_URL || 'https://jianjioffice.invalid').replace(/\/$/, '')
+  return (process.env.GSK_BASE_URL || 'https://jianjingoffice.invalid').replace(/\/$/, '')
 }
 
 let cachedFetch: typeof fetch | undefined
@@ -107,7 +107,7 @@ async function proxyFallbackFetch(): Promise<typeof fetch | null> {
         session?: { fromPartition: (partition: string) => ProxySession }
       }
       if (session) {
-        const ses = session.fromPartition('jianjioffice-login-proxy')
+        const ses = session.fromPartition('jianjingoffice-login-proxy')
         await ses.setProxy({ proxyRules: proxyUrl })
         impl = ses.fetch.bind(ses)
       }
@@ -127,22 +127,25 @@ async function loginFetchChannels(): Promise<(typeof fetch)[]> {
   return proxyFallbackPreferred ? [fallback, primary] : [primary, fallback]
 }
 
-/** Override dir via JIANJIOFFICE_AUTH_DIR (test isolation). */
-export function jianjiofficeAuthPath(): string {
-  return join(process.env.JIANJIOFFICE_AUTH_DIR || join(homedir(), '.jianjioffice'), 'auth.json')
+/** Override dir via JIANJINGOFFICE_AUTH_DIR (test isolation). */
+export function jianjingofficeAuthPath(): string {
+  return join(
+    process.env.JIANJINGOFFICE_AUTH_DIR || join(homedir(), '.jianjingoffice'),
+    'auth.json',
+  )
 }
 
-export interface JianjiOfficeAuth {
+export interface JianjingOfficeAuth {
   apiKey: string
   keyId?: string
   accessToken?: string
 }
 
-let cachedAuth: JianjiOfficeAuth | null | undefined
+let cachedAuth: JianjingOfficeAuth | null | undefined
 
-function readAuthFile(): JianjiOfficeAuth | null {
+function readAuthFile(): JianjingOfficeAuth | null {
   try {
-    const raw = asRecord(JSON.parse(readFileSync(jianjiofficeAuthPath(), 'utf-8')))
+    const raw = asRecord(JSON.parse(readFileSync(jianjingofficeAuthPath(), 'utf-8')))
     if (typeof raw.api_key !== 'string' || !raw.api_key) return null
     return {
       apiKey: raw.api_key,
@@ -156,24 +159,24 @@ function readAuthFile(): JianjiOfficeAuth | null {
   }
 }
 
-export function loadJianjiOfficeAuth(): JianjiOfficeAuth | null {
+export function loadJianjingOfficeAuth(): JianjingOfficeAuth | null {
   if (cachedAuth === undefined) cachedAuth = readAuthFile()
   return cachedAuth
 }
 
 /** Drop the cache so the next read sees a key written by another process. */
-export function reloadJianjiOfficeAuth(): void {
+export function reloadJianjingOfficeAuth(): void {
   // File watchers reread API keys during remint; only session teardown invalidates cookie admission.
   cachedAuth = undefined
 }
 
-/** The JianjiOffice-named api key; '' when not signed in. Cached (invalidated by login/logout). */
-export function jianjiofficeApiKey(): string {
-  return loadJianjiOfficeAuth()?.apiKey ?? ''
+/** The JianjingOffice-named api key; '' when not signed in. Cached (invalidated by login/logout). */
+export function jianjingofficeApiKey(): string {
+  return loadJianjingOfficeAuth()?.apiKey ?? ''
 }
 
-function saveAuth(auth: JianjiOfficeAuth): void {
-  const path = jianjiofficeAuthPath()
+function saveAuth(auth: JianjingOfficeAuth): void {
+  const path = jianjingofficeAuthPath()
   mkdirSync(dirname(path), { recursive: true })
   writeFileSync(
     path,
@@ -190,7 +193,7 @@ function saveAuth(auth: JianjiOfficeAuth): void {
 function clearAuth(): void {
   nativeWaf.clear()
   try {
-    if (existsSync(jianjiofficeAuthPath())) unlinkSync(jianjiofficeAuthPath())
+    if (existsSync(jianjingofficeAuthPath())) unlinkSync(jianjingofficeAuthPath())
   } catch {
     /* local sign-out must not throw */
   }
@@ -218,7 +221,9 @@ async function httpJson(
   for (const [i, impl] of channels.entries()) {
     try {
       const attempt =
-        process.env.JIANJIOFFICE_NATIVE_WAF !== '0' ? await nativeWaf.prepare(url, init, impl) : init
+        process.env.JIANJINGOFFICE_NATIVE_WAF !== '0'
+          ? await nativeWaf.prepare(url, init, impl)
+          : init
       // per-attempt timeout: a blackholed direct connection would otherwise
       // hang for the OS TCP timeout before the fallback ever runs
       resp = await impl(url, {
@@ -296,7 +301,9 @@ async function revokeKey(cookie: string, keyId: string, signal: AbortSignal): Pr
   const fetcher = resolveFetch()
   await fetcher(
     url,
-    process.env.JIANJIOFFICE_NATIVE_WAF !== '0' ? await nativeWaf.prepare(url, init, fetcher) : init,
+    process.env.JIANJINGOFFICE_NATIVE_WAF !== '0'
+      ? await nativeWaf.prepare(url, init, fetcher)
+      : init,
   )
 }
 
@@ -401,7 +408,7 @@ async function runDeviceLogin(
   const minted = await mintKey(cookie, signal)
   if (minted.kind === 'fresh_auth_required') throw new LoginFlowError('fresh_auth_required')
   if (minted.kind === 'error') throw new LoginFlowError(minted.reason)
-  const previousKeyId = loadJianjiOfficeAuth()?.keyId ?? staleKeyId
+  const previousKeyId = loadJianjingOfficeAuth()?.keyId ?? staleKeyId
   saveAuth({
     apiKey: minted.apiKey,
     ...(minted.keyId ? { keyId: minted.keyId } : {}),
@@ -430,11 +437,11 @@ async function runDeviceLogin(
 let activeLogin: { cancel: () => void } | null = null
 
 /**
- * Starts the JianjiOffice device-code login, cancelling a previous in-flight one
+ * Starts the JianjingOffice device-code login, cancelling a previous in-flight one
  * (its device code would otherwise be approved into a dead flow). The caller
  * opens `url` in the system browser. Returns whether the flow was started.
  */
-export function startJianjiOfficeLogin(onEvent?: (progress: GskLoginProgress) => void): boolean {
+export function startJianjingOfficeLogin(onEvent?: (progress: GskLoginProgress) => void): boolean {
   activeLogin?.cancel()
   const emit = onEvent ?? (() => {})
   const controller = new AbortController()
@@ -494,7 +501,7 @@ export type GskRecoveryOutcome =
  * is Electron-free). Registered by the main process; without one, recovery
  * only signs out locally and the existing login button takes over.
  */
-export function setJianjiOfficeLoginOpener(openUrl: ((url: string) => void) | null): void {
+export function setJianjingOfficeLoginOpener(openUrl: ((url: string) => void) | null): void {
   loginOpener = openUrl
 }
 
@@ -504,20 +511,20 @@ export function setJianjiOfficeLoginOpener(openUrl: ((url: string) => void) | nu
  *  path never fires it. */
 let loginSuccessListener: (() => void) | null = null
 
-export function setJianjiOfficeLoginSuccessListener(listener: (() => void) | null): void {
+export function setJianjingOfficeLoginSuccessListener(listener: (() => void) | null): void {
   loginSuccessListener = listener
 }
 
 /**
- * Drops JianjiOffice's own key from memory and disk when it equals `key` (the
+ * Drops JianjingOffice's own key from memory and disk when it equals `key` (the
  * server answered 401: expired or revoked), so hasGskAuth() turns false and
  * the existing sign-in UI shows. Returns whether our key was dropped.
  */
-export function invalidateJianjiOfficeKey(key: string): boolean {
+export function invalidateJianjingOfficeKey(key: string): boolean {
   // re-read disk: another process may already have replaced the rejected key
   // with a fresh one, which must survive
-  reloadJianjiOfficeAuth()
-  const auth = loadJianjiOfficeAuth()
+  reloadJianjingOfficeAuth()
+  const auth = loadJianjingOfficeAuth()
   if (!key || !auth || auth.apiKey !== key) return false
   staleKeyId = auth.keyId
   staleAccessToken = auth.accessToken
@@ -536,8 +543,8 @@ async function remintWithStoredSession(accessToken: string, generation: number):
     // the user signed out while this was in flight: the key must not land
     if (generation !== signOutGeneration) return false
     // another process may have logged in meanwhile; never overwrite its key
-    reloadJianjiOfficeAuth()
-    if (loadJianjiOfficeAuth()) return true
+    reloadJianjingOfficeAuth()
+    if (loadJianjingOfficeAuth()) return true
     saveAuth({
       apiKey: minted.apiKey,
       ...(minted.keyId ? { keyId: minted.keyId } : {}),
@@ -578,7 +585,7 @@ export function recoverFromRejectedGskKey(
   }
   const run = (async (): Promise<GskRecoveryOutcome> => {
     const wasReminted = !!key && key === lastRemintedKey
-    invalidateJianjiOfficeKey(key)
+    invalidateJianjingOfficeKey(key)
     // the Bearer gets one silent attempt: a refused re-mint will be refused again
     const bearer = staleAccessToken
     staleAccessToken = undefined
@@ -588,7 +595,7 @@ export function recoverFromRejectedGskKey(
     if (
       !allowLogin ||
       generation !== signOutGeneration ||
-      jianjiofficeLoginInFlight() ||
+      jianjingofficeLoginInFlight() ||
       autoLoginLaunched ||
       !loginOpener
     ) {
@@ -596,7 +603,7 @@ export function recoverFromRejectedGskKey(
     }
     autoLoginLaunched = true
     const open = loginOpener
-    startJianjiOfficeLogin((progress) => {
+    startJianjingOfficeLogin((progress) => {
       if (progress.phase === 'url' && progress.url) open(progress.url)
     })
     return 'login_started'
@@ -607,8 +614,8 @@ export function recoverFromRejectedGskKey(
   return run
 }
 
-/** True while a login started via startJianjiOfficeLogin is in flight. */
-export function jianjiofficeLoginInFlight(): boolean {
+/** True while a login started via startJianjingOfficeLogin is in flight. */
+export function jianjingofficeLoginInFlight(): boolean {
   return activeLogin !== null
 }
 
@@ -617,22 +624,22 @@ export function jianjiofficeLoginInFlight(): boolean {
  * in-flight flow (restarting would strand it on a dead device code); openUrl
  * is the caller's browser opener (this module is Electron-free).
  */
-export function ensureJianjiOfficeLogin(openUrl: (url: string) => void): void {
-  if (jianjiofficeLoginInFlight()) return
-  startJianjiOfficeLogin((progress) => {
+export function ensureJianjingOfficeLogin(openUrl: (url: string) => void): void {
+  if (jianjingofficeLoginInFlight()) return
+  startJianjingOfficeLogin((progress) => {
     if (progress.url) openUrl(progress.url)
   })
 }
 
 /**
- * Signs out of JianjiOffice only: best-effort server-side revoke of the
- * jianjioffice key, then local removal. The shared gsk CLI login
- * (~/.jianjioffice-tool-cli) is untouched — terminal gsk and Claw keep working.
+ * Signs out of JianjingOffice only: best-effort server-side revoke of the
+ * jianjingoffice key, then local removal. The shared gsk CLI login
+ * (~/.jianjingoffice-tool-cli) is untouched — terminal gsk and Claw keep working.
  */
-export async function jianjiofficeLogout(): Promise<void> {
+export async function jianjingofficeLogout(): Promise<void> {
   // invalidate any in-flight recovery first: its re-mint or login must not undo this sign-out
   signOutGeneration++
-  const auth = loadJianjiOfficeAuth()
+  const auth = loadJianjingOfficeAuth()
   if (auth?.accessToken && auth.keyId) {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), HTTP_TIMEOUT_MS)
@@ -652,7 +659,7 @@ export async function jianjiofficeLogout(): Promise<void> {
 }
 
 /** Test hook: drop the auth cache, fetch-channel and recovery state. */
-export function resetJianjiOfficeAuthCache(): void {
+export function resetJianjingOfficeAuthCache(): void {
   cachedAuth = undefined
   staleKeyId = undefined
   staleAccessToken = undefined
@@ -666,6 +673,6 @@ export function resetJianjiOfficeAuthCache(): void {
 }
 
 /** Test hook: whether the proxy fallback channel is currently preferred. */
-export function jianjiofficeProxyFallbackPreferred(): boolean {
+export function jianjingofficeProxyFallbackPreferred(): boolean {
   return proxyFallbackPreferred
 }

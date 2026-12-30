@@ -46,7 +46,7 @@ test.describe('docs layout breaks menu', () => {
   let docPath: string
 
   test.beforeEach(async () => {
-    dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-breaks-')))
+    dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-breaks-')))
     docPath = join(dir, 'breaks.docx')
     writeFileSync(docPath, await minimalDocx())
   })

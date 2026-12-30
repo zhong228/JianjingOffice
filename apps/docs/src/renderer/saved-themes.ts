@@ -1,4 +1,4 @@
-import { themeOfXml, type ThemeFileTheme } from '@jianjioffice/docx-engine'
+import { themeOfXml, type ThemeFileTheme } from '@jianjingoffice/docx-engine'
 import type { SavedThemeEntry } from '../shared/ipc'
 import type { ThemePick } from './commands/menu-commands'
 

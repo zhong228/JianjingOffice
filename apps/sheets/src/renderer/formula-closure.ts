@@ -6,7 +6,7 @@
 import {
   FORMULA_REFERENCE_PATTERN,
   qualifierMatches,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-structure'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-structure'
 import { swapPosition, toSwapSpans } from './edit-journal'
 import { extractFunctionNames } from './formula-functions'
 

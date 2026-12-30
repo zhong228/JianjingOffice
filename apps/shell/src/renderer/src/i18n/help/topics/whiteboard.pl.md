@@ -18,7 +18,7 @@ Whiteboard to siódmy edytor służący do burzy mózgów i tworzenia diagramów
 
 ## AI na tablicy
 
-Whiteboard korzysta z tego samego panelu czatu JianjiOffice co Docs: opisz system, proces lub zespół, a asystent narysuje schematy blokowe, ścieżki procesów, schematy organizacyjne, mapy myśli, architekturę warstwową lub diagramy sekwencji jako obiekty, które można przesuwać i zmieniać w nich styl.
+Whiteboard korzysta z tego samego panelu czatu JianjingOffice co Docs: opisz system, proces lub zespół, a asystent narysuje schematy blokowe, ścieżki procesów, schematy organizacyjne, mapy myśli, architekturę warstwową lub diagramy sekwencji jako obiekty, które można przesuwać i zmieniać w nich styl.
 
 - Poproś o zmianę kolorów, przesunięcie, połączenie lub opisanie tego, co już jest — panel wyświetla listę planowanych zmian, a nic nie zostaje zmienione, dopóki ich nie zatwierdzisz.
 - Presety takie jak **Grupuj karteczki według tematów** zaczynają od karteczek już umieszczonych na tablicy.

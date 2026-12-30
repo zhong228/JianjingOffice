@@ -6,7 +6,7 @@ import {
   readReadOnlyRecommended,
   savePptx,
   writeReadOnlyRecommendedXml,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import { runTxn } from '../src/ops/executor'
 import { patchAppContentsXml, readDeckContents, readDeckProperties } from '../src/ops/index'
 import { slideTitle } from '../src/ops/properties-ops'

@@ -12,8 +12,8 @@ import {
   type PictureElement,
   type TableElement,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
-import { buildRenderSlide, HeuristicMetrics } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide, HeuristicMetrics } from '@jianjingoffice/pptx-render'
 import { reviewBuiltPage } from '../src/slides/page-audit'
 import { parsePageSpec, buildPagePptx, type PageSpec } from '../src/slides/page-spec'
 

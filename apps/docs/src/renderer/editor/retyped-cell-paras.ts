@@ -1,4 +1,4 @@
-import type { Run, TableCell, TableParagraph } from '@jianjioffice/docx-engine'
+import type { Run, TableCell, TableParagraph } from '@jianjingoffice/docx-engine'
 
 const textOf = (runs: readonly Run[]) => runs.map((run) => run.text).join('')
 

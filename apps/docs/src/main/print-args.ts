@@ -57,7 +57,7 @@ export function validPrintPaper(
  * defaults to false), so a document with its own sheet has to state it: an A4
  * page printed on Letter is taller than the paper, so Chromium splits the
  * sheet in two — the printed page loses its bottom and the page order goes
- * with it (jianjioffice#2563). Absent or malformed = no pageSize, never a wrong
+ * with it (jianjingoffice#2563). Absent or malformed = no pageSize, never a wrong
  * size.
  */
 export function printPaperOption(
@@ -79,5 +79,5 @@ export function printPaperOption(
   }
 }
 
-export { printJobOptions } from '@jianjioffice/electron-utils/print-job'
-export type { PrintDuplex, PrintJobOptions } from '@jianjioffice/electron-utils/print-job'
+export { printJobOptions } from '@jianjingoffice/electron-utils/print-job'
+export type { PrintDuplex, PrintJobOptions } from '@jianjingoffice/electron-utils/print-job'

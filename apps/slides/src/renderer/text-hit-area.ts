@@ -1,4 +1,4 @@
-import type { ShapeRenderNode } from '@jianjioffice/pptx-render'
+import type { ShapeRenderNode } from '@jianjingoffice/pptx-render'
 
 /** Text frames need a full-box hit target because their glyph runs do not cover spacing/insets. */
 export function needsTextFrameHitArea(shape: ShapeRenderNode): boolean {

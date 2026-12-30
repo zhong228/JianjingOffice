@@ -1,6 +1,6 @@
 {
-  "name": "@jianjioffice/file-parse",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/file-parse",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -14,8 +14,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@jianjioffice/docx-engine": "*",
-    "@jianjioffice/xlsx-gateway": "*",
+    "@jianjingoffice/docx-engine": "*",
+    "@jianjingoffice/xlsx-gateway": "*",
     "cfb": "^1.2.2",
     "fast-xml-parser": "^5.12.1",
     "jszip": "^3.10.1",

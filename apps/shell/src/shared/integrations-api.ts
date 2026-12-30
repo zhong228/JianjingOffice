@@ -4,14 +4,14 @@ import type {
   LegacySkillCopy,
   SkillInstallState,
   SkillInstallStatus,
-} from '@jianjioffice/cli/agent-skills'
-import type { InstallOutcome } from '@jianjioffice/cli/install'
+} from '@jianjingoffice/cli/agent-skills'
+import type { InstallOutcome } from '@jianjingoffice/cli/install'
 import type { FoundSkill, RecommendedSkill } from './found-skill'
 
 export type { AgentId, AgentTarget, LegacySkillCopy, SkillInstallState, SkillInstallStatus }
 
 export interface CliStatus extends InstallOutcome {
-  /** directory holding the jianjioffice launcher (what `~/.jianjioffice/launcher` points at) */
+  /** directory holding the jianjingoffice launcher (what `~/.jianjingoffice/launcher` points at) */
   launcherDir: string
   /** app runs from a dmg / AppImage mount: the launcher path will not survive a restart */
   ephemeral: boolean
@@ -21,7 +21,7 @@ export interface CliStatus extends InstallOutcome {
 
 export interface IntegrationsStatus {
   cli: CliStatus
-  /** version of the bundled skill (skills/jianjioffice/SKILL.md front matter) */
+  /** version of the bundled skill (skills/jianjingoffice/SKILL.md front matter) */
   skillVersion: string
   /** lowest CLI version that skill describes */
   skillNeedsCli: string
@@ -51,11 +51,11 @@ export interface IntegrationsApi {
   sweepLegacySkillCopies(): Promise<LegacySweepResult>
   /** folder picker for "install elsewhere"; null when cancelled */
   pickSkillDir(title: string): Promise<string | null>
-  /** save dialog + write of jianjioffice-skill-<version>.zip; the saved path, null when cancelled */
+  /** save dialog + write of jianjingoffice-skill-<version>.zip; the saved path, null when cancelled */
   saveSkillZip(title: string): Promise<string | null>
   /** put text on the clipboard (paths, the manual PATH command) */
   copyText(text: string): Promise<void>
-  /** the skills in JianjiOffice's own folder; nothing else is scanned */
+  /** the skills in JianjingOffice's own folder; nothing else is scanned */
   listSkills(): Promise<FoundSkill[]>
   /** the body of one listed SKILL.md, frontmatter stripped */
   skillBody(path: string): Promise<string>
@@ -63,7 +63,7 @@ export interface IntegrationsApi {
   importSkillFolder(title: string): Promise<FoundSkill | null>
   /** open-dialog for a skill zip or a single SKILL.md, then bring it in; null when cancelled */
   importSkillZip(title: string): Promise<FoundSkill | null>
-  /** the skills JianjiOffice ships as suggestions, with each one's install state */
+  /** the skills JianjingOffice ships as suggestions, with each one's install state */
   listRecommendedSkills(): Promise<RecommendedSkill[]>
   /** copy (or, when outdated, replace) one recommended skill into our folder */
   installRecommendedSkill(name: string): Promise<FoundSkill>

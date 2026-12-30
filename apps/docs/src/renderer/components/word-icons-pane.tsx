@@ -1,4 +1,4 @@
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 
 /**
  * The Format Pane button and the tabs of the Format Picture pane: our own

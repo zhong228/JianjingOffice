@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildBlankDocx, parseDocx, readSectionSettings } from '@jianjioffice/docx-engine'
+import { buildBlankDocx, parseDocx, readSectionSettings } from '@jianjingoffice/docx-engine'
 import { withDesignDefault } from '../src/renderer/file-actions'
 import { mergeParagraphDefault } from '../src/renderer/design-default'
 import { defaultParagraphStyleId } from '../src/renderer/style-gallery'

@@ -15,7 +15,7 @@
  * counts from the margin top (L81); a quarter-turned picture is placed by its
  * unturned extent box and wraps by the turned bounding box (L93).
  */
-import type { HfImage, HfTextBox, TableModel, TextboxDisplay } from '@jianjioffice/docx-engine'
+import type { HfImage, HfTextBox, TableModel, TextboxDisplay } from '@jianjingoffice/docx-engine'
 import { turnOverhangPx, type TurnOverhang } from './image-rotation'
 
 export const EMU_PER_PX = 9525

@@ -11,7 +11,7 @@ import {
   type GroupMemberRow,
   type Slide,
   type SlideElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 
 export interface AnimRef {
   id: string

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { EmbeddedFont } from '@jianjioffice/docx-engine'
+import type { EmbeddedFont } from '@jianjingoffice/docx-engine'
 import { adoptEmbeddedFonts } from '../src/renderer/embedded-fonts'
 
 const setEmbeddedLineMetrics = vi.fn()

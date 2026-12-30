@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Block } from '@jianjioffice/docx-engine'
+import type { Block } from '@jianjingoffice/docx-engine'
 import {
   CELL_BLOCKS,
   CHARS_PER_BLOCK,

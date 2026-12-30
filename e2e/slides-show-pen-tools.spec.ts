@@ -103,7 +103,7 @@ async function launch(
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()
@@ -193,7 +193,7 @@ const inkNodes = (page: Page): Promise<number[]> =>
 
 test('a show draws with the pen, keeps the ink on its slide, erases a stroke, and keeps or discards it at the end', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-show-pen-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-show-pen-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const show = '.slideshow'
@@ -392,7 +392,7 @@ test('a show draws with the pen, keeps the ink on its slide, erases a stroke, an
 
 test('while the show asks about its ink nothing moves it: not a key, a click or the slide timing', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-show-pen-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-show-pen-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const show = '.slideshow'

@@ -1,4 +1,4 @@
-import { ribbonCommonZh } from '@jianjioffice/i18n'
+import { ribbonCommonZh } from '@jianjingoffice/i18n'
 /** ribbon strings, zh: defines the key set every other locale shard must match. */
 export const zh = {
   ...ribbonCommonZh,
@@ -1427,7 +1427,7 @@ export const zh = {
   ribbonPasteFormatHtml: 'HTML 格式',
   ribbonPasteFormatText: '无格式的 Unicode 文本',
   ribbonPasteFormatPicture: '图片 (PNG)',
-  ribbonPasteFormatObject: '简极Office Slides 对象',
+  ribbonPasteFormatObject: '简境Office Slides 对象',
   ribbonAnimPainter: '动画刷',
   ribbonAnimTrigger: '触发器',
   ribbonAnimTriggerOnClickOf: '单击',

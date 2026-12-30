@@ -12,7 +12,7 @@ import {
   type GroupRenderNode,
   type PictureRenderNode,
   type RenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import {
   featheredImage,
   imageHasAlpha,

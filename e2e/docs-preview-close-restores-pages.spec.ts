@@ -1,7 +1,7 @@
 /**
  * Closing the page preview gives the editing view its pages back.
  *
- * jianjioffice#3282: after Print > Cancel the document ran on as one page. The
+ * jianjingoffice#3282: after Print > Cancel the document ran on as one page. The
  * preview measures the canvas without its page gaps, and nothing asked for a
  * layout pass when it closed, so the gaps stayed away until the next edit.
  * Print, the preview's own Close and a PDF export all go through the preview.
@@ -65,7 +65,7 @@ async function settledLayout(page: Page): Promise<string> {
 
 test('the pages come back when the print sheet, the preview or a PDF export closes', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-preview-close-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-preview-close-')))
   const docPath = join(dir, 'long.docx')
   writeFileSync(docPath, await longDocx())
   const launched = await launchShell({

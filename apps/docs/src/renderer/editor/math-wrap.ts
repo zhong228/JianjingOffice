@@ -1,4 +1,4 @@
-import { DEFAULT_MATH_BREAKS, type MathPr } from '@jianjioffice/docx-engine'
+import { DEFAULT_MATH_BREAKS, type MathPr } from '@jianjingoffice/docx-engine'
 
 /**
  * Chromium never breaks a formula, so a display equation wider than its column

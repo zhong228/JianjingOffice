@@ -1,7 +1,7 @@
 import type { IFunctionInfo } from '@univerjs/engine-formula'
 import { useMemo, useState } from 'react'
 
-import { dialogTitle, Dropdown, fieldLabel } from '@jianjioffice/ui'
+import { dialogTitle, Dropdown, fieldLabel } from '@jianjingoffice/ui'
 
 import {
   buildFunctionCatalog,

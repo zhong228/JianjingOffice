@@ -15,7 +15,7 @@
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type Konva from 'konva'
-import type { RenderNode, RenderSlide, ShapeRenderNode } from '@jianjioffice/pptx-render'
+import type { RenderNode, RenderSlide, ShapeRenderNode } from '@jianjingoffice/pptx-render'
 import type {
   AnimationItem,
   ActionTargetOp,

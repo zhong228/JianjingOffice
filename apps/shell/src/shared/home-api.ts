@@ -11,7 +11,7 @@ import type {
   AiStreamChunk,
   AiStreamRequest,
   CodexModelCatalog,
-} from '@jianjioffice/ai-provider'
+} from '@jianjingoffice/ai-provider'
 import type { UpdateChannel, UpdateUiState } from './update-api'
 import type {
   AttachmentInfo,
@@ -21,9 +21,9 @@ import type {
   KbFileInfo,
   KbReadPage,
   KbSearchHit,
-} from '@jianjioffice/agent-core'
-import type { AiPanelPrefs } from '@jianjioffice/ui/ai-panel-prefs'
-import type { MeasurementUnit, MeasurementUnitState } from '@jianjioffice/ui/measurement'
+} from '@jianjingoffice/agent-core'
+import type { AiPanelPrefs } from '@jianjingoffice/ui/ai-panel-prefs'
+import type { MeasurementUnit, MeasurementUnitState } from '@jianjingoffice/ui/measurement'
 
 export interface AttachmentAddResult {
   accepted: AttachmentInfo[]
@@ -47,7 +47,7 @@ export interface AttachmentImageResult {
   error?: string
 }
 
-/** UI language; kept self-contained here (mirrors Lang in @jianjioffice/i18n) */
+/** UI language; kept self-contained here (mirrors Lang in @jianjingoffice/i18n) */
 
 export type UiLanguage =
   | 'zh'
@@ -78,14 +78,14 @@ export type UiLanguage =
 export type UiTheme = 'light' | 'dark' | 'system'
 
 /**
- * Document page theme preference (jianjioffice#1811): what the editors' canvas/paper does
+ * Document page theme preference (jianjingoffice#1811): what the editors' canvas/paper does
  * relative to the UI theme. 'follow' reproduces the previous single-theme
  * behavior; 'light'/'dark' pin the paper regardless of the UI theme.
  */
 export type DocTheme = 'follow' | 'light' | 'dark'
 
 /** shell-wide AutoSave default for every editor; updatedAt is 0 until first set */
-/** mirrors AUTHOR_NAME_MAX in @jianjioffice/electron-utils (the renderer cannot import it) */
+/** mirrors AUTHOR_NAME_MAX in @jianjingoffice/electron-utils (the renderer cannot import it) */
 export const AUTHOR_NAME_MAX = 120
 
 /** mirrors PDF_DEFAULT_ZOOMS in electron-utils; kept literal so the renderer never pulls node code */
@@ -111,7 +111,7 @@ export interface AutoSaveDefault {
 export {
   CSV_IMPORT_DEFAULT_LIMIT_MB,
   CSV_IMPORT_LIMIT_CHOICES_MB,
-} from '@jianjioffice/xlsx-gateway/gateway/csv-limits'
+} from '@jianjingoffice/xlsx-gateway/gateway/csv-limits'
 
 /** local MCP server state (persisted in userData/app-settings.json) */
 export interface McpStatus {
@@ -293,7 +293,7 @@ export interface HomeApi {
   // ---- knowledge-base ask panel: the reader's starred corpus, askable ----
   /** the starred corpus as the AI's knowledge base */
   kbList(): Promise<KbFileInfo[]>
-  /** the skills the user installed into JianjiOffice */
+  /** the skills the user installed into JianjingOffice */
   skillsList(): Promise<UserSkillEntry[]>
   /** one installed skill's body, by name */
   skillText(name: string): Promise<string>
@@ -318,7 +318,7 @@ export interface HomeApi {
   }): Promise<{ path: string; name: string } | null>
   /** the work and output directories the Ask AI CLI tools use for one conversation */
   kbCliContext(sessionId: string): Promise<CliContext>
-  /** run the bundled jianjioffice CLI for one conversation (confined; see main/home-cli.ts);
+  /** run the bundled jianjingoffice CLI for one conversation (confined; see main/home-cli.ts);
    *  `sources` are the attached files whose folders the CLI may read */
   kbRunCli(
     sessionId: string,
@@ -337,7 +337,7 @@ export interface HomeApi {
   aiStreamCancel(requestId: string): Promise<void>
   /** subscribe to stream chunks; returns unsubscribe */
   onAiStream(handler: (chunk: AiStreamChunk) => void): () => void
-  /** JianjiOffice login state (the default provider's auth source) */
+  /** JianjingOffice login state (the default provider's auth source) */
   aiGskStatus(): Promise<{ loggedIn: boolean; email?: string }>
   /** open an existing file, routing to the right module by extension */
   openHelp(): Promise<void>
@@ -361,7 +361,7 @@ export interface HomeApi {
   removeRecent(paths: string[]): Promise<void>
   /** unstar files in bulk (Starred view selection bar); the recents list and the files are untouched */
   unstarPaths(paths: string[]): Promise<void>
-  /** star the documents directly in a folder (jianjioffice#3167); resolves to how many were newly starred */
+  /** star the documents directly in a folder (jianjingoffice#3167); resolves to how many were newly starred */
   starFolderFiles?(dir: string): Promise<number>
   /** reveal the file in Finder / Explorer */
   revealPath(path: string): Promise<void>
@@ -409,9 +409,9 @@ export interface HomeApi {
   /** background checks download quietly and install on quit instead of showing the card (default off) */
   getSilentInstallUpdate(): Promise<boolean>
   setSilentInstallUpdate(on: boolean): Promise<void>
-  /** JianjiOffice account status (gsk login state; to be upgraded to a signup/account system later) */
+  /** JianjingOffice account status (gsk login state; to be upgraded to a signup/account system later) */
   accountStatus(): Promise<AccountStatus>
-  /** start JianjiOffice login (opens the browser; accountStatus flips to logged-in on completion); returns whether the launch succeeded */
+  /** start JianjingOffice login (opens the browser; accountStatus flips to logged-in on completion); returns whether the launch succeeded */
   accountLogin(): Promise<boolean>
   /** progress events for the login started via accountLogin; returns an unsubscribe */
   onAccountLogin(handler: (ev: AccountLoginEvent) => void): () => void
@@ -440,7 +440,7 @@ export interface HomeApi {
   getTheme(): Promise<UiTheme>
   /** switch + persist the UI theme; broadcasts 'app:theme-changed' to all web contents */
   setTheme(theme: UiTheme): Promise<void>
-  /** current document page theme preference (jianjioffice#1811, persisted in userData/app-settings.json) */
+  /** current document page theme preference (jianjingoffice#1811, persisted in userData/app-settings.json) */
   getDocumentTheme(): Promise<DocTheme>
   /** switch + persist the document page theme; broadcasts 'app:document-theme-changed' to all web contents */
   setDocumentTheme(theme: DocTheme): Promise<void>
@@ -460,12 +460,12 @@ export interface HomeApi {
   getTabSleepEnabled(): Promise<boolean>
   setTabSleepEnabled(on: boolean): Promise<void>
   /** whether the documents open at the last close reopen at launch (default off) */
-  /** opening a document from Home adds its tab without switching to it (jianjioffice#2990) */
+  /** opening a document from Home adds its tab without switching to it (jianjingoffice#2990) */
   getStayOnHome?(): Promise<boolean>
   setStayOnHome?(on: boolean): Promise<void>
   getRestoreLastSession(): Promise<boolean>
   setRestoreLastSession(on: boolean): Promise<void>
-  /** folders excluded from recents, search and session restore (jianjioffice#2844) */
+  /** folders excluded from recents, search and session restore (jianjingoffice#2844) */
   getExcludedFolders(): Promise<string[]>
   setExcludedFolders(paths: string[]): Promise<string[]>
   /** a directory picker for the exclusion editor; no side effects */
@@ -504,7 +504,7 @@ export interface HomeApi {
   setAiPanelPrefs(patch: Partial<AiPanelPrefs>): Promise<AiPanelPrefs>
   /** subscribe to the shell-wide AI panel prefs broadcast; returns unsubscribe */
   onAiPanelPrefsChanged(handler: (prefs: AiPanelPrefs) => void): () => void
-  /** effective default save folder for new/untitled files (configured in userData/app-settings.json, falls back to <Documents>/JianjiOffice) */
+  /** effective default save folder for new/untitled files (configured in userData/app-settings.json, falls back to <Documents>/JianjingOffice) */
   getDefaultSaveDir(): Promise<string>
   /** directory picker to change the default save folder; resolves to the new folder, or null when canceled or the pick was unusable */
   pickDefaultSaveDir(): Promise<string | null>
@@ -518,7 +518,7 @@ export interface HomeApi {
   onDocumentThemeChanged(handler: (theme: DocTheme) => void): () => void
   /** open the GenTeam community page in the default browser */
   openGenTeam(): Promise<void>
-  /** open the JianjiOffice credit-usage page in the default browser */
+  /** open the JianjingOffice credit-usage page in the default browser */
   openCreditUsage(): Promise<void>
   /** open the public GitHub repository in the default browser */
   openGitHubRepo(): Promise<void>
@@ -531,17 +531,17 @@ export interface HomeApi {
   starPromptAction(action: StarPromptAction): Promise<void>
   /** locally stored full cloud project list (instant; null when no store or logged out) */
   cloudProjectsCached(): Promise<CloudProjectsSnapshot | null>
-  /** sync the full list from JianjiOffice and return it (1 request when nothing changed); null when the sync failed */
+  /** sync the full list from JianjingOffice and return it (1 request when nothing changed); null when the sync failed */
   cloudProjectsSync(): Promise<CloudProjectsSnapshot | null>
   /** open a cloud project (relative '/agents?id=...' URL) in the default browser */
   openCloudProject(projectUrl: string): Promise<void>
-  /** AI settings (userData/ai-settings.json, shared by every editor); the jianjioffice key never appears here */
+  /** AI settings (userData/ai-settings.json, shared by every editor); the jianjingoffice key never appears here */
   getAiSettings(): Promise<AiSettings>
   /** persist AI settings; every renderer gets ai:settings-changed and re-reads */
   setAiSettings(settings: AiSettings): Promise<void>
   /** ai-settings.json was rewritten by any renderer (composer model chip, another window) */
   onAiSettingsChanged(handler: () => void): () => void
-  /** provider catalog with each fixed endpoint's default base URL (empty for jianjioffice/custom) */
+  /** provider catalog with each fixed endpoint's default base URL (empty for jianjingoffice/custom) */
   getAiProviders(): AiCatalogEntry[]
   /** live Codex model catalog discovered through the current or overridden app-server */
   getCodexModels(cliPath?: string): Promise<CodexModelCatalog>
@@ -555,14 +555,14 @@ export interface HomeApi {
   testAiSettings(settings: AiSettings): Promise<AiChatResponse>
   /** image generation / media analysis provider catalog */
   getAiMediaProviders(): AiMediaProviderMeta[]
-  /** credential check for a (possibly unsaved) media provider; jianjioffice reports the gsk login state */
+  /** credential check for a (possibly unsaved) media provider; jianjingoffice reports the gsk login state */
   testAiMediaSettings(input: {
     provider: AiMediaProviderId
     config: AiMediaProviderConfig
   }): Promise<{ ok: boolean; error?: string }>
   /** web search provider catalog */
   getAiSearchProviders(): AiSearchProviderMeta[]
-  /** one minimal query against the given key (jianjioffice reports the gsk login state) */
+  /** one minimal query against the given key (jianjingoffice reports the gsk login state) */
   testAiSearchSettings(input: {
     provider: AiSearchProviderId
     apiKey: string
@@ -587,7 +587,7 @@ export interface StarPromptShow {
 
 export type CloudProjectKind = 'docs' | 'sheets' | 'slides'
 
-/** a JianjiOffice web project shown in the home cloud section */
+/** a JianjingOffice web project shown in the home cloud section */
 export interface CloudProjectEntry {
   projectId: string
   title: string
@@ -595,7 +595,7 @@ export interface CloudProjectEntry {
   kind: CloudProjectKind | 'other'
   /** creation time, ms since epoch (0 when unparsable) */
   ctimeMs: number
-  /** relative jianjioffice.invalid URL ('/agents?id=...') */
+  /** relative jianjingoffice.invalid URL ('/agents?id=...') */
   projectUrl: string
 }
 
@@ -613,7 +613,7 @@ export interface AccountStatus {
   /** gsk is installed and logged in */
   loggedIn: boolean
   email?: string
-  /** remaining JianjiOffice credits (absent when the balance query failed) */
+  /** remaining JianjingOffice credits (absent when the balance query failed) */
   creditBalance?: number
 }
 

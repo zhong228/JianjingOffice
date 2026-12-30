@@ -1,9 +1,9 @@
 import { app, ipcMain } from 'electron'
 import { join } from 'node:path'
 import { readFileSync } from 'node:fs'
-import type { AgentMessage } from '@jianjioffice/agent-core'
-import { streamForProvider } from '@jianjioffice/ai-provider'
-import { gskApiKey } from '@jianjioffice/ai-search'
+import type { AgentMessage } from '@jianjingoffice/agent-core'
+import { streamForProvider } from '@jianjingoffice/ai-provider'
+import { gskApiKey } from '@jianjingoffice/ai-search'
 import {
   buildNamingInstruction,
   excerptForNaming,

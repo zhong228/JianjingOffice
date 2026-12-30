@@ -6,9 +6,9 @@ import type { Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { pressCell } from './sheets-grid'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var; the
+// the preload exposes window.__jianjingofficeDebug only under this env var; the
 // spec needs it to read the selection through Univer's Facade
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
  * Regression for "cut K97:L97, press Right, lands on M97" (user
@@ -23,7 +23,7 @@ async function selectionRect(sheets: Page): Promise<{
   endColumn: number
 }> {
   return sheets.evaluate(() => {
-    const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+    const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
       univerAPI: {
         getActiveWorkbook(): {
           getActiveRange(): {
@@ -46,7 +46,7 @@ async function selectionRect(sheets: Page): Promise<{
 
 test.describe('sheets: arrow collapses a multi-cell selection to the active cell', () => {
   test('after selecting two cells and cutting, ArrowRight lands next to the active cell', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-arrow-collapse-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-arrow-collapse-'))
     const launched = await launchShell({
       onboardingSeen: true,
       videoDir: 'sheets-arrow-collapse',
@@ -75,7 +75,7 @@ test.describe('sheets: arrow collapses a multi-cell selection to the active cell
       // coordinates depend on default row/column sizing)
       await pressCell(sheets, 0, 0)
       await sheets.evaluate(() => {
-        const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+        const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
           univerAPI: {
             getActiveWorkbook(): {
               getActiveSheet(): {

@@ -10,8 +10,8 @@ import {
   type IFindReplaceState,
   type IReplaceAllResult,
 } from '@univerjs/find-replace'
-import { dialogTitle, Dropdown, fieldLabel } from '@jianjioffice/ui'
-import type { RangeBounds } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import { dialogTitle, Dropdown, fieldLabel } from '@jianjingoffice/ui'
+import type { RangeBounds } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 
 import { useI18n } from './i18n/locale'
 import {

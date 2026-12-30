@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import type { TFunc } from './i18n/locale'
 import type { PdfPermissions } from '../shared/ipc'
 import { FieldError } from './field-error'

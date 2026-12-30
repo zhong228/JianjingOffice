@@ -1,5 +1,5 @@
 import type { Editor } from '@tiptap/core'
-import { resolveThemeColor, type ThemeColors } from '@jianjioffice/docx-engine'
+import { resolveThemeColor, type ThemeColors } from '@jianjingoffice/docx-engine'
 import { TRACK_IGNORE } from './revisions'
 
 const attrOf = (tag: string, name: string): string | undefined =>

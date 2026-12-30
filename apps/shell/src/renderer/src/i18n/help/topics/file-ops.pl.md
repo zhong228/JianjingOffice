@@ -4,7 +4,6 @@ Ten rozdział opisuje operacje na plikach wspólne dla wszystkich edytorów; opc
 
 **⋯ menu** w wierszu (pojawia się po najechaniu na wiersz pliku) zbiera te działania:
 
-
 ## Zmiana nazwy
 
 Dwa wejścia, jeden zestaw sprawdzeń:
@@ -16,7 +15,7 @@ Zasady: rozszerzenie jest zachowywane automatycznie; niedozwolone znaki, kropki 
 
 ## Usuwanie
 
-- **⋯ ▸ Usuń** na stronie głównej: pyta, które pliki, a następnie przenosi je do **kosza systemowego**, skąd system operacyjny może je przywrócić. JianjiOffice nie trzyma własnego cofnięcia — przywracanie to zadanie kosza, nie komunikatu.
+- **⋯ ▸ Usuń** na stronie głównej: pyta, które pliki, a następnie przenosi je do **kosza systemowego**, skąd system operacyjny może je przywrócić. JianjingOffice nie trzyma własnego cofnięcia — przywracanie to zadanie kosza, nie komunikatu.
 
 ## Duplikowanie
 

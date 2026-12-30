@@ -1,5 +1,5 @@
 /**
- * Shared main-process state for JianjiOffice Slides, extracted from slides-main.ts so
+ * Shared main-process state for JianjingOffice Slides, extracted from slides-main.ts so
  * the IPC modules (slides-main, ai-ipc, presenter-show) can share it:
  * per-renderer sessions, snapshot undo/redo history, runtime paths, window
  * references, and RenderSlide rebuild helpers.
@@ -22,12 +22,12 @@ import {
   type SlideElement,
   type SlideSize,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   buildRenderSlide,
   type FontMetricsProvider,
   type RenderSlide,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import { createSystemFontMetrics, resetFontRegistry } from './fonts'
 import { tiffToPng } from './tiff-decode'
 import { neutralizeJpegOrientation } from './jpeg-orientation'
@@ -38,7 +38,7 @@ export interface RuntimePaths {
   preloadPath: string
   rendererDevUrl?: string | undefined
   rendererFilePath?: string | undefined
-  /** Shell router used to open exported PDFs in a new JianjiOffice tab. */
+  /** Shell router used to open exported PDFs in a new JianjingOffice tab. */
   openGeneratedPath?: (path: string) => boolean
   /** A picture of an embedded Office file's first page (PNG, size in points); null when it cannot be drawn. */
   renderObjectPreview?: (
@@ -630,7 +630,7 @@ export function makeMediaResolver(opened: OpenedPptx, slidePath?: string) {
     const key = `${byteVersion(bytes)}:${mime}:${context}`
     let url = urls.get(key)
     if (!url) {
-      url = `jianjioffice-slide-media://archive/${randomUUID()}?mime=${encodeURIComponent(mime)}`
+      url = `jianjingoffice-slide-media://archive/${randomUUID()}?mime=${encodeURIComponent(mime)}`
       urls.set(key, url)
       mediaSources.set(url, {
         opened: new WeakRef(opened),

@@ -8,7 +8,7 @@ import {
   AiSkillsMenu,
   AiWorkSession,
   boundRollbackPoints,
-  JianjiOfficeRetryIcon,
+  JianjingOfficeRetryIcon,
   markRolledBack,
   planWorkSessions,
   settleRolledBack,
@@ -16,20 +16,20 @@ import {
   IconNewChat,
   IconSidebarCollapse,
   aiReplyStyleSuffix,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   AI_PANEL_WIDTH_DEFAULT,
   clampAiPanelWidth,
   formatAttachmentSize,
   loadAiPanelWidth,
   saveAiPanelWidth,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { memo, useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react'
-import { AgentLoop, composeSkills, withAttachedSkills } from '@jianjioffice/agent-core'
-import type { AgentImage } from '@jianjioffice/agent-core'
-import type { AiSettings } from '@jianjioffice/ai-provider'
-import { imageGenerationAvailable } from '@jianjioffice/ai-provider/browser'
+import { AgentLoop, composeSkills, withAttachedSkills } from '@jianjingoffice/agent-core'
+import type { AgentImage } from '@jianjingoffice/agent-core'
+import type { AiSettings } from '@jianjingoffice/ai-provider'
+import { imageGenerationAvailable } from '@jianjingoffice/ai-provider/browser'
 import { ATTACHMENT_IMAGE_EXTS } from '../../shared/ipc'
 import type { AttachmentAddResult, AttachmentMeta } from '../../shared/ipc'
 import {
@@ -46,7 +46,7 @@ import {
   useChatRunQueue,
   type AiScopeQuoteData,
   type AiTokenUsageView,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { aiLangDirective, t as tGlobal, useI18n } from '../i18n/locale'
 import fileDocumentIcon from '../assets/file-document.png'
 import fileExcelIcon from '../assets/file-excel.png'
@@ -1280,8 +1280,8 @@ export const AiPanel = memo(function AiPanel({
       />
       <header className="ai-panel-header">
         <span className="ai-panel-title">
-          <JianjiOfficeMark size={22} />
-          JianjiOffice
+          <JianjingOfficeMark size={22} />
+          JianjingOffice
         </span>
         <div className="ai-panel-header-actions">
           {chat.length > 0 && (
@@ -1526,7 +1526,7 @@ export const AiPanel = memo(function AiPanel({
                       aria-label={t('aiRegenerateTitle')}
                       data-tip={t('aiRegenerateTitle')}
                     >
-                      <JianjiOfficeRetryIcon />
+                      <JianjingOfficeRetryIcon />
                     </button>
                   )}
                   {showRollback && (
@@ -1753,8 +1753,8 @@ export const AiPanel = memo(function AiPanel({
   )
 })
 
-/** JianjiOffice brand mark, inline for crisp device-resolution rendering */
-export function JianjiOfficeMark({ size = 18 }: { size?: number }): React.JSX.Element {
+/** JianjingOffice brand mark, inline for crisp device-resolution rendering */
+export function JianjingOfficeMark({ size = 18 }: { size?: number }): React.JSX.Element {
   return (
     <svg
       width={size}

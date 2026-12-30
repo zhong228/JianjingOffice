@@ -5,7 +5,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest'
 import { Editor } from '@tiptap/core'
-import { parseDocx, readSections, saveDocx } from '@jianjioffice/docx-engine'
+import { parseDocx, readSections, saveDocx } from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { applyTrackedChangesXml } from '../../../packages/docx-engine/src/revision-xml'
 import { editorExtensions } from '../src/renderer/editor/extensions'

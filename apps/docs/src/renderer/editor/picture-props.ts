@@ -6,7 +6,7 @@ import {
   pictureCropOf,
   runPictureAltOf,
   setPictureCrop,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { presetAttrs, runPictureTakesPreset, runPictureToPresetTr } from './arrange-target'
 import { autoCropDataUrl, type CropWindow } from './auto-crop'
 import { heldPictureToken } from './convert'

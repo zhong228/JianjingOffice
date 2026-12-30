@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonEn } from '@jianjioffice/i18n'
+import { ribbonCommonEn } from '@jianjingoffice/i18n'
 
 export const en = {
   ...ribbonCommonEn,
@@ -1430,7 +1430,7 @@ export const en = {
   ribbonPasteFormatHtml: 'HTML Format',
   ribbonPasteFormatText: 'Unformatted Text',
   ribbonPasteFormatPicture: 'Picture (PNG)',
-  ribbonPasteFormatObject: 'JianjiOffice Slides Object',
+  ribbonPasteFormatObject: 'JianjingOffice Slides Object',
   ribbonAnimPainter: 'Animation Painter',
   ribbonAnimTrigger: 'Trigger',
   ribbonAnimTriggerOnClickOf: 'On Click of',

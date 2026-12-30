@@ -1,5 +1,5 @@
 /**
- * Canonical op layer (@jianjioffice/pptx-ops): registry validation with guided errors,
+ * Canonical op layer (@jianjingoffice/pptx-ops): registry validation with guided errors,
  * transaction executor semantics (atomic rollback / per_op / dry-run) — all
  * against a real in-memory deck (createBlankPptx + engine mutations), no mocks.
  */
@@ -18,7 +18,7 @@ import {
   type OpenedPptx,
   type SlideElement,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   runTxn,
   opNames,
@@ -27,7 +27,7 @@ import {
   mapScriptOps,
   normalizeLengthUnits,
   parseLength,
-} from '@jianjioffice/pptx-ops'
+} from '@jianjingoffice/pptx-ops'
 
 let opened: OpenedPptx
 let titleId: string

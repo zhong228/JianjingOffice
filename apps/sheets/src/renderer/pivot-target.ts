@@ -1,4 +1,4 @@
-import { parseAddress } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import { parseAddress } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 
 import { t } from './i18n/locale'
 

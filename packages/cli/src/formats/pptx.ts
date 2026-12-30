@@ -20,7 +20,7 @@ import {
   type Paragraph,
   type Slide,
   type SlideElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   elementDurableId,
   equationLatex,
@@ -30,8 +30,8 @@ import {
   type AnimationEntry,
   type Op,
   type TxnResult,
-} from '@jianjioffice/pptx-ops'
-import { formatDateField } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-ops'
+import { formatDateField } from '@jianjingoffice/pptx-render'
 import { CliError, EXIT } from '../result'
 import { clipText } from '../preview'
 import { fromEmu, type ReadUnit } from '../length-units'

@@ -18,7 +18,6 @@ Setiap editor mempunyai pengikatan kekunci sendiri, dan hanya sebahagian kecil d
 - **Kekunci suis reben ialah `Ctrl+F1`, atau `⌥⌘R` pada macOS.** Menekan `F1` kosong tidak melakukan apa-apa — F1 ialah manualnya, dan kekunci reben sengaja tidak berkongsi denyut itu. `Ctrl+F1` juga diterima pada macOS, walaupun `⌥⌘R` ialah kekunci yang digunakan oleh Office for Mac.
 - **Helaian Pintasan Papan Kekunci milik Word sahaja** (`⌘/`). Ia menyenaraikan tepat jadual Word di bawah ini. Tiada editor lain mempunyai helaian seperti itu.
 
-
 - **`⌘O`, `⌘S` dan `⌘P` dilaksanakan secara berasingan di sebalik setiap editor**, dan mereka tidak berperlakuan sama. `⌘P` milik Word menyusun pratonton cetakan dahulu supaya satu helaian bercetak sama dengan satu halaman pada skrin; milik PDF membuka dialog cetakan PDF; Sheets dan Slides mempunyai milik masing-masing pula.
 - **Selebarnya mengikut aplikasi.** Apabila tab Word aktif, `⌘B` ialah Tebal milik Word. Apabila Slides aktif, `⌘B` ialah Tebal milik Slides, dan menu tempatnya tinggal bukan menu yang anda biasa gunakan. Di mana sesuatu pengikatan hanya dicetuskan apabila ada sesuatu yang dipilih, atau di panel tertentu, lajur Tindakan akan menyatakannya.
 
@@ -26,7 +25,7 @@ Setiap editor mempunyai pengikatan kekunci sendiri, dan hanya sebahagian kecil d
 
 - Lajur macOS menggunakan simbol yang biasa: `⌘` Command, `⌥` Option, `⇧` Shift, `⌃` Control.
 - Lajur Windows / Linux mengeja nama penuhnya: `Ctrl`, `Alt`, `Shift`.
-- Apabila JianjiOffice benar-benar memerlukan kekunci berbeza pada dua platform, jadual akan menunjukkannya. Kes yang lazim ialah `⌃H` untuk Cari & Ganti (macOS memiliki `⌘H` untuk Sorok) dan `⌥⌘G` untuk Ke.
+- Apabila JianjingOffice benar-benar memerlukan kekunci berbeza pada dua platform, jadual akan menunjukkannya. Kes yang lazim ialah `⌃H` untuk Cari & Ganti (macOS memiliki `⌘H` untuk Sorok) dan `⌥⌘G` untuk Ke.
 - Pintasan yang hanya berfungsi dengan sesuatu yang dipilih ditulis di lajur Tindakan dan bukannya diberi lajur sendiri, supaya jadual itu kekal tiga lajur lebarnya.
 
 ## Word
@@ -271,7 +270,7 @@ F1 membuka **Panduan Pengguna**, bukan senarai ini. Helaian pintasannya ialah `�
 
 ## Sheets
 
-JianjiOffice Sheets ialah grid serasi Excel. Kebanyakan pintasan di bawah ialah pintasan Excel yang anda sudah kenal.
+JianjingOffice Sheets ialah grid serasi Excel. Kebanyakan pintasan di bawah ialah pintasan Excel yang anda sudah kenal.
 
 > **Penyuntingan menang.** Hampir setiap pintasan dalam Sheets diabaikan semasa anda menyunting sel atau menaip dalam **bar formula**, supaya menaip, memindahkan caret dan kekunci Backspace mengekalkan maksud penyuntingan teks biasa. Jika sesuatu kekunci nampaknya tidak melakukan apa-apa, semaklah sama ada anda berada di tengah menyunting: tekan Esc atau Enter dahulu, kemudian cuba lagi. Arahan yang bertindak ke atas pilihan juga tidak melakukan apa-apa semasa dialog terbuka. Di mana satu pintasan menjadi pengecualian kepada peraturan ini, jadual akan menyatakannya.
 
@@ -399,7 +398,7 @@ Pintasan penapis Excel, Ctrl+Shift+L, tidak melakukan apa-apa pada Windows atau 
 
 ## Slides
 
-JianjiOffice Slides ialah editor persembahan bergaya PowerPoint. Kebanyakan kekunci melakukan perkara yang sama di mana-mana sahaja anda berada, tetapi beberapa berubah makna mengikut fokus — di dalam kotak teks, atau semasa **baris lakaran kenit**, **kerangka** atau **penyusun slaid** mempunyai fokus papan kekunci. Kes tersebut ditandakan dalam lajur Tindakan.
+JianjingOffice Slides ialah editor persembahan bergaya PowerPoint. Kebanyakan kekunci melakukan perkara yang sama di mana-mana sahaja anda berada, tetapi beberapa berubah makna mengikut fokus — di dalam kotak teks, atau semasa **baris lakaran kenit**, **kerangka** atau **penyusun slaid** mempunyai fokus papan kekunci. Kes tersebut ditandakan dalam lajur Tindakan.
 
 ### Fail dan aplikasi
 
@@ -594,7 +593,7 @@ Escape membongkar satu lapisan pada satu masa — dialog yang terbuka dahulu, ke
 
 ## Markdown
 
-JianjiOffice Markdown menyunting Markdown dengan pratonton langsung di sebelahnya.
+JianjingOffice Markdown menyunting Markdown dengan pratonton langsung di sebelahnya.
 
 ### Fail dan paparan
 
@@ -635,7 +634,7 @@ Menerapkan formula yang kosong akan memadamkan blok itu sebaliknya. Editor itu j
 
 ## HTML
 
-JianjiOffice HTML memaparkan editor kod di sebelah pratonton langsung. Kekunci yang bertindak ke atas elemen halaman hanya terpakai apabila pratonton itu sendiri mempunyai fokus papan kekunci.
+JianjingOffice HTML memaparkan editor kod di sebelah pratonton langsung. Kekunci yang bertindak ke atas elemen halaman hanya terpakai apabila pratonton itu sendiri mempunyai fokus papan kekunci.
 
 ### Fail dan paparan sumber
 

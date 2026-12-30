@@ -8,9 +8,9 @@ export const nl = {
   aiStarterPolishAll: 'Maak de toon professioneler',
   aiStarterContinue: 'Schrijf verder vanaf het einde',
   aiStarterFillTemplate: 'Vul de tijdelijke aanduidingen in',
-  aiGskLoginBtn: 'Aanmelden bij JianjiOffice',
-  aiGskLoginOk: 'Aangemeld bij JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Aanmelden bij JianjingOffice',
+  aiGskLoginOk: 'Aangemeld bij JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'AI-assistent openen',
   aiSummarizeBtn: 'AI-samenvatting',
   aiSummarizePrompt: 'Vat de hoofdinhoud en kernpunten van dit document samen',
@@ -136,8 +136,7 @@ export const nl = {
   aiOverloadedError: 'De AI-service is momenteel overbelast — probeer het zo opnieuw',
   aiNetworkError:
     'Netwerkprobleem: kan de AI-service niet bereiken. Controleer je verbinding en probeer het opnieuw',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiSumReadAttachment: 'Bijlage lezen',
   aiSumImageAttachment: 'Afbeeldingsbijlage {name}',
   aiSumRead: '{name} lezen',

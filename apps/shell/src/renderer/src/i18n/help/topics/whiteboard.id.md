@@ -18,7 +18,7 @@ Whiteboard adalah editor ketujuh untuk brainstorming dan diagram di atas kanvas 
 
 ## AI di papan
 
-Whiteboard berbagi panel obrolan JianjiOffice dengan Docs: jelaskan sebuah sistem, proses atau tim, dan asisten menggambar diagram alur, swimlane, diagram organisasi, peta pikiran, arsitektur berlapis atau diagram urutan sebagai objek yang bisa dipindahkan dan diubah gayanya.
+Whiteboard berbagi panel obrolan JianjingOffice dengan Docs: jelaskan sebuah sistem, proses atau tim, dan asisten menggambar diagram alur, swimlane, diagram organisasi, peta pikiran, arsitektur berlapis atau diagram urutan sebagai objek yang bisa dipindahkan dan diubah gayanya.
 
 - Minta lagi untuk mewarnai ulang, memindahkan, menghubungkan atau memberi anotasi pada apa yang sudah ada — panel mencantumkan perubahan yang akan dilakukan, dan tidak ada yang berubah sebelum Anda menerapkannya.
 - Preset seperti **Kelompokkan catatan tempel berdasarkan tema** berangkat dari catatan yang sudah ada di papan.

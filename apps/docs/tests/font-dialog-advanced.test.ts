@@ -5,7 +5,7 @@
 import { Editor } from '@tiptap/core'
 import { describe, expect, it } from 'vitest'
 import { CellSelection } from '@tiptap/pm/tables'
-import { parseDocx } from '@jianjioffice/docx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import {
   charSpacingAttrs,

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 
 import type { EncryptedOpenFailure } from '../shared/encrypted-open'
 import { useErrorSlot } from './error-slot'

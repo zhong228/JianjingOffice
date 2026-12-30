@@ -16,14 +16,14 @@ import type {
   ShapeRenderNode,
   PictureRenderNode,
   GlyphRun,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import {
   decorationLines,
   glowSpread,
   patternGrid,
   shadowSigma,
   wavePoints,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import { classifyCjkScript } from '../shared/cjk-script'
 
 /**
@@ -1772,10 +1772,10 @@ declare global {
   interface Window {
     /** The drawing font stack, for main's ground-truth measureText (shaped-metrics.ts): glyphs a
      *  face lacks must measure in the same fallback font they draw in, or word gaps drift. */
-    __jianjiofficeDisplayFontFamily?: (name: string) => string
+    __jianjingofficeDisplayFontFamily?: (name: string) => string
   }
 }
-if (typeof window !== 'undefined') window.__jianjiofficeDisplayFontFamily = displayFontFamily
+if (typeof window !== 'undefined') window.__jianjingofficeDisplayFontFamily = displayFontFamily
 
 /**
  * Baseline anchoring for painted text, measured per family/style at a fixed size

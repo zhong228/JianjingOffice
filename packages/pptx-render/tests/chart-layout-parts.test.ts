@@ -1,6 +1,6 @@
 /** What a Quick Layout sets is told in the style info and drawn: labels where the file puts them, tick marks, drop and high-low lines. */
 import { describe, expect, it } from 'vitest'
-import type { ChartModel, Slide } from '@jianjioffice/pptx-engine'
+import type { ChartModel, Slide } from '@jianjingoffice/pptx-engine'
 import { buildRenderSlide } from '../src/build-slide'
 import type { ChartRenderNode } from '../src/render-tree'
 

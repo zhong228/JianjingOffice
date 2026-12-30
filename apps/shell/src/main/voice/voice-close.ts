@@ -7,7 +7,7 @@ export interface CloseHost {
   closeTab(id: string): Promise<void>
   /** opens the file closed last again; false when there is none */
   reopenClosed(): boolean
-  /** what of JianjiOffice is on top: its main window, another window of it, or a system dialog */
+  /** what of JianjingOffice is on top: its main window, another window of it, or a system dialog */
   front(): Promise<'main' | 'window' | 'dialog'>
   /** false where a system dialog cannot be told from the window behind it */
   seesDialogs: boolean
@@ -76,7 +76,7 @@ export function closeTools(host: CloseHost, waits = CLOSE_WAITS): VoiceTool[] {
     {
       name: 'close_document',
       description:
-        'Closes a tab of JianjiOffice: the one in front, or the open document with that title. which closes several: "others" all but the one in front, "all" every one. A document with unsaved changes is not closed: JianjiOffice asks about them in a dialog, and the answer is the user\'s.',
+        'Closes a tab of JianjingOffice: the one in front, or the open document with that title. which closes several: "others" all but the one in front, "all" every one. A document with unsaved changes is not closed: JianjingOffice asks about them in a dialog, and the answer is the user\'s.',
       parameters: {
         type: 'object',
         properties: {
@@ -89,7 +89,9 @@ export function closeTools(host: CloseHost, waits = CLOSE_WAITS): VoiceTool[] {
       run: async (args) => {
         const front = await host.front()
         if (front === 'dialog')
-          throw new Error('A dialog of JianjiOffice is open: nothing is closed before it is answered.')
+          throw new Error(
+            'A dialog of JianjingOffice is open: nothing is closed before it is answered.',
+          )
         // a prompt that cannot be seen is still open for as long as its close has not ended
         if (host.waiting())
           throw new Error(
@@ -98,7 +100,7 @@ export function closeTools(host: CloseHost, waits = CLOSE_WAITS): VoiceTool[] {
         const named = Boolean(args.which || String(args.title ?? '').trim())
         if (front === 'window' && !named)
           throw new Error(
-            'Another window of JianjiOffice is in front, not a tab: closing a window is left to the user.',
+            'Another window of JianjingOffice is in front, not a tab: closing a window is left to the user.',
           )
         const targets = chosen(await host.documents(), args)
         if (!targets.length) {
@@ -130,8 +132,8 @@ export function closeTools(host: CloseHost, waits = CLOSE_WAITS): VoiceTool[] {
           throw new Error(`${done}${title} stayed open: its close was cancelled.${left}`)
         const why =
           stopped.outcome === 'prompt'
-            ? "it has unsaved changes and JianjiOffice is asking in a dialog whether to save them. That answer is the user's: ask in one sentence whether to save them"
-            : 'JianjiOffice is still closing it, or is asking about it in a dialog. Say that it has not closed yet'
+            ? "it has unsaved changes and JianjingOffice is asking in a dialog whether to save them. That answer is the user's: ask in one sentence whether to save them"
+            : 'JianjingOffice is still closing it, or is asking about it in a dialog. Say that it has not closed yet'
         return JSON.stringify({
           summary: `${done}${title} ${ASKING}: ${why}, and press nothing in a dialog in this command.${left}`,
         })

@@ -88,16 +88,18 @@ describe('lazy media placeholders', () => {
 
   it('builds and parses URLs', () => {
     const url = lazyMediaUrl(HASH, 'word/media/image1.png')
-    expect(url).toBe(`jianjioffice-docx-media://${HASH}/word/media/image1.png`)
+    expect(url).toBe(`jianjingoffice-docx-media://${HASH}/word/media/image1.png`)
     expect(parseLazyMediaUrl(url)).toEqual({ hash: HASH, partPath: 'word/media/image1.png' })
     expect(parseLazyMediaUrl('data:image/png;base64,AAAA')).toBeNull()
   })
 
   it('rejects bad hashes and traversal/overlong part paths', () => {
     expect(() => lazyMediaUrl('not-a-hash', 'word/media/image1.png')).toThrow(/sha256/)
-    expect(parseLazyMediaUrl(`jianjioffice-docx-media://${HASH}/word/media/../evil.png`)).toBeNull()
     expect(
-      parseLazyMediaUrl(`jianjioffice-docx-media://${HASH}/word/media/${'a'.repeat(600)}.png`),
+      parseLazyMediaUrl(`jianjingoffice-docx-media://${HASH}/word/media/../evil.png`),
+    ).toBeNull()
+    expect(
+      parseLazyMediaUrl(`jianjingoffice-docx-media://${HASH}/word/media/${'a'.repeat(600)}.png`),
     ).toBeNull()
   })
 })

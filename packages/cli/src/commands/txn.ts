@@ -1,4 +1,4 @@
-import type { TxnResult } from '@jianjioffice/pptx-ops'
+import type { TxnResult } from '@jianjingoffice/pptx-ops'
 import { classifyOpError, opSuggestion } from '../op-errors'
 import { CliError, EXIT } from '../result'
 

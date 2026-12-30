@@ -1,8 +1,8 @@
 import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, extname, join } from 'node:path'
-import { decodeHtmlBytes, sniffDocContent, unpackMhtml } from '@jianjioffice/doc2docx'
-import { PdfLoadError } from '@jianjioffice/pdf2docx'
+import { decodeHtmlBytes, sniffDocContent, unpackMhtml } from '@jianjingoffice/doc2docx'
+import { PdfLoadError } from '@jianjingoffice/pdf2docx'
 import { flagBool, flagString, type ParsedArgs } from '../args'
 import { csvToXlsx, sheetNameFromStem } from '../formats/csv'
 import { convertHwp } from '../formats/hwp'
@@ -45,7 +45,7 @@ const NODE_ROUTES: Record<string, readonly string[]> = {
 }
 
 /**
- * Conversions the JianjiOffice binary runs for us in its hidden headless-export
+ * Conversions the JianjingOffice binary runs for us in its hidden headless-export
  * mode: anything that needs an app renderer (page layout for pdf, the Word
  * editor's HTML export, html2docx). Mirrors HEADLESS_TARGETS in the shell.
  */
@@ -77,7 +77,7 @@ function appTarget(from: string, to: string): AppExportTarget | null {
 
 export const convertCommand: CommandDef = {
   name: 'convert',
-  summary: 'Convert a document to another format using the JianjiOffice engines.',
+  summary: 'Convert a document to another format using the JianjingOffice engines.',
   usage: 'convert <file> --to <format> [--out <path>] [--force] [--password <pw>] [--sheet <name>]',
   options: [
     { name: 'to', value: 'format', description: 'target format: ' + describeRoutes() },
@@ -174,7 +174,7 @@ async function run(
   const viaApp = appTarget(from, to)
   if (viaApp) {
     const r = await exportViaApp(input, viaApp, output, { env: ctx.env, log: ctx.log })
-    return { detail: { via: 'jianjioffice --headless-export', summary: r.summary } }
+    return { detail: { via: 'jianjingoffice --headless-export', summary: r.summary } }
   }
   if (from === 'pdf') {
     const r = await convertPdfOrThrow(input, to as PdfTarget, password, ctx)
@@ -265,7 +265,7 @@ async function docxToMarkdown(docx: Uint8Array, ctx: CommandContext): Promise<Pr
       ctx.warn({
         code: 'images_dropped',
         message: `${exported.skipped.images} image(s) have no Markdown form and were dropped`,
-        suggestion: 'use `jianjioffice docs read --html` when the images matter',
+        suggestion: 'use `jianjingoffice docs read --html` when the images matter',
       })
     }
     return {
@@ -297,13 +297,13 @@ async function convertHtmlNamedDoc(
   output: string,
   ctx: CommandContext,
 ): Promise<Produced> {
-  const dir = mkdtempSync(join(tmpdir(), 'jianjioffice-convert-'))
+  const dir = mkdtempSync(join(tmpdir(), 'jianjingoffice-convert-'))
   const htmlPath = join(dir, `${basename(input, extname(input))}.html`)
   try {
     // the app's HTML reader takes UTF-8 only, and marks what it renders as UTF-8
     writeFileSync(htmlPath, page, 'utf8')
     const r = await exportViaApp(htmlPath, 'docx', output, { env: ctx.env, log: ctx.log })
-    return { detail: { content, via: 'jianjioffice --headless-export', summary: r.summary } }
+    return { detail: { content, via: 'jianjingoffice --headless-export', summary: r.summary } }
   } finally {
     try {
       rmSync(dir, { recursive: true, force: true })
@@ -326,12 +326,12 @@ async function convertPdfViaDocx(
     const md = await docxToMarkdown(pdf.bytes, ctx)
     return { bytes: md.bytes, detail: { ...via, ...md.detail } }
   }
-  const dir = mkdtempSync(join(tmpdir(), 'jianjioffice-convert-'))
+  const dir = mkdtempSync(join(tmpdir(), 'jianjingoffice-convert-'))
   const docxPath = join(dir, `${basename(input, extname(input))}.docx`)
   try {
     writeFileSync(docxPath, pdf.bytes)
     const r = await exportViaApp(docxPath, 'html', output, { env: ctx.env, log: ctx.log })
-    return { detail: { ...via, via: 'jianjioffice --headless-export', summary: r.summary } }
+    return { detail: { ...via, via: 'jianjingoffice --headless-export', summary: r.summary } }
   } finally {
     try {
       rmSync(dir, { recursive: true, force: true })

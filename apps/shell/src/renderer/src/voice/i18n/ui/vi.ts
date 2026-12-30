@@ -15,11 +15,11 @@ export const vi = {
   micOffState: 'Micrô đang tắt — nhấp để bắt đầu',
   noDocument: 'Không có tài liệu nào đang mở',
   fastNotReady:
-    'Mô hình nhanh chưa được thiết lập. Đăng nhập JianjiOffice, hoặc điền trong Cài đặt \u203a Chung \u203a Mô hình điều khiển bằng giọng nói.',
+    'Mô hình nhanh chưa được thiết lập. Đăng nhập JianjingOffice, hoặc điền trong Cài đặt \u203a Chung \u203a Mô hình điều khiển bằng giọng nói.',
   asrNotReady:
-    'Nhận dạng giọng nói chưa được thiết lập nên chỉ dùng được lệnh nhập bằng bàn phím. Đăng nhập JianjiOffice, hoặc điền trong Cài đặt \u203a Chung \u203a Mô hình điều khiển bằng giọng nói.',
+    'Nhận dạng giọng nói chưa được thiết lập nên chỉ dùng được lệnh nhập bằng bàn phím. Đăng nhập JianjingOffice, hoặc điền trong Cài đặt \u203a Chung \u203a Mô hình điều khiển bằng giọng nói.',
   ttsNotReady:
-    'Trả lời bằng giọng nói chưa được thiết lập nên câu trả lời chỉ hiện dưới dạng văn bản. Đăng nhập JianjiOffice, hoặc điền trong Cài đặt \u203a Chung \u203a Mô hình điều khiển bằng giọng nói.',
+    'Trả lời bằng giọng nói chưa được thiết lập nên câu trả lời chỉ hiện dưới dạng văn bản. Đăng nhập JianjingOffice, hoặc điền trong Cài đặt \u203a Chung \u203a Mô hình điều khiển bằng giọng nói.',
   micDenied: 'Quyền truy cập micrô đã bị từ chối.',
   micMissing: 'Không tìm thấy micrô. Hãy kết nối micrô rồi thử lại.',
   micBusy: 'Không mở được micrô. Có thể ứng dụng khác đang dùng micrô.',
@@ -55,26 +55,26 @@ export const vi = {
   asr: 'Nhận dạng giọng nói',
   tts: 'Trả lời bằng giọng nói',
   fast: 'Mô hình nhanh',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'Mô hình chính',
   custom: 'Tùy chỉnh (tương thích OpenAI)',
   voice: 'Giọng đọc',
-  asrJianjiOffice: 'Nhận dạng ngay khi bạn nói, qua tài khoản JianjiOffice của bạn.',
-  ttsJianjiOffice: 'Giọng đọc qua tài khoản JianjiOffice của bạn.',
-  fastJianjiOffice:
-    'DeepSeek V4.1 Flash Ultra-fast qua tài khoản JianjiOffice của bạn. Hiểu từng lệnh và chọn thao tác.',
+  asrJianjingOffice: 'Nhận dạng ngay khi bạn nói, qua tài khoản JianjingOffice của bạn.',
+  ttsJianjingOffice: 'Giọng đọc qua tài khoản JianjingOffice của bạn.',
+  fastJianjingOffice:
+    'DeepSeek V4.1 Flash Ultra-fast qua tài khoản JianjingOffice của bạn. Hiểu từng lệnh và chọn thao tác.',
   fastMain:
     'Dùng mô hình đã chọn trong Mô hình AI (hiện tại: {model}). Mô hình phải hỗ trợ gọi công cụ và đầu vào hình ảnh; mô hình chậm hơn sẽ làm mọi lệnh chậm hơn.',
   fastMainNone: 'Chưa có mô hình nào được thiết lập trong Mô hình AI.',
   fastMainSignIn:
-    'Mô hình đã chọn trong Mô hình AI là của JianjiOffice. Đăng nhập JianjiOffice, hoặc chọn mô hình khác ở đó.',
+    'Mô hình đã chọn trong Mô hình AI là của JianjingOffice. Đăng nhập JianjingOffice, hoặc chọn mô hình khác ở đó.',
   asrUrlHint: 'Phải cung cấp /audio/transcriptions',
   ttsUrlHint: 'Phải cung cấp /audio/speech',
   fastUrlHint: 'Phải cung cấp /chat/completions có gọi công cụ và đầu vào hình ảnh',
   signedOut:
-    'Bạn chưa đăng nhập JianjiOffice. Đăng nhập để dùng JianjiOffice cho cả ba mục, hoặc điền nhà cung cấp của riêng bạn bên dưới.',
+    'Bạn chưa đăng nhập JianjingOffice. Đăng nhập để dùng JianjingOffice cho cả ba mục, hoặc điền nhà cung cấp của riêng bạn bên dưới.',
   notSetUp: 'Chưa thiết lập',
-  needsSignIn: 'Đăng nhập JianjiOffice',
+  needsSignIn: 'Đăng nhập JianjingOffice',
   needs: 'Chưa thiết lập: {blocks}',
   prefsTitle: 'Tùy chọn điều khiển bằng giọng nói',
   shortcut: 'Phím tắt',

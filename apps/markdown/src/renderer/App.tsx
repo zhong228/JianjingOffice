@@ -13,14 +13,14 @@ import {
   useAiSidebarEnabled,
   IS_MAC_PLATFORM,
   isCommandKey,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   pollUntilReady,
   runHeadlessRendererExport,
-} from '@jianjioffice/electron-utils/headless-export'
+} from '@jianjingoffice/electron-utils/headless-export'
 import { EditorContent, useEditor } from '@tiptap/react'
-import { FindPanel, type FindFocusRequest, type FindPanelStrings } from '@jianjioffice/ui'
-import { viewError, viewFlow, type ViewRequest } from '@jianjioffice/ui/view-control'
+import { FindPanel, type FindFocusRequest, type FindPanelStrings } from '@jianjingoffice/ui'
+import { viewError, viewFlow, type ViewRequest } from '@jianjingoffice/ui/view-control'
 import type { Editor } from '@tiptap/core'
 import { TextSelection } from '@tiptap/pm/state'
 import { exportImages } from './export/imageExport'
@@ -226,7 +226,7 @@ export default function App() {
   const [mdTheme, setMdTheme] = useState<MarkdownTheme>('default')
   const mdThemeRef = useRef(mdTheme)
   mdThemeRef.current = mdTheme
-  /** themes the user added as CSS files (jianjioffice#3170), listed after the built-in ones */
+  /** themes the user added as CSS files (jianjingoffice#3170), listed after the built-in ones */
   const [userThemes, setUserThemes] = useState<UserMarkdownThemeInfo[]>([])
   useEffect(() => {
     window.markdownApi
@@ -262,7 +262,7 @@ export default function App() {
     refresh()
     return window.markdownApi.onUserThemesChanged?.(refresh)
   }, [])
-  // page geometry (jianjioffice#2950): the view shows the picked sheet, the PDF exports on it
+  // page geometry (jianjingoffice#2950): the view shows the picked sheet, the PDF exports on it
   const [mdPageSize, setMdPageSize] = useState<MarkdownPageSize>('auto')
   useEffect(() => {
     window.markdownApi
@@ -1394,13 +1394,13 @@ export default function App() {
       const text = (event as CustomEvent<unknown>).detail
       if (typeof text === 'string' && text.trim()) askSendNow(text)
     }
-    window.addEventListener('jianjioffice:ask-assistant', ask)
-    return () => window.removeEventListener('jianjioffice:ask-assistant', ask)
+    window.addEventListener('jianjingoffice:ask-assistant', ask)
+    return () => window.removeEventListener('jianjingoffice:ask-assistant', ask)
   }, [askSendNow])
 
   // voice control ("scroll down", "zoom in"): the shell evaluates this hook
   useEffect(() => {
-    ;(window as unknown as Record<string, unknown>).__jianjiofficeControl = (req: {
+    ;(window as unknown as Record<string, unknown>).__jianjingofficeControl = (req: {
       cmd: string
       view?: ViewRequest
     }) =>
@@ -1539,7 +1539,7 @@ export default function App() {
       {status === 'loading' && <div className="center-note">{t('loading')}</div>}
       <div className="app-main" style={status === 'ready' ? undefined : { display: 'none' }}>
         {/* collapsed, the panel leaves no rail behind (as in Docs): the ribbon's
-            JianjiOffice AI button reopens it */}
+            JianjingOffice AI button reopens it */}
         <div className={`ai-dock${aiOpen ? '' : ' collapsed ai-dock-off'}`}>
           {/* mounted only after the file is loaded so chat history resolves against the real path */}
           {status === 'ready' && (

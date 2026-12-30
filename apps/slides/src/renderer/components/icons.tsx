@@ -1321,7 +1321,7 @@ export function IconGear(props: IconProps) {
 }
 
 /** Collapse glyph for the RIGHT-docked panes (Format / Animation / Comments): the exact
- *  mirror of @jianjioffice/ui's IconSidebarCollapse, which the AI panel wears. */
+ *  mirror of @jianjingoffice/ui's IconSidebarCollapse, which the AI panel wears. */
 export function IconSidebarCollapse({ size = 24 }: IconProps) {
   return (
     <svg
@@ -1362,7 +1362,7 @@ export function IconPaperclip(props: IconProps) {
 /* ---------- titlebar quick access ---------- */
 
 // Save / Undo / Redo: the suite's one copy of Docs' drawings
-export { IconRedo, IconSave, IconUndo } from '@jianjioffice/ui/chrome-icons'
+export { IconRedo, IconSave, IconUndo } from '@jianjingoffice/ui/chrome-icons'
 
 export function IconCursor(props: IconProps) {
   return (
@@ -1958,7 +1958,7 @@ export function IconChangeChartType(props: IconProps) {
   )
 }
 
-/** AI feature glyphs of the ribbon's JianjiOffice menu.
+/** AI feature glyphs of the ribbon's JianjingOffice menu.
  * Fixed 1.5-unit stroke (not pinnedStroke) to keep the ribbon rendering,
  * where CSS sizes them; `size` is for other hosts. */
 function AiFeatureSvg({ size, children }: IconProps & { children: ReactNode }) {
@@ -2014,12 +2014,12 @@ export function IconAiImage(props: IconProps) {
   )
 }
 
-/** JianjiOffice brand mark (rounded-square sparkle badge), inline so it renders
+/** JianjingOffice brand mark (rounded-square sparkle badge), inline so it renders
  * crisply at device resolution instead of going through <img> rasterization */
-export function JianjiOfficeMark({ size = 30 }: { size?: number }) {
+export function JianjingOfficeMark({ size = 30 }: { size?: number }) {
   return (
     <svg
-      className="jianjioffice-mark"
+      className="jianjingoffice-mark"
       width={size}
       height={size}
       viewBox="0 0 130 130.025"

@@ -16,7 +16,7 @@ import type { AiProviderId } from '../src/types'
 describe('defaultAiSettings', () => {
   it('gives every provider its default model and an empty key by default', () => {
     const settings = defaultAiSettings()
-    expect(settings.provider).toBe('jianjioffice')
+    expect(settings.provider).toBe('jianjingoffice')
     for (const meta of AI_PROVIDERS) {
       expect(settings.providers[meta.id].apiKey).toBe('')
       expect(settings.providers[meta.id].model).toBe(meta.defaultModel)
@@ -35,22 +35,22 @@ describe('defaultAiSettings', () => {
 })
 
 describe('provider model catalog', () => {
-  it("offers the vendor's own DeepSeek ids, not the JianjiOffice pool spelling", () => {
-    const jianjioffice = AI_PROVIDERS.find((provider) => provider.id === 'jianjioffice')!
+  it("offers the vendor's own DeepSeek ids, not the JianjingOffice pool spelling", () => {
+    const jianjingoffice = AI_PROVIDERS.find((provider) => provider.id === 'jianjingoffice')!
     const deepseek = AI_PROVIDERS.find((provider) => provider.id === 'deepseek')!
 
     expect(deepseek.models).toContain('deepseek-flash')
     expect(deepseek.models).not.toContain('deep-seek-v4.1-flash')
     expect(deepseek.models).not.toContain('deepseek-v4-flash')
     expect(deepseek.models).not.toContain('deepseek-v4-flash-vision-exp')
-    expect(jianjioffice.models).not.toContain('deep-seek-v4-flash')
-    expect(jianjioffice.models).not.toContain('deep-seek-v4-flash-vision-exp-openrouter')
+    expect(jianjingoffice.models).not.toContain('deep-seek-v4-flash')
+    expect(jianjingoffice.models).not.toContain('deep-seek-v4-flash-vision-exp-openrouter')
   })
 
-  it('serves DeepSeek V4.1 Flash through the JianjiOffice proxy under its hyphenated pool id', () => {
-    const jianjioffice = AI_PROVIDERS.find((provider) => provider.id === 'jianjioffice')!
-    expect(jianjioffice.models).toContain('deep-seek-v4.1-flash')
-    expect(jianjioffice.models).not.toContain('deep-seek-v4-pro')
+  it('serves DeepSeek V4.1 Flash through the JianjingOffice proxy under its hyphenated pool id', () => {
+    const jianjingoffice = AI_PROVIDERS.find((provider) => provider.id === 'jianjingoffice')!
+    expect(jianjingoffice.models).toContain('deep-seek-v4.1-flash')
+    expect(jianjingoffice.models).not.toContain('deep-seek-v4-pro')
   })
 
   it('keeps Responses-only models out of the OpenCode tiers (no such protocol yet)', () => {
@@ -237,7 +237,7 @@ describe('resolveAiSettings', () => {
         defaults,
       )
       expect(resolved.providers.anthropic).toEqual(defaults.providers.anthropic)
-      expect(activeProvider(resolved)).toBe('jianjioffice')
+      expect(activeProvider(resolved)).toBe('jianjingoffice')
     }
   })
 
@@ -312,26 +312,26 @@ describe('resolveAiSettings', () => {
     }
   })
 
-  it('rewrites jianjioffice model ids the proxy no longer serves', () => {
+  it('rewrites jianjingoffice model ids the proxy no longer serves', () => {
     const resolved = resolveAiSettings(
       {
         providers: {
-          jianjioffice: { apiKey: '', model: 'gemini-3.7-flash' },
+          jianjingoffice: { apiKey: '', model: 'gemini-3.7-flash' },
         } as never,
       },
       defaultAiSettings(),
     )
-    expect(resolved.providers.jianjioffice.model).toBe('claude-opus-5-5')
+    expect(resolved.providers.jianjingoffice.model).toBe('claude-opus-5-5')
 
     const gpt = resolveAiSettings(
       {
         providers: {
-          jianjioffice: { apiKey: '', model: 'gpt-5.6' },
+          jianjingoffice: { apiKey: '', model: 'gpt-5.6' },
         } as never,
       },
       defaultAiSettings(),
     )
-    expect(gpt.providers.jianjioffice.model).toBe('gpt-5.6-terra')
+    expect(gpt.providers.jianjingoffice.model).toBe('gpt-5.6-terra')
 
     const glm = resolveAiSettings(
       { providers: { glm: { apiKey: '', model: 'glm-5-turbo' } } as never },
@@ -458,12 +458,12 @@ describe('clampMaxOutputTokens', () => {
 })
 
 describe('activeProvider', () => {
-  it('honors a configured BYOK provider and falls back to jianjioffice otherwise', () => {
+  it('honors a configured BYOK provider and falls back to jianjingoffice otherwise', () => {
     const settings = defaultAiSettings()
-    expect(activeProvider(settings)).toBe('jianjioffice')
+    expect(activeProvider(settings)).toBe('jianjingoffice')
 
     settings.provider = 'kimi'
-    expect(activeProvider(settings)).toBe('jianjioffice') // no key yet
+    expect(activeProvider(settings)).toBe('jianjingoffice') // no key yet
     settings.providers.kimi.apiKey = 'sk-user'
     expect(activeProvider(settings)).toBe('kimi')
   })
@@ -472,9 +472,9 @@ describe('activeProvider', () => {
     const settings = defaultAiSettings()
     settings.provider = 'custom'
     settings.providers.custom.apiKey = 'k'
-    expect(activeProvider(settings)).toBe('jianjioffice')
+    expect(activeProvider(settings)).toBe('jianjingoffice')
     settings.providers.custom.baseUrl = 'http://localhost:1234/v1'
-    expect(activeProvider(settings)).toBe('jianjioffice') // custom's default model is empty
+    expect(activeProvider(settings)).toBe('jianjingoffice') // custom's default model is empty
     settings.providers.custom.model = 'my-model'
     expect(activeProvider(settings)).toBe('custom')
   })
@@ -507,10 +507,10 @@ describe('activeProvider', () => {
     const settings = defaultAiSettings()
     settings.provider = 'kimi'
     settings.providers.kimi.apiKey = '   '
-    expect(activeProvider(settings)).toBe('jianjioffice')
+    expect(activeProvider(settings)).toBe('jianjingoffice')
     settings.providers.kimi.apiKey = 'sk-user'
     settings.providers.kimi.model = '  '
-    expect(activeProvider(settings)).toBe('jianjioffice')
+    expect(activeProvider(settings)).toBe('jianjingoffice')
     settings.providers.kimi.model = 'kimi-k2'
     expect(activeProvider(settings)).toBe('kimi')
 
@@ -518,19 +518,19 @@ describe('activeProvider', () => {
     custom.provider = 'custom'
     custom.providers.custom.baseUrl = '   '
     custom.providers.custom.model = 'my-model'
-    expect(activeProvider(custom)).toBe('jianjioffice')
+    expect(activeProvider(custom)).toBe('jianjingoffice')
   })
 
-  it('falls back to jianjioffice for unknown ids from a hand-edited settings file', () => {
+  it('falls back to jianjingoffice for unknown ids from a hand-edited settings file', () => {
     const settings = defaultAiSettings()
     settings.provider = 'nonsense' as AiProviderId
-    expect(activeProvider(settings)).toBe('jianjioffice')
+    expect(activeProvider(settings)).toBe('jianjingoffice')
   })
 
-  it('jianjioffice never requires a key (injected from the gsk login at request time)', () => {
+  it('jianjingoffice never requires a key (injected from the gsk login at request time)', () => {
     const settings = defaultAiSettings()
-    settings.provider = 'jianjioffice'
-    expect(activeProvider(settings)).toBe('jianjioffice')
+    settings.provider = 'jianjingoffice'
+    expect(activeProvider(settings)).toBe('jianjingoffice')
   })
 })
 

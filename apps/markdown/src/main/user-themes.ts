@@ -1,5 +1,5 @@
 /**
- * User Markdown themes (zhong228/Jianjioffice#3170): CSS files the user puts in
+ * User Markdown themes (zhong228/JianjingOffice#3170): CSS files the user puts in
  * `<userData>/markdown-themes/`, listed in the theme menu next to the built-in
  * ones. Only plain `.css` files directly in the folder count; a symlink, a
  * subfolder or an oversized file is skipped, so a theme can only ever be a

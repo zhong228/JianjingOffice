@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
-import { IconClose } from '@jianjioffice/ui/chrome-icons'
+import { IconClose } from '@jianjingoffice/ui/chrome-icons'
 import { FluentIcon } from './ribbon/fluent-icon'
 import type { ReactElement } from 'react'
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 import type { TFunc } from './i18n/locale'
 import { NOTE_FALLBACK_COLOR, cssRgb } from './DrawLayer'
 import { flattenThread } from './note-threads'
@@ -141,7 +141,7 @@ function NoteCard({
             className={`pdf-note-comment${depth > 0 ? ' pdf-note-comment-reply' : ''}`}
           >
             <div className="pdf-note-comment-head">
-              <span className="pdf-note-author">{item.author || 'JianjiOffice'}</span>
+              <span className="pdf-note-author">{item.author || 'JianjingOffice'}</span>
               <span className="pdf-note-time">
                 {item.timeMs !== null ? timeFmt.format(item.timeMs) : ''}
               </span>
@@ -275,7 +275,7 @@ function NoteDraftCard({
       style={{ top, borderTopColor: cssRgb(color) }}
     >
       <div className="pdf-note-card-head">
-        <span className="pdf-note-author">{author || 'JianjiOffice'}</span>
+        <span className="pdf-note-author">{author || 'JianjingOffice'}</span>
         <span className="pdf-note-time">{timeFmt.format(createdMs)}</span>
       </div>
       <div className="pdf-note-draft-box">

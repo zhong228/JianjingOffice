@@ -117,7 +117,10 @@ describe('stamps of the file', () => {
   it('are left alone without a picture, or when they fill a signature field', () => {
     expect(toSavedShape({ ...stamp, hasAppearance: false }, 0)).toBeNull()
     expect(
-      toSavedShape({ ...stamp, contentsObj: { str: 'JianjiOffice visual signature field: s1' } }, 0),
+      toSavedShape(
+        { ...stamp, contentsObj: { str: 'JianjingOffice visual signature field: s1' } },
+        0,
+      ),
     ).toBeNull()
   })
 

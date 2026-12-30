@@ -1,6 +1,6 @@
 import type { Node as PmNode } from '@tiptap/pm/model'
 import type { CSSProperties } from 'react'
-import type { DocDefaults, StyleInfo } from '@jianjioffice/docx-engine'
+import type { DocDefaults, StyleInfo } from '@jianjingoffice/docx-engine'
 import type { StringKey, TFunc } from './i18n/locale'
 import { darkPageColor } from './editor/dark-page'
 import { cssFontFamily } from './text-layout/font-rules'

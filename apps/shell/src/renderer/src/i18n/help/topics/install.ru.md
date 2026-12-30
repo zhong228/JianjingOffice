@@ -1,6 +1,6 @@
-# Установка JianjiOffice
+# Установка JianjingOffice
 
-Каждая сборка опубликована на [странице релизов](https://github.com/zhong228/Jianjioffice/releases/latest). Все они собраны из `main`; установщики для macOS и Windows подписаны.
+Каждая сборка опубликована на [странице релизов](https://github.com/zhong228/JianjingOffice/releases/latest). Все они собраны из `main`; установщики для macOS и Windows подписаны.
 
 ## Выберите файл для своего компьютера
 
@@ -18,32 +18,32 @@
 
 ## В macOS
 
-Откройте `.dmg` и перетащите **JianjiOffice** в «Программы». В сборке для Intel первый запуск попросит подтвердить открытие: щёлкните по приложению в «Программах» правой кнопкой ▸ «Открыть». Это Gatekeeper столкнулся с образом диска, который выглядит неподписанным, а не повреждённая загрузка.
+Откройте `.dmg` и перетащите **JianjingOffice** в «Программы». В сборке для Intel первый запуск попросит подтвердить открытие: щёлкните по приложению в «Программах» правой кнопкой ▸ «Открыть». Это Gatekeeper столкнулся с образом диска, который выглядит неподписанным, а не повреждённая загрузка.
 
 ## В Windows
 
-Запустите установщик `.exe`. Он помещает JianjiOffice в меню «Пуск» и регистрирует `.docx`, `.xlsx`, `.pptx`, `.pdf` и подобные форматы как приложения по умолчанию, так что двойной щелчок по файлу открывает его в JianjiOffice.
+Запустите установщик `.exe`. Он помещает JianjingOffice в меню «Пуск» и регистрирует `.docx`, `.xlsx`, `.pptx`, `.pdf` и подобные форматы как приложения по умолчанию, так что двойной щелчок по файлу открывает его в JianjingOffice.
 
 ## В Linux
 
 **Debian / Ubuntu**
 
 ```sh
-sudo apt install ./jianjioffice_<version>_amd64.deb
+sudo apt install ./jianjingoffice_<version>_amd64.deb
 ```
 
 **Fedora / RHEL / openSUSE**
 
 ```sh
-sudo dnf install ./jianjioffice-<version>.x86_64.rpm     # Fedora / RHEL family
-sudo zypper install ./jianjioffice-<version>.x86_64.rpm  # openSUSE
+sudo dnf install ./jianjingoffice-<version>.x86_64.rpm     # Fedora / RHEL family
+sudo zypper install ./jianjingoffice-<version>.x86_64.rpm  # openSUSE
 ```
 
 **AppImage** — запускается оттуда, где лежит, без шага установки:
 
 ```sh
-chmod +x JianjiOffice-<version>.AppImage
-./JianjiOffice-<version>.AppImage
+chmod +x JianjingOffice-<version>.AppImage
+./JianjingOffice-<version>.AppImage
 ```
 
 Ему нужна среда выполнения FUSE 2. Если ставить её не хочется, запустите его с `--appimage-extract-and-run` — и песочница будет работать из распакованного каталога.
@@ -51,7 +51,6 @@ chmod +x JianjiOffice-<version>.AppImage
 ## Сборка, которую вы запускаете
 
 **Настройки ▸ О программе** — место, где приложение сообщает, какая у вас сборка, за каким каналом оно следит и где находится проект. Когда на этом канале выходит новая сборка, та же панель предлагает обновление; установка через Flatpak, Nix или Docker этого не делает, потому что её заменяет инструмент, который её туда поставил.
-
 
 ## Ещё три пути
 
@@ -63,4 +62,4 @@ chmod +x JianjiOffice-<version>.AppImage
 
 ## Командная строка идёт в комплекте
 
-Каждая установка включает команду `jianjioffice`, которая работает через те же движки, что и окно, поэтому они никогда не расходятся во мнении о файле. В macOS и Windows она лежит внутри пакета приложения; `jianjioffice install-cli` помещает её в ваш `PATH`. Что она умеет — см. **Командная строка и агенты**.
+Каждая установка включает команду `jianjingoffice`, которая работает через те же движки, что и окно, поэтому они никогда не расходятся во мнении о файле. В macOS и Windows она лежит внутри пакета приложения; `jianjingoffice install-cli` помещает её в ваш `PATH`. Что она умеет — см. **Командная строка и агенты**.

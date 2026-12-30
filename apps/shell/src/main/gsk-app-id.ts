@@ -6,10 +6,10 @@ function normalize(raw: unknown): string | null {
   return APP_ID.test(id) ? id : null
 }
 
-/** Read the build-injected JianjiOffice app id from packaged app metadata. */
+/** Read the build-injected JianjingOffice app id from packaged app metadata. */
 export function extractGskAppId(pkg: unknown): string | null {
   if (!pkg || typeof pkg !== 'object') return null
-  const raw = (pkg as Record<string, unknown>).jianjiofficeGskApp
+  const raw = (pkg as Record<string, unknown>).jianjingofficeGskApp
   if (!raw || typeof raw !== 'object') return null
   return normalize((raw as Record<string, unknown>).id)
 }
@@ -20,7 +20,7 @@ export function resolveGskAppId(
   readPackage: () => unknown,
   env: Record<string, string | undefined>,
 ): string | null {
-  if (!isPackaged) return normalize(env.JIANJIOFFICE_GSK_APP_ID)
+  if (!isPackaged) return normalize(env.JIANJINGOFFICE_GSK_APP_ID)
   try {
     return extractGskAppId(readPackage())
   } catch {

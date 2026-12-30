@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { EncryptedOpenProblem } from './encrypted-open'
-import { normalizeCustomProfile } from '@jianjioffice/ai-provider/browser'
+import { normalizeCustomProfile } from '@jianjingoffice/ai-provider/browser'
 
 import {
   HEADER_FOOTER_PICTURE_POSITION,
@@ -16,11 +16,11 @@ import {
   SAVE_EDITS_CHUNK_JSON_MAX,
   SAVE_EDITS_CHUNK_MAX,
 } from './ipc-channels'
-import { ADDABLE_SHAPE_TYPES } from '@jianjioffice/xlsx-gateway/shared/shape-types'
+import { ADDABLE_SHAPE_TYPES } from '@jianjingoffice/xlsx-gateway/shared/shape-types'
 import {
   PIVOT_AGGREGATIONS,
   PIVOT_SHOW_DATA_AS,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-value-modes'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-value-modes'
 import {
   CHART_CATEGORY_WIRE_MAX,
   CHART_TEXT_WIRE_MAX,
@@ -32,16 +32,16 @@ import {
   workbookChartEditSchema,
   workbookStyleEditSchema,
   workbookVisualEditSchema,
-} from '@jianjioffice/xlsx-gateway/shared/edit-schemas'
+} from '@jianjingoffice/xlsx-gateway/shared/edit-schemas'
 import type {
   AiChatRequest,
   AiChatResponse,
   AiSettings,
   AiStreamChunk,
   AiStreamRequest,
-  JianjiOfficeAccountStatus,
-} from '@jianjioffice/ai-provider'
-import type { AiPanelPrefs } from '@jianjioffice/ui'
+  JianjingOfficeAccountStatus,
+} from '@jianjingoffice/ai-provider'
+import type { AiPanelPrefs } from '@jianjingoffice/ui'
 
 // edit schemas shared with the xlsx gateway package; re-exported so IPC consumers keep one import site
 export {
@@ -52,13 +52,13 @@ export {
   workbookChartEditSchema,
   workbookStyleEditSchema,
   workbookVisualEditSchema,
-} from '@jianjioffice/xlsx-gateway/shared/edit-schemas'
+} from '@jianjingoffice/xlsx-gateway/shared/edit-schemas'
 export type {
   WorkbookChartEdit,
   WorkbookRichRun,
   WorkbookStyleEdit,
   WorkbookVisualEdit,
-} from '@jianjioffice/xlsx-gateway/shared/edit-schemas'
+} from '@jianjingoffice/xlsx-gateway/shared/edit-schemas'
 
 const MAX_RANGE_CELLS = 100_000
 const cellScalarSchema = z.union([z.string(), z.number().finite(), z.boolean(), z.null()])
@@ -2289,7 +2289,7 @@ export const externalLinkOpsSchema = z
 export type ExternalLinkOps = z.infer<typeof externalLinkOpsSchema>
 
 /// A copied range as the Windows clipboard helper consumes it: displayed text
-/// plus per-cell alignment, geometry in the grid's pixel units (jianjioffice#1985
+/// plus per-cell alignment, geometry in the grid's pixel units (jianjingoffice#1985
 /// stage 1 — the helper turns this into an EMF so CAD paste dialogs offer a
 /// "Picture (Enhanced Metafile)" entry).
 export const copyEmfRequestSchema = z
@@ -3149,7 +3149,7 @@ export const externalLinkUsageResultSchema = z
   .strict()
 export type ExternalLinkUsageResult = z.infer<typeof externalLinkUsageResultSchema>
 
-// ── cross-workbook range picking (jianjioffice#2109) ──────────────────────
+// ── cross-workbook range picking (jianjingoffice#2109) ──────────────────────
 
 /// Another open workbook tab, as the picker's book list shows it.
 export const workbookTabSchema = z
@@ -3211,7 +3211,7 @@ export type WorkbookPivotAdd = z.infer<typeof workbookPivotAddSchema>
 export type WorkbookCellStyle = z.infer<typeof cellStyleSchema>
 export type WorkbookConditionalRule = z.infer<typeof conditionalRuleSchema>
 
-// ---- AI settings + chat/stream: canonical types live in @jianjioffice/ai-provider,
+// ---- AI settings + chat/stream: canonical types live in @jianjingoffice/ai-provider,
 // shared with apps/docs. Validated here like every other renderer→main request in
 // this file; the validated shape is cast to AiSettings at the main-process call
 // site, which has every known provider key once merged through
@@ -3622,7 +3622,7 @@ export interface AttachmentImageResult {
 export type UiTheme = 'light' | 'dark' | 'system'
 
 /**
- * Document page theme preference (jianjioffice#1811): what the editors' canvas/paper does
+ * Document page theme preference (jianjingoffice#1811): what the editors' canvas/paper does
  * relative to the UI theme. 'follow' keeps the previous single-theme behavior.
  */
 export type DocTheme = 'follow' | 'light' | 'dark'
@@ -3682,7 +3682,7 @@ export interface DesktopApi {
   /** app-wide measurement unit (Settings ▸ General), a MeasurementUnitState from the shell */
   getMeasurementUnit?(): Promise<unknown>
   onMeasurementUnitChanged?(handler: (state: unknown) => void): () => void
-  /** current document page theme preference (jianjioffice#1811, persisted by the shell in app-settings.json) */
+  /** current document page theme preference (jianjingoffice#1811, persisted by the shell in app-settings.json) */
   getDocumentTheme(): Promise<DocTheme>
   /** document page theme switched from the shell home page */
   onDocumentThemeChanged(handler: (theme: DocTheme) => void): () => void
@@ -3854,7 +3854,7 @@ export interface DesktopApi {
   openAiModelSettings(): Promise<void>
   /// shell only: switch to Home and open Settings › Integrations (the skills list)
   openSkillsSettings(): Promise<void>
-  /// the skills installed into JianjiOffice's own folder
+  /// the skills installed into JianjingOffice's own folder
   skillsList(): Promise<UserSkillEntry[]>
   /// one installed skill's body, by name; the main process resolves the path
   skillText(name: string): Promise<string>
@@ -3862,19 +3862,19 @@ export interface DesktopApi {
   /// start a streaming AI call; deltas arrive via onAiStream with the same requestId
   aiStream(request: AiStreamRequest): Promise<void>
   aiStreamCancel(requestId: string): Promise<void>
-  /// JianjiOffice account status (gsk login state); withEmail also returns the email
+  /// JianjingOffice account status (gsk login state); withEmail also returns the email
   /// (needs a network request, slower)
-  aiGskStatus(withEmail?: boolean): Promise<JianjiOfficeAccountStatus>
-  /// Opens the browser to sign in to JianjiOffice (fire-and-forget; aiGskStatus
+  aiGskStatus(withEmail?: boolean): Promise<JianjingOfficeAccountStatus>
+  /// Opens the browser to sign in to JianjingOffice (fire-and-forget; aiGskStatus
   /// becomes signed-in on completion)
   aiGskLogin(): Promise<void>
-  /// A browser-approved JianjiOffice login landed (whichever surface started it)
+  /// A browser-approved JianjingOffice login landed (whichever surface started it)
   onGskLoginLanded(handler: () => void): () => void
   /// Web search (main-process Serper/DuckDuckGo, shared with docs/slides)
   webSearch(query: string, maxResults?: number): Promise<WebSearchResult>
   /// Image search (same shared main-process channel as docs/slides)
   imageSearch(query: string, maxResults?: number): Promise<ImageSearchResponse>
-  /// AI image generation via the JianjiOffice account (sheets-owned channel)
+  /// AI image generation via the JianjingOffice account (sheets-owned channel)
   generateImage(op: { prompt: string; aspectRatio?: string }): Promise<GenerateImageResult>
   /// Downloads an image URL in the main process (SSRF-guarded); null on failure
   fetchImage(url: string): Promise<{ base64: string; mime: string } | null>
@@ -3944,7 +3944,7 @@ export interface GenerateImageResult {
 /// A workbook's data connections that can be refreshed: a web query fills a
 /// range on a sheet, and its URL lives in the workbook's connection part.
 /// Text queries are not listed yet: a local path cannot go through the SSRF
-/// gate, so refreshing one would only fail (jianjioffice#2363 review).
+/// gate, so refreshing one would only fail (jianjingoffice#2363 review).
 export const workbookConnectionSchema = z
   .object({
     id: z.string(),

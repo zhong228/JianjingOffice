@@ -8,7 +8,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } fr
 import { pressCell, rowHeaderRect, type ScreenRect } from './sheets-grid'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-basic.xlsx')
 
@@ -27,9 +27,9 @@ function columnA(page: Page): Promise<unknown[]> {
     }
     const { univerAPI } = (
       window as unknown as {
-        __jianjiofficeDebug: { univerAPI: { getActiveWorkbook(): { getActiveSheet(): Sheet } } }
+        __jianjingofficeDebug: { univerAPI: { getActiveWorkbook(): { getActiveSheet(): Sheet } } }
       }
-    ).__jianjiofficeDebug
+    ).__jianjingofficeDebug
     return univerAPI
       .getActiveWorkbook()
       .getActiveSheet()
@@ -41,7 +41,7 @@ function columnA(page: Page): Promise<unknown[]> {
 
 test.describe('sheets: whole-row move', () => {
   test('drag-moving a row persists the new order and undo restores it', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-moverows-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-moverows-e2e-'))
     const workbook = join(scratch, 'move.xlsx')
     await copyFile(FIXTURE, workbook)
 

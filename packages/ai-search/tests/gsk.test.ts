@@ -225,7 +225,7 @@ describe('parseGskImageSearch', () => {
       status: 'ok',
       data: [
         {
-          image_url: 'https://cdn.jianjioffice.invalid/img1',
+          image_url: 'https://cdn.jianjingoffice.invalid/img1',
           title: 'T1',
           source: 'Site',
           link: 'https://site.com/page',
@@ -238,7 +238,7 @@ describe('parseGskImageSearch', () => {
     expect(images).toEqual([
       {
         title: 'T1',
-        imageUrl: 'https://cdn.jianjioffice.invalid/img1',
+        imageUrl: 'https://cdn.jianjingoffice.invalid/img1',
         sourceUrl: 'https://site.com/page',
         source: 'Site',
         width: 1000,
@@ -406,11 +406,11 @@ describe('extractGskText', () => {
 })
 
 describe('summarizeGskFailure', () => {
-  // trimmed version of the gateway page JianjiOffice serves for refused calls
+  // trimmed version of the gateway page JianjingOffice serves for refused calls
   const HTML_403 = `<html>
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <title>JianjiOffice</title>
+    <title>JianjingOffice</title>
   </head>
   <body>
     <div class="tt">Service unavailable. Please check your internet connection.</div>

@@ -5,7 +5,7 @@
  */
 import { useEffect, useId, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import { Dropdown, fieldLabel } from '@jianjioffice/ui'
+import { Dropdown, fieldLabel } from '@jianjingoffice/ui'
 import type {
   CustomPropertyKind,
   DeckPropertiesInfo,

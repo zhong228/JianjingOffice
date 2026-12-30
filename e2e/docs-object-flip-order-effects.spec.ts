@@ -105,7 +105,7 @@ const lopsided = (id: number, y: number, attrs: string, text = '') =>
 
 test('a shape the file mirrors is drawn mirrored, and Flip turns a shape over on the page and in the file', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-flip-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-flip-')))
   const docPath = join(dir, 'flip.docx')
   writeFileSync(
     docPath,
@@ -212,7 +212,7 @@ const ranksIn = (xml: string): number[] =>
 
 test('floating pictures among text are stacked by their rank, and Bring Forward / Send Backward restack them', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-rank-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-rank-')))
   const docPath = join(dir, 'rank.docx')
   // the first in the text has the higher rank: the file says it lies over the second
   writeFileSync(
@@ -293,7 +293,7 @@ test('floating pictures among text are stacked by their rank, and Bring Forward 
 
 test('Text Effects sets how see-through the text fill is, and the file says so', async () => {
   test.setTimeout(180_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-fill-alpha-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-fill-alpha-')))
   const docPath = join(dir, 'fill.docx')
   writeFileSync(docPath, await docxWith(para('Plain fancy words') + para('Last')))
   const open = async (app: ElectronApplication, page: Page) => {
@@ -377,7 +377,7 @@ test('Text Effects sets how see-through the text fill is, and the file says so',
 
 test('Convert Table to Text takes the shapes anchored in the cells along with the text', async () => {
   test.setTimeout(180_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-table-shapes-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-table-shapes-')))
   const docPath = join(dir, 'table.docx')
   const drawing = /<w:r><w:drawing>[\s\S]*<\/w:drawing><\/w:r>/.exec(
     shapeParagraph(7, 60, 4, 50, 30),
@@ -445,7 +445,7 @@ test('Convert Table to Text takes the shapes anchored in the cells along with th
 
 test('a group placed by alignment comes apart where the page drew it, and the file puts it there again', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-aligned-group-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-aligned-group-')))
   const docPath = join(dir, 'aligned.docx')
   const children =
     groupShape(1, [0, 0, 100, 60], 'C00000', { text: 'Box' }) +

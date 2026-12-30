@@ -18,7 +18,7 @@ Whiteboard ist der siebte Editor für Brainstorming und Diagramme auf einer unen
 
 ## KI auf dem Board
 
-Whiteboard nutzt denselben JianjiOffice-Chatbereich wie Docs: beschreiben Sie ein System, einen Prozess oder ein Team, und der Assistent zeichnet Flussdiagramme, Swimlanes, Organigramme, Mindmaps, Schichtenarchitekturen oder Sequenzdiagramme als Objekte, die Sie verschieben und neu gestalten können.
+Whiteboard nutzt denselben JianjingOffice-Chatbereich wie Docs: beschreiben Sie ein System, einen Prozess oder ein Team, und der Assistent zeichnet Flussdiagramme, Swimlanes, Organigramme, Mindmaps, Schichtenarchitekturen oder Sequenzdiagramme als Objekte, die Sie verschieben und neu gestalten können.
 
 - Bitten Sie erneut, Vorhandenes neu einzufärben, zu verschieben, zu verbinden oder zu kommentieren — der Bereich listet die geplanten Änderungen auf, und erst wenn Sie sie anwenden, wird etwas verändert.
 - Vorlagen wie **Haftnotizen nach Thema gruppieren** gehen von den bereits auf dem Board vorhandenen Notizen aus.

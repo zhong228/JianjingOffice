@@ -16,8 +16,8 @@ import {
 // own roots. `outside` is deliberately under neither the working tree nor the
 // temp dir (homedir is the one writable place a test may use that is
 // guaranteed to sit outside both), so it exercises the no-roots path.
-const outside = mkdtempSync(join(homedir(), '.jianjioffice-aisearch-outside-'))
-const inside = mkdtempSync(join(tmpdir(), 'jianjioffice-aisearch-inside-'))
+const outside = mkdtempSync(join(homedir(), '.jianjingoffice-aisearch-outside-'))
+const inside = mkdtempSync(join(tmpdir(), 'jianjingoffice-aisearch-inside-'))
 const secret = join(outside, 'private.png')
 
 afterAll(() => {
@@ -128,7 +128,7 @@ describe('loadMediaReference with caller-supplied roots', () => {
   })
 
   it('matches whole path segments, not string prefixes', () => {
-    const root = join(tmpdir(), 'jianjioffice-aisearch-root')
+    const root = join(tmpdir(), 'jianjingoffice-aisearch-root')
     const sibling = `${root}-evil`
     mkdirSync(root, { recursive: true })
     mkdirSync(sibling, { recursive: true })

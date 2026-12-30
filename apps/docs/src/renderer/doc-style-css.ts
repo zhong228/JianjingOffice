@@ -11,7 +11,7 @@ import {
   type StyleInfo,
   type ThemeColors,
   type ThemeFonts,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   cssAutoLineMult,
   gridStrutMetricsPct,
@@ -1208,7 +1208,7 @@ export function docStyleCss(
     // (atLeast includes the line="0" natural-height form, like extensions.ts)
     if (d.lineRule === 'exact' && d.lineRawTwips) {
       // An exact rule is a hard cap: no run or inline picture may grow the
-      // line, the same as styles.css .doc-lh-exact (jianjioffice#2798). A direct
+      // line, the same as styles.css .doc-lh-exact (jianjingoffice#2798). A direct
       // auto rule (inline --doc-line-mult) lets its runs grow the line again
       decls.push('--doc-line-fixed:1')
       const exactPara = `.doc-page [data-style="${CSS.escape(info.styleId)}"]:not(.doc-lh-fixed):not([style*="--doc-line-mult"])`
@@ -1224,7 +1224,7 @@ export function docStyleCss(
       // box (the same policy .doc-lh-fixed span uses for a direct atLeast rule)
       // so a large run still grows the line. Inheriting the paragraph's absolute
       // line-height here made a style-level 14pt minimum render shorter than the
-      // identical rule declared directly (jianjioffice#2806).
+      // identical rule declared directly (jianjingoffice#2806).
       decls.push('--doc-line-fixed:1')
       if (!d.lineRawTwips) {
         // line="0" atLeast is the natural-height form: its spans must still be
@@ -1386,7 +1386,7 @@ export function docStyleCss(
     }
   }
   // an exact rule from Normal or docDefaults holds the same pitch as a direct or
-  // style-level one (styles.css .doc-lh-exact, jianjioffice#2798) on every paragraph
+  // style-level one (styles.css .doc-lh-exact, jianjingoffice#2798) on every paragraph
   // that inherits it: not a direct rule (doc-lh-fixed, inline --doc-line-mult),
   // not a style or table style with a line rule of its own
   {

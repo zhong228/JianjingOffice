@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { Dropdown } from '@jianjioffice/ui'
+import { Dropdown } from '@jianjingoffice/ui'
 
 import {
   isValidConsolidateReference,

@@ -1,4 +1,4 @@
-import type { HandoutSlidesPerPage } from '@jianjioffice/pptx-engine'
+import type { HandoutSlidesPerPage } from '@jianjingoffice/pptx-engine'
 
 export type { HandoutSlidesPerPage }
 

@@ -2,7 +2,7 @@ import type { EditorView } from '@tiptap/pm/view'
 import { FaceMetrics, circle } from './space-marks'
 
 /**
- * Formatting marks in headers and footers (jianjioffice#2809). A strip is drawn
+ * Formatting marks in headers and footers (jianjingoffice#2809). A strip is drawn
  * by one of three paths (the edge strips, the strips between pages, the
  * editor an open strip mounts), and its height feeds the page layout, so the
  * marks are not put into any of them: like the body's space dots they are

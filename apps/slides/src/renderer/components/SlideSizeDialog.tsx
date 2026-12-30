@@ -1,12 +1,18 @@
 /**
  * File › Page Setup… and Design › Slide Size › Custom Size…: a preset or a width and
  * height in the picked unit, and the orientation
- * (jianjioffice#2191). The deck rescales through the same setSlideSize op as the
+ * (jianjingoffice#2191). The deck rescales through the same setSlideSize op as the
  * presets; each side is held to the 1–56 inch range a .pptx can store.
  */
 import { useId, useState } from 'react'
-import { Dropdown, SpinField, dialogTitle, stepOnGrid, type StepDirection } from '@jianjioffice/ui'
-import { UNIT_STEP } from '@jianjioffice/ui/measurement'
+import {
+  Dropdown,
+  SpinField,
+  dialogTitle,
+  stepOnGrid,
+  type StepDirection,
+} from '@jianjingoffice/ui'
+import { UNIT_STEP } from '@jianjingoffice/ui/measurement'
 import { FieldError } from './FieldError'
 import { useModalDialog } from './modal-dialog'
 import { onEnter } from './PickList'

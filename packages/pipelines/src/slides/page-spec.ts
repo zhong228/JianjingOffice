@@ -4,11 +4,11 @@
  * PPTX with pptx-engine primitives — no HTML intermediate, no conversion step.
  *
  * The spec's element model mirrors what an editable deck needs (and what
- * JianjiOffice's gen_pptx capture emits): absolutely positioned shapes, images
+ * JianjingOffice's gen_pptx capture emits): absolutely positioned shapes, images
  * (center-cropped to their frame) and text runs on a fixed px canvas.
  *
  * Host facilities (network fetch, image decoding, font metrics) are injected so
- * this module stays testable in plain Node and usable from the jianjioffice CLI.
+ * this module stays testable in plain Node and usable from the jianjingoffice CLI.
  */
 import {
   addChart,
@@ -38,8 +38,12 @@ import {
   type Paragraph,
   type TextElement,
   type TextRun,
-} from '@jianjioffice/pptx-engine'
-import { buildRenderSlide, EMU_PER_PX_96, type FontMetricsProvider } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import {
+  buildRenderSlide,
+  EMU_PER_PX_96,
+  type FontMetricsProvider,
+} from '@jianjingoffice/pptx-render'
 import { coverCropFractions } from './cover-crop'
 import { MAX_TEXT_PT } from './deck-style'
 import { extractJsonObject } from './lenient-json'

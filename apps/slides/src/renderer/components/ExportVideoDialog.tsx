@@ -3,7 +3,7 @@
  * slide; then the encoding progress with a cancel button, in the same sheet.
  */
 import React, { useEffect, useId, useRef, useState } from 'react'
-import { Dropdown, NumberSpin } from '@jianjioffice/ui'
+import { Dropdown, NumberSpin } from '@jianjingoffice/ui'
 import { FieldError } from './FieldError'
 import { useModalDialog } from './modal-dialog'
 import { onEnter } from './PickList'

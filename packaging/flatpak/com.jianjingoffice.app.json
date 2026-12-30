@@ -1,11 +1,11 @@
 {
-  "id": "com.jianjioffice.app",
+  "id": "com.jianjingoffice.app",
   "runtime": "org.freedesktop.Platform",
   "runtime-version": "24.08",
   "sdk": "org.freedesktop.Sdk",
   "base": "org.electronjs.Electron2.BaseApp",
   "base-version": "24.08",
-  "command": "jianjioffice",
+  "command": "jianjingoffice",
   "separate-locales": false,
   "finish-args": [
     "--share=ipc",
@@ -20,12 +20,12 @@
   ],
   "modules": [
     {
-      "name": "jianjioffice",
+      "name": "jianjingoffice",
       "buildsystem": "simple",
       "sources": [
         {
           "type": "file",
-          "path": "jianjioffice.sh"
+          "path": "jianjingoffice.sh"
         },
         {
           "type": "file",
@@ -33,11 +33,11 @@
         },
         {
           "type": "file",
-          "path": "com.jianjioffice.app.desktop"
+          "path": "com.jianjingoffice.app.desktop"
         },
         {
           "type": "file",
-          "path": "com.jianjioffice.app.metainfo.xml"
+          "path": "com.jianjingoffice.app.metainfo.xml"
         },
         {
           "type": "file",
@@ -73,32 +73,32 @@
         },
         {
           "type": "extra-data",
-          "filename": "jianjioffice.deb",
+          "filename": "jianjingoffice.deb",
           "only-arches": ["x86_64"],
-          "url": "https://github.com/zhong228/Jianjioffice/releases/download/v0.11.0/jianjioffice_0.11.0_amd64.deb",
+          "url": "https://github.com/zhong228/JianjingOffice/releases/download/v0.11.0/jianjingoffice_0.11.0_amd64.deb",
           "sha256": "a59241bd30dcee12314990f7d438ec2bc4a5e93c5c1c242b203361529dc44c29",
           "size": 147161680,
           "x-checker-data": {
             "type": "json",
-            "url": "https://api.github.com/repos/zhong228/Jianjioffice/releases/latest",
+            "url": "https://api.github.com/repos/zhong228/JianjingOffice/releases/latest",
             "version-query": ".tag_name | sub(\"^v\"; \"\")",
             "url-query": ".assets[] | select(.name | endswith(\"_amd64.deb\")) | .browser_download_url"
           }
         }
       ],
       "build-commands": [
-        "install -Dm755 jianjioffice.sh /app/bin/jianjioffice",
+        "install -Dm755 jianjingoffice.sh /app/bin/jianjingoffice",
         "install -Dm755 apply_extra /app/bin/apply_extra",
-        "install -Dm644 com.jianjioffice.app.desktop /app/share/applications/com.jianjioffice.app.desktop",
-        "install -Dm644 com.jianjioffice.app.metainfo.xml /app/share/metainfo/com.jianjioffice.app.metainfo.xml",
-        "install -Dm644 16x16.png /app/share/icons/hicolor/16x16/apps/com.jianjioffice.app.png",
-        "install -Dm644 32x32.png /app/share/icons/hicolor/32x32/apps/com.jianjioffice.app.png",
-        "install -Dm644 48x48.png /app/share/icons/hicolor/48x48/apps/com.jianjioffice.app.png",
-        "install -Dm644 64x64.png /app/share/icons/hicolor/64x64/apps/com.jianjioffice.app.png",
-        "install -Dm644 128x128.png /app/share/icons/hicolor/128x128/apps/com.jianjioffice.app.png",
-        "install -Dm644 256x256.png /app/share/icons/hicolor/256x256/apps/com.jianjioffice.app.png",
-        "install -Dm644 512x512.png /app/share/icons/hicolor/512x512/apps/com.jianjioffice.app.png",
-        "install -Dm644 1024x1024.png /app/share/icons/hicolor/1024x1024/apps/com.jianjioffice.app.png"
+        "install -Dm644 com.jianjingoffice.app.desktop /app/share/applications/com.jianjingoffice.app.desktop",
+        "install -Dm644 com.jianjingoffice.app.metainfo.xml /app/share/metainfo/com.jianjingoffice.app.metainfo.xml",
+        "install -Dm644 16x16.png /app/share/icons/hicolor/16x16/apps/com.jianjingoffice.app.png",
+        "install -Dm644 32x32.png /app/share/icons/hicolor/32x32/apps/com.jianjingoffice.app.png",
+        "install -Dm644 48x48.png /app/share/icons/hicolor/48x48/apps/com.jianjingoffice.app.png",
+        "install -Dm644 64x64.png /app/share/icons/hicolor/64x64/apps/com.jianjingoffice.app.png",
+        "install -Dm644 128x128.png /app/share/icons/hicolor/128x128/apps/com.jianjingoffice.app.png",
+        "install -Dm644 256x256.png /app/share/icons/hicolor/256x256/apps/com.jianjingoffice.app.png",
+        "install -Dm644 512x512.png /app/share/icons/hicolor/512x512/apps/com.jianjingoffice.app.png",
+        "install -Dm644 1024x1024.png /app/share/icons/hicolor/1024x1024/apps/com.jianjingoffice.app.png"
       ]
     }
   ]

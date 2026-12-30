@@ -1,4 +1,4 @@
-import { RENDERER_SCHEME } from '@jianjioffice/electron-utils'
+import { RENDERER_SCHEME } from '@jianjingoffice/electron-utils'
 
 /**
  * Whether a getDisplayMedia request may be answered with a screen.

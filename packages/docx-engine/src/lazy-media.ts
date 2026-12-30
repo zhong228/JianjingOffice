@@ -7,11 +7,11 @@
  * original bytes (see zip-splice.ts).
  */
 
-import { DEFAULT_ZIP_LIMITS, inflateRawWithinCap } from '@jianjioffice/zip-gate'
+import { DEFAULT_ZIP_LIMITS, inflateRawWithinCap } from '@jianjingoffice/zip-gate'
 
-export const LAZY_MEDIA_SCHEME = 'jianjioffice-docx-media'
+export const LAZY_MEDIA_SCHEME = 'jianjingoffice-docx-media'
 
-const MAGIC = 'JIANJIOFFICE-LAZY-MEDIA\n'
+const MAGIC = 'JIANJINGOFFICE-LAZY-MEDIA\n'
 const HASH_RE = /^[0-9a-f]{64}$/
 
 export const LAZY_MEDIA_PLACEHOLDER_BYTES = MAGIC.length + 64 + 1

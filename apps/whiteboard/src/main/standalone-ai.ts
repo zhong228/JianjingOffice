@@ -1,19 +1,19 @@
-import { DEFAULT_AI_PANEL_PREFS, normalizeAiPanelPrefs } from '@jianjioffice/ui/ai-panel-prefs'
+import { DEFAULT_AI_PANEL_PREFS, normalizeAiPanelPrefs } from '@jianjingoffice/ui/ai-panel-prefs'
 import { ipcMain, shell } from 'electron'
-import { abortOnDestroyed } from '@jianjioffice/electron-utils'
+import { abortOnDestroyed } from '@jianjingoffice/electron-utils'
 import {
   defaultAiSettings,
   sanitizeAiSettings,
   streamForProvider,
   type AiStreamChunk,
-} from '@jianjioffice/ai-provider'
+} from '@jianjingoffice/ai-provider'
 import {
-  ensureJianjiOfficeLogin,
+  ensureJianjingOfficeLogin,
   gskApiKey,
   hasGskAuth,
   noteGskCallFailure,
-  setJianjiOfficeLoginOpener,
-} from '@jianjioffice/ai-search'
+  setJianjingOfficeLoginOpener,
+} from '@jianjingoffice/ai-search'
 import { z } from 'zod'
 import { AI_CHANNELS as ai } from '../shared/api'
 
@@ -23,23 +23,23 @@ const turn = z.object({
   messages: z.tuple([z.object({ role: z.literal('user'), text: z.string().max(32000) })]),
 })
 
-/** Standalone dev has no shell AI handlers. It uses the same JianjiOffice login and default model. */
+/** Standalone dev has no shell AI handlers. It uses the same JianjingOffice login and default model. */
 export function registerStandaloneAi(): void {
   const active = new Map<string, AbortController>()
   const openLogin = (url: string) => {
     void shell.openExternal(url)
   }
-  setJianjiOfficeLoginOpener(openLogin)
+  setJianjingOfficeLoginOpener(openLogin)
   let settings = defaultAiSettings()
   let panelPrefs = DEFAULT_AI_PANEL_PREFS
   ipcMain.handle(ai.settings, () => settings)
   ipcMain.handle(ai.setSettings, ({ sender, senderFrame }, value: unknown) => {
     if (senderFrame !== sender.mainFrame) return
     const next = sanitizeAiSettings(value)
-    if (next?.provider !== 'jianjioffice') return
+    if (next?.provider !== 'jianjingoffice') return
     settings = {
       ...settings,
-      providers: { ...settings.providers, jianjioffice: next.providers.jianjioffice },
+      providers: { ...settings.providers, jianjingoffice: next.providers.jianjingoffice },
     }
     sender.send(ai.settingsChanged)
   })
@@ -52,7 +52,7 @@ export function registerStandaloneAi(): void {
   })
   ipcMain.handle(ai.status, () => ({ loggedIn: hasGskAuth() }))
   ipcMain.handle(ai.login, ({ sender, senderFrame }) => {
-    if (senderFrame === sender.mainFrame) ensureJianjiOfficeLogin(openLogin)
+    if (senderFrame === sender.mainFrame) ensureJianjingOfficeLogin(openLogin)
   })
   ipcMain.handle(ai.cancel, ({ sender }, id: unknown) => {
     if (typeof id === 'string') active.get(`${sender.id}:${id}`)?.abort()
@@ -66,7 +66,7 @@ export function registerStandaloneAi(): void {
     }
     const apiKey = gskApiKey()
     if (!apiKey) {
-      send({ type: 'error', error: 'Sign in to JianjiOffice first.' })
+      send({ type: 'error', error: 'Sign in to JianjingOffice first.' })
       return
     }
     const controller = new AbortController()
@@ -77,8 +77,8 @@ export function registerStandaloneAi(): void {
       let stopReason: string | undefined
       let lastPing = 0
       await streamForProvider(
-        'jianjioffice',
-        { ...providers.jianjioffice, apiKey },
+        'jianjingoffice',
+        { ...providers.jianjingoffice, apiKey },
         system,
         messages,
         [],

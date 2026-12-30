@@ -15,7 +15,7 @@ const PAGE = `<!doctype html>
 </body></html>`
 
 test('html: a page is exported to Word with its pictures', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-word-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-word-'))
   const page = join(dir, 'sales.html')
   const target = join(dir, 'sales.docx')
   await writeFile(page, PAGE)

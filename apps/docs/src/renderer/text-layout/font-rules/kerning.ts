@@ -1,4 +1,4 @@
-import type { RunOpenType } from '@jianjioffice/docx-engine'
+import type { RunOpenType } from '@jianjingoffice/docx-engine'
 import { wordKerns } from '../../line-metrics'
 
 /**

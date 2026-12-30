@@ -32,7 +32,7 @@ function validSheets(value: unknown): PdfSheet[] {
 /** A PDF with one sheet for each picture. */
 export async function boardPdf(pictures: unknown): Promise<Buffer> {
   const sheets = validSheets(pictures)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-pdf-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-pdf-'))
   const window = new BrowserWindow({
     show: false,
     webPreferences: { sandbox: true, javascript: false },

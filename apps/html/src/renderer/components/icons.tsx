@@ -4,21 +4,21 @@
  *  - Fluent UI System Icons where the meaning matches (fluent-ribbon-icons.ts,
  *    generated from scripts/fluent-icons.mjs), through the shared FluentIcon;
  *  - the suite's shared hand-drawn glyphs for meanings Docs also carries
- *    (@jianjioffice/ui/shared-glyphs: Table, Pictures, Web Layout, Split,
+ *    (@jianjingoffice/ui/shared-glyphs: Table, Pictures, Web Layout, Split,
  *    bullets, alignment...), so both apps draw the same glyph;
  *  - and, for what only HTML has, its own glyphs drawn the same way below:
  *    16- or 32-unit boxes, one 1px line, paper fills, colours only from the
  *    --wd-ico-* tokens, badges with a knocked-out clearance.
  */
 import type { ReactNode } from 'react'
-import { FluentIcon, type FluentIconProps } from '@jianjioffice/ui/fluent-icon'
-import { WordGlyph, type Glyph as GlyphSpec } from '@jianjioffice/ui/word-glyph'
-import { SHARED_GLYPHS, SharedGlyph, type SharedGlyphName } from '@jianjioffice/ui/shared-glyphs'
+import { FluentIcon, type FluentIconProps } from '@jianjingoffice/ui/fluent-icon'
+import { WordGlyph, type Glyph as GlyphSpec } from '@jianjingoffice/ui/word-glyph'
+import { SHARED_GLYPHS, SharedGlyph, type SharedGlyphName } from '@jianjingoffice/ui/shared-glyphs'
 import { FLUENT_RIBBON_ICONS, type FluentRibbonIconName } from './fluent-ribbon-icons'
 
-export { RibbonCaret } from '@jianjioffice/ui/shared-glyphs'
-export { IconRedo, IconSave, IconUndo } from '@jianjioffice/ui/chrome-icons'
-export { FL_BIG, FL_SMALL, FL_STACK } from '@jianjioffice/ui/ribbon-metrics'
+export { RibbonCaret } from '@jianjingoffice/ui/shared-glyphs'
+export { IconRedo, IconSave, IconUndo } from '@jianjingoffice/ui/chrome-icons'
+export { FL_BIG, FL_SMALL, FL_STACK } from '@jianjingoffice/ui/ribbon-metrics'
 
 /** a Fluent glyph from HTML's generated table */
 export function Fl(p: FluentIconProps<FluentRibbonIconName>) {
@@ -178,7 +178,7 @@ export function Glyph({ name }: { name: HtmlGlyphName | SharedGlyphName }) {
 }
 
 /**
- * The JianjiOffice AI menu rows' glyphs: Docs' AI menu art (24-unit artboards,
+ * The JianjingOffice AI menu rows' glyphs: Docs' AI menu art (24-unit artboards,
  * 1.5 line, drawn at 16px; apps/docs ribbon-ai-group.tsx), so the same AI
  * action looks the same in both menus. Restyle and Theme are HTML's actions,
  * drawn on the same artboard.

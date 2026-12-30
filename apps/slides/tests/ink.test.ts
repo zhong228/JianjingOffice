@@ -6,8 +6,14 @@
  * encode/decode plus hit testing.
  */
 import { describe, it, expect } from 'vitest'
-import { addInk, addPicture, createBlankPptx, openPptx, savePptx } from '@jianjioffice/pptx-engine'
-import { buildRenderSlide, type PictureRenderNode } from '@jianjioffice/pptx-render'
+import {
+  addInk,
+  addPicture,
+  createBlankPptx,
+  openPptx,
+  savePptx,
+} from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide, type PictureRenderNode } from '@jianjingoffice/pptx-render'
 import { lassoHits, pageStroke } from '../src/renderer/ink-erase'
 import {
   decodeInkPayload,

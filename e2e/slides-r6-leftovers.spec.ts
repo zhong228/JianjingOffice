@@ -152,7 +152,7 @@ async function openDeck(kind: keyof typeof KINDS): Promise<{
   dir: string
   pptx: string
 }> {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-r6-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-r6-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx, kind)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -164,7 +164,7 @@ async function openDeck(kind: keyof typeof KINDS): Promise<{
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()

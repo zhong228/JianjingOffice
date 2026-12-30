@@ -130,14 +130,14 @@ const age = (ms: number): string =>
 
 export function describeNewFiles(found: NewFiles, now = Date.now(), expectedAfter = 0): string {
   const closed = found.denied.length
-    ? `\n(JianjiOffice is not allowed to read ${found.denied.join(', ')}: the user allows it under Privacy & Security > Files and Folders, or > Photos for a photo library)`
+    ? `\n(JianjingOffice is not allowed to read ${found.denied.join(', ')}: the user allows it under Privacy & Security > Files and Folders, or > Photos for a photo library)`
     : ''
   const fresh = (file: NewFile): boolean => expectedAfter > 0 && file.at >= expectedAfter
   const missed = !found.files.length || (expectedAfter > 0 && !found.files.some(fresh))
   // said only when the search came up short: a file in there would not have been seen
   const unseen =
     missed && found.unread?.length
-      ? `\n(Not looked into, JianjiOffice is not allowed to read them: ${found.unread.join(', ')})`
+      ? `\n(Not looked into, JianjingOffice is not allowed to read them: ${found.unread.join(', ')})`
       : ''
   if (!found.files.length) return `No new file was found.${closed}${unseen}`
   // what was just done in the other application may have made nothing: older files must not pass for its result

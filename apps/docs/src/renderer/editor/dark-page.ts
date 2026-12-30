@@ -18,7 +18,7 @@
  * dark paper tone so authored white lands exactly on the paper color.
  */
 
-import { DARK_PAPER_HEX, darkPageColor } from '@jianjioffice/ui/dark-page-color'
+import { DARK_PAPER_HEX, darkPageColor } from '@jianjingoffice/ui/dark-page-color'
 
 /** `--docs-paper` under `.page-dark` must equal DARK_PAPER_HEX */
 export { DARK_PAPER_HEX, darkPageColor }

@@ -10,7 +10,7 @@ import {
   readRibbonDensity,
   useRibbonCollapse,
   type RibbonDensity,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 
 const TABS = ['home', 'insert'] as const
 // the opt-in labels: without `compact`/`expandFull` the hook stays two-state

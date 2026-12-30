@@ -2,15 +2,15 @@
  * Transition and animation actions extracted from App.tsx.
  * Functions take the ActionCtx built fresh per call.
  */
-import type { ShapeRenderNode } from '@jianjioffice/pptx-render'
+import type { ShapeRenderNode } from '@jianjingoffice/pptx-render'
 import type { AnimEffectKind, AnimTrigger, AnimationItem, TransitionKind } from '../shared/ipc'
-import { animSchemeColors } from '@jianjioffice/pptx-engine/anim-behaviors'
+import { animSchemeColors } from '@jianjingoffice/pptx-engine/anim-behaviors'
 import { animGalleryKindOf, type AnimOptionPatch } from './anim-effect-options'
 import {
   animPresetOf,
   motionPathPresetByPath,
   reverseMotionPath,
-} from '@jianjioffice/pptx-engine/anim-presets'
+} from '@jianjingoffice/pptx-engine/anim-presets'
 import type { ActionCtx } from './action-context'
 import type { AnimSelectionText } from './anim-gallery'
 import { animClassOf, animGalleryItem, animGalleryKind, animProgramOf } from './animation-play'

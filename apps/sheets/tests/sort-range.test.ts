@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { computeSortChanges } from '@jianjioffice/xlsx-gateway/domain/sort-range'
-import type { CellState } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+import { computeSortChanges } from '@jianjingoffice/xlsx-gateway/domain/sort-range'
+import type { CellState } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 
 function reader(cells: Record<string, CellState>) {
   return (address: string): CellState => cells[address] ?? { value: null }

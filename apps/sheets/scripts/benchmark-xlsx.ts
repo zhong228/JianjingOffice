@@ -3,8 +3,8 @@ import { resolve } from 'node:path'
 
 import JSZip from 'jszip'
 
-import { applyPlanToXlsx } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { ChangePlan } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+import { applyPlanToXlsx } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { ChangePlan } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { buildCompatibilityFixture } from '../tests/fixture-builder'
 
 const ROW_COUNT = 10_000

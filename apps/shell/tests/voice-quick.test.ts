@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LANGS } from '@jianjioffice/i18n'
+import { LANGS } from '@jianjingoffice/i18n'
 import {
   chineseNumber,
   DESK_SHORTCUTS,
@@ -232,7 +232,7 @@ describe('shortcuts for the application in front', () => {
     const voice = (window: { app: string }): boolean => window.app === 'voice'
     const safari = { app: 'Safari', pid: 7 }
     expect(windowOnTop([{ app: 'voice', pid: 1 }, safari], 1, voice)).toBe(safari)
-    expect(windowOnTop([{ app: 'JianjiOffice', pid: 1 }, safari], 1, voice)).toBeNull()
+    expect(windowOnTop([{ app: 'JianjingOffice', pid: 1 }, safari], 1, voice)).toBeNull()
     expect(windowOnTop([{ app: 'Terminal', pid: 9 }, safari], 1, voice)).toBeNull()
   })
 

@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 test('a right-click opens a menu for the object under it, and for the empty canvas', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-menu-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-menu-'))
   const source = join(dir, 'menu.whiteboard')
   const box = (id: string, x: number) => ({
     id,
@@ -32,7 +32,7 @@ test('a right-click opens a menu for the object under it, and for the empty canv
     const item = (name: string) => menu.getByRole('menuitem', { name })
     await expect(shapes).toHaveCount(2)
     // the AI panel would cover the left of the board in a narrow window
-    const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
     if (await ai.count()) await ai.click()
 
     // the object under the pointer becomes the selection the menu acts on

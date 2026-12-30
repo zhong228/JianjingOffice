@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import JSZip from 'jszip'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const ROWS = 27
 const COLUMNS = 45
@@ -31,7 +31,7 @@ const MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
 const RELS = 'http://schemas.openxmlformats.org/package/2006/relationships'
 const DOC_RELS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 
-/** jianjioffice#2873: E2:E27 hold ~31,000 characters in ~320 lines each, wrapped, in one-line rows. */
+/** jianjingoffice#2873: E2:E27 hold ~31,000 characters in ~320 lines each, wrapped, in one-line rows. */
 async function writeFixture(path: string): Promise<void> {
   const zip = new JSZip()
   zip.file(
@@ -107,7 +107,9 @@ interface CellProbe {
 function probe(page: Page, row: number, column: number): Promise<CellProbe> {
   return page.evaluate(
     ([r, c]) => {
-      const sheet = (window as any).__jianjiofficeDebug.univerAPI.getActiveWorkbook().getActiveSheet()
+      const sheet = (window as any).__jianjingofficeDebug.univerAPI
+        .getActiveWorkbook()
+        .getActiveSheet()
       const cached = sheet.getSkeleton().stylesCache.fontMatrix.getValue(r, c)
       return {
         stored: sheet.getRange(r, c).getCellData()?.p?.body?.dataStream ?? '',
@@ -119,10 +121,10 @@ function probe(page: Page, row: number, column: number): Promise<CellProbe> {
   )
 }
 
-test.describe('sheets: very long wrapped multi-line cells (jianjioffice#2873)', () => {
+test.describe('sheets: very long wrapped multi-line cells (jianjingoffice#2873)', () => {
   test('open, scroll and edit without laying out the lines that are clipped away', async () => {
     test.setTimeout(240_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-long-cells-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-long-cells-'))
     const fixture = join(scratch, 'long-cells.xlsx')
     await writeFixture(fixture)
     const launched = await launchShell({
@@ -134,7 +136,7 @@ test.describe('sheets: very long wrapped multi-line cells (jianjioffice#2873)', 
       const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
       await sheets.waitForFunction(
         () => {
-          const api = (window as any).__jianjiofficeDebug?.univerAPI
+          const api = (window as any).__jianjingofficeDebug?.univerAPI
           const sheet = api?.getActiveWorkbook()?.getActiveSheet()
           return sheet?.getSheetName() === 'Data' && Boolean(sheet.getRange(1, 0).getValue())
         },
@@ -182,7 +184,7 @@ test.describe('sheets: very long wrapped multi-line cells (jianjioffice#2873)', 
 
       // A taller row shows more lines, so more of the text is laid out.
       await sheets.evaluate(async () => {
-        const api = (window as any).__jianjiofficeDebug.univerAPI
+        const api = (window as any).__jianjingofficeDebug.univerAPI
         await api.executeCommand('sheet.command.set-row-height', {
           ranges: [{ startRow: 1, endRow: 1, startColumn: 0, endColumn: 44 }],
           value: 400,
@@ -197,7 +199,7 @@ test.describe('sheets: very long wrapped multi-line cells (jianjioffice#2873)', 
 
       // The editor works on the whole text: a character typed at its end lands after the last line.
       await sheets.evaluate(() => {
-        const api = (window as any).__jianjiofficeDebug.univerAPI
+        const api = (window as any).__jianjingofficeDebug.univerAPI
         api.getActiveWorkbook().getActiveSheet().getRange(2, 4).activate()
       })
       await sheets.keyboard.press('F2')

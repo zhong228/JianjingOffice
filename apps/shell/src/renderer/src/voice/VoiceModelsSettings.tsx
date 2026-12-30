@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Dropdown } from '@jianjioffice/ui'
+import { Dropdown } from '@jianjingoffice/ui'
 import { chosenVoiceModels, voiceModelGaps } from '../../../shared/voice-models'
 import type {
   VoiceEndpoint,
@@ -114,7 +114,7 @@ export function VoiceModelsSettings({ api }: { api: VoiceShellApi }) {
   const setCustom = (block: VoiceModelBlock, field: keyof VoiceEndpoint | 'voice', value: string) =>
     change({
       ...draft,
-      // filling in an endpoint is choosing it: it must not lapse to JianjiOffice at the next sign-in
+      // filling in an endpoint is choosing it: it must not lapse to JianjingOffice at the next sign-in
       [block]: {
         ...draft[block],
         provider: draft[block].provider ?? choice[block],
@@ -191,8 +191,8 @@ export function VoiceModelsSettings({ api }: { api: VoiceShellApi }) {
     const provider = choice[block]
     const options = (
       block === 'fast'
-        ? (['jianjioffice', 'main', 'custom'] as const)
-        : (['jianjioffice', 'custom'] as const)
+        ? (['jianjingoffice', 'main', 'custom'] as const)
+        : (['jianjingoffice', 'custom'] as const)
     ).map((value) => ({ value, label: s[value] }))
     return (
       <section key={block} data-voice-block={block}>
@@ -214,8 +214,8 @@ export function VoiceModelsSettings({ api }: { api: VoiceShellApi }) {
             }
           />
         </Row>
-        {provider === 'jianjioffice' && (
-          <div className="set-field-desc set-ai-note">{s[`${block}JianjiOffice`]}</div>
+        {provider === 'jianjingoffice' && (
+          <div className="set-field-desc set-ai-note">{s[`${block}JianjingOffice`]}</div>
         )}
         {provider === 'main' && (
           <div className="set-field-desc set-ai-note">

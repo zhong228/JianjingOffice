@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 test('the look of one object is copied onto others, from the menu and the keyboard', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-copy-style-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-copy-style-'))
   const source = join(dir, 'look.whiteboard')
   const box = (id: string, x: number, extra: object = {}) => ({
     id,
@@ -41,7 +41,7 @@ test('the look of one object is copied onto others, from the menu and the keyboa
   try {
     const board = await waitForPageWithUrl(launched.app, '://whiteboard/')
     await expect(board.locator('[data-shape]')).toHaveCount(3)
-    const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
     if (await ai.count()) await ai.click()
     const rect = (id: string) => board.locator(`[data-shape="${id}"] rect`).first()
     const words = (id: string) => board.locator(`[data-shape="${id}"] text`)

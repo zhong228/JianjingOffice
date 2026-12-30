@@ -206,7 +206,7 @@ describe('prefix boundary before a Han continuation', () => {
   }
 
   it('is order-independent for pinned and realistic random lists under both profiles', () => {
-    // Real spreadsheet cells from the jianjioffice#3310 column and the prefix edge cases:
+    // Real spreadsheet cells from the jianjingoffice#3310 column and the prefix edge cases:
     // BU/code prefixes, CJK org names and trailing counts.
     const realisticCells = [
       'DOP \u5e73\u53f0 69',

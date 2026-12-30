@@ -35,7 +35,7 @@ test.describe('home file search', () => {
   let root: string
 
   test.beforeEach(async () => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-search-')))
+    root = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-search-')))
     mkdirSync(join(root, 'Finance'))
     writeFileSync(join(root, 'Finance', 'quarterly-plan.docx'), await minimalDocx(HAN_BODY))
     writeFileSync(

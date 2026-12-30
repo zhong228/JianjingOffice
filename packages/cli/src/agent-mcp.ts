@@ -5,22 +5,22 @@ import { realizedPath, writeOutput } from './fs'
 import { withCompactSchemas, type McpLaunch } from './mcp-launch'
 
 /**
- * Registering `jianjioffice mcp` (stdio) in each coding agent's MCP config, the
+ * Registering `jianjingoffice mcp` (stdio) in each coding agent's MCP config, the
  * MCP twin of agent-skills.ts. One key per file is set or removed; an entry
- * named jianjioffice that starts something other than a jianjioffice launcher is
+ * named jianjingoffice that starts something other than a jianjingoffice launcher is
  * never replaced unless forced. Paths and shapes follow each agent's docs.
  */
 
-export const MCP_SERVER_NAME = 'jianjioffice'
+export const MCP_SERVER_NAME = 'jianjingoffice'
 
 export type McpEntryStatus =
-  /** no jianjioffice entry in the file */
+  /** no jianjingoffice entry in the file */
   | 'absent'
-  /** jianjioffice entry starting our launcher, exactly as this CLI would write it */
+  /** jianjingoffice entry starting our launcher, exactly as this CLI would write it */
   | 'registered'
-  /** a jianjioffice launcher, but another path or extra fields */
+  /** a jianjingoffice launcher, but another path or extra fields */
   | 'stale'
-  /** an entry named jianjioffice that starts something else */
+  /** an entry named jianjingoffice that starts something else */
   | 'occupied'
   /** the file cannot be edited safely (unparsable, or a shape we do not know) */
   | 'manual'
@@ -184,7 +184,7 @@ function serversKey({ key, legacyKey }: JsonShape, doc: Record<string, unknown>)
 }
 
 function homeOf(env: NodeJS.ProcessEnv): string {
-  return env.JIANJIOFFICE_HOME || env.HOME || env.USERPROFILE || ''
+  return env.JIANJINGOFFICE_HOME || env.HOME || env.USERPROFILE || ''
 }
 
 /** What a person pastes when the file cannot be edited for them. */
@@ -229,10 +229,10 @@ export function readMcpEntry(id: AgentId, file: string, launch: McpLaunch): McpE
         : { status: 'registered', command }
     }
   }
-  return { status: isJianjiOfficeLauncher(command, args) ? 'stale' : 'occupied', command }
+  return { status: isJianjingOfficeLauncher(command, args) ? 'stale' : 'occupied', command }
 }
 
-/** Set the jianjioffice entry (replacing any existing one); the caller has already decided that is allowed. */
+/** Set the jianjingoffice entry (replacing any existing one); the caller has already decided that is allowed. */
 export function writeMcpEntry(id: AgentId, file: string, launch: McpLaunch): void {
   const def = MCP_AGENTS.find((a) => a.id === id)!
   const text = existsSync(file) ? readFileSync(file, 'utf-8') : ''
@@ -254,7 +254,7 @@ export function writeMcpEntry(id: AgentId, file: string, launch: McpLaunch): voi
   save(file, `${JSON.stringify(doc, null, 2)}\n`)
 }
 
-/** Remove the jianjioffice entry; false when there was none. Other keys stay. */
+/** Remove the jianjingoffice entry; false when there was none. Other keys stay. */
 export function removeMcpEntry(id: AgentId, file: string): boolean {
   const def = MCP_AGENTS.find((a) => a.id === id)!
   if (!existsSync(file)) return false
@@ -285,7 +285,7 @@ export function removeMcpEntry(id: AgentId, file: string): boolean {
 
 // ---- the DSH Cordis patch (yaml-cordis shape) ----
 // The file is a YAML array of `{ insert: [...] }` blocks; this converter only
-// owns the block whose insert carries `id: mcp-jianjioffice`. Hand-rolled line
+// owns the block whose insert carries `id: mcp-jianjingoffice`. Hand-rolled line
 // walker, not a YAML parser: the format DSH reads is a strict subset of YAML
 // (one nesting shape, no anchors, no multi-line scalars in practice), and a
 // targeted line edit can never reorder or reformat entries the way a full
@@ -367,15 +367,15 @@ function cordisBlockInfo(block: string[]): { id: string | null; serverName: stri
   return { id, serverName }
 }
 
-function isJianjiOfficeCordisBlock(block: string[]): boolean {
+function isJianjingOfficeCordisBlock(block: string[]): boolean {
   const { id, serverName } = cordisBlockInfo(block)
-  return id === 'mcp-jianjioffice' || serverName === MCP_SERVER_NAME
+  return id === 'mcp-jianjingoffice' || serverName === MCP_SERVER_NAME
 }
 
 /** The line range of the block this app owns, or null when there is none. */
 function cordisOwnRange(lines: string[]): [number, number] | null {
   for (const [start, end] of cordisBlockRanges(lines)) {
-    if (isJianjiOfficeCordisBlock(lines.slice(start, end))) return [start, end]
+    if (isJianjingOfficeCordisBlock(lines.slice(start, end))) return [start, end]
   }
   return null
 }
@@ -418,7 +418,7 @@ function cordisState(text: string, launch: McpLaunch): McpEntryState {
     return { status: 'registered', command, compactSchemas: true }
   // ours, but written for another install path: stale, and ours to update.
   // A foreign command under our id is occupied — not ours to overwrite.
-  return { status: isJianjiOfficeLauncher(command, args) ? 'stale' : 'occupied', command }
+  return { status: isJianjingOfficeLauncher(command, args) ? 'stale' : 'occupied', command }
 }
 
 function cordisEntryLines(launch: McpLaunch): string[] {
@@ -427,10 +427,10 @@ function cordisEntryLines(launch: McpLaunch): string[] {
   const env = Object.entries(launch.env ?? {})
   return [
     '- insert:',
-    '  - id: mcp-jianjioffice',
+    '  - id: mcp-jianjingoffice',
     "    name: '@deepseek-ai/dsh-mcp-client'",
     '    config:',
-    '      serverName: jianjioffice',
+    '      serverName: jianjingoffice',
     '      transport: stdio',
     `      command: ${command}`,
     `      args: [${args}]`,
@@ -473,15 +473,15 @@ function cordisRemove(text: string): string {
   return [...lines.slice(0, own[0]), ...lines.slice(own[1])].join('\n')
 }
 
-const LAUNCHER_NAMES = new Set(['jianjioffice', 'jianjioffice.cmd', 'jianjioffice.exe'])
+const LAUNCHER_NAMES = new Set(['jianjingoffice', 'jianjingoffice.cmd', 'jianjingoffice.exe'])
 
 /**
- * Any jianjioffice launcher, whatever install it came from (an older app path is
- * ours to update): the launcher scripts, or the app run as Node on jianjioffice.cjs.
+ * Any jianjingoffice launcher, whatever install it came from (an older app path is
+ * ours to update): the launcher scripts, or the app run as Node on jianjingoffice.cjs.
  */
-export function isJianjiOfficeLauncher(command: string | null, args: string[] = []): boolean {
+export function isJianjingOfficeLauncher(command: string | null, args: string[] = []): boolean {
   if (command && LAUNCHER_NAMES.has(fileName(command))) return true
-  return args.some((a) => fileName(a) === 'jianjioffice.cjs')
+  return args.some((a) => fileName(a) === 'jianjingoffice.cjs')
 }
 
 /** basename for either path flavour: Windows entries are read on any host */
@@ -535,9 +535,9 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 }
 
 const TOML_HEADER =
-  /^\s*\[\s*mcp_servers\s*\.\s*(?:"jianjioffice"|'jianjioffice'|jianjioffice)\s*(\.[^\]]*)?\]/
+  /^\s*\[\s*mcp_servers\s*\.\s*(?:"jianjingoffice"|'jianjingoffice'|jianjingoffice)\s*(\.[^\]]*)?\]/
 
-/** `env` becomes the `[mcp_servers.jianjioffice.env]` sub-table Codex reads its `env` map from. */
+/** `env` becomes the `[mcp_servers.jianjingoffice.env]` sub-table Codex reads its `env` map from. */
 function tomlTable(launch: McpLaunch): string {
   const head = `[mcp_servers.${MCP_SERVER_NAME}]\ncommand = ${JSON.stringify(launch.command)}\nargs = ${JSON.stringify(launch.args)}\n`
   const env = Object.entries(launch.env ?? {})
@@ -546,7 +546,7 @@ function tomlTable(launch: McpLaunch): string {
   return `${head}\n[mcp_servers.${MCP_SERVER_NAME}.env]\n${body}\n`
 }
 
-/** The `[mcp_servers.jianjioffice]` table and its sub-tables (`[mcp_servers.jianjioffice.env]`), as line ranges. */
+/** The `[mcp_servers.jianjingoffice]` table and its sub-tables (`[mcp_servers.jianjingoffice.env]`), as line ranges. */
 function tomlTableLines(lines: string[]): Array<[number, number]> {
   const out: Array<[number, number]> = []
   for (let i = 0; i < lines.length; i++) {
@@ -576,7 +576,7 @@ function tomlState(text: string, launch: McpLaunch): McpEntryState {
   if (written === tableText(withCompactSchemas(launch)))
     return { status: 'registered', command, compactSchemas: true }
   const args = tomlStrings(block, 'args')
-  return { status: isJianjiOfficeLauncher(command, args) ? 'stale' : 'occupied', command }
+  return { status: isJianjingOfficeLauncher(command, args) ? 'stale' : 'occupied', command }
 }
 
 function tomlValue(block: string[], key: string): string | null {

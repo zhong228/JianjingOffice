@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Run } from '@jianjioffice/docx-engine'
+import type { Run } from '@jianjingoffice/docx-engine'
 import { textEditedInPlace, type RunIdentity } from '../src/renderer/editor/text-in-place'
 
 const identify = (run: Run): RunIdentity => ({

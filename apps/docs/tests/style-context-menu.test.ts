@@ -2,7 +2,7 @@ import { act, createElement, type RefObject } from 'react'
 import { createRoot } from 'react-dom/client'
 import { describe, expect, it } from 'vitest'
 import { Editor } from '@tiptap/core'
-import type { StyleInfo } from '@jianjioffice/docx-engine'
+import type { StyleInfo } from '@jianjingoffice/docx-engine'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import { LocaleProvider, setModuleLang } from '../src/renderer/i18n/locale'
 import type { RibbonFormatState } from '../src/renderer/components/ribbon-format-state'
@@ -79,7 +79,7 @@ function render(canEdit: boolean) {
 }
 
 /** The ribbon's Quick Style cards share this menu with the Styles pane (#3435). */
-describe('Quick Style right-click menu (jianjioffice#3435)', () => {
+describe('Quick Style right-click menu (jianjingoffice#3435)', () => {
   it('opens Modify… and the other style actions at the ribbon click position', () => {
     const { ref, unmount } = render(true)
     try {

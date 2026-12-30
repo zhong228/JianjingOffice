@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 import { IconComposerEnter, IconComposerStop, IconSend, IconStop } from './icons'
 import { useAiPanelPrefs } from './ai-panel-prefs-store'
 import { ReplyStylePicker } from './reply-style'
@@ -51,7 +51,7 @@ export function AiComposer({
   readonly sendLabel: string
   readonly stopLabel: string
   readonly ariaLabel?: string | undefined
-  /** content inside the box above the textarea (attachment chips, …) — JianjiOffice composer style */
+  /** content inside the box above the textarea (attachment chips, …) — JianjingOffice composer style */
   readonly header?: React.ReactNode
   /** queued-messages strip, rendered above the header while replies run */
   readonly queueStrip?: React.ReactNode
@@ -59,7 +59,7 @@ export function AiComposer({
   readonly footerStart?: React.ReactNode
   /** when given, shows the compact reply-style picker in the footer */
   readonly replyStyleLang?: Lang | undefined
-  /** compact variant: no hint text, icon-only enter/stop button (JianjiOffice composer style) */
+  /** compact variant: no hint text, icon-only enter/stop button (JianjingOffice composer style) */
   readonly iconOnly?: boolean | undefined
   /** custom art for the icon-only send button; left out, the button draws the shared ↵ glyph in theme colors */
   readonly sendIconEnabled?: React.ReactNode

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import type { FieldTableLeader, StyleUpsert } from '@jianjioffice/docx-engine'
+import type { FieldTableLeader, StyleUpsert } from '@jianjingoffice/docx-engine'
 import { CITATION_CATEGORIES } from '../editor/citations'
 import {
   authoritiesOptionsOf,
@@ -29,7 +29,7 @@ import { EntryStylesDialog, FiguresOptionsDialog, TocOptionsDialog } from './Ind
 import { CITATION_CATEGORY_LABELS } from './MarkCitationDialog'
 import { useModalKeys } from './modal-keys'
 import { usePanelHeight } from './panel-height'
-import { SpinField, stepOnGrid } from '@jianjioffice/ui'
+import { SpinField, stepOnGrid } from '@jianjingoffice/ui'
 
 export type { IndexTablesKind } from '../editor/index-tables'
 

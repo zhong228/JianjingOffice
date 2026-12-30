@@ -5,8 +5,8 @@ export const cs = {
   aiEmptyBuildTitle: 'Nechte AI sestavit tento sešit za vás',
   aiEmptyBuildBody:
     'Popište tabulku, data nebo graf, které potřebujete — AI je vytvoří přímo na místě.',
-  aiGskLoginBtn: 'Přihlásit se ke JianjiOffice',
-  aiGskLoginOk: 'Přihlášeno ke JianjiOffice',
+  aiGskLoginBtn: 'Přihlásit se ke JianjingOffice',
+  aiGskLoginOk: 'Přihlášeno ke JianjingOffice',
   aiUndelivered: 'Neodesláno',
   aiRetry: 'Zkusit znovu',
   aiOpenAssistant: 'Otevřít asistenta AI',
@@ -61,13 +61,13 @@ export const cs = {
   aiFileTooltip:
     'SHA-256 {sha}\nPři uložení se přepíší jen upravené položky; všechno ostatní zůstane zachováno.',
   aiFileMeta: 'Listy: {sheets} · položky: {entries}',
-  aiJianjiOfficeAccount: 'Účet JianjiOffice',
+  aiJianjingOfficeAccount: 'Účet JianjingOffice',
   aiAccountChecking: 'Ověřuje se…',
   aiLoggedIn: 'Přihlášeno',
   aiLoggedInAs: 'Přihlášeno: {email}',
-  aiNotLoggedIn: 'Nepřihlášeno (funkce AI vyžadují účet JianjiOffice)',
+  aiNotLoggedIn: 'Nepřihlášeno (funkce AI vyžadují účet JianjingOffice)',
   aiWaitingBrowserLogin: 'Čeká se na přihlášení v prohlížeči…',
-  aiLoginJianjiOffice: 'Přihlásit se ke JianjiOffice',
+  aiLoginJianjingOffice: 'Přihlásit se ke JianjingOffice',
   aiModel: 'Model',
   aiCancel: 'Zrušit',
   aiSave: 'Uložit',
@@ -79,8 +79,7 @@ export const cs = {
   aiOverloadedError: 'Služba AI je právě zaneprázdněná — zkuste to prosím za chvíli znovu',
   aiNetworkError:
     'Problém se sítí: službu AI se nepodařilo kontaktovat. Zkontrolujte připojení a zkuste to znovu',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiToolWorkbookContext: 'Načtení informací o sešitu',
   aiToolReadRange: 'Načtení oblasti',
   aiToolReadRangeOf: 'Načtení oblasti {range}',

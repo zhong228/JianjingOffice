@@ -1,4 +1,4 @@
-import type { Block, TableModel } from '@jianjioffice/docx-engine'
+import type { Block, TableModel } from '@jianjingoffice/docx-engine'
 
 /**
  * Opening tiers by document weight = blocks + table cells * CELL_BLOCKS +

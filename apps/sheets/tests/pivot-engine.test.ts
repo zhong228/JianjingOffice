@@ -3,12 +3,12 @@ import { describe, expect, it } from 'vitest'
 import {
   parsePivotDefinition,
   setPivotRefreshOnLoad,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-pivot'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-pivot'
 import {
   PivotRefreshError,
   growPivotDefinition,
   recomputePivotData,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-engine'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-engine'
 
 const PIVOT_XML =
   '<pivotTableDefinition name="PivotTable1" cacheId="1">' +

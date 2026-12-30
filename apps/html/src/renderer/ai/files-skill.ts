@@ -1,4 +1,4 @@
-import type { AgentSkill } from '@jianjioffice/agent-core'
+import type { AgentSkill } from '@jianjingoffice/agent-core'
 import type { AttachmentMeta } from '../../shared/ipc'
 import { ATTACHMENT_IMAGE_EXTS } from '../../shared/ipc'
 import { t } from '../i18n/locale'

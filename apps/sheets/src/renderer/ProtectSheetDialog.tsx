@@ -5,13 +5,13 @@
  */
 import { useState } from 'react'
 
-import { dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 import {
   DEFAULT_SHEET_PROTECTION_ALLOW,
   SHEET_PROTECTION_PERMISSIONS,
   type SheetProtectionAllow,
   type SheetProtectionPermission,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-protection'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-protection'
 
 import { useI18n } from './i18n/locale'
 import type { zh } from './i18n/dialogs/zh'

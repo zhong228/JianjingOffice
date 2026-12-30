@@ -1,35 +1,35 @@
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
-import { htmlDir, htmlLang, type Lang } from '@jianjioffice/i18n'
+import { htmlDir, htmlLang, type Lang } from '@jianjingoffice/i18n'
 import { App } from './App'
 import { installKeyLayer } from './key-layer'
 import { setAuthorName } from './author-name'
 import { LocaleProvider, setModuleLang } from './i18n/locale'
 import type { DocTheme, UiTheme } from '../shared/ipc'
-import '@jianjioffice/ui/tokens.css'
-import '@jianjioffice/ui/word-glyph.css'
-import '@jianjioffice/ui/ink-pens.css'
-import '@jianjioffice/ui/screentip.css'
-import '@jianjioffice/ui/ai-model-picker.css'
-import '@jianjioffice/ui/ai-queue-strip.css'
-import '@jianjioffice/ui/ai-usage.css'
-import '@jianjioffice/ui/ai-skills.css'
-import '@jianjioffice/ui/color-picker.css'
-import '@jianjioffice/ui/dropdown.css'
-import '@jianjioffice/ui/ribbon-collapse.css'
-import '@jianjioffice/ui/ribbon-edge-scroll.css'
-import '@jianjioffice/ui/markdown.css'
+import '@jianjingoffice/ui/tokens.css'
+import '@jianjingoffice/ui/word-glyph.css'
+import '@jianjingoffice/ui/ink-pens.css'
+import '@jianjingoffice/ui/screentip.css'
+import '@jianjingoffice/ui/ai-model-picker.css'
+import '@jianjingoffice/ui/ai-queue-strip.css'
+import '@jianjingoffice/ui/ai-usage.css'
+import '@jianjingoffice/ui/ai-skills.css'
+import '@jianjingoffice/ui/color-picker.css'
+import '@jianjingoffice/ui/dropdown.css'
+import '@jianjingoffice/ui/ribbon-collapse.css'
+import '@jianjingoffice/ui/ribbon-edge-scroll.css'
+import '@jianjingoffice/ui/markdown.css'
 import 'katex/dist/katex.min.css'
-import '@jianjioffice/ui/ai-panel-prefs.css'
-import '@jianjioffice/ui/ai-scope-quote.css'
-import '@jianjioffice/ui/image-viewer.css'
-import '@jianjioffice/ui/jianjioffice-panel.css'
-import '@jianjioffice/ui/ai-panel-look.css'
-import '@jianjioffice/ui/ai-composer.css'
-import '@jianjioffice/ui/ai-ask-popover.css'
-import '@jianjioffice/ui/dialog-base.css'
+import '@jianjingoffice/ui/ai-panel-prefs.css'
+import '@jianjingoffice/ui/ai-scope-quote.css'
+import '@jianjingoffice/ui/image-viewer.css'
+import '@jianjingoffice/ui/jianjingoffice-panel.css'
+import '@jianjingoffice/ui/ai-panel-look.css'
+import '@jianjingoffice/ui/ai-composer.css'
+import '@jianjingoffice/ui/ai-ask-popover.css'
+import '@jianjingoffice/ui/dialog-base.css'
 import './styles.css'
-import '@jianjioffice/ui/dialog.css'
+import '@jianjingoffice/ui/dialog.css'
 import './dialogs.css'
 import './dialogs-format.css'
 import './dialogs-page.css'
@@ -41,9 +41,9 @@ import {
   registerAiPanelPrefsWriter,
   installDialogDrag,
   installScreenTips,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { connectAppWideMeasurementUnit } from './units'
-import { setAltChunkHtmlConverter } from '@jianjioffice/docx-engine'
+import { setAltChunkHtmlConverter } from '@jianjingoffice/docx-engine'
 
 installScreenTips()
 installDialogDrag()
@@ -58,7 +58,7 @@ function applyTheme(theme: UiTheme): void {
 }
 
 function applyDocumentTheme(theme: DocTheme): void {
-  // data-doc-theme drives the canvas/paper (jianjioffice#1811); absent means 'follow' the UI theme
+  // data-doc-theme drives the canvas/paper (jianjingoffice#1811); absent means 'follow' the UI theme
   if (theme === 'follow') document.documentElement.removeAttribute('data-doc-theme')
   else document.documentElement.setAttribute('data-doc-theme', theme)
 }

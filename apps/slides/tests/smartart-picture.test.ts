@@ -6,9 +6,9 @@ import {
   setDiagramPicture,
   solidPng,
   type PassthroughElement,
-} from '@jianjioffice/pptx-engine'
-import { buildRenderSlide } from '@jianjioffice/pptx-render'
-import type { GroupRenderNode } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide } from '@jianjingoffice/pptx-render'
+import type { GroupRenderNode } from '@jianjingoffice/pptx-render'
 import type { ActionCtx } from '../src/renderer/action-context'
 import { renderSlideToSvg } from '../src/renderer/export-svg'
 import { diagramOf, emptySmartArtNodes, smartArtNodeAt } from '../src/renderer/smartart-design'

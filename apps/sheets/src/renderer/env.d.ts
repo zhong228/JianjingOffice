@@ -4,7 +4,7 @@ declare module '*.md?raw' {
 }
 
 import type { DesktopApi } from '../shared/desktop-api'
-import type { ProjectApi } from '@jianjioffice/project-store'
+import type { ProjectApi } from '@jianjingoffice/project-store'
 
 declare global {
   interface Window {

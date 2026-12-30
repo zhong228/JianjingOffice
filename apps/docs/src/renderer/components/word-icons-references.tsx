@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 
 /** mid-grey body-text lines: the outline colour, knocked back, square-ended */
 const GREY: CSSProperties = { opacity: 0.55, strokeLinecap: 'butt' }

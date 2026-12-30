@@ -4,10 +4,10 @@
  * on the text selection while a text edit is open, on the selected text shapes
  * otherwise.
  */
-import type { ThemeColorPick } from '@jianjioffice/ui'
+import type { ThemeColorPick } from '@jianjingoffice/ui'
 import { fontTargets, hasTextBody, selectionNodes } from './selection-targets'
 import type { ElementTarget } from '../shared/ipc'
-import type { ParaFormat, RenderNode, ShapeRenderNode } from '@jianjioffice/pptx-render'
+import type { ParaFormat, RenderNode, ShapeRenderNode } from '@jianjingoffice/pptx-render'
 import { editCommitted, flushActiveEdit } from './active-edit'
 import type { ActionCtx } from './action-context'
 import { typedNumber, wrongNumber, type FieldRange } from './field-reason'

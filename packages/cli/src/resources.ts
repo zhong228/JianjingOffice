@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /**
- * Two layouts: packaged (Resources/cli/jianjioffice.cjs next to Resources/wasm,
+ * Two layouts: packaged (Resources/cli/jianjingoffice.cjs next to Resources/wasm,
  * Resources/native, Resources/ocr — see apps/shell/electron-builder.cjs) and
  * the dev checkout (packages/cli/{src,dist} inside the monorepo).
  */
@@ -30,7 +30,7 @@ export function repoRoot(): string | null {
     const pkg = join(dir, 'package.json')
     if (existsSync(pkg)) {
       try {
-        if (JSON.parse(readFileSync(pkg, 'utf-8')).name === 'jianjioffice') {
+        if (JSON.parse(readFileSync(pkg, 'utf-8')).name === 'jianjingoffice') {
           cachedRepo = dir
           return dir
         }
@@ -45,7 +45,7 @@ export function repoRoot(): string | null {
 }
 
 export function pdfiumWasmPath(): string {
-  if (process.env.JIANJIOFFICE_PDFIUM_WASM) return process.env.JIANJIOFFICE_PDFIUM_WASM
+  if (process.env.JIANJINGOFFICE_PDFIUM_WASM) return process.env.JIANJINGOFFICE_PDFIUM_WASM
   const packaged = packagedResourcesDir()
   if (packaged) return join(packaged, 'wasm', 'pdfium.wasm')
   const root = repoRoot()
@@ -54,7 +54,7 @@ export function pdfiumWasmPath(): string {
       return createRequire(join(root, 'package.json')).resolve('@embedpdf/pdfium/pdfium.wasm')
     } catch {}
   }
-  throw new Error('pdfium.wasm not found (set JIANJIOFFICE_PDFIUM_WASM)')
+  throw new Error('pdfium.wasm not found (set JIANJINGOFFICE_PDFIUM_WASM)')
 }
 
 export function xlsxSidecarPath(): string | null {
@@ -80,12 +80,12 @@ export function ocrHelperPath(): string | null {
   return candidates.find((p) => existsSync(p)) ?? null
 }
 
-/** skills/jianjioffice/SKILL.md as shipped beside this bundle (Resources/cli/skills) or in the checkout. */
+/** skills/jianjingoffice/SKILL.md as shipped beside this bundle (Resources/cli/skills) or in the checkout. */
 export function bundledSkillPath(): string | null {
   const packaged = packagedResourcesDir()
   const candidates = [
-    ...(packaged ? [join(packaged, 'cli', 'skills', 'jianjioffice', 'SKILL.md')] : []),
-    ...(repoRoot() ? [join(repoRoot()!, 'skills', 'jianjioffice', 'SKILL.md')] : []),
+    ...(packaged ? [join(packaged, 'cli', 'skills', 'jianjingoffice', 'SKILL.md')] : []),
+    ...(repoRoot() ? [join(repoRoot()!, 'skills', 'jianjingoffice', 'SKILL.md')] : []),
   ]
   return candidates.find((p) => existsSync(p)) ?? null
 }
@@ -95,9 +95,9 @@ export interface AppLaunch {
   args: string[]
 }
 
-/** How to start the JianjiOffice GUI: the app binary that hosts this CLI, an installed app, or the dev checkout. */
+/** How to start the JianjingOffice GUI: the app binary that hosts this CLI, an installed app, or the dev checkout. */
 export function appLaunch(env: NodeJS.ProcessEnv = process.env): AppLaunch | null {
-  if (env.JIANJIOFFICE_APP_BIN) return { command: env.JIANJIOFFICE_APP_BIN, args: [] }
+  if (env.JIANJINGOFFICE_APP_BIN) return { command: env.JIANJINGOFFICE_APP_BIN, args: [] }
   if (packagedResourcesDir() && process.versions.electron) {
     return { command: process.execPath, args: [] }
   }
@@ -122,25 +122,31 @@ function installedAppBinaries(
     case 'darwin':
       return [
         ...(shipped ? [shipped] : []),
-        '/Applications/JianjiOffice.app/Contents/MacOS/JianjiOffice',
-        join(homedir(), 'Applications/JianjiOffice.app/Contents/MacOS/JianjiOffice'),
+        '/Applications/JianjingOffice.app/Contents/MacOS/JianjingOffice',
+        join(homedir(), 'Applications/JianjingOffice.app/Contents/MacOS/JianjingOffice'),
       ]
     case 'win32':
       return [
         ...(shipped ? [shipped] : []),
-        env.LOCALAPPDATA ? join(env.LOCALAPPDATA, 'Programs', 'JianjiOffice', 'JianjiOffice.exe') : '',
-        env.ProgramFiles ? join(env.ProgramFiles, 'JianjiOffice', 'JianjiOffice.exe') : '',
+        env.LOCALAPPDATA
+          ? join(env.LOCALAPPDATA, 'Programs', 'JianjingOffice', 'JianjingOffice.exe')
+          : '',
+        env.ProgramFiles ? join(env.ProgramFiles, 'JianjingOffice', 'JianjingOffice.exe') : '',
       ].filter(Boolean)
     default:
-      return [...(shipped ? [shipped] : []), '/opt/JianjiOffice/jianjioffice', '/usr/bin/jianjioffice']
+      return [
+        ...(shipped ? [shipped] : []),
+        '/opt/JianjingOffice/jianjingoffice',
+        '/usr/bin/jianjingoffice',
+      ]
   }
 }
 
 export function appBinaryForResources(resources: string, platform: NodeJS.Platform): string {
   const install = dirname(resources)
-  if (platform === 'darwin') return join(install, 'MacOS', 'JianjiOffice')
-  if (platform === 'win32') return join(install, 'JianjiOffice.exe')
-  return join(install, 'jianjioffice')
+  if (platform === 'darwin') return join(install, 'MacOS', 'JianjingOffice')
+  if (platform === 'win32') return join(install, 'JianjingOffice.exe')
+  return join(install, 'jianjingoffice')
 }
 
 /**

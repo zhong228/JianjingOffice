@@ -1,6 +1,6 @@
 import type { Mark as PmMark, Node as PmNode } from '@tiptap/pm/model'
 import type { EditorState } from '@tiptap/pm/state'
-import type { DocDefaults, StyleDisplay } from '@jianjioffice/docx-engine'
+import type { DocDefaults, StyleDisplay } from '@jianjingoffice/docx-engine'
 import type { StringKey, TFunc } from '../i18n/locale'
 import { blockStyleId, type StyleMap } from '../style-gallery'
 import { allSelectedRanges } from './multi-select'

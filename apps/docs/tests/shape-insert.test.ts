@@ -17,7 +17,7 @@ import {
   parseDocx,
   saveDocx,
   type TextboxDisplay,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { insertShapeAt } from '../src/renderer/components/ribbon-tabs'
 import { blocksToPmDoc, pmDocToSavePlan, type PmNode } from '../src/renderer/editor/convert'

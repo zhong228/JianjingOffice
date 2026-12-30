@@ -2,7 +2,7 @@
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Dropdown } from '@jianjioffice/ui'
+import { Dropdown } from '@jianjingoffice/ui'
 import { LinkDialog } from '../src/renderer/LinkDialog'
 import { PageRangeDialog } from '../src/renderer/PageToolDialogs'
 import { ProtectionDialog } from '../src/renderer/ProtectionDialog'

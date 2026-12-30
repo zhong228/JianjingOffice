@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ChartRenderNode } from '@jianjioffice/pptx-render'
+import type { ChartRenderNode } from '@jianjingoffice/pptx-render'
 import {
   chartPickAt,
   nextChartSelection,

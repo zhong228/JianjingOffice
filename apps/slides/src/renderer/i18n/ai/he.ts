@@ -16,9 +16,9 @@ export const he = {
   aiQcPageFailed: 'עמוד {n}: הבדיקה נכשלה ({error})',
   aiQcPageSkipped: 'עמוד {n}: בדיקת הפריסה האוטומטית דולגה',
   aiQcStopped: 'בדיקת הפריסה הופסקה',
-  aiGskLoginBtn: 'התחבר ל-JianjiOffice',
-  aiGskLoginOk: 'מחובר ל-JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'התחבר ל-JianjingOffice',
+  aiGskLoginOk: 'מחובר ל-JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'פתיחת עוזר ה-AI',
   aiFactCheckBtn: 'בדיקת עובדות AI',
   aiFactCheckPrompt:

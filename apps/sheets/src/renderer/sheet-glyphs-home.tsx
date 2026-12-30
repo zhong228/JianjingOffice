@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 import { Clear, MARK, Page } from './sheet-glyph-parts'
 
 /**
  * Sheets ribbon glyphs for the Home, Insert and Page Layout tabs: Excel for
  * Mac's compositions drawn in the suite's line language (see
- * sheet-glyph-parts.tsx and @jianjioffice/ui/word-glyph).
+ * sheet-glyph-parts.tsx and @jianjingoffice/ui/word-glyph).
  */
 
 /** a cell fill under the grid lines: [column, row, fill class] */
@@ -480,7 +480,7 @@ export const HOME_GLYPHS = {
       </>
     ),
   },
-  // (Header & Footer is the suite's `headerFooter`, @jianjioffice/ui/office-glyphs,
+  // (Header & Footer is the suite's `headerFooter`, @jianjingoffice/ui/office-glyphs,
   // shared with Slides)
 
   // ---- Page Layout ----

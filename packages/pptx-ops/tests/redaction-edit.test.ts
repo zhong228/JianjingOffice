@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { parseSlide, patchTextElementXml } from '@jianjioffice/pptx-engine'
+import { parseSlide, patchTextElementXml } from '@jianjingoffice/pptx-engine'
 import { applyEditParagraphs } from '../src/edit-text'
-import type { Slide, TextElement } from '@jianjioffice/pptx-engine'
+import type { Slide, TextElement } from '@jianjingoffice/pptx-engine'
 
 /**
  * Withholding text rides the existing edit pipeline as one more run attribute:

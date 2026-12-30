@@ -11,7 +11,7 @@ import {
   nextCommentId,
   removeCommentFromDoc,
 } from '../src/renderer/editor/comments'
-import { generateTableModelXml } from '@jianjioffice/docx-engine'
+import { generateTableModelXml } from '@jianjingoffice/docx-engine'
 import {
   pmDocToSavePlan,
   pmTableToModel,

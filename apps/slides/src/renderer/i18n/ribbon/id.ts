@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonId } from '@jianjioffice/i18n'
+import { ribbonCommonId } from '@jianjingoffice/i18n'
 
 export const id = {
   ...ribbonCommonId,
@@ -1442,7 +1442,7 @@ export const id = {
   ribbonPasteFormatHtml: 'Format HTML',
   ribbonPasteFormatText: 'Teks Unicode Tanpa Format',
   ribbonPasteFormatPicture: 'Gambar (PNG)',
-  ribbonPasteFormatObject: 'Objek JianjiOffice Slides',
+  ribbonPasteFormatObject: 'Objek JianjingOffice Slides',
   ribbonAnimPainter: 'Pewarna Animasi',
   ribbonAnimTrigger: 'Pemicu',
   ribbonAnimTriggerOnClickOf: 'Saat Mengklik',

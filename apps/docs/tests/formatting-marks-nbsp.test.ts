@@ -1,5 +1,5 @@
 /**
- * Formatting marks show Word's ° on non-breaking spaces (zhong228/Jianjioffice#2809):
+ * Formatting marks show Word's ° on non-breaking spaces (zhong228/JianjingOffice#2809):
  * each U+00A0 carries a `doc-fmt-nbsp` decoration while the marks are on,
  * kept up to date as the text is edited; ordinary spaces get none.
  */

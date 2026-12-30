@@ -8,9 +8,9 @@ import {
 } from '../src/search-settings'
 
 describe('search settings', () => {
-  it('defaults to jianjioffice with empty keys and rides along in defaultAiSettings', () => {
+  it('defaults to jianjingoffice with empty keys and rides along in defaultAiSettings', () => {
     expect(defaultAiSearchSettings()).toEqual({
-      provider: 'jianjioffice',
+      provider: 'jianjingoffice',
       providers: {
         serper: { apiKey: '' },
         serply: { apiKey: '' },
@@ -22,9 +22,9 @@ describe('search settings', () => {
         keenable: { apiKey: '' },
       },
     })
-    expect(defaultAiSettings().search?.provider).toBe('jianjioffice')
+    expect(defaultAiSettings().search?.provider).toBe('jianjingoffice')
     const resolved = resolveAiSettings(
-      { provider: 'jianjioffice', providers: {} as never },
+      { provider: 'jianjingoffice', providers: {} as never },
       defaultAiSettings(),
     )
     expect(resolved.search).toEqual(defaultAiSearchSettings())
@@ -41,7 +41,7 @@ describe('search settings', () => {
   })
 
   it('activates a BYOK search provider only with a key', () => {
-    expect(activeSearchProvider({ search: undefined })).toBe('jianjioffice')
+    expect(activeSearchProvider({ search: undefined })).toBe('jianjingoffice')
     expect(
       activeSearchProvider({
         search: {
@@ -58,7 +58,7 @@ describe('search settings', () => {
           },
         },
       }),
-    ).toBe('jianjioffice')
+    ).toBe('jianjingoffice')
     expect(
       activeSearchProvider({
         search: {
@@ -92,9 +92,9 @@ describe('search settings', () => {
           },
         },
       }),
-    ).toBe('jianjioffice')
+    ).toBe('jianjingoffice')
     expect(activeSearchProvider({ search: { provider: 'bing', providers: {} } as never })).toBe(
-      'jianjioffice',
+      'jianjingoffice',
     )
   })
 })
@@ -112,7 +112,7 @@ describe('Serply search settings', () => {
       activeSearchProvider({
         search: { ...settings, providers: { ...settings.providers, serply: { apiKey: '  ' } } },
       }),
-    ).toBe('jianjioffice')
+    ).toBe('jianjingoffice')
   })
 })
 
@@ -132,7 +132,7 @@ describe('SearchApi search settings', () => {
           providers: { ...settings.providers, searchapi: { apiKey: '  ' } },
         },
       }),
-    ).toBe('jianjioffice')
+    ).toBe('jianjingoffice')
   })
 })
 
@@ -188,7 +188,7 @@ describe('exa and firecrawl providers', () => {
     expect(s.providers.firecrawl.apiKey).toBe('')
   })
 
-  it('activate with a key and fall back to jianjioffice without one', () => {
+  it('activate with a key and fall back to jianjingoffice without one', () => {
     const mk = (id: 'exa' | 'firecrawl', apiKey: string) => ({
       search: {
         provider: id,
@@ -204,9 +204,9 @@ describe('exa and firecrawl providers', () => {
         },
       },
     })
-    expect(activeSearchProvider(mk('exa', ''))).toBe('jianjioffice')
+    expect(activeSearchProvider(mk('exa', ''))).toBe('jianjingoffice')
     expect(activeSearchProvider(mk('exa', 'exa-1'))).toBe('exa')
-    expect(activeSearchProvider(mk('firecrawl', ' '))).toBe('jianjioffice')
+    expect(activeSearchProvider(mk('firecrawl', ' '))).toBe('jianjingoffice')
     expect(activeSearchProvider(mk('firecrawl', 'fc-1'))).toBe('firecrawl')
   })
 
@@ -252,8 +252,8 @@ describe('Keenable search settings', () => {
     expect(activeSearchProvider({ search: settings })).toBe('keenable')
   })
 
-  it('leaves the default provider on JianjiOffice', () => {
-    expect(defaultAiSearchSettings().provider).toBe('jianjioffice')
-    expect(activeSearchProvider({ search: defaultAiSearchSettings() })).toBe('jianjioffice')
+  it('leaves the default provider on JianjingOffice', () => {
+    expect(defaultAiSearchSettings().provider).toBe('jianjingoffice')
+    expect(activeSearchProvider({ search: defaultAiSearchSettings() })).toBe('jianjingoffice')
   })
 })

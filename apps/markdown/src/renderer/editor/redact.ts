@@ -23,12 +23,12 @@ import {
   placeholderInstruction as buildInstruction,
   placeholderSource,
   type PlaceholderSpec,
-} from '@jianjioffice/agent-core/redact-core'
+} from '@jianjingoffice/agent-core/redact-core'
 
 import {
   redactTextBetween as sharedRedactTextBetween,
   type WithheldNode,
-} from '@jianjioffice/agent-core/redact-range'
+} from '@jianjingoffice/agent-core/redact-range'
 
 /** The mark's node name, shared so the mark, the model view and the guard agree. */
 export const REDACT_MARK = 'redaction'
@@ -232,4 +232,4 @@ export {
   readPlaceholderLabel,
   sanitizeLabel,
   type PlaceholderIssue,
-} from '@jianjioffice/agent-core/redact-core'
+} from '@jianjingoffice/agent-core/redact-core'

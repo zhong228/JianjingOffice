@@ -9,7 +9,7 @@ export const GENERATED_IMAGE_FILE_RE =
 export const GENERATED_IMAGE_URL_PREFIX = '/generated-images/'
 
 /**
- * A store file:// URL cannot be loaded from a `jianjioffice-app://` page, so the
+ * A store file:// URL cannot be loaded from a `jianjingoffice-app://` page, so the
  * preview uses a same-origin path the renderer protocol serves instead. The
  * insert pipelines keep the original file:// URL — only the displayed <img>
  * source changes. Anything that is not one of our own store URLs is returned
@@ -29,7 +29,7 @@ export function generatedImageDisplayUrl(url: string): string {
   } catch {
     return url
   }
-  const marker = '/jianjioffice-ai-images/'
+  const marker = '/jianjingoffice-ai-images/'
   const at = pathname.lastIndexOf(marker)
   if (at < 0) return url
   const name = pathname.slice(at + marker.length)

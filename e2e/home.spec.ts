@@ -23,7 +23,7 @@ test.describe('home screen', () => {
     }
   })
 
-  test('renders localized UI when JIANJIOFFICE_LANG=zh-CN', async () => {
+  test('renders localized UI when JIANJINGOFFICE_LANG=zh-CN', async () => {
     const launched = await launchShell({
       onboardingSeen: true,
       lang: 'zh-CN',

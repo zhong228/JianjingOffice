@@ -4,7 +4,7 @@
 /// plain arithmetic the view needs on top: where each page sits and what the
 /// rulers along it read.
 
-import type { MeasurementUnit } from '@jianjioffice/ui/measurement'
+import type { MeasurementUnit } from '@jianjingoffice/ui/measurement'
 
 import type { PrintPage } from './print-paginate'
 

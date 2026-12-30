@@ -1,18 +1,17 @@
 # Kommandozeile und Agenten
 
-Jede Installation bringt den Befehl `jianjioffice` mit, der dieselben Engines antreibt wie das Fenster: dieselben Parser, denselben Writer, denselben Renderer. Eine Datei, die die App speichert, und eine Datei, die der Befehl schreibt, sind dieselbe Datei, und eine Prüfung, die der KI-Bereich der App besteht, besteht auch der Befehl.
+Jede Installation bringt den Befehl `jianjingoffice` mit, der dieselben Engines antreibt wie das Fenster: dieselben Parser, denselben Writer, denselben Renderer. Eine Datei, die die App speichert, und eine Datei, die der Befehl schreibt, sind dieselbe Datei, und eine Prüfung, die der KI-Bereich der App besteht, besteht auch der Befehl.
 
 ```sh
-jianjioffice --help          # every command
-jianjioffice guide slides    # the op reference, for writing your own
+jianjingoffice --help          # every command
+jianjingoffice guide slides    # the op reference, for writing your own
 ```
 
 Das ist die gesamte Oberfläche auf einem Bildschirm — jeder Befehl mit einer Zeile dazu, was er bewirkt, dann die globalen Optionen und die Exit-Codes:
 
-
 ## Den Befehl bereitstellen
 
-macOS und Windows liefern es im App-Bundle mit. Um es beim Namen aufzurufen, einmal `jianjioffice install-cli` ausführen: es verlinkt die gebündelte Binärdatei in ein Verzeichnis Ihres PATH — auf macOS `/usr/local/bin`, sofern das kein Homebrew-Präfix ist (Homebrews eigene Verzeichnisse werden nie angetastet), sonst Ihr Benutzer-bin — oder unter Windows in Ihren Benutzer-`PATH`.
+macOS und Windows liefern es im App-Bundle mit. Um es beim Namen aufzurufen, einmal `jianjingoffice install-cli` ausführen: es verlinkt die gebündelte Binärdatei in ein Verzeichnis Ihres PATH — auf macOS `/usr/local/bin`, sofern das kein Homebrew-Präfix ist (Homebrews eigene Verzeichnisse werden nie angetastet), sonst Ihr Benutzer-bin — oder unter Windows in Ihren Benutzer-`PATH`.
 
 ## Die Befehle, die man kennen sollte
 
@@ -30,26 +29,26 @@ macOS und Windows liefern es im App-Bundle mit. Um es beim Namen aufzurufen, ein
 | `merge`           | Die Platzhalter `{{key}}` in einer Vorlage `.docx`, `.pptx` oder `.xlsx` füllen.                                                                                                                                                                                      |
 | `capabilities`    | Melden, welche Cloud-Funktionen auf diesem Rechner konfiguriert sind.                                                                                                                                                                                                 |
 | `guide`           | Die op-Referenz und die Design-Leitfäden, erzeugt aus genau den Definitionen, gegen die der Executor prüft — sie kann also nicht von dem abweichen, was `apply` akzeptiert. `--json` liefert sie mit dem Schema jedes ops.                                            |
-| `install-cli`     | `jianjioffice` in den `PATH` legen.                                                                                                                                                                                                                                      |
-| `skill`           | Die auf diesem Rechner gefundenen Coding-Agenten auflisten und den JianjiOffice-Skill dort installieren oder aktualisieren.                                                                                                                                              |
+| `install-cli`     | `jianjingoffice` in den `PATH` legen.                                                                                                                                                                                                                                 |
+| `skill`           | Die auf diesem Rechner gefundenen Coding-Agenten auflisten und den JianjingOffice-Skill dort installieren oder aktualisieren.                                                                                                                                         |
 | `mcp`             | Jeden Befehl als Model-Context-Protocol-Werkzeug bereitstellen. Siehe **Einen Coding-Agenten anbinden**.                                                                                                                                                              |
 
 ## Bearbeiten: Dokumente, Tabellen, Folien
 
-`jianjioffice docs`, `jianjioffice sheet` und `jianjioffice slides` lesen und schreiben über denselben Pfad wie die App und teilen ein Vokabular: ein **op** ist eine einzelne Änderung, und eine **spec** ist eine Liste von ops, die der Reihe nach angewendet werden.
+`jianjingoffice docs`, `jianjingoffice sheet` und `jianjingoffice slides` lesen und schreiben über denselben Pfad wie die App und teilen ein Vokabular: ein **op** ist eine einzelne Änderung, und eine **spec** ist eine Liste von ops, die der Reihe nach angewendet werden.
 
 ```sh
-jianjioffice sheet read report.xlsx
-jianjioffice slides apply deck.pptx --ops ops.json --dry-run
-jianjioffice docs apply brief.docx --ops ops.json
+jianjingoffice sheet read report.xlsx
+jianjingoffice slides apply deck.pptx --ops ops.json --dry-run
+jianjingoffice docs apply brief.docx --ops ops.json
 ```
 
 `--dry-run` meldet, was ein Stapel tun würde, und schreibt nichts — so prüfen Sie eine spec günstig, bevor sie landet. Der KI-Bereich der App läuft auf genau diesen ops, Sie können also alles, was Sie ihm anvertrauen können, auch skripten.
 
 ## Model Context Protocol
 
-`jianjioffice mcp` stellt jeden Befehl als MCP-Werkzeug bereit, und `jianjioffice mcp install <agent|all>` registriert es in der Konfiguration eines Coding-Agenten. Diese Seite steht in **Einen Coding-Agenten anbinden**.
+`jianjingoffice mcp` stellt jeden Befehl als MCP-Werkzeug bereit, und `jianjingoffice mcp install <agent|all>` registriert es in der Konfiguration eines Coding-Agenten. Diese Seite steht in **Einen Coding-Agenten anbinden**.
 
 ## Was der Befehl nicht tut
 
-Er liest und schreibt die Datei. Er ist nicht die App: es gibt kein Fenster, und der Aktualisierungsdialog in der App gilt hierfür nicht. Alles, was das Fenster braucht — der KI-Bereich, die QC-Prüfung einer gerenderten Folie —, wartet darauf, dass Sie die Datei öffnen. `jianjioffice render` liefert Ihnen die Pixel auch ohne Fenster, und `jianjioffice slides` prüft das Layout eines Decks eigenständig.
+Er liest und schreibt die Datei. Er ist nicht die App: es gibt kein Fenster, und der Aktualisierungsdialog in der App gilt hierfür nicht. Alles, was das Fenster braucht — der KI-Bereich, die QC-Prüfung einer gerenderten Folie —, wartet darauf, dass Sie die Datei öffnen. `jianjingoffice render` liefert Ihnen die Pixel auch ohne Fenster, und `jianjingoffice slides` prüft das Layout eines Decks eigenständig.

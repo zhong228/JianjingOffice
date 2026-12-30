@@ -1,7 +1,7 @@
 import { LocaleService, LocaleType, type ILocales } from '@univerjs/core'
 import { describe, expect, it } from 'vitest'
 
-import { LANGS, type Lang } from '@jianjioffice/i18n'
+import { LANGS, type Lang } from '@jianjingoffice/i18n'
 
 import { translateFor } from '../src/renderer/i18n/locale'
 import {
@@ -120,7 +120,7 @@ function flatten(node: unknown, prefix = '', out: Flat = {}): Flat {
   return out
 }
 
-describe('Korean override layer (jianjioffice#3221)', () => {
+describe('Korean override layer (jianjingoffice#3221)', () => {
   const load = async () => ({
     raw: flatten(await loadUniverLocale('ko', false)),
     ko: flatten(await loadUniverLocale('ko')),

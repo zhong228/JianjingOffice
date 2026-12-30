@@ -6,7 +6,7 @@ import { FL_STACK, FluentIcon } from './fluent-icon'
 import { DocsGlyph, PdfGlyph } from './pdf-glyphs'
 import { cssRgb } from '../DrawLayer'
 import { hexToRgb, rgbToHex } from '../text-edit-preview'
-import { platformShortcuts } from '@jianjioffice/i18n'
+import { platformShortcuts } from '@jianjingoffice/i18n'
 import type { PdfRibbonHost } from './host'
 
 /** The groups more than one tab shows (Highlight..., page / zoom, Search, Edit / Insert Text, View ▸ navigation). */

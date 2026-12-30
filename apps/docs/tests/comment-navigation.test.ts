@@ -5,7 +5,7 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Editor } from '@tiptap/core'
-import type { CommentInfo } from '@jianjioffice/docx-engine'
+import type { CommentInfo } from '@jianjingoffice/docx-engine'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import {
   commentAnchors,

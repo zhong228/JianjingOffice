@@ -1,14 +1,14 @@
-import { normalizeLang } from '@jianjioffice/i18n'
-import { applyAiPanelPrefs, installDialogDrag, installScreenTips } from '@jianjioffice/ui'
+import { normalizeLang } from '@jianjingoffice/i18n'
+import { applyAiPanelPrefs, installDialogDrag, installScreenTips } from '@jianjingoffice/ui'
 import { createRoot } from 'react-dom/client'
 import type { DocTheme, Theme, WhiteboardApi } from '../shared/api'
 import { App } from './App'
 import { LocaleProvider, applyDocumentLang, translateFor } from './i18n/locale'
-import '@jianjioffice/ui/screentip.css'
-import '@jianjioffice/ui/dropdown.css'
-import '@jianjioffice/ui/dialog-base.css'
+import '@jianjingoffice/ui/screentip.css'
+import '@jianjingoffice/ui/dropdown.css'
+import '@jianjingoffice/ui/dialog-base.css'
 import './styles.css'
-import '@jianjioffice/ui/dialog.css'
+import '@jianjingoffice/ui/dialog.css'
 
 installScreenTips()
 installDialogDrag()

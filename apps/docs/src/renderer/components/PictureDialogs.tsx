@@ -10,7 +10,7 @@
  * (png keeps transparency, jpeg stays jpeg). Reuses the .modal-backdrop/.modal styles.
  */
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { SUBJECT_TOLERANCE, cutoutGuardOf, rangeAt, type CutoutGuard } from '@jianjioffice/ui'
+import { SUBJECT_TOLERANCE, cutoutGuardOf, rangeAt, type CutoutGuard } from '@jianjingoffice/ui'
 import { removeBackground, sampleBackgroundColors, type PixelImage, type RGB } from '../cutout'
 import { cropWindowBox, type CropWindow } from '../editor/auto-crop'
 import { useI18n, type StringKey } from '../i18n/locale'

@@ -1,5 +1,5 @@
 /**
- * JianjiOffice Slides main process — pptx parsing/render-tree building/edit application/saving all live
+ * JianjingOffice Slides main process — pptx parsing/render-tree building/edit application/saving all live
  * here (Node side). The renderer only gets plain-data RenderSlide; edit intents are sent back
  * here to apply. Structure mirrors apps/docs: exports embeddable configure/register/start for
  * future shell reuse.
@@ -33,11 +33,14 @@ import { registerVideoExportIpc } from './video-export'
 import { isSlidesScreenRecordingSource } from './display-media-gate'
 import { exportSlidesPdf } from './pdf-export'
 import { printSlidesHtml } from './print-window'
-import { loadPrintHtml } from '@jianjioffice/electron-utils/print-window'
-import { printOutcome, printJobOptions } from '@jianjioffice/electron-utils/print-job'
-import { printPdfViaCups, printToPdfOptionsFor } from '@jianjioffice/electron-utils/print-cups'
-import { queryPrinterOptions, DRIVER_OPTION_NAMES } from '@jianjioffice/electron-utils/printer-options'
-import { setGskProxyUrl } from '@jianjioffice/ai-search'
+import { loadPrintHtml } from '@jianjingoffice/electron-utils/print-window'
+import { printOutcome, printJobOptions } from '@jianjingoffice/electron-utils/print-job'
+import { printPdfViaCups, printToPdfOptionsFor } from '@jianjingoffice/electron-utils/print-cups'
+import {
+  queryPrinterOptions,
+  DRIVER_OPTION_NAMES,
+} from '@jianjingoffice/electron-utils/printer-options'
+import { setGskProxyUrl } from '@jianjingoffice/ai-search'
 import {
   appMenuLabels,
   appMenuTemplate,
@@ -67,8 +70,8 @@ import {
   sharedPathGrants,
   captureScreenSource,
   listScreenSources,
-} from '@jianjioffice/electron-utils'
-import { createMainProcessProxyDispatcher } from '@jianjioffice/electron-utils/main-proxy'
+} from '@jianjingoffice/electron-utils'
+import { createMainProcessProxyDispatcher } from '@jianjingoffice/electron-utils/main-proxy'
 import {
   equationLatex,
   readDeckProperties,
@@ -79,13 +82,17 @@ import {
   type TxnRequest,
   type TxnResult,
   mapScriptOps,
-} from '@jianjioffice/pptx-ops'
-import { docxToText } from '@jianjioffice/file-parse'
+} from '@jianjingoffice/pptx-ops'
+import { docxToText } from '@jianjingoffice/file-parse'
 import { insertOutlineSlides } from './outline-slides'
-import { elementDurableId, matchesElementRef } from '@jianjioffice/pptx-engine/identity'
-import { animSchemeColors, parProgram, presetProgram } from '@jianjioffice/pptx-engine/anim-behaviors'
+import { elementDurableId, matchesElementRef } from '@jianjingoffice/pptx-engine/identity'
+import {
+  animSchemeColors,
+  parProgram,
+  presetProgram,
+} from '@jianjingoffice/pptx-engine/anim-behaviors'
 import { animBuildOf, animTextStyles, animTextVariants } from './anim-text'
-import type { SlideAnimation } from '@jianjioffice/pptx-engine'
+import type { SlideAnimation } from '@jianjingoffice/pptx-engine'
 import { animRefs, diagramPartOf } from './anim-targets'
 import {
   buildPagePptx,
@@ -101,7 +108,7 @@ import {
   parsePageSpecObject,
   reviewBuiltPage,
   validSlideSize,
-} from '@jianjioffice/pipelines/slides'
+} from '@jianjingoffice/pipelines/slides'
 import { convertOdpToPptx } from '../../../../packages/odf2ooxml/src'
 import { convertPptToPptx, LegacyPptError } from '../../../../packages/ppt2pptx/src'
 import {
@@ -125,8 +132,8 @@ import {
   isElementClipboardToken,
   writeElementClipboardImage,
 } from './element-clipboard'
-import { getUiLang, normalizeLang, setUiLang } from '@jianjioffice/i18n'
-import { ProjectStore } from '@jianjioffice/project-store'
+import { getUiLang, normalizeLang, setUiLang } from '@jianjingoffice/i18n'
+import { ProjectStore } from '@jianjingoffice/project-store'
 import {
   connectorGlue,
   followConnectors,
@@ -250,7 +257,7 @@ import {
   type Slide,
   type SlideSize,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   buildRenderSlide,
   layoutText,
@@ -260,10 +267,10 @@ import {
   formatDateField,
   type RenderSlide,
   type RenderTextLayout,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 // From its own electron-utils subpath rather than the package barrel: the
 // barrel drags Electron-only modules into headless bundles.
-import { atomicWriteFile, atomicWriteVia } from '@jianjioffice/electron-utils/atomic-write'
+import { atomicWriteFile, atomicWriteVia } from '@jianjingoffice/electron-utils/atomic-write'
 import {
   DEFAULT_PICTURE_DPI,
   pictureFrame,
@@ -842,7 +849,7 @@ const AUTOSAVE_BACKOFF_TICKS = 10
 let autosaveRunning = false
 
 /**
- * Recovery drafts for never-saved decks (wcId → visible path in <Documents>/JianjiOffice):
+ * Recovery drafts for never-saved decks (wcId → visible path in <Documents>/JianjingOffice):
  * the sha1-keyed recovery copy needs session.path, so before the first save a freeze or
  * crash used to lose everything. Removed on save, explicit discard, or clean close.
  */
@@ -1216,7 +1223,7 @@ async function openAndBuild(
   }
 }
 
-/** Directory where AI-generated drafts are saved: the configurable default save folder (falls back to <Documents>/JianjiOffice) */
+/** Directory where AI-generated drafts are saved: the configurable default save folder (falls back to <Documents>/JianjingOffice) */
 function getDraftsDir(): string {
   return configuredDefaultSaveDir(app)
 }
@@ -1259,7 +1266,7 @@ function pickDraftPath(draftsDir: string, deckName?: string): string {
 }
 
 /**
- * Auto-save the draft to <Documents>/JianjiOffice/<name>.pptx after AI generation completes.
+ * Auto-save the draft to <Documents>/JianjingOffice/<name>.pptx after AI generation completes.
  * Append mode reuses the session's existing draft path (overwrite); replace mode generates a
  * new filename. On successful write, update session.path, pushRecent, slidesOpenedHook.
  * On write failure, degrade silently (console.warn) without blocking the in-memory session.
@@ -1825,7 +1832,7 @@ export function registerSlidesIpc(): void {
   // Screen recording: source dispatch for the renderer's navigator.mediaDevices.getDisplayMedia.
   // macOS prefers the system picker (with its permission flow), falling back to the first screen.
   void app.whenReady().then(() => {
-    electronSession.defaultSession.protocol.handle('jianjioffice-slide-media', (request) => {
+    electronSession.defaultSession.protocol.handle('jianjingoffice-slide-media', (request) => {
       const media = readSlideMedia(request.url)
       if (!media) return new Response(null, { status: 404 })
       return new Response(media.body as BodyInit, {
@@ -1955,7 +1962,8 @@ export function registerSlidesIpc(): void {
     // renderer-facing open channel: a deck this view's user put in front of
     // the app (dropped — the preload bridge records it) or opened before.
     // The channel has no renderer callers today; the check keeps it honest.
-    if (process.env.JIANJIOFFICE_E2E !== '1' && !sharedPathGrants().has(e.sender.id, path)) return null
+    if (process.env.JIANJINGOFFICE_E2E !== '1' && !sharedPathGrants().has(e.sender.id, path))
+      return null
     const prepared = await preparePresentationForOpen(path)
     if (!prepared) return null
     if (await rejectLegacyPpt(prepared)) return null
@@ -2471,7 +2479,7 @@ export function registerSlidesIpc(): void {
         console.log(
           `[local-slide] page generated: bytes=${bytes.length} imageFails=${imageFailures.length} ms=${Date.now() - started}`,
         )
-        const dir = join(app.getPath('temp'), 'jianjioffice-local-pages')
+        const dir = join(app.getPath('temp'), 'jianjingoffice-local-pages')
         mkdirSync(dir, { recursive: true })
         const path = join(dir, `${randomUUID()}.pptx`)
         await writeFile(path, bytes)
@@ -2880,7 +2888,7 @@ export function registerSlidesIpc(): void {
     },
   )
 
-  // Shim over the canonical op (see @jianjioffice/pptx-ops): the op owns validation/mutation/journal;
+  // Shim over the canonical op (see @jianjingoffice/pptx-ops): the op owns validation/mutation/journal;
   // the shim keeps session lookup, undo bookkeeping, and RenderSlide rebuilding.
   ipcMain.handle('slides:delete-element', (e, op: DeleteElementOp) => {
     const session = sessions.get(e.sender.id)
@@ -3362,7 +3370,7 @@ export function registerSlidesIpc(): void {
     const pngs = op.pngs?.length === bundles.length ? op.pngs : undefined
     slideClipboard = { bundles, ...(pngs ? { pngs } : {}) }
     // Marker so plain ⌘V knows the latest copy was a slide (element copies / external copies overwrite it)
-    clipboard.writeBuffer('io.jianjioffice.slides.slide', Buffer.from('1'))
+    clipboard.writeBuffer('io.jianjingoffice.slides.slide', Buffer.from('1'))
     return true
   })
 
@@ -5305,7 +5313,7 @@ export function registerSlidesIpc(): void {
     }
   }
 
-  const ownSlideCopy = () => !!slideClipboard && clipboardMarker('io.jianjioffice.slides.slide')
+  const ownSlideCopy = () => !!slideClipboard && clipboardMarker('io.jianjingoffice.slides.slide')
   const ownElementCopy = () =>
     !!elementClipboard && elementClipboardMarkerMatches(elementClipboard.token)
 
@@ -6479,7 +6487,7 @@ export function registerSlidesIpc(): void {
       detail: labels.warn,
     })
     if (r.response !== 0) return true
-    const dir = join(app.getPath('temp'), 'jianjioffice-embedded-objects', randomUUID())
+    const dir = join(app.getPath('temp'), 'jianjingoffice-embedded-objects', randomUUID())
     await mkdir(dir, { recursive: true })
     const file = join(dir, name)
     await writeFile(file, packed.data)
@@ -6503,7 +6511,7 @@ export function registerSlidesIpc(): void {
             if (!session.readOnly) followObjectCopy(e.sender, file, slide.path, ref, data, 'bin')
           })
         }
-        const dir = join(app.getPath('temp'), 'jianjioffice-embedded-objects', randomUUID())
+        const dir = join(app.getPath('temp'), 'jianjingoffice-embedded-objects', randomUUID())
         await mkdir(dir, { recursive: true })
         const file = join(dir, `${OLE_PACKAGE_KINDS[pkg.ext].name}.${pkg.ext}`)
         await writeFile(file, pkg.bytes)
@@ -7548,7 +7556,7 @@ export function registerSlidesIpc(): void {
 
   ipcMain.handle('slides:show-character-viewer', () => {
     // a system panel cannot be driven by the e2e suite: it keeps the in-app dialog
-    if (process.env.JIANJIOFFICE_E2E === '1') return false
+    if (process.env.JIANJINGOFFICE_E2E === '1') return false
     if (process.platform !== 'darwin' || !app.isEmojiPanelSupported()) return false
     app.showEmojiPanel()
     return true
@@ -7769,7 +7777,7 @@ export function registerSlidesIpc(): void {
   })
 
   // The driver option groups one queue advertises, for the print dialog's
-  // dropdowns (same surface the PDF dialog exposes; jianjioffice#2347's chain).
+  // dropdowns (same surface the PDF dialog exposes; jianjingoffice#2347's chain).
   ipcMain.handle('slides:printer-options', async (_e, queue: unknown) => {
     if (typeof queue !== 'string' || !/^[A-Za-z0-9_.+-]{1,128}$/.test(queue)) return []
     const groups = await queryPrinterOptions(queue)
@@ -7831,11 +7839,11 @@ export function registerSlidesIpc(): void {
         const win = buildWindow(false)
         let tempDir: string | null = null
         try {
-          tempDir = (await loadPrintHtml(win, html, 'slides.html', 'jianjioffice-slides-print-'))
+          tempDir = (await loadPrintHtml(win, html, 'slides.html', 'jianjingoffice-slides-print-'))
             .tempDir
           if (process.platform === 'darwin') {
             // Chromium's silent print can drop a job outright on macOS — no
-            // queue entry, no callback error (jianjioffice#2347). Bake the sheets
+            // queue entry, no callback error (jianjingoffice#2347). Bake the sheets
             // at the layout's own paper and spool through lp instead.
             const printed = await win.webContents.printToPDF(
               printToPdfOptionsFor({
@@ -8104,7 +8112,7 @@ export function createSlidesWindow(openPath?: string | null): BrowserWindow {
   const win = new BrowserWindow({
     width: 1280,
     height: 840,
-    title: 'JianjiOffice Slides',
+    title: 'JianjingOffice Slides',
     ...(process.platform === 'darwin'
       ? { titleBarStyle: 'hiddenInset' as const }
       : {
@@ -8386,7 +8394,7 @@ async function applyMainProcessProxy(): Promise<void> {
     try {
       const { setGlobalDispatcher } = await import('undici')
       // loopback stays direct: a Custom provider on 127.0.0.1 must not ride
-      // the proxy as an absolute-form request (jianjioffice#2084)
+      // the proxy as an absolute-form request (jianjingoffice#2084)
       setGlobalDispatcher(await createMainProcessProxyDispatcher(proxyUrl))
       // strip user:pass credentials before logging
       console.log('[proxy] main-process fetch via', proxyUrl.replace(/\/\/[^@/]*@/, '//***@'))
@@ -8409,8 +8417,10 @@ async function applyMainProcessProxy(): Promise<void> {
   try {
     await app.whenReady()
     // PAC/rule proxies answer per-host: probe the host the login flow, the
-    // JianjiOffice LLM proxy and the gsk CLI actually target
-    const resolved = await electronSession.defaultSession.resolveProxy('https://jianjioffice.invalid/')
+    // JianjingOffice LLM proxy and the gsk CLI actually target
+    const resolved = await electronSession.defaultSession.resolveProxy(
+      'https://jianjingoffice.invalid/',
+    )
     // resolveProxy returns strings like "PROXY 127.0.0.1:1087" or "DIRECT"
     const m = /PROXY\s+([^;]+)/i.exec(resolved || '')
     if (m) {
@@ -8433,11 +8443,11 @@ export function startSlidesStandalone(): void {
     app.commandLine.appendSwitch('remote-debugging-port', process.env.SLIDES_CDP_PORT)
     app.commandLine.appendSwitch('remote-allow-origins', '*')
   }
-  // JIANJIOFFICE_USER_DATA: test drivers point this at a scratch dir so automated
+  // JIANJINGOFFICE_USER_DATA: test drivers point this at a scratch dir so automated
   // instances get their own userData AND single-instance lock (the lock is scoped
   // to userData), allowing parallel instances alongside a normal dev run.
-  if (!app.isPackaged && process.env.JIANJIOFFICE_USER_DATA) {
-    app.setPath('userData', process.env.JIANJIOFFICE_USER_DATA)
+  if (!app.isPackaged && process.env.JIANJINGOFFICE_USER_DATA) {
+    app.setPath('userData', process.env.JIANJINGOFFICE_USER_DATA)
   }
   // The main process's Node fetch (undici) does not use the system proxy by default, so access
   // from mainland China to overseas LLM APIs like api.anthropic.com hits ETIMEDOUT on direct
@@ -8470,7 +8480,7 @@ export function startSlidesStandalone(): void {
 
   app.whenReady().then(async () => {
     installRendererProtocol({ slides: join(__dirname, '../renderer') })
-    setUiLang(normalizeLang(process.env.JIANJIOFFICE_LANG ?? app.getLocale()))
+    setUiLang(normalizeLang(process.env.JIANJINGOFFICE_LANG ?? app.getLocale()))
     registerSlidesIpc()
     registerAiIpc()
     registerProjectIpc()

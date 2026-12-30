@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import JSZip from 'jszip'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 // Too many formulas to keep live, few enough cells to load in full unasked:
 // the sidecar recalculates the column and its values go over the loaded cells.
@@ -102,7 +102,7 @@ interface Debug {
 const cellValue = (page: Page, row: number, column: number): Promise<string | null> =>
   page.evaluate(
     ([r, c]) => {
-      const debug = (window as unknown as { __jianjiofficeDebug: Debug }).__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug: Debug }).__jianjingofficeDebug
       const data = debug.univerAPI
         .getActiveWorkbook()
         .getActiveSheet()
@@ -113,10 +113,10 @@ const cellValue = (page: Page, row: number, column: number): Promise<string | nu
     [row, column],
   )
 
-test.describe('sheets: a large sheet with a formula column loads in full (jianjioffice#2926)', () => {
+test.describe('sheets: a large sheet with a formula column loads in full (jianjingoffice#2926)', () => {
   test('the load ends, the window keeps answering, and the filter opens on all rows', async () => {
     test.setTimeout(240_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-formula-load-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-formula-load-'))
     const fixture = join(scratch, 'formula-column.xlsx')
     await writeFixture(fixture)
     const launched = await launchShell({
@@ -127,7 +127,7 @@ test.describe('sheets: a large sheet with a formula column loads in full (jianji
     try {
       const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
       await sheets.waitForFunction(
-        () => Boolean((window as unknown as Record<string, unknown>).__jianjiofficeDebug),
+        () => Boolean((window as unknown as Record<string, unknown>).__jianjingofficeDebug),
         null,
         { timeout: 60_000 },
       )
@@ -169,7 +169,8 @@ test.describe('sheets: a large sheet with a formula column loads in full (jianji
         const offer = sheets.getByRole('button', { name: 'Load all', exact: true })
         if (await offer.isVisible()) await offer.click()
         await sheets.evaluate(async () => {
-          const debug = (window as unknown as { __jianjiofficeDebug: Debug }).__jianjiofficeDebug
+          const debug = (window as unknown as { __jianjingofficeDebug: Debug })
+            .__jianjingofficeDebug
           const workbook = debug.univerAPI.getActiveWorkbook()
           await debug.univerAPI.executeCommand('sheet.operation.open-filter-panel', {
             unitId: workbook.getId(),

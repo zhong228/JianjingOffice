@@ -14,7 +14,7 @@ import type {
   StyleDisplay,
   StyleInfo,
   TableStyleDisplay,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   DARK_PAPER_HEX,
   darkPageBorderCss,

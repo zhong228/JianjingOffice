@@ -33,7 +33,7 @@ export interface PhasedContentHost {
 }
 
 /** dispatched on document once a streamed tail has fully landed */
-export const PHASED_CONTENT_SETTLED_EVENT = 'jianjioffice:phased-content-settled'
+export const PHASED_CONTENT_SETTLED_EVENT = 'jianjingoffice:phased-content-settled'
 
 /**
  * Dispatched on document while the tail streams, when what has landed so far
@@ -41,7 +41,7 @@ export const PHASED_CONTENT_SETTLED_EVENT = 'jianjioffice:phased-content-settled
  * the whole document in one task once the last chunk landed: ten seconds with
  * nothing answering on a 530-page document of tables.
  */
-export const PHASED_CONTENT_LANDED_EVENT = 'jianjioffice:phased-content-landed'
+export const PHASED_CONTENT_LANDED_EVENT = 'jianjingoffice:phased-content-landed'
 
 /** a pass over what has landed costs a walk of the whole document on top of
  *  the new paragraphs: kept to a fraction of the streaming time */

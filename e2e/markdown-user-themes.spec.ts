@@ -1,5 +1,5 @@
 /**
- * User Markdown themes (zhong228/Jianjioffice#3170): CSS files in
+ * User Markdown themes (zhong228/JianjingOffice#3170): CSS files in
  * <userData>/markdown-themes/ are listed in the theme menu, apply when picked,
  * update when the file is saved, survive a reload, and fall back to the
  * default paper when the file is removed.
@@ -44,8 +44,8 @@ const looks = (page: Page) =>
 
 test('a CSS file in the themes folder is a theme: listed, applied, live, persisted', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-md-themes-'))
-  const userDataDir = await mkdtemp(join(tmpdir(), 'jianjioffice-md-themes-user-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-md-themes-'))
+  const userDataDir = await mkdtemp(join(tmpdir(), 'jianjingoffice-md-themes-user-'))
   const themesDir = join(userDataDir, 'markdown-themes')
   await mkdir(themesDir)
   const themeFile = join(themesDir, 'brief.css')
@@ -131,8 +131,8 @@ test('a theme cannot reach the app chrome, escape its scope or make requests', a
   const remote = (path: string) =>
     `md-remote:///${encodeURIComponent(`http://127.0.0.1:${port}/${path}`)}`
 
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-md-themes-'))
-  const userDataDir = await mkdtemp(join(tmpdir(), 'jianjioffice-md-themes-user-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-md-themes-'))
+  const userDataDir = await mkdtemp(join(tmpdir(), 'jianjingoffice-md-themes-user-'))
   const themesDir = join(userDataDir, 'markdown-themes')
   await mkdir(themesDir)
   await writeFile(

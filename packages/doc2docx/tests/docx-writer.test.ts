@@ -1,7 +1,7 @@
 import JSZip from 'jszip'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { parseDocx, saveDocx } from '@jianjioffice/docx-engine'
-import type { Block } from '@jianjioffice/docx-engine'
+import { parseDocx, saveDocx } from '@jianjingoffice/docx-engine'
+import type { Block } from '@jianjingoffice/docx-engine'
 import {
   LegacyDocError,
   convertLegacyDocToDocx,

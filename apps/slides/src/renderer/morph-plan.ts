@@ -14,7 +14,7 @@ import type {
   RenderNode,
   RenderSlide,
   ShapeRenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import type { ShapeKey } from '../shared/ipc'
 
 export interface MorphPlan {

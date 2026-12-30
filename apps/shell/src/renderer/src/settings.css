@@ -407,7 +407,7 @@
   background: var(--surface);
 }
 
-/* lists and number fields are .gs-controls (@jianjioffice/ui/dialog.css); here only their place in a row */
+/* lists and number fields are .gs-controls (@jianjingoffice/ui/dialog.css); here only their place in a row */
 .set-dd {
   flex-shrink: 0;
 }

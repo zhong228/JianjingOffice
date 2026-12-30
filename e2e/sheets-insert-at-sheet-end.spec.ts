@@ -70,20 +70,20 @@ interface Facade {
 }
 
 test('sheets: rows inserted above ranges for a whole column leave a workbook that Excel can open', async () => {
-  const path = join(await mkdtemp(join(tmpdir(), 'jianjioffice-sheet-end-e2e-')), 'columns.xlsx')
+  const path = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-sheet-end-e2e-')), 'columns.xlsx')
   await writeFile(path, await workbook())
   const launched = await launchShell({
     onboardingSeen: true,
     videoDir: 'sheets-insert-at-sheet-end',
     openFile: path,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
   })
   try {
     const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
     const onSheet = (insert: boolean): Promise<unknown> =>
       sheets.evaluate((insertRows) => {
-        const debug = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+          .__jianjingofficeDebug
         const sheet = debug?.univerAPI.getActiveWorkbook()?.getActiveSheet()
         if (insertRows) {
           sheet?.insertRows(1, 1)

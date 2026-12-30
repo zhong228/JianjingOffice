@@ -5,44 +5,44 @@ import { join } from 'node:path'
 import {
   classifyMintResponse,
   FRESH_AUTH_REQUIRED,
-  invalidateJianjiOfficeKey,
+  invalidateJianjingOfficeKey,
   recoverFromRejectedGskKey,
-  setJianjiOfficeLoginOpener,
-  setJianjiOfficeLoginSuccessListener,
-  jianjiofficeApiKey,
-  jianjiofficeAuthPath,
-  jianjiofficeLoginInFlight,
-  jianjiofficeLogout,
-  jianjiofficeProxyFallbackPreferred,
-  loadJianjiOfficeAuth,
-  resetJianjiOfficeAuthCache,
-  startJianjiOfficeLogin,
+  setJianjingOfficeLoginOpener,
+  setJianjingOfficeLoginSuccessListener,
+  jianjingofficeApiKey,
+  jianjingofficeAuthPath,
+  jianjingofficeLoginInFlight,
+  jianjingofficeLogout,
+  jianjingofficeProxyFallbackPreferred,
+  loadJianjingOfficeAuth,
+  resetJianjingOfficeAuthCache,
+  startJianjingOfficeLogin,
   type GskLoginProgress,
-} from '../src/jianjioffice-auth'
+} from '../src/jianjingoffice-auth'
 import { gskApiKey, setGskProxyUrl, watchGskApiKey } from '../src/gsk'
 
 const CODE = 'a'.repeat(64)
-const AUTH_URL = `https://jianjioffice.invalid/api/office_addin_auth/verify?code=${CODE}`
+const AUTH_URL = `https://jianjingoffice.invalid/api/office_addin_auth/verify?code=${CODE}`
 
 let dir: string
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'jianjioffice-auth-'))
-  process.env.JIANJIOFFICE_AUTH_DIR = dir
+  dir = mkdtempSync(join(tmpdir(), 'jianjingoffice-auth-'))
+  process.env.JIANJINGOFFICE_AUTH_DIR = dir
   delete process.env.GSK_API_KEY
   // Legacy-shape cases opt out explicitly; admission is the shipped default.
-  process.env.JIANJIOFFICE_NATIVE_WAF = '0'
-  resetJianjiOfficeAuthCache()
+  process.env.JIANJINGOFFICE_NATIVE_WAF = '0'
+  resetJianjingOfficeAuthCache()
 })
 
 afterEach(() => {
   vi.unstubAllGlobals()
   rmSync(dir, { recursive: true, force: true })
-  delete process.env.JIANJIOFFICE_AUTH_DIR
+  delete process.env.JIANJINGOFFICE_AUTH_DIR
   delete process.env.GSK_API_KEY
-  delete process.env.JIANJIOFFICE_NATIVE_WAF
+  delete process.env.JIANJINGOFFICE_NATIVE_WAF
   setGskProxyUrl('')
-  resetJianjiOfficeAuthCache()
+  resetJianjingOfficeAuthCache()
 })
 
 function jsonResponse(json: unknown, opts: { status?: number; setCookie?: string } = {}): Response {
@@ -101,7 +101,7 @@ function stubFlow(
       return jsonResponse(
         opts.createResponse ?? {
           status: 0,
-          data: { key_id: 'kid-1', key_name: 'jianjioffice', token: 'gsk-jianjioffice-key' },
+          data: { key_id: 'kid-1', key_name: 'jianjingoffice', token: 'gsk-jianjingoffice-key' },
         },
       )
     }
@@ -114,17 +114,17 @@ function stubFlow(
 
 async function loginAndCollect(): Promise<GskLoginProgress[]> {
   const events: GskLoginProgress[] = []
-  startJianjiOfficeLogin((progress) => events.push(progress))
+  startJianjingOfficeLogin((progress) => events.push(progress))
   await vi.waitFor(() => {
     expect(['success', 'error']).toContain(events.at(-1)?.phase)
   })
   return events
 }
 
-describe('startJianjiOfficeLogin', () => {
+describe('startJianjingOfficeLogin', () => {
   it('fires the login-success listener after a browser-approved login, not on failure', async () => {
     const landed = vi.fn()
-    setJianjiOfficeLoginSuccessListener(landed)
+    setJianjingOfficeLoginSuccessListener(landed)
     try {
       stubFlow({ pendingPolls: 1 })
       const events = await loginAndCollect()
@@ -132,30 +132,30 @@ describe('startJianjiOfficeLogin', () => {
       expect(landed).toHaveBeenCalledTimes(1)
 
       // a failing mint emits 'error' and must not fire the listener again
-      resetJianjiOfficeAuthCache()
+      resetJianjingOfficeAuthCache()
       stubFlow({ createResponse: { status: 1, message: 'nope' } })
       const failed = await loginAndCollect()
       expect(failed.at(-1)?.phase).toBe('error')
       expect(landed).toHaveBeenCalledTimes(1)
     } finally {
-      setJianjiOfficeLoginSuccessListener(null)
+      setJianjingOfficeLoginSuccessListener(null)
     }
   })
 
   it('by default signs the cookie mint only and preserves Bearer session exchange', async () => {
-    delete process.env.JIANJIOFFICE_NATIVE_WAF
+    delete process.env.JIANJINGOFFICE_NATIVE_WAF
     const token = `${Math.floor(Date.now() / 1000)}-${'a'.repeat(43)}`
     const fetchMock = stubFlow({ nativePass: token, pendingPolls: 0 })
     const events = await loginAndCollect()
     expect(events.at(-1)?.phase).toBe('success')
     const calls = fetchMock.mock.calls
     const mint = calls.find(([u]) => String(u).includes('/api_tokens/create'))!
-    expect(new Headers(mint[1]?.headers).get('X-JianjiOffice-Native-Pass')).toBe(token)
+    expect(new Headers(mint[1]?.headers).get('X-JianjingOffice-Native-Pass')).toBe(token)
     expect(new Headers(mint[1]?.headers).get('Cookie')).toBe('session_id=sess-abc')
     expect(mint[1]?.redirect).toBe('manual')
     const session = calls.find(([u]) => String(u).includes('/office_addin_auth/session'))!
     expect(new Headers(session[1]?.headers).get('Authorization')).toBe('Bearer bearer-token')
-    expect(new Headers(session[1]?.headers).has('X-JianjiOffice-Native-Pass')).toBe(false)
+    expect(new Headers(session[1]?.headers).has('X-JianjingOffice-Native-Pass')).toBe(false)
     expect(calls.filter(([u]) => String(u).endsWith('/api/native-waf/pass'))).toHaveLength(1)
   })
   it('runs device_code → poll → session → key create and stores the key', async () => {
@@ -165,27 +165,27 @@ describe('startJianjiOfficeLogin', () => {
     expect(events[0]).toEqual({ phase: 'url', url: AUTH_URL, expiresInSec: 600 })
     expect(events.at(-1)).toEqual({ phase: 'success' })
 
-    const saved = JSON.parse(readFileSync(jianjiofficeAuthPath(), 'utf-8'))
+    const saved = JSON.parse(readFileSync(jianjingofficeAuthPath(), 'utf-8'))
     expect(saved).toEqual({
-      api_key: 'gsk-jianjioffice-key',
+      api_key: 'gsk-jianjingoffice-key',
       key_id: 'kid-1',
       access_token: 'bearer-token',
     })
-    expect(statSync(jianjiofficeAuthPath()).mode & 0o777).toBe(0o600)
-    expect(jianjiofficeApiKey()).toBe('gsk-jianjioffice-key')
-    expect(jianjiofficeLoginInFlight()).toBe(false)
+    expect(statSync(jianjingofficeAuthPath()).mode & 0o777).toBe(0o600)
+    expect(jianjingofficeApiKey()).toBe('gsk-jianjingoffice-key')
+    expect(jianjingofficeLoginInFlight()).toBe(false)
 
     // the key create call must ride on the session cookie
     const createCall = fetchMock.mock.calls.find(([u]) => String(u).includes('/api_tokens/create'))!
     const init = createCall[1]!
     expect((init.headers as Record<string, string>).Cookie).toBe('session_id=sess-abc')
-    expect(JSON.parse(String(init.body))).toEqual({ key_name: 'jianjioffice' })
+    expect(JSON.parse(String(init.body))).toEqual({ key_name: 'jianjingoffice' })
   })
 
   it('feeds gskApiKey(), losing only to an explicit GSK_API_KEY env override', async () => {
     stubFlow()
     await loginAndCollect()
-    expect(gskApiKey()).toBe('gsk-jianjioffice-key')
+    expect(gskApiKey()).toBe('gsk-jianjingoffice-key')
     process.env.GSK_API_KEY = 'gsk-env-override'
     expect(gskApiKey()).toBe('gsk-env-override')
   })
@@ -195,7 +195,7 @@ describe('startJianjiOfficeLogin', () => {
     vi.stubGlobal('fetch', fetchMock)
     const events = await loginAndCollect()
     expect(events).toEqual([{ phase: 'error', error: 'network' }])
-    expect(loadJianjiOfficeAuth()).toBeNull()
+    expect(loadJianjingOfficeAuth()).toBeNull()
     // no proxy registered → nothing better to retry through
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
@@ -216,8 +216,8 @@ describe('startJianjiOfficeLogin', () => {
     const events = await loginAndCollect()
     expect(deviceCodeCalls).toBe(2)
     expect(events.at(-1)).toEqual({ phase: 'success' })
-    expect(jianjiofficeApiKey()).toBe('gsk-jianjioffice-key')
-    expect(jianjiofficeProxyFallbackPreferred()).toBe(true)
+    expect(jianjingofficeApiKey()).toBe('gsk-jianjingoffice-key')
+    expect(jianjingofficeProxyFallbackPreferred()).toBe(true)
   })
 
   it('treats a gateway status (502) as channel failure: fails over without adopting the channel', async () => {
@@ -228,7 +228,7 @@ describe('startJianjiOfficeLogin', () => {
     expect(events).toEqual([{ phase: 'error', error: 'network' }])
     // both channels tried, neither adopted
     expect(fetchMock).toHaveBeenCalledTimes(2)
-    expect(jianjiofficeProxyFallbackPreferred()).toBe(false)
+    expect(jianjingofficeProxyFallbackPreferred()).toBe(false)
   })
 
   it('counts an endpoint 4xx (authorization_pending) as channel success', async () => {
@@ -253,7 +253,7 @@ describe('startJianjiOfficeLogin', () => {
     expect(events.at(-1)).toEqual({ phase: 'success' })
     // the 400 poll neither failed over to a second attempt nor dropped the preference
     expect(tokenCalls).toBe(2)
-    expect(jianjiofficeProxyFallbackPreferred()).toBe(true)
+    expect(jianjingofficeProxyFallbackPreferred()).toBe(true)
   })
 
   it('reports an expired device code as error "expired"', async () => {
@@ -280,7 +280,7 @@ describe('startJianjiOfficeLogin', () => {
     stubFlow({ createResponse: { status: -1, message: 'Invalid API key name.' } })
     const events = await loginAndCollect()
     expect(events.at(-1)).toEqual({ phase: 'error', error: 'Invalid API key name.' })
-    expect(loadJianjiOfficeAuth()).toBeNull()
+    expect(loadJianjingOfficeAuth()).toBeNull()
   })
 
   // The device-code endpoint chooses the poll interval and the expiry, so one odd
@@ -291,7 +291,7 @@ describe('startJianjiOfficeLogin', () => {
     try {
       stubFlow({ pendingPolls: 0, deviceCode: { ...deviceCodeOk, poll_interval: 2_000_000 } })
       const events: GskLoginProgress[] = []
-      startJianjiOfficeLogin((progress) => events.push(progress))
+      startJianjingOfficeLogin((progress) => events.push(progress))
       // 10s is the clamped ceiling; the ~23 days the server asked for never elapse
       await vi.advanceTimersByTimeAsync(0) // let the device_code reply land and arm the sleep
       await vi.advanceTimersByTimeAsync(10_000)
@@ -312,7 +312,7 @@ describe('startJianjiOfficeLogin', () => {
         deviceCode: { ...deviceCodeOk, expires_in: 1e9, poll_interval: 2_000_000 },
       })
       const events: GskLoginProgress[] = []
-      startJianjiOfficeLogin((progress) => events.push(progress))
+      startJianjingOfficeLogin((progress) => events.push(progress))
       // 1h is the clamped ceiling: still waiting one second before it
       await vi.advanceTimersByTimeAsync(3_599_000)
       expect(events.some((e) => e.phase === 'error')).toBe(false)
@@ -336,7 +336,7 @@ describe('startJianjiOfficeLogin', () => {
         deviceCode: { ...deviceCodeOk, expires_in: 1800, poll_interval: 2_000 },
       })
       const events: GskLoginProgress[] = []
-      startJianjiOfficeLogin((progress) => events.push(progress))
+      startJianjingOfficeLogin((progress) => events.push(progress))
       await vi.advanceTimersByTimeAsync(0)
       expect(events.at(-1)).toEqual({ phase: 'url', url: AUTH_URL, expiresInSec: 1800 })
       // still alive well past the old 900s ceiling
@@ -352,10 +352,13 @@ describe('startJianjiOfficeLogin', () => {
     await loginAndCollect()
 
     const fetchMock = stubFlow({
-      createResponse: { status: 0, data: { key_id: 'kid-2', token: 'gsk-jianjioffice-key-2' } },
+      createResponse: { status: 0, data: { key_id: 'kid-2', token: 'gsk-jianjingoffice-key-2' } },
     })
     await loginAndCollect()
-    expect(loadJianjiOfficeAuth()).toMatchObject({ apiKey: 'gsk-jianjioffice-key-2', keyId: 'kid-2' })
+    expect(loadJianjingOfficeAuth()).toMatchObject({
+      apiKey: 'gsk-jianjingoffice-key-2',
+      keyId: 'kid-2',
+    })
     await vi.waitFor(() => {
       const revoke = fetchMock.mock.calls.find(([u]) => String(u).includes('/api_tokens/revoke'))
       expect(revoke).toBeDefined()
@@ -381,9 +384,9 @@ describe('startJianjiOfficeLogin', () => {
       }),
     )
     const first: GskLoginProgress[] = []
-    startJianjiOfficeLogin((progress) => first.push(progress))
+    startJianjingOfficeLogin((progress) => first.push(progress))
     await vi.waitFor(() => expect(first.length).toBeGreaterThan(0))
-    expect(jianjiofficeLoginInFlight()).toBe(true)
+    expect(jianjingofficeLoginInFlight()).toBe(true)
 
     stubFlow()
     const second = await loginAndCollect()
@@ -392,14 +395,14 @@ describe('startJianjiOfficeLogin', () => {
   })
 })
 
-describe('jianjiofficeLogout', () => {
+describe('jianjingofficeLogout', () => {
   it('revokes the key server-side and removes the local file', async () => {
     const fetchMock = stubFlow()
     await loginAndCollect()
 
-    await jianjiofficeLogout()
-    expect(existsSync(jianjiofficeAuthPath())).toBe(false)
-    expect(jianjiofficeApiKey()).toBe('')
+    await jianjingofficeLogout()
+    expect(existsSync(jianjingofficeAuthPath())).toBe(false)
+    expect(jianjingofficeApiKey()).toBe('')
     const revokeCall = fetchMock.mock.calls.find(([u]) => String(u).includes('/api_tokens/revoke'))!
     const init = revokeCall[1]!
     expect((init.headers as Record<string, string>).Cookie).toBe('session_id=sess-abc')
@@ -410,15 +413,15 @@ describe('jianjiofficeLogout', () => {
     stubFlow()
     await loginAndCollect()
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
-    await jianjiofficeLogout()
-    expect(existsSync(jianjiofficeAuthPath())).toBe(false)
-    expect(loadJianjiOfficeAuth()).toBeNull()
+    await jianjingofficeLogout()
+    expect(existsSync(jianjingofficeAuthPath())).toBe(false)
+    expect(loadJianjingOfficeAuth()).toBeNull()
   })
 
   it('is a no-op network-wise when not signed in', async () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
-    await jianjiofficeLogout()
+    await jianjingofficeLogout()
     expect(fetchMock).not.toHaveBeenCalled()
   })
 })
@@ -436,7 +439,7 @@ describe('watchGskApiKey', () => {
       await new Promise((r) => setTimeout(r, 100))
       write('gsk-new')
       await vi.waitFor(() => expect(seen).toEqual(['gsk-new']), { timeout: 3000 })
-      expect(jianjiofficeApiKey()).toBe('gsk-new')
+      expect(jianjingofficeApiKey()).toBe('gsk-new')
     } finally {
       stop()
     }
@@ -486,17 +489,17 @@ describe('login mint refused with fresh_browser_authentication_required', () => 
     )
     const events = await loginAndCollect()
     expect(events.at(-1)).toEqual({ phase: 'error', error: 'fresh_auth_required' })
-    expect(loadJianjiOfficeAuth()).toBeNull()
+    expect(loadJianjingOfficeAuth()).toBeNull()
   })
 })
 
 describe('recoverFromRejectedGskKey', () => {
-  afterEach(() => setJianjiOfficeLoginOpener(null))
+  afterEach(() => setJianjingOfficeLoginOpener(null))
 
   async function signIn(): Promise<void> {
     stubFlow()
     await loginAndCollect()
-    expect(jianjiofficeApiKey()).toBe('gsk-jianjioffice-key')
+    expect(jianjingofficeApiKey()).toBe('gsk-jianjingoffice-key')
   }
 
   /** fetch stub for the silent re-mint: session ok, create answers `create` */
@@ -512,21 +515,21 @@ describe('recoverFromRejectedGskKey', () => {
 
   it('drops the rejected key from memory and disk', async () => {
     await signIn()
-    expect(invalidateJianjiOfficeKey('gsk-other')).toBe(false)
-    expect(invalidateJianjiOfficeKey('gsk-jianjioffice-key')).toBe(true)
-    expect(jianjiofficeApiKey()).toBe('')
-    expect(existsSync(jianjiofficeAuthPath())).toBe(false)
+    expect(invalidateJianjingOfficeKey('gsk-other')).toBe(false)
+    expect(invalidateJianjingOfficeKey('gsk-jianjingoffice-key')).toBe(true)
+    expect(jianjingofficeApiKey()).toBe('')
+    expect(existsSync(jianjingofficeAuthPath())).toBe(false)
   })
 
   it('re-mints with the stored session when the server still allows it (gate off)', async () => {
     await signIn()
     const opener = vi.fn()
-    setJianjiOfficeLoginOpener(opener)
+    setJianjingOfficeLoginOpener(opener)
     const fetchMock = stubRemint(() =>
       jsonResponse({ status: 0, data: { key_id: 'kid-2', token: 'gsk-reminted' } }),
     )
-    await expect(recoverFromRejectedGskKey('gsk-jianjioffice-key')).resolves.toBe('reminted')
-    expect(jianjiofficeApiKey()).toBe('gsk-reminted')
+    await expect(recoverFromRejectedGskKey('gsk-jianjingoffice-key')).resolves.toBe('reminted')
+    expect(jianjingofficeApiKey()).toBe('gsk-reminted')
     expect(opener).not.toHaveBeenCalled()
     // no device code: the stored Bearer rebuilt the session
     expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/device_code'))).toBe(false)
@@ -535,24 +538,24 @@ describe('recoverFromRejectedGskKey', () => {
   it('falls back to one device-code login when the re-mint needs a fresh login', async () => {
     await signIn()
     const opener = vi.fn()
-    setJianjiOfficeLoginOpener(opener)
+    setJianjingOfficeLoginOpener(opener)
     let creates = 0
     stubRemint(() => {
       // the silent re-mint is refused; the post-login mint (fresh session) succeeds
       if (++creates === 1) return jsonResponse({ detail: FRESH_AUTH_REQUIRED }, { status: 403 })
       return jsonResponse({ status: 0, data: { key_id: 'kid-3', token: 'gsk-fresh' } })
     })
-    await expect(recoverFromRejectedGskKey('gsk-jianjioffice-key')).resolves.toBe('login_started')
-    expect(jianjiofficeApiKey()).toBe('')
+    await expect(recoverFromRejectedGskKey('gsk-jianjingoffice-key')).resolves.toBe('login_started')
+    expect(jianjingofficeApiKey()).toBe('')
     await vi.waitFor(() => expect(opener).toHaveBeenCalledWith(AUTH_URL))
-    await vi.waitFor(() => expect(jianjiofficeApiKey()).toBe('gsk-fresh'))
+    await vi.waitFor(() => expect(jianjingofficeApiKey()).toBe('gsk-fresh'))
     expect(creates).toBe(2)
   })
 
   it('launches the login at most once per failure streak', async () => {
     await signIn()
     const opener = vi.fn()
-    setJianjiOfficeLoginOpener(opener)
+    setJianjingOfficeLoginOpener(opener)
     // the device code is never approved: the user abandoned the browser
     vi.stubGlobal(
       'fetch',
@@ -569,13 +572,15 @@ describe('recoverFromRejectedGskKey', () => {
       }),
     )
     const [a, b] = await Promise.all([
-      recoverFromRejectedGskKey('gsk-jianjioffice-key'),
-      recoverFromRejectedGskKey('gsk-jianjioffice-key'),
+      recoverFromRejectedGskKey('gsk-jianjingoffice-key'),
+      recoverFromRejectedGskKey('gsk-jianjingoffice-key'),
     ])
     expect([a, b]).toEqual(['login_started', 'login_started'])
-    await vi.waitFor(() => expect(jianjiofficeLoginInFlight()).toBe(false))
+    await vi.waitFor(() => expect(jianjingofficeLoginInFlight()).toBe(false))
     // further rejected calls leave the inline sign-in button to the user
-    await expect(recoverFromRejectedGskKey('gsk-jianjioffice-key')).resolves.toBe('login_required')
+    await expect(recoverFromRejectedGskKey('gsk-jianjingoffice-key')).resolves.toBe(
+      'login_required',
+    )
     await expect(recoverFromRejectedGskKey('')).resolves.toBe('login_required')
     expect(opener).toHaveBeenCalledTimes(1)
   })
@@ -583,13 +588,13 @@ describe('recoverFromRejectedGskKey', () => {
   it('a reminted key rejected again goes straight to login instead of re-minting forever', async () => {
     await signIn()
     const opener = vi.fn()
-    setJianjiOfficeLoginOpener(opener)
+    setJianjingOfficeLoginOpener(opener)
     let creates = 0
     stubRemint(() => {
       creates++
       return jsonResponse({ status: 0, data: { key_id: `kid-${creates}`, token: 'gsk-reminted' } })
     })
-    await expect(recoverFromRejectedGskKey('gsk-jianjioffice-key')).resolves.toBe('reminted')
+    await expect(recoverFromRejectedGskKey('gsk-jianjingoffice-key')).resolves.toBe('reminted')
     await expect(recoverFromRejectedGskKey('gsk-reminted')).resolves.toBe('login_started')
     expect(creates).toBe(1)
   })
@@ -597,20 +602,22 @@ describe('recoverFromRejectedGskKey', () => {
   it('without an opener only signs out locally', async () => {
     await signIn()
     stubRemint(() => jsonResponse({ detail: FRESH_AUTH_REQUIRED }, { status: 403 }))
-    await expect(recoverFromRejectedGskKey('gsk-jianjioffice-key')).resolves.toBe('login_required')
-    expect(jianjiofficeApiKey()).toBe('')
-    expect(jianjiofficeLoginInFlight()).toBe(false)
+    await expect(recoverFromRejectedGskKey('gsk-jianjingoffice-key')).resolves.toBe(
+      'login_required',
+    )
+    expect(jianjingofficeApiKey()).toBe('')
+    expect(jianjingofficeLoginInFlight()).toBe(false)
   })
 })
 
 describe('sign-out during recovery', () => {
-  afterEach(() => setJianjiOfficeLoginOpener(null))
+  afterEach(() => setJianjingOfficeLoginOpener(null))
 
   it('a re-mint still in flight at logout neither saves a key nor opens the login', async () => {
     stubFlow()
     await loginAndCollect()
     const opener = vi.fn()
-    setJianjiOfficeLoginOpener(opener)
+    setJianjingOfficeLoginOpener(opener)
     let releaseCreate: ((r: Response) => void) | null = null
     const flow = stubFlow({ pendingPolls: 0 })
     vi.stubGlobal(
@@ -622,14 +629,14 @@ describe('sign-out during recovery', () => {
         return flow(input, init)
       }),
     )
-    const pending = recoverFromRejectedGskKey('gsk-jianjioffice-key')
+    const pending = recoverFromRejectedGskKey('gsk-jianjingoffice-key')
     // hold the re-mint at the create call, then sign out underneath it
     await vi.waitFor(() => expect(releaseCreate).not.toBeNull())
-    await jianjiofficeLogout()
+    await jianjingofficeLogout()
     releaseCreate!(jsonResponse({ status: 0, data: { key_id: 'kid-9', token: 'gsk-late' } }))
     await expect(pending).resolves.toBe('login_required')
-    expect(jianjiofficeApiKey()).toBe('')
-    expect(existsSync(jianjiofficeAuthPath())).toBe(false)
+    expect(jianjingofficeApiKey()).toBe('')
+    expect(existsSync(jianjingofficeAuthPath())).toBe(false)
     expect(opener).not.toHaveBeenCalled()
   })
 
@@ -637,7 +644,7 @@ describe('sign-out during recovery', () => {
     stubFlow()
     await loginAndCollect()
     const opener = vi.fn()
-    setJianjiOfficeLoginOpener(opener)
+    setJianjingOfficeLoginOpener(opener)
     let releaseCreate: ((r: Response) => void) | null = null
     const flow = stubFlow({ pendingPolls: 0 })
     vi.stubGlobal(
@@ -649,15 +656,15 @@ describe('sign-out during recovery', () => {
         return flow(input, init)
       }),
     )
-    const first = recoverFromRejectedGskKey('gsk-jianjioffice-key')
-    const second = recoverFromRejectedGskKey('gsk-jianjioffice-key')
+    const first = recoverFromRejectedGskKey('gsk-jianjingoffice-key')
+    const second = recoverFromRejectedGskKey('gsk-jianjingoffice-key')
     await vi.waitFor(() => expect(releaseCreate).not.toBeNull())
-    await jianjiofficeLogout()
+    await jianjingofficeLogout()
     releaseCreate!(jsonResponse({ status: 0, data: { key_id: 'kid-9', token: 'gsk-late' } }))
     await expect(first).resolves.toBe('login_required')
     await expect(second).resolves.toBe('login_required')
     expect(opener).not.toHaveBeenCalled()
-    expect(jianjiofficeLoginInFlight()).toBe(false)
-    expect(jianjiofficeApiKey()).toBe('')
+    expect(jianjingofficeLoginInFlight()).toBe(false)
+    expect(jianjingofficeApiKey()).toBe('')
   })
 })

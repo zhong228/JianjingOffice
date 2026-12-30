@@ -1,4 +1,4 @@
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 
 /**
  * Large-button (32px) drawings of commands whose small form is a Fluent icon.

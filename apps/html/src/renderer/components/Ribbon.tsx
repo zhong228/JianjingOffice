@@ -6,12 +6,12 @@ import {
   RibbonExpandButton,
   useDismissablePopover,
   useRibbonCollapse,
-} from '@jianjioffice/ui'
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
-import { RIBBON_GROUP_LABELS } from '@jianjioffice/ui/ribbon-group-labels'
+} from '@jianjingoffice/ui'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
+import { RIBBON_GROUP_LABELS } from '@jianjingoffice/ui/ribbon-group-labels'
 import { useI18n } from '../i18n/locale'
 import type { StringKey } from '../i18n/locale'
-import { JianjiOfficeMark } from '../ai/AiPanel'
+import { JianjingOfficeMark } from '../ai/AiPanel'
 import type { InsertKind, InsertOptions } from '../document/insert-presets'
 import { installRibbonFit } from './ribbon-fit'
 import {
@@ -27,7 +27,7 @@ import {
   RibbonCaret,
   type HtmlGlyphName,
 } from './icons'
-import type { SharedGlyphName } from '@jianjioffice/ui/shared-glyphs'
+import type { SharedGlyphName } from '@jianjingoffice/ui/shared-glyphs'
 import type { FluentRibbonIconName } from './fluent-ribbon-icons'
 
 export type ViewMode = 'preview' | 'split' | 'source'
@@ -253,7 +253,7 @@ export const Ribbon = memo(function Ribbon(p: Props) {
         <RibbonExpandButton state={collapse} label={t('ribbonExpand')} />
       </div>
 
-      {/* JianjiOffice AI: one split button, as on the Docs ribbon. The glyph half
+      {/* JianjingOffice AI: one split button, as on the Docs ribbon. The glyph half
             opens and closes the panel; the ⌄ lists the page-wide AI actions. */}
       <div className="ribbon-body ribbon-ai-card">
         <div className="ribbon-group rb-ai-group">
@@ -274,14 +274,14 @@ export const Ribbon = memo(function Ribbon(p: Props) {
                 }}
               >
                 <span className="rb-big-icon">
-                  <JianjiOfficeMark size={26} />
+                  <JianjingOfficeMark size={26} />
                 </span>
-                <span>JianjiOffice</span>
+                <span>JianjingOffice</span>
               </button>
               <button
                 type="button"
                 className={`rb-big-split-caret${pop === 'ai' || pop === 'theme' ? ' active' : ''}`}
-                aria-label="JianjiOffice"
+                aria-label="JianjingOffice"
                 aria-haspopup="menu"
                 aria-expanded={pop === 'ai' || pop === 'theme'}
                 disabled={off}

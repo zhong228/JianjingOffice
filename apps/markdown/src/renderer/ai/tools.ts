@@ -1,7 +1,7 @@
 import { modelTextOf, redactJson, redactTextBetween } from '../editor/redact'
 import type { Editor, JSONContent } from '@tiptap/core'
 import type { Node as PmNode } from '@tiptap/pm/model'
-import type { AgentToolCall, AgentToolDef, ToolExecution } from '@jianjioffice/agent-core'
+import type { AgentToolCall, AgentToolDef, ToolExecution } from '@jianjingoffice/agent-core'
 import {
   OP_SPECS,
   blockIndexRange,
@@ -15,7 +15,11 @@ import {
   type MdOp,
 } from '../editor/ops'
 import { t } from '../i18n/locale'
-import { MIND_MAP_LIMITS, MIND_MAP_TOOL, parseMindMapTree } from '@jianjioffice/agent-core/mind-map'
+import {
+  MIND_MAP_LIMITS,
+  MIND_MAP_TOOL,
+  parseMindMapTree,
+} from '@jianjingoffice/agent-core/mind-map'
 import {
   DraftLanding,
   type AiDocWriter,

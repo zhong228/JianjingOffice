@@ -1,4 +1,4 @@
-import { clampZoom, notchStep, type ZoomWheelIntent } from '@jianjioffice/ui'
+import { clampZoom, notchStep, type ZoomWheelIntent } from '@jianjingoffice/ui'
 
 export const DOCS_ZOOM_MIN = 10
 export const DOCS_ZOOM_MAX = 500

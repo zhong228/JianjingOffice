@@ -188,7 +188,7 @@ function removeUnreferencedOwnedParts(
     }
   }
 
-  // JianjiOffice's simplified 3D placeholder records the model path in cNvPr@descr
+  // JianjingOffice's simplified 3D placeholder records the model path in cNvPr@descr
   // rather than an OOXML relationship, so include those direct references.
   for (const [path, bytes] of archive.entries) {
     if (closure.has(path) || !mayCarryModel3dRef(path)) continue

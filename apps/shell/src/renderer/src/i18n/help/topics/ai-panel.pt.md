@@ -4,7 +4,6 @@ Todos os editores podem chamar o painel de IA: selecione algo, dê uma instruç�
 
 ## Abrir e usar
 
-
 - Pontos de entrada: o **botão de IA** na faixa de opções de cada editor, **Perguntar à IA** nos menus de contexto, ou Perguntar à IA na barra de marcação.
 - Descreva a tarefa por palavras normais (reescrever isto / transformar esta coluna em porcentagens / refazer a disposição desta página...) e pressione Enter.
 - As respostas são renderizadas **em fluxo**; quando a IA precisa de ferramentas (ler o documento, editá-lo), executa-as e continua até terminar.
@@ -38,5 +37,5 @@ Todos os editores podem chamar o painel de IA: selecione algo, dê uma instruç�
 
 ## Privacidade
 
-- As instruções e o conteúdo relevante do documento vão para **o serviço de modelo que configurou** (JianjiOffice ou um endpoint personalizado, ver o capítulo seguinte); sem configuração, nada é enviado.
+- As instruções e o conteúdo relevante do documento vão para **o serviço de modelo que configurou** (JianjingOffice ou um endpoint personalizado, ver o capítulo seguinte); sem configuração, nada é enviado.
 - Os arquivos locais não são enviados para lugar nenhum; as chaves BYOK ficam salvas no arquivo de configurações do aplicativo nesta máquina e são enviadas apenas nos cabeçalhos dos pedidos.

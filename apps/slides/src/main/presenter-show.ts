@@ -6,7 +6,7 @@
  * get-transition…) works naturally, and it sees the in-memory document
  * (including unsaved changes) without re-reading from disk.
  */
-import { rendererUrl } from '@jianjioffice/electron-utils'
+import { rendererUrl } from '@jianjingoffice/electron-utils'
 import { BrowserWindow, ipcMain, screen } from 'electron'
 import type { WebContents } from 'electron'
 import type { AudienceNavAction, ShowInkEvent, ShowSyncState } from '../shared/ipc'
@@ -51,7 +51,7 @@ function pickExternalDisplay(host: BrowserWindow | null): Electron.Display | und
   return (
     screen.getAllDisplays().find((d) => d.id !== hostDisplay.id) ??
     // the e2e host has one display: the audience window shares it
-    (process.env.JIANJIOFFICE_E2E_AUDIENCE === '1' ? hostDisplay : undefined)
+    (process.env.JIANJINGOFFICE_E2E_AUDIENCE === '1' ? hostDisplay : undefined)
   )
 }
 

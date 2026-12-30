@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 import { parseCalibration } from './measure'
 import type { TFunc } from './i18n/locale'
 import { errorSlot } from './field-error'

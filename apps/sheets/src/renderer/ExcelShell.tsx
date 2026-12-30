@@ -1,6 +1,6 @@
 import type { IFunctionInfo } from '@univerjs/engine-formula'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { platformShortcuts } from '@jianjioffice/i18n'
+import { platformShortcuts } from '@jianjingoffice/i18n'
 import {
   Dropdown,
   SHAPE_GALLERY_GROUPS,
@@ -17,23 +17,23 @@ import {
   useAiSidebarEnabled,
   type AiTokenUsageView,
   type StepDirection,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 
-import { CaretIcon, JianjiOfficeMark, RedoIcon, SaveIcon, UndoIcon } from './ribbon-icons'
+import { CaretIcon, JianjingOfficeMark, RedoIcon, SaveIcon, UndoIcon } from './ribbon-icons'
 import { SheetIcon, type IconSlot, type SheetIconName } from './sheet-icons'
 import { threadPane } from './threaded-comments'
-import { FluentIcon } from '@jianjioffice/ui/fluent-icon'
+import { FluentIcon } from '@jianjingoffice/ui/fluent-icon'
 import { FLUENT_RIBBON_ICONS } from './fluent-ribbon-icons'
 import { sheetContextMenuAction } from './sheet-context-menu'
 
 import { ColorDropdown } from './ColorDropdown'
 import type { FormatSummary } from './format-summary'
 import { FormatCellsDialog } from './FormatCellsDialog'
-import type { SheetPasswordHash } from '@jianjioffice/xlsx-gateway/gateway/xlsx-protection-hash'
+import type { SheetPasswordHash } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-protection-hash'
 
 import { AllowEditRangesDialog } from './AllowEditRangesDialog'
 import { ProtectSheetDialog } from './ProtectSheetDialog'
-import type { SheetProtectionAllow } from '@jianjioffice/xlsx-gateway/gateway/xlsx-protection'
+import type { SheetProtectionAllow } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-protection'
 import { GoToDialog } from './GoToDialog'
 import { QueriesDialog } from './QueriesDialog'
 import { SheetTabContextMenu } from './SheetTabContextMenu'
@@ -83,9 +83,9 @@ import { stepFontSize } from './font-size-ladder'
 import { COLLAPSED_CLASS, installRibbonFit } from './ribbon-fit'
 import { scrollRibbonOnWheel } from './ribbon-wheel'
 
-import type { ChartSeriesVisualState } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
-import type { ChangePlan } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
-import type { PageMarginsSetting } from '@jianjioffice/xlsx-gateway/shared/edit-schemas'
+import type { ChartSeriesVisualState } from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
+import type { ChangePlan } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
+import type { PageMarginsSetting } from '@jianjingoffice/xlsx-gateway/shared/edit-schemas'
 import type {
   AttachmentMeta,
   WorkbookConnection as QueryConnection,
@@ -785,8 +785,8 @@ export function ExcelShell({
       if (request?.attachments?.length) attachRef.current(request.attachments)
       sendRef.current(text)
     }
-    window.addEventListener('jianjioffice:ask-assistant', ask)
-    return () => window.removeEventListener('jianjioffice:ask-assistant', ask)
+    window.addEventListener('jianjingoffice:ask-assistant', ask)
+    return () => window.removeEventListener('jianjingoffice:ask-assistant', ask)
   }, [])
   // Native listener, delegated because each ribbon tab mounts its own `.ribbon`,
   // and because React registers wheel as passive, which forbids preventDefault.
@@ -887,7 +887,7 @@ export function ExcelShell({
     // right-clicking anywhere in it outside the tab strip opens our menu.
     // Everything else the decision covers is sheet-context-menu.ts's: the
     // grid right-click must cancel the DOM event or Electron's native menu
-    // stacks on top of Univer's own (jianjioffice#1816).
+    // stacks on top of Univer's own (jianjingoffice#1816).
     const onContextMenu = (event: MouseEvent): void => {
       const action = sheetContextMenuAction(event.target)
       if (action.statsMenu) openStatsMenu(event)
@@ -1099,7 +1099,7 @@ export function ExcelShell({
 
   return (
     <main
-      // closed, the AI panel leaves no rail behind: the ribbon's JianjiOffice AI button reopens it
+      // closed, the AI panel leaves no rail behind: the ribbon's JianjingOffice AI button reopens it
       // (copilot-off alone: copilot-collapsed keeps a 34px track for a rail)
       className={`app-shell ${isCopilotOpen ? '' : 'copilot-off'}`}
       inert={openingWorkbook}
@@ -1177,17 +1177,17 @@ export function ExcelShell({
           <span className="ribbon-tabs-spacer" />
         </nav>
 
-        {/* JianjiOffice on a card of its own beside the band, on every tab, as one
+        {/* JianjingOffice on a card of its own beside the band, on every tab, as one
             split button like Docs': the glyph opens the AI panel, the ⌄ lists
             the one-click actions (AI Check, AI Analyze). */}
         <div className="ribbon ribbon-ai-card">
           <RibbonGroup id="appGroupAiAssistant" label={t('appGroupAiAssistant')}>
             <LargeSplit
               className="ai-entry ai-split"
-              label="JianjiOffice"
-              icon={<JianjiOfficeMark size={26} />}
+              label="JianjingOffice"
+              icon={<JianjingOfficeMark size={26} />}
               tip={t('aiOpenAssistant')}
-              menuLabel="JianjiOffice"
+              menuLabel="JianjingOffice"
               active={isCopilotOpen}
               options={[
                 {
@@ -4621,7 +4621,7 @@ function MenuDrop({
   )
 }
 
-/// Office's large split button (Paste, Insert, Delete, AutoSum, JianjiOffice AI):
+/// Office's large split button (Paste, Insert, Delete, AutoSum, JianjingOffice AI):
 /// the glyph runs the main command, the ⌄ beside it opens the menu; the caption
 /// sits under both and runs the main command too.
 function LargeSplit({

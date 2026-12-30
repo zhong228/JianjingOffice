@@ -1,4 +1,4 @@
-import type { ChartDisplay } from '@jianjioffice/docx-engine'
+import type { ChartDisplay } from '@jianjingoffice/docx-engine'
 import { describe, expect, it } from 'vitest'
 import { chartStageOf } from '../../../packages/docx-engine/src/chart'
 import { drawChartSvg } from '../src/renderer/editor/protected-render'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LANGS } from '@jianjioffice/i18n'
+import { LANGS } from '@jianjingoffice/i18n'
 import { strings } from '../src/renderer/i18n/strings'
 
 const dicts = strings as Record<string, Record<string, string>>

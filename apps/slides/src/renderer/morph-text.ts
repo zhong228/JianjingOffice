@@ -7,7 +7,7 @@ import type {
   RenderNode,
   RenderTextLayout,
   ShapeRenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 
 import {
   textPieces,

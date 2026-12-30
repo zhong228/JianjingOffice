@@ -223,7 +223,7 @@ describe.skipIf(!RUN)('pptx round-trip accuracy bench (composed deck class)', ()
       'with its original value. The engine row is openPptx → savePptx (every save);',
       'the LibreOffice row is its own open + re-save of the same fixture.',
       '',
-      '| attribute | jianjioffice | soffice |',
+      '| attribute | jianjingoffice | soffice |',
       '|---|---|---|',
     ]
     let engineIntact = 0
@@ -239,7 +239,7 @@ describe.skipIf(!RUN)('pptx round-trip accuracy bench (composed deck class)', ()
     }
     scorecard.push(
       '',
-      `jianjioffice intact ${engineIntact}/${attributes.length}; LibreOffice intact ${sofficeIntact}/${attributes.length}.`,
+      `jianjingoffice intact ${engineIntact}/${attributes.length}; LibreOffice intact ${sofficeIntact}/${attributes.length}.`,
     )
     rmSync(workDir, { recursive: true, force: true })
 

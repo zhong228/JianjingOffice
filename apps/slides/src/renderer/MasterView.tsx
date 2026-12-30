@@ -5,8 +5,13 @@
  * refreshes all slides after exit.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { RenderFill, RenderNode, RenderSlide, ShapeRenderNode } from '@jianjioffice/pptx-render'
-import { useEscapeLayer } from '@jianjioffice/ui'
+import type {
+  RenderFill,
+  RenderNode,
+  RenderSlide,
+  ShapeRenderNode,
+} from '@jianjingoffice/pptx-render'
+import { useEscapeLayer } from '@jianjingoffice/ui'
 import { SlideCanvas } from './SlideCanvas'
 import { SlideThumb } from './SlideThumb'
 import { TextEditOverlay } from './TextEditOverlay'

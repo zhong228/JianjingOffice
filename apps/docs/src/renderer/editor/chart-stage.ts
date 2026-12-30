@@ -3,7 +3,7 @@
  * through the chart's c:view3D), so both apps draw one geometry. The colours are the
  * document's own and stay as authored.
  */
-import type { ChartDisplay } from '@jianjioffice/docx-engine'
+import type { ChartDisplay } from '@jianjingoffice/docx-engine'
 import { buildChartNode, dressChartNode } from '../../../../../packages/pptx-render/src/build-chart'
 import {
   HeuristicMetrics,

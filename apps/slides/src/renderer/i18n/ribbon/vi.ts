@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonVi } from '@jianjioffice/i18n'
+import { ribbonCommonVi } from '@jianjingoffice/i18n'
 
 export const vi = {
   ...ribbonCommonVi,
@@ -1438,7 +1438,7 @@ export const vi = {
   ribbonPasteFormatHtml: 'Định dạng HTML',
   ribbonPasteFormatText: 'Văn bản Unicode không định dạng',
   ribbonPasteFormatPicture: 'Hình ảnh (PNG)',
-  ribbonPasteFormatObject: 'Đối tượng JianjiOffice Slides',
+  ribbonPasteFormatObject: 'Đối tượng JianjingOffice Slides',
   ribbonAnimPainter: 'Bút vẽ Hoạt hình',
   ribbonAnimTrigger: 'Trình kích hoạt',
   ribbonAnimTriggerOnClickOf: 'Khi bấm vào',

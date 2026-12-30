@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { createI18n, htmlDir, htmlLang, type Lang, type Params } from '@jianjioffice/i18n'
+import { createI18n, htmlDir, htmlLang, type Lang, type Params } from '@jianjingoffice/i18n'
 import { appStrings, type StringKey } from './strings-app'
 
 const translate = createI18n(appStrings)

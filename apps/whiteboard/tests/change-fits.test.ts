@@ -13,7 +13,7 @@ const note = (id: string, text = ''): Shape => ({
   text,
 })
 const board = (...pages: Shape[][]): Board => ({
-  format: 'jianjioffice-whiteboard',
+  format: 'jianjingoffice-whiteboard',
   version: 2,
   title: 'Board',
   pages: pages.map((shapes, at) => ({ id: `page-${at + 1}`, shapes })),

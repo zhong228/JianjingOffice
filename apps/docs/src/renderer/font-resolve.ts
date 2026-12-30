@@ -3,7 +3,7 @@
  * the main process's installed-font index (IPC docs:font-metrics), prefetched
  * at document open so every later call is synchronous.
  */
-import type { FaceVerticalMetrics } from '@jianjioffice/font-metrics'
+import type { FaceVerticalMetrics } from '@jianjingoffice/font-metrics'
 import {
   faceKey,
   resolveFace,
@@ -13,8 +13,8 @@ import {
   type ResolvedFace,
   type StoredFace,
   type WordFacesData,
-} from '@jianjioffice/font-metrics/resolve'
-import wordFaces from '@jianjioffice/font-metrics/word-faces.json'
+} from '@jianjingoffice/font-metrics/resolve'
+import wordFaces from '@jianjingoffice/font-metrics/word-faces.json'
 
 const EA_CODE_PAGES = 0x3e0000 // ulCodePageRange1 bits 17-21
 
@@ -130,7 +130,7 @@ const ctx = storeContext(wordFaces as WordFacesData, {
   hints: (key) => hints.get(key),
   embedded: (key) => embedded.get(key) ?? null,
   // Windows matches installed faces by their localized (Han-lettered) family
-  // name, so the installed index answers for them (issue jianjioffice#3044); Word for Mac
+  // name, so the installed index answers for them (issue jianjingoffice#3044); Word for Mac
   // cannot, and keeps substituting them
   matchesLocalizedNames: /^win/i.test(navigator.platform),
 })

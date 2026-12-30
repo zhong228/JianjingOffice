@@ -5,12 +5,12 @@
  * Standalone html has no shell or docs process, so startHtmlStandalone wires
  * the search tools here — same source as sheets/docs/slides (Serper and the
  * other keyed providers with the DuckDuckGo fallback, configured through
- * ai-settings.json; image search additionally rides the JianjiOffice chain when
+ * ai-settings.json; image search additionally rides the JianjingOffice chain when
  * the user is signed in with cloud tools on).
  */
 import { app, ipcMain } from 'electron'
 import { join } from 'node:path'
-import { imageSearchTool, webSearchTool } from '@jianjioffice/ai-search'
+import { imageSearchTool, webSearchTool } from '@jianjingoffice/ai-search'
 
 const AI_SETTINGS_PATH = () => join(app.getPath('userData'), 'ai-settings.json')
 

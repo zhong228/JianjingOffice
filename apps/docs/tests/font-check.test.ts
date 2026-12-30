@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { parseDocx } from '@jianjioffice/docx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { checkMissingFonts, collectDocFonts, collectDocTextFonts } from '../src/renderer/font-check'
 import {
@@ -97,8 +97,8 @@ describe('checkMissingFonts', () => {
   })
 
   it('declared bundled subset faces still count as missing', () => {
-    // 'JianjiOffice Songti SC' (internal alias) resolves but is never reported
-    stubCanvas(['Noto Sans CJK SC', 'JianjiOffice Songti SC', 'STSong'])
+    // 'JianjingOffice Songti SC' (internal alias) resolves but is never reported
+    stubCanvas(['Noto Sans CJK SC', 'JianjingOffice Songti SC', 'STSong'])
     expect(checkMissingFonts(['Noto Sans CJK SC'])).toEqual([
       { name: 'Noto Sans CJK SC', substitute: 'STSong' },
     ])

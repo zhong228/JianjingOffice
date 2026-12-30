@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 test('Mermaid, draw.io and Excalidraw files are imported as objects to edit', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-import-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-import-'))
   const mermaid = join(dir, 'flow.mmd')
   const drawio = join(dir, 'page.drawio')
   const scene = join(dir, 'scene.excalidraw')
@@ -49,7 +49,7 @@ test('Mermaid, draw.io and Excalidraw files are imported as objects to edit', as
   try {
     const board = await waitForPageWithUrl(launched.app, '://whiteboard/')
     const shapes = board.locator('[data-shape]')
-    const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
     if (await ai.count()) await ai.click()
     const pick = async (path: string) => {
       await board.getByRole('button', { name: 'More', exact: true }).click()

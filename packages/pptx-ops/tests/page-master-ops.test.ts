@@ -9,8 +9,8 @@ import {
   readPageHeaderFooter,
   parseMasterPart,
   savePptx,
-} from '@jianjioffice/pptx-engine'
-import type { TextElement } from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
+import type { TextElement } from '@jianjingoffice/pptx-engine'
 import { runTxn } from '../src/ops/executor'
 import '../src/ops/index'
 

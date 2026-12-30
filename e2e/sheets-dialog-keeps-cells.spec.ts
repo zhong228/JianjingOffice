@@ -10,13 +10,13 @@ import { join } from 'node:path'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { cellCentre, pressCell } from './sheets-grid'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /** what A1:A2 hold */
 const cells = (page: Page) =>
   page.evaluate(() => {
-    const api = (window as unknown as { __jianjiofficeDebug: { univerAPI: any } }).__jianjiofficeDebug
-      .univerAPI
+    const api = (window as unknown as { __jianjingofficeDebug: { univerAPI: any } })
+      .__jianjingofficeDebug.univerAPI
     return api.getActiveWorkbook().getActiveSheet().getRange(0, 0, 2, 1).getValues().flat()
   })
 
@@ -30,7 +30,7 @@ const menuUndo = (app: ElectronApplication): Promise<boolean> =>
 
 test('Backspace, Delete and Undo behind an open dialog leave the cells alone', async () => {
   test.setTimeout(120_000)
-  const workbook = join(await mkdtemp(join(tmpdir(), 'jianjioffice-dialog-cells-')), 'cells.csv')
+  const workbook = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-dialog-cells-')), 'cells.csv')
   await writeFile(workbook, 'alpha\nbeta\n')
   const launched = await launchShell({
     onboardingSeen: true,
@@ -40,7 +40,9 @@ test('Backspace, Delete and Undo behind an open dialog leave the cells alone', a
   try {
     const page = await waitForPageWithUrl(launched.app, '://sheets/')
     await page.waitForFunction(
-      () => (window as unknown as { __jianjiofficeDebug?: unknown }).__jianjiofficeDebug !== undefined,
+      () =>
+        (window as unknown as { __jianjingofficeDebug?: unknown }).__jianjingofficeDebug !==
+        undefined,
       null,
       { timeout: 30_000 },
     )

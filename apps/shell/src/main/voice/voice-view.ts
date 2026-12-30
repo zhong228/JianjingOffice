@@ -1,4 +1,4 @@
-import type { ControlReply, ControlTarget, ControlView } from '@jianjioffice/cli/control-protocol'
+import type { ControlReply, ControlTarget, ControlView } from '@jianjingoffice/cli/control-protocol'
 import type { VoiceTool } from './voice-agent'
 
 /** Tab kinds whose page answers a view request. */

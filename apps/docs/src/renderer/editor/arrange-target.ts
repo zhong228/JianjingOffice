@@ -5,7 +5,7 @@ import {
   runPictureAltOf,
   setPictureHyperlink,
   type TextboxDisplay,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { SHAPE_INLINE_WRAP, shapeWrapOf } from './floating-z-order'
 import { runPictureLinkOf } from './picture-link'
 import { settlePagePlace } from './page-place'

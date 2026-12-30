@@ -1,5 +1,5 @@
 import { placeholderSource } from './redact'
-import type { RenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 
 /**
  * Stop a model edit from damaging a span the reader withheld.

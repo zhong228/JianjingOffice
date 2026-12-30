@@ -7,10 +7,14 @@
     // node_modules is a symlink into the main checkout, so bare specifiers
     // would typecheck against the other checkout's (possibly stale) types
     "paths": {
-      "@jianjioffice/ai-provider": ["../ai-provider/src/index.ts"],
-      "@jianjioffice/electron-utils/remote-image": ["../electron-utils/src/remote-image.ts"],
-      "@jianjioffice/electron-utils/safe-remote-url": ["../electron-utils/src/safe-remote-url.ts"],
-      "@jianjioffice/electron-utils/generated-images": ["../electron-utils/src/generated-images.ts"]
+      "@jianjingoffice/ai-provider": ["../ai-provider/src/index.ts"],
+      "@jianjingoffice/electron-utils/remote-image": ["../electron-utils/src/remote-image.ts"],
+      "@jianjingoffice/electron-utils/safe-remote-url": [
+        "../electron-utils/src/safe-remote-url.ts"
+      ],
+      "@jianjingoffice/electron-utils/generated-images": [
+        "../electron-utils/src/generated-images.ts"
+      ]
     }
   },
   "include": ["src", "tests"]

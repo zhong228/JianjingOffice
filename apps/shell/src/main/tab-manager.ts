@@ -53,7 +53,7 @@ import {
   setActiveSlidesWebContents,
   slidesIsDirty,
 } from '../../../slides/src/main/slides-main'
-import { rendererUrl, safeExternalUrl } from '@jianjioffice/electron-utils'
+import { rendererUrl, safeExternalUrl } from '@jianjingoffice/electron-utils'
 import type { DocumentTabKind, OpenDocumentTab, TabKind, TabSummary } from '../shared/tabs-api'
 import { isSettledRect, tabStripHeight } from '../shared/tab-drag-geometry'
 import { mostRecentlyActive } from './whiteboard-insert'
@@ -105,7 +105,7 @@ const HOME_ID = 'home'
  */
 export class TabManager {
   private readonly tabs: TabRecord[] = [
-    { id: HOME_ID, kind: 'home', view: null, title: '简极Office', lastActiveAt: Date.now() },
+    { id: HOME_ID, kind: 'home', view: null, title: '简境Office', lastActiveAt: Date.now() },
   ]
   private activeId: string = HOME_ID
   private nextId = 1
@@ -141,7 +141,7 @@ export class TabManager {
     /** localized placeholder title for a tab that has no file yet */
     private readonly untitledTitleFor?: (kind: TabKind) => string,
     /**
-     * The live interface scale (jianjioffice#1913). A getter rather than a value so a change
+     * The live interface scale (jianjingoffice#1913). A getter rather than a value so a change
      * made from the View menu reaches the next layout without rebuilding this.
      */
     private readonly uiScale: () => number = () => 1,
@@ -150,7 +150,7 @@ export class TabManager {
     // then once more on the next tick. On Linux/X11, `resize` fires before the
     // window manager applies the new size, so getContentBounds() is still the
     // pre-maximize size inside the handler and a follow-up layout is required.
-    // See https://github.com/zhong228/Jianjioffice/issues/15
+    // See https://github.com/zhong228/JianjingOffice/issues/15
     shellWindow.on('resize', () => {
       this.layout()
       setImmediate(() => this.layout())
@@ -176,7 +176,8 @@ export class TabManager {
   }
 
   private scheduleSpareSheetsView(delayMs: number): void {
-    if (process.env.JIANJIOFFICE_NO_SPARE_VIEW || this.spareSheetsTimer || this.spareSheetsView) return
+    if (process.env.JIANJINGOFFICE_NO_SPARE_VIEW || this.spareSheetsTimer || this.spareSheetsView)
+      return
     if (this.tabs.find((t) => t.id === this.activeId)?.kind !== 'sheets') return
     this.spareSheetsTimer = setTimeout(() => {
       this.spareSheetsTimer = null
@@ -409,7 +410,7 @@ export class TabManager {
       id,
       kind: 'help',
       view,
-      title: this.untitled('help', '简极Office 帮助'),
+      title: this.untitled('help', '简境Office 帮助'),
       lastActiveAt: Date.now(),
     })
     this.activateTab(id)
@@ -445,7 +446,7 @@ export class TabManager {
       lastActiveAt: Date.now(),
       kind: 'docs',
       view,
-      title: openPath ? basename(openPath) : this.untitled('docs', '简极Office 文档'),
+      title: openPath ? basename(openPath) : this.untitled('docs', '简境Office 文档'),
       filePath: openPath,
       ...(openPath && options?.deferReveal ? { loading: true } : {}),
     })
@@ -563,7 +564,7 @@ export class TabManager {
 
   /**
    * Add a tab for `filePath` without showing it (Home's "Stay on Home when
-   * opening a document", jianjioffice#2990): it waits dormant, with no renderer,
+   * opening a document", jianjingoffice#2990): it waits dormant, with no renderer,
    * and loads when it is first shown, the way a tab woken from sleep does.
    */
   addBackgroundTab(kind: TabKind, filePath: string): string {
@@ -1070,9 +1071,9 @@ export class TabManager {
   startSleepSweeper(enabled: () => boolean): () => void {
     const policy: SleepPolicy = {
       maxLiveTabs:
-        envNumber('JIANJIOFFICE_TAB_SLEEP_MAX_LIVE') ??
+        envNumber('JIANJINGOFFICE_TAB_SLEEP_MAX_LIVE') ??
         defaultMaxLiveTabs(process.getSystemMemoryInfo().total * 1024),
-      idleMs: envNumber('JIANJIOFFICE_TAB_SLEEP_IDLE_MS') ?? DEFAULT_IDLE_MS,
+      idleMs: envNumber('JIANJINGOFFICE_TAB_SLEEP_IDLE_MS') ?? DEFAULT_IDLE_MS,
     }
     let running = false
     const timer = setInterval(
@@ -1083,7 +1084,7 @@ export class TabManager {
           running = false
         })
       },
-      envNumber('JIANJIOFFICE_TAB_SLEEP_SWEEP_MS') ?? SLEEP_SWEEP_INTERVAL_MS,
+      envNumber('JIANJINGOFFICE_TAB_SLEEP_SWEEP_MS') ?? SLEEP_SWEEP_INTERVAL_MS,
     )
     timer.unref?.()
     return () => clearInterval(timer)

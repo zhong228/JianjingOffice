@@ -9,7 +9,7 @@ type Rect = [number, number, number, number]
 export const AI_REGION_MIN_PTS = 6
 
 /**
- * "Select region for AI" (zhong228/Jianjioffice#3161): while active, a drag on
+ * "Select region for AI" (zhong228/JianjingOffice#3161): while active, a drag on
  * the page draws a rectangle that becomes the AI scope. Shows the live drag and
  * the region currently in scope. Coordinates are PDF user space, like the
  * redaction layer this mirrors.

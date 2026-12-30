@@ -1,6 +1,6 @@
 /** Insert › Object…: a new, empty object of one of the listed kinds, or one made from a file */
 import { useState } from 'react'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 import { useModalDialog } from './modal-dialog'
 import { onEnter, PickList } from './PickList'

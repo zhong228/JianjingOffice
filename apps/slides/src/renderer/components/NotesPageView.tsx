@@ -5,7 +5,7 @@
  * through the deck.
  */
 import { useEffect, useRef, useState } from 'react'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import type { NotesPageFrames, NotesPageText } from '../../shared/ipc'
 import { notesPageKeyStep, notesPageLayout } from '../../shared/notes-page'
 import { useFieldAutocorrect } from '../autocorrect-field'

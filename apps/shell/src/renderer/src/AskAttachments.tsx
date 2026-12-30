@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react'
-import { ATTACHMENT_IMAGE_EXTS, formatKbSize, type AttachmentInfo } from '@jianjioffice/agent-core'
+import {
+  ATTACHMENT_IMAGE_EXTS,
+  formatKbSize,
+  type AttachmentInfo,
+} from '@jianjingoffice/agent-core'
 import { FileBadge } from './file-badge'
 
 /**

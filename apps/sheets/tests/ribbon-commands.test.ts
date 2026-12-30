@@ -271,7 +271,7 @@ describe('in-cell editor inline formatting', () => {
   })
 })
 
-describe('handleRibbonCommand row height and column width (jianjioffice#3300)', () => {
+describe('handleRibbonCommand row height and column width (jianjingoffice#3300)', () => {
   function harness() {
     const calls: string[] = []
     const worksheet = {

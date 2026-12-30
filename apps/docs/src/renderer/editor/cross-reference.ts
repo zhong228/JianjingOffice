@@ -12,7 +12,7 @@ import {
   type Block,
   type NoteInfo,
   type NumberingDef,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { collectCaptions } from '../commands/reference-commands'
 import type { ListNumberingStorage } from './extensions'
 import { noteMarkOf, relativeNoteRef } from './note-ref-fields'

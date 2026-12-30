@@ -1,18 +1,18 @@
 # Docker: headless batch conversion
 
 A self-contained image that converts a whole tree of Office/Markdown/HTML
-documents to PDF with JianjiOffice's own headless export pipeline
+documents to PDF with JianjingOffice's own headless export pipeline
 (`<app binary> --headless-export`, see `docs/headless-pdf-export.md`). It wraps
-the official release deb — no JianjiOffice source is rebuilt — so every output is
+the official release deb — no JianjingOffice source is rebuilt — so every output is
 what the desktop app's File ▸ Export would produce.
 
-This is the batch-conversion slice of the Docker ask (jianjioffice#1808); it is
+This is the batch-conversion slice of the Docker ask (jianjingoffice#1808); it is
 a CLI utility image, not the server-side/collaborative form discussed there.
 
 ## Build
 
 ```sh
-docker build -t jianjioffice-batch packaging/docker
+docker build -t jianjingoffice-batch packaging/docker
 ```
 
 On Apple silicon / other non-amd64 hosts the build runs the amd64 deb under
@@ -26,7 +26,7 @@ Mount the documents at `/data` (read-only is fine) and an empty directory at
 `/output`. The output tree mirrors the input tree with `.pdf` extensions:
 
 ```sh
-docker run --rm -v "$PWD/docs:/data:ro" -v "$PWD/pdf:/output" jianjioffice-batch
+docker run --rm -v "$PWD/docs:/data:ro" -v "$PWD/pdf:/output" jianjingoffice-batch
 ```
 
 ```
@@ -42,27 +42,27 @@ upstream error envelopes).
 
 ## Knobs (environment variables)
 
-| variable                                  | default   | meaning                                                                                                                                                                |
-| ----------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `JIANJIOFFICE_INPUT_DIR`                     | `/data`   | input volume                                                                                                                                                           |
-| `JIANJIOFFICE_OUTPUT_DIR`                    | `/output` | output volume                                                                                                                                                          |
-| `JIANJIOFFICE_TO`                            | `pdf`     | export target — the image only wires up `pdf` (the app also exports docs to html and html to docx); anything else is rejected with exit 1 rather than silently ignored |
-| `JIANJIOFFICE_PARALLEL`                      | `1`       | concurrent conversions (each is its own Electron process; 2-4 helps on large hosts)                                                                                    |
-| `JIANJIOFFICE_INCLUDE` / `JIANJIOFFICE_EXCLUDE` | —         | optional `grep -E` filters on `/data`-relative paths                                                                                                                   |
-| `JIANJIOFFICE_FLAGS`                         | —         | extra flags passed through to `--headless-export`                                                                                                                      |
-| `JIANJIOFFICE_XVFB`                          | `1`       | set `0` when you provide the display yourself (e.g. wrap with `xvfb-run`)                                                                                              |
+| variable                                            | default   | meaning                                                                                                                                                                |
+| --------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `JIANJINGOFFICE_INPUT_DIR`                          | `/data`   | input volume                                                                                                                                                           |
+| `JIANJINGOFFICE_OUTPUT_DIR`                         | `/output` | output volume                                                                                                                                                          |
+| `JIANJINGOFFICE_TO`                                 | `pdf`     | export target — the image only wires up `pdf` (the app also exports docs to html and html to docx); anything else is rejected with exit 1 rather than silently ignored |
+| `JIANJINGOFFICE_PARALLEL`                           | `1`       | concurrent conversions (each is its own Electron process; 2-4 helps on large hosts)                                                                                    |
+| `JIANJINGOFFICE_INCLUDE` / `JIANJINGOFFICE_EXCLUDE` | —         | optional `grep -E` filters on `/data`-relative paths                                                                                                                   |
+| `JIANJINGOFFICE_FLAGS`                              | —         | extra flags passed through to `--headless-export`                                                                                                                      |
+| `JIANJINGOFFICE_XVFB`                               | `1`       | set `0` when you provide the display yourself (e.g. wrap with `xvfb-run`)                                                                                              |
 
 Examples:
 
 ```sh
 # only the reports folder, four conversions at a time
 docker run --rm -v "$PWD/docs:/data:ro" -v "$PWD/pdf:/output" \
-  -e JIANJIOFFICE_INCLUDE='^reports/' -e JIANJIOFFICE_PARALLEL=4 \
-  jianjioffice-batch
+  -e JIANJINGOFFICE_INCLUDE='^reports/' -e JIANJINGOFFICE_PARALLEL=4 \
+  jianjingoffice-batch
 
 # skip draft documents
 docker run --rm -v "$PWD/docs:/data:ro" -v "$PWD/pdf:/output" \
-  -e JIANJIOFFICE_EXCLUDE='draft' jianjioffice-batch
+  -e JIANJINGOFFICE_EXCLUDE='draft' jianjingoffice-batch
 ```
 
 ## Behaviour worth knowing
@@ -81,7 +81,7 @@ docker run --rm -v "$PWD/docs:/data:ro" -v "$PWD/pdf:/output" \
 - **Updates are off by design**: the deb's `app-update.yml` is removed in the
   image (the same mechanism that disables the updater in fork/PR builds), so
   the image itself is the update channel — rebuild on a new release and bump
-  `JIANJIOFFICE_VERSION` + `JIANJIOFFICE_DEB_SHA256` in the Dockerfile.
+  `JIANJINGOFFICE_VERSION` + `JIANJINGOFFICE_DEB_SHA256` in the Dockerfile.
 - One Electron boot per file is the price of wrapping the released binary; an
   in-process multi-file batch (one boot, N exports) would be an upstream
   headless-export feature, not a packaging concern.

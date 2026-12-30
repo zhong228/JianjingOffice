@@ -73,11 +73,11 @@ import {
   openPptx,
   savePptx,
   setSlideNotes,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import { registerSlidesIpc } from '../src/main/slides-main'
 import { sessions } from '../src/main/session-state'
 import type { LinkedDeck } from '../src/shared/ipc'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 
 const PRESENTER = 1
 const call = (id: number, channel: string, ...args: unknown[]): any =>

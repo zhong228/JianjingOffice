@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { ComponentProps, KeyboardEvent, MouseEvent, ReactNode, RefObject } from 'react'
 import type { Editor } from '@tiptap/core'
-import { Dropdown, SpinField, stepOnGrid, type StepDirection } from '@jianjioffice/ui'
+import { Dropdown, SpinField, stepOnGrid, type StepDirection } from '@jianjingoffice/ui'
 import type { ActionCommandId } from '../../shared/commands'
 import { HF_COMMIT_EVENT } from '../editor/hf-editor'
 import { PICTURE_PANE_FOCUSED } from '../editor/picture-pane-focus'

@@ -81,7 +81,7 @@ async function launch(dir: string, pptx: string): Promise<ElectronApplication> {
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   return app
@@ -89,7 +89,7 @@ async function launch(dir: string, pptx: string): Promise<ElectronApplication> {
 
 test('the Selection Pane hides an object; it stays hidden in the file and after reopening', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-selection-pane-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-selection-pane-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const pick = { timeout: 15_000 }

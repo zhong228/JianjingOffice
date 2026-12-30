@@ -243,7 +243,7 @@ function planSize(pages: readonly PageBox[], layout: PrintLayout): PlannedSheet[
 
 /** The one paper a printer job has, for sheets that start with `first`. Stated
  *  portrait, as it lies in the tray: a wide custom paper is left to the driver,
- *  which may fall back to its own default (jianjioffice#3250). */
+ *  which may fall back to its own default (jianjingoffice#3250). */
 export function jobPaper(first: PageBox): PageBox {
   return portrait(first)
 }

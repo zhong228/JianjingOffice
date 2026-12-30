@@ -111,8 +111,8 @@ describe('voice close tools', () => {
   it('closes nothing while a dialog is open, so one prompt never ends the wait of another', async () => {
     const s = strip([tab('a', 'a', false, true), tab('b', 'b', true, true)])
     await s.close.run({ title: 'a' })
-    await expect(s.close.run({ title: 'b' })).rejects.toThrow(/dialog of JianjiOffice is open/)
-    await expect(s.close.run({ title: 'a' })).rejects.toThrow(/dialog of JianjiOffice is open/)
+    await expect(s.close.run({ title: 'b' })).rejects.toThrow(/dialog of JianjingOffice is open/)
+    await expect(s.close.run({ title: 'a' })).rejects.toThrow(/dialog of JianjingOffice is open/)
     expect(s.asking).toHaveBeenCalledTimes(1)
     expect(s.released).not.toHaveBeenCalled()
   })
@@ -139,7 +139,7 @@ describe('voice close tools', () => {
     const s = strip([tab('b', 'b', true)], { seesDialogs: false })
     s.prompting.add('b')
     const result = await s.close.run({})
-    expect(summary(result)).toMatch(/"b" is not closed yet: JianjiOffice is still closing it/)
+    expect(summary(result)).toMatch(/"b" is not closed yet: JianjingOffice is still closing it/)
     expect(summary(result)).not.toMatch(/unsaved/)
     expect(s.asking).toHaveBeenCalledTimes(1)
   })
@@ -153,7 +153,7 @@ describe('voice close tools', () => {
     expect(s.asking).not.toHaveBeenCalled()
   })
 
-  it('does not take the tab behind another window of JianjiOffice for the one in front', async () => {
+  it('does not take the tab behind another window of JianjingOffice for the one in front', async () => {
     const s = strip([tab('a', 'a', true)])
     s.state.front = 'window'
     await expect(s.close.run({})).rejects.toThrow(/closing a window is left to the user/)

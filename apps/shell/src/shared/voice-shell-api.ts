@@ -49,12 +49,12 @@ export interface VoiceEndpoint {
   model: string
 }
 
-export type VoiceSpeechProvider = 'jianjioffice' | 'custom'
+export type VoiceSpeechProvider = 'jianjingoffice' | 'custom'
 /** `main`: the model chosen under AI Model */
-export type VoiceFastProvider = 'jianjioffice' | 'main' | 'custom'
+export type VoiceFastProvider = 'jianjingoffice' | 'main' | 'custom'
 
 /**
- * A provider left `null` follows the JianjiOffice sign-in: JianjiOffice when signed
+ * A provider left `null` follows the JianjingOffice sign-in: JianjingOffice when signed
  * in; signed out, the main model for `fast` and the custom endpoint for the
  * two speech blocks.
  */
@@ -71,7 +71,7 @@ export interface VoiceModelAccount {
   speechSignedIn: boolean
   /** model id the main model resolves to now; '' when none is usable */
   mainModel: string
-  /** the main model is JianjiOffice's, and only the sign-in is missing */
+  /** the main model is JianjingOffice's, and only the sign-in is missing */
   mainNeedsSignIn: boolean
 }
 

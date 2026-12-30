@@ -23,13 +23,13 @@ export type {
   AiStreamChunk,
   AiStreamRequest,
   AiTokenUsage,
-  JianjiOfficeAccountStatus,
+  JianjingOfficeAccountStatus,
   LegacyAiSettings,
 } from './types'
 export {
   AI_PROVIDERS,
   DEFAULT_MAX_OUTPUT_TOKENS,
-  JIANJIOFFICE_LLM_BASE_URLS,
+  JIANJINGOFFICE_LLM_BASE_URLS,
   MAX_MAX_OUTPUT_TOKENS,
   MIN_MAX_OUTPUT_TOKENS,
   activeProvider,

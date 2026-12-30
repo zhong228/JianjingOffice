@@ -36,7 +36,7 @@ import {
   type TextBody,
   type TextElement,
   resolveSchemePick,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import type { EditParagraph } from '../types'
 import {
   applyEditParagraphs,

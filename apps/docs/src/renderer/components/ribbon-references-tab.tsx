@@ -1,12 +1,12 @@
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import { useState } from 'react'
 import {
   CITATION_STYLES,
   citationText,
   type CitationStyleId,
   type SourceInfo,
-} from '@jianjioffice/docx-engine'
-import { Dropdown } from '@jianjioffice/ui'
+} from '@jianjingoffice/docx-engine'
+import { Dropdown } from '@jianjingoffice/ui'
 import { useI18n, type StringKey } from '../i18n/locale'
 import type { ActionCommandId } from '../../shared/commands'
 import { DEFAULT_CITATION_STYLE } from '../editor/source-citations'

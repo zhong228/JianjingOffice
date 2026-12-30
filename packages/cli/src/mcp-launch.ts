@@ -1,8 +1,8 @@
 /**
- * How an MCP client starts `jianjioffice mcp`. Shared by the app's Settings snippet
- * and `jianjioffice mcp install` so the two cannot drift. Clients spawn without a
- * shell, so on Windows neither jianjioffice.cmd nor `cmd /c` is safe (a path with
- * a space splits); the entry does what jianjioffice.cmd does instead: the app
+ * How an MCP client starts `jianjingoffice mcp`. Shared by the app's Settings snippet
+ * and `jianjingoffice mcp install` so the two cannot drift. Clients spawn without a
+ * shell, so on Windows neither jianjingoffice.cmd nor `cmd /c` is safe (a path with
+ * a space splits); the entry does what jianjingoffice.cmd does instead: the app
  * binary as Node on the bundled CLI. Pure string code: the renderer imports it.
  */
 export interface McpLaunch {
@@ -16,7 +16,7 @@ export interface McpLaunch {
  * agent config shape carries (`mcp install --compact-schemas` writes it), so an
  * entry that asks for them is still the same launcher, just with one option.
  */
-export const COMPACT_SCHEMAS_ENV = 'JIANJIOFFICE_MCP_COMPACT_SCHEMAS'
+export const COMPACT_SCHEMAS_ENV = 'JIANJINGOFFICE_MCP_COMPACT_SCHEMAS'
 
 /** The same launch with compact MCP tool schemas turned on. */
 export function withCompactSchemas(launch: McpLaunch): McpLaunch {
@@ -25,7 +25,7 @@ export function withCompactSchemas(launch: McpLaunch): McpLaunch {
 
 const isWindowsPath = (p: string) => p.includes('\\')
 
-/** The app's snippet: the bare name once jianjioffice is on the PATH, else the launcher itself. */
+/** The app's snippet: the bare name once jianjingoffice is on the PATH, else the launcher itself. */
 export function mcpLaunch(
   cli: {
     status: string
@@ -37,7 +37,10 @@ export function mcpLaunch(
   const dir = cli.launcherDir
   if (isWindowsPath(dir)) return compact(windowsAppLaunch(dir), opts)
   const onPath = cli.status === 'present' && !cli.pathHint
-  return compact({ command: onPath ? 'jianjioffice' : `${dir}/jianjioffice`, args: ['mcp'] }, opts)
+  return compact(
+    { command: onPath ? 'jianjingoffice' : `${dir}/jianjingoffice`, args: ['mcp'] },
+    opts,
+  )
 }
 
 function compact(launch: McpLaunch, opts: { compactSchemas?: boolean }): McpLaunch {
@@ -46,8 +49,8 @@ function compact(launch: McpLaunch, opts: { compactSchemas?: boolean }): McpLaun
 
 function windowsAppLaunch(dir: string): McpLaunch {
   return {
-    command: `${dir}\\..\\..\\JianjiOffice.exe`,
-    args: [`${dir}\\jianjioffice.cjs`, 'mcp'],
+    command: `${dir}\\..\\..\\JianjingOffice.exe`,
+    args: [`${dir}\\jianjingoffice.cjs`, 'mcp'],
     env: { ELECTRON_RUN_AS_NODE: '1' },
   }
 }
@@ -63,8 +66,8 @@ export interface LauncherLaunchOptions {
 /**
  * `mcp install`: always the absolute launcher, never the bare name. On Windows
  * the packaged app is run as Node (same entry as the app's snippet); a checkout
- * has no JianjiOffice.exe beside it and runs the bundle on the system node, as the
- * bin/jianjioffice script does.
+ * has no JianjingOffice.exe beside it and runs the bundle on the system node, as the
+ * bin/jianjingoffice script does.
  */
 export function mcpLaunchFromLauncher(
   launcher: string,
@@ -75,10 +78,10 @@ export function mcpLaunchFromLauncher(
   const sep = isWindowsPath(launcher) ? '\\' : '/'
   const dir = launcher.slice(0, Math.max(launcher.lastIndexOf('\\'), launcher.lastIndexOf('/')))
   const exists = opts.exists ?? (() => false)
-  if (exists(`${dir}${sep}..${sep}..${sep}JianjiOffice.exe`))
+  if (exists(`${dir}${sep}..${sep}..${sep}JianjingOffice.exe`))
     return compact(windowsAppLaunch(dir), opts)
-  const bundle = exists(`${dir}${sep}jianjioffice.cjs`)
-    ? `${dir}${sep}jianjioffice.cjs`
-    : `${dir}${sep}..${sep}dist${sep}jianjioffice.cjs`
+  const bundle = exists(`${dir}${sep}jianjingoffice.cjs`)
+    ? `${dir}${sep}jianjingoffice.cjs`
+    : `${dir}${sep}..${sep}dist${sep}jianjingoffice.cjs`
   return compact({ command: 'node', args: [bundle, 'mcp'] }, opts)
 }

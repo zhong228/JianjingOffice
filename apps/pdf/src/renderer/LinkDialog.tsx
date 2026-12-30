@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ReactElement } from 'react'
-import { NumberSpin, fieldLabel } from '@jianjioffice/ui'
+import { NumberSpin, fieldLabel } from '@jianjingoffice/ui'
 import type { TFunc } from './i18n/locale'
 import { FieldError } from './field-error'
 import { useModalDialog } from './modal-dialog'

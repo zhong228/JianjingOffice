@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonHe } from '@jianjioffice/i18n'
+import { ribbonCommonHe } from '@jianjingoffice/i18n'
 
 export const he = {
   ...ribbonCommonHe,
@@ -1416,7 +1416,7 @@ export const he = {
   ribbonPasteFormatHtml: 'תבנית HTML',
   ribbonPasteFormatText: 'טקסט Unicode לא מעוצב',
   ribbonPasteFormatPicture: 'תמונה (PNG)',
-  ribbonPasteFormatObject: 'אובייקט JianjiOffice Slides',
+  ribbonPasteFormatObject: 'אובייקט JianjingOffice Slides',
   ribbonAnimPainter: 'מברשת הנפשה',
   ribbonAnimTrigger: 'גורם מפעיל',
   ribbonAnimTriggerOnClickOf: 'בלחיצה על',

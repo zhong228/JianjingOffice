@@ -8,7 +8,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { pressCell } from './sheets-grid'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-basic.xlsx')
 
@@ -38,7 +38,7 @@ function sheetXml(workbookPath: string): string {
 test.describe('sheets: the grid grows ahead of the viewport', () => {
   test('the cursor can travel past column Z, and a cell written there survives save', async () => {
     test.setTimeout(180_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-e2e-grid-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-e2e-grid-'))
     const workbook = join(scratch, 'grid-growth.xlsx')
     await copyFile(FIXTURE, workbook)
 

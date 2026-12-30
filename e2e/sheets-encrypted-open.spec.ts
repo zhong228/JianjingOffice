@@ -19,7 +19,7 @@ async function withDialog(
   bytes: Buffer,
   run: (dialog: Locator, open: (password: string) => Promise<void>, page: Page) => Promise<void>,
 ): Promise<void> {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-encrypted-open-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-encrypted-open-'))
   const openFile = join(dir, name)
   await writeFile(openFile, bytes)
   const video = `sheets-encrypted-open-${name}`

@@ -1,4 +1,4 @@
-import { WORDART_PRESETS } from '@jianjioffice/ui'
+import { WORDART_PRESETS } from '@jianjingoffice/ui'
 import type { CommandId } from '../../shared/commands'
 import type { InsertKind, MasterViewKind, ReorderDirection, TextVert } from '../../shared/ipc'
 import type { ActionCtx } from '../action-context'

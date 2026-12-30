@@ -5,7 +5,7 @@
  *
  * The other fourteen figures are the running app. `install`, `cli` and `mcp` are
  * not screens, so they cannot be captured the way the app is: there is no window
- * that lists the installer files, prints `jianjioffice --help`, or registers an MCP
+ * that lists the installer files, prints `jianjingoffice --help`, or registers an MCP
  * server. Composing those by hand would put invented text in a committed PNG, so
  * every line in these three figures is stdout captured from the real binary.
  *
@@ -15,14 +15,14 @@
  * `packages/pptx-ops/src/op-docs.ts` imports its op guides with Vite's `?raw`
  * suffix, which is not a Node loader feature, so the run dies on
  * `ERR_UNKNOWN_FILE_EXTENSION ".md"`. The supported build is the esbuild bundle
- * (`npm run build -w @jianjioffice/cli`), which resolves `?raw` and is what the
+ * (`npm run build -w @jianjingoffice/cli`), which resolves `?raw` and is what the
  * packaged app actually ships. So the figure shows what the shipped command
  * prints, not what a source run would.
  *
  * ## Why mcp is captured with `--help` and not `mcp install all`
  *
  * Both were run. `mcp install all` and `mcp list` print the absolute path of the
- * resolved `jianjioffice` binary and the absolute path of every agent's config file
+ * resolved `jianjingoffice` binary and the absolute path of every agent's config file
  * under `$HOME`, so a capture of either puts this machine's build path and
  * account name into a committed PNG and churns on every run. `mcp --help` is the
  * same real command printing its real usage, carries no path at all, and covers
@@ -60,7 +60,7 @@ import { join, resolve } from 'node:path'
 const REPO = resolve(__dirname, '..')
 const SHELL_DIR = join(REPO, 'apps/shell')
 const OUT_DIR = join(REPO, 'apps/shell/src/renderer/src/i18n/help/topics/img')
-const CLI_BUNDLE = join(REPO, 'packages/cli/dist/jianjioffice.cjs')
+const CLI_BUNDLE = join(REPO, 'packages/cli/dist/jianjingoffice.cjs')
 
 /** Only these three names; the other figures in OUT_DIR belong to the other script. */
 type Figure = 'cli' | 'mcp' | 'install'
@@ -81,7 +81,7 @@ function capture(args: string[], env: NodeJS.ProcessEnv = {}): string {
   })
   if (run.error) throw run.error
   const out = `${run.stdout ?? ''}${run.stderr ?? ''}`.replace(/\s+$/, '')
-  if (!out) throw new Error(`jianjioffice ${args.join(' ')} printed nothing (exit ${run.status})`)
+  if (!out) throw new Error(`jianjingoffice ${args.join(' ')} printed nothing (exit ${run.status})`)
   return out
 }
 
@@ -89,13 +89,15 @@ function capture(args: string[], env: NodeJS.ProcessEnv = {}): string {
 function ensureCliBundle(): void {
   if (existsSync(CLI_BUNDLE)) return
   process.stdout.write('building the CLI bundle...\n')
-  const build = spawnSync('npm', ['run', 'build', '-w', '@jianjioffice/cli'], {
+  const build = spawnSync('npm', ['run', 'build', '-w', '@jianjingoffice/cli'], {
     cwd: REPO,
     encoding: 'utf8',
     stdio: 'inherit',
   })
   if (build.status !== 0 || !existsSync(CLI_BUNDLE)) {
-    throw new Error('could not build packages/cli; run npm run build -w @jianjioffice/cli by hand')
+    throw new Error(
+      'could not build packages/cli; run npm run build -w @jianjingoffice/cli by hand',
+    )
   }
 }
 
@@ -167,7 +169,7 @@ function figureHtml(title: string, blocks: { command: string; output: string }[]
 </style></head>
 <body>
   <div class="card">
-    <div class="head"><span class="app">JianjiOffice</span><span class="sep">—</span><span>${escapeHtml(title)}</span></div>
+    <div class="head"><span class="app">JianjingOffice</span><span class="sep">—</span><span>${escapeHtml(title)}</span></div>
     <div class="term">
 ${body}
     </div>
@@ -252,7 +254,7 @@ async function shootInstall(): Promise<void> {
       'apps/shell is not built; run `npm run build:all` first so the About pane can be captured',
     )
   }
-  const root = mkdtempSync(join(tmpdir(), 'jianjioffice-install-figs-'))
+  const root = mkdtempSync(join(tmpdir(), 'jianjingoffice-install-figs-'))
   const home = join(root, 'home')
   const userData = join(root, 'userdata')
   for (const dir of [home, userData]) mkdirSync(dir, { recursive: true })
@@ -271,10 +273,10 @@ async function shootInstall(): Promise<void> {
       env: {
         ...hostEnv,
         HOME: home,
-        JIANJIOFFICE_USER_DATA: userData,
-        JIANJIOFFICE_AUTH_DIR: join(home, '.jianjioffice'),
-        JIANJIOFFICE_NO_SPARE_VIEW: '1',
-        JIANJIOFFICE_LANG: 'en',
+        JIANJINGOFFICE_USER_DATA: userData,
+        JIANJINGOFFICE_AUTH_DIR: join(home, '.jianjingoffice'),
+        JIANJINGOFFICE_NO_SPARE_VIEW: '1',
+        JIANJINGOFFICE_LANG: 'en',
       },
     })
     const page: Page = app.windows()[0] ?? (await app.firstWindow())
@@ -317,8 +319,8 @@ async function main(): Promise<void> {
   if (take('cli')) {
     ensureCliBundle()
     await shootHtml(
-      figureHtml('jianjioffice --help', [
-        { command: 'jianjioffice --help', output: capture(['--help']) },
+      figureHtml('jianjingoffice --help', [
+        { command: 'jianjingoffice --help', output: capture(['--help']) },
       ]),
       'cli',
     )
@@ -327,8 +329,8 @@ async function main(): Promise<void> {
   if (take('mcp')) {
     ensureCliBundle()
     await shootHtml(
-      figureHtml('jianjioffice mcp --help', [
-        { command: 'jianjioffice mcp --help', output: capture(['mcp', '--help']) },
+      figureHtml('jianjingoffice mcp --help', [
+        { command: 'jianjingoffice mcp --help', output: capture(['mcp', '--help']) },
       ]),
       'mcp',
     )

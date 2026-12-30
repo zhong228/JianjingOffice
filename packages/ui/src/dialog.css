@@ -406,7 +406,7 @@
   opacity: 0.5;
 }
 
-/* JianjiOffice DS checkbox: a grey outline, solid black when checked */
+/* JianjingOffice DS checkbox: a grey outline, solid black when checked */
 :is(.modal.dlg .dlg-check input, .gs-controls input:is([type='checkbox'], [type='radio'])) {
   display: grid;
   place-items: center;
@@ -556,7 +556,7 @@
 }
 
 /* A thin rail with a white knob on it. How far along the value is, 0 to 1, comes from the
-   element as --range-at (rangeAt() in @jianjioffice/ui); without it the rail is one colour. */
+   element as --range-at (rangeAt() in @jianjingoffice/ui); without it the rail is one colour. */
 :is(.modal.modal, .gs-controls, .gs-imgdlg) input[type='range'] {
   --range-rail: light-dark(#d6d6d6, #505050);
   --range-done: light-dark(#8c8c8c, #a3a3a3);

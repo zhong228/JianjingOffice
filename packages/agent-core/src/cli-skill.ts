@@ -3,15 +3,15 @@ import type { AgentSkill, ExecutedToolCall } from './skill'
 import { kbCiteHref } from './knowledge-base-skill'
 
 /**
- * The bundled `jianjioffice` command line as an agent skill: the same engine the
- * CLI, `jianjioffice mcp` and the app's own MCP server expose, driven here by the
+ * The bundled `jianjingoffice` command line as an agent skill: the same engine the
+ * CLI, `jianjingoffice mcp` and the app's own MCP server expose, driven here by the
  * in-app loop. The host owns the one dangerous operation (spawning the CLI):
  * it fixes the executable, confines reads and writes to the roots it hands
  * out, and stages the files the model writes into a per-conversation work
  * directory. This file only shapes the tools and the workflow prompt.
  */
 
-export const RUN_JIANJIOFFICE_TOOL = 'run_jianjioffice'
+export const RUN_JIANJINGOFFICE_TOOL = 'run_jianjingoffice'
 export const LOAD_GUIDE_TOOL = 'load_guide'
 
 export const GUIDE_DOMAINS = ['docs', 'sheets', 'slides'] as const
@@ -58,13 +58,13 @@ export interface CliSkill extends AgentSkill {
 
 const MAX_OUTPUT_CHARS = 24_000
 
-const CLI_SYSTEM_PROMPT = `## Building documents with jianjioffice
-run_jianjioffice runs the bundled jianjioffice command line (always with --json) and
+const CLI_SYSTEM_PROMPT = `## Building documents with jianjingoffice
+run_jianjingoffice runs the bundled jianjingoffice command line (always with --json) and
 returns its JSON result. Use it whenever the user wants a real file built from
 their material: a Word report with headings and tables, a workbook with live
 formulas and charts, a slide deck. Plain prose a user only wants saved can go
 through create_document; anything with structure, formulas, several files as
-sources, or a .xlsx / .pptx result goes through run_jianjioffice.
+sources, or a .xlsx / .pptx result goes through run_jianjingoffice.
 - Paths: the context names a work directory and an output directory. Write
   ops, specs, markdown and other inputs with the files argument (names relative
   to the work directory), reference them by that relative name in args, and put
@@ -96,7 +96,7 @@ sources, or a .xlsx / .pptx result goes through run_jianjioffice.
   you need to check the layout.
 - Report the result briefly and link each finished file as
   [file name](cite link), copying the cite link the tool returned exactly.
-  Only claim a file was created when run_jianjioffice returned status "ok".`
+  Only claim a file was created when run_jianjingoffice returned status "ok".`
 
 // save-only phrasing, as in create-document-skill: "created"/"generated" also describe corpus facts
 const CLAIMS_BUILT =
@@ -150,9 +150,9 @@ export function createCliSkill(deps: CliSkillDeps): CliSkill {
   const created: string[] = []
 
   const runTool: AgentToolDef = {
-    name: RUN_JIANJIOFFICE_TOOL,
+    name: RUN_JIANJINGOFFICE_TOOL,
     description:
-      'Run the bundled jianjioffice command line and return its JSON result. args is the command ' +
+      'Run the bundled jianjingoffice command line and return its JSON result. args is the command ' +
       'and its arguments (--json is added), e.g. ["create","--type","docx","--from","report.md","--out","<output dir>/Report.docx"]. ' +
       'files stages inputs into the work directory first (relative names), so ops, specs and markdown ' +
       'never have to be quoted on the command line. Finished documents go under the output directory with --out.',
@@ -162,7 +162,7 @@ export function createCliSkill(deps: CliSkillDeps): CliSkill {
         args: {
           type: 'array',
           items: { type: 'string' },
-          description: 'the jianjioffice command and its arguments, one string each',
+          description: 'the jianjingoffice command and its arguments, one string each',
         },
         files: {
           type: 'array',
@@ -184,7 +184,7 @@ export function createCliSkill(deps: CliSkillDeps): CliSkill {
   const guideTool: AgentToolDef = {
     name: LOAD_GUIDE_TOOL,
     description:
-      'The op reference and design guides for one domain (what "jianjioffice guide" prints). ' +
+      'The op reference and design guides for one domain (what "jianjingoffice guide" prints). ' +
       'Call it before writing ops or a deck spec; topic narrows it to a group, one op, "design" or "spec" (slides).',
     inputSchema: {
       type: 'object',
@@ -225,14 +225,14 @@ export function createCliSkill(deps: CliSkillDeps): CliSkill {
   }
 
   return {
-    id: 'jianjioffice-cli',
+    id: 'jianjingoffice-cli',
     systemPrompt: CLI_SYSTEM_PROMPT,
     tools: [runTool, guideTool],
     createdPaths: () => created,
     buildContext: () => {
       const ctx = deps.context()
       if (!ctx) return ''
-      return `jianjioffice directories:\n  work directory: ${ctx.workDir}\n  output directory: ${ctx.outDir}`
+      return `jianjingoffice directories:\n  work directory: ${ctx.workDir}\n  output directory: ${ctx.outDir}`
     },
     executeTool: async (call) => {
       if (call.name === LOAD_GUIDE_TOOL) {
@@ -248,7 +248,7 @@ export function createCliSkill(deps: CliSkillDeps): CliSkill {
         const args = ['guide', domain, ...(topic ? [topic] : [])]
         return execute({ args }, `guide ${domain}${topic ? ` ${topic}` : ''}`, true)
       }
-      if (call.name !== RUN_JIANJIOFFICE_TOOL) {
+      if (call.name !== RUN_JIANJINGOFFICE_TOOL) {
         return { output: `unknown tool: ${call.name}`, isError: true, summary: call.name }
       }
       const args = stringList(call.input.args)
@@ -268,21 +268,21 @@ export function createCliSkill(deps: CliSkillDeps): CliSkill {
         }
       }
       try {
-        return await execute({ args, files }, `jianjioffice ${args.slice(0, 3).join(' ')}`)
+        return await execute({ args, files }, `jianjingoffice ${args.slice(0, 3).join(' ')}`)
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error)
         return {
-          output: `jianjioffice could not run: ${message}`,
+          output: `jianjingoffice could not run: ${message}`,
           isError: true,
           summary: 'cli failed',
         }
       }
     },
     verifyResponse: (finalText, executed: readonly ExecutedToolCall[]) => {
-      const built = executed.some((c) => c.name === RUN_JIANJIOFFICE_TOOL && c.ok)
+      const built = executed.some((c) => c.name === RUN_JIANJINGOFFICE_TOOL && c.ok)
       if (built || !CLAIMS_BUILT.test(finalText)) return null
       return (
-        'The reply says a file was built or saved, but no run_jianjioffice call succeeded in this run. ' +
+        'The reply says a file was built or saved, but no run_jianjingoffice call succeeded in this run. ' +
         'Say plainly that nothing was written, or build the file first.'
       )
     },

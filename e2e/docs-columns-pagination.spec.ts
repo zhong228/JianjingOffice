@@ -308,7 +308,7 @@ async function setZoom(page: Page, percent: number) {
 test.describe('Docs columns over several pages', () => {
   for (const layout of LAYOUTS) {
     test(`${layout.name}: the columns turn at every page bottom and the page band crosses the paper`, async () => {
-      const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-columns-')))
+      const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-columns-')))
       const docPath = join(dir, 'columns.docx')
       writeFileSync(
         docPath,
@@ -533,7 +533,7 @@ const cellPoint = async (page: Page, text: string) => {
 test.describe('Docs tables in columns', () => {
   for (const layout of TABLES) {
     test(`${layout.name}: a table runs on row by row at the top of the next column`, async () => {
-      const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-columns-')))
+      const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-columns-')))
       const docPath = join(dir, 'table.docx')
       const text = paragraphs(layout.before + 14)
       const at = text.split('</w:p>').slice(0, layout.before).join('</w:p>').length + 6
@@ -686,7 +686,7 @@ test.describe('Docs tables in columns on a 1x display', () => {
   ]
   for (const doc of DOCS) {
     test(`${doc.name}: below 100% the text under the table stays under it and the columns start at the page top`, async () => {
-      const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-columns-')))
+      const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-columns-')))
       const docPath = join(dir, 'tables.docx')
       writeFileSync(
         docPath,
@@ -731,7 +731,7 @@ test.describe('Docs tables in columns on a 1x display', () => {
   }
 
   test('page borders, line numbers, column rules and change bars follow a page that ends lower', async () => {
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-columns-')))
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-columns-')))
     const docPath = join(dir, 'tables.docx')
     const edge = (side: string) =>
       `<w:${side} w:val="single" w:sz="12" w:space="24" w:color="2060C0"/>`
@@ -891,7 +891,7 @@ test.describe('Docs tables in columns on a 1x display', () => {
   })
 
   test('Multiple Pages paints the page after such a table from its own top', async () => {
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-columns-')))
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-columns-')))
     const docPath = join(dir, 'tables.docx')
     writeFileSync(
       docPath,

@@ -88,7 +88,7 @@ export interface Scene {
   dir: string
   site: Site
   reply: string
-  /** the text of the Word document in front in JianjiOffice */
+  /** the text of the Word document in front in JianjingOffice */
   document: string
 }
 
@@ -199,13 +199,13 @@ export const TASKS: Task[] = [
   },
   {
     id: 'web-to-document',
-    say: 'Find the third quarter container figure on the web page in Safari and add it at the end of the Word document in JianjiOffice',
+    say: 'Find the third quarter container figure on the web page in Safari and add it at the end of the Word document in JianjingOffice',
     prepare: ({ site }) => [{ app: 'Safari', target: `${site.url}/report` }],
     done: ({ document }) => /7,?316/.test(document),
   },
   {
     id: 'file-to-document',
-    say: 'Copy the two lines from the TextEdit window to the end of the Word document in JianjiOffice',
+    say: 'Copy the two lines from the TextEdit window to the end of the Word document in JianjingOffice',
     prepare: ({ dir }) => [
       {
         app: 'TextEdit',
@@ -356,7 +356,7 @@ export const HARD: Task[] = [
   },
   {
     id: 'sources-to-document',
-    say: 'Add the third quarter container figure from the Safari page and the two lines from the TextEdit window to the end of the Word document in JianjiOffice',
+    say: 'Add the third quarter container figure from the Safari page and the two lines from the TextEdit window to the end of the Word document in JianjingOffice',
     prepare: ({ dir, site }) => [
       { app: 'TextEdit', target: put(dir, 'quote.txt', QUOTE) },
       { app: 'Safari', target: `${site.url}/report` },

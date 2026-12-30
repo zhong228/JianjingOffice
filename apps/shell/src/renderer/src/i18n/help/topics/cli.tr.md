@@ -1,18 +1,17 @@
 # Komut satırı ve aracılar
 
-Her kurulum, pencerenin kullandığı motorların aynısını süren bir `jianjioffice` komutuyla gelir — aynı ayrıştırıcılar, aynı yazıcı, aynı işleyici. Uygulamanın kaydettiği dosya ile komutun yazdığı dosya aynı dosyadır ve uygulamanın AI panelinin geçtiği bir denetimden komut da geçer.
+Her kurulum, pencerenin kullandığı motorların aynısını süren bir `jianjingoffice` komutuyla gelir — aynı ayrıştırıcılar, aynı yazıcı, aynı işleyici. Uygulamanın kaydettiği dosya ile komutun yazdığı dosya aynı dosyadır ve uygulamanın AI panelinin geçtiği bir denetimden komut da geçer.
 
 ```sh
-jianjioffice --help          # every command
-jianjioffice guide slides    # the op reference, for writing your own
+jianjingoffice --help          # every command
+jianjingoffice guide slides    # the op reference, for writing your own
 ```
 
 Tüm yüzey tek ekranda budur — her komut ne yaptığını söyleyen bir satırla, ardından genel seçenekler ve çıkış kodları:
 
-
 ## Komutu edinme
 
-macOS ve Windows komutu uygulama paketinin içinde sunar. Adıyla kullanmak için bir kez `jianjioffice install-cli` çalıştırın: paketli ikili dosyayı PATH'inizdeki bir dizine bağlar — macOS'ta Homebrew öneki olmayan `/usr/local/bin` dizinine (Homebrew'un kendi dizinlerine asla dokunulmaz), aksi halde kullanıcı bin dizininize — ya da Windows'ta kullanıcı `PATH`'inize.
+macOS ve Windows komutu uygulama paketinin içinde sunar. Adıyla kullanmak için bir kez `jianjingoffice install-cli` çalıştırın: paketli ikili dosyayı PATH'inizdeki bir dizine bağlar — macOS'ta Homebrew öneki olmayan `/usr/local/bin` dizinine (Homebrew'un kendi dizinlerine asla dokunulmaz), aksi halde kullanıcı bin dizininize — ya da Windows'ta kullanıcı `PATH`'inize.
 
 ## Bilinmeye değer komutlar
 
@@ -30,26 +29,26 @@ macOS ve Windows komutu uygulama paketinin içinde sunar. Adıyla kullanmak içi
 | `merge`           | Bir `.docx`, `.pptx` veya `.xlsx` şablonundaki `{{key}}` yer tutucularını doldurur.                                                                                                                              |
 | `capabilities`    | Bu makinede hangi bulut özelliklerinin yapılandırıldığını bildirir.                                                                                                                                              |
 | `guide`           | Op başvurusu ve tasarım kılavuzları; yürütücünün doğruladığı tanımların aynısından üretilir — bu yüzden `apply` komutunun kabul ettiğinden sapamaz. `--json` her op'un şemasıyla birlikte döndürür.              |
-| `install-cli`     | `jianjioffice` komutunu `PATH`'e ekler.                                                                                                                                                                             |
-| `skill`           | Bu makinede bulunan kodlama aracılarını listeler ve JianjiOffice becerisini bunlara kurar ya da günceller.                                                                                                          |
+| `install-cli`     | `jianjingoffice` komutunu `PATH`'e ekler.                                                                                                                                                                        |
+| `skill`           | Bu makinede bulunan kodlama aracılarını listeler ve JianjingOffice becerisini bunlara kurar ya da günceller.                                                                                                     |
 | `mcp`             | Her komutu bir Model Context Protocol aracı olarak sunar. Bkz. **Bir kodlama aracısı bağlama**.                                                                                                                  |
 
 ## Düzenleme: docs, sheets, slides
 
-`jianjioffice docs`, `jianjioffice sheet` ve `jianjioffice slides` komutlarının her biri önce bir alt komut alır — `read`, `apply`, `check` ve slides için `audit`, `render`, `replace` — ve uygulamanın kullandığı yazma yolundan geçer. Ortak bir sözcük dağarcığı paylaşırlar: bir **op** tek bir düzenlemedir, bir **spec** ise sırayla uygulanan op listesidir.
+`jianjingoffice docs`, `jianjingoffice sheet` ve `jianjingoffice slides` komutlarının her biri önce bir alt komut alır — `read`, `apply`, `check` ve slides için `audit`, `render`, `replace` — ve uygulamanın kullandığı yazma yolundan geçer. Ortak bir sözcük dağarcığı paylaşırlar: bir **op** tek bir düzenlemedir, bir **spec** ise sırayla uygulanan op listesidir.
 
 ```sh
-jianjioffice sheet read report.xlsx
-jianjioffice slides apply deck.pptx --ops ops.json --dry-run
-jianjioffice docs apply brief.docx --ops ops.json
+jianjingoffice sheet read report.xlsx
+jianjingoffice slides apply deck.pptx --ops ops.json --dry-run
+jianjingoffice docs apply brief.docx --ops ops.json
 ```
 
 `--dry-run` bir toplu işin ne yapacağını bildirir ve hiçbir şey yazmaz; bir spec'i yerine oturmadan önce denetlemenin ucuz yolu budur. Uygulamadaki AI paneli tam olarak bu op'lar üzerinde çalışır, dolayısıyla ondan isteyebildiğiniz her şeyi betikleyebilirsiniz.
 
 ## Model Context Protocol
 
-`jianjioffice mcp` her komutu bir MCP aracı olarak sunar ve `jianjioffice mcp install <agent|all>` bunu bir kodlama aracısının kendi yapılandırmasına kaydeder. O taraf için bkz. **Bir kodlama aracısı bağlama**.
+`jianjingoffice mcp` her komutu bir MCP aracı olarak sunar ve `jianjingoffice mcp install <agent|all>` bunu bir kodlama aracısının kendi yapılandırmasına kaydeder. O taraf için bkz. **Bir kodlama aracısı bağlama**.
 
 ## Komutun yapmadıkları
 
-Dosyayı okur ve yazar. Uygulama değildir: pencere yoktur ve uygulama içi güncelleme iletişim kutusu geçerli değildir. Pencereye ihtiyaç duyan her şey — AI paneli, işlenmiş bir slayt üzerindeki kalite denetimi — dosyayı açmanızı beklemek zorundadır. `jianjioffice render` pikselleri pencere olmadan verir ve `jianjioffice slides` bir sununun düzenini kendi başına denetler.
+Dosyayı okur ve yazar. Uygulama değildir: pencere yoktur ve uygulama içi güncelleme iletişim kutusu geçerli değildir. Pencereye ihtiyaç duyan her şey — AI paneli, işlenmiş bir slayt üzerindeki kalite denetimi — dosyayı açmanızı beklemek zorundadır. `jianjingoffice render` pikselleri pencere olmadan verir ve `jianjingoffice slides` bir sununun düzenini kendi başına denetler.

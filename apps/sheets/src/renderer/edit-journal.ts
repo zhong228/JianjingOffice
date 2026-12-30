@@ -18,13 +18,16 @@ import type {
   WorkbookCellImageAdd,
   WorkbookCellImageRemoval,
 } from '../shared/desktop-api'
-import { columnLabel, parseRange } from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import { fillDisplayColor, resolveStyleColor } from '@jianjioffice/xlsx-gateway/domain/style-color'
-import { splitSheetRef } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
+import { columnLabel, parseRange } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import {
+  fillDisplayColor,
+  resolveStyleColor,
+} from '@jianjingoffice/xlsx-gateway/domain/style-color'
+import { splitSheetRef } from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
 import { CHART_CATEGORY_WIRE_MAX, CHART_TEXT_WIRE_MAX } from '../shared/desktop-api'
-import type { PageMarginsSetting } from '@jianjioffice/xlsx-gateway/shared/edit-schemas'
-import { MAX_GRID_COLUMNS, MAX_GRID_ROWS } from '@jianjioffice/xlsx-gateway/shared/grid-bounds'
-import { ADDABLE_SHAPE_TYPES } from '@jianjioffice/xlsx-gateway/shared/shape-types'
+import type { PageMarginsSetting } from '@jianjingoffice/xlsx-gateway/shared/edit-schemas'
+import { MAX_GRID_COLUMNS, MAX_GRID_ROWS } from '@jianjingoffice/xlsx-gateway/shared/grid-bounds'
+import { ADDABLE_SHAPE_TYPES } from '@jianjingoffice/xlsx-gateway/shared/shape-types'
 import { CENTER_ACROSS_ALIGN } from './center-across'
 import { INDENT_STEP_PX } from './selection-format'
 import { mapAreasToScreen, mapTitleRowsToScreen } from './print-settings'

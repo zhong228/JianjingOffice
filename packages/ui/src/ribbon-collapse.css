@@ -51,7 +51,7 @@
   margin-left: 4px;
 }
 
-/* The JianjiOffice entry on the tab row while the ribbon is collapsed: a quick-access
+/* The JianjingOffice entry on the tab row while the ribbon is collapsed: a quick-access
  * button whose mark is a solid brand badge, so it keeps full-strength text ink.
  * No pressed plate while the AI panel is open: the panel shows that for itself */
 .ribbon-collapsible .ribbon-tabs .ribbon-ai-btn {

@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path'
 import type { Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl, type LaunchedApp } from './helpers'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-basic.xlsx')
 const MAX_ROW_PX = 546
@@ -23,7 +23,7 @@ interface Facade {
   undo(): Promise<boolean>
   redo(): Promise<boolean>
 }
-type DebugWindow = { __jianjiofficeDebug: { univerAPI: Facade } }
+type DebugWindow = { __jianjingofficeDebug: { univerAPI: Facade } }
 
 async function waitForWorkbook(page: Page): Promise<void> {
   await page.waitForFunction(() => document.body.textContent?.includes('Sheet1'), null, {
@@ -40,7 +40,7 @@ async function launch(workbook: string, videoDir: string): Promise<[LaunchedApp,
 }
 
 async function scratchWorkbook(): Promise<string> {
-  const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-axislimit-e2e-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-axislimit-e2e-'))
   const workbook = join(scratch, 'sizes.xlsx')
   await copyFile(FIXTURE, workbook)
   return workbook
@@ -64,7 +64,7 @@ function rowTag(workbook: string, rowNumber: number): string | undefined {
 const sizes = (page: Page, row: number, column: number) =>
   page.evaluate(
     ([row, column]) => {
-      const sheet = (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+      const sheet = (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
         .getActiveWorkbook()
         .getActiveSheet()
       return {
@@ -123,7 +123,7 @@ test.describe('sheets: a row or column never grows past what Excel allows', () =
       expect((await sizes(sheets, 0, 0)).column).toBeGreaterThan(before.column + 200)
       // No window is 255 characters wide: the rest of the pull is the command a drag runs.
       await sheets.evaluate(async () => {
-        const api = (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+        const api = (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
         await api.executeCommand('sheet.command.delta-column-width', { anchorCol: 0, deltaX: 2500 })
       })
       const capped = await sizes(sheets, 0, 0)
@@ -131,7 +131,7 @@ test.describe('sheets: a row or column never grows past what Excel allows', () =
       expect(capped.column).toBeLessThan(2300)
 
       await sheets.evaluate(async () => {
-        const api = (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+        const api = (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
         await api.undo()
         await api.redo()
       })
@@ -160,7 +160,7 @@ test.describe('sheets: a row or column never grows past what Excel allows', () =
     let [launched, sheets] = await launch(workbook, 'sheets-axis-limit-paste')
     try {
       await sheets.evaluate(() => {
-        const cell = (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+        const cell = (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
           .getActiveWorkbook()
           .getActiveSheet()
           .getRange(7, 5)
@@ -178,7 +178,7 @@ test.describe('sheets: a row or column never grows past what Excel allows', () =
 
       const rows = { startRow: 7, endRow: 7, startColumn: 0, endColumn: 20 }
       await sheets.evaluate(async (rows) => {
-        const api = (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+        const api = (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
         await api.executeCommand('sheet.command.set-row-height', { ranges: [rows], value: 40 })
         await api.executeCommand('sheet.command.set-row-is-auto-height', { ranges: [rows] })
       }, rows)

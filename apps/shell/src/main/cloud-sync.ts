@@ -6,10 +6,15 @@ import {
   configuredDefaultSaveDir,
   DEFAULT_SAVE_DIR_KEY,
   mkdirDirs,
-} from '@jianjioffice/electron-utils/default-save-dir'
+} from '@jianjingoffice/electron-utils/default-save-dir'
 import { writeAppSetting } from './app-settings'
 import { CloudSyncError, WebDavClient, type CloudRemote } from './webdav-client'
-import { GuangyaCloudClient, GUANGYA_WEB_URL, type GuangyaSmsSession, type GuangyaTokens } from './guangya-client'
+import {
+  GuangyaCloudClient,
+  GUANGYA_WEB_URL,
+  type GuangyaSmsSession,
+  type GuangyaTokens,
+} from './guangya-client'
 import {
   CLOUD_FOLDER_NAME,
   CLOUD_SYNC_CHANNELS,
@@ -20,11 +25,11 @@ import {
 } from '../shared/cloud-sync-api'
 
 /**
- * JianjiOffice cloud sync engine
+ * JianjingOffice cloud sync engine
  *
  * Design goals (beginner-friendly):
- * - Default local sync folder works out of the box: documents live in <Documents>/JianjiOffice with no account needed
- * - Once a provider is bound, create the JianjiOffice folder automatically and handle upload, timestamp comparison and restore of locally deleted files
+ * - Default local sync folder works out of the box: documents live in <Documents>/JianjingOffice with no account needed
+ * - Once a provider is bound, create the JianjingOffice folder automatically and handle upload, timestamp comparison and restore of locally deleted files
  * - Encrypt the secret with OS safeStorage on this device; only one provider is bound at a time
  */
 
@@ -134,7 +139,9 @@ function decryptSecret(enc: string): string {
 }
 
 function isSyncableFile(name: string): boolean {
-  return !name.startsWith('.') && SYNC_EXTENSIONS.has(name.slice(name.lastIndexOf('.')).toLowerCase())
+  return (
+    !name.startsWith('.') && SYNC_EXTENSIONS.has(name.slice(name.lastIndexOf('.')).toLowerCase())
+  )
 }
 
 function scanLocalFiles(dir: string): LocalFileInfo[] {
@@ -206,11 +213,13 @@ export class CloudSyncService {
 
   private client(): CloudRemote | null {
     if (this.config.mode === 'guangya') {
-      const accessToken = decryptSecret(this.config.accessTokenEnc) || this.sessionTokens?.accessToken || ''
+      const accessToken =
+        decryptSecret(this.config.accessTokenEnc) || this.sessionTokens?.accessToken || ''
       if (!accessToken) return null
       return new GuangyaCloudClient({
         accessToken,
-        refreshToken: decryptSecret(this.config.refreshTokenEnc) || this.sessionTokens?.refreshToken || '',
+        refreshToken:
+          decryptSecret(this.config.refreshTokenEnc) || this.sessionTokens?.refreshToken || '',
         deviceId: this.config.deviceId || this.sessionTokens?.deviceId || '',
         phone: this.config.phone || this.sessionTokens?.phone || '',
       })
@@ -228,14 +237,15 @@ export class CloudSyncService {
     const presetMeta = CLOUD_SYNC_PRESETS.find((p) => p.id === this.config.preset)
     const label = isCloud ? (presetMeta?.label ?? '我的云盘') : '同步文件夹'
     const localDir = this.ensureLocalDir()
-    const account = this.config.mode === 'guangya'
-      ? maskPhone(this.config.phone || this.sessionTokens?.phone || '')
-      : this.config.username
+    const account =
+      this.config.mode === 'guangya'
+        ? maskPhone(this.config.phone || this.sessionTokens?.phone || '')
+        : this.config.username
     return {
       mode: isCloud ? this.config.mode : 'local',
       preset: isCloud ? this.config.preset : 'localFolder',
       label,
-      account: isCloud ? (account || '已登录') : basename(localDir),
+      account: isCloud ? account || '已登录' : basename(localDir),
       localDir,
       remoteDir: isCloud ? `/${CLOUD_FOLDER_NAME}` : localDir,
       connected: true,
@@ -372,7 +382,11 @@ export class CloudSyncService {
 
   async verifySmsCode(phone: string, code: string): Promise<CloudSyncStatus> {
     const pending = this.smsSession
-    if (!pending || pending.phone !== (phone ?? '').trim() || Date.now() - pending.createdAt > 10 * 60_000) {
+    if (
+      !pending ||
+      pending.phone !== (phone ?? '').trim() ||
+      Date.now() - pending.createdAt > 10 * 60_000
+    ) {
       throw new CloudSyncError('验证码已过期，请重新获取验证码')
     }
     const tokens = await GuangyaCloudClient.loginWithSms(phone, pending.session, code)
@@ -424,7 +438,7 @@ export class CloudSyncService {
         sandbox: true,
         contextIsolation: true,
         nodeIntegration: false,
-        partition: 'persist:jianjioffice-guangya-web',
+        partition: 'persist:jianjingoffice-guangya-web',
       },
     })
     this.webWindow = win
@@ -454,9 +468,13 @@ export class CloudSyncService {
     }
     wc.debugger.on('message', (_event, method, params) => {
       if (method === 'Network.requestWillBeSent') {
-        const req = params as { requestId?: string; request?: { url?: string; headers?: Record<string, string> } }
+        const req = params as {
+          requestId?: string
+          request?: { url?: string; headers?: Record<string, string> }
+        }
         if (req.requestId && req.request?.headers) {
-          const deviceId = req.request.headers['X-Device-Id'] ?? req.request.headers['x-device-id'] ?? ''
+          const deviceId =
+            req.request.headers['X-Device-Id'] ?? req.request.headers['x-device-id'] ?? ''
           requests.set(req.requestId, deviceId)
         }
       }
@@ -492,7 +510,11 @@ export class CloudSyncService {
     win.on('closed', detach)
   }
 
-  private async applyWebTokens(accessToken: string, refreshToken: string, deviceId: string): Promise<void> {
+  private async applyWebTokens(
+    accessToken: string,
+    refreshToken: string,
+    deviceId: string,
+  ): Promise<void> {
     const client = new GuangyaCloudClient({
       accessToken,
       refreshToken,
@@ -576,7 +598,7 @@ export class CloudSyncService {
 
   async pickLocalDir(): Promise<string | null> {
     const result = await dialog.showOpenDialog({
-      title: '选择简极Office的同步文件夹',
+      title: '选择简境Office的同步文件夹',
       properties: ['openDirectory', 'createDirectory'],
       defaultPath: this.localDir,
     })
@@ -749,7 +771,10 @@ export function installCloudSync(): CloudSyncService {
     service?.sendSmsCode(typeof phone === 'string' ? phone : ''),
   )
   ipcMain.handle(CLOUD_SYNC_CHANNELS.verifySmsCode, (_event, phone: unknown, code: unknown) =>
-    service?.verifySmsCode(typeof phone === 'string' ? phone : '', typeof code === 'string' ? code : ''),
+    service?.verifySmsCode(
+      typeof phone === 'string' ? phone : '',
+      typeof code === 'string' ? code : '',
+    ),
   )
   ipcMain.handle(CLOUD_SYNC_CHANNELS.openWebPage, () => service?.openWebPage())
   ipcMain.handle(CLOUD_SYNC_CHANNELS.disconnect, () => service?.disconnect())

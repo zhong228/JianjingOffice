@@ -61,11 +61,11 @@ describe('media settings', () => {
     }
   })
 
-  it('defaults every provider to its default models and jianjioffice as the active one', () => {
+  it('defaults every provider to its default models and jianjingoffice as the active one', () => {
     const media = defaultAiMediaSettings()
-    expect(media.imageProvider).toBe('jianjioffice')
-    expect(media.analysisProvider).toBe('jianjioffice')
-    expect(media.videoAnalysisProvider).toBe('jianjioffice')
+    expect(media.imageProvider).toBe('jianjingoffice')
+    expect(media.analysisProvider).toBe('jianjingoffice')
+    expect(media.videoAnalysisProvider).toBe('jianjingoffice')
     for (const meta of AI_MEDIA_PROVIDERS) {
       expect(media.providers[meta.id].imageModel).toBe(meta.defaultImageModel)
       expect(media.providers[meta.id].apiKey).toBe('')
@@ -107,9 +107,9 @@ describe('media settings', () => {
 
   it('is carried by defaultAiSettings and healed in from a pre-media settings file', () => {
     const defaults = defaultAiSettings()
-    expect(defaults.media?.imageProvider).toBe('jianjioffice')
+    expect(defaults.media?.imageProvider).toBe('jianjingoffice')
     const resolved = resolveAiSettings(
-      { provider: 'jianjioffice', providers: defaults.providers },
+      { provider: 'jianjingoffice', providers: defaults.providers },
       defaultAiSettings(),
     )
     expect(resolved.media).toEqual(defaultAiMediaSettings())
@@ -192,14 +192,14 @@ describe('media settings', () => {
   it('activates a BYOK media provider per capability, only when usable and capable', () => {
     expect(activeMediaProvider(openaiSettings(), 'image')).toBe('openai')
     expect(activeMediaProvider(openaiSettings(), 'analysis')).toBe('openai')
-    expect(activeMediaProvider(openaiSettings(''), 'image')).toBe('jianjioffice')
-    expect(activeMediaProvider(openaiSettings('   '), 'image')).toBe('jianjioffice')
+    expect(activeMediaProvider(openaiSettings(''), 'image')).toBe('jianjingoffice')
+    expect(activeMediaProvider(openaiSettings('   '), 'image')).toBe('jianjingoffice')
     const custom = defaultAiMediaSettings()
     custom.imageProvider = 'custom'
-    expect(activeMediaProvider(withMedia(custom), 'image')).toBe('jianjioffice')
+    expect(activeMediaProvider(withMedia(custom), 'image')).toBe('jianjingoffice')
     custom.providers.custom.baseUrl = 'http://localhost:1234/v1'
     expect(activeMediaProvider(withMedia(custom), 'image')).toBe('custom')
-    expect(activeMediaProvider(withMedia(custom), 'analysis')).toBe('jianjioffice')
+    expect(activeMediaProvider(withMedia(custom), 'analysis')).toBe('jianjingoffice')
     expect(activeMediaConfig(withMedia(custom), 'image')?.provider).toBe('custom')
     // MiniMax-M3 supports both image and video analysis
     const mm = defaultAiMediaSettings()
@@ -214,26 +214,28 @@ describe('media settings', () => {
     ds.providers.deepseek.apiKey = 'sk-ds'
     expect(activeMediaProvider(withMedia(ds), 'analysis')).toBe('deepseek')
     ds.videoAnalysisProvider = 'deepseek'
-    expect(activeMediaProvider(withMedia(ds), 'video')).toBe('jianjioffice')
+    expect(activeMediaProvider(withMedia(ds), 'video')).toBe('jianjingoffice')
     // OpenAI reads images but not video: as the video provider it falls back
     const oa = openaiSettings()
     oa.media!.videoAnalysisProvider = 'openai'
-    expect(activeMediaProvider(oa, 'video')).toBe('jianjioffice')
+    expect(activeMediaProvider(oa, 'video')).toBe('jianjingoffice')
     oa.media!.videoAnalysisProvider = 'gemini'
     oa.media!.providers.gemini.apiKey = 'AIza'
     expect(activeMediaProvider(oa, 'video')).toBe('gemini')
-    expect(activeMediaProvider({ media: undefined }, 'image')).toBe('jianjioffice')
+    expect(activeMediaProvider({ media: undefined }, 'image')).toBe('jianjingoffice')
     expect(
       activeMediaProvider({ media: { imageProvider: 'nope', providers: {} } as never }, 'image'),
-    ).toBe('jianjioffice')
+    ).toBe('jianjingoffice')
   })
 
   it('gates the tools on gsk login + toggle without BYOK, and on the BYOK model with it', () => {
-    const jianjioffice = defaultAiSettings()
-    expect(imageGenerationAvailable(jianjioffice, true)).toBe(true)
-    expect(imageGenerationAvailable(jianjioffice, false)).toBe(false)
-    expect(imageGenerationAvailable({ ...jianjioffice, gskToolsEnabled: false }, true)).toBe(false)
-    expect(mediaAnalysisAvailable({ ...jianjioffice, gskToolsEnabled: false }, true)).toBe(false)
+    const jianjingoffice = defaultAiSettings()
+    expect(imageGenerationAvailable(jianjingoffice, true)).toBe(true)
+    expect(imageGenerationAvailable(jianjingoffice, false)).toBe(false)
+    expect(imageGenerationAvailable({ ...jianjingoffice, gskToolsEnabled: false }, true)).toBe(
+      false,
+    )
+    expect(mediaAnalysisAvailable({ ...jianjingoffice, gskToolsEnabled: false }, true)).toBe(false)
 
     const byok = openaiSettings()
     expect(imageGenerationAvailable(byok, false)).toBe(true)

@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useId, useRef, useState } from 'react'
-import { Dropdown, fieldLabel, useModalKeys } from '@jianjioffice/ui'
+import { Dropdown, fieldLabel, useModalKeys } from '@jianjingoffice/ui'
 import type {
   ImageHostConfig,
   ImageHostKeyStorage,
@@ -48,7 +48,7 @@ const NOTHING_SAVED: ImageHostState = { config: null, usable: false, storage: 'n
 
 /**
  * Configure the bring-your-own image host for pasted/dropped pictures
- * (jianjioffice#388): pick a kind, fill its credentials, and pastes upload there
+ * (jianjingoffice#388): pick a kind, fill its credentials, and pastes upload there
  * first with the local assets/ copy as the fallback. The key is kept in the
  * user's own settings file, encrypted by the operating system; where that is
  * not possible the dialog says so rather than store it in the clear.

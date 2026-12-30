@@ -89,7 +89,7 @@ const print = (sheet: PrintWorksheet, overrides: Partial<EffectivePageSetup>, se
     .pages.map((page) => page.body)
     .join('\n')
 
-describe('mergeMaps (jianjioffice#2788)', () => {
+describe('mergeMaps (jianjingoffice#2788)', () => {
   it('records only the covered cells inside the area', () => {
     const sheet = worksheet(400, 400, [[0, 0, 400, 400]])
     const one = mergeMaps(sheet, { startRow: 0, endRow: 0, startColumn: 0, endColumn: 0 })
@@ -113,7 +113,7 @@ describe('mergeMaps (jianjioffice#2788)', () => {
   })
 })
 
-describe('printing inside a merge (jianjioffice#2788)', () => {
+describe('printing inside a merge (jianjingoffice#2788)', () => {
   it('prints one cell of a 400 x 400 merge as that cell', () => {
     const body = print(worksheet(400, 400, [[0, 0, 400, 400]]), {}, 'A1:A1')
     expect(body).toContain('rowspan="1" colspan="1"')
@@ -138,7 +138,7 @@ describe('printing inside a merge (jianjioffice#2788)', () => {
   })
 })
 
-describe('a merge\u2019s far borders (jianjioffice#3293)', () => {
+describe('a merge\u2019s far borders (jianjingoffice#3293)', () => {
   const shadowOf = (body: string, text: string): string =>
     new RegExp(`<td[^>]*style="([^"]*)"[^>]*>(?:(?!</td>).)*${text}`).exec(body)?.[1] ?? ''
 

@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { fileAdvanceWidths, isWoff2, woff2ToSfnt } from '../src'
 
 const DOCS_FONTS = resolve(__dirname, '../../../apps/docs/src/renderer/fonts')
-const KR = resolve(DOCS_FONTS, 'JianjiOfficeSansKR-Regular-subset.woff2')
-const THAI = resolve(DOCS_FONTS, 'JianjiOfficeSarabun-Regular.woff2')
+const KR = resolve(DOCS_FONTS, 'JianjingOfficeSansKR-Regular-subset.woff2')
+const THAI = resolve(DOCS_FONTS, 'JianjingOfficeSarabun-Regular.woff2')
 const CARLITO = resolve(__dirname, '../../ui/src/fonts/Carlito-Regular.ttf')
 
 describe('woff2ToSfnt', () => {

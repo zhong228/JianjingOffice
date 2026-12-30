@@ -1,7 +1,7 @@
 import { Editor } from '@tiptap/core'
 import { DOMSerializer } from '@tiptap/pm/model'
 import { describe, expect, it } from 'vitest'
-import type { TextboxDisplay } from '@jianjioffice/docx-engine'
+import type { TextboxDisplay } from '@jianjingoffice/docx-engine'
 import { renderTextboxSpec } from '../src/renderer/editor/protected-render'
 import { scriptSizeSegmentsOf, textboxEditorExtensions } from '../src/renderer/editor/extensions'
 import {
@@ -218,7 +218,7 @@ describe('size of raised and lowered glyphs (Word probe 2026-12-23)', () => {
   })
 })
 
-// Word export of jianjioffice#3319: the subscript of a 10.5pt run is set at
+// Word export of jianjingoffice#3319: the subscript of a 10.5pt run is set at
 // 6.96pt, and a row of them decides whether a column-wide formula line wraps
 describe('size of superscript and subscript text', () => {
   it('is two thirds of the size the run names', () => {

@@ -1,4 +1,4 @@
-import { DEFAULT_MAX_OUTPUT_TOKENS } from '@jianjioffice/ai-provider/browser'
+import { DEFAULT_MAX_OUTPUT_TOKENS } from '@jianjingoffice/ai-provider/browser'
 import { describe, expect, it, vi } from 'vitest'
 import {
   generatePage,

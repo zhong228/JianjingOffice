@@ -1,4 +1,4 @@
-import { defineStrings } from '@jianjioffice/i18n'
+import { defineStrings } from '@jianjingoffice/i18n'
 
 /** Strings for editor/, pagination, and line-metrics */
 export const editorStrings = defineStrings({

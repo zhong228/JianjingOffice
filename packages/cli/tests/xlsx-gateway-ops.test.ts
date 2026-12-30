@@ -43,7 +43,7 @@ async function apply(path: string, ops: unknown[], extra: string[] = []) {
   return run(['sheet', 'apply', path, '--ops', file, '--json', ...extra])
 }
 
-describe('jianjioffice sheet apply --ops: gateway-written features', () => {
+describe('jianjingoffice sheet apply --ops: gateway-written features', () => {
   it('writes freeze panes, hidden rows/cols, page setup, hyperlinks and a note', async () => {
     const dir = tempDir()
     const out = await book(dir)
@@ -87,7 +87,7 @@ describe('jianjioffice sheet apply --ops: gateway-written features', () => {
     const comments = [...p.keys()].find((k) => /xl\/comments\d*\.xml$/.test(k))
     expect(comments).toBeDefined()
     expect(p.get(comments!)).toContain('Provisional figure')
-    expect(p.get(comments!)).toContain('<author>JianjiOffice</author>')
+    expect(p.get(comments!)).toContain('<author>JianjingOffice</author>')
 
     // a second batch keeps the first note (the whole comment set is rewritten from the file's state)
     const again = await apply(out, [{ op: 'set_note', address: 'C2', text: 'Second note' }])
@@ -514,7 +514,7 @@ describe('jianjioffice sheet apply --ops: gateway-written features', () => {
   })
 })
 
-describe('jianjioffice sheet read: features and --formats', () => {
+describe('jianjingoffice sheet read: features and --formats', () => {
   it.skipIf(!xlsxSidecarPath())(
     'reports panes, filter, merges, charts and cell formats',
     async () => {
@@ -573,7 +573,7 @@ describe('jianjioffice sheet read: features and --formats', () => {
   )
 })
 
-describe('jianjioffice sheet apply --ops: pivots, sparklines, print setup', () => {
+describe('jianjingoffice sheet apply --ops: pivots, sparklines, print setup', () => {
   const SALES = [
     ['region', 'product', 'amount'],
     ['North', 'A', 10],

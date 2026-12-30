@@ -1,4 +1,4 @@
-import type { WorkbookCommandBatch } from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
+import type { WorkbookCommandBatch } from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
 
 export class UnsupportedPromptError extends Error {
   constructor() {

@@ -6,7 +6,7 @@ import { pageWith } from './one-page'
 const note = (id: string, text = id): Shape =>
   ({ id, type: 'note', x: 0, y: 0, width: 100, height: 80, color: '#fef08a', text }) as Shape
 const board = (): Board => ({
-  format: 'jianjioffice-whiteboard',
+  format: 'jianjingoffice-whiteboard',
   version: 2,
   title: 'Plan',
   pages: [pageWith([note('a')], 'p1'), { ...pageWith([note('b')], 'p2'), name: 'Details' }],

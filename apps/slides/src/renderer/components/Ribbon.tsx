@@ -27,7 +27,7 @@ import type {
   SchemeFillSpec,
   TransitionKind,
 } from '../../shared/ipc'
-import type { ChartStyleInfo } from '@jianjioffice/pptx-render'
+import type { ChartStyleInfo } from '@jianjingoffice/pptx-render'
 import {
   useDismissablePopover,
   useEscapeLayer,
@@ -42,7 +42,7 @@ import {
   STANDARD_COLORS,
   type ThemeColorPick,
   type ThemePaletteCell,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   createRecentColorSession,
   getRecentColors,
@@ -71,7 +71,7 @@ import { TABLE_SHADING_COLORS } from './table-shading-colors'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { RibbonDrawTab, type PenPanel } from './DrawTab'
 import { IconRedo, IconSave, IconUndo, IconAiProofread, IconAiTranslate } from './icons'
-import { WordGlyph } from '@jianjioffice/ui/word-glyph'
+import { WordGlyph } from '@jianjingoffice/ui/word-glyph'
 import {
   GALLERY_SMALL_GLYPHS,
   TRANSITION_GLYPHS,
@@ -160,7 +160,7 @@ import {
   presetSize,
   saveDefaultNewSlideSize,
 } from '../slide-size'
-import { NO_ROTATION } from '@jianjioffice/pptx-engine/model3d'
+import { NO_ROTATION } from '@jianjingoffice/pptx-engine/model3d'
 
 const IS_MAC = navigator.platform.toLowerCase().includes('mac')
 /** shell tab mode: the tab strip above owns traffic lights / caption buttons */

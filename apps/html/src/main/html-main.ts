@@ -35,16 +35,16 @@ import {
   type PrintDialogOutcome,
   isBesideDocument,
   sharedPathGrants,
-} from '@jianjioffice/electron-utils'
-import { createI18n, getUiLang } from '@jianjioffice/i18n'
-import { generateImageTool, documentMediaRoots } from '@jianjioffice/ai-search'
-import { parseFileToText } from '@jianjioffice/file-parse'
+} from '@jianjingoffice/electron-utils'
+import { createI18n, getUiLang } from '@jianjingoffice/i18n'
+import { generateImageTool, documentMediaRoots } from '@jianjingoffice/ai-search'
+import { parseFileToText } from '@jianjingoffice/file-parse'
 import { convertHtmlToDocx } from '../../../../packages/html2docx/src'
 import { atomicWriteFile } from './atomic-write'
 import {
   createDocumentDiskWatcher,
   type DocumentDiskWatcher,
-} from '@jianjioffice/electron-utils/disk-watch'
+} from '@jianjingoffice/electron-utils/disk-watch'
 import { ElectronBrowserDriver } from '../../../../packages/html2docx/src/drivers/electron'
 import {
   copyImageIntoOwnedAssets,
@@ -725,7 +725,7 @@ const TEXT_EXTS = new Set([
   'sql',
   'css',
 ])
-/** office/pdf formats get text extracted via @jianjioffice/file-parse; images skip extraction and go multimodal */
+/** office/pdf formats get text extracted via @jianjingoffice/file-parse; images skip extraction and go multimodal */
 const ATTACHMENT_EXTS = new Set([
   ...TEXT_EXTS,
   'doc',
@@ -815,7 +815,7 @@ function savePastedImage(data: unknown, ext: unknown): string | null {
         ? Buffer.from(data.buffer, data.byteOffset, data.byteLength)
         : null
   if (!bytes || bytes.byteLength === 0) return null
-  const dir = join(app.getPath('temp'), 'jianjioffice-pasted')
+  const dir = join(app.getPath('temp'), 'jianjingoffice-pasted')
   mkdirSync(dir, { recursive: true })
   prunePastedImages(dir)
   const stamp = new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-')
@@ -846,7 +846,7 @@ interface RuntimePaths {
   preloadPath: string
   rendererUrl?: string
   rendererFile?: string
-  /** Shell router used to open exported PDFs in a new JianjiOffice tab. */
+  /** Shell router used to open exported PDFs in a new JianjingOffice tab. */
   openGeneratedPath?: (path: string) => boolean
 }
 
@@ -1049,7 +1049,7 @@ function printHtml(html: string, docPath: string | undefined): Promise<PrintDial
     html: buildPreviewDocument(html, base),
     window: new BrowserWindow({ show: false, webPreferences: { sandbox: true } }),
     fileName: 'print.html',
-    dirPrefix: 'jianjioffice-html-print-',
+    dirPrefix: 'jianjingoffice-html-print-',
   })
 }
 
@@ -1706,7 +1706,7 @@ function registerHtmlIpc(): void {
         {
           mediaRoots: documentMediaRoots(
             htmlFilePath(e.sender.id),
-            join(app.getPath('temp'), 'jianjioffice-pasted'),
+            join(app.getPath('temp'), 'jianjingoffice-pasted'),
           ),
         },
       ),
@@ -1780,7 +1780,7 @@ function registerHtmlIpc(): void {
       if (docxExportPrepareHook && !(await docxExportPrepareHook(picked.filePath))) {
         return { ok: true, canceled: true }
       }
-      const workDir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-docx-'))
+      const workDir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-docx-'))
       let driver: ElectronBrowserDriver | null = null
       try {
         // Same document the preview shows (scripts on, relative assets via html-asset://):
@@ -1842,7 +1842,7 @@ function registerHtmlIpc(): void {
               configuredDefaultSaveDir(app),
             )
       if (picked.canceled || !picked.filePath) return { ok: true, canceled: true }
-      const workDir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-pdf-'))
+      const workDir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-pdf-'))
       try {
         const docPath = savePathByWc.get(e.sender.id)
         await writeFile(picked.filePath, await renderPrintPdf(request.html, docPath, workDir))
@@ -2087,7 +2087,7 @@ export function createHtmlView(openPath?: string | null): WebContentsView {
   return view
 }
 
-/** Standalone window mode: `npm run dev -w @jianjioffice/html`, md path passed via argv */
+/** Standalone window mode: `npm run dev -w @jianjingoffice/html`, md path passed via argv */
 export function startHtmlStandalone(): void {
   registerPrivilegedSchemes()
   installNavigationGuard(app)

@@ -3,7 +3,7 @@
  * for a slide's guides and for those of a slide master and a layout. Document
  * data, the same in both UI themes.
  */
-import { STANDARD_COLORS } from '@jianjioffice/ui'
+import { STANDARD_COLORS } from '@jianjingoffice/ui'
 import type { ViewGuide } from '../shared/ipc'
 
 export type GuideKind = 'slide' | 'master' | 'layout'

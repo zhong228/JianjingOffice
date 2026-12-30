@@ -1,7 +1,11 @@
 import { useMemo, useRef, useState } from 'react'
 import type { ChangeEvent, ReactNode } from 'react'
-import { Dropdown, SpinField, stepOnGrid } from '@jianjioffice/ui'
-import { formatNumber, type CustomNumberingLevel, type StyleInfo } from '@jianjioffice/docx-engine'
+import { Dropdown, SpinField, stepOnGrid } from '@jianjingoffice/ui'
+import {
+  formatNumber,
+  type CustomNumberingLevel,
+  type StyleInfo,
+} from '@jianjingoffice/docx-engine'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { fontFamiliesFor } from '../font-list'
 import { useSystemFontFamilies } from '../system-fonts'

@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
-import { RIBBON_GROUP_LABELS, type RibbonGroupName } from '@jianjioffice/ui/ribbon-group-labels'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
+import { RIBBON_GROUP_LABELS, type RibbonGroupName } from '@jianjingoffice/ui/ribbon-group-labels'
 import { useI18n } from '../i18n/locale'
 
 /** a band group; `name` is its fold button's caption and its key in ribbon-fit.ts */

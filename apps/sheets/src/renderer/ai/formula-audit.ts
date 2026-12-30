@@ -6,9 +6,12 @@
  * model via the readWorkbookFormulas sidecar channel with session edits
  * overlaid from the journal — for references covering the target cell.
  */
-import { formatAddress, parseAddress } from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import type { CellScalar } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
-import { qualifierMatches, type StructuralOp } from '@jianjioffice/xlsx-gateway/gateway/xlsx-structure'
+import { formatAddress, parseAddress } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import type { CellScalar } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
+import {
+  qualifierMatches,
+  type StructuralOp,
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-structure'
 import { containsUnresolvedNames, parseFormulaReferences } from '../formula-closure'
 import { withCanonicalNumbers } from '../number-separators'
 import { lazySheetScreenExtent } from '../univer-state'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import { t } from '../src/renderer/i18n/locale'
 import { deckSlideLabel, realTitle, slideLabel } from '../src/renderer/slide-label'
 

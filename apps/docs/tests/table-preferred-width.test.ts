@@ -1,6 +1,6 @@
 import { Editor } from '@tiptap/core'
 import { TextSelection } from '@tiptap/pm/state'
-import { parseDocx, saveDocx } from '@jianjioffice/docx-engine'
+import { parseDocx, saveDocx } from '@jianjingoffice/docx-engine'
 import JSZip from 'jszip'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'

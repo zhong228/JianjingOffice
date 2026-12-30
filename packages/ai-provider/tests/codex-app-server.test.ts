@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mkdtemp, mkdir, rm, utimes, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import type { AgentToolDef } from '@jianjioffice/agent-core'
+import type { AgentToolDef } from '@jianjingoffice/agent-core'
 import { MAX_STREAM_TOOL_CALLS, MAX_TOOL_JSON_CHARS } from '../src/protocols/shared'
 import {
   activePermissionProfileId,
@@ -56,7 +56,7 @@ const tools: AgentToolDef[] = [
 
 describe('Codex app-server bridge', () => {
   it('automatically selects the newest complete desktop-managed Codex install', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'jianjioffice-codex-discovery-'))
+    const root = await mkdtemp(join(tmpdir(), 'jianjingoffice-codex-discovery-'))
     try {
       const older = join(root, 'old-release')
       const newer = join(root, 'new-release')
@@ -80,7 +80,7 @@ describe('Codex app-server bridge', () => {
   })
 
   it('migrates a stale saved hash path to the current managed install', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'jianjioffice-codex-migration-'))
+    const root = await mkdtemp(join(tmpdir(), 'jianjingoffice-codex-migration-'))
     try {
       const current = join(root, 'current-release')
       await mkdir(current)
@@ -105,22 +105,24 @@ describe('Codex app-server bridge', () => {
 
   it('confines Codex tool reads to the temp dir through a permission profile', () => {
     const config = { apiKey: '', model: 'gpt-5.6-terra' }
-    const params = codexThreadStartParams(config, '/tmp/jianjioffice-codex-x', 'profile')
+    const params = codexThreadStartParams(config, '/tmp/jianjingoffice-codex-x', 'profile')
     expect(params).not.toHaveProperty('sandbox')
     expect(params.approvalPolicy).toBe('never')
     expect(params.config).toEqual({
-      default_permissions: 'jianjioffice',
+      default_permissions: 'jianjingoffice',
       permissions: {
-        jianjioffice: {
-          filesystem: { ':minimal': 'read', '/tmp/jianjioffice-codex-x': 'read' },
+        jianjingoffice: {
+          filesystem: { ':minimal': 'read', '/tmp/jianjingoffice-codex-x': 'read' },
         },
       },
     })
-    expect(codexThreadStartParams(config, '/tmp/jianjioffice-codex-x', 'read-only')).toMatchObject({
+    expect(
+      codexThreadStartParams(config, '/tmp/jianjingoffice-codex-x', 'read-only'),
+    ).toMatchObject({
       sandbox: 'read-only',
     })
-    expect(activePermissionProfileId({ activePermissionProfile: { id: 'jianjioffice' } })).toBe(
-      'jianjioffice',
+    expect(activePermissionProfileId({ activePermissionProfile: { id: 'jianjingoffice' } })).toBe(
+      'jianjingoffice',
     )
     expect(activePermissionProfileId({ activePermissionProfile: null })).toBeUndefined()
   })
@@ -156,7 +158,7 @@ describe('Codex app-server bridge', () => {
     expect(prompt).toContain('8192 output tokens')
   })
 
-  it('parses text and JSON-encoded JianjiOffice tool arguments', () => {
+  it('parses text and JSON-encoded JianjingOffice tool arguments', () => {
     expect(
       parseCodexAppServerTurn(
         JSON.stringify({
@@ -248,7 +250,7 @@ describe('Codex app-server bridge', () => {
     ).resolves.toBe('done')
   })
 
-  it('interrupts the server turn when the abort lands before the turn id is known (jianjioffice#1110)', async () => {
+  it('interrupts the server turn when the abort lands before the turn id is known (jianjingoffice#1110)', async () => {
     const calls: { method: string; params: unknown }[] = []
     let releaseStart: (() => void) | undefined
     const transport: CodexTurnTransport = {

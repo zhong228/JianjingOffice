@@ -6,7 +6,7 @@ import { buildDocx } from './helpers/build-docx'
 /**
  * MERGEFIELD: Word resolves the result from a mail-merge data source when the
  * user merges, so an unmerged main document carries no meaningful cached text.
- * JianjiOffice keeps the field so the template survives a round-trip, and shows the
+ * JianjingOffice keeps the field so the template survives a round-trip, and shows the
  * guillemet placeholder Word itself uses when nothing is cached yet.
  */
 

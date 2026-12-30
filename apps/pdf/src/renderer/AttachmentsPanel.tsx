@@ -1,5 +1,5 @@
 import type { TFunc } from './i18n/locale'
-import { IconClose } from '@jianjioffice/ui/chrome-icons'
+import { IconClose } from '@jianjingoffice/ui/chrome-icons'
 import { FluentIcon } from './ribbon/fluent-icon'
 
 /**

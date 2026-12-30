@@ -16,7 +16,7 @@ const MAP = `mindmap
 
 test('a mind-map topic collapses and expands its subtopics', async () => {
   test.setTimeout(150_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-fold-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-fold-'))
   const empty = join(dir, 'empty.whiteboard')
   const map = join(dir, 'map.mmd')
   await writeFile(empty, JSON.stringify(onePage([], 'empty')))
@@ -28,7 +28,7 @@ test('a mind-map topic collapses and expands its subtopics', async () => {
   })
   try {
     const board = await waitForPageWithUrl(launched.app, '://whiteboard/')
-    const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
     if (await ai.count()) await ai.click()
     await board.getByRole('button', { name: 'More', exact: true }).click()
     const chooser = board.waitForEvent('filechooser')

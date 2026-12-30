@@ -5,38 +5,38 @@ import {
   ResponseTooLargeError,
   fetchRemoteImage,
   readBodyCapped,
-} from '@jianjioffice/electron-utils/remote-image'
+} from '@jianjingoffice/electron-utils/remote-image'
 import {
   columnIndex,
   columnLabel,
   parseAddress,
   parseRange,
   type RangeBounds,
-} from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import type { ChartVisualState } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import type { ChartVisualState } from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
 import {
   matchableCellText,
   type WorkbookOperation,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
 import type {
   WorkbookSnapshot,
   WorksheetState,
-} from '@jianjioffice/xlsx-gateway/domain/workbook.types'
-import type { CfWireRule } from '@jianjioffice/xlsx-gateway/gateway/xlsx-cf'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
+import type { CfWireRule } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-cf'
 import type {
   DefinedNameEntry,
   DefinedNamesState,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-defined-names'
-import type { ChartAdd, DrawingAnchor } from '@jianjioffice/xlsx-gateway/gateway/xlsx-drawing-add'
-import type { DvWireRule } from '@jianjioffice/xlsx-gateway/gateway/xlsx-dv'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-defined-names'
+import type { ChartAdd, DrawingAnchor } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-drawing-add'
+import type { DvWireRule } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-dv'
 import {
   areasOverlap,
   buildPivotLayout,
   PivotLayoutError,
   pivotOutputArea,
   type PivotScalar,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-layout'
-import type { SheetFilterState } from '@jianjioffice/xlsx-gateway/gateway/xlsx-filter'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-layout'
+import type { SheetFilterState } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-filter'
 import type {
   SheetCfState,
   SheetDvState,
@@ -49,10 +49,10 @@ import type {
   SheetTableAddition,
   SheetCellImageAddition,
   SheetVisualAddition,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetNote } from '@jianjioffice/xlsx-gateway/gateway/xlsx-notes'
-import type { SheetPageSetupState } from '@jianjioffice/xlsx-gateway/gateway/xlsx-page-setup'
-import type { WorkbookChartEdit } from '@jianjioffice/xlsx-gateway/shared/edit-schemas'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetNote } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-notes'
+import type { SheetPageSetupState } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-page-setup'
+import type { WorkbookChartEdit } from '@jianjingoffice/xlsx-gateway/shared/edit-schemas'
 import { assertAllowed, type PathContext } from '../fs'
 import { classifyOpError } from '../op-errors'
 import { CliError, EXIT } from '../result'
@@ -224,7 +224,7 @@ export interface GatewayBuildInput {
 
 const MAX_SPARKLINES_PER_OP = 200
 
-const NOTE_AUTHOR = 'JianjiOffice'
+const NOTE_AUTHOR = 'JianjingOffice'
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024
 
 type FilterDraft = { range: RangeBounds; columns: Map<number, string[]>; cleared: boolean }
@@ -250,7 +250,7 @@ export async function buildGatewayPayloads(input: GatewayBuildInput): Promise<Ga
       { failures: [classifyOpError(index, op, message)] },
       {
         reason: 'op_rejected',
-        suggestion: 'fix the op against `jianjioffice guide sheets`, then resend the whole batch',
+        suggestion: 'fix the op against `jianjingoffice guide sheets`, then resend the whole batch',
       },
     )
   }
@@ -417,7 +417,7 @@ export async function buildGatewayPayloads(input: GatewayBuildInput): Promise<Ga
             reject(
               i,
               op.op,
-              `${sheet}'s filter already has criteria the CLI cannot re-save; run set_filter on the range first (it clears them) or use the JianjiOffice app`,
+              `${sheet}'s filter already has criteria the CLI cannot re-save; run set_filter on the range first (it clears them) or use the JianjingOffice app`,
             )
           }
           draft = { range: existing!.range, columns: new Map(), cleared: false }
@@ -484,11 +484,15 @@ export async function buildGatewayPayloads(input: GatewayBuildInput): Promise<Ga
           reject(
             i,
             op.op,
-            'chartPath must be a chart part of the file (xl/charts/chartN.xml); `jianjioffice info` lists them',
+            'chartPath must be a chart part of the file (xl/charts/chartN.xml); `jianjingoffice info` lists them',
           )
         }
         if (op.seriesData !== undefined) {
-          reject(i, op.op, 'seriesData (repointing a series at new cells) needs the JianjiOffice app')
+          reject(
+            i,
+            op.op,
+            'seriesData (repointing a series at new cells) needs the JianjingOffice app',
+          )
         }
         const edit: Record<string, unknown> = { chartPath: op.chartPath }
         for (const k of [

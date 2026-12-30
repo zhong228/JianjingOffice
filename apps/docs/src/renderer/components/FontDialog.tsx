@@ -4,14 +4,14 @@ import { withStepName } from '../commands/undo-names'
 import type { Editor } from '@tiptap/core'
 import type { Mark } from '@tiptap/pm/model'
 import type { Selection, Transaction } from '@tiptap/pm/state'
-import type { RunOpenType } from '@jianjioffice/docx-engine'
+import type { RunOpenType } from '@jianjingoffice/docx-engine'
 import {
   Dropdown,
   type DropdownOption,
   isSymbolFontFamily,
   SpinField,
   stepOnGrid,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { fontFamiliesFor, systemFamiliesBesidesCandidates } from '../font-list'
 import { fontSizeLabel, fontSizeOptions, parseFontSize } from '../font-sizes'

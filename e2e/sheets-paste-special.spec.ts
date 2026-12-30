@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { pressCell } from './sheets-grid'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 const MOD = process.platform === 'darwin' ? 'Meta' : 'Control'
 
 interface SheetFacade {
@@ -32,7 +32,7 @@ interface SheetDims {
 }
 
 test('paste special: transpose, add operation, paste link, undo', async () => {
-  const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-paste-special-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-paste-special-'))
   const launched = await launchShell({ onboardingSeen: true, videoDir: 'sheets-paste-special' })
   try {
     const { app, page } = launched
@@ -51,8 +51,8 @@ test('paste special: transpose, add operation, paste link, undo', async () => {
     const values = (r: number, c: number, rows: number, cols: number) =>
       sheets.evaluate(
         ([r, c, rows, cols]) => {
-          const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetFacade } })
-            .__jianjiofficeDebug
+          const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetFacade } })
+            .__jianjingofficeDebug
           return debug.univerAPI
             .getActiveWorkbook()
             .getActiveSheet()
@@ -64,16 +64,16 @@ test('paste special: transpose, add operation, paste link, undo', async () => {
     const activate = (r: number, c: number, rows: number, cols: number) =>
       sheets.evaluate(
         ([r, c, rows, cols]) => {
-          const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetFacade } })
-            .__jianjiofficeDebug
+          const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetFacade } })
+            .__jianjingofficeDebug
           debug.univerAPI.getActiveWorkbook().getActiveSheet().getRange(r, c, rows, cols).activate()
         },
         [r, c, rows, cols] as const,
       )
 
     await sheets.evaluate(async () => {
-      const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetFacade } })
-        .__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetFacade } })
+        .__jianjingofficeDebug
       const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet()
       await sheet.getRange(0, 0, 2, 2).setValues([
         [1, 2],
@@ -126,8 +126,8 @@ test('paste special: transpose, add operation, paste link, undo', async () => {
     // paste link into G1, opened through the context-menu command id
     await activate(0, 6, 1, 1)
     await sheets.evaluate(() => {
-      const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetFacade } })
-        .__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetFacade } })
+        .__jianjingofficeDebug
       void debug.univerAPI.executeCommand('sheets.paste-special.open')
     })
     await expect(dialog).toBeVisible()
@@ -135,8 +135,8 @@ test('paste special: transpose, add operation, paste link, undo', async () => {
     await expect(dialog).toBeHidden()
     await expect(async () => {
       const formulas = await sheets.evaluate(() => {
-        const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetFacade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetFacade } })
+          .__jianjingofficeDebug
         return debug.univerAPI
           .getActiveWorkbook()
           .getActiveSheet()
@@ -158,8 +158,8 @@ test('paste special: transpose, add operation, paste link, undo', async () => {
 
     // operation against a formula target uses its computed value
     await sheets.evaluate(async () => {
-      const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetFacade } })
-        .__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetFacade } })
+        .__jianjingofficeDebug
       await debug.univerAPI
         .getActiveWorkbook()
         .getActiveSheet()
@@ -184,8 +184,8 @@ test('paste special: transpose, add operation, paste link, undo', async () => {
 
     // a transposed block past the last column grows the sheet
     const maxColumns = await sheets.evaluate(() => {
-      const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetDims } })
-        .__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetDims } })
+        .__jianjingofficeDebug
       return debug.univerAPI.getActiveWorkbook().getActiveSheet().getMaxColumns()
     })
     await activate(0, 0, 2, 2)

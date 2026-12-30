@@ -1,6 +1,6 @@
-# การติดตั้ง JianjiOffice
+# การติดตั้ง JianjingOffice
 
-ทุกเวอร์ชันถูกเผยแพร่ไว้ที่ [หน้าเผยแพร่](https://github.com/zhong228/Jianjioffice/releases/latest) ทุกเวอร์ชันมาจาก `main` ตัวติดตั้งสำหรับ macOS และ Windows มีลายเซ็นกำกับ
+ทุกเวอร์ชันถูกเผยแพร่ไว้ที่ [หน้าเผยแพร่](https://github.com/zhong228/JianjingOffice/releases/latest) ทุกเวอร์ชันมาจาก `main` ตัวติดตั้งสำหรับ macOS และ Windows มีลายเซ็นกำกับ
 
 ## เลือกไฟล์ให้ตรงกับเครื่องของคุณ
 
@@ -18,32 +18,32 @@
 
 ## บน macOS
 
-เปิดไฟล์ `.dmg` แล้วลาก **JianjiOffice** ไปไว้ใน Applications ถ้าเป็นเวอร์ชัน Intel การเปิดครั้งแรกจะถามให้คุณยืนยันการเปิด คลิกขวาที่แอปใน Applications แล้วเลือก เปิด นี่คือ Gatekeeper ที่กำลังเจออิมเมจดิสก์ที่ดูเหมือนไม่ได้ลงลายเซ็น ไม่ใช่ไฟล์ที่ดาวน์โหลดเสีย
+เปิดไฟล์ `.dmg` แล้วลาก **JianjingOffice** ไปไว้ใน Applications ถ้าเป็นเวอร์ชัน Intel การเปิดครั้งแรกจะถามให้คุณยืนยันการเปิด คลิกขวาที่แอปใน Applications แล้วเลือก เปิด นี่คือ Gatekeeper ที่กำลังเจออิมเมจดิสก์ที่ดูเหมือนไม่ได้ลงลายเซ็น ไม่ใช่ไฟล์ที่ดาวน์โหลดเสีย
 
 ## บน Windows
 
-รันตัวติดตั้ง `.exe` ตัวนี้จะวาง JianjiOffice ไว้ในเมนู Start และลงทะเบียน `.docx`, `.xlsx`, `.pptx`, `.pdf` และไฟล์อื่น ๆ ให้เป็นค่าเริ่มต้น ดังนั้นดับเบิลคลิกที่ไฟล์ก็จะเปิดขึ้นมา
+รันตัวติดตั้ง `.exe` ตัวนี้จะวาง JianjingOffice ไว้ในเมนู Start และลงทะเบียน `.docx`, `.xlsx`, `.pptx`, `.pdf` และไฟล์อื่น ๆ ให้เป็นค่าเริ่มต้น ดังนั้นดับเบิลคลิกที่ไฟล์ก็จะเปิดขึ้นมา
 
 ## บน Linux
 
 **Debian / Ubuntu**
 
 ```sh
-sudo apt install ./jianjioffice_<version>_amd64.deb
+sudo apt install ./jianjingoffice_<version>_amd64.deb
 ```
 
 **Fedora / RHEL / openSUSE**
 
 ```sh
-sudo dnf install ./jianjioffice-<version>.x86_64.rpm     # Fedora / RHEL family
-sudo zypper install ./jianjioffice-<version>.x86_64.rpm  # openSUSE
+sudo dnf install ./jianjingoffice-<version>.x86_64.rpm     # Fedora / RHEL family
+sudo zypper install ./jianjingoffice-<version>.x86_64.rpm  # openSUSE
 ```
 
 **AppImage** — รันจากที่วางไว้ได้เลย ไม่ต้องมีขั้นตอนติดตั้ง
 
 ```sh
-chmod +x JianjiOffice-<version>.AppImage
-./JianjiOffice-<version>.AppImage
+chmod +x JianjingOffice-<version>.AppImage
+./JianjingOffice-<version>.AppImage
 ```
 
 ตัวนี้ต้องมีรันไทม์ FUSE 2 ถ้าไม่อยากติดตั้ง ให้รันด้วย `--appimage-extract-and-run` แซนด์บ็อกซ์จะทำงานได้จากโฟลเดอร์ที่แตกออกมา
@@ -51,7 +51,6 @@ chmod +x JianjiOffice-<version>.AppImage
 ## เวอร์ชันที่คุณกำลังใช้
 
 **การตั้งค่า ▸ เกี่ยวกับ** คือที่ที่แอปรายงานว่าคุณมีเวอร์ชันไหน ติดตามช่องทางอัปเดตไหน และโปรเจกต์นี้อยู่ที่ไหน เมื่อมีเวอร์ชันใหม่กว่าประกาศบนช่องทางนั้น แผงเดียวกันนี้จะเสนอการอัปเดตให้ แต่การติดตั้งแบบ Flatpak, Nix หรือ Docker จะไม่เสนอ เพราะสิ่งเหล่านั้นถูกเครื่องมือที่ติดตั้งมันแทนที่
-
 
 ## อีกสามทาง
 
@@ -63,4 +62,4 @@ chmod +x JianjiOffice-<version>.AppImage
 
 ## บรรทัดคำสั่งมาให้ด้วย
 
-ทุกการติดตั้งมีคำสั่ง `jianjioffice` ที่คุยกับเอนจินตัวเดียวกับที่หน้าต่างใช้ ทั้งสองฝ่ายจึงไม่มีวันขัดแย้งกันเรื่องไฟล์ บน macOS และ Windows คำสั่งนี้อยู่ในแพ็กเกจของแอป ถ้าต้องการเรียกด้วยชื่อ ให้รัน `jianjioffice install-cli` ครั้งเดียว คำสั่งจะไปอยู่ใน `PATH` ของคุณ ดู **บรรทัดคำสั่งและเอเจนต์** ว่ามันทำอะไรได้บ้าง
+ทุกการติดตั้งมีคำสั่ง `jianjingoffice` ที่คุยกับเอนจินตัวเดียวกับที่หน้าต่างใช้ ทั้งสองฝ่ายจึงไม่มีวันขัดแย้งกันเรื่องไฟล์ บน macOS และ Windows คำสั่งนี้อยู่ในแพ็กเกจของแอป ถ้าต้องการเรียกด้วยชื่อ ให้รัน `jianjingoffice install-cli` ครั้งเดียว คำสั่งจะไปอยู่ใน `PATH` ของคุณ ดู **บรรทัดคำสั่งและเอเจนต์** ว่ามันทำอะไรได้บ้าง

@@ -10,8 +10,8 @@ import {
   DEFAULT_SHEET_PROTECTION_ALLOW,
   type SheetProtectionAllow,
   type SheetProtectionPermission,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-protection'
-import type { SheetPasswordHash } from '@jianjioffice/xlsx-gateway/gateway/xlsx-protection-hash'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-protection'
+import type { SheetPasswordHash } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-protection-hash'
 
 import { t } from './i18n/locale'
 import {

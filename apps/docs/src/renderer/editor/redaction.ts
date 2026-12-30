@@ -1,5 +1,5 @@
 import { Mark, type Editor } from '@tiptap/core'
-import { REDACT_EL } from '@jianjioffice/docx-engine'
+import { REDACT_EL } from '@jianjingoffice/docx-engine'
 import { REDACT_MARK } from '../ai/redact'
 import { REDACT_RPR_RE, redactLabelIn } from './redact-rpr'
 

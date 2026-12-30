@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import type { MutableRefObject } from 'react'
-import { Dropdown, NumberSpin } from '@jianjioffice/ui'
+import { Dropdown, NumberSpin } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 import type { StringKey } from '../i18n/locale'
 import type { ComputedSnapshot } from '../preview/inspector-protocol'

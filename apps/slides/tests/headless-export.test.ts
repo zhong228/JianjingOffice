@@ -56,12 +56,12 @@ describe('waitForDeckSettled', () => {
   })
 
   it('waits for the private Office fonts to finish registering', async () => {
-    window.__jianjiofficeDocFontsSynced = false
-    setTimeout(() => (window.__jianjiofficeDocFontsSynced = true), 10)
+    window.__jianjingofficeDocFontsSynced = false
+    setTimeout(() => (window.__jianjingofficeDocFontsSynced = true), 10)
     const t0 = Date.now()
     await waitForDeckSettled(deck, fast)
     expect(Date.now() - t0).toBeGreaterThanOrEqual(8)
-    delete window.__jianjiofficeDocFontsSynced
+    delete window.__jianjingofficeDocFontsSynced
   })
 })
 

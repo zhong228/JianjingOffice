@@ -1,9 +1,9 @@
 import { useState, type CSSProperties, type MutableRefObject, type ReactNode } from 'react'
-import type { SectionSettings } from '@jianjioffice/docx-engine'
+import type { SectionSettings } from '@jianjingoffice/docx-engine'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { ColorDropdown } from './ColorDropdown'
 import { trapTab, useModalKeys } from './modal-keys'
-import { NumberSpin } from '@jianjioffice/ui'
+import { NumberSpin } from '@jianjingoffice/ui'
 import {
   pageBorderArtStripStyle,
   pageBorderLineCss,

@@ -103,7 +103,7 @@ async function buildPptx(path: string): Promise<void> {
 
 test('a reader can withhold a picture from the model without losing it', async () => {
   test.setTimeout(180_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-redact-slides-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-redact-slides-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
 
@@ -116,7 +116,7 @@ test('a reader can withhold a picture from the model without losing it', async (
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   try {

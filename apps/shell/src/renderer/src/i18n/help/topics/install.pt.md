@@ -1,6 +1,6 @@
-# Instalar o JianjiOffice
+# Instalar o JianjingOffice
 
-Todas as versões são publicadas na [página de lançamentos](https://github.com/zhong228/Jianjioffice/releases/latest). Todas vêm de `main`; e os instaladores para macOS e Windows estão assinados.
+Todas as versões são publicadas na [página de lançamentos](https://github.com/zhong228/JianjingOffice/releases/latest). Todas vêm de `main`; e os instaladores para macOS e Windows estão assinados.
 
 ## Escolher o arquivo para a sua máquina
 
@@ -18,32 +18,32 @@ As versões mais antigas permanecem na página de lançamentos.
 
 ## No macOS
 
-Abra o `.dmg` e arraste o **JianjiOffice** para Aplicativos. Em uma compilação Intel, o primeira inicialização pede-lhe que confirme a abertura: clique com o botão direito no aplicativo em Aplicativos ▸ Abrir. Isso é o Gatekeeper a encontrar uma imagem de disco sem assinatura aparente, não uma transferência danificada.
+Abra o `.dmg` e arraste o **JianjingOffice** para Aplicativos. Em uma compilação Intel, o primeira inicialização pede-lhe que confirme a abertura: clique com o botão direito no aplicativo em Aplicativos ▸ Abrir. Isso é o Gatekeeper a encontrar uma imagem de disco sem assinatura aparente, não uma transferência danificada.
 
 ## No Windows
 
-Execute o instalador `.exe`. Ele coloca o JianjiOffice no menu Iniciar e registra `.docx`, `.xlsx`, `.pptx`, `.pdf` e afins, para que um clique duplo em um arquivo o abra.
+Execute o instalador `.exe`. Ele coloca o JianjingOffice no menu Iniciar e registra `.docx`, `.xlsx`, `.pptx`, `.pdf` e afins, para que um clique duplo em um arquivo o abra.
 
 ## No Linux
 
 **Debian / Ubuntu**
 
 ```sh
-sudo apt install ./jianjioffice_<version>_amd64.deb
+sudo apt install ./jianjingoffice_<version>_amd64.deb
 ```
 
 **Fedora / RHEL / openSUSE**
 
 ```sh
-sudo dnf install ./jianjioffice-<version>.x86_64.rpm     # Fedora / RHEL family
-sudo zypper install ./jianjioffice-<version>.x86_64.rpm  # openSUSE
+sudo dnf install ./jianjingoffice-<version>.x86_64.rpm     # Fedora / RHEL family
+sudo zypper install ./jianjingoffice-<version>.x86_64.rpm  # openSUSE
 ```
 
 **AppImage** — corre de onde está, sem passo de instalação:
 
 ```sh
-chmod +x JianjiOffice-<version>.AppImage
-./JianjiOffice-<version>.AppImage
+chmod +x JianjingOffice-<version>.AppImage
+./JianjingOffice-<version>.AppImage
 ```
 
 Precisa do runtime FUSE 2. Se preferir não o instalar, execute-o com `--appimage-extract-and-run` e a sandbox funciona a partir do diretório extraído.
@@ -51,7 +51,6 @@ Precisa do runtime FUSE 2. Se preferir não o instalar, execute-o com `--appimag
 ## A versão que você está executando
 
 **Configurações ▸ Sobre** é onde o aplicativo comunica a versão que tem, o canal que segue e onde vive o projeto. Quando é publicada uma versão mais recente nesse canal, o mesmo painel oferece a atualização; uma instalação por Flatpak, Nix ou Docker não o faz, porque essas são substituídas pela ferramenta que as lá colocou.
-
 
 ## Mais três vias
 
@@ -63,4 +62,4 @@ As três embrulham os artefatos publicados em vez de recompilar o aplicativo, po
 
 ## A linha de comandos vem de brinde
 
-Todas as instalações incluem um comando `jianjioffice` que fala com os mesmos motores que a janela usa, por isso os dois nunca discordam sobre um arquivo. Em macOS e Windows está dentro do pacote do aplicativo; e `jianjioffice install-cli` coloca-o no seu `PATH`. Consulte **Linha de comandos e agentes** para saber o que ele sabe fazer.
+Todas as instalações incluem um comando `jianjingoffice` que fala com os mesmos motores que a janela usa, por isso os dois nunca discordam sobre um arquivo. Em macOS e Windows está dentro do pacote do aplicativo; e `jianjingoffice install-cli` coloca-o no seu `PATH`. Consulte **Linha de comandos e agentes** para saber o que ele sabe fazer.

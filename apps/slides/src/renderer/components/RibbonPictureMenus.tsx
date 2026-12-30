@@ -1,6 +1,6 @@
 import React, { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { Dropdown, fieldLabel } from '@jianjioffice/ui'
-import { formatLength, parseLengthEmu } from '@jianjioffice/ui/measurement'
+import { Dropdown, fieldLabel } from '@jianjingoffice/ui'
+import { formatLength, parseLengthEmu } from '@jianjingoffice/ui/measurement'
 
 import type { PictureFormatPatch, PictureImageEffects } from '../../shared/ipc'
 import {

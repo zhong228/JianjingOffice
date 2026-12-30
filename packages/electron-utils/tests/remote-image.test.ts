@@ -13,16 +13,18 @@ vi.mock('node:dns/promises', () => ({
 const png = () => new Response('img', { status: 200 })
 
 describe('remoteImageHeaders', () => {
-  it('sends a Referer for jianjioffice hosts', () => {
-    expect(remoteImageHeaders('https://cdn.jianjioffice.invalid/a.png').Referer).toBe(
-      'https://jianjioffice.invalid/',
+  it('sends a Referer for jianjingoffice hosts', () => {
+    expect(remoteImageHeaders('https://cdn.jianjingoffice.invalid/a.png').Referer).toBe(
+      'https://jianjingoffice.invalid/',
     )
-    expect(remoteImageHeaders('https://github.com/zhong228/Jianjioffice/a.png').Referer).toBe('https://jianjioffice.invalid/')
+    expect(remoteImageHeaders('https://github.com/zhong228/JianjingOffice/a.png').Referer).toBe(
+      'https://jianjingoffice.invalid/',
+    )
   })
 
   it('sends no Referer for other hosts (including lookalikes)', () => {
     expect(remoteImageHeaders('https://example.com/a.png').Referer).toBeUndefined()
-    expect(remoteImageHeaders('https://eviljianjioffice.invalid/a.png').Referer).toBeUndefined()
+    expect(remoteImageHeaders('https://eviljianjingoffice.invalid/a.png').Referer).toBeUndefined()
   })
 
   it('always sends a browser-like User-Agent and image Accept', () => {
@@ -41,14 +43,14 @@ describe('remoteImageHeaders', () => {
 describe('fetchRemoteImage', () => {
   it('returns the response on first success', async () => {
     const fetchImpl = vi.fn().mockResolvedValue(png())
-    const resp = await fetchRemoteImage('https://cdn.jianjioffice.invalid/a.png', {
+    const resp = await fetchRemoteImage('https://cdn.jianjingoffice.invalid/a.png', {
       fetchImpl,
       retryDelaysMs: [0, 0],
     })
     expect(resp?.ok).toBe(true)
     expect(fetchImpl).toHaveBeenCalledTimes(1)
     const headers = fetchImpl.mock.calls[0]![1].headers as Record<string, string>
-    expect(headers.Referer).toBe('https://jianjioffice.invalid/')
+    expect(headers.Referer).toBe('https://jianjingoffice.invalid/')
   })
 
   it('retries transient statuses until success', async () => {
@@ -57,7 +59,7 @@ describe('fetchRemoteImage', () => {
       .mockResolvedValueOnce(new Response('nope', { status: 503 }))
       .mockResolvedValueOnce(new Response('nope', { status: 403 }))
       .mockResolvedValueOnce(png())
-    const resp = await fetchRemoteImage('https://cdn.jianjioffice.invalid/a.png', {
+    const resp = await fetchRemoteImage('https://cdn.jianjingoffice.invalid/a.png', {
       fetchImpl,
       retryDelaysMs: [0, 0],
     })
@@ -67,7 +69,7 @@ describe('fetchRemoteImage', () => {
 
   it('retries network errors and returns null when the budget is exhausted', async () => {
     const fetchImpl = vi.fn().mockRejectedValue(new Error('ECONNRESET'))
-    const resp = await fetchRemoteImage('https://cdn.jianjioffice.invalid/a.png', {
+    const resp = await fetchRemoteImage('https://cdn.jianjingoffice.invalid/a.png', {
       fetchImpl,
       retryDelaysMs: [0],
     })
@@ -77,7 +79,7 @@ describe('fetchRemoteImage', () => {
 
   it('does not retry permanent statuses like 404', async () => {
     const fetchImpl = vi.fn().mockResolvedValue(new Response('gone', { status: 404 }))
-    const resp = await fetchRemoteImage('https://cdn.jianjioffice.invalid/a.png', {
+    const resp = await fetchRemoteImage('https://cdn.jianjingoffice.invalid/a.png', {
       fetchImpl,
       retryDelaysMs: [0, 0],
     })

@@ -1,6 +1,6 @@
 import type { Dispatch, RefObject, SetStateAction } from 'react'
 import type { PDFDocumentProxy } from 'pdfjs-dist'
-import type { RibbonCollapse } from '@jianjioffice/ui'
+import type { RibbonCollapse } from '@jianjingoffice/ui'
 import type {
   FormWidgetEditInput,
   MarkupType,

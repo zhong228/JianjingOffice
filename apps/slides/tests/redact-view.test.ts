@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { parseSlide } from '@jianjioffice/pptx-engine'
-import { setRedactExt } from '@jianjioffice/pptx-engine'
-import { buildRenderSlide, type RenderSlide, type RenderNode } from '@jianjioffice/pptx-render'
+import { parseSlide } from '@jianjingoffice/pptx-engine'
+import { setRedactExt } from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide, type RenderSlide, type RenderNode } from '@jianjingoffice/pptx-render'
 import {
   lineTextForModel,
   mediaLineForModel,

@@ -16,9 +16,9 @@ export const nl = {
   aiQcPageFailed: 'Pagina {n}: controle mislukt ({error})',
   aiQcPageSkipped: 'Pagina {n}: automatische lay-outcontrole overgeslagen',
   aiQcStopped: 'Lay-outcontrole gestopt',
-  aiGskLoginBtn: 'Aanmelden bij JianjiOffice',
-  aiGskLoginOk: 'Aangemeld bij JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Aanmelden bij JianjingOffice',
+  aiGskLoginOk: 'Aangemeld bij JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'AI-assistent openen',
   aiFactCheckBtn: 'AI-factcheck',
   aiFactCheckPrompt:
@@ -121,8 +121,7 @@ export const nl = {
   aiErrOverloaded: 'De AI-service is momenteel overbelast — probeer het zo opnieuw',
   aiErrNetwork:
     'Netwerkprobleem: kan de AI-service niet bereiken. Controleer je verbinding en probeer het opnieuw',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'Verzenden van verzoek mislukt: {msg}',
   aiErrGenerateFailed: 'Genereren mislukt',
   aiErrRegenFailed: 'Dia opnieuw genereren mislukt',

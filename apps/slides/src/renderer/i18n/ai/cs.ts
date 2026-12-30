@@ -17,9 +17,9 @@ export const cs = {
   aiQcPageFailed: 'Stránka {n}: kontrola se nezdařila ({error})',
   aiQcPageSkipped: 'Stránka {n}: automatická kontrola rozložení přeskočena',
   aiQcStopped: 'Kontrola rozložení zastavena',
-  aiGskLoginBtn: 'Přihlásit se ke JianjiOffice',
-  aiGskLoginOk: 'Přihlášeno ke JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Přihlásit se ke JianjingOffice',
+  aiGskLoginOk: 'Přihlášeno ke JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'Otevřít asistenta AI',
   aiFactCheckBtn: 'Ověření faktů AI',
   aiFactCheckPrompt:
@@ -120,8 +120,7 @@ export const cs = {
   aiErrOverloaded: 'Služba AI je momentálně zaneprázdněná — zkuste to prosím za chvíli znovu',
   aiErrNetwork:
     'Problém se sítí: službu AI se nepodařilo kontaktovat. Zkontrolujte připojení a zkuste to znovu',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'Odeslání požadavku se nezdařilo: {msg}',
   aiErrGenerateFailed: 'Generování se nezdařilo',
   aiErrRegenFailed: 'Přepracování snímku se nezdařilo',

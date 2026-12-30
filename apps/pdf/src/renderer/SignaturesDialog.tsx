@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 import type { CertificateInfo, PdfSignatureInfo, PdfSignatureProblem } from '../shared/ipc'
 import type { TFunc } from './i18n/locale'
 import { useModalDialog } from './modal-dialog'

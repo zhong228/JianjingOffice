@@ -89,7 +89,7 @@ async function parts(docPath: string) {
 
 test('a link on a selected picture stays on the picture, through undo, a save and a reopen', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-picture-link-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-picture-link-')))
   const docPath = join(dir, 'pictures.docx')
   writeFileSync(docPath, await docxWith(BODY))
   const mod = process.platform === 'darwin' ? 'Meta' : 'Control'

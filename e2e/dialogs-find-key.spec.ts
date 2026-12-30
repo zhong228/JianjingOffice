@@ -16,7 +16,7 @@ import { pressCell } from './sheets-grid'
  */
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIND_KEY = 'ControlOrMeta+f'
 const MAC = process.platform === 'darwin'
@@ -583,7 +583,7 @@ for (const editor of EDITORS) {
 
     test.beforeAll(async () => {
       test.setTimeout(120_000)
-      const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-find-key-'))
+      const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-find-key-'))
       launched = await launchShell({
         onboardingSeen: true,
         settings: { lang: 'en', defaultSaveDir: dir },
@@ -686,7 +686,7 @@ for (const editor of EDITORS) {
 test('only Docs and Slides have Find in the application menu', async () => {
   test.setTimeout(240_000)
   for (const editor of EDITORS) {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-find-menu-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-find-menu-'))
     const launched = await launchShell({
       onboardingSeen: true,
       settings: { lang: 'en', defaultSaveDir: dir },

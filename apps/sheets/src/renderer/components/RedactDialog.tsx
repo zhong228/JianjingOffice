@@ -2,7 +2,7 @@ import {
   RedactDialog as SharedRedactDialog,
   useEscapeLayer,
   type RedactDialogProps,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 
 /** the suite's dialog for naming hidden content, in this app's language and words */

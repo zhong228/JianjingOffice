@@ -30,7 +30,7 @@ import {
   textEffectDecls,
   textFillDecls,
 } from './text-effects'
-import { symbolGlyph, symbolPuaChar } from '@jianjioffice/docx-engine'
+import { symbolGlyph, symbolPuaChar } from '@jianjingoffice/docx-engine'
 import { symbolFontCovers } from '../font-check'
 
 /**
@@ -470,7 +470,7 @@ export const InstrFieldMark = Mark.create({
         // getAttrs the mark falls back to its defaults, so a pasted citation
         // loses its instruction and saves as an empty w:instrText — which the
         // next parse turns into a protected passthrough, locking the whole
-        // paragraph (jianjioffice#2099).
+        // paragraph (jianjingoffice#2099).
         // a code still being typed pastes as its text: it has no instruction to carry
         getAttrs: (el) =>
           el.classList.contains('doc-field-code-open')
@@ -546,10 +546,10 @@ export function fontAttrsFromFamilyChain(chain: string | undefined): Record<stri
         !/^var\(|\)$/.test(x) &&
         !/^(serif|sans-serif|monospace|cursive|fantasy|system-ui)$/i.test(x) &&
         !CSS_ONLY_FAMILY.test(x) &&
-        // internal fonts.css aliases are not user picks: 'JianjiOffice *', the
+        // internal fonts.css aliases are not user picks: 'JianjingOffice *', the
         // '* GO' renamed/range-limited faces (Carlito GO, KR Theme Latin GO,
         // Noto Sans/Serif CJK GO...) and the size-adjusted Noto Arabic aliases
-        !/^jianjioffice /i.test(x) &&
+        !/^jianjingoffice /i.test(x) &&
         !/ go$/i.test(x) &&
         !/^noto (naskh|sans) arabic (w|ta|tnr)$/i.test(x),
     )

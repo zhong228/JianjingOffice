@@ -7,7 +7,7 @@
 import { Editor } from '@tiptap/core'
 import { NodeSelection } from '@tiptap/pm/state'
 import { describe, expect, it } from 'vitest'
-import { buildShapeParagraphXml, parseDocx, type TextboxDisplay } from '@jianjioffice/docx-engine'
+import { buildShapeParagraphXml, parseDocx, type TextboxDisplay } from '@jianjingoffice/docx-engine'
 import { buildChartDocx, buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { blocksToPmDoc } from '../src/renderer/editor/convert'
 import { editorExtensions } from '../src/renderer/editor/extensions'

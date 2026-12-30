@@ -11,7 +11,7 @@ import {
   setRubyReadingStyleXml,
   setRubyReadingXml,
   type RubyAlign,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 
 /** what a phonetic guide would be put on: a run of selected text, or a guide already there */
 export interface RubyTarget {

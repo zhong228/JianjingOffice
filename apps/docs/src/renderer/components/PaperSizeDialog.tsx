@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import type { SectionSettings } from '@jianjioffice/docx-engine'
+import type { SectionSettings } from '@jianjingoffice/docx-engine'
 import { useI18n } from '../i18n/locale'
 import { useMeasurement } from '../use-measurement'
 import { marginsFitPage } from './MarginDialog'
 import { LengthInput } from './LengthInput'
 import { useModalKeys } from './modal-keys'
-import { SpinField } from '@jianjioffice/ui'
+import { SpinField } from '@jianjingoffice/ui'
 
 /** Word's paper limits: 0.1 in to 22 in */
 const MIN_PAGE_TWIPS = 144

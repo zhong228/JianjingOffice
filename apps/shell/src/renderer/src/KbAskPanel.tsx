@@ -9,14 +9,14 @@ import {
   createIpcTransport,
   createKnowledgeBaseSkill,
   formatKbSize,
-  RUN_JIANJIOFFICE_TOOL,
+  RUN_JIANJINGOFFICE_TOOL,
   withAttachedSkills,
   type AgentImage,
   type AttachmentInfo,
   type CliContext,
   type CreateDocumentFormat,
   type KbFileInfo,
-} from '@jianjioffice/agent-core'
+} from '@jianjingoffice/agent-core'
 import {
   AiComposer,
   AiModelPicker,
@@ -34,10 +34,10 @@ import {
   useImeEnterGuard,
   Markdown,
   type AiTokenUsageView,
-} from '@jianjioffice/ui'
-import type { AiSettings } from '@jianjioffice/ai-provider'
-import { activeProvider } from '@jianjioffice/ai-provider/browser'
-import type { ChatMessage, ChatMeta, ProjectApi } from '@jianjioffice/project-store'
+} from '@jianjingoffice/ui'
+import type { AiSettings } from '@jianjingoffice/ai-provider'
+import { activeProvider } from '@jianjingoffice/ai-provider/browser'
+import type { ChatMessage, ChatMeta, ProjectApi } from '@jianjingoffice/project-store'
 import { useI18n } from './locale'
 import type { AttachmentAddResult } from '../../shared/home-api'
 import { AskAttachments } from './AskAttachments'
@@ -465,7 +465,7 @@ export function KbAskPanel({
     })
     const docSkill = createDocumentSkill({
       create: (request) => window.aiOffice.kbCreateDocument(request),
-      alsoSaves: [RUN_JIANJIOFFICE_TOOL],
+      alsoSaves: [RUN_JIANJINGOFFICE_TOOL],
     })
     loopRef.current = new AgentLoop({
       transport: createIpcTransport<AiSettings>({
@@ -1068,7 +1068,7 @@ export function KbAskPanel({
           {t('askNoSave')}
         </p>
       )}
-      {gskEmail === null && provider === 'jianjioffice' && (
+      {gskEmail === null && provider === 'jianjingoffice' && (
         <p className="kb-ask-login">{t('askNeedsLogin')}</p>
       )}
       {attachNotice && (

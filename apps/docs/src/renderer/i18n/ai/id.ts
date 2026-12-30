@@ -8,9 +8,9 @@ export const id = {
   aiStarterPolishAll: 'Buat nadanya lebih profesional',
   aiStarterContinue: 'Lanjutkan menulis dari akhir',
   aiStarterFillTemplate: 'Isi semua placeholder',
-  aiGskLoginBtn: 'Masuk ke JianjiOffice',
-  aiGskLoginOk: 'Berhasil masuk ke JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Masuk ke JianjingOffice',
+  aiGskLoginOk: 'Berhasil masuk ke JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'Buka asisten AI',
   aiSummarizeBtn: 'Ringkasan AI',
   aiSummarizePrompt: 'Ringkas isi utama dan poin-poin penting dokumen ini',
@@ -134,8 +134,7 @@ export const id = {
   aiOverloadedError: 'Layanan AI sedang sibuk — silakan coba lagi sebentar lagi',
   aiNetworkError:
     'Masalah jaringan: tidak dapat terhubung ke layanan AI. Periksa koneksi Anda lalu coba lagi',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiSumReadAttachment: 'Baca lampiran',
   aiSumImageAttachment: 'Lampiran gambar {name}',
   aiSumRead: 'Baca {name}',

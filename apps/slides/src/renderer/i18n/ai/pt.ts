@@ -16,9 +16,9 @@ export const pt = {
   aiQcPageFailed: 'Página {n}: verificação falhou ({error})',
   aiQcPageSkipped: 'Página {n}: verificação automática de layout ignorada',
   aiQcStopped: 'Verificação de layout interrompida',
-  aiGskLoginBtn: 'Entrar no JianjiOffice',
-  aiGskLoginOk: 'Conectado ao JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Entrar no JianjingOffice',
+  aiGskLoginOk: 'Conectado ao JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'Abrir assistente de IA',
   aiFactCheckBtn: 'Checagem IA',
   aiFactCheckPrompt:
@@ -120,8 +120,7 @@ export const pt = {
   aiErrOverloaded: 'O serviço de IA está sobrecarregado no momento — tente novamente em instantes',
   aiErrNetwork:
     'Problema de rede: não foi possível conectar ao serviço de IA. Verifique sua conexão e tente novamente',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'Falha ao enviar a solicitação: {msg}',
   aiErrGenerateFailed: 'Falha na geração',
   aiErrRegenFailed: 'Falha ao refazer o slide',

@@ -13,7 +13,7 @@ const pick = async (pane: Locator, label: string | RegExp, option: string) => {
 
 test('the style panel sets the look of the selected object, and undo takes it back', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-style-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-style-'))
   const source = join(dir, 'style.whiteboard')
   await writeFile(
     source,

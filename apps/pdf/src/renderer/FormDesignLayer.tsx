@@ -4,7 +4,7 @@ import type {
   PointerEvent as ReactPointerEvent,
   ReactElement,
 } from 'react'
-import { Dropdown } from '@jianjioffice/ui'
+import { Dropdown } from '@jianjingoffice/ui'
 import { pdfRectToCss, viewToPdf } from './annotations'
 import type { PageGeom } from './annotations'
 import type { FormFieldInput, FormFieldKind } from '../shared/ipc'

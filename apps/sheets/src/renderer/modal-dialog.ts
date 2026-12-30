@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, RefObject } from 'react'
 
-import { pushEscapeLayer } from '@jianjioffice/ui'
+import { pushEscapeLayer } from '@jianjingoffice/ui'
 
 const FOCUSABLE =
   ':is(button, input, textarea, select):not([disabled], [tabindex="-1"]), a[href], [tabindex]:not([tabindex="-1"])'

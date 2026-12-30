@@ -9,7 +9,7 @@
  * focus, so nothing here re-reads the live selection).
  */
 import type { ReactElement } from 'react'
-import { AiAskBox, aiAskStartsRtl, type AiAskAnchor, type AiAskIconName } from '@jianjioffice/ui'
+import { AiAskBox, aiAskStartsRtl, type AiAskAnchor, type AiAskIconName } from '@jianjingoffice/ui'
 import { useI18n, type StringKey } from './i18n/locale'
 
 const INSTRUCTION_MAX = 500

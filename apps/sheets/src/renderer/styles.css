@@ -1,6 +1,6 @@
 /* Per-app accent (excel-green family) + sheets-only tokens.
  * Chrome tokens (surface/text/border/…, AI panel --color-*) come from
- * @jianjioffice/ui/tokens.css; nothing here may shadow those names. */
+ * @jianjingoffice/ui/tokens.css; nothing here may shadow those names. */
 :root {
   /* the Sheets app icon's green (shell tab / file-xlsx badge), so the selected
      tab and toggled controls wear the same green as the icon */
@@ -210,14 +210,14 @@
  * Office sans families the OS lacks silently fall back to Chromium's serif
  * default on the grid canvas. local() keeps a real installed font first; the
  * bundled Carlito (metric-compatible with Calibri, shared via
- * @jianjioffice/ui/fonts) guarantees Excel-matching widths before the
+ * @jianjingoffice/ui/fonts) guarantees Excel-matching widths before the
  * Helvetica/Arial approximations. Canvas fillText never triggers @font-face
  * downloads, so main.tsx loads these explicitly. */
 @font-face {
   font-family: Aptos;
   src:
     local('Aptos'), local('Calibri'), local('Carlito'),
-    url('@jianjioffice/ui/fonts/Carlito-Regular.ttf'), local('Helvetica Neue'), local('Arial');
+    url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf'), local('Helvetica Neue'), local('Arial');
   font-display: block;
 }
 
@@ -226,7 +226,8 @@
   font-weight: bold;
   src:
     local('Aptos Bold'), local('Calibri Bold'), local('Carlito Bold'),
-    url('@jianjioffice/ui/fonts/Carlito-Bold.ttf'), local('Helvetica Neue Bold'), local('Arial Bold');
+    url('@jianjingoffice/ui/fonts/Carlito-Bold.ttf'), local('Helvetica Neue Bold'),
+    local('Arial Bold');
   font-display: block;
 }
 
@@ -235,7 +236,7 @@
   font-style: italic;
   src:
     local('Aptos Italic'), local('Calibri Italic'), local('Carlito Italic'),
-    url('@jianjioffice/ui/fonts/Carlito-Italic.ttf'), local('Helvetica Neue Italic'),
+    url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf'), local('Helvetica Neue Italic'),
     local('Arial Italic');
   font-display: block;
 }
@@ -246,7 +247,7 @@
   font-style: italic;
   src:
     local('Aptos Bold Italic'), local('Calibri Bold Italic'), local('Carlito Bold Italic'),
-    url('@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf'), local('Helvetica Neue Bold Italic'),
+    url('@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf'), local('Helvetica Neue Bold Italic'),
     local('Arial Bold Italic');
   font-display: block;
 }
@@ -257,21 +258,21 @@
 
 @font-face {
   font-family: Carlito;
-  src: local('Carlito'), url('@jianjioffice/ui/fonts/Carlito-Regular.ttf');
+  src: local('Carlito'), url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf');
   font-display: block;
 }
 
 @font-face {
   font-family: Carlito;
   font-weight: bold;
-  src: local('Carlito Bold'), url('@jianjioffice/ui/fonts/Carlito-Bold.ttf');
+  src: local('Carlito Bold'), url('@jianjingoffice/ui/fonts/Carlito-Bold.ttf');
   font-display: block;
 }
 
 @font-face {
   font-family: Carlito;
   font-style: italic;
-  src: local('Carlito Italic'), url('@jianjioffice/ui/fonts/Carlito-Italic.ttf');
+  src: local('Carlito Italic'), url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf');
   font-display: block;
 }
 
@@ -279,14 +280,14 @@
   font-family: Carlito;
   font-weight: bold;
   font-style: italic;
-  src: local('Carlito Bold Italic'), url('@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf');
+  src: local('Carlito Bold Italic'), url('@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf');
   font-display: block;
 }
 
 @font-face {
   font-family: Calibri;
   src:
-    local('Calibri'), local('Carlito'), url('@jianjioffice/ui/fonts/Carlito-Regular.ttf'),
+    local('Calibri'), local('Carlito'), url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf'),
     local('Helvetica Neue'), local('Arial');
   font-display: block;
 }
@@ -295,7 +296,7 @@
   font-family: Calibri;
   font-weight: bold;
   src:
-    local('Calibri Bold'), local('Carlito Bold'), url('@jianjioffice/ui/fonts/Carlito-Bold.ttf'),
+    local('Calibri Bold'), local('Carlito Bold'), url('@jianjingoffice/ui/fonts/Carlito-Bold.ttf'),
     local('Helvetica Neue Bold'), local('Arial Bold');
   font-display: block;
 }
@@ -304,8 +305,9 @@
   font-family: Calibri;
   font-style: italic;
   src:
-    local('Calibri Italic'), local('Carlito Italic'), url('@jianjioffice/ui/fonts/Carlito-Italic.ttf'),
-    local('Helvetica Neue Italic'), local('Arial Italic');
+    local('Calibri Italic'), local('Carlito Italic'),
+    url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf'), local('Helvetica Neue Italic'),
+    local('Arial Italic');
   font-display: block;
 }
 
@@ -315,7 +317,7 @@
   font-style: italic;
   src:
     local('Calibri Bold Italic'), local('Carlito Bold Italic'),
-    url('@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf'), local('Helvetica Neue Bold Italic'),
+    url('@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf'), local('Helvetica Neue Bold Italic'),
     local('Arial Bold Italic');
   font-display: block;
 }
@@ -411,7 +413,7 @@ textarea:disabled {
 /* The ribbon's dropdown popovers render inside this header, so their z-index
  * is trapped in the header's stacking context (z-index: 10) and they paint
  * under the grid's float layers — the slicer stack and the watch window, both
- * z-index: 1000 in the root stacking order (jianjioffice#1767; docs/slides don't
+ * z-index: 1000 in the root stacking order (jianjingoffice#1767; docs/slides don't
  * hit this because their .ribbon creates no stacking context). Raising the
  * popovers instead cannot work: .menu-select-drop and .sheets-color-pop are
  * both already 1000, a tie the float layers win on DOM order, and the shared
@@ -423,7 +425,7 @@ textarea:disabled {
  * ShapeGallerySelect / EditableMenuSelect -> .menu-select-drop; the ribbon
  * color tools -> .sheets-color-pop inline — the .sheets-color-pop-portal
  * variant is a child of body and is never trapped). Keying on the host also
- * keeps the header under a dialog's backdrop: html.jianjioffice-popover-open
+ * keeps the header under a dialog's backdrop: html.jianjingoffice-popover-open
  * also fires for the Dropdown/ColorDropdown inside Format Cells, Name
  * Manager, Pivot, Consolidate, Subtotal, Advanced Filter and Insert Function,
  * all under .dialog-backdrop (z-index: 40, dialogs.css) — and "dialogs always dismiss the
@@ -454,7 +456,7 @@ textarea:disabled {
 
 /* While a popover is open the row must deliver presses (drag regions swallow
    them), so outside-press dismissal can see presses on the blank band */
-html.jianjioffice-popover-open .ribbon-tabs {
+html.jianjingoffice-popover-open .ribbon-tabs {
   -webkit-app-region: no-drag;
 }
 
@@ -645,7 +647,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
   overflow-x: scroll;
   overflow-y: hidden;
   /* Slim visible scrollbar so mouse users can reach overflowed groups
-     (zhong228/Jianjioffice#55). Its 5px lane is carved out of the bottom
+     (zhong228/JianjingOffice#55). Its 5px lane is carved out of the bottom
      padding, keeping the 80px band and the content area unchanged; Chromium
      paints a thumb only while the row actually overflows. */
   padding: 6px 12px 1px;
@@ -670,7 +672,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  /* the docs/slides group inset, so the JianjiOffice mark that leads the band sits
+  /* the docs/slides group inset, so the JianjingOffice mark that leads the band sits
      at the same x in every app */
   padding: 2px 4px;
 }
@@ -841,7 +843,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
 }
 
 .ribbon-tool.large.as-button.ai-entry.active {
-  /* neutral gray, shared with the docs/slides JianjiOffice entries */
+  /* neutral gray, shared with the docs/slides JianjingOffice entries */
   background: var(--ribbon-active);
 }
 
@@ -850,7 +852,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
   background: transparent;
 }
 
-/* AI Check / AI Analyze: two slim rows beside the tall JianjiOffice entry. */
+/* AI Check / AI Analyze: two slim rows beside the tall JianjingOffice entry. */
 .ai-stack {
   display: grid;
   gap: 2px;
@@ -1071,7 +1073,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
 
   /* the band padding and the room between groups stay as they are: docs/slides
      never narrow them by window width (a narrower inset shifts the shared
-     JianjiOffice entry when switching apps); ribbon-fit's tight band does that */
+     JianjingOffice entry when switching apps); ribbon-fit's tight band does that */
 
   .number-format {
     min-width: 60px;
@@ -1179,7 +1181,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
    ("Conditional / Formatting", "Recently / Used"), so a band of them stays
    narrow enough to keep the small buttons' labels. The label box always
    reserves both lines so one- and two-line buttons keep their icons level;
-   a single long word widens the box rather than spilling. The JianjiOffice
+   a single long word widens the box rather than spilling. The JianjingOffice
    entries keep the one-line metrics they share with Docs and Slides, and
    the compact band keeps its own. */
 .excel-header:not(.ribbon-compact) .ribbon-tool.large:not(.ai-entry) {
@@ -1529,7 +1531,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
   anchor-scope: --menu-select;
 }
 
-/* Anchor positioning for the shared Word-style color panel (@jianjioffice/ui
+/* Anchor positioning for the shared Word-style color panel (@jianjingoffice/ui
    .gcp-palette draws the chrome; this only places it under its trigger). */
 .sheets-color-pop {
   position: fixed;
@@ -2398,15 +2400,15 @@ button.check-item:hover {
   box-shadow: var(--sheets-shadow-badge);
 }
 
-/* JianjiOffice brand logo (shared by the collapse button and the AI panel title) */
-.jianjioffice-badge {
+/* JianjingOffice brand logo (shared by the collapse button and the AI panel title) */
+.jianjingoffice-badge {
   display: block;
   width: 22px;
   height: 22px;
   border-radius: 50%;
 }
 
-.ai-panel-title .jianjioffice-badge {
+.ai-panel-title .jianjingoffice-badge {
   width: 18px;
   height: 18px;
 }
@@ -3921,7 +3923,7 @@ body:has(.dialog-backdrop) .shape-delete-button {
 .ai-attachments {
   display: flex;
   gap: 8px;
-  /* single row inside the prompt box, above the textarea (JianjiOffice composer style):
+  /* single row inside the prompt box, above the textarea (JianjingOffice composer style):
      extra images run past the box edge and scroll horizontally.
      scroll (not auto) + zero bottom padding: the always-present 4px scrollbar lane
      doubles as the bottom padding, so overflowing never grows the strip and
@@ -4029,7 +4031,7 @@ body:has(.dialog-backdrop) .shape-delete-button {
   background: var(--bg-content);
 }
 
-/* the type icon sits in its own bordered white tile, like the JianjiOffice card */
+/* the type icon sits in its own bordered white tile, like the JianjingOffice card */
 .ai-attachment-card-icon {
   display: flex;
   flex-shrink: 0;
@@ -4315,9 +4317,9 @@ body:has(.dialog-backdrop) .shape-delete-button {
  * the two differ — a dark app with the document theme pinned light — the UA
  * system colors inside the popups resolve to their dark variants: the menu
  * item buttons only carry Univer's dark-mode text class, so their labels turn
- * white on the light menu surface and vanish (jianjioffice#2041). Track Univer's
+ * white on the light menu surface and vanish (jianjingoffice#2041). Track Univer's
  * own dark flag so its popups get the UA scheme matching what they render.
- * Submenus portal to body, outside .univer-popup (jianjioffice#2960). */
+ * Submenus portal to body, outside .univer-popup (jianjingoffice#2960). */
 .univer-popup,
 [data-u-context-menu-submenu] {
   color-scheme: light;
@@ -4328,7 +4330,7 @@ body:has(.dialog-backdrop) .shape-delete-button {
   color-scheme: dark;
 }
 
-/* The right-click menu must never be taller than the window (jianjioffice#2603).
+/* The right-click menu must never be taller than the window (jianjingoffice#2603).
  * Univer caps its panel with an inline `max-height` that React writes once,
  * and a second hook (`useScrollYOverContainer`) erases that inline value the
  * first time any menu fits — a row/column header menu, or the cell menu in a
@@ -4565,7 +4567,7 @@ body:has(.dialog-backdrop) .shape-delete-button {
   display: none;
 }
 
-/* ── Shared dropdown (@jianjioffice/ui gs-dd) app sizing ──────────────────────
+/* ── Shared dropdown (@jianjingoffice/ui gs-dd) app sizing ──────────────────────
    Ports the old native-select metrics per container so replacing <select>
    with the themed Dropdown doesn't shift layout (reference: the matching
    block in apps/slides styles.css). */
@@ -5906,7 +5908,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
   color: var(--toolbar-label);
 }
 
-/* The JianjiOffice mark is a solid brand badge, not a line glyph: in the grey
+/* The JianjingOffice mark is a solid brand badge, not a line glyph: in the grey
    glyph ink it read as a disabled control. It keeps full-strength text ink. */
 .excel-header .ribbon-tool.ai-entry .tool-icon-row > svg {
   color: var(--text);
@@ -6277,7 +6279,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
   line-height: normal;
 }
 
-/* the JianjiOffice mark is a solid square: at the line glyphs' size it outweighs
+/* the JianjingOffice mark is a solid square: at the line glyphs' size it outweighs
    their ~14px of ink, so it is drawn a size down */
 .excel-header .ribbon-tool.ai-entry .tool-icon-row > svg {
   width: 18px;
@@ -6500,7 +6502,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
 
 /* ---- no scrollbar under the band ----
  * An overflowing band is reached through the edge arrows
- * (@jianjioffice/ui ribbon-edge-scroll), the trackpad or the wheel. The 5px lane
+ * (@jianjingoffice/ui ribbon-edge-scroll), the trackpad or the wheel. The 5px lane
  * the scrollbar kept reserved goes back into the bottom padding, so the
  * content box, and with it every row line, stays where it was. */
 .excel-header .ribbon::-webkit-scrollbar {
@@ -6562,7 +6564,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
  * Fluent 20px artboard / a 16-unit glyph drawn at 18px on Home's two-row
  * blocks, 16px in stacks and menus), Word's ⌄, split buttons lit by halves, the
  * grey pressed plate, 14px check boxes and the 28px status bar. Numbers
- * mirror @jianjioffice/ui/ribbon-metrics.ts; colours are the shared band tokens
+ * mirror @jianjingoffice/ui/ribbon-metrics.ts; colours are the shared band tokens
  * (--ribbon-band-*, --status-*, --zoom-*), --toolbar-* and --wd-ico-* tokens. Sizes set on a glyph's own element
  * (FluentIcon / WordGlyph write width and height inline) are overridden with
  * !important, as Docs does. */
@@ -6649,7 +6651,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
   stroke-width: 0.667 !important;
 }
 
-/* JianjiOffice's AI glyphs on a large button: the 24-unit AI line glyphs at
+/* JianjingOffice's AI glyphs on a large button: the 24-unit AI line glyphs at
    Docs' 28px (.ai-feature-icon), the line kept at ~1.25px */
 .excel-header .ribbon-tool.large .tool-symbol svg.ai-glyph {
   width: 28px;
@@ -6758,7 +6760,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
   stroke-width: 3.2;
 }
 
-/* ---- large split buttons (Paste, Insert, Delete, AutoSum, JianjiOffice AI):
+/* ---- large split buttons (Paste, Insert, Delete, AutoSum, JianjingOffice AI):
    both halves the plate's height; only the half under the pointer lights up
    (the caption belongs to the glyph half), and the ⌄ stays pressed while its
    menu is open ---- */
@@ -6839,7 +6841,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
   text-wrap: balance;
 }
 
-/* the JianjiOffice AI entry: the brand badge at 24px on the 32px plate; the
+/* the JianjingOffice AI entry: the brand badge at 24px on the 32px plate; the
    panel shows for itself whether it is open, so no pressed plate */
 .excel-header .ribbon-tool.large.ai-split .split-large-main > svg {
   width: 24px;
@@ -7137,14 +7139,14 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
 /* ---- large captions: Docs' two 13px lines, first lines on one baseline ----
  * The plain large buttons set their caption on 1.1em lines (12.1px), the split
  * buttons on 13px: their first lines sat a pixel apart. Every large caption,
- * JianjiOffice AI's included, now takes the 13px line in a 26px block. */
+ * JianjingOffice AI's included, now takes the 13px line in a 26px block. */
 .excel-header:not(.ribbon-compact) .ribbon-tool.large > span:not(.tool-icon-row) strong,
 .excel-header:not(.ribbon-compact) .ribbon-tool.large > .split-large-label strong {
   min-height: 26px;
   line-height: 13px;
 }
 
-/* the JianjiOffice entry stands on the exact pixel it has in the other editors, so
+/* the JianjingOffice entry stands on the exact pixel it has in the other editors, so
    it holds still when switching tabs: 6px either side of the mark, half a
    pixel lower than the other large buttons, and the inset kept on a tight band */
 .excel-header:not(.ribbon-compact) .ribbon-tool.large.ai-split {
@@ -7197,7 +7199,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
   padding-bottom: 0;
 }
 
-/* the row hugs its two halves: a caption wider than they are (JianjiOffice AI)
+/* the row hugs its two halves: a caption wider than they are (JianjingOffice AI)
    stretched it, and set them apart */
 .excel-header .ribbon-tool.large.split-large .tool-icon-row {
   align-items: stretch;
@@ -7381,7 +7383,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
   padding-left: 5px;
 }
 
-/* ---- the JianjiOffice entry holds still across editors ----
+/* ---- the JianjingOffice entry holds still across editors ----
  * It leads the band in every editor, so switching tabs must not move it: a
  * tight band keeps the entry's own inset, and compact density draws the mark
  * at 20px on the same spot everywhere. Change these numbers in all six. */

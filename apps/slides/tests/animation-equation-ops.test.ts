@@ -7,8 +7,8 @@ import {
   savePptx,
   type OpenedPptx,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
-import { equationLatex, equationRun, listSlideAnimations, runTxn } from '@jianjioffice/pptx-ops'
+} from '@jianjingoffice/pptx-engine'
+import { equationLatex, equationRun, listSlideAnimations, runTxn } from '@jianjingoffice/pptx-ops'
 
 let opened: OpenedPptx
 let titleId: string

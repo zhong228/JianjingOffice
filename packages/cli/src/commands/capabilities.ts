@@ -4,16 +4,16 @@ import {
   cloudToolsEnabled,
   imageGenerationAvailable,
   mediaAnalysisAvailable,
-} from '@jianjioffice/ai-provider'
-import { hasGskAuth, readAiSettingsFile } from '@jianjioffice/ai-search'
+} from '@jianjingoffice/ai-provider'
+import { hasGskAuth, readAiSettingsFile } from '@jianjingoffice/ai-search'
 import { aiSettingsPath, prepareCloud } from '../cloud'
 import { installedFontMenu } from '../formats/font-menu'
 import type { CommandDef } from '../registry'
 import { appLaunch } from '../resources'
 
 /**
- * What the cloud commands can do on this machine, decided from JianjiOffice's
- * own settings without a network call: a JianjiOffice login with cloud tools on,
+ * What the cloud commands can do on this machine, decided from JianjingOffice's
+ * own settings without a network call: a JianjingOffice login with cloud tools on,
  * a BYOK key, or explicitly selected free Parallel search. Unkeyed fallbacks in the
  * default chain (free Parallel MCP, DuckDuckGo) do not count as configured, but
  * `search` still answers through them: `fallback` says so, so `available: false`
@@ -25,31 +25,31 @@ const KEYLESS_FALLBACK = 'keyless'
 export const capabilitiesCommand: CommandDef = {
   name: 'capabilities',
   summary:
-    'Report which cloud features (search, image search, image generation, media analysis) are configured in JianjiOffice, whether the app is installed, and the font families a deck style can name. An unconfigured search or image search reports `fallback: "keyless"`: the search command still answers through free public backends, best effort.',
+    'Report which cloud features (search, image search, image generation, media analysis) are configured in JianjingOffice, whether the app is installed, and the font families a deck style can name. An unconfigured search or image search reports `fallback: "keyless"`: the search command still answers through free public backends, best effort.',
   usage: 'capabilities',
   async run(_args, ctx) {
     await prepareCloud(ctx.env)
     const settings = readAiSettingsFile(aiSettingsPath(ctx.env))
     const gsk = hasGskAuth() && cloudToolsEnabled(settings)
     const searchProvider = activeSearchProvider(settings)
-    const gskSearch = gsk && searchProvider === 'jianjioffice'
-    const customSearch = searchProvider !== 'jianjioffice'
+    const gskSearch = gsk && searchProvider === 'jianjingoffice'
+    const customSearch = searchProvider !== 'jianjingoffice'
     const search = gskSearch || customSearch
     const keyedImageSearch =
       searchProvider === 'serper' || searchProvider === 'serply' || searchProvider === 'searchapi'
     const imageSearch = gskSearch || keyedImageSearch
     const imageGeneration = imageGenerationAvailable(settings, hasGskAuth())
     const mediaAnalysis = mediaAnalysisAvailable(settings, hasGskAuth())
-    const via = (byok: string | null | undefined) => (byok ? byok : gsk ? 'jianjioffice' : null)
+    const via = (byok: string | null | undefined) => (byok ? byok : gsk ? 'jianjingoffice' : null)
     const detail = {
       search: {
         available: search,
-        via: customSearch ? searchProvider : gskSearch ? 'jianjioffice' : null,
+        via: customSearch ? searchProvider : gskSearch ? 'jianjingoffice' : null,
         ...(search ? {} : { fallback: KEYLESS_FALLBACK }),
       },
       image_search: {
         available: imageSearch,
-        via: keyedImageSearch ? searchProvider : gskSearch ? 'jianjioffice' : null,
+        via: keyedImageSearch ? searchProvider : gskSearch ? 'jianjingoffice' : null,
         ...(imageSearch ? {} : { fallback: KEYLESS_FALLBACK }),
       },
       image_generation: {

@@ -19,7 +19,7 @@ const drag = async (board: Page, from: { x: number; y: number }, to: { x: number
 
 test('a connector end is fixed to a chosen side, and the middle run of an elbow is dragged', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-sides-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-sides-'))
   const source = join(dir, 'sides.whiteboard')
   const box = (id: string, x: number, y: number) => ({
     id,

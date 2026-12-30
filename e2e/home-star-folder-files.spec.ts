@@ -1,5 +1,5 @@
 /**
- * zhong228/Jianjioffice#3167: "Star all files in this folder" on a Home
+ * zhong228/JianjingOffice#3167: "Star all files in this folder" on a Home
  * folder's menu stars the documents in it (not its subfolders'), so Home's
  * Ask AI can answer from the whole folder without starring files one by one.
  */
@@ -10,7 +10,7 @@ import { join } from 'node:path'
 import { launchShell, closeAndSaveVideo } from './helpers'
 
 test('a folder menu stars every document in that folder', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-star-folder-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-star-folder-')))
   const clients = join(root, 'Clients')
   mkdirSync(join(clients, 'Archive'), { recursive: true })
   writeFileSync(join(clients, 'brief.md'), '# Brief\n')

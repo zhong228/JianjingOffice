@@ -8,9 +8,9 @@ export const vi = {
   aiStarterPolishAll: 'Làm giọng văn chuyên nghiệp hơn',
   aiStarterContinue: 'Viết tiếp từ cuối tài liệu',
   aiStarterFillTemplate: 'Điền vào các vị trí giữ chỗ',
-  aiGskLoginBtn: 'Đăng nhập vào JianjiOffice',
-  aiGskLoginOk: 'Đã đăng nhập JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Đăng nhập vào JianjingOffice',
+  aiGskLoginOk: 'Đã đăng nhập JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'Mở trợ lý AI',
   aiSummarizeBtn: 'AI Tóm tắt',
   aiSummarizePrompt: 'Tóm tắt nội dung chính và các ý quan trọng của tài liệu này',
@@ -134,8 +134,7 @@ export const vi = {
   aiOverloadedError: 'Dịch vụ AI hiện đang bận — vui lòng thử lại sau giây lát',
   aiNetworkError:
     'Sự cố mạng: không thể kết nối tới dịch vụ AI. Kiểm tra kết nối của bạn và thử lại',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiSumReadAttachment: 'Đọc tệp đính kèm',
   aiSumImageAttachment: 'Hình ảnh đính kèm {name}',
   aiSumRead: 'Đọc {name}',

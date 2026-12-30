@@ -1,4 +1,4 @@
-import { gskApiKey } from '@jianjioffice/ai-search'
+import { gskApiKey } from '@jianjingoffice/ai-search'
 import { VOICE_SAMPLE_RATE } from '../../shared/voice-api'
 
 /**
@@ -19,7 +19,7 @@ const LINE_FRESH_MS = 60_000
 const SPARE_LINES = 2
 
 const origin = (): string =>
-  (process.env.GSK_BASE_URL || 'https://jianjioffice.invalid').replace(/\/$/, '')
+  (process.env.GSK_BASE_URL || 'https://jianjingoffice.invalid').replace(/\/$/, '')
 
 // a key the service refused is left alone for a while: signing in again may bring the same key back, good now
 const REFUSED_MS = 60_000

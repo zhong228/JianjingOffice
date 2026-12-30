@@ -8,7 +8,13 @@ import { Editor } from '@tiptap/core'
 import { NodeSelection, TextSelection } from '@tiptap/pm/state'
 import JSZip from 'jszip'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { lazyMediaUrl, parseDocx, pictureCropOf, saveDocx, type Run } from '@jianjioffice/docx-engine'
+import {
+  lazyMediaUrl,
+  parseDocx,
+  pictureCropOf,
+  saveDocx,
+  type Run,
+} from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { copyImageDisplaySize } from '../src/main/copy-image-guard'
 import { blocksToPmDoc, pmDocToSavePlan, type PmNode } from '../src/renderer/editor/convert'

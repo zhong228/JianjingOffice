@@ -1,6 +1,6 @@
 {
-  "name": "@jianjioffice/pdf2docx",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/pdf2docx",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -15,9 +15,9 @@
   },
   "dependencies": {
     "@embedpdf/pdfium": "^2.15.0",
-    "@jianjioffice/docx-engine": "*",
-    "@jianjioffice/font-metrics": "*",
-    "@jianjioffice/pptx-engine": "*",
+    "@jianjingoffice/docx-engine": "*",
+    "@jianjingoffice/font-metrics": "*",
+    "@jianjingoffice/pptx-engine": "*",
     "bidi-js": "^1.0.3",
     "jszip": "^3.10.1"
   },

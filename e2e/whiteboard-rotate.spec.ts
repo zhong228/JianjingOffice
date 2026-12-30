@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 test('an object turns from the arrange panel and by its handle, and undo takes it back', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-rotate-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-rotate-'))
   const source = join(dir, 'rotate.whiteboard')
   await writeFile(
     source,

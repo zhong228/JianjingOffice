@@ -3,9 +3,11 @@ import { isSlidesScreenRecordingSource } from '../src/main/display-media-gate'
 
 describe('isSlidesScreenRecordingSource', () => {
   it('allows the slides renderer scheme URL', () => {
-    expect(isSlidesScreenRecordingSource('jianjioffice-app://slides/index.html', undefined)).toBe(true)
+    expect(isSlidesScreenRecordingSource('jianjingoffice-app://slides/index.html', undefined)).toBe(
+      true,
+    )
     expect(
-      isSlidesScreenRecordingSource('jianjioffice-app://slides/index.html?mode=tab', undefined),
+      isSlidesScreenRecordingSource('jianjingoffice-app://slides/index.html?mode=tab', undefined),
     ).toBe(true)
   })
 
@@ -22,8 +24,12 @@ describe('isSlidesScreenRecordingSource', () => {
   })
 
   it('refuses other apps and hostile frames', () => {
-    expect(isSlidesScreenRecordingSource('jianjioffice-app://html/index.html', undefined)).toBe(false)
-    expect(isSlidesScreenRecordingSource('jianjioffice-app://docs/index.html', undefined)).toBe(false)
+    expect(isSlidesScreenRecordingSource('jianjingoffice-app://html/index.html', undefined)).toBe(
+      false,
+    )
+    expect(isSlidesScreenRecordingSource('jianjingoffice-app://docs/index.html', undefined)).toBe(
+      false,
+    )
     expect(
       isSlidesScreenRecordingSource('html-preview://view-1/', undefined),
       'the preview iframe origin, one click from a hostile document',
@@ -32,7 +38,9 @@ describe('isSlidesScreenRecordingSource', () => {
       false,
     )
     expect(isSlidesScreenRecordingSource('file:///etc/passwd', undefined)).toBe(false)
-    expect(isSlidesScreenRecordingSource('jianjioffice-app://slides.evil.com/', undefined)).toBe(false)
+    expect(isSlidesScreenRecordingSource('jianjingoffice-app://slides.evil.com/', undefined)).toBe(
+      false,
+    )
   })
 
   it('refuses garbage and absence', () => {

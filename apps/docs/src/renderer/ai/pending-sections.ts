@@ -1,6 +1,6 @@
 import type { Editor } from '@tiptap/core'
 import type { Node as PmDocNode } from '@tiptap/pm/model'
-import type { SectionInfo } from '@jianjioffice/docx-engine'
+import type { SectionInfo } from '@jianjingoffice/docx-engine'
 import { topBlockSections } from '../editor/section-endnotes'
 import { markDocSeen } from './tools'
 

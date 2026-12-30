@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Editor, type JSONContent } from '@tiptap/core'
-import type { StyleInfo } from '@jianjioffice/docx-engine'
+import type { StyleInfo } from '@jianjingoffice/docx-engine'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import { directFormatting } from '../src/renderer/editor/direct-format'
 import { cutByGaps, layGuides, styleGuideNumbers } from '../src/renderer/components/StyleGuides'

@@ -1,6 +1,6 @@
 /**
  * Paragraph > Set as Default asks where the default goes. For new blank
- * documents it keeps the direction and alignment (jianjioffice#13): the next
+ * documents it keeps the direction and alignment (jianjingoffice#13): the next
  * blank document starts right-to-left, its file says so on the default
  * paragraph style, and turning the direction back drops the kept default
  * again. This document only keeps nothing for new documents.
@@ -37,7 +37,7 @@ const part = async (docPath: string, name: string) =>
 
 test('Set as Default keeps a right-to-left paragraph for new blank documents', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-para-default-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-para-default-')))
   const docPath = join(dir, 'rtl.docx')
   const newPath = join(dir, 'new.docx')
   writeFileSync(

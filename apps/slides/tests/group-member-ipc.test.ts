@@ -44,8 +44,8 @@ import {
   openPptx,
   type GroupElement,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
-import type { GroupRenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import type { GroupRenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 import { registerSlidesIpc } from '../src/main/slides-main'
 import { sessions, type Session } from '../src/main/session-state'
 import type { ObjectActions } from '../src/shared/ipc'

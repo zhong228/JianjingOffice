@@ -1,5 +1,5 @@
 import JSZip from 'jszip'
-import { assertZipInflatesWithinLimits } from '@jianjioffice/zip-gate'
+import { assertZipInflatesWithinLimits } from '@jianjingoffice/zip-gate'
 import { VsdxError } from './errors'
 import type { VsdxLimits } from './types'
 import { childrenNamed, parseXml, type XmlNode } from './xml'

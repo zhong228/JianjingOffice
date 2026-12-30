@@ -1,7 +1,7 @@
 {
-  "name": "@jianjioffice/whiteboard",
+  "name": "@jianjingoffice/whiteboard",
   "productName": "AI Whiteboard",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "description": "Local infinite canvas editor for Whiteboard documents",
@@ -15,14 +15,14 @@
   },
   "devDependencies": {
     "@fluentui/svg-icons": "1.1.346",
-    "@jianjioffice/agent-core": "*",
-    "@jianjioffice/ai-provider": "*",
-    "@jianjioffice/ai-search": "*",
-    "@jianjioffice/docx-engine": "*",
-    "@jianjioffice/electron-utils": "*",
-    "@jianjioffice/i18n": "*",
-    "@jianjioffice/ui": "*",
-    "@jianjioffice/vsdx-reader": "*",
+    "@jianjingoffice/agent-core": "*",
+    "@jianjingoffice/ai-provider": "*",
+    "@jianjingoffice/ai-search": "*",
+    "@jianjingoffice/docx-engine": "*",
+    "@jianjingoffice/electron-utils": "*",
+    "@jianjingoffice/i18n": "*",
+    "@jianjingoffice/ui": "*",
+    "@jianjingoffice/vsdx-reader": "*",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.0.4",
@@ -35,5 +35,5 @@
     "vitest": "^4.1.12",
     "zod": "^4.6.7"
   },
-  "author": "JianjiOffice"
+  "author": "JianjingOffice"
 }

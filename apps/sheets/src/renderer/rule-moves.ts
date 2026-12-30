@@ -59,7 +59,10 @@ import {
 import { SheetDataValidationModel } from '@univerjs/sheets-data-validation'
 import { FormulaRefRangeService } from '@univerjs/sheets-formula'
 
-import { qualifierMatches, shiftFormulaText } from '@jianjioffice/xlsx-gateway/gateway/xlsx-structure'
+import {
+  qualifierMatches,
+  shiftFormulaText,
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-structure'
 
 import {
   lineChange,

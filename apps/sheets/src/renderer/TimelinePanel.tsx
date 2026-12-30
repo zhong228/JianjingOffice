@@ -2,7 +2,7 @@ import {
   monthKeyParts,
   type MonthKey,
   type TimelineMember,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-timeline'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-timeline'
 import { PivotFieldDialog } from './PivotFieldDialog'
 import { useI18n } from './i18n/locale'
 import { PanelGlyph } from './panel-glyphs'

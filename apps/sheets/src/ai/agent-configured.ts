@@ -2,7 +2,7 @@ import {
   AI_PROVIDERS,
   normalizeCustomProfile,
   type AiSettings,
-} from '@jianjioffice/ai-provider/browser'
+} from '@jianjingoffice/ai-provider/browser'
 import { isOfflinePrompt } from './deterministic-planner'
 
 /**
@@ -19,10 +19,10 @@ export function agentConfigured(settings: AiSettings | null | undefined): boolea
   if (!config) return false
   if (AI_PROVIDERS.find((meta) => meta.id === settings.provider)?.needsCliPath) return true
   if (!config.model) return false
-  // JianjiOffice's key never lands in the settings file; the main process injects
+  // JianjingOffice's key never lands in the settings file; the main process injects
   // it from the gsk login state. When logged out, requests return an error
   // guiding sign-in — not intercepted here.
-  if (settings.provider === 'jianjioffice' || config.apiKey) return true
+  if (settings.provider === 'jianjingoffice' || config.apiKey) return true
   // a key named by environment variable is resolved by the main process per request
   return !!normalizeCustomProfile(config.profile)?.apiKeyEnv
 }
@@ -31,7 +31,7 @@ export function agentConfigured(settings: AiSettings | null | undefined): boolea
  * Where a sent message goes. An incomplete setup (no key, no model) keeps the
  * offline planner for the three commands it understands; anything else runs
  * the agent path so the main process answers with the actual reason instead
- * of the planner's syntax hint (jianjioffice#2967).
+ * of the planner's syntax hint (jianjingoffice#2967).
  */
 export function sendRoute(
   settings: AiSettings | null | undefined,

@@ -1,13 +1,16 @@
 /**
- * add_chart's 2000-cell gate counts what the chart actually reads (jianjioffice#2835).
+ * add_chart's 2000-cell gate counts what the chart actually reads (jianjingoffice#2835).
  * With `columns`, only the named columns are charted — the cells between them
  * never reach the visual — so a wide table with two named columns is cheap.
  */
 import { describe, expect, it } from 'vitest'
-import { parseRange, columnLabel } from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import { buildChartVisual, chartCellLimitError } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
-import { InMemoryWorkbookAdapter } from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
-import type { WorkbookSnapshot } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+import { parseRange, columnLabel } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import {
+  buildChartVisual,
+  chartCellLimitError,
+} from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
+import { InMemoryWorkbookAdapter } from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
+import type { WorkbookSnapshot } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { readNamedChartColumns } from '../src/renderer/chart-column-read'
 
 const ROWS = 251 // header + 250 data rows

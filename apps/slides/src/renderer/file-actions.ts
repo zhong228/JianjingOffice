@@ -3,8 +3,8 @@
  * export. Each function takes the ActionCtx built fresh per call.
  * (Printing lives in components/PrintDialog.tsx — preview + options dialog.)
  */
-import type { RenderSlide } from '@jianjioffice/pptx-render'
-import { shortFileError } from '@jianjioffice/ui'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
+import { shortFileError } from '@jianjingoffice/ui'
 import type { ExportPdfLink } from '../shared/ipc'
 import { baseName } from '../shared/base-name'
 import { modelSaveAsName } from './file-naming'

@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonNl } from '@jianjioffice/i18n'
+import { ribbonCommonNl } from '@jianjingoffice/i18n'
 
 export const nl = {
   ...ribbonCommonNl,
@@ -1450,7 +1450,7 @@ export const nl = {
   ribbonPasteFormatHtml: 'HTML-indeling',
   ribbonPasteFormatText: 'Niet-opgemaakte Unicode-tekst',
   ribbonPasteFormatPicture: 'Afbeelding (PNG)',
-  ribbonPasteFormatObject: 'JianjiOffice Slides-object',
+  ribbonPasteFormatObject: 'JianjingOffice Slides-object',
   ribbonAnimPainter: 'Animatie kopiëren/plakken',
   ribbonAnimTrigger: 'Trigger',
   ribbonAnimTriggerOnClickOf: 'Bij klikken op',

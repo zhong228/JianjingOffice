@@ -1,4 +1,4 @@
-import { anchorFramesOf } from '@jianjioffice/docx-engine'
+import { anchorFramesOf } from '@jianjingoffice/docx-engine'
 import type { EditorView } from '@tiptap/pm/view'
 import { turnOverhangPx } from './image-rotation'
 import { pageFrame, pageZoom } from './object-align'

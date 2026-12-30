@@ -1,4 +1,4 @@
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 
 /**
  * Layout tab glyphs. Composition, colour and placement follow Word for Mac so

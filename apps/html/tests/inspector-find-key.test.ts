@@ -1,6 +1,6 @@
 /** The Find key inside the preview frame: what the injected inspector tells the app, and when. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { isCommandKey } from '@jianjioffice/ui/command-key'
+import { isCommandKey } from '@jianjingoffice/ui/command-key'
 import inspectorSource from '../src/renderer/preview/inspector.js?raw'
 import { isFromInspector } from '../src/renderer/preview/inspector-protocol'
 

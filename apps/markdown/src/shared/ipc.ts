@@ -1,11 +1,11 @@
-import type { AiPanelPrefs } from '@jianjioffice/ui'
-import type { Lang } from '@jianjioffice/i18n'
+import type { AiPanelPrefs } from '@jianjingoffice/ui'
+import type { Lang } from '@jianjingoffice/i18n'
 import type {
   AiSettings,
   AiStreamChunk,
   AiStreamRequest,
-  JianjiOfficeAccountStatus,
-} from '@jianjioffice/ai-provider'
+  JianjingOfficeAccountStatus,
+} from '@jianjingoffice/ai-provider'
 import type { ExportImageMime } from './export-image-mime'
 
 export const MAX_PASTED_IMAGE_BYTES = 50 * 1024 * 1024
@@ -57,7 +57,7 @@ export const MARKDOWN_CHANNELS = {
   getMarkdownPageSize: 'markdown:get-page-size',
   setMarkdownPageSize: 'markdown:set-page-size',
   uploadImage: 'markdown:upload-image',
-  viewImage: 'jianjioffice:view-image',
+  viewImage: 'jianjingoffice:view-image',
   exportRequest: 'markdown:export-request',
   exportDocx: 'markdown:export-docx',
   exportPdf: 'markdown:export-pdf',
@@ -196,14 +196,14 @@ export interface WikiGraph {
 export type UiTheme = 'light' | 'dark' | 'system'
 
 /**
- * Document page theme preference (jianjioffice#1811): what the editors' canvas/paper does
+ * Document page theme preference (jianjingoffice#1811): what the editors' canvas/paper does
  * relative to the UI theme. 'follow' keeps the previous single-theme behavior.
  */
 export type DocTheme = 'follow' | 'light' | 'dark'
 
 /**
  * Bring-your-own image host for pasted/dropped pictures in Markdown
- * (jianjioffice#388). The host's key (`secretAccessKey` or `token`) is kept in the
+ * (jianjingoffice#388). The host's key (`secretAccessKey` or `token`) is kept in the
  * user's own settings file encrypted with the operating system's secure
  * storage, never as plain text; the other fields stay readable. The local
  * assets/ copy stays the fallback whenever the host is disabled, unconfigured
@@ -367,7 +367,7 @@ export interface ExportPdfRequest {
   suggestedName: string
   /** headless export mode only: write here instead of opening the save dialog */
   outPath?: string
-  /** Sheet in inches picked in the reader (jianjioffice#2950); absent = the stock A4 */
+  /** Sheet in inches picked in the reader (jianjingoffice#2950); absent = the stock A4 */
   pageSize?: { width: number; height: number }
 }
 
@@ -482,14 +482,14 @@ export interface MarkdownApi {
    */
   saveImage(data: { base64: string; ext: string }): Promise<string | null>
   /**
-   * The configured image host (jianjioffice#388), or null when none was ever
+   * The configured image host (jianjingoffice#388), or null when none was ever
    * saved. Pasted/dropped images upload here first and fall back to the
    * local `assets/` copy when the upload fails or the host is disabled.
    */
   /** Paper theme for the editor (default = the light/dark document theme) */
   getMarkdownTheme(): Promise<MarkdownTheme>
   setMarkdownTheme(theme: MarkdownTheme): Promise<MarkdownTheme>
-  /** themes the user added as CSS files in the themes folder (jianjioffice#3170) */
+  /** themes the user added as CSS files in the themes folder (jianjingoffice#3170) */
   listUserThemes?(): Promise<UserMarkdownThemeInfo[]>
   /** a user theme's CSS; null when its file is gone */
   readUserTheme?(id: UserMarkdownTheme): Promise<string | null>
@@ -568,12 +568,12 @@ export interface MarkdownApi {
   openAiModelSettings(): Promise<void>
   /** shell only: switch to Home and open Settings › Integrations (the skills list) */
   openSkillsSettings(): Promise<void>
-  /** the skills the user installed into JianjiOffice (userData/skills) */
+  /** the skills the user installed into JianjingOffice (userData/skills) */
   skillsList(): Promise<UserSkillEntry[]>
   /** the body of one installed skill, by name — the main process resolves the path */
   skillText(name: string): Promise<string>
-  /** JianjiOffice login state (shell-registered ai:gsk-status) — gates generate_image with the cloud-tools toggle */
-  aiGskStatus(): Promise<JianjiOfficeAccountStatus>
+  /** JianjingOffice login state (shell-registered ai:gsk-status) — gates generate_image with the cloud-tools toggle */
+  aiGskStatus(): Promise<JianjingOfficeAccountStatus>
   aiStream(request: AiStreamRequest): Promise<void>
   aiStreamCancel(requestId: string): Promise<void>
   onAiStream(handler: (chunk: AiStreamChunk) => void): () => void
@@ -583,7 +583,7 @@ export interface MarkdownApi {
   imageSearch(query: string, maxResults?: number): Promise<ImageSearchResult>
   /** Download an image URL in the main process (CORS-free, scheme/target validated) */
   fetchImage(url: string): Promise<{ base64: string; mime: string } | null>
-  /** JianjiOffice cloud image generation (markdown-owned channel, gsk login required) */
+  /** JianjingOffice cloud image generation (markdown-owned channel, gsk login required) */
   aiGenerateImage(op: { prompt: string; aspectRatio?: string }): Promise<{
     url?: string
     error?: string

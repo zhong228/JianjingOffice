@@ -40,12 +40,12 @@ vi.mock('../src/main/shaped-metrics', () => ({
   shapedMeasure: () => ({ width: 0 }),
 }))
 
-import { createBlankPptx, openPptx, savePptx, type TextElement } from '@jianjioffice/pptx-engine'
+import { createBlankPptx, openPptx, savePptx, type TextElement } from '@jianjingoffice/pptx-engine'
 import { registerSlidesIpc } from '../src/main/slides-main'
 import { sessions, type Session } from '../src/main/session-state'
 import { insertShapeAt, insertTextBoxAt } from '../src/renderer/insert-actions'
 import type { ActionCtx } from '../src/renderer/action-context'
-import type { RenderSlide, ShapeRenderNode } from '@jianjioffice/pptx-render'
+import type { RenderSlide, ShapeRenderNode } from '@jianjingoffice/pptx-render'
 
 const WC = 1
 const event = { sender: { id: WC } } as never

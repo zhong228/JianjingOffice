@@ -1,4 +1,4 @@
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 
 /** what a ribbon group is called once it folds into one button (ribbon-group.tsx) */
 export type RibbonGroupName =

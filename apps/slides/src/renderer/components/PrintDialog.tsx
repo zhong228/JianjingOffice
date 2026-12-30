@@ -5,11 +5,11 @@
  * assembled pages to the system print dialog.
  */
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Dropdown, fieldLabel, NumberSpin, SpinField, stepOnGrid } from '@jianjioffice/ui'
+import { Dropdown, fieldLabel, NumberSpin, SpinField, stepOnGrid } from '@jianjingoffice/ui'
 import { FieldError } from './FieldError'
 import { useModalDialog } from './modal-dialog'
 import type { HandoutPick } from '../../shared/handout-page'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import { useI18n } from '../i18n/locale'
 import {
   buildPrintDocumentHtml,

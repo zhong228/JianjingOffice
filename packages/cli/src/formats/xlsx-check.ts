@@ -1,10 +1,13 @@
-import { parseRange } from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import { splitSheetRef } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
-import { parseRelationships, parseSheetElements } from '@jianjioffice/xlsx-gateway/gateway/xlsx-sheets'
+import { parseRange } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import { splitSheetRef } from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
+import {
+  parseRelationships,
+  parseSheetElements,
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-sheets'
 import {
   FORMULA_REFERENCE_PATTERN,
   qualifierMatches,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-structure'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-structure'
 import { loadUserZip } from './gated-zip'
 import { excerpt, PLACEHOLDER, textWidthPx, type IssueDraft } from '../check'
 import { displayText } from './xlsx'

@@ -1,7 +1,7 @@
-/* Shared chrome/AI-panel tokens come from @jianjioffice/ui/tokens.css (imported
+/* Shared chrome/AI-panel tokens come from @jianjingoffice/ui/tokens.css (imported
  * before this file in main.tsx); only shell-specific tokens live here. */
 :root {
-  /* JianjiOffice DS v4.1: guide/onboarding accent is the brand blue */
+  /* JianjingOffice DS v4.1: guide/onboarding accent is the brand blue */
   --accent: #0f7fff;
   --accent-hover: #0e72e5;
   /* selected-option tint for the shared dropdown (gs-dd) */
@@ -18,7 +18,7 @@
   --shadow-pill: 0 1px 2px rgb(0 0 0 / 8%);
   --shadow-composer: 0 6px 30px rgb(0 0 0 / 8%);
 
-  /* jianjioffice-logo.svg is full-color; dark themes invert with hue compensation */
+  /* jianjingoffice-logo.svg is full-color; dark themes invert with hue compensation */
   --logo-invert: 0;
   /* lift for the kb-ask composer box */
 }
@@ -118,7 +118,7 @@ body.vib .home {
   overflow-y: auto;
 }
 
-/* drag strip straddling the sidebar's right border (jianjioffice#2169) */
+/* drag strip straddling the sidebar's right border (jianjingoffice#2169) */
 .sidebar-resizer {
   flex: none;
   position: relative;
@@ -192,7 +192,7 @@ body.vib .home {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- bottom-left account entry (today = JianjiOffice login, later = signup/account system) ---- */
+/* ---- bottom-left account entry (today = JianjingOffice login, later = signup/account system) ---- */
 /* clicking it opens the settings modal (settings.css) directly, which hosts
    login/logout plus preferences (language / theme / save location / update channel) */
 
@@ -541,7 +541,7 @@ body.vib .home {
 
 /* segmented control: gray track, active segment = white card */
 /* segmented filter control: gray track, active segment = white card.
-   One shared 40px rail for the recents page and the JianjiOffice Projects
+   One shared 40px rail for the recents page and the JianjingOffice Projects
    toolbar (where it lines up with the 40px refresh button and search box). */
 .filter-pills,
 .cloud-seg {
@@ -1057,7 +1057,7 @@ body.vib .home {
   backdrop-filter: blur(4px);
 }
 
-/* .modal is the editors' dialog (@jianjioffice/ui/dialog.css); Home's own is .home-modal.
+/* .modal is the editors' dialog (@jianjingoffice/ui/dialog.css); Home's own is .home-modal.
    ConfirmDialog per the design system: 8px container, 6px buttons */
 .home-modal {
   min-width: min(var(--modal-width-sm), 90vw);
@@ -1664,7 +1664,7 @@ body.vib .home {
   padding-top: 1px;
 }
 
-/* ── Cloud (JianjiOffice web) projects ── */
+/* ── Cloud (JianjingOffice web) projects ── */
 
 /* fixed header: the content column never scrolls; only .cloud-scroll does */
 /* whole page scrolls (same as the recents page) so the wheel works anywhere;
@@ -1813,7 +1813,7 @@ body.vib .home {
   margin-top: 0;
 }
 
-/* JianjiOffice Projects list styled like the recent-files table: bordered
+/* JianjingOffice Projects list styled like the recent-files table: bordered
    rounded container, column header, grid rows with hairline dividers */
 .cloud-table {
   border: 1px solid var(--border);
@@ -3026,7 +3026,7 @@ button.kb-ask-card-name:hover {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   简极Office · WPS 布局 × iOS 质感（v0.2 主窗口重构）
+   简境Office · WPS 布局 × iOS 质感（v0.2 主窗口重构）
    保留原有语义类名与交互；只统一配色、圆角、层次、留白与卡片语言。
    ═══════════════════════════════════════════════════════════════════ */
 :root {

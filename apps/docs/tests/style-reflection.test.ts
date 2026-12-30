@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Editor, type JSONContent } from '@tiptap/core'
-import type { Run, StyleInfo } from '@jianjioffice/docx-engine'
+import type { Run, StyleInfo } from '@jianjingoffice/docx-engine'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import { paragraphReflection, staticRunReflections } from '../src/renderer/editor/text-reflection'
 

@@ -29,7 +29,7 @@ import { basename, join } from 'node:path'
 import { homedir, tmpdir } from 'node:os'
 import { createHash } from 'node:crypto'
 import * as opentype from 'opentype.js'
-import type { EmbeddedFontFace } from '@jianjioffice/pptx-engine'
+import type { EmbeddedFontFace } from '@jianjingoffice/pptx-engine'
 import {
   OpentypeMetrics,
   HeuristicMetrics,
@@ -38,7 +38,7 @@ import {
   type GlyphOutline,
   type OpentypeFontLike,
   type RunStyle,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import { classifyCjkScript, classifyCjkScriptByNameScript } from '../shared/cjk-script'
 import { scanFontDirs, type ScanTask } from './font-scan'
 import {
@@ -49,10 +49,10 @@ import {
   type ShapedPrefFace,
   gtMeasure,
 } from './shaped-metrics'
-import carlitoRegular from '@jianjioffice/ui/fonts/Carlito-Regular.ttf?asset'
-import carlitoBold from '@jianjioffice/ui/fonts/Carlito-Bold.ttf?asset'
-import carlitoItalic from '@jianjioffice/ui/fonts/Carlito-Italic.ttf?asset'
-import carlitoBoldItalic from '@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf?asset'
+import carlitoRegular from '@jianjingoffice/ui/fonts/Carlito-Regular.ttf?asset'
+import carlitoBold from '@jianjingoffice/ui/fonts/Carlito-Bold.ttf?asset'
+import carlitoItalic from '@jianjingoffice/ui/fonts/Carlito-Italic.ttf?asset'
+import carlitoBoldItalic from '@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf?asset'
 
 /** Fonts shipped with the app (metric substitutes for fonts most decks assume, e.g. Calibri→Carlito). */
 const BUNDLED_FONTS: Record<string, string> = {
@@ -84,7 +84,7 @@ export function getUserFontDir(): string | null {
  * the same private FontFace channel as Office DFonts. Registrations are process-wide and
  * live until the app exits — like PowerPoint keeping embedded fonts while the deck is open.
  */
-const EMBEDDED_FONT_DIR = join(tmpdir(), 'jianjioffice-embedded-fonts')
+const EMBEDDED_FONT_DIR = join(tmpdir(), 'jianjingoffice-embedded-fonts')
 /** norm(typeface) -> styleKey ('<bold><italic>') -> extracted sfnt path */
 const embeddedFaces = new Map<string, Map<string, string>>()
 

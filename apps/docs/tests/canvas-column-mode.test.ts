@@ -6,7 +6,7 @@
  * document is painted block by block from the page slices instead.
  */
 import { describe, expect, it } from 'vitest'
-import type { SectionInfo, SectionSettings } from '@jianjioffice/docx-engine'
+import type { SectionInfo, SectionSettings } from '@jianjingoffice/docx-engine'
 import { canvasColumnMode, readModeColumnFlow } from '../src/renderer/pagination-sections'
 
 const LETTER = {

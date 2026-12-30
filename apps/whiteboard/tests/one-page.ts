@@ -5,7 +5,7 @@ export const pageWith = (shapes: Shape[] = [], id = 'page'): Page => ({ id, shap
 
 /** A board of one page that holds `shapes`. */
 export const onePage = (shapes: Shape[] = [], title = 'Board'): Board => ({
-  format: 'jianjioffice-whiteboard',
+  format: 'jianjingoffice-whiteboard',
   version: 2,
   title,
   pages: [pageWith(shapes)],

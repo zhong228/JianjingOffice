@@ -26,7 +26,7 @@ vi.mock('react-konva', () => {
 
 import { AiPanel } from '../src/renderer/ai/AiPanel'
 import { AI_PROVIDERS, type AiSettings } from '../src/shared/ipc'
-import { applyAiPanelPrefs } from '@jianjioffice/ui'
+import { applyAiPanelPrefs } from '@jianjingoffice/ui'
 
 const settings: AiSettings = {
   provider: 'anthropic',

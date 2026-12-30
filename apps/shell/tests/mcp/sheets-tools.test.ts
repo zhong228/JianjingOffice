@@ -38,7 +38,7 @@ async function freePort(): Promise<number> {
 }
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'jianjioffice-mcp-xlsx-'))
+  dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-mcp-xlsx-'))
 })
 
 afterEach(async () => {

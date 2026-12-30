@@ -47,13 +47,13 @@ interface Facade {
 }
 
 test('sheets: a formula cell goes on calculating after it was formatted', async () => {
-  const path = join(await mkdtemp(join(tmpdir(), 'jianjioffice-format-e2e-')), 'numbers.xlsx')
+  const path = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-format-e2e-')), 'numbers.xlsx')
   await writeFile(path, await workbook())
   const launched = await launchShell({
     onboardingSeen: true,
     videoDir: 'sheets-format-keeps-formula',
     openFile: path,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
   })
   try {
     const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
@@ -61,8 +61,8 @@ test('sheets: a formula cell goes on calculating after it was formatted', async 
     const cells = (step: 'look' | 'select' | 'type over' | 'insert' | 'numbers', at = 0) =>
       sheets.evaluate(
         ({ step, at }) => {
-          const debug = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-            .__jianjiofficeDebug
+          const debug = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+            .__jianjingofficeDebug
           const sheet = debug?.univerAPI.getActiveWorkbook()?.getActiveSheet()
           if (step === 'select') sheet!.getRange(`B${at}`).activate()
           if (step === 'type over') sheet!.getRange(`B${at}`).setValue('x')

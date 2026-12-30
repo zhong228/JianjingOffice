@@ -20,7 +20,7 @@ import {
   readSections,
   type ParsedDoc,
   type SectionSettings,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   applyBlockMeta,
   pageCutDiffs,

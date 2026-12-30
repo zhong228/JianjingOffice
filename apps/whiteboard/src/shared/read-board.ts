@@ -66,7 +66,7 @@ export function pagedBoard(old: BoardV1): Board {
         }
       })
     : undefined
-  const whole = { format: 'jianjioffice-whiteboard', version: 2, title }
+  const whole = { format: 'jianjingoffice-whiteboard', version: 2, title }
   // measured from its frame, an object far off it can leave the board: that board stays one page
   const split = pages && boardSchema.safeParse({ ...whole, pages })
   return split?.success

@@ -18,7 +18,6 @@ Ogni editor ha le proprie combinazioni di tasti, e solo poche funzionano ovunque
 - **L’interruttore del nastro è `Ctrl+F1`, oppure `⌥⌘R` su macOS.** Premere `F1` da solo non fa nulla — F1 è il manuale, e il tasto del nastro non condivide deliberatamente quella combinazione. `Ctrl+F1` è accettata anche su macOS, ma `⌥⌘R` è il tasto che usa Office per Mac.
 - **Il foglio delle scorciatoie da tastiera appartiene solo a Word** (`⌘/`). Elenca esattamente la tabella di Word qui sotto. Nessun altro editor ne ha uno.
 
-
 - **`⌘O`, `⌘S` e `⌘P` sono implementati separatamente dietro ogni editor**, e non si comportano del tutto allo stesso modo. Il `⌘P` di Word impagina prima un’anteprima di stampa, così che un foglio stampato corrisponda esattamente a una pagina a schermo; quello di PDF apre la finestra di stampa PDF; Sheets e Slides hanno di nuovo le proprie.
 - **Il resto vale per singola applicazione.** Quando la scheda di Word è attiva, `⌘B` è il Grassetto di Word. Quando è attiva Slides, `⌘B` è il Grassetto di Slides, e il menu a cui appartiene non è quello a cui sei abituato. Dove una combinazione si attiva solo con qualcosa selezionato, o in un pannello preciso, la colonna Azione lo dice.
 
@@ -26,7 +25,7 @@ Ogni editor ha le proprie combinazioni di tasti, e solo poche funzionano ovunque
 
 - La colonna macOS usa i simboli familiari: `⌘` Command, `⌥` Option, `⇧` Shift, `⌃` Control.
 - La colonna Windows / Linux li scrive per esteso: `Ctrl`, `Alt`, `Shift`.
-- Dove JianjiOffice ha davvero bisogno di tasti diversi sulle due piattaforme, la tabella lo mostra. I casi comuni sono `⌃H` per Trova e sostituisci (su macOS `⌘H` è per Nascondi) e `⌥⌘G` per Vai a.
+- Dove JianjingOffice ha davvero bisogno di tasti diversi sulle due piattaforme, la tabella lo mostra. I casi comuni sono `⌃H` per Trova e sostituisci (su macOS `⌘H` è per Nascondi) e `⌥⌘G` per Vai a.
 - Una combinazione che funziona solo con una selezione viene scritta nella colonna Azione invece di avere una colonna tutta sua, così la tabella resta larga tre colonne.
 
 ## Word
@@ -271,7 +270,7 @@ F1 apre la **guida utente**, non questo elenco. Il foglio delle scorciatoie è `
 
 ## Sheets
 
-JianjiOffice Sheets è una griglia compatibile con Excel. La maggior parte delle scorciatoie qui sotto sono quelle di Excel che già conosci.
+JianjingOffice Sheets è una griglia compatibile con Excel. La maggior parte delle scorciatoie qui sotto sono quelle di Excel che già conosci.
 
 > **La modifica vince.** Quasi ogni scorciatoia di Sheets viene ignorata mentre modifichi una cella o scrivi nella **barra delle formule**, in modo che digitare, spostare il cursore e il tasto Backspace conservino il loro solito significato di modifica del testo. Se un tasto sembra non fare nulla, verifica se sei nel mezzo di una modifica: premi prima Esc o Enter, poi riprova. Anche i comandi che agiscono sulla selezione non fanno nulla mentre è aperta una finestra. Dove una combinazione fa eccezione a questa regola, la tabella lo dice.
 
@@ -399,7 +398,7 @@ La scorciatoia di Excel per il filtro, Ctrl+Shift+L, non fa nulla su Windows o L
 
 ## Slides
 
-JianjiOffice Slides è un editor di presentazioni in stile PowerPoint. La maggior parte dei tasti fa la stessa cosa ovunque ti trovi, ma alcuni cambiano significato a seconda del focus — dentro una casella di testo, o mentre il **riquadro delle miniature**, il **riquadro della struttura** o il **selettore di diapositive** ha il focus da tastiera. Questi casi sono segnalati nella colonna Azione.
+JianjingOffice Slides è un editor di presentazioni in stile PowerPoint. La maggior parte dei tasti fa la stessa cosa ovunque ti trovi, ma alcuni cambiano significato a seconda del focus — dentro una casella di testo, o mentre il **riquadro delle miniature**, il **riquadro della struttura** o il **selettore di diapositive** ha il focus da tastiera. Questi casi sono segnalati nella colonna Azione.
 
 ### File e applicazione
 
@@ -594,7 +593,7 @@ Escape srotola un livello alla volta — prima una finestra aperta, poi il menu 
 
 ## Markdown
 
-JianjiOffice Markdown modifica il Markdown con un’anteprima in tempo reale a fianco.
+JianjingOffice Markdown modifica il Markdown con un’anteprima in tempo reale a fianco.
 
 ### File e vista
 
@@ -635,7 +634,7 @@ Applicare una formula vuota elimina invece il blocco. L’editor si chiude anche
 
 ## HTML
 
-JianjiOffice HTML mostra un editor di codice accanto a un’anteprima in tempo reale. I tasti che agiscono su un elemento della pagina valgono solo quando è l’anteprima stessa ad avere il focus da tastiera.
+JianjingOffice HTML mostra un editor di codice accanto a un’anteprima in tempo reale. I tasti che agiscono su un elemento della pagina valgono solo quando è l’anteprima stessa ad avere il focus da tastiera.
 
 ### File e vista sorgente
 

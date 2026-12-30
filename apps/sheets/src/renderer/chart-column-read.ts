@@ -2,8 +2,8 @@ import {
   columnLabel,
   parseAddress,
   type RangeBounds,
-} from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import type { ChartGridValue } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import type { ChartGridValue } from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
 
 /// The grid a named-columns chart reads, fetched one column at a time: the
 /// cell limit counts only the named columns, so a read of the whole rectangle

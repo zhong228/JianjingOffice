@@ -1,7 +1,7 @@
 {
-  "name": "@jianjioffice/docs",
-  "productName": "简极Office Docs",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/docs",
+  "productName": "简境Office Docs",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "description": "AI-native streaming docx editor with paragraph-patch save",
@@ -19,14 +19,14 @@
   },
   "devDependencies": {
     "@fluentui/svg-icons": "1.1.346",
-    "@jianjioffice/agent-core": "*",
-    "@jianjioffice/i18n": "*",
-    "@jianjioffice/ai-provider": "*",
-    "@jianjioffice/ai-search": "*",
-    "@jianjioffice/docx-engine": "*",
-    "@jianjioffice/file-parse": "*",
-    "@jianjioffice/project-store": "*",
-    "@jianjioffice/ui": "*",
+    "@jianjingoffice/agent-core": "*",
+    "@jianjingoffice/i18n": "*",
+    "@jianjingoffice/ai-provider": "*",
+    "@jianjingoffice/ai-search": "*",
+    "@jianjingoffice/docx-engine": "*",
+    "@jianjingoffice/file-parse": "*",
+    "@jianjingoffice/project-store": "*",
+    "@jianjingoffice/ui": "*",
     "@tiptap/core": "3.31.0",
     "@tiptap/extensions": "3.31.0",
     "@tiptap/pm": "3.31.0",
@@ -48,10 +48,10 @@
     "vite": "^7.3.8",
     "vitest": "^4.1.12"
   },
-  "author": "JianjiOffice",
+  "author": "JianjingOffice",
   "build": {
-    "appId": "com.jianjioffice.docs",
-    "productName": "简极Office Docs",
+    "appId": "com.jianjingoffice.docs",
+    "productName": "简境Office Docs",
     "electronVersion": "43.3.0",
     "artifactName": "AIDocx-${version}-${arch}.${ext}",
     "directories": {
@@ -92,14 +92,14 @@
     }
   },
   "dependencies": {
-    "@jianjioffice/electron-utils": "*",
-    "@jianjioffice/font-metrics": "*",
+    "@jianjingoffice/electron-utils": "*",
+    "@jianjingoffice/font-metrics": "*",
     "electron-updater": "^6.8.9",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.2.108",
     "pinyin-pro": "^3.29.5",
-    "@jianjioffice/pptx-render": "*",
-    "@jianjioffice/xlsx-gateway": "*",
-    "@jianjioffice/agent-core": "*"
+    "@jianjingoffice/pptx-render": "*",
+    "@jianjingoffice/xlsx-gateway": "*",
+    "@jianjingoffice/agent-core": "*"
   }
 }

@@ -1,6 +1,6 @@
-# A JianjiOffice telepítése
+# A JianjingOffice telepítése
 
-Minden build elérhető a [Releases oldalon](https://github.com/zhong228/Jianjioffice/releases/latest). Mindegyik a `main` ágból készül; a macOS- és Windows-telepítők alá vannak írva.
+Minden build elérhető a [Releases oldalon](https://github.com/zhong228/JianjingOffice/releases/latest). Mindegyik a `main` ágból készül; a macOS- és Windows-telepítők alá vannak írva.
 
 ## Válaszd ki a gépednek megfelelő fájlt
 
@@ -18,32 +18,32 @@ A régebbi verziók is megmaradnak a Releases oldalon.
 
 ## macOS-en
 
-Nyisd meg a `.dmg` fájlt, és húzd a **JianjiOffice**-ot az Alkalmazások mappába. Az Intel-es buildnél az első indításkor meg kell erősítened a megnyitást: kattints jobb gombbal az alkalmazásra az Alkalmazások mappában ▸ Megnyitás. Ez csak annyit jelent, hogy a Gatekeeper aláíratlannak tűnő lemezképpel találkozott, nem azt, hogy a letöltés megsérült.
+Nyisd meg a `.dmg` fájlt, és húzd a **JianjingOffice**-ot az Alkalmazások mappába. Az Intel-es buildnél az első indításkor meg kell erősítened a megnyitást: kattints jobb gombbal az alkalmazásra az Alkalmazások mappában ▸ Megnyitás. Ez csak annyit jelent, hogy a Gatekeeper aláíratlannak tűnő lemezképpel találkozott, nem azt, hogy a letöltés megsérült.
 
 ## Windowson
 
-Futtasd az `.exe` telepítőt. Felveszi a JianjiOffice-ot a Start menübe, és társítja a `.docx`, `.xlsx`, `.pptx`, `.pdf` és hasonló fájltípusokat, így egy fájlra duplán kattintva megnyílik a JianjiOffice-ban.
+Futtasd az `.exe` telepítőt. Felveszi a JianjingOffice-ot a Start menübe, és társítja a `.docx`, `.xlsx`, `.pptx`, `.pdf` és hasonló fájltípusokat, így egy fájlra duplán kattintva megnyílik a JianjingOffice-ban.
 
 ## Linuxon
 
 **Debian / Ubuntu**
 
 ```sh
-sudo apt install ./jianjioffice_<version>_amd64.deb
+sudo apt install ./jianjingoffice_<version>_amd64.deb
 ```
 
 **Fedora / RHEL / openSUSE**
 
 ```sh
-sudo dnf install ./jianjioffice-<version>.x86_64.rpm     # Fedora / RHEL family
-sudo zypper install ./jianjioffice-<version>.x86_64.rpm  # openSUSE
+sudo dnf install ./jianjingoffice-<version>.x86_64.rpm     # Fedora / RHEL family
+sudo zypper install ./jianjingoffice-<version>.x86_64.rpm  # openSUSE
 ```
 
 **AppImage** — ott fut, ahol van, telepítési lépés nélkül:
 
 ```sh
-chmod +x JianjiOffice-<version>.AppImage
-./JianjiOffice-<version>.AppImage
+chmod +x JianjingOffice-<version>.AppImage
+./JianjingOffice-<version>.AppImage
 ```
 
 Ehhez a FUSE 2 futtatókörnyezet szükséges. Ha nem szeretnéd telepíteni, indítsd a `--appimage-extract-and-run` kapcsolóval, és a sandbox a kicsomagolt mappából működik.
@@ -51,7 +51,6 @@ Ehhez a FUSE 2 futtatókörnyezet szükséges. Ha nem szeretnéd telepíteni, in
 ## A használt build
 
 A **Beállítások ▸ Névjegy** panelen látod, melyik buildet használod, melyik csatornát követi az alkalmazás, és hol található a projekt. Ha ezen a csatornán újabb build jelenik meg, ugyanez a panel felajánlja a frissítést; Flatpak-, Nix- vagy Docker-telepítésnél ez nincs így, mert ezeket az az eszköz cseréli le, amellyel telepítetted őket.
-
 
 ## Három további telepítési mód
 
@@ -63,4 +62,4 @@ Mindhárom a közzétett kiadási fájlokat csomagolja be ahelyett, hogy újraé
 
 ## A parancssor is jár hozzá
 
-Minden telepítés tartalmaz egy `jianjioffice` parancsot, amely ugyanazokat a motorokat használja, mint az ablak, így a kettő soha nem kezeli eltérően ugyanazt a fájlt. macOS-en és Windowson ez az alkalmazáscsomagon belül található; a `jianjioffice install-cli` hozzáadja a `PATH`-hoz. A **Parancssor és ügynökök** című súgótémából megtudhatod, mire képes.
+Minden telepítés tartalmaz egy `jianjingoffice` parancsot, amely ugyanazokat a motorokat használja, mint az ablak, így a kettő soha nem kezeli eltérően ugyanazt a fájlt. macOS-en és Windowson ez az alkalmazáscsomagon belül található; a `jianjingoffice install-cli` hozzáadja a `PATH`-hoz. A **Parancssor és ügynökök** című súgótémából megtudhatod, mire képes.

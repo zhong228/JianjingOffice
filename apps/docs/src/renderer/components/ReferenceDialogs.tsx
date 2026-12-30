@@ -1,5 +1,5 @@
 /** The Bookmark, Cross-reference and Caption dialogs. */
-import { dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 import { useMemo, useState } from 'react'
 import { NodeSelection } from '@tiptap/pm/state'
 import type { Editor } from '@tiptap/core'
@@ -12,7 +12,7 @@ import {
   type Block,
   type CaptionNumbering,
   type SeqNumberFormat,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { captionLabels, collectCaptions } from '../commands/reference-commands'
 import {
   captionPreview,

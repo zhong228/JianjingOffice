@@ -15,11 +15,11 @@ export const zhTW = {
   micOffState: '麥克風已關閉，點按即可開始',
   noDocument: '沒有開啟的文件',
   fastNotReady:
-    '快速模型尚未設定。請登入 简极Office，或到 設定 \u203a 一般 \u203a 語音控制模型 填寫。',
+    '快速模型尚未設定。請登入 简境Office，或到 設定 \u203a 一般 \u203a 語音控制模型 填寫。',
   asrNotReady:
-    '語音辨識尚未設定，目前只能輸入文字指令。請登入 简极Office，或到 設定 \u203a 一般 \u203a 語音控制模型 填寫。',
+    '語音辨識尚未設定，目前只能輸入文字指令。請登入 简境Office，或到 設定 \u203a 一般 \u203a 語音控制模型 填寫。',
   ttsNotReady:
-    '語音回覆尚未設定，回覆只會以文字顯示。請登入 简极Office，或到 設定 \u203a 一般 \u203a 語音控制模型 填寫。',
+    '語音回覆尚未設定，回覆只會以文字顯示。請登入 简境Office，或到 設定 \u203a 一般 \u203a 語音控制模型 填寫。',
   micDenied: '麥克風存取權限遭拒。',
   micMissing: '找不到麥克風。請接上麥克風後再試一次。',
   micBusy: '無法開啟麥克風，可能正由其他應用程式使用。',
@@ -53,24 +53,25 @@ export const zhTW = {
   asr: '語音辨識',
   tts: '語音回覆',
   fast: '快速模型',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: '主要模型',
   custom: '自訂（相容 OpenAI）',
   voice: '音色',
-  asrJianjiOffice: '透過你的 简极Office 帳號，邊說邊辨識。',
-  ttsJianjiOffice: '透過你的 简极Office 帳號提供語音。',
-  fastJianjiOffice:
-    '透過你的 简极Office 帳號使用 DeepSeek V4.1 Flash Ultra-fast，負責理解每個指令並決定如何操作。',
+  asrJianjingOffice: '透過你的 简境Office 帳號，邊說邊辨識。',
+  ttsJianjingOffice: '透過你的 简境Office 帳號提供語音。',
+  fastJianjingOffice:
+    '透過你的 简境Office 帳號使用 DeepSeek V4.1 Flash Ultra-fast，負責理解每個指令並決定如何操作。',
   fastMain:
     '使用「AI 模型」中選擇的模型（目前：{model}）。它必須支援工具呼叫和圖片輸入；模型越慢，每個指令就越慢。',
   fastMainNone: '「AI 模型」中尚未設定任何模型。',
-  fastMainSignIn: '「AI 模型」中選擇的是 简极Office 的模型。請登入 简极Office，或在那裡改選其他模型。',
+  fastMainSignIn:
+    '「AI 模型」中選擇的是 简境Office 的模型。請登入 简境Office，或在那裡改選其他模型。',
   asrUrlHint: '必須提供 /audio/transcriptions',
   ttsUrlHint: '必須提供 /audio/speech',
   fastUrlHint: '必須提供 /chat/completions，並支援工具呼叫和圖片輸入',
-  signedOut: '你尚未登入 简极Office。登入後三項都可以使用 简极Office，或在下方填寫自己的服務商。',
+  signedOut: '你尚未登入 简境Office。登入後三項都可以使用 简境Office，或在下方填寫自己的服務商。',
   notSetUp: '尚未設定',
-  needsSignIn: '登入 简极Office',
+  needsSignIn: '登入 简境Office',
   needs: '尚未設定：{blocks}',
   prefsTitle: '語音控制偏好',
   shortcut: '快速鍵',

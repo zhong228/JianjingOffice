@@ -1,6 +1,6 @@
 /** The print dialog's preview: one printed sheet at a time, its paper size, and a way through the sheets. */
 import { useEffect, useRef, useState } from 'react'
-import { rangeAt } from '@jianjioffice/ui'
+import { rangeAt } from '@jianjingoffice/ui'
 import { FluentIcon } from './ribbon/fluent-icon'
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 import { useI18n } from './i18n/locale'

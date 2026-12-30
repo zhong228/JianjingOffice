@@ -60,7 +60,7 @@ import { installCanvasResize } from './canvas-resize'
 import {
   pollUntilReady,
   runHeadlessRendererExport,
-} from '@jianjioffice/electron-utils/headless-export'
+} from '@jianjingoffice/electron-utils/headless-export'
 import {
   commitActiveCellEditor,
   installJournalSuppressionUndoFilter,
@@ -78,7 +78,7 @@ import {
 import {
   hashSheetPassword,
   type SheetPasswordHash,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-protection-hash'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-protection-hash'
 import { applyChangePlan, planFromOps, type OpExecutorContext } from './op-executor'
 import { installSheetsMcpBridge, type McpSheetHandlers } from './mcp-bridge'
 import { renameChartRefsForSheet } from './workbook-ops'
@@ -108,7 +108,7 @@ import {
   type AiTokenUsageView,
   type AiScopeQuoteData,
   aiReplyStyleSuffix,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 
 import {
   IConfirmService,
@@ -183,15 +183,15 @@ import {
   composeSkills,
   withAttachedSkills,
   type AgentImage,
-} from '@jianjioffice/agent-core'
-import { imageGenerationAvailable, type AiSettings } from '@jianjioffice/ai-provider/browser'
+} from '@jianjingoffice/agent-core'
+import { imageGenerationAvailable, type AiSettings } from '@jianjingoffice/ai-provider/browser'
 import { sendRoute } from '../ai/agent-configured'
-import { type WorkbookOperation } from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
+import { type WorkbookOperation } from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
 import {
   columnLabel,
   parseAddress,
   rangeCellCount,
-} from '@jianjioffice/xlsx-gateway/domain/cell-address'
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import { aggregateWorkbookRange } from './ai/aggregate-range'
 import { collectCellFormulaTexts, quadraticFormulaError } from './formula-cost'
 import {
@@ -200,10 +200,13 @@ import {
   chartSupportsSeriesReplace,
   withDefaultBarLabels,
   type CellBounds,
-} from '@jianjioffice/xlsx-gateway/domain/chart-visual'
-import { InMemoryWorkbookAdapter } from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
-import { cfRuleUnsaveableReason, iconSetSaveable } from '@jianjioffice/xlsx-gateway/gateway/xlsx-cf'
-import type { SheetRedactionState } from '@jianjioffice/xlsx-gateway/gateway/xlsx-redaction'
+} from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
+import { InMemoryWorkbookAdapter } from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
+import {
+  cfRuleUnsaveableReason,
+  iconSetSaveable,
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-cf'
+import type { SheetRedactionState } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-redaction'
 import { statesOnScreen } from './redact-marks-shift'
 import { installLazyFindBridge } from './lazy-find'
 import { createProgressiveLoadScheduler, fullLoadInFlight, startFullLoad } from './full-load'
@@ -230,7 +233,7 @@ import type {
   ApplyOutcome,
   ChangePlan,
   CommitReceipt,
-} from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { createElectronTransport } from './ai/transport'
 import {
   MAX_READ_RANGE_CELLS,
@@ -263,7 +266,7 @@ import { useImportProgress } from './import-progress'
 import {
   a1RangeToTarget,
   planTableRefresh,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-connection-refresh'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-connection-refresh'
 import { traceWorkbookDependents, traceWorkbookPrecedents } from './ai/formula-audit'
 import { createFilesSkill } from './ai/files-skill'
 import { createMergeSkill } from './ai/merge-skill'
@@ -380,7 +383,7 @@ import {
   type SlicerPickerState,
   type TimelinePickerState,
 } from './pivot-actions'
-import type { ChartRecommendations } from '@jianjioffice/xlsx-gateway/domain/chart-recommend'
+import type { ChartRecommendations } from '@jianjingoffice/xlsx-gateway/domain/chart-recommend'
 import {
   cellAtClientPoint,
   handleInsertChart as handleInsertChartImpl,
@@ -446,7 +449,7 @@ import {
   setProgressivePreviewEditable,
 } from './sheet-protection'
 import { installReadOnlyFormulaBarFocusRelease } from './context-reset'
-import type { SheetProtectionAllow } from '@jianjioffice/xlsx-gateway/gateway/xlsx-protection'
+import type { SheetProtectionAllow } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-protection'
 import { installCtrlDragFill } from './ctrl-drag-fill'
 import { installContextSubmenuReopenFix } from './context-submenu-reopen-fix'
 import { installContextSubmenuSwitch } from './context-submenu-switch'
@@ -1578,7 +1581,7 @@ export function App({
   // Display history survives restarts via localStorage; the AgentLoop's model
   // context does not, so restored turns are read-only transcript.
   const [chat, setChat] = useState<readonly AiChatMessage[]>([])
-  // A browser-approved JianjiOffice login landed (from the chat's sign-in button
+  // A browser-approved JianjingOffice login landed (from the chat's sign-in button
   // or any other surface): confirm it where the user is and retire the inline
   // sign-in buttons — nothing else in an editor view changes visibly on login.
   useEffect(
@@ -2108,13 +2111,13 @@ export function App({
           })
           // Signed-out failures get an inline sign-in button; detected via
           // gsk status rather than matching the localized error text — but only
-          // when JianjiOffice is the provider: a BYOK user's error (e.g. their own
-          // provider's rate limit) must not advertise a JianjiOffice sign-in (jianjioffice#1948)
+          // when JianjingOffice is the provider: a BYOK user's error (e.g. their own
+          // provider's rate limit) must not advertise a JianjingOffice sign-in (jianjingoffice#1948)
           void window.desktopApi
             .aiGskStatus()
             .then((status) => {
               if (status.loggedIn) return
-              if ((aiSettingsRef.current?.provider ?? 'jianjioffice') !== 'jianjioffice') return
+              if ((aiSettingsRef.current?.provider ?? 'jianjingoffice') !== 'jianjingoffice') return
               setChat((previous) => {
                 const next = [...previous]
                 const last = next.at(-1)
@@ -2400,7 +2403,7 @@ export function App({
       return
     }
     // A single cell shows its own text too, for the reader only: the label is
-    // made without it (RedactDialog in @jianjioffice/ui).
+    // made without it (RedactDialog in @jianjingoffice/ui).
     let selection = intent.dialog.rangeLabel
     if (request.isSingleCell) {
       try {
@@ -2535,7 +2538,7 @@ export function App({
   useEffect(() => {
     // Univer paints the grid on canvas, so it can't follow the CSS tokens —
     // mirror the canvas state into its official darkMode flag: an explicit
-    // <html data-doc-theme> pin (jianjioffice#1811) wins, otherwise the <html data-theme>
+    // <html data-doc-theme> pin (jianjingoffice#1811) wins, otherwise the <html data-theme>
     // state as before
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
     const isDarkTheme = () => {
@@ -2618,8 +2621,8 @@ export function App({
     univerRef.current = runtime
     // The hidden spare can have a canvas/editor before Univer finishes booting.
     // Expose its lifecycle readiness only to explicitly enabled e2e drivers.
-    if ((window as unknown as Record<string, unknown>).__jianjiofficeDebugHooks === true) {
-      ;(window as unknown as Record<string, unknown>).__jianjiofficeSpareViewReady = () =>
+    if ((window as unknown as Record<string, unknown>).__jianjingofficeDebugHooks === true) {
+      ;(window as unknown as Record<string, unknown>).__jianjingofficeSpareViewReady = () =>
         runtime.univerAPI.getCurrentLifecycleStage() ===
         runtime.univerAPI.Enum.LifecycleStages.Steady
     }
@@ -2834,7 +2837,7 @@ export function App({
     const formulaBarAutosizeDisposable = installFormulaBarAutosize(runtime)
     const formulaBarSurfaceDisposable = installFormulaBarSurface(runtime)
     const fxButtonDisposable = installFxButtonHook(runtime)
-    // The picking side of the cross-workbook range picker (jianjioffice#2109): another
+    // The picking side of the cross-workbook range picker (jianjingoffice#2109): another
     // tab's dialog can arm a pick against this workbook's grid.
     const pickRelayDisposable = installWorkbookPickRelay(runtime)
     // A file formula the engine re-computes into an error shows the file's
@@ -2860,7 +2863,7 @@ export function App({
     // Day-first regions: typed dates commit day-first, format in that order.
     const dayFirstDateDisposable = installDayFirstDateEntry(runtime)
     const leadingSignFormulaDisposable = installLeadingSignFormula(runtime)
-    // Backspace/Delete remove one character in connected scripts too (jianjioffice#3166)
+    // Backspace/Delete remove one character in connected scripts too (jianjingoffice#3166)
     const graphemeDeleteDisposable = installGraphemeDelete(runtime)
     const errorAlignDisposable = installErrorValueAlignment(runtime)
     // Two formulas whose cache keys have the same hash aren't calculated as one.
@@ -2919,7 +2922,7 @@ export function App({
     const excel365Disposable = installExcel365Functions(runtime)
     // Text numbers coerce by the session's separators, like Excel: "15,68"
     // computes as 15.68 under a comma-decimal language instead of the #VALUE!
-    // the engine's en-US parse leaves there (jianjioffice#2883).
+    // the engine's en-US parse leaves there (jianjingoffice#2883).
     const localeCoercionDisposable = installFormulaLocaleCoercion(getLang)
     // Repeated *IF(S) '=' compares on text columns survive the inverted-
     // index cache when the criteria was number-coerced ("2026-06").
@@ -2961,7 +2964,7 @@ export function App({
     // built-in item keeps working.
     const redactMenuDisposable = installRedactMenu(runtime, onRedactSelection)
     // A context-menu submenu re-hovered within Univer's close delay stays
-    // invisible; re-trigger its positioning (jianjioffice#337).
+    // invisible; re-trigger its positioning (jianjingoffice#337).
     const contextSubmenuReopenDisposable = installContextSubmenuReopenFix()
     // Moving to another item closes the open submenu at once, as a macOS
     // menu does, instead of after Univer's 500 ms delay.
@@ -2989,7 +2992,7 @@ export function App({
     registerExcelShortcuts(runtime, usedEndOf, setCellsDialog)
     // Wide expression CF rules register folded/windowed formula ranges so
     // the engine stops rebuilding millions of per-cell dependency trees on
-    // every stream-in recalculation (jianjioffice#158).
+    // every stream-in recalculation (jianjingoffice#158).
     const cfFormulaFoldDisposable = installCfFormulaFold(runtime)
     // duplicateValues / uniqueValues compare display text like Excel (1981233
     // and "1981233" are duplicates).
@@ -6334,10 +6337,10 @@ export function App({
       ;(window as unknown as Record<string, unknown>).__ribbonCommand = handleRibbonCommand
     }
     // Built-app e2e hook, off by default: the preload exposes
-    // __jianjiofficeDebugHooks only when JIANJIOFFICE_DEBUG_HOOKS=1 (scroll/freeze
+    // __jianjingofficeDebugHooks only when JIANJINGOFFICE_DEBUG_HOOKS=1 (scroll/freeze
     // drivers read Univer's render state through the Facade).
-    if ((window as unknown as Record<string, unknown>).__jianjiofficeDebugHooks === true) {
-      ;(window as unknown as Record<string, unknown>).__jianjiofficeDebug = {
+    if ((window as unknown as Record<string, unknown>).__jianjingofficeDebugHooks === true) {
+      ;(window as unknown as Record<string, unknown>).__jianjingofficeDebug = {
         univerAPI: univerRef.current?.univerAPI,
         findReplaceService: univerRef.current?.univer.__getInjector().get(IFindReplaceService),
         // ground truth for typing-into-the-adopted-spare failures: the
@@ -7095,9 +7098,11 @@ export function App({
     }
   })()
 
-  // jianjioffice CLI (`open --range`, `selection`): the shell evaluates this hook
+  // jianjingoffice CLI (`open --range`, `selection`): the shell evaluates this hook
   useEffect(() => {
-    ;(window as unknown as Record<string, unknown>).__jianjiofficeControl = (req: ControlRequest) =>
+    ;(window as unknown as Record<string, unknown>).__jianjingofficeControl = (
+      req: ControlRequest,
+    ) =>
       handleSheetsControl(
         req,
         univerRef.current?.univerAPI.getActiveWorkbook(),

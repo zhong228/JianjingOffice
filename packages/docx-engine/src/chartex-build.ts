@@ -1,1 +1,1 @@
-export * from '@jianjioffice/pptx-engine/chartex-build'
+export * from '@jianjingoffice/pptx-engine/chartex-build'

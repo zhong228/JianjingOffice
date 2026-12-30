@@ -1,5 +1,5 @@
 #!/bin/sh
-# jianjioffice launcher. Inside a packaged JianjiOffice it runs the bundled CLI on the
+# jianjingoffice launcher. Inside a packaged JianjingOffice it runs the bundled CLI on the
 # app's own Node runtime (ELECTRON_RUN_AS_NODE); in a dev checkout it falls
 # back to the system node and the local build output. Usually reached through
 # a symlink on the PATH, so the real location is resolved first.
@@ -13,24 +13,24 @@ while [ -L "$self" ]; do
 done
 here=$(cd "$(dirname "$self")" && pwd)
 
-if [ -n "$JIANJIOFFICE_NODE" ]; then
-  exec "$JIANJIOFFICE_NODE" "$here/jianjioffice.cjs" "$@"
+if [ -n "$JIANJINGOFFICE_NODE" ]; then
+  exec "$JIANJINGOFFICE_NODE" "$here/jianjingoffice.cjs" "$@"
 fi
 
 case "$here" in
-  */Contents/Resources/cli) app="$here/../../MacOS/JianjiOffice" ;;
+  */Contents/Resources/cli) app="$here/../../MacOS/JianjingOffice" ;;
   */resources/cli)
     # Linux install, or the Windows install reached from Git Bash / MSYS
-    if [ -x "$here/../../JianjiOffice.exe" ]; then app="$here/../../JianjiOffice.exe"; else app="$here/../../jianjioffice"; fi
+    if [ -x "$here/../../JianjingOffice.exe" ]; then app="$here/../../JianjingOffice.exe"; else app="$here/../../jianjingoffice"; fi
     ;;
   *) app="" ;;
 esac
 
 if [ -n "$app" ] && [ -x "$app" ]; then
-  ELECTRON_RUN_AS_NODE=1 exec "$app" "$here/jianjioffice.cjs" "$@"
+  ELECTRON_RUN_AS_NODE=1 exec "$app" "$here/jianjingoffice.cjs" "$@"
 fi
 
-if [ -f "$here/jianjioffice.cjs" ]; then
-  exec node "$here/jianjioffice.cjs" "$@"
+if [ -f "$here/jianjingoffice.cjs" ]; then
+  exec node "$here/jianjingoffice.cjs" "$@"
 fi
-exec node "$here/../dist/jianjioffice.cjs" "$@"
+exec node "$here/../dist/jianjingoffice.cjs" "$@"

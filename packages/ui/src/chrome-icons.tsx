@@ -103,7 +103,7 @@ export function IconClose(props: ChromeIconProps) {
 const AI_SPARKLE =
   'M17 14L17.2579 14.697C17.5961 15.611 17.7652 16.068 18.0986 16.4014C18.432 16.7348 18.889 16.9039 19.803 17.2421L20.5 17.5L19.803 17.7579C18.889 18.0961 18.432 18.2652 18.0986 18.5986C17.7652 18.932 17.5961 19.389 17.2579 20.303L17 21L16.7421 20.303C16.4039 19.389 16.2348 18.932 15.9014 18.5986C15.568 18.2652 15.111 18.0961 14.197 17.7579L13.5 17.5L14.197 17.2421C15.111 16.9039 15.568 16.7348 15.9014 16.4014C16.2348 16.068 16.4039 15.611 16.7421 14.697L17 14Z'
 
-/** JianjiOffice AI ▸ Summarize: a page of lines with the sparkle (Docs' AI menu row) */
+/** JianjingOffice AI ▸ Summarize: a page of lines with the sparkle (Docs' AI menu row) */
 export function IconAiSummarize(props: ChromeIconProps) {
   return (
     <SvgRatio {...props}>
@@ -117,7 +117,7 @@ export function IconAiSummarize(props: ChromeIconProps) {
 }
 
 /**
- * JianjiOffice AI ▸ Key Points: a bulleted list with the sparkle. Docs has no Key
+ * JianjingOffice AI ▸ Key Points: a bulleted list with the sparkle. Docs has no Key
  * Points; its Tidy row (stepped lines) does something else, so this is drawn
  * apart from it on the same 24 grid and line.
  */

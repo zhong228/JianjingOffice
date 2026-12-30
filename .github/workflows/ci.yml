@@ -246,15 +246,15 @@ jobs:
       # `sheet apply`'s dependent-cache audit lives in the Rust xlsx-sidecar, and
       # the CLI suite skips its sidecar-backed tests (`it.skipIf(!sidecar)`) when
       # the binary is missing. Only the sheets package's test script builds it,
-      # and the root `test` script runs @jianjioffice/cli before @jianjioffice/sheets —
+      # and the root `test` script runs @jianjingoffice/cli before @jianjingoffice/sheets —
       # so build the sidecar up front or CI's pass proves nothing about the
       # audit. The cargo cache above holds the target dir, so this is cheap.
       - name: Build xlsx-sidecar (the CLI audit tests run against it)
         run: |
-          npm run native:build -w @jianjioffice/sheets
+          npm run native:build -w @jianjingoffice/sheets
           # the sidecar-gated CLI tests read the generated compatibility fixture
           # (gitignored, normally produced by the sheets gate below)
-          npm run fixtures -w @jianjioffice/sheets
+          npm run fixtures -w @jianjingoffice/sheets
 
       - name: Test
         run: npm test
@@ -263,8 +263,8 @@ jobs:
       # leave every untouched package entry byte-identical (fails closed otherwise).
       - name: Sheets compatibility gate
         run: |
-          npm run fixtures -w @jianjioffice/sheets
-          npm run compat -w @jianjioffice/sheets
+          npm run fixtures -w @jianjingoffice/sheets
+          npm run compat -w @jianjingoffice/sheets
 
   e2e:
     # 22.04, not -latest: 24.04's AppArmor hardening blocks Electron renderer
@@ -318,7 +318,7 @@ jobs:
         run: npm run build:all
 
       - name: Generate sheets fixtures
-        run: npm run fixtures -w @jianjioffice/sheets
+        run: npm run fixtures -w @jianjingoffice/sheets
 
       # Newer Ubuntu kernels ship an AppArmor policy that blocks unprivileged
       # user namespaces, which kills the Chromium zygote even with --no-sandbox

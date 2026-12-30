@@ -14,7 +14,7 @@ import {
   type Rect,
   type TableRect,
 } from '@tiptap/pm/tables'
-import type { CellBorder, CellBorders, StyleInfo, TableLook } from '@jianjioffice/docx-engine'
+import type { CellBorder, CellBorders, StyleInfo, TableLook } from '@jianjingoffice/docx-engine'
 import type { Op, OpDef, OpResult, RunEnv, Target, TopBlock } from './ops'
 
 /**

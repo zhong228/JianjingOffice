@@ -8,7 +8,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 test('a board with auto save on writes its changes to its file when the window loses focus', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-auto-save-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-auto-save-'))
   const source = join(dir, 'plan.whiteboard')
   await writeFile(source, JSON.stringify(onePage([], 'plan')))
   const launched = await launchShell({
@@ -18,7 +18,7 @@ test('a board with auto save on writes its changes to its file when the window l
   })
   try {
     const board = await waitForPageWithUrl(launched.app, '://whiteboard/')
-    const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
     if (await ai.count()) await ai.click()
     const state = board.locator('.save-state')
     const toggle = board.getByRole('switch', { name: 'Auto save' })

@@ -1,5 +1,10 @@
 import { useMemo, useState, type CSSProperties } from 'react'
-import type { StyleInfo, StyleParaProps, StyleRunProps, StyleUpsert } from '@jianjioffice/docx-engine'
+import type {
+  StyleInfo,
+  StyleParaProps,
+  StyleRunProps,
+  StyleUpsert,
+} from '@jianjingoffice/docx-engine'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { fontFamiliesFor } from '../font-list'
 import { cssFontFamily } from '../text-layout/font-rules'
@@ -8,7 +13,7 @@ import { ColorDropdown } from './ColorDropdown'
 import { ParagraphPreview } from './DialogPreviews'
 import { IconAlignCenter, IconAlignJustify, IconAlignLeft, IconAlignRight } from './icons'
 import { isSubmitEnter, useModalKeys } from './modal-keys'
-import { SpinField, stepOnGrid } from '@jianjioffice/ui'
+import { SpinField, stepOnGrid } from '@jianjingoffice/ui'
 
 type Align = NonNullable<StyleParaProps['align']>
 const ALIGNS: Array<{ value: Align; labelKey: StringKey; Icon: typeof IconAlignLeft }> = [

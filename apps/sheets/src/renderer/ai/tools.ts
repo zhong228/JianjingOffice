@@ -1,24 +1,24 @@
 import { z } from 'zod'
-import type { AgentToolCall, AgentToolDef } from '@jianjioffice/agent-core'
+import type { AgentToolCall, AgentToolDef } from '@jianjingoffice/agent-core'
 import {
   copyTargetBounds,
   describeOperationErrors,
   workbookOperationSchema,
   type WorkbookOperation,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
 import {
   columnLabel,
   parseRange,
   rangeCellCount,
   formatAddress,
   type RangeBounds,
-} from '@jianjioffice/xlsx-gateway/domain/cell-address'
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import type {
   ApplyOutcome,
   CellFormatState,
   CellScalar,
   ChangePlan,
-} from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { t } from '../i18n/locale'
 import { formatRangeAggregate, type RangeAggregate } from './aggregate'
 import { guideCatalogSummary, loadGuides } from './guides'

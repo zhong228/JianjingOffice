@@ -1,7 +1,7 @@
 {
-  "name": "@jianjioffice/sheets",
-  "productName": "简极Office Sheets",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/sheets",
+  "productName": "简境Office Sheets",
+  "version": "1.0.0",
   "private": true,
   "description": "Cross-platform AI-native spreadsheet compatibility prototype",
   "license": "Apache-2.0",
@@ -25,16 +25,16 @@
   "dependencies": {
     "@eslint-community/regexpp": "^4.12.2",
     "@fluentui/react-icons": "^2.0.333",
-    "@jianjioffice/agent-core": "*",
-    "@jianjioffice/ai-provider": "*",
-    "@jianjioffice/ai-search": "*",
-    "@jianjioffice/docx-engine": "*",
-    "@jianjioffice/electron-utils": "*",
-    "@jianjioffice/file-parse": "*",
-    "@jianjioffice/i18n": "*",
-    "@jianjioffice/ui": "*",
-    "@jianjioffice/pptx-render": "*",
-    "@jianjioffice/xlsx-gateway": "*",
+    "@jianjingoffice/agent-core": "*",
+    "@jianjingoffice/ai-provider": "*",
+    "@jianjingoffice/ai-search": "*",
+    "@jianjingoffice/docx-engine": "*",
+    "@jianjingoffice/electron-utils": "*",
+    "@jianjingoffice/file-parse": "*",
+    "@jianjingoffice/i18n": "*",
+    "@jianjingoffice/ui": "*",
+    "@jianjingoffice/pptx-render": "*",
+    "@jianjingoffice/xlsx-gateway": "*",
     "@univerjs/core": "^0.25.1",
     "@univerjs/data-validation": "^0.25.1",
     "@univerjs/engine-render": "^0.25.1",
@@ -60,7 +60,7 @@
   },
   "devDependencies": {
     "@fluentui/svg-icons": "1.1.346",
-    "@jianjioffice/project-store": "*",
+    "@jianjingoffice/project-store": "*",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -72,5 +72,5 @@
     "vite": "^7.3.8",
     "vitest": "^4.1.12"
   },
-  "author": "JianjiOffice"
+  "author": "JianjingOffice"
 }

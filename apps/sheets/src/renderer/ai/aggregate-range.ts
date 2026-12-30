@@ -9,8 +9,8 @@ import {
   parseAddress,
   rangeCellCount,
   type RangeBounds,
-} from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import type { CellScalar } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import type { CellScalar } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { isSheetRemoved, journalEntriesInRange } from '../edit-journal'
 import { withCanonicalNumbers } from '../number-separators'
 import { createRangeAggregator, type RangeAggregate } from './aggregate'

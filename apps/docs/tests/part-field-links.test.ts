@@ -13,7 +13,7 @@ import {
   withLinkSource,
   type HeaderFooter,
   type NoteInfo,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { blocksToPmDoc, pmDocToSavePlan } from '../src/renderer/editor/convert'
 import { editorExtensions } from '../src/renderer/editor/extensions'

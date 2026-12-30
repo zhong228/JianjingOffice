@@ -23,9 +23,9 @@ import {
   type GroupElement,
   type OpenedPptx,
   type SlideElement,
-} from '@jianjioffice/pptx-engine'
-import { runTxn } from '@jianjioffice/pptx-ops'
-import { OP_DOCS } from '@jianjioffice/pptx-ops'
+} from '@jianjingoffice/pptx-engine'
+import { runTxn } from '@jianjingoffice/pptx-ops'
+import { OP_DOCS } from '@jianjingoffice/pptx-ops'
 
 const PNG_B64 =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='

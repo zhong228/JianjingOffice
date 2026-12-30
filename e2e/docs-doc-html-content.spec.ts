@@ -43,7 +43,7 @@ const WORD_XML =
 
 test('a .doc that holds an HTML page, a web archive or RTF opens as that content, and Word 2003 XML is named', async () => {
   test.setTimeout(300_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-doc-html-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-doc-html-')))
   const htmlDoc = join(dir, 'record.doc')
   const rtfDoc = join(dir, 'letter.doc')
   const archiveDoc = join(dir, 'notes.doc')
@@ -141,7 +141,7 @@ test('a page under a .doc name is laid out, not run: no script, no frame, no fil
   })
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
   const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-doc-inert-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-doc-inert-')))
   const scripted = join(dir, 'scripted.doc')
   const refreshing = join(dir, 'refreshing.doc')
   const localSheet = join(dir, 'local.css')

@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 
-import type { ProjectApi } from '@jianjioffice/project-store'
+import type { ProjectApi } from '@jianjingoffice/project-store'
 import type { MarkdownApi } from '../shared/ipc'
 
 declare global {

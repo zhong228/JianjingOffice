@@ -1,11 +1,11 @@
-import { fieldLabel, NumberSpin, SpinField } from '@jianjioffice/ui'
+import { fieldLabel, NumberSpin, SpinField } from '@jianjingoffice/ui'
 import { Fragment, useState, type ReactNode } from 'react'
 import { withStepName } from '../commands/undo-names'
 import type { Editor } from '@tiptap/core'
 import type { Command, Transaction } from '@tiptap/pm/state'
 import { closeHistory } from '@tiptap/pm/history'
 import { isInTable, selectedRect } from '@tiptap/pm/tables'
-import type { TableAutoFitMode, TablePreferredWidth } from '@jianjioffice/docx-engine'
+import type { TableAutoFitMode, TablePreferredWidth } from '@jianjingoffice/docx-engine'
 import { useI18n, type StringKey } from '../i18n/locale'
 import {
   fixedTableWidthPx,

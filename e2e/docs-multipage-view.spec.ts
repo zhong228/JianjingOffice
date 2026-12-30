@@ -123,7 +123,7 @@ async function tableDocx(rows: number): Promise<string> {
   return path
 }
 
-test('multiple pages: a late page of a long table starts at its own top (jianjioffice#3380)', async () => {
+test('multiple pages: a late page of a long table starts at its own top (jianjingoffice#3380)', async () => {
   test.setTimeout(180_000)
   const launched = await launchShell({
     onboardingSeen: true,

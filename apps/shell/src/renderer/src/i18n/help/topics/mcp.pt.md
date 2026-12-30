@@ -1,48 +1,47 @@
 # Ligar um agente de programação
 
-O JianjiOffice fala o Model Context Protocol, por isso um agente de programação consegue ler, escrever e renderizar os seus documentos através dos mesmos motores que o aplicativo usa. O agente não está adivinhando um formato de arquivo: recebe os esquemas tipados das operações a partir das mesmas definições contra as quais o executor valida.
+O JianjingOffice fala o Model Context Protocol, por isso um agente de programação consegue ler, escrever e renderizar os seus documentos através dos mesmos motores que o aplicativo usa. O agente não está adivinhando um formato de arquivo: recebe os esquemas tipados das operações a partir das mesmas definições contra as quais o executor valida.
 
 ## Registrá-lo a partir do aplicativo
 
 É em **Configurações ▸ Integrações** que isto se faz. O painel tem duas metades, e pode usar uma ou as duas.
 
-**A skill.** Uma linha por cada agente de programação encontrado nesta máquina — Claude Code, Codex, Cursor, Gemini CLI, Copilot CLI, OpenCode, Windsurf —, cada uma com **Instalar**, **Atualizar** e **Desinstalar**, a que se juntam **Instalar em outra pasta…**, **Baixar skill (zip)** e **Copiar caminho**. Se o seu assistente não estiver na lista, indique ao JianjiOffice uma pasta de onde ele lê o `SKILL.md`, ou grave o zip e deixe o assistente instalá-lo. A skill e o MCP podem andar lado a lado: o assistente escolhe um dos dois, e fazem exatamente as mesmas coisas.
+**A skill.** Uma linha por cada agente de programação encontrado nesta máquina — Claude Code, Codex, Cursor, Gemini CLI, Copilot CLI, OpenCode, Windsurf —, cada uma com **Instalar**, **Atualizar** e **Desinstalar**, a que se juntam **Instalar em outra pasta…**, **Baixar skill (zip)** e **Copiar caminho**. Se o seu assistente não estiver na lista, indique ao JianjingOffice uma pasta de onde ele lê o `SKILL.md`, ou grave o zip e deixe o assistente instalá-lo. A skill e o MCP podem andar lado a lado: o assistente escolhe um dos dois, e fazem exatamente as mesmas coisas.
 
-**MCP.** São oferecidas duas vias: **Iniciado pelo assistente (recomendado)**, em que acrescenta a configuração apresentada ao seu cliente e o assistente arranca o servidor sozinho, e o **Servidor HTTP local**, que o aplicativo executa por si. De qualquer forma, o assistente acaba a falar com o JianjiOffice e nunca escreve um comando.
+**MCP.** São oferecidas duas vias: **Iniciado pelo assistente (recomendado)**, em que acrescenta a configuração apresentada ao seu cliente e o assistente arranca o servidor sozinho, e o **Servidor HTTP local**, que o aplicativo executa por si. De qualquer forma, o assistente acaba a falar com o JianjingOffice e nunca escreve um comando.
 
 **Experimente** Abra um chat novo no seu assistente e peça com suas palavras, por exemplo:
 
 - “Transforme ~/Downloads/report.md em um documento Word”
 - “Monte uma apresentação de 6 slides sobre nossos resultados do 3º trimestre”
-- “Converta budget.xlsx para PDF e abra no JianjiOffice”
+- “Converta budget.xlsx para PDF e abra no JianjingOffice”
 
 ## Registrá-lo a partir da linha de comando
 
 A mesma coisa a partir de um terminal — esta é a via avançada, e a que deve usar quando o agente está em um local onde o painel o não consegue encontrar:
 
 ```sh
-jianjioffice mcp install all
+jianjingoffice mcp install all
 ```
 
 Encontra os agentes de programação desta máquina e escreve a entrada do servidor stdio na configuração de cada um deles, deixando o resto desse arquivo como o encontrou.
 
 ```sh
-jianjioffice mcp list             # where each agent stands
-jianjioffice mcp install cursor    # just one
-jianjioffice mcp uninstall cursor  # take it back out
+jianjingoffice mcp list             # where each agent stands
+jianjingoffice mcp install cursor    # just one
+jianjingoffice mcp uninstall cursor  # take it back out
 ```
 
 Um agente instalado em um local fora do comum precisa de `--dir <path>`; e `--force` reescreve uma entrada que já lá está.
 
 Tudo aquilo que o servidor aceita cabe em uma tela — as formas de instalar, remover e listar, a publicação por HTTP e as duas opções de esquema:
 
-
 ## Executá-lo sem um assistente
 
 Para um cliente noutra máquina, sirva-o por HTTP:
 
 ```sh
-jianjioffice mcp --http 8765 --token <secret>
+jianjingoffice mcp --http 8765 --token <secret>
 ```
 
 `--host <addr>` muda o endereço onde escuta. Passe o mesmo token ao cliente.
@@ -62,22 +61,22 @@ Cada comando é uma ferramenta. As interessantes:
 
 ## Esquemas, e um orçamento mais pequeno
 
-`apply` e `create` anunciam os seus parâmetros `ops`, `cells` e `data` com o esquema tipado de cada operação, gerado a partir de `jianjioffice guide <domain> --json`. É preciso, mas não é pequeno. Um cliente com uma janela de contexto apertada pode pedir matrizes simples em vez disso:
+`apply` e `create` anunciam os seus parâmetros `ops`, `cells` e `data` com o esquema tipado de cada operação, gerado a partir de `jianjingoffice guide <domain> --json`. É preciso, mas não é pequeno. Um cliente com uma janela de contexto apertada pode pedir matrizes simples em vez disso:
 
 ```sh
-jianjioffice mcp --compact-schemas
-JIANJIOFFICE_MCP_COMPACT_SCHEMAS=1 jianjioffice mcp
+jianjingoffice mcp --compact-schemas
+JIANJINGOFFICE_MCP_COMPACT_SCHEMAS=1 jianjingoffice mcp
 ```
 
 ## Porque é que a skill
 
-Um agente que não conhece o vocabulário das operações vai adivinhar. A skill traz a referência e os guias de design — o mesmo material que o `jianjioffice guide` imprime —, de modo que o assistente escreve operações cuja especificação leu mesmo. Instale-a a partir do painel acima, ou com `jianjioffice skill` a partir de um terminal.
+Um agente que não conhece o vocabulário das operações vai adivinhar. A skill traz a referência e os guias de design — o mesmo material que o `jianjingoffice guide` imprime —, de modo que o assistente escreve operações cuja especificação leu mesmo. Instale-a a partir do painel acima, ou com `jianjingoffice skill` a partir de um terminal.
 
 ## O que consegue alcançar no aplicativo
 
-O servidor não se limita aos arquivos em disco. Enquanto o JianjiOffice estiver em execução, o agente também pode trabalhar através da janela:
+O servidor não se limita aos arquivos em disco. Enquanto o JianjingOffice estiver em execução, o agente também pode trabalhar através da janela:
 
-- **`open_in_jianjioffice`** abre um arquivo em uma guia e coloca o foco nela.
+- **`open_in_jianjingoffice`** abre um arquivo em uma guia e coloca o foco nela.
 - **`open_documents`** lista todos os documentos que tem abertos — id, tipo, caminho e se têm alterações não salvas —, e depois lê o conteúdo atual de um deles, salva-o no próprio local ou fecha-o, salvando primeiro, a não ser que lhe peça para descartar.
 - **As ferramentas de conteúdo** recebem esse id (ou o caminho) como argumento `document`, por isso uma alteração aterra na guia que você já tem aberta e a janela muda para o mostrar.
 

@@ -1,4 +1,4 @@
-import type { AgentSkill } from '@jianjioffice/agent-core'
+import type { AgentSkill } from '@jianjingoffice/agent-core'
 import { t } from '../i18n/locale'
 
 /**

@@ -4,7 +4,6 @@ Este capítulo cobre as operações de arquivo comuns a todos os editores; as op
 
 O **menu ⋯** da linha do arquivo (passe o cursor sobre a linha do arquivo) reúne estas ações:
 
-
 ## Renomear
 
 Dois pontos de entrada, um conjunto de verificações:
@@ -16,7 +15,7 @@ As regras: a extensão é preservada automaticamente; caracteres proibidos, pont
 
 ## Excluir
 
-- **⋯ ▸ Excluir** no Início: pergunta quais os arquivos e depois move-os para a **lixeira do sistema**, onde o sistema operacional os pode restaurar. O JianjiOffice não mantém um histórico próprio para desfazer essa operação — a recuperação é responsabilidade da lixeira, não de um aviso.
+- **⋯ ▸ Excluir** no Início: pergunta quais os arquivos e depois move-os para a **lixeira do sistema**, onde o sistema operacional os pode restaurar. O JianjingOffice não mantém um histórico próprio para desfazer essa operação — a recuperação é responsabilidade da lixeira, não de um aviso.
 
 ## Duplicar
 

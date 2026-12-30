@@ -1,7 +1,7 @@
 import coreEnUS from '@univerjs/preset-sheets-core/locales/en-US'
 import { describe, expect, it } from 'vitest'
 
-import { LANGS } from '@jianjioffice/i18n'
+import { LANGS } from '@jianjingoffice/i18n'
 
 import { parameterName } from '../src/renderer/parameter-name'
 import {

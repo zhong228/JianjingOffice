@@ -17,7 +17,7 @@ import {
   patchSlideAdvanceTimeXml,
   patchSlideTransitionXml,
   readSlideAdvanceTimeXml,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 
 describe('computePlayOrder (playback order)', () => {
   const slides = [{}, { hidden: true }, {}, {}, { hidden: true }]

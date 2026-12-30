@@ -5,7 +5,7 @@
  * sheet's threads; edits mark the sheet note-dirty and the save snapshots
  * the store next to the live notes (collectNoteStates).
  */
-import { personIdFor } from '@jianjioffice/xlsx-gateway/gateway/xlsx-threaded-comments'
+import { personIdFor } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-threaded-comments'
 
 import type { WorkbookFile } from '../shared/desktop-api'
 import { whenUndone, type StructuralJournalOp } from './edit-journal'
@@ -30,7 +30,7 @@ export interface CellThread {
   readonly replies: readonly ThreadReply[]
 }
 
-export const FALLBACK_AUTHOR = 'JianjiOffice User'
+export const FALLBACK_AUTHOR = 'JianjingOffice User'
 
 export interface CellRange {
   readonly startRow: number

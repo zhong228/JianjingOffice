@@ -11,7 +11,7 @@ import {
   SEQ_NUMBER_FORMATS,
   type Block,
   type SeqNumberFormat,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { collectCaptions } from '../commands/reference-commands'
 import {
   numberingContextOf,

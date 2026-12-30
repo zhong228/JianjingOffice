@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonTh } from '@jianjioffice/i18n'
+import { ribbonCommonTh } from '@jianjingoffice/i18n'
 
 export const th = {
   ...ribbonCommonTh,
@@ -1421,7 +1421,7 @@ export const th = {
   ribbonPasteFormatHtml: 'รูปแบบ HTML',
   ribbonPasteFormatText: 'ข้อความ Unicode ที่ไม่มีการจัดรูปแบบ',
   ribbonPasteFormatPicture: 'รูปภาพ (PNG)',
-  ribbonPasteFormatObject: 'วัตถุ JianjiOffice Slides',
+  ribbonPasteFormatObject: 'วัตถุ JianjingOffice Slides',
   ribbonAnimPainter: 'ตัวคัดวางภาพเคลื่อนไหว',
   ribbonAnimTrigger: 'ทริกเกอร์',
   ribbonAnimTriggerOnClickOf: 'เมื่อคลิก',

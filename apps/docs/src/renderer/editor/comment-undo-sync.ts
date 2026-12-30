@@ -19,7 +19,7 @@
  * the next one.
  */
 import type { Editor } from '@tiptap/core'
-import type { CommentInfo } from '@jianjioffice/docx-engine'
+import type { CommentInfo } from '@jianjingoffice/docx-engine'
 
 const graveyard = new Map<string, CommentInfo>()
 

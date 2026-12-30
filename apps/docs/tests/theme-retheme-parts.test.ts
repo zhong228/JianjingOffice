@@ -1,4 +1,9 @@
-import { OFFICE_THEMES, parseDocx, themedDocxBytes, type NoteInfo } from '@jianjioffice/docx-engine'
+import {
+  OFFICE_THEMES,
+  parseDocx,
+  themedDocxBytes,
+  type NoteInfo,
+} from '@jianjingoffice/docx-engine'
 import { describe, expect, it } from 'vitest'
 import { themedPartsDocx } from '../../../packages/docx-engine/tests/helpers/themed-parts-docx'
 import {

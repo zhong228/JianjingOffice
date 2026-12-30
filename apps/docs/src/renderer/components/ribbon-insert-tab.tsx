@@ -1,4 +1,4 @@
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import type { Editor } from '@tiptap/core'
@@ -9,7 +9,7 @@ import {
   stepOnGrid,
   WORDART_PRESETS,
   wordArtStrokePx,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { CHART_TYPE_LABELS, type ChartType } from './chart-types'
 import { EquationGallery } from './EquationModal'
 import { COVER_PRESETS, coverPageRange, type CoverPreset } from '../editor/cover-pages'

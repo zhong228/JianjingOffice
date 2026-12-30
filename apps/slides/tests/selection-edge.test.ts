@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { act, createElement, type ComponentProps } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import type { ShapeRenderNode } from '@jianjioffice/pptx-render'
+import type { ShapeRenderNode } from '@jianjingoffice/pptx-render'
 
 // react-konva's node entry requires the native 'canvas' package. Its core does not, so the
 // real Konva draws the slide here, into a 2D context that only writes down what is stroked.

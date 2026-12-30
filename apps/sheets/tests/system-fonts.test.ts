@@ -4,7 +4,7 @@
 // shrink the choices — the bug that made the CJK names vanish on machines
 // that enumerate none of them.
 import { describe, expect, it } from 'vitest'
-import { SIMPLIFIED_CJK_FAMILIES } from '@jianjioffice/i18n'
+import { SIMPLIFIED_CJK_FAMILIES } from '@jianjingoffice/i18n'
 
 import { fontFamilyGroups } from '../src/renderer/system-fonts'
 

@@ -12,7 +12,7 @@ import {
 } from '../units'
 import { UNIT_NAME_KEYS, useMeasurementUnit, useStyleAreaTwips } from '../use-measurement'
 import { useModalKeys } from './modal-keys'
-import { SpinField, stepOnGrid } from '@jianjioffice/ui'
+import { SpinField, stepOnGrid } from '@jianjingoffice/ui'
 
 export function PreferencesDialog({ onClose }: { onClose: () => void }) {
   const { t } = useI18n()

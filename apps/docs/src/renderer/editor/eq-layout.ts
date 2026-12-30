@@ -1,7 +1,7 @@
 import type { Editor } from '@tiptap/core'
 import type { Mark, Schema } from '@tiptap/pm/model'
 import { NodeSelection, type EditorState } from '@tiptap/pm/state'
-import { eqLayoutOf, type EncloseStyle } from '@jianjioffice/docx-engine'
+import { eqLayoutOf, type EncloseStyle } from '@jianjingoffice/docx-engine'
 import { fontFamilyMarkAttrs } from '../font-list'
 import {
   childElementsOnly,

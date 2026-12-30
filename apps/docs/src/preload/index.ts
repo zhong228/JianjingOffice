@@ -4,8 +4,8 @@ import { VIEW_IMAGE_CHANNEL, type MarkdownImage, type PdfInternalLink } from '..
 import { toCommandMenuState, type CommandMenuState } from '../shared/commands'
 import type { KeyOverrides } from '../shared/keybindings'
 import { mergedSuggestions, mergedVerdict, type SystemVerdict } from '../shared/spell-verdict'
-import type { AiPanelPrefs } from '@jianjioffice/ui'
-import { MEASUREMENT_UNIT_CHANNELS } from '@jianjioffice/ui/measurement'
+import type { AiPanelPrefs } from '@jianjingoffice/ui'
+import { MEASUREMENT_UNIT_CHANNELS } from '@jianjingoffice/ui/measurement'
 import type {
   AiChatRequest,
   AiSettings,
@@ -23,8 +23,8 @@ import type {
   MergeOutputRequest,
   TemplatePreviewRect,
 } from '../shared/ipc'
-import type { ProjectApi } from '@jianjioffice/project-store'
-import { installDropOpenBridge } from '@jianjioffice/electron-utils/drop-open'
+import type { ProjectApi } from '@jianjingoffice/project-store'
+import { installDropOpenBridge } from '@jianjingoffice/electron-utils/drop-open'
 
 /** one round trip for all the words: Windows answers for its languages, the downloaded dictionaries for theirs */
 function misspelledOnWindows(words: string[]): boolean[] {

@@ -4,7 +4,6 @@
 
 Baris akaun di penjuru kiri bawah pada Laman Utama akan membuka panel tetapan. Ia memaparkan Log masuk apabila anda belum log masuk. Panel ini mempunyai enam bahagian: Akaun, Model AI, Media & Carian AI, Umum, Integrasi dan Perihal.
 
-
 Konfigurasi model mempunyai babnya sendiri; dalam **Media & Carian AI** anda menghidupkan penjanaan imej, analisis imej, analisis video, carian web dan carian fail tempatan bagi setiap pembekal.
 
 ## Bahasa
@@ -24,7 +23,7 @@ Tiga pilihan ialah Cerah, Gelap, dan Ikut Sistem. Mod Ikut Sistem mengikut rupa 
 - **Simpan automatik semua dokumen** membolehkan AutoSave secara lalai dalam setiap editor; anda masih boleh mematikannya untuk satu tetingkap sahaja.
 - **Folder dikecualikan** — fail dalam folder ini tidak masuk senarai terkini, carian dan pemulihan sesi.
 - **Unit ukuran** ditetapkan sekali untuk keseluruhan aplikasi dan diikuti oleh setiap editor; cip terapung untuk suntingan AI pada pemilihan boleh disembunyikan, dan dokumen serta kedudukan tetingkap sesi terakhir dipulihkan semasa pelancaran.
-- **Lokasi simpanan** dengan butang **Tukar**, dan **Apl lalai untuk dokumen Office** untuk menuntut .docx / .xlsx / .pptx bagi JianjiOffice.
+- **Lokasi simpanan** dengan butang **Tukar**, dan **Apl lalai untuk dokumen Office** untuk menuntut .docx / .xlsx / .pptx bagi JianjingOffice.
 
 ## Media & Carian AI
 
@@ -40,7 +39,7 @@ Ia bukan suis — setiap keupayaan memilih pembekal yang menyediakannya, dan kun
 
 ## Penetapan sebagai aplikasi lalai
 
-Tetapan boleh mendaftar JianjiOffice sebagai aplikasi yang mengendalikan fail .docx, .xlsx, .pptx, .pdf, dan yang lain. Pendaftaran ini dilakukan pada peringkat sistem, dan pengesahan diperlukan apabila diminta.
+Tetapan boleh mendaftar JianjingOffice sebagai aplikasi yang mengendalikan fail .docx, .xlsx, .pptx, .pdf, dan yang lain. Pendaftaran ini dilakukan pada peringkat sistem, dan pengesahan diperlukan apabila diminta.
 
 ## Notis perisian pihak ketiga dan kemas kini
 
@@ -48,23 +47,22 @@ Tetapan boleh mendaftar JianjiOffice sebagai aplikasi yang mengendalikan fail .d
 - Bantuan ▸ Semak Kemas Kini memulakan pemeriksaan secara manual. Jika terdapat versi yang lebih baharu, aplikasi akan meminta anda memasangnya.
 - **Kemas kini senyap**: kemas kini boleh dimuat turun di latar belakang dan dipasang semasa keluar, atau semakan kemas kini automatik boleh dimatikan sepenuhnya.
 
-## Log masuk ke JianjiOffice
+## Log masuk ke JianjingOffice
 
-- Kemasukan log masuk, sama ada melalui tetapan atau senarai projek awan, menggunakan aliran **kod peranti**. JianjiOffice memaparkan kod tersebut dan membuka halaman log masuk dalam pelayar, dan aliran ini akan diteruskan secara automatik selepas selesai.
-- Log masuk hanya digunakan untuk dua perkara, iaitu senarai projek awan dan model yang dihoskan oleh JianjiOffice. Tanpa log masuk, setiap fungsi setempat dan model tersuai akan terus berfungsi.
-- Log keluar akan meminta pengesahan dahulu, kemudian log keluar semua ciri AI yang menggunakan akaun JianjiOffice (projek awan dan model dihoskan); ciri setempat terus berfungsi.
+- Kemasukan log masuk, sama ada melalui tetapan atau senarai projek awan, menggunakan aliran **kod peranti**. JianjingOffice memaparkan kod tersebut dan membuka halaman log masuk dalam pelayar, dan aliran ini akan diteruskan secara automatik selepas selesai.
+- Log masuk hanya digunakan untuk dua perkara, iaitu senarai projek awan dan model yang dihoskan oleh JianjingOffice. Tanpa log masuk, setiap fungsi setempat dan model tersuai akan terus berfungsi.
+- Log keluar akan meminta pengesahan dahulu, kemudian log keluar semua ciri AI yang menggunakan akaun JianjingOffice (projek awan dan model dihoskan); ciri setempat terus berfungsi.
 
 ## Integrasi MCP
 
-**Integrasi** ialah panel yang menyambungkan JianjiOffice kepada ejen penulisan kod, dan ia ada babnya sendiri: Menyambungkan ejen penulisan kod. Versi ringkas — pilih satu laluan (baris arahan, atau MCP), ikut bahagian itu, kemudian mulakan sembang baharu dan bertanya.
-
+**Integrasi** ialah panel yang menyambungkan JianjingOffice kepada ejen penulisan kod, dan ia ada babnya sendiri: Menyambungkan ejen penulisan kod. Versi ringkas — pilih satu laluan (baris arahan, atau MCP), ikut bahagian itu, kemudian mulakan sembang baharu dan bertanya.
 
 Di bawah **Pelayan HTTP tempatan**, aplikasi ini juga boleh menjalankan pelayan itu sendiri — suis pendayakan dan port — dan **Lanjutan** menambah URL semakan kesihatan serta fail log, dan bukannya meninggalkannya kepada pembantu. Ia hanya mendengarkan pada localhost.
 
 ## Ringkasan baris arahan
 
-| Perintah           | Fungsinya                             |
-| ------------------ | ------------------------------------- |
-| `jianjioffice <fail>` | membuka fail                          |
-| `jianjioffice mcp`    | memulakan pelayan MCP tempatan        |
-| `jianjioffice --help` | memaparkan semua perintah dan pilihan |
+| Perintah                | Fungsinya                             |
+| ----------------------- | ------------------------------------- |
+| `jianjingoffice <fail>` | membuka fail                          |
+| `jianjingoffice mcp`    | memulakan pelayan MCP tempatan        |
+| `jianjingoffice --help` | memaparkan semua perintah dan pilihan |

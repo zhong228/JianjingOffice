@@ -16,7 +16,7 @@ import {
   isEncryptedOoxml as isEncryptedDocx,
   OoxmlDecryptError as DocxDecryptError,
   type OoxmlDecryptFailReason as DecryptFailReason,
-} from '@jianjioffice/electron-utils'
+} from '@jianjingoffice/electron-utils'
 
 export { decryptDocx, encryptDocx, isEncryptedDocx, DocxDecryptError, type DecryptFailReason }
 

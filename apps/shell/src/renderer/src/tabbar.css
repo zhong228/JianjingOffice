@@ -1,4 +1,4 @@
-/* Tab strip in the JianjiOffice Super App grammar ("A2"): every tab is a
+/* Tab strip in the JianjingOffice Super App grammar ("A2"): every tab is a
  * detached 29px rounded block floating in the tinted strip — inactive tabs
  * carry a faint constant tint, the active one is the brightest block lifted
  * by a soft shadow (no outline ring). No fused feet: the strip closes with its
@@ -68,7 +68,7 @@
 
 /* While a Home popover is open the strip must deliver presses (drag regions
    swallow them), so outside-press dismissal can see presses on the blank band */
-html.jianjioffice-popover-open .tab-bar {
+html.jianjingoffice-popover-open .tab-bar {
   -webkit-app-region: no-drag;
 }
 
@@ -528,7 +528,7 @@ body.overlay-title-bar .tab-bar-drag-spacer {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   简极Office · WPS × iOS 顶栏（保留 40px 高度与 caption overlay 对齐）
+   简境Office · WPS × iOS 顶栏（保留 40px 高度与 caption overlay 对齐）
    ═══════════════════════════════════════════════════════════════════ */
 .tab-bar {
   --tabstrip-bg: #f2f4f8;

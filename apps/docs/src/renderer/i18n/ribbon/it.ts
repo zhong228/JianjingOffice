@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonIt } from '@jianjioffice/i18n'
+import { ribbonCommonIt } from '@jianjingoffice/i18n'
 
 export const it = {
   ...ribbonCommonIt,

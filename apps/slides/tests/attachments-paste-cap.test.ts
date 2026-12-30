@@ -14,12 +14,12 @@ vi.mock('electron', () => ({
   webContents: {},
 }))
 
-vi.mock('@jianjioffice/file-parse', () => ({
+vi.mock('@jianjingoffice/file-parse', () => ({
   parseFileToText: vi.fn(async () => ({ ok: false, error: 'mocked' })),
 }))
-vi.mock('@jianjioffice/cli/agent-skills', () => ({}))
-vi.mock('@jianjioffice/cli/install', () => ({}))
-vi.mock('@jianjioffice/electron-utils', () => ({
+vi.mock('@jianjingoffice/cli/agent-skills', () => ({}))
+vi.mock('@jianjingoffice/cli/install', () => ({}))
+vi.mock('@jianjingoffice/electron-utils', () => ({
   showOpenDialogWithMemory: vi.fn(),
   isBesideDocument: () => false,
   sharedPathGrants: () => ({ grant: grantPaths, has: () => false }),

@@ -5,8 +5,8 @@
  * same layout engine the landed slide renders from, so the author never
  * estimates a text height or adds up the boxes of a card.
  */
-import { openPptx } from '@jianjioffice/pptx-engine'
-import { HeuristicMetrics, type FontMetricsProvider } from '@jianjioffice/pptx-render'
+import { openPptx } from '@jianjingoffice/pptx-engine'
+import { HeuristicMetrics, type FontMetricsProvider } from '@jianjingoffice/pptx-render'
 import {
   buildPagePptx,
   CONTAINER_MAX_DEPTH,

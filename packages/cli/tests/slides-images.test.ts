@@ -29,8 +29,8 @@ const pictures = vi.hoisted(() => ({
   mislabeled: false,
 }))
 
-vi.mock('@jianjioffice/ai-provider', async (original) => ({
-  ...(await original<typeof import('@jianjioffice/ai-provider')>()),
+vi.mock('@jianjingoffice/ai-provider', async (original) => ({
+  ...(await original<typeof import('@jianjingoffice/ai-provider')>()),
   imageGenerationAvailable: () => pictures.configured,
 }))
 vi.mock('../src/commands/image', () => ({
@@ -45,7 +45,7 @@ vi.mock('../src/commands/image', () => ({
     return { bytes: new Uint8Array(PNG.sync.write(png)), ext: 'png' }
   },
 }))
-vi.mock('@jianjioffice/ai-search', () => ({
+vi.mock('@jianjingoffice/ai-search', () => ({
   hasGskAuth: () => false,
   readAiSettingsFile: () => ({}),
   localMediaRoots: () => [],
@@ -78,11 +78,11 @@ vi.mock('../src/formats/image-source', () => ({
     return { bytes: new Uint8Array(PNG.sync.write(png)), ext: 'png' }
   },
 }))
-// no JianjiOffice app under test: the sheets are the part that needs it
+// no JianjingOffice app under test: the sheets are the part that needs it
 vi.mock('../src/formats/render', async (original) => ({
   ...(await original<typeof import('../src/formats/render')>()),
   renderToPngs: async () => {
-    throw new Error('JianjiOffice is not installed')
+    throw new Error('JianjingOffice is not installed')
   },
 }))
 
@@ -625,13 +625,13 @@ describe('slides images', () => {
     const confined = () =>
       slidesCommand.run(
         { positionals: ['images', 'outline.json'], flags: {} },
-        { cwd: dir, env: { JIANJIOFFICE_ALLOWED_ROOTS: dir }, log: () => {}, warn: () => {} },
+        { cwd: dir, env: { JIANJINGOFFICE_ALLOWED_ROOTS: dir }, log: () => {}, warn: () => {} },
       )
     mkdirSync(join(dir, 'assets'))
     mkdirSync(join(outside, 'sheets'))
     symlinkSync(join(outside, 'sheets'), join(dir, 'assets', 'sheets'))
     const found = (await confined()).detail as unknown as Detail
-    expect(found.notes.join(' ')).toContain('outside JIANJIOFFICE_ALLOWED_ROOTS')
+    expect(found.notes.join(' ')).toContain('outside JIANJINGOFFICE_ALLOWED_ROOTS')
     expect(readdirSync(join(outside, 'sheets'))).toEqual([])
 
     rmSync(join(dir, 'assets'), { recursive: true })
@@ -639,7 +639,7 @@ describe('slides images', () => {
     writeFileSync(join(outside, 'images.json'), '{}')
     symlinkSync(join(outside, 'images.json'), join(dir, 'assets', 'images.json'))
     searches.made = []
-    await expect(confined()).rejects.toThrow('outside JIANJIOFFICE_ALLOWED_ROOTS')
+    await expect(confined()).rejects.toThrow('outside JIANJINGOFFICE_ALLOWED_ROOTS')
     expect(searches.made).toEqual([])
     expect(readFileSync(join(outside, 'images.json'), 'utf-8')).toBe('{}')
   })

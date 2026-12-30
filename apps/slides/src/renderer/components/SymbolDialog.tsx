@@ -5,7 +5,7 @@
  * stays open underneath.
  */
 import { useState } from 'react'
-import { Dropdown, fieldLabel } from '@jianjioffice/ui'
+import { Dropdown, fieldLabel } from '@jianjingoffice/ui'
 import { useModalDialog } from './modal-dialog'
 import { useI18n } from '../i18n/locale'
 import { SYMBOL_SUBSETS, getRecentSymbols, pushRecentSymbol } from '../symbols'

@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest'
 import {
   createBufferEntrySource,
   planCellEditsToXlsx,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetTableAddition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetTableAddition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 import { buildEditFixture, buildStructureFixture } from './fixture-builder'
 
 function tableAddition(overrides: Partial<SheetTableAddition> = {}): SheetTableAddition {

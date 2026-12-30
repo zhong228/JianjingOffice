@@ -1,6 +1,6 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Editor } from '@tiptap/core'
-import { RULER_BAR_UNIT } from '@jianjioffice/ui/ribbon-metrics'
+import { RULER_BAR_UNIT } from '@jianjingoffice/ui/ribbon-metrics'
 import { useRulerFollow } from './ruler-follow'
 
 // Word for Mac's ruler bar height at every zoom (15px band + 1px rule + 6px strip)

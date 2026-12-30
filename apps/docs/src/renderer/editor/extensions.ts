@@ -149,7 +149,7 @@ import {
   type TextboxListMarker,
   TEXTBOX_VERTS,
   rubyAlignOf,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   substituteBullet,
   markerFallbackFace,
@@ -1944,7 +1944,7 @@ export const DocListItem = Node.create({
         }),
       },
       // our own clipboard HTML: renderHTML emits <div class="doc-li …">, which
-      // no rule matched before r117 — pasting a JianjiOffice list item degraded it
+      // no rule matched before r117 — pasting a JianjingOffice list item degraded it
       // to plain text. kind/ilvl ride in data-para; classes are the fallback.
       {
         tag: 'div.doc-li',
@@ -4165,7 +4165,7 @@ export const DocTable = Node.create({
         },
         // prosemirror-tables previews a column drag by writing px widths onto the
         // colgroup and table; without this ProseMirror treats that as foreign DOM
-        // and redraws the table from the model on every mousemove (jianjioffice#1156)
+        // and redraws the table from the model on every mousemove (jianjingoffice#1156)
         ignoreMutation: (mutation) => {
           if (mutation.type === 'selection') return false
           const { target } = mutation
@@ -7293,7 +7293,7 @@ function startRunPictureResize(
   const south = direction.includes('s')
   const corner = (west || east) && (north || south)
   const sides = { west, east, north, south }
-  // the handles sit on the box the turned picture covers (jianjioffice#3091)
+  // the handles sit on the box the turned picture covers (jianjingoffice#3091)
   const axes = handleAxesOf(attrs.rotDeg, 'bounds')
   const start = { w: startW, h: startH }
   const frame = frameSize(axes, start)
@@ -7853,7 +7853,7 @@ function imageResizePlugin(): Plugin {
 
           const sides = { west, east, north, south }
           // the handles of a picture in the flow sit on the box it covers once turned,
-          // those of a cropped one turn with it (jianjioffice#3091)
+          // those of a cropped one turn with it (jianjingoffice#3091)
           const axes = handleAxesOf(
             selectedNode?.attrs.imageRotDeg,
             cropped ? 'turned' : shiftsInFlow ? 'bounds' : 'extent',
@@ -9757,7 +9757,7 @@ const declaredExtensions = [
   NativeTableSupport,
   // after NativeTableSupport on purpose: its border drags (column resize,
   // row height) preventDefault on their mousedown, so the chain stops before
-  // the cross-cell drag can arm over them (zhong228/Jianjioffice#2329)
+  // the cross-cell drag can arm over them (zhong228/JianjingOffice#2329)
   CrossCellDrag,
   TableHandle,
   TrackChangesExtension,

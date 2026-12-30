@@ -16,9 +16,9 @@ export const ja = {
   aiQcPageFailed: 'ページ {n}:チェック失敗({error})',
   aiQcPageSkipped: 'ページ {n}:自動レイアウトチェックをスキップ',
   aiQcStopped: 'レイアウトチェックを停止しました',
-  aiGskLoginBtn: 'JianjiOffice にサインイン',
-  aiGskLoginOk: 'JianjiOffice にサインインしました',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'JianjingOffice にサインイン',
+  aiGskLoginOk: 'JianjingOffice にサインインしました',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'AI アシスタントを開く',
   aiFactCheckBtn: 'AI ファクトチェック',
   aiFactCheckPrompt:
@@ -118,8 +118,7 @@ export const ja = {
   aiErrOverloaded: 'AI サービスが混み合っています。しばらくしてからもう一度お試しください',
   aiErrNetwork:
     'ネットワークに問題があり、AI サービスに接続できません。接続を確認して再試行してください',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'リクエストの送信に失敗しました: {msg}',
   aiErrGenerateFailed: '生成に失敗しました',
   aiErrRegenFailed: 'ページの再生成に失敗しました',

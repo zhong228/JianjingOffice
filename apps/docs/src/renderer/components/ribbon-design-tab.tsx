@@ -1,4 +1,4 @@
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import { useEffect, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import {
   OFFICE_THEMES,
@@ -10,7 +10,7 @@ import {
   type StyleSetId,
   type ThemeColors,
   type ThemeFonts,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { useI18n, type StringKey } from '../i18n/locale'
 import type { ActionCommandId } from '../../shared/commands'
 import { CUSTOM_STYLE_SET, CUSTOM_THEME, NONE } from '../commands/menu-commands'

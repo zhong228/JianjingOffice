@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
-import type { StyleInfo, StyleUpsert } from '@jianjioffice/docx-engine'
+import type { StyleInfo, StyleUpsert } from '@jianjingoffice/docx-engine'
 import type { IndexTablesKind, TocSources, TocStyleLevel } from '../editor/index-tables'
 import { ENTRY_STYLES, entryStyleId, entryStyleUpsert } from '../editor/table-formats'
 import { useI18n } from '../i18n/locale'
 import { defaultParagraphStyleId, styleLabel, type StyleMap } from '../style-gallery'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useModalKeys } from './modal-keys'
 import { StyleDialog, formValuesOf } from './StyleDialog'
 

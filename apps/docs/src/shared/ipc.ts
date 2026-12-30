@@ -109,7 +109,7 @@ export interface PickImageResult {
   url: string
 }
 
-// ---- mail merge (jianjioffice#2097) ----
+// ---- mail merge (jianjingoffice#2097) ----
 
 /** the answer to File > Rename… / Move…: the file's new path, or why it stayed where it was */
 export type DocMoveResult =
@@ -169,7 +169,7 @@ export interface MergeOutputResponse {
   error?: string
 }
 
-// ---- AI provider settings/config/streaming: canonical types live in @jianjioffice/ai-provider ----
+// ---- AI provider settings/config/streaming: canonical types live in @jianjingoffice/ai-provider ----
 
 import type {
   AiChatRequest,
@@ -177,11 +177,11 @@ import type {
   AiSettings,
   AiStreamChunk,
   AiStreamRequest,
-  JianjiOfficeAccountStatus,
-} from '@jianjioffice/ai-provider'
-import type { HeadlessExportTarget } from '@jianjioffice/electron-utils/headless-export'
-import type { FaceVerticalMetrics } from '@jianjioffice/font-metrics'
-import type { AiPanelPrefs } from '@jianjioffice/ui'
+  JianjingOfficeAccountStatus,
+} from '@jianjingoffice/ai-provider'
+import type { HeadlessExportTarget } from '@jianjingoffice/electron-utils/headless-export'
+import type { FaceVerticalMetrics } from '@jianjingoffice/font-metrics'
+import type { AiPanelPrefs } from '@jianjingoffice/ui'
 import type { SaveAsExportFormat } from './save-as-format'
 
 export type { FaceVerticalMetrics }
@@ -195,18 +195,18 @@ export type {
   AiSettings,
   AiStreamChunk,
   AiStreamRequest,
-  JianjiOfficeAccountStatus,
-} from '@jianjioffice/ai-provider'
-export { AI_PROVIDERS } from '@jianjioffice/ai-provider/browser'
+  JianjingOfficeAccountStatus,
+} from '@jianjingoffice/ai-provider'
+export { AI_PROVIDERS } from '@jianjingoffice/ai-provider/browser'
 
-// ---- agent protocol: canonical types live in @jianjioffice/agent-core ----
+// ---- agent protocol: canonical types live in @jianjingoffice/agent-core ----
 
 export type {
   AgentMessage,
   AgentToolCall,
   AgentToolDef,
   AgentToolResult,
-} from '@jianjioffice/agent-core'
+} from '@jianjingoffice/agent-core'
 
 // ---- PDF export ----
 
@@ -239,7 +239,7 @@ export interface MarkdownImage {
  * for the real `<file>_files` folder once the save path is known. User text
  * can never spell it: `_` is escaped on the way out.
  */
-export const MARKDOWN_MEDIA_DIR_TOKEN = '__jianjioffice_media__'
+export const MARKDOWN_MEDIA_DIR_TOKEN = '__jianjingoffice_media__'
 
 // ---- chat attachments (local files fed to the agent via tools) ----
 
@@ -294,7 +294,7 @@ export type MenuCommand = ActionCommandId
 export type UiTheme = 'light' | 'dark' | 'system'
 
 /**
- * Document page theme preference (jianjioffice#1811): what the canvas/paper does relative
+ * Document page theme preference (jianjingoffice#1811): what the canvas/paper does relative
  * to the UI theme. 'follow' keeps the previous single-theme behavior.
  */
 export type DocTheme = 'follow' | 'light' | 'dark'
@@ -484,7 +484,7 @@ export interface DesktopApi {
   getTheme(): Promise<UiTheme>
   /** theme switched from the shell home page */
   onThemeChanged(handler: (theme: UiTheme) => void): () => void
-  /** current document page theme preference (jianjioffice#1811, persisted by the shell in app-settings.json) */
+  /** current document page theme preference (jianjingoffice#1811, persisted by the shell in app-settings.json) */
   getDocumentTheme(): Promise<DocTheme>
   /** document page theme switched from the shell home page */
   onDocumentThemeChanged(handler: (theme: DocTheme) => void): () => void
@@ -492,7 +492,7 @@ export interface DesktopApi {
   getMeasurementUnit?(): Promise<unknown>
   /** pick the app-wide unit (null = follow the UI language) */
   setMeasurementUnit?(
-    unit: import('@jianjioffice/ui/measurement').MeasurementUnit | null,
+    unit: import('@jianjingoffice/ui/measurement').MeasurementUnit | null,
   ): Promise<unknown>
   onMeasurementUnitChanged?(handler: (state: unknown) => void): () => void
   /** shell-wide AutoSave default (see useAutoSavePref) */
@@ -695,7 +695,7 @@ export interface DesktopApi {
   fontMetrics(family: string): Promise<FaceVerticalMetrics | null>
   /** the other spellings of the installed faces behind these names: a localized
    *  (CJK) family name yields the English spelling the browser resolves.
-   *  Only the names that have an alias are answered (jianjioffice#2449). */
+   *  Only the names that have an alias are answered (jianjingoffice#2449). */
   fontAliases(names: readonly string[]): Promise<Record<string, readonly string[]>>
   getAiSettings(): Promise<AiSettings>
   setAiSettings(settings: AiSettings): Promise<void>
@@ -776,11 +776,11 @@ export interface DesktopApi {
   /** start a streaming AI call; deltas arrive via onAiStream with the same requestId */
   aiStream(request: AiStreamRequest): Promise<void>
   aiStreamCancel(requestId: string): Promise<void>
-  /** JianjiOffice account status (gsk login state); withEmail also returns the email (needs a network request, slower) */
-  aiGskStatus(withEmail?: boolean): Promise<JianjiOfficeAccountStatus>
-  /** Open the browser to log in to JianjiOffice (fire-and-forget; aiGskStatus flips to logged-in when done) */
+  /** JianjingOffice account status (gsk login state); withEmail also returns the email (needs a network request, slower) */
+  aiGskStatus(withEmail?: boolean): Promise<JianjingOfficeAccountStatus>
+  /** Open the browser to log in to JianjingOffice (fire-and-forget; aiGskStatus flips to logged-in when done) */
   aiGskLogin(): Promise<void>
-  /** A browser-approved JianjiOffice login landed (whichever surface started it) */
+  /** A browser-approved JianjingOffice login landed (whichever surface started it) */
   onGskLoginLanded(handler: () => void): () => void
   webSearch(
     query: string,
@@ -814,7 +814,7 @@ export interface DesktopApi {
     requirements: string
   }): Promise<{ text?: string; error?: string }>
   fetchImage(url: string): Promise<{ base64: string; mime: string } | null>
-  /** AI image generation via the JianjiOffice cloud channel (requires login + cloud tools) */
+  /** AI image generation via the JianjingOffice cloud channel (requires login + cloud tools) */
   aiGenerateImage(op: {
     prompt: string
     aspectRatio?: string
@@ -897,7 +897,7 @@ export interface DesktopApi {
   skillsList(): Promise<UserSkillEntry[]>
   /** the body of one installed skill, by name — the main process resolves the path */
   skillText(name: string): Promise<string>
-  /** run the bundled jianjioffice CLI; failures come back as ok:false, never a throw */
+  /** run the bundled jianjingoffice CLI; failures come back as ok:false, never a throw */
   runCli(args: string[]): Promise<UserCliRun>
 }
 
@@ -927,8 +927,8 @@ export interface UserCliRun {
   allowedRoots?: string[]
 }
 
-/** mirrors VIEW_IMAGE_CHANNEL in @jianjioffice/electron-utils (kept literal so the preload stays free of main-only deps) */
+/** mirrors VIEW_IMAGE_CHANNEL in @jianjingoffice/electron-utils (kept literal so the preload stays free of main-only deps) */
 /** the longest display payload a copied picture hands the clipboard bridge (a drawing's XML rides in it) */
 export const MAX_COPY_IMAGE_META_CHARS = 256 * 1024
 
-export const VIEW_IMAGE_CHANNEL = 'jianjioffice:view-image'
+export const VIEW_IMAGE_CHANNEL = 'jianjingoffice:view-image'

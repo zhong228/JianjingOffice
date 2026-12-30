@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
-import { saveWorkbookViaSidecar } from '@jianjioffice/xlsx-gateway/gateway/xlsx-package-io'
+import { saveWorkbookViaSidecar } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-package-io'
 import { XlsxSidecarClient } from '../src/main/xlsx-sidecar-client'
 import { createEditJournal, recordSetRangeValues, toSaveEdits } from '../src/renderer/edit-journal'
 import { handleRibbonCommand, type RibbonCommandContext } from '../src/renderer/ribbon-actions'
@@ -86,7 +86,7 @@ describe('double underline after saving and reopening', () => {
     expect(parsePreloadStyle({ ...plain, underlineStyle: 'double' }).underlineStyle).toBe('double')
     expect(parsePreloadStyle(plain).underlineStyle).toBeUndefined()
     // A foreign writer's <u val> token degrades to plain single instead of
-    // failing the whole load (jianjioffice#2912).
+    // failing the whole load (jianjingoffice#2912).
     const degraded = parsePreloadStyle({ ...plain, underlineStyle: 'wavy' })
     expect(degraded.underlineStyle).toBeUndefined()
     expect(degraded.underline).toBe(true)

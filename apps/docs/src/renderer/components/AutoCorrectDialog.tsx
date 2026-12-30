@@ -1,5 +1,5 @@
 /** Word's Tools ▸ AutoCorrect Options…: every switch and list applies as it is changed. */
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useState, type ReactNode } from 'react'
 import {
   autocorrectLists,

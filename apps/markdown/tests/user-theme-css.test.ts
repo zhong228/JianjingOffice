@@ -1,4 +1,4 @@
-// zhong228/Jianjioffice#3170 review: a user theme is confined to the document
+// zhong228/JianjingOffice#3170 review: a user theme is confined to the document
 // canvas and cannot make network requests
 import { describe, expect, it } from 'vitest'
 

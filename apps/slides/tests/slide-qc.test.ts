@@ -4,7 +4,7 @@
  *  - createSlideFixSkill: tool allowlist wraps the full slides skill without losing the executor
  */
 import { describe, it, expect } from 'vitest'
-import type { AgentStreamRequest, AgentTransport } from '@jianjioffice/agent-core'
+import type { AgentStreamRequest, AgentTransport } from '@jianjingoffice/agent-core'
 import {
   generatedPageRange,
   mergeQcPages,
@@ -19,7 +19,7 @@ import {
   qcSlidePage,
   settingsSupportVision,
 } from '../src/renderer/ai/slide-qc'
-import { defaultAiSettings, type AiProviderId } from '@jianjioffice/ai-provider'
+import { defaultAiSettings, type AiProviderId } from '@jianjingoffice/ai-provider'
 import type { DeckAccess } from '../src/renderer/ai/slides-skill'
 
 const access: DeckAccess = {
@@ -129,9 +129,9 @@ describe('vision capability fallback', () => {
 
   it('does not send screenshots to text-only models under a vision-capable provider', () => {
     const settings = defaultAiSettings()
-    settings.providers.jianjioffice.model = 'deep-seek-v4-flash'
+    settings.providers.jianjingoffice.model = 'deep-seek-v4-flash'
     expect(settingsSupportVision(settings)).toBe(false)
-    settings.providers.jianjioffice.model = 'claude-opus-4-7'
+    settings.providers.jianjingoffice.model = 'claude-opus-4-7'
     expect(settingsSupportVision(settings)).toBe(true)
   })
 

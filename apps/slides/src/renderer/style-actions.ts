@@ -6,7 +6,7 @@
 import { targetCellRefs } from './table-actions'
 import { fontTargets } from './selection-targets'
 import { pickedSmartArtNode } from './smartart-design'
-import type { RenderNode, ShapeRenderNode } from '@jianjioffice/pptx-render'
+import type { RenderNode, ShapeRenderNode } from '@jianjingoffice/pptx-render'
 import { mergeSlideUpdate } from '../shared/slide-update'
 import type {
   EditBackgroundOp,
@@ -16,8 +16,8 @@ import type {
   GradientFillSpec,
   SchemeFillSpec,
 } from '../shared/ipc'
-import type { ThemeColorPick } from '@jianjioffice/ui'
-import type { FontSizeStep } from '@jianjioffice/pptx-ops/font-size'
+import type { ThemeColorPick } from '@jianjingoffice/ui'
+import type { FontSizeStep } from '@jianjingoffice/pptx-ops/font-size'
 import type { ActionCtx } from './action-context'
 import { FIT_WIDTH } from './app-constants'
 import {

@@ -1,7 +1,7 @@
 {
-  "name": "@jianjioffice/pdf",
-  "productName": "简极Office PDF",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/pdf",
+  "productName": "简境Office PDF",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "description": "PDF viewer module: PDF.js render + text layer + thumbnails, hosted by shell tabs",
@@ -16,13 +16,13 @@
   "devDependencies": {
     "@embedpdf/pdfium": "^2.15.1",
     "@fluentui/svg-icons": "1.1.346",
-    "@jianjioffice/agent-core": "*",
-    "@jianjioffice/ai-provider": "*",
-    "@jianjioffice/ai-search": "*",
-    "@jianjioffice/electron-utils": "*",
-    "@jianjioffice/font-metrics": "*",
-    "@jianjioffice/i18n": "*",
-    "@jianjioffice/ui": "*",
+    "@jianjingoffice/agent-core": "*",
+    "@jianjingoffice/ai-provider": "*",
+    "@jianjingoffice/ai-search": "*",
+    "@jianjingoffice/electron-utils": "*",
+    "@jianjingoffice/font-metrics": "*",
+    "@jianjingoffice/i18n": "*",
+    "@jianjingoffice/ui": "*",
     "@types/node-forge": "^1.3.14",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -41,5 +41,5 @@
     "vite-plugin-static-copy": "^3.0.0",
     "vitest": "^4.1.12"
   },
-  "author": "JianjiOffice"
+  "author": "JianjingOffice"
 }

@@ -1,4 +1,4 @@
-import { Dropdown } from '@jianjioffice/ui'
+import { Dropdown } from '@jianjingoffice/ui'
 import type { ReactNode } from 'react'
 import { ARROW_HEADS, type LineEnd, type Shape } from '../shared/board'
 import { FL_STACK, Icon, type IconName } from './icons'

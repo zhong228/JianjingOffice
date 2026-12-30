@@ -34,7 +34,7 @@ import type {
   RenderNode,
   Scene3DProps,
   ShapeRenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import type {
   GradientFillSpec,
   SchemeFillSpec,
@@ -48,7 +48,7 @@ import {
   useDismissablePopover,
   useEscapeLayer,
   type StepDirection,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   DECIMALS,
   EMU_PER,
@@ -57,7 +57,7 @@ import {
   parseLengthEmu,
   toUnit,
   twipsPerUnit,
-} from '@jianjioffice/ui/measurement'
+} from '@jianjingoffice/ui/measurement'
 import { useI18n } from '../i18n/locale'
 import { unitSuffixes as localUnitSuffixes, useMeasurementUnit } from '../measurement-unit'
 import { pathGradientCanvas } from '../konva-adapter'

@@ -16,9 +16,9 @@ export const ar = {
   aiQcPageFailed: 'الصفحة {n}: فشل الفحص ({error})',
   aiQcPageSkipped: 'الصفحة {n}: تم تخطي فحص التخطيط التلقائي',
   aiQcStopped: 'تم إيقاف فحص التخطيط',
-  aiGskLoginBtn: 'تسجيل الدخول إلى JianjiOffice',
-  aiGskLoginOk: 'تم تسجيل الدخول إلى JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'تسجيل الدخول إلى JianjingOffice',
+  aiGskLoginOk: 'تم تسجيل الدخول إلى JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'فتح مساعد الذكاء الاصطناعي',
   aiFactCheckBtn: 'تدقيق حقائق AI',
   aiFactCheckPrompt:
@@ -117,8 +117,7 @@ export const ar = {
   aiErrOverloaded: 'خدمة الذكاء الاصطناعي مشغولة حاليًا — يرجى المحاولة مرة أخرى بعد قليل',
   aiErrNetwork:
     'مشكلة في الشبكة: تعذّر الوصول إلى خدمة الذكاء الاصطناعي. تحقق من الاتصال وحاول مجددًا',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'فشل إرسال الطلب: {msg}',
   aiErrGenerateFailed: 'فشل الإنشاء',
   aiErrRegenFailed: 'فشلت إعادة إنشاء الصفحة',

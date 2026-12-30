@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { parseSlide } from '@jianjioffice/pptx-engine'
+import { parseSlide } from '@jianjingoffice/pptx-engine'
 import { buildRenderSlide } from '../src/index'
-import { setRedactExt } from '@jianjioffice/pptx-engine'
+import { setRedactExt } from '@jianjingoffice/pptx-engine'
 
 /**
  * The mark has to reach the render tree, because that is what the model's read

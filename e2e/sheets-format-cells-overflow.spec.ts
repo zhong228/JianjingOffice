@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { pressCell } from './sheets-grid'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-basic.xlsx')
 
@@ -23,7 +23,7 @@ async function waitForWorkbook(page: Page, sheetName = 'Sheet1'): Promise<void> 
 // content, so nothing may paint past its padding edge.
 for (const lang of ['fr', 'en']) {
   test(`sheets: Format Cells dialog content stays inside the card (${lang})`, async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-fmtcells-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-fmtcells-e2e-'))
     const workbook = join(scratch, 'format-cells.xlsx')
     await copyFile(FIXTURE, workbook)
 

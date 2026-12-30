@@ -1,5 +1,5 @@
 /**
- * The grant flow the jianjioffice#2758 review called out: a renderer-named files:add
+ * The grant flow the jianjingoffice#2758 review called out: a renderer-named files:add
  * must NOT extend what its view may read (the ledger only grows through
  * dialog picks and the preload bridge's drop/paste records), a dropped
  * path reads, and files beside the open deck read. The bridge+shell pair
@@ -24,7 +24,7 @@ vi.mock('electron', () => ({
   webContents: {},
   protocol: { registerSchemesAsPrivileged: vi.fn() },
 }))
-vi.mock('@jianjioffice/file-parse', () => ({
+vi.mock('@jianjingoffice/file-parse', () => ({
   parseFileToText: vi.fn(async (filePath: string) => ({
     ok: true,
     kind: 'text',
@@ -35,13 +35,13 @@ vi.mock('../src/main/session-state', () => ({
   dialogParent: vi.fn(() => null),
   sessions: deckSessions,
 }))
-vi.mock('@jianjioffice/electron-utils', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@jianjioffice/electron-utils')>()
+vi.mock('@jianjingoffice/electron-utils', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@jianjingoffice/electron-utils')>()
   return { ...actual, showOpenDialogWithMemory: vi.fn() }
 })
 
 import { registerAttachmentIpc } from '../src/main/attachments-ipc'
-import { sharedPathGrants } from '@jianjioffice/electron-utils'
+import { sharedPathGrants } from '@jianjingoffice/electron-utils'
 
 type ReadResult = { ok: boolean; text?: string; error?: string }
 

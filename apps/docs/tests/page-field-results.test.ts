@@ -1,6 +1,6 @@
 import { Editor } from '@tiptap/core'
 import JSZip from 'jszip'
-import { generateCaptionXml, parseDocx, saveDocx } from '@jianjioffice/docx-engine'
+import { generateCaptionXml, parseDocx, saveDocx } from '@jianjingoffice/docx-engine'
 import { afterEach, describe, expect, it } from 'vitest'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { allowDirtyFields } from '../../../packages/docx-engine/tests/helpers/dirty-fields'

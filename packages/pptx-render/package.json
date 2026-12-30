@@ -1,6 +1,6 @@
 {
-  "name": "@jianjioffice/pptx-render",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/pptx-render",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -16,7 +16,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@jianjioffice/pptx-engine": "*",
+    "@jianjingoffice/pptx-engine": "*",
     "opentype.js": "^2.0.0",
     "bidi-js": "^1.0.3",
     "polygon-clipping": "^0.15.7"

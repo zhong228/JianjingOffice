@@ -1192,7 +1192,7 @@ export interface TextboxParaPatch {
    * Tracked paragraph-property revision (w:pPrChange) resolution: 'accept'
    * keeps the current properties and strips the record; 'reject' swaps the
    * whole pPr for the record's old one — Word's reject restores the recorded
-   * pre-change state, so unmodeled properties revert faithfully (jianjioffice#2892).
+   * pre-change state, so unmodeled properties revert faithfully (jianjingoffice#2892).
    */
   pPrResolution?: 'accept' | 'reject'
 }
@@ -5965,7 +5965,7 @@ export function buildShapeParagraphXml(opts: {
  * The shape has no background fill; the text runs carry large size (36pt)
  * and the specified solid color. Style is approximated (no stroke/effects in
  * the saved run — the caller picks a readable solid color) — Word can open
- * the result. Presets live in the UI layer (@jianjioffice/ui wordart-presets).
+ * the result. Presets live in the UI layer (@jianjingoffice/ui wordart-presets).
  */
 export function buildWordArtParagraphXml(opts: {
   text?: string

@@ -66,7 +66,7 @@
   background: var(--surface);
 }
 
-/* JianjiOffice DS modal footer buttons: secondary = outlined, primary = black */
+/* JianjingOffice DS modal footer buttons: secondary = outlined, primary = black */
 .modal-actions button {
   display: inline-flex;
   align-items: center;
@@ -124,7 +124,7 @@
   margin-top: 18px;
 }
 
-/* ---- JianjiOffice DS form dialogs (password prompts + Protect Document) ---- */
+/* ---- JianjingOffice DS form dialogs (password prompts + Protect Document) ---- */
 
 .modal.gs-form {
   padding: 24px;

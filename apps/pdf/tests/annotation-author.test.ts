@@ -82,9 +82,9 @@ describe('the author of a saved annotation', () => {
     })
   })
 
-  it('falls back to JianjiOffice, still as a text string, when no author is known', async () => {
+  it('falls back to JianjingOffice, still as a text string, when no author is known', async () => {
     const authors = await savedAuthors()
-    expect(authors.get('Highlight')).toEqual(['JianjiOffice'])
-    expect(authors.get('Ink')).toEqual(['JianjiOffice'])
+    expect(authors.get('Highlight')).toEqual(['JianjingOffice'])
+    expect(authors.get('Ink')).toEqual(['JianjingOffice'])
   })
 })

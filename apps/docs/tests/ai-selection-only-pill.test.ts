@@ -1,4 +1,4 @@
-// The "Selection only" pill beside the AI panel's scope chip (zhong228/Jianjioffice#3161):
+// The "Selection only" pill beside the AI panel's scope chip (zhong228/JianjingOffice#3161):
 // shown only with a selection, off by default, toggled in place.
 import { beforeAll, describe, expect, it } from 'vitest'
 import { act, createElement } from 'react'

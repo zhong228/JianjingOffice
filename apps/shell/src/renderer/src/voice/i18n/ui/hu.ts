@@ -15,11 +15,11 @@ export const hu = {
   micOffState: 'A mikrofon ki van kapcsolva — kattints az indításhoz',
   noDocument: 'Nincs megnyitott dokumentum',
   fastNotReady:
-    'A gyors modell nincs beállítva. Jelentkezz be a JianjiOfficeba, vagy add meg a Beállítások \u203a Általános \u203a Hangvezérlési modellek alatt.',
+    'A gyors modell nincs beállítva. Jelentkezz be a JianjingOfficeba, vagy add meg a Beállítások \u203a Általános \u203a Hangvezérlési modellek alatt.',
   asrNotReady:
-    'A beszédfelismerés nincs beállítva, ezért csak a begépelt parancsok működnek. Jelentkezz be a JianjiOfficeba, vagy add meg a Beállítások \u203a Általános \u203a Hangvezérlési modellek alatt.',
+    'A beszédfelismerés nincs beállítva, ezért csak a begépelt parancsok működnek. Jelentkezz be a JianjingOfficeba, vagy add meg a Beállítások \u203a Általános \u203a Hangvezérlési modellek alatt.',
   ttsNotReady:
-    'A hangos válaszok nincsenek beállítva, ezért a válaszok csak szövegként jelennek meg. Jelentkezz be a JianjiOfficeba, vagy add meg a Beállítások \u203a Általános \u203a Hangvezérlési modellek alatt.',
+    'A hangos válaszok nincsenek beállítva, ezért a válaszok csak szövegként jelennek meg. Jelentkezz be a JianjingOfficeba, vagy add meg a Beállítások \u203a Általános \u203a Hangvezérlési modellek alatt.',
   micDenied: 'A mikrofonhoz való hozzáférés megtagadva.',
   micMissing: 'Nem található mikrofon. Csatlakoztasson egyet, majd próbálja újra.',
   micBusy: 'A mikrofont nem sikerült megnyitni. Lehet, hogy egy másik alkalmazás használja.',
@@ -56,26 +56,26 @@ export const hu = {
   asr: 'Beszédfelismerés',
   tts: 'Hangos válaszok',
   fast: 'Gyors modell',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'Fő modell',
   custom: 'Egyéni (OpenAI-kompatibilis)',
   voice: 'Hang',
-  asrJianjiOffice: 'Beszéd közben ismeri fel, a JianjiOffice-fiókodon keresztül.',
-  ttsJianjiOffice: 'Hangok a JianjiOffice-fiókodon keresztül.',
-  fastJianjiOffice:
-    'DeepSeek V4.1 Flash Ultra-fast a JianjiOffice-fiókodon keresztül. Megérti az egyes parancsokat, és kiválasztja a műveletet.',
+  asrJianjingOffice: 'Beszéd közben ismeri fel, a JianjingOffice-fiókodon keresztül.',
+  ttsJianjingOffice: 'Hangok a JianjingOffice-fiókodon keresztül.',
+  fastJianjingOffice:
+    'DeepSeek V4.1 Flash Ultra-fast a JianjingOffice-fiókodon keresztül. Megérti az egyes parancsokat, és kiválasztja a műveletet.',
   fastMain:
     'Az AI-modell alatt kiválasztott modellt használja (most: {model}). Támogatnia kell az eszközhívásokat és a képbemenetet; lassabb modellel minden parancs lassabb lesz.',
   fastMainNone: 'Az AI-modell alatt még nincs beállítva modell.',
   fastMainSignIn:
-    'Az AI-modell alatt kiválasztott modell a JianjiOfficeé. Jelentkezz be a JianjiOfficeba, vagy válassz ott másik modellt.',
+    'Az AI-modell alatt kiválasztott modell a JianjingOfficeé. Jelentkezz be a JianjingOfficeba, vagy válassz ott másik modellt.',
   asrUrlHint: 'Ki kell szolgálnia a /audio/transcriptions végpontot',
   ttsUrlHint: 'Ki kell szolgálnia a /audio/speech végpontot',
   fastUrlHint: 'Ki kell szolgálnia a /chat/completions végpontot eszközhívásokkal és képbemenettel',
   signedOut:
-    'Nem vagy bejelentkezve a JianjiOfficeba. Jelentkezz be, hogy mindháromhoz a JianjiOfficeot használd, vagy add meg lent a saját szolgáltatóidat.',
+    'Nem vagy bejelentkezve a JianjingOfficeba. Jelentkezz be, hogy mindháromhoz a JianjingOfficeot használd, vagy add meg lent a saját szolgáltatóidat.',
   notSetUp: 'Nincs beállítva',
-  needsSignIn: 'Jelentkezz be a JianjiOfficeba',
+  needsSignIn: 'Jelentkezz be a JianjingOfficeba',
   needs: 'Nincs beállítva: {blocks}',
   prefsTitle: 'Hangvezérlés beállításai',
   shortcut: 'Billentyűparancs',

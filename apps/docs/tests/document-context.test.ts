@@ -4,7 +4,7 @@
  * the themeFontLang face, a Latin-named slot falls back to SimSun / Batang.
  */
 import { describe, expect, it } from 'vitest'
-import type { ParsedDocFull } from '@jianjioffice/docx-engine'
+import type { ParsedDocFull } from '@jianjingoffice/docx-engine'
 import {
   documentTextContext,
   eaFaceForCjkFactor,

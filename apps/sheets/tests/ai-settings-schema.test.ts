@@ -4,7 +4,7 @@ import {
   resolveCustomEndpoints,
   resolveProfileCredential,
   type AiCustomProfile,
-} from '@jianjioffice/ai-provider'
+} from '@jianjingoffice/ai-provider'
 import {
   aiChatRequestSchema,
   aiSettingsInputSchema,

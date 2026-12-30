@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonRu } from '@jianjioffice/i18n'
+import { ribbonCommonRu } from '@jianjingoffice/i18n'
 
 export const ru = {
   ...ribbonCommonRu,
@@ -1442,7 +1442,7 @@ export const ru = {
   ribbonPasteFormatHtml: 'Формат HTML',
   ribbonPasteFormatText: 'Неформатированный текст Юникод',
   ribbonPasteFormatPicture: 'Рисунок (PNG)',
-  ribbonPasteFormatObject: 'Объект JianjiOffice Slides',
+  ribbonPasteFormatObject: 'Объект JianjingOffice Slides',
   ribbonAnimPainter: 'Анимация по образцу',
   ribbonAnimTrigger: 'Триггер',
   ribbonAnimTriggerOnClickOf: 'По щелчку',

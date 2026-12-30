@@ -49,7 +49,7 @@ export function InsertFunctionFlow({
   const [liveArgs, setLiveArgs] = useState<readonly string[] | null>(null)
   const [error, setError] = useInputError<string>([picked?.name, liveArgs])
 
-  // The target cell shows the formula being built (jianjioffice#3172): `=` (or the formula
+  // The target cell shows the formula being built (jianjingoffice#3172): `=` (or the formula
   // being edited) while the catalog is open, then the call as it is filled in.
   // Drawn only; OK writes it, Cancel and closing drop it.
   const previewFormula =

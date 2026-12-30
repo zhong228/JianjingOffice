@@ -7,9 +7,9 @@
  * "before -> after" in words and numbers without copying sample ids.
  *
  * A run directory is what the docs-fidelity shooter writes:
- *   <run>/pagecounts.json   { <sample>: { word, gen, errors } }  Word vs JianjiOffice page counts
+ *   <run>/pagecounts.json   { <sample>: { word, gen, errors } }  Word vs JianjingOffice page counts
  *   <run>/wps-metrics.json  { pages: [{ doc, page, ours, label }] }  per-page pixel deviation
- *                           of the JianjiOffice render from Word (docs_wps_report.py)
+ *                           of the JianjingOffice render from Word (docs_wps_report.py)
  *
  *   node tools/docs-geometry-baseline.mjs <run-dir>                 summary
  *   node tools/docs-geometry-baseline.mjs <base-run> <after-run>    summary of both + per-sample
@@ -60,7 +60,7 @@ function summarise(dir) {
 const pct = (x) => `${(x * 100).toFixed(2)}%`
 
 function print(s) {
-  console.log(`${s.run}: ${s.samples.length} samples with Word and JianjiOffice page counts`)
+  console.log(`${s.run}: ${s.samples.length} samples with Word and JianjingOffice page counts`)
   console.log(
     `  page count agrees: ${s.agree}/${s.samples.length}, summed |gen - word| = ${s.pageDelta}`,
   )

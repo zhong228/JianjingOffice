@@ -16,11 +16,11 @@ export const ms = {
   micOffState: 'Mikrofon dimatikan — klik untuk mula',
   noDocument: 'Tiada dokumen dibuka',
   fastNotReady:
-    'Model pantas belum disediakan. Log masuk ke JianjiOffice, atau isikannya di Tetapan \u203a Umum \u203a Model kawalan suara.',
+    'Model pantas belum disediakan. Log masuk ke JianjingOffice, atau isikannya di Tetapan \u203a Umum \u203a Model kawalan suara.',
   asrNotReady:
-    'Pengecaman pertuturan belum disediakan, jadi hanya arahan bertaip berfungsi. Log masuk ke JianjiOffice, atau isikannya di Tetapan \u203a Umum \u203a Model kawalan suara.',
+    'Pengecaman pertuturan belum disediakan, jadi hanya arahan bertaip berfungsi. Log masuk ke JianjingOffice, atau isikannya di Tetapan \u203a Umum \u203a Model kawalan suara.',
   ttsNotReady:
-    'Balasan bersuara belum disediakan, jadi balasan dipaparkan sebagai teks sahaja. Log masuk ke JianjiOffice, atau isikannya di Tetapan \u203a Umum \u203a Model kawalan suara.',
+    'Balasan bersuara belum disediakan, jadi balasan dipaparkan sebagai teks sahaja. Log masuk ke JianjingOffice, atau isikannya di Tetapan \u203a Umum \u203a Model kawalan suara.',
   micDenied: 'Akses mikrofon ditolak.',
   micMissing: 'Tiada mikrofon ditemui. Sambungkan mikrofon, kemudian cuba lagi.',
   micBusy: 'Mikrofon tidak dapat dibuka. Aplikasi lain mungkin sedang menggunakannya.',
@@ -56,26 +56,26 @@ export const ms = {
   asr: 'Pengecaman pertuturan',
   tts: 'Balasan bersuara',
   fast: 'Model pantas',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'Model utama',
   custom: 'Tersuai (serasi OpenAI)',
   voice: 'Suara',
-  asrJianjiOffice: 'Mengecam semasa anda bercakap, melalui akaun JianjiOffice anda.',
-  ttsJianjiOffice: 'Suara melalui akaun JianjiOffice anda.',
-  fastJianjiOffice:
-    'DeepSeek V4.1 Flash Ultra-fast melalui akaun JianjiOffice anda. Memahami setiap arahan dan memilih tindakan.',
+  asrJianjingOffice: 'Mengecam semasa anda bercakap, melalui akaun JianjingOffice anda.',
+  ttsJianjingOffice: 'Suara melalui akaun JianjingOffice anda.',
+  fastJianjingOffice:
+    'DeepSeek V4.1 Flash Ultra-fast melalui akaun JianjingOffice anda. Memahami setiap arahan dan memilih tindakan.',
   fastMain:
     'Menggunakan model yang dipilih di bawah Model AI (kini: {model}). Model itu mesti menyokong panggilan alat dan input imej; model yang lebih perlahan melambatkan setiap arahan.',
   fastMainNone: 'Belum ada model yang disediakan di bawah Model AI.',
   fastMainSignIn:
-    'Model yang dipilih di bawah Model AI ialah model JianjiOffice. Log masuk ke JianjiOffice, atau pilih model lain di sana.',
+    'Model yang dipilih di bawah Model AI ialah model JianjingOffice. Log masuk ke JianjingOffice, atau pilih model lain di sana.',
   asrUrlHint: 'Mesti menyediakan /audio/transcriptions',
   ttsUrlHint: 'Mesti menyediakan /audio/speech',
   fastUrlHint: 'Mesti menyediakan /chat/completions dengan panggilan alat dan input imej',
   signedOut:
-    'Anda belum log masuk ke JianjiOffice. Log masuk untuk menggunakan JianjiOffice bagi ketiga-tiganya, atau isikan penyedia anda sendiri di bawah.',
+    'Anda belum log masuk ke JianjingOffice. Log masuk untuk menggunakan JianjingOffice bagi ketiga-tiganya, atau isikan penyedia anda sendiri di bawah.',
   notSetUp: 'Belum disediakan',
-  needsSignIn: 'Log masuk ke JianjiOffice',
+  needsSignIn: 'Log masuk ke JianjingOffice',
   needs: 'Belum disediakan: {blocks}',
   prefsTitle: 'Keutamaan kawalan suara',
   shortcut: 'Pintasan',

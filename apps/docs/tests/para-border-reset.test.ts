@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Editor } from '@tiptap/core'
-import { mergePPrFormat } from '@jianjioffice/docx-engine'
+import { mergePPrFormat } from '@jianjingoffice/docx-engine'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import { paraBorderPadding } from '../src/renderer/editor/hf-dom'
 

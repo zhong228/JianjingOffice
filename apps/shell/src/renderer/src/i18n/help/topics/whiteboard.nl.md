@@ -18,7 +18,7 @@ Whiteboard is de zevende editor, voor brainstormen en diagrammen op een oneindig
 
 ## AI op het bord
 
-Whiteboard deelt het JianjiOffice-chatpaneel met Docs: beschrijf een systeem, een proces of een team en de assistent tekent stroomdiagrammen, swimlanes, organisatieschema's, mindmaps, gelaagde architecturen of sequentiediagrammen als objecten die je kunt verplaatsen en opnieuw vormgeven.
+Whiteboard deelt het JianjingOffice-chatpaneel met Docs: beschrijf een systeem, een proces of een team en de assistent tekent stroomdiagrammen, swimlanes, organisatieschema's, mindmaps, gelaagde architecturen of sequentiediagrammen als objecten die je kunt verplaatsen en opnieuw vormgeven.
 
 - Vraag opnieuw om bestaande objecten te herkleuren, verplaatsen, verbinden of van aantekeningen te voorzien — het paneel toont welke wijzigingen het zal aanbrengen, en er verandert niets totdat je ze toepast.
 - Voorinstellingen zoals **Plakbriefjes op thema groeperen** gaan uit van de briefjes die al op het bord staan.

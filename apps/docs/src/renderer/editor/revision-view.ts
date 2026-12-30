@@ -6,7 +6,7 @@ import type {
   Run,
   TableModel,
   TextboxDisplay,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type { RevisionRange } from './revisions'
 
 /**

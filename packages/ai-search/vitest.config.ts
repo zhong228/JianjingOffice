@@ -11,19 +11,19 @@ export default defineConfig({
   resolve: {
     alias: {
       // Subpath before the bare name: string aliases are prefix replacements
-      '@jianjioffice/electron-utils/remote-image': resolve(
+      '@jianjingoffice/electron-utils/remote-image': resolve(
         here,
         '../electron-utils/src/remote-image.ts',
       ),
-      '@jianjioffice/electron-utils/safe-remote-url': resolve(
+      '@jianjingoffice/electron-utils/safe-remote-url': resolve(
         here,
         '../electron-utils/src/safe-remote-url.ts',
       ),
-      '@jianjioffice/electron-utils/generated-images': resolve(
+      '@jianjingoffice/electron-utils/generated-images': resolve(
         here,
         '../electron-utils/src/generated-images.ts',
       ),
-      '@jianjioffice/ai-provider': resolve(here, '../ai-provider/src/index.ts'),
+      '@jianjingoffice/ai-provider': resolve(here, '../ai-provider/src/index.ts'),
     },
   },
   test: { include: ['tests/**/*.test.ts'] },

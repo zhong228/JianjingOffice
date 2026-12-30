@@ -2,8 +2,8 @@
  * 3D models in the editor: the renderer draws them (scene.ts), the main process stores the
  * rotation and the drawing as PowerPoint does (pptx-engine/model3d.ts).
  */
-import { NO_ROTATION, type Model3dRotation } from '@jianjioffice/pptx-engine/model3d'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import { NO_ROTATION, type Model3dRotation } from '@jianjingoffice/pptx-engine/model3d'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import type { ActionCtx } from '../action-context'
 import { FIT_WIDTH } from '../app-constants'
 import { t } from '../i18n/locale'

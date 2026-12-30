@@ -3,20 +3,20 @@ import { extractGskAppId, resolveGskAppId } from '../src/main/gsk-app-id'
 
 describe('gsk app id', () => {
   it('reads the id the build wrote into the packaged metadata', () => {
-    expect(extractGskAppId({ jianjiofficeGskApp: { id: ' gapp_abc123 ' } })).toBe('gapp_abc123')
+    expect(extractGskAppId({ jianjingofficeGskApp: { id: ' gapp_abc123 ' } })).toBe('gapp_abc123')
   })
 
   it('treats missing, empty or malformed metadata as no id', () => {
     expect(extractGskAppId(null)).toBeNull()
     expect(extractGskAppId({})).toBeNull()
-    expect(extractGskAppId({ jianjiofficeGskApp: 'gapp_abc' })).toBeNull()
-    expect(extractGskAppId({ jianjiofficeGskApp: { id: '' } })).toBeNull()
-    expect(extractGskAppId({ jianjiofficeGskApp: { id: 'gapp\r\nX-Other: 1' } })).toBeNull()
+    expect(extractGskAppId({ jianjingofficeGskApp: 'gapp_abc' })).toBeNull()
+    expect(extractGskAppId({ jianjingofficeGskApp: { id: '' } })).toBeNull()
+    expect(extractGskAppId({ jianjingofficeGskApp: { id: 'gapp\r\nX-Other: 1' } })).toBeNull()
   })
 
   it('a packaged app ignores the environment and survives unreadable metadata', () => {
-    const env = { JIANJIOFFICE_GSK_APP_ID: 'gapp_env' }
-    expect(resolveGskAppId(true, () => ({ jianjiofficeGskApp: { id: 'gapp_pkg' } }), env)).toBe(
+    const env = { JIANJINGOFFICE_GSK_APP_ID: 'gapp_env' }
+    expect(resolveGskAppId(true, () => ({ jianjingofficeGskApp: { id: 'gapp_pkg' } }), env)).toBe(
       'gapp_pkg',
     )
     expect(resolveGskAppId(true, () => ({}), env)).toBeNull()
@@ -32,8 +32,8 @@ describe('gsk app id', () => {
   })
 
   it('a source run takes the id from the environment only', () => {
-    const readPackage = () => ({ jianjiofficeGskApp: { id: 'gapp_pkg' } })
-    expect(resolveGskAppId(false, readPackage, { JIANJIOFFICE_GSK_APP_ID: 'gapp_env' })).toBe(
+    const readPackage = () => ({ jianjingofficeGskApp: { id: 'gapp_pkg' } })
+    expect(resolveGskAppId(false, readPackage, { JIANJINGOFFICE_GSK_APP_ID: 'gapp_env' })).toBe(
       'gapp_env',
     )
     expect(resolveGskAppId(false, readPackage, {})).toBeNull()

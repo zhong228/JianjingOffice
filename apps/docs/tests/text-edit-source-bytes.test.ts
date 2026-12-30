@@ -1,6 +1,6 @@
 import { Editor } from '@tiptap/core'
 import JSZip from 'jszip'
-import { parseDocx, saveDocx } from '@jianjioffice/docx-engine'
+import { parseDocx, saveDocx } from '@jianjingoffice/docx-engine'
 import { expect, it } from 'vitest'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { blocksToPmDoc, pmDocToSavePlan, type PmNode } from '../src/renderer/editor/convert'

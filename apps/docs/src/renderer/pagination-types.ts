@@ -6,7 +6,7 @@ import type {
   SectionInfo,
   TextFlowDirection,
   TextOutline,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type { NoteColumns } from './note-columns'
 
 /** one placeable line of a block; `lead` marks ink-less space a float pushed the

@@ -3,23 +3,30 @@
  * the App component passes a VisualActionContext built fresh per call so
  * refs and state never go stale.
  */
-import { columnLabel, parseAddress, parseRange } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import {
+  columnLabel,
+  parseAddress,
+  parseRange,
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import {
   hasNumericYearAxis,
   recommendCharts,
   type ChartRecommendations,
-} from '@jianjioffice/xlsx-gateway/domain/chart-recommend'
-import { buildChartVisual, chartDataFromValues } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
-import type { InMemoryWorkbookAdapter } from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
-import { buildPivotChartData } from '@jianjioffice/xlsx-gateway/domain/pivot-chart'
+} from '@jianjingoffice/xlsx-gateway/domain/chart-recommend'
+import {
+  buildChartVisual,
+  chartDataFromValues,
+} from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
+import type { InMemoryWorkbookAdapter } from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
+import { buildPivotChartData } from '@jianjingoffice/xlsx-gateway/domain/pivot-chart'
 import type {
   AddChartOperation,
   AddImageOperation,
   AddShapeOperation,
   EditChartOperation,
   EditShapeOperation,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
-import type { ChangePlan } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
+import type { ChangePlan } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { IRenderManagerService, Vector2 } from '@univerjs/engine-render'
 import { SheetSkeletonManagerService } from '@univerjs/preset-sheets-core'
 import type { WorkbookVisualObject } from '../shared/desktop-api'

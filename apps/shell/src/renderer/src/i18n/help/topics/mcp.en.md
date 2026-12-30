@@ -1,48 +1,47 @@
 # Connecting a coding agent
 
-JianjiOffice speaks the Model Context Protocol, so a coding agent can read, write and render your documents through the same engines the app uses. The agent is not guessing at a file format: it gets the typed op schemas from the same definitions the executor validates against.
+JianjingOffice speaks the Model Context Protocol, so a coding agent can read, write and render your documents through the same engines the app uses. The agent is not guessing at a file format: it gets the typed op schemas from the same definitions the executor validates against.
 
 ## Registering it from the app
 
 **Settings ▸ Integrations** is the place to do this. The pane has two halves, and you can use either or both.
 
-**The skill.** One row per coding agent found on this machine — Claude Code, Codex, Cursor, Gemini CLI, Copilot CLI, OpenCode, Windsurf — each with **Install**, **Update** and **Uninstall**, plus **Install into another folder…**, **Download skill (zip)** and **Copy path**. If your assistant is not listed, point JianjiOffice at a folder it reads `SKILL.md` from, or save the zip and let the assistant install it. The skill and MCP can sit side by side: the assistant picks one, and they do exactly the same things.
+**The skill.** One row per coding agent found on this machine — Claude Code, Codex, Cursor, Gemini CLI, Copilot CLI, OpenCode, Windsurf — each with **Install**, **Update** and **Uninstall**, plus **Install into another folder…**, **Download skill (zip)** and **Copy path**. If your assistant is not listed, point JianjingOffice at a folder it reads `SKILL.md` from, or save the zip and let the assistant install it. The skill and MCP can sit side by side: the assistant picks one, and they do exactly the same things.
 
-**MCP.** Two routes are offered: **Started by the assistant (recommended)**, where you add the shown config to your client and the assistant launches the server itself, and **Local HTTP server**, which the app runs for you. Either way the assistant ends up talking to JianjiOffice and you never type a command.
+**MCP.** Two routes are offered: **Started by the assistant (recommended)**, where you add the shown config to your client and the assistant launches the server itself, and **Local HTTP server**, which the app runs for you. Either way the assistant ends up talking to JianjingOffice and you never type a command.
 
 **Try it** Open a new chat in your assistant and ask in plain words, for example:
 
 - “Turn ~/Downloads/report.md into a Word document”
 - “Make a 6-slide deck about our Q3 results”
-- “Convert budget.xlsx to PDF and open it in JianjiOffice”
+- “Convert budget.xlsx to PDF and open it in JianjingOffice”
 
 ## Registering it from the command line
 
 The same thing from a terminal — this is the advanced path, and the one to reach for when the agent lives somewhere the pane cannot find:
 
 ```sh
-jianjioffice mcp install all
+jianjingoffice mcp install all
 ```
 
 It finds the coding agents on this machine and writes the stdio server entry into each one's own config, leaving the rest of that file as it found it.
 
 ```sh
-jianjioffice mcp list             # where each agent stands
-jianjioffice mcp install cursor    # just one
-jianjioffice mcp uninstall cursor  # take it back out
+jianjingoffice mcp list             # where each agent stands
+jianjingoffice mcp install cursor    # just one
+jianjingoffice mcp uninstall cursor  # take it back out
 ```
 
 An agent you installed somewhere unusual takes `--dir <path>`; `--force` rewrites an entry that is already there.
 
 Everything the server takes is on one screen — the register, remove and list forms, serving over HTTP, and the two schema flags:
 
-
 ## Running it without an assistant
 
 For a client on another machine, serve it over HTTP instead:
 
 ```sh
-jianjioffice mcp --http 8765 --token <secret>
+jianjingoffice mcp --http 8765 --token <secret>
 ```
 
 `--host <addr>` changes where it listens. Pass the same token to the client.
@@ -62,22 +61,22 @@ Every command is a tool. The interesting ones:
 
 ## Schemas, and a smaller budget
 
-`apply` and `create` advertise their `ops`, `cells` and `data` parameters with the typed per-op schema, generated from `jianjioffice guide <domain> --json`. That is precise and not small. A client with a tight context window can ask for plain arrays instead:
+`apply` and `create` advertise their `ops`, `cells` and `data` parameters with the typed per-op schema, generated from `jianjingoffice guide <domain> --json`. That is precise and not small. A client with a tight context window can ask for plain arrays instead:
 
 ```sh
-jianjioffice mcp --compact-schemas
-JIANJIOFFICE_MCP_COMPACT_SCHEMAS=1 jianjioffice mcp
+jianjingoffice mcp --compact-schemas
+JIANJINGOFFICE_MCP_COMPACT_SCHEMAS=1 jianjingoffice mcp
 ```
 
 ## Why the skill
 
-An agent that does not know the op vocabulary will guess. The skill carries the reference and the design guides — the same material `jianjioffice guide` prints — so the assistant writes ops whose spec it has actually read. Install it from the pane at the top, or with `jianjioffice skill` from a terminal.
+An agent that does not know the op vocabulary will guess. The skill carries the reference and the design guides — the same material `jianjingoffice guide` prints — so the assistant writes ops whose spec it has actually read. Install it from the pane at the top, or with `jianjingoffice skill` from a terminal.
 
 ## What it can reach in the app
 
-The server is not limited to files on disk. While JianjiOffice is running, the agent can also work through the window:
+The server is not limited to files on disk. While JianjingOffice is running, the agent can also work through the window:
 
-- **`open_in_jianjioffice`** opens a file in a tab and focuses it.
+- **`open_in_jianjingoffice`** opens a file in a tab and focuses it.
 - **`open_documents`** lists every document you have open — id, type, path, and whether it has unsaved changes — then reads one's live content, saves it in place, or closes it, saving first unless you ask it to discard.
 - **The content tools** take that id (or path) as their `document` argument, so an edit lands in the tab you already have open and the window switches to show it.
 

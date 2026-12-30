@@ -6,9 +6,12 @@ import {
   assertOnlyTouchedEntriesChanged,
   createBufferEntrySource,
   planCellEditsToXlsx,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { CellEdit, SheetVisualAddition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetEditPlan } from '@jianjioffice/xlsx-gateway/gateway/xlsx-sheets'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type {
+  CellEdit,
+  SheetVisualAddition,
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetEditPlan } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-sheets'
 import { buildEditFixture, buildSheetsFixture } from './fixture-builder'
 
 const ANCHOR = {

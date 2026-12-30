@@ -18,7 +18,7 @@ A Whiteboard a hetedik szerkesztő, amely ötletelésre és diagramok készíté
 
 ## AI a táblán
 
-A Whiteboard a Docs-szal közös JianjiOffice csevegőpanelt használja: írja le egy rendszer, folyamat vagy csapat működését, és az asszisztens folyamatábrákat, úszósáv-diagramokat, szervezeti ábrákat, gondolattérképeket, rétegzett architektúrát vagy szekvenciadiagramokat rajzol áthelyezhető és átstílusozható objektumokként.
+A Whiteboard a Docs-szal közös JianjingOffice csevegőpanelt használja: írja le egy rendszer, folyamat vagy csapat működését, és az asszisztens folyamatábrákat, úszósáv-diagramokat, szervezeti ábrákat, gondolattérképeket, rétegzett architektúrát vagy szekvenciadiagramokat rajzol áthelyezhető és átstílusozható objektumokként.
 
 - Kérje újra a meglévő elemek átszínezését, áthelyezését, összekötését vagy feliratozását — a panel felsorolja a tervezett módosításokat, és semmi nem változik, amíg alkalmazza azokat.
 - Az olyan előbeállítások, mint a **Ragadós lapok csoportosítása témánként**, a táblán már lévő cetlikből indulnak ki.

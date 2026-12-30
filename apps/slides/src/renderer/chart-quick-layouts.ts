@@ -1,4 +1,4 @@
-import type { ChartStyleInfo } from '@jianjioffice/pptx-render'
+import type { ChartStyleInfo } from '@jianjingoffice/pptx-render'
 
 type LabelSpec = NonNullable<ChartStyleInfo['dataLabelSpec']>
 

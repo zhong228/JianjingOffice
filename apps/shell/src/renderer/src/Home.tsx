@@ -1,4 +1,4 @@
-import { OPENABLE_FAMILIES } from '@jianjioffice/electron-utils/openable-files'
+import { OPENABLE_FAMILIES } from '@jianjingoffice/electron-utils/openable-files'
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import type {
@@ -6,7 +6,7 @@ import type {
   PointerEvent as ReactPointerEvent,
   ReactElement,
 } from 'react'
-import logoLockup from './assets/jianjioffice-logo.svg'
+import logoLockup from './assets/jianjingoffice-logo.svg'
 import { KbAskPanel } from './KbAskPanel'
 import { FileBadge } from './file-badge'
 import { placeFolderMenu } from './folder-menu-position'
@@ -27,7 +27,7 @@ import type {
 import type { IntegrationsApi } from '../../shared/integrations-api'
 import type { CloudSyncApi, CloudSyncStatus } from '../../shared/cloud-sync-api'
 import { markText } from '../../shared/text-marks'
-import { useDismissablePopover, useEscapeToClose, isCommandKey } from '@jianjioffice/ui'
+import { useDismissablePopover, useEscapeToClose, isCommandKey } from '@jianjingoffice/ui'
 import { visiblePageCount } from './counts'
 import { useI18n } from './locale'
 import type { I18n, StringKey } from './locale'
@@ -40,7 +40,7 @@ const SettingsModal = lazy(() =>
   import('./SettingsModal').then((m) => ({ default: m.SettingsModal })),
 )
 
-import type { ProjectApi } from '@jianjioffice/project-store'
+import type { ProjectApi } from '@jianjingoffice/project-store'
 
 declare global {
   interface Window {
@@ -72,12 +72,12 @@ const OPEN_LOCAL_EXTENSIONS =
   '.docx / .doc / .dot / .odt / .ott / .hwpx / .hwp / .xlsx / .xlsm / .xls / .csv / .tsv / .ods / .ots / .pptx / .ppt / .odp / .otp / .pdf / .md / .html / .board / .vsdx'
 
 /** drag payload of home file/folder rows (JSON array of absolute paths) */
-const DRAG_PATHS_MIME = 'application/x-jianjioffice-paths'
+const DRAG_PATHS_MIME = 'application/x-jianjingoffice-paths'
 /** hovering a collapsed folder this long while dragging expands it */
 const DRAG_EXPAND_DELAY_MS = 600
 /** expanded folders survive a home reload; the selection is per session */
 const TREE_STATE_KEY = 'home.folderTree'
-/** user-dragged sidebar width; unset keeps the stylesheet's default (jianjioffice#2169) */
+/** user-dragged sidebar width; unset keeps the stylesheet's default (jianjingoffice#2169) */
 const SIDEBAR_WIDTH_KEY = 'home.sidebarWidth'
 const SIDEBAR_MIN_WIDTH = 180
 const SIDEBAR_MAX_WIDTH = 480
@@ -95,7 +95,7 @@ function readSidebarWidth(): number | null {
  * Width of the viewport that `position: fixed` elements anchor to. The layout
  * engine owns this coordinate system, so documentElement's client rect is the
  * value to compute menu offsets from; window.innerWidth can disagree on scaled
- * Linux desktops, which pushed row menus past the window's left edge (jianjioffice#1946).
+ * Linux desktops, which pushed row menus past the window's left edge (jianjingoffice#1946).
  */
 function fixedViewportWidth(): number {
   return document.documentElement.clientWidth
@@ -768,7 +768,7 @@ function GroupPicker({ groups, count, onCancel, onPick, onCreate, onRemove }: Gr
 }
 
 // ── Account entry (bottom-left) ──────────────────────────
-// Currently the JianjiOffice (gsk) login entry; to be upgraded to a signup/account system later.
+// Currently the JianjingOffice (gsk) login entry; to be upgraded to a signup/account system later.
 // Clicking it opens the settings modal directly (SettingsModal.tsx), which hosts
 // login/logout plus preferences (language, theme, save location, update channel).
 
@@ -778,7 +778,14 @@ const LOGIN_MAX_WAIT_MS = 300_000
 
 function CloudStatusIcon({ state }: { state: 'ok' | 'syncing' | 'error' | 'idle' }) {
   return (
-    <svg className={`cloud-status-svg is-${state}`} width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg
+      className={`cloud-status-svg is-${state}`}
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
       <path
         d="M6.6 18.4h10.8a4.1 4.1 0 0 0 .5-8.17A6.1 6.1 0 0 0 6.9 9.1 4.65 4.65 0 0 0 6.6 18.4Z"
         stroke="currentColor"
@@ -786,13 +793,29 @@ function CloudStatusIcon({ state }: { state: 'ok' | 'syncing' | 'error' | 'idle'
         strokeLinejoin="round"
       />
       {state === 'ok' && (
-        <path d="m9.4 14.1 2 2 3.4-3.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="m9.4 14.1 2 2 3.4-3.8"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       )}
       {state === 'error' && (
-        <path d="M12 11.4v3.2M12 17.1h.01" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+        <path
+          d="M12 11.4v3.2M12 17.1h.01"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        />
       )}
       {state === 'syncing' && (
-        <path d="M12 11.2a3.2 3.2 0 0 1 3.1 3.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <path
+          d="M12 11.2a3.2 3.2 0 0 1 3.1 3.2"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
       )}
     </svg>
   )
@@ -963,14 +986,13 @@ function AccountEntry({
     if (openRequest) openSettings(openRequest)
   }, [openRequest, openSettings])
 
-  const cloudIconState: 'ok' | 'syncing' | 'error' | 'idle' =
-    cloudStatus?.error
-      ? 'error'
-      : cloudStatus?.syncing
-        ? 'syncing'
-        : cloudStatus && cloudStatus.mode !== 'local'
-          ? 'ok'
-          : 'idle'
+  const cloudIconState: 'ok' | 'syncing' | 'error' | 'idle' = cloudStatus?.error
+    ? 'error'
+    : cloudStatus?.syncing
+      ? 'syncing'
+      : cloudStatus && cloudStatus.mode !== 'local'
+        ? 'ok'
+        : 'idle'
   const cloudTip =
     cloudIconState === 'error'
       ? '云同步异常 · 点击处理'
@@ -1103,9 +1125,7 @@ function AccountEntry({
           )}
         </span>
         <span className="account-text">
-          <span className="account-name">
-            {waiting ? t('waitingShort') : t('settings')}
-          </span>
+          <span className="account-name">{waiting ? t('waitingShort') : t('settings')}</span>
           {cloudIconState === 'error' ? (
             <span className="account-sub error">云同步异常 · 点击处理</span>
           ) : cloudIconState === 'ok' ? (
@@ -1135,7 +1155,7 @@ function AccountEntry({
   )
 }
 
-// ── Cloud (JianjiOffice web) projects view ──────────────────
+// ── Cloud (JianjingOffice web) projects view ──────────────────
 
 /** kind filter segments; labels shared with the recents type filter */
 const CLOUD_FILTERS = [
@@ -1282,7 +1302,7 @@ function CloudProjectsView() {
         <p className="empty proj-empty">
           <span className="empty-hint">{t('cloudLoginHint')}</span>
           <button className="btn btn-secondary" disabled={loginWaiting} onClick={startLogin}>
-            {loginWaiting ? t('waitingShort') : t('loginJianjiOffice')}
+            {loginWaiting ? t('waitingShort') : t('loginJianjingOffice')}
           </button>
         </p>
       )
@@ -1537,7 +1557,7 @@ export function Home() {
   const [sidebarWidth, setSidebarWidth] = useState(readSidebarWidth)
   const sidebarRef = useRef<HTMLElement>(null)
   const [view, setView] = useState<'recent' | 'starred'>('recent')
-  // JianjiOffice web projects take over the content area (like a selected folder)
+  // JianjingOffice web projects take over the content area (like a selected folder)
   const [cloudMode, setCloudMode] = useState(false)
   // the knowledge-base ask panel takes over the content area the same way
   const [askMode, setAskMode] = useState(false)
@@ -1560,7 +1580,10 @@ export function Home() {
   useEffect(() => {
     const api = window.aiOfficeCloudSync
     if (!api) return
-    void api.getStatus().then(setCloudStatus).catch(() => {})
+    void api
+      .getStatus()
+      .then(setCloudStatus)
+      .catch(() => {})
     return api.onChanged(setCloudStatus)
   }, [])
   useEffect(
@@ -2070,7 +2093,7 @@ export function Home() {
     void window.aiOffice.toggleStar(path).then(refresh)
   }
 
-  /** star the documents in a folder, so Ask AI can answer from all of them (jianjioffice#3167) */
+  /** star the documents in a folder, so Ask AI can answer from all of them (jianjingoffice#3167) */
   const starFolderFiles = (path: string) => {
     setFolderMenu(null)
     void window.aiOffice.starFolderFiles?.(path).then(refresh)
@@ -3521,7 +3544,7 @@ export function Home() {
         style={sidebarWidth === null ? undefined : { width: sidebarWidth }}
       >
         <div className="sidebar-logo">
-          <img className="logo-lockup" src={logoLockup} alt="简极Office" />
+          <img className="logo-lockup" src={logoLockup} alt="简境Office" />
         </div>
         <nav className="sidebar-nav">
           <button

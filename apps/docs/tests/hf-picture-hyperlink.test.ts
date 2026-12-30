@@ -11,7 +11,7 @@ import {
   saveDocx,
   type HeaderFooter,
   type PictureHyperlink,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import JSZip from 'jszip'
 import { afterEach, describe, expect, it } from 'vitest'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'

@@ -1,5 +1,5 @@
 // Header/footer variant resolution and page-number sequences / formats.
-import type { HeaderFooter, HfImage, HfPartInfo, SectionInfo } from '@jianjioffice/docx-engine'
+import type { HeaderFooter, HfImage, HfPartInfo, SectionInfo } from '@jianjingoffice/docx-engine'
 
 import type { PageSlice, SectionHfHeights } from './pagination-types'
 

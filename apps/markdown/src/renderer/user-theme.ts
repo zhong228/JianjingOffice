@@ -1,6 +1,6 @@
 /**
  * Puts the picked paper theme on the document root, and for a user theme
- * (zhong228/Jianjioffice#3170) its CSS in a <style> after the app's own sheets,
+ * (zhong228/JianjingOffice#3170) its CSS in a <style> after the app's own sheets,
  * rebuilt and confined to the document canvas (buildUserThemeCss).
  */
 import { isUserMarkdownTheme, type MarkdownTheme } from '../shared/markdown-theme'

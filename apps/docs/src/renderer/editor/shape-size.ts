@@ -5,7 +5,7 @@ import {
   type RelSize,
   type SectionSettings,
   type TextboxDisplay,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { selectedBoxIndex } from './selected-box'
 
 const TWIPS_PER_PX = 15

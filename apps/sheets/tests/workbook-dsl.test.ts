@@ -5,13 +5,13 @@ import {
   structuralOpLabel,
   workbookCommandBatchSchema,
   workbookOperationSchema,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
 import {
   columnIndex,
   columnLabel,
   parseRange,
   rangeCellCount,
-} from '@jianjioffice/xlsx-gateway/domain/cell-address'
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 
 describe('cell-address helpers', () => {
   it('round-trips column labels', () => {

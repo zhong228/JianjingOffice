@@ -1,4 +1,4 @@
-import { createI18n, defineStrings } from '@jianjioffice/i18n'
+import { createI18n, defineStrings } from '@jianjingoffice/i18n'
 
 const strings = defineStrings({
   zh: {

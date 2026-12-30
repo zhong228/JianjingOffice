@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process'
 import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, extname, join } from 'node:path'
-import { sharedPathGrants } from '@jianjioffice/electron-utils'
+import { sharedPathGrants } from '@jianjingoffice/electron-utils'
 import {
   app,
   BrowserWindow,
@@ -28,11 +28,11 @@ import { bundleGrants, settleGrant, type Grant } from './voice-grants'
 import {
   activeProvider,
   defaultAiSettings,
-  JIANJIOFFICE_LLM_BASE_URLS,
+  JIANJINGOFFICE_LLM_BASE_URLS,
   resolveAiSettings,
-} from '@jianjioffice/ai-provider'
-import { gskApiKey } from '@jianjioffice/ai-search'
-import { getUiLang } from '@jianjioffice/i18n'
+} from '@jianjingoffice/ai-provider'
+import { gskApiKey } from '@jianjingoffice/ai-search'
+import { getUiLang } from '@jianjingoffice/i18n'
 import type { OpenDocumentTab } from '../../shared/tabs-api'
 import {
   VOICE_CHANNELS,
@@ -209,11 +209,11 @@ import { editNotes, sanitizeVoicePrefs } from '../../shared/voice-prefs'
 
 /**
  * Experimental voice control: a small window listens, a local recognizer
- * turns each utterance into text, and the JianjiOffice model carries it out on
+ * turns each utterance into text, and the JianjingOffice model carries it out on
  * the active document through the tools the MCP server already exposes.
  *
  * Nothing else in the shell depends on this module. It stays idle until the
- * experimental switch in Settings is on (or JIANJIOFFICE_VOICE_CONTROL=1): no
+ * experimental switch in Settings is on (or JIANJINGOFFICE_VOICE_CONTROL=1): no
  * window, no microphone request, no model call.
  */
 
@@ -221,19 +221,19 @@ export interface VoiceControlDeps {
   /** the MCP tool set, built in process (no server needs to be listening) */
   tools: () => McpToolDefinition[]
   documents: () => Promise<OpenDocumentTab[]>
-  /** the bundled jianjioffice CLI, for the op reference */
+  /** the bundled jianjingoffice CLI, for the op reference */
   cli: { executable: string; entry: string }
   parentWindow: () => BrowserWindow | null
   tabContents: (id: string) => WebContents | undefined
   /** the tab in front, whatever its kind */
   activeTab: () => { id: string; kind: string; title: string } | null
   showTab: (id: string) => void
-  /** JianjiOffice's own home page, with every open document left as it is */
+  /** JianjingOffice's own home page, with every open document left as it is */
   showHome: () => void
   /** closes tabs one after another, each through the save prompt its close button would raise */
   closeTabs: (ids: string[]) => Promise<void>
   reopenClosed: () => boolean
-  /** raises the JianjiOffice window over whatever application is in front */
+  /** raises the JianjingOffice window over whatever application is in front */
   showWindow: () => void
   /** opens a blank file of a kind that has no MCP session, in a new tab in front */
   newTab: (kind: TabOnlyKind) => void | Promise<void>
@@ -276,9 +276,9 @@ const FAMILY_BY_KIND: Record<string, VoiceFamily> = {
 }
 const PANEL_KINDS = new Set(['docs', 'sheets', 'slides', 'pdf', 'markdown', 'html', 'whiteboard'])
 // the ultra-fast tier answered a round in 1.1 s against 1.6 s on the no-thinking fast one (2026-12-18)
-const JIANJIOFFICE_FAST_MODEL = 'deep-seek-v4.1-flash-ultrafast'
-// same billing bucket as the rest of JianjiOffice's proxy traffic
-const JIANJIOFFICE_HEADERS = { 'X-Agent-Type': 'jianjioffice' }
+const JIANJINGOFFICE_FAST_MODEL = 'deep-seek-v4.1-flash-ultrafast'
+// same billing bucket as the rest of JianjingOffice's proxy traffic
+const JIANJINGOFFICE_HEADERS = { 'X-Agent-Type': 'jianjingoffice' }
 const SETTINGS_PLACE = 'Settings \u203a General \u203a Voice control models'
 const LLM_TIMEOUT_MS = 60_000
 
@@ -458,7 +458,7 @@ async function attachFrom(paths: unknown, pasted: unknown): Promise<VoiceFileRej
     const path =
       data instanceof ArrayBuffer && typeof type === 'string'
         ? await savePasted(
-            join(app.getPath('temp'), 'jianjioffice-pasted'),
+            join(app.getPath('temp'), 'jianjingoffice-pasted'),
             new Uint8Array(data),
             type,
           )
@@ -493,7 +493,7 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<st
   return asText(await tool.handler(parsed.data as Record<string, unknown>))
 }
 
-/** `jianjioffice guide <domain>`: the op vocabulary the *_ops tools take but do not spell out. */
+/** `jianjingoffice guide <domain>`: the op vocabulary the *_ops tools take but do not spell out. */
 function loadGuide(domain: string): Promise<string> {
   let cached = guideCache.get(domain)
   if (!cached) {
@@ -574,7 +574,7 @@ function newDocumentTool(): VoiceTool {
   return {
     name: 'new_document',
     description:
-      'Open a new file in a new JianjiOffice tab: a document (docs), spreadsheet (sheets), presentation (slides), ' +
+      'Open a new file in a new JianjingOffice tab: a document (docs), spreadsheet (sheets), presentation (slides), ' +
       'PDF, Markdown file, HTML page or whiteboard. ' +
       'With request, its assistant panel starts on that request at once; with source, the named open document goes along as the material.',
     parameters: {
@@ -645,7 +645,7 @@ const OUTSIDE_ACTS = new Set([
 /** the same result twice shows nothing changed only when the result is the window as it is afterwards */
 const sameWindow = (before: string, after: string): boolean =>
   before === after && /(^|\n)Window "/.test(after)
-/** the picture the model saw last is the whole screen, so its points are not points of the JianjiOffice window */
+/** the picture the model saw last is the whole screen, so its points are not points of the JianjingOffice window */
 let sawDisplay = false
 /** whether this command has read a window of another application: only then is that window's display known */
 let readNow = false
@@ -791,7 +791,7 @@ function awaitingYes(): string {
 let outsideNow = false
 let outsideBefore = false
 
-/** the other application whose window lies on top of JianjiOffice's; null when JianjiOffice is on top */
+/** the other application whose window lies on top of JianjingOffice's; null when JianjingOffice is on top */
 const appInFront = (windows: DeskApp[]): string | null =>
   appOnTop(windows, process.pid, (window) => isWindow(window, win))
 
@@ -806,7 +806,7 @@ function otherApps(windows: DeskApp[]): string {
   return (
     `\nOther applications with a window open, front first: ${apps.join(', ')}. Name one of these as app when the user means it.` +
     (onTop
-      ? ` A window of ${onTop} is in front of JianjiOffice now: it is what the user is looking at.`
+      ? ` A window of ${onTop} is in front of JianjingOffice now: it is what the user is looking at.`
       : there
         ? ` The command before this one worked in ${there}.`
         : '') +
@@ -925,7 +925,7 @@ async function scratchDir(): Promise<string> {
       for (const dir of scratch) rmSync(dir, { recursive: true, force: true })
     })
   }
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-voice-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-voice-'))
   scratch.add(dir)
   return dir
 }
@@ -1077,7 +1077,7 @@ function offering(answer: string, action: (button: string) => string): string {
   return answer
 }
 
-/** Outside JianjiOffice: opening, reading and operating other applications through the desktop sidecar. */
+/** Outside JianjingOffice: opening, reading and operating other applications through the desktop sidecar. */
 function isWindow(under: DeskApp, window: BrowserWindow | null | undefined): boolean {
   if (!window || window.isDestroyed()) return false
   if (process.platform === 'win32') {
@@ -1096,7 +1096,7 @@ function isWindow(under: DeskApp, window: BrowserWindow | null | undefined): boo
   )
 }
 
-/** Which window of JianjiOffice a point of the whole-screen picture is in: one of ours, the voice window, or a system dialog (null). */
+/** Which window of JianjingOffice a point of the whole-screen picture is in: one of ours, the voice window, or a system dialog (null). */
 function ownWindowAt(under: DeskApp): BrowserWindow | 'voice' | null {
   if (isWindow(under, win)) return 'voice'
   const page = ownPages().find((window) => isWindow(under, window))
@@ -1663,7 +1663,7 @@ function outsideTools(): VoiceTool[] {
               if (ours) {
                 if (way !== 'left' || held)
                   throw new Error(
-                    'That point is in a window of JianjiOffice, where only a plain click is made: use click_screen and the menu commands there.',
+                    'That point is in a window of JianjingOffice, where only a plain click is made: use click_screen and the menu commands there.',
                   )
                 // a point of the whole screen that is in a window of ours is clicked the way click_screen clicks it
                 const origin = ours.getContentBounds()
@@ -1682,8 +1682,8 @@ function outsideTools(): VoiceTool[] {
                   ownFocus?.sendInputEvent({ type: 'keyUp', keyCode: 'Enter' })
                 }
                 return (
-                  (on ? `Clicked in JianjiOffice, on ${on}.` : 'Clicked in JianjiOffice.') +
-                  " The next picture is JianjiOffice's window."
+                  (on ? `Clicked in JianjingOffice, on ${on}.` : 'Clicked in JianjingOffice.') +
+                  " The next picture is JianjingOffice's window."
                 )
               }
               if (under && isTerminal(under)) {
@@ -1710,7 +1710,7 @@ function outsideTools(): VoiceTool[] {
                   { kind: enter ? 'passwordEnter' : 'password', label: '', app: outside!.app },
                 )
               }
-              // a point of JianjiOffice that is in none of its pages is in a system dialog of its own
+              // a point of JianjingOffice that is in none of its pages is in a system dialog of its own
               if (
                 !onPassword &&
                 (under?.pid === process.pid
@@ -1814,12 +1814,12 @@ function outsideTools(): VoiceTool[] {
               if (ours) {
                 if (ours === 'voice' || held || (await topSurface())?.kind === 'native')
                   throw new Error(
-                    'That point is in a window of JianjiOffice, where only a plain drag inside a page is made.',
+                    'That point is in a window of JianjingOffice, where only a plain drag inside a page is made.',
                   )
                 const end = await appAt(to.x, to.y)
                 if (end?.pid !== process.pid || ownWindowAt(end) !== ours)
                   throw new Error(
-                    'Not dragged: the end point is not in the same window of JianjiOffice.',
+                    'Not dragged: the end point is not in the same window of JianjingOffice.',
                   )
                 const box = ours.getContentBounds()
                 const inside = (px: unknown, py: unknown): { x: number; y: number } => ({
@@ -1831,7 +1831,7 @@ function outsideTools(): VoiceTool[] {
                   inside(args.x, args.y),
                   inside(args.to_x, args.to_y),
                 )
-                return "Dragged in JianjiOffice. The next picture is JianjiOffice's window."
+                return "Dragged in JianjingOffice. The next picture is JianjingOffice's window."
               }
               // where it is let go may be over any window: only a terminal takes what is dropped as input
               const dropped = await appAt(to.x, to.y)
@@ -1986,11 +1986,11 @@ function outsideTools(): VoiceTool[] {
         ) {
           if (await screenAllowedNow()) {
             throw new Error(
-              'JianjiOffice was allowed to see the screen after it started, which counts from its next start: the user restarts JianjiOffice.',
+              'JianjingOffice was allowed to see the screen after it started, which counts from its next start: the user restarts JianjingOffice.',
             )
           }
           const again = await askedBefore('ScreenCapture')
-          // the first attempt is what lists JianjiOffice under Screen Recording; then the pane to allow it in
+          // the first attempt is what lists JianjingOffice under Screen Recording; then the pane to allow it in
           await desktopCapturer
             .getSources({ types: ['screen'], thumbnailSize: { width: 1, height: 1 } })
             .catch(() => [])
@@ -2001,8 +2001,8 @@ function outsideTools(): VoiceTool[] {
             .catch(() => undefined)
           throw new Error(
             again
-              ? 'JianjiOffice is still not allowed to see the screen after it was asked for before. System Settings is open at Screen Recording: if JianjiOffice is off there, the user turns it on; if it is already on, the user removes JianjiOffice from the list with the minus button and adds it again. Then the user restarts JianjiOffice.'
-              : 'JianjiOffice is not allowed to see the screen yet. System Settings is open at Screen Recording: the user turns JianjiOffice on there and restarts JianjiOffice.',
+              ? 'JianjingOffice is still not allowed to see the screen after it was asked for before. System Settings is open at Screen Recording: if JianjingOffice is off there, the user turns it on; if it is already on, the user removes JianjingOffice from the list with the minus button and adds it again. Then the user restarts JianjingOffice.'
+              : 'JianjingOffice is not allowed to see the screen yet. System Settings is open at Screen Recording: the user turns JianjingOffice on there and restarts JianjingOffice.',
           )
         }
         // a page or an application opened a moment ago is still loading
@@ -2082,8 +2082,8 @@ async function notAllowed(error: unknown): Promise<never> {
   await requestAccessibility()
   throw new Error(
     again
-      ? 'JianjiOffice is still not allowed to read other applications after it was asked for before. Under Privacy & Security > Accessibility: if JianjiOffice is off, the user turns it on; if it is already on, the user removes JianjiOffice from the list with the minus button and adds it again. Then the user restarts JianjiOffice. look_screen may still work.'
-      : 'JianjiOffice is not allowed to read other applications yet: the user turns JianjiOffice on under Privacy & Security > Accessibility and restarts JianjiOffice. look_screen may still work.',
+      ? 'JianjingOffice is still not allowed to read other applications after it was asked for before. Under Privacy & Security > Accessibility: if JianjingOffice is off, the user turns it on; if it is already on, the user removes JianjingOffice from the list with the minus button and adds it again. Then the user restarts JianjingOffice. look_screen may still work.'
+      : 'JianjingOffice is not allowed to read other applications yet: the user turns JianjingOffice on under Privacy & Security > Accessibility and restarts JianjingOffice. look_screen may still work.',
     { cause: error },
   )
 }
@@ -2206,7 +2206,7 @@ function showDocumentTool(): VoiceTool {
   return {
     name: 'show_document',
     description:
-      'Bring JianjiOffice to the front. With a title from "Other open documents" that document is shown; without one the tab in front stays.',
+      'Bring JianjingOffice to the front. With a title from "Other open documents" that document is shown; without one the tab in front stays.',
     parameters: {
       type: 'object',
       properties: { title: { type: 'string', description: 'its title, as listed' } },
@@ -2218,9 +2218,9 @@ function showDocumentTool(): VoiceTool {
         .toLowerCase()
       const front = deps!.activeTab()
       // the application's own name is not a document's
-      if (!wanted || wanted === 'jianjioffice' || front?.title.toLowerCase() === wanted) {
+      if (!wanted || wanted === 'jianjingoffice' || front?.title.toLowerCase() === wanted) {
         deps!.showWindow()
-        return JSON.stringify({ summary: `Showing ${front?.title || 'JianjiOffice'}` })
+        return JSON.stringify({ summary: `Showing ${front?.title || 'JianjingOffice'}` })
       }
       const tabs = await deps!.documents()
       const tab =
@@ -2680,7 +2680,7 @@ function viewFront(): ViewFront | null {
   return { kind: tab.kind, ask: (request) => askTab(contents, request, VIEW_READY_MS) }
 }
 
-/** One window of JianjiOffice as the model is shown it: a window of ours, or a system dialog only the real pointer reaches. */
+/** One window of JianjingOffice as the model is shown it: a window of ours, or a system dialog only the real pointer reaches. */
 type OwnSurface = { kind: 'page'; window: BrowserWindow } | { kind: 'native'; bounds: Rectangle }
 
 interface OwnShot {
@@ -2691,7 +2691,7 @@ interface OwnShot {
   points: number
   views: Array<{ contents: WebContents; bounds: Rectangle }>
 }
-/** the last picture of JianjiOffice the model saw: a click's coordinates are in it and in no other */
+/** the last picture of JianjingOffice the model saw: a click's coordinates are in it and in no other */
 let ownShot: OwnShot | null = null
 let ownFocus: WebContents | null = null
 let ownNote = ''
@@ -2706,7 +2706,7 @@ function ownPages(): BrowserWindow[] {
   )
 }
 
-/** JianjiOffice's window on top now, the voice window aside: looked up for every picture, since a command opens dialogs and other windows as it goes. */
+/** JianjingOffice's window on top now, the voice window aside: looked up for every picture, since a command opens dialogs and other windows as it goes. */
 async function topSurface(): Promise<OwnSurface | null> {
   const pages = ownPages()
   const main = deps!.parentWindow()
@@ -2744,7 +2744,7 @@ const PAGE_DIALOG = `document.querySelectorAll('[role="dialog"]:not([aria-busy="
 const sameSurface = (a: OwnSurface | null, b: OwnSurface | null): boolean =>
   a?.kind === b?.kind && (a?.kind !== 'page' || b?.kind !== 'page' || a.window === b.window)
 
-/** Waits for a dialog or another window of JianjiOffice to come to the top; gives up quietly, since a command may open a panel in the page instead. */
+/** Waits for a dialog or another window of JianjingOffice to come to the top; gives up quietly, since a command may open a panel in the page instead. */
 async function pageDialogs(pages: WebContents[], count = PAGE_DIALOG): Promise<number> {
   const counts = await Promise.all(
     pages.map((page) => (page.isDestroyed() ? 0 : page.executeJavaScript(count).catch(() => 0))),
@@ -2903,7 +2903,7 @@ async function ownSurfaceNote(): Promise<string> {
     const listed =
       process.platform === 'darwin' ? await appDialog('', process.pid).catch(() => '') : ''
     return (
-      ' A system dialog of JianjiOffice is open in front of this window, but JianjiOffice is not allowed to see the screen, so the screenshot shows only the window behind it: nothing asked for in that dialog is done yet.' +
+      ' A system dialog of JianjingOffice is open in front of this window, but JianjingOffice is not allowed to see the screen, so the screenshot shows only the window behind it: nothing asked for in that dialog is done yet.' +
       (listed && listed !== 'No dialog is open.'
         ? ` Read through accessibility, the dialog holds:\n${listed}\nPress one of these buttons with click_screen's button, by its name.`
         : ' Tell the user the dialog is open and is theirs to answer.')
@@ -2914,7 +2914,7 @@ async function ownSurfaceNote(): Promise<string> {
     const listed =
       process.platform === 'darwin' ? await appDialog('', process.pid).catch(() => '') : ''
     return (
-      ' It shows a system dialog JianjiOffice has open, in front of its window: nothing it is about has happened until it is answered. Work it with click_screen (say what you click), type_text and press_key.' +
+      ' It shows a system dialog JianjingOffice has open, in front of its window: nothing it is about has happened until it is answered. Work it with click_screen (say what you click), type_text and press_key.' +
       (listed && listed !== 'No dialog is open.'
         ? ` Read through accessibility, the dialog holds:\n${listed}\nPress one of these buttons with click_screen's button, by its name.`
         : '')
@@ -2924,10 +2924,10 @@ async function ownSurfaceNote(): Promise<string> {
   const onTop = appInFront(await windowOrder())
   return (
     (ownShot?.surface.kind === 'page' && ownShot.surface.window !== main
-      ? ` It shows JianjiOffice's window "${ownShot.surface.window.getTitle()}", which is in front of its main window.`
+      ? ` It shows JianjingOffice's window "${ownShot.surface.window.getTitle()}", which is in front of its main window.`
       : '') +
-    // the picture is still JianjiOffice's: what the user sees is read there, not answered from here
-    (onTop ? ` It shows JianjiOffice, which is behind a window of ${onTop} now.` : '')
+    // the picture is still JianjingOffice's: what the user sees is read there, not answered from here
+    (onTop ? ` It shows JianjingOffice, which is behind a window of ${onTop} now.` : '')
   )
 }
 
@@ -3090,17 +3090,17 @@ function lastOwnShot(): OwnShot {
     throw new Error(
       'Not done: the last picture is the whole screen, and its points are clicked with click_point.',
     )
-  if (!ownShot) throw new Error('There is no screenshot of JianjiOffice to work in.')
+  if (!ownShot) throw new Error('There is no screenshot of JianjingOffice to work in.')
   return ownShot
 }
 
-/** The last resort: the mouse and keyboard on what the screenshot shows, whichever window of JianjiOffice that is. */
+/** The last resort: the mouse and keyboard on what the screenshot shows, whichever window of JianjingOffice that is. */
 function screenTools(): VoiceTool[] {
   return [
     {
       name: 'click_screen',
       description:
-        'Clicks a point of the latest screenshot of JianjiOffice, whatever it shows: a document, the home page, the settings, a dialog, another window of JianjiOffice. x and y are pixels in that screenshot; what names the thing clicked. Only for a control no edit tool or menu command reaches; a tab is closed with close_document, never here.',
+        'Clicks a point of the latest screenshot of JianjingOffice, whatever it shows: a document, the home page, the settings, a dialog, another window of JianjingOffice. x and y are pixels in that screenshot; what names the thing clicked. Only for a control no edit tool or menu command reaches; a tab is closed with close_document, never here.',
       parameters: {
         type: 'object',
         properties: {
@@ -3172,7 +3172,7 @@ function screenTools(): VoiceTool[] {
     {
       name: 'drag_screen',
       description:
-        'Drags from one point of the latest screenshot of JianjiOffice to another: draws a shape with the tool chosen on a whiteboard, moves or resizes what is on it or on a slide, moves a slider or a divider. The points are pixels in that screenshot. Not for tabs or a system dialog.',
+        'Drags from one point of the latest screenshot of JianjingOffice to another: draws a shape with the tool chosen on a whiteboard, moves or resizes what is on it or on a slide, moves a slider or a divider. The points are pixels in that screenshot. Not for tabs or a system dialog.',
       parameters: {
         type: 'object',
         properties: {
@@ -3208,7 +3208,7 @@ function screenTools(): VoiceTool[] {
     {
       name: 'type_text',
       description:
-        'Types text where the keyboard focus of the JianjiOffice window or dialog in the screenshot is, after a click_screen put it there.',
+        'Types text where the keyboard focus of the JianjingOffice window or dialog in the screenshot is, after a click_screen put it there.',
       parameters: { type: 'object', properties: { text: { type: 'string' } }, required: ['text'] },
       mutates: true,
       look: true,
@@ -3238,7 +3238,7 @@ function screenTools(): VoiceTool[] {
     {
       name: 'press_key',
       description:
-        'Presses one key in the JianjiOffice window or dialog in the screenshot, with modifiers joined by +: "Enter", "Escape", "Tab", "Backspace", "Down", "cmd+a".',
+        'Presses one key in the JianjingOffice window or dialog in the screenshot, with modifiers joined by +: "Enter", "Escape", "Tab", "Backspace", "Down", "cmd+a".',
       parameters: { type: 'object', properties: { key: { type: 'string' } }, required: ['key'] },
       mutates: true,
       look: true,
@@ -3649,7 +3649,7 @@ async function handToPanel(
   // a panel without attachments listens for the bare text
   const detail = attaches ? { text: sent, attachments: files } : sent
   await contents.executeJavaScript(
-    `window.dispatchEvent(new CustomEvent('jianjioffice:ask-assistant', { detail: ${JSON.stringify(detail)} }))`,
+    `window.dispatchEvent(new CustomEvent('jianjingoffice:ask-assistant', { detail: ${JSON.stringify(detail)} }))`,
   )
   watchPanel(contents, prompt, runningText || prompt, since)
   // the stop came while the request was on its way
@@ -3769,7 +3769,7 @@ function editTools(
   })
 }
 
-const TRACE = process.env.JIANJIOFFICE_VOICE_TRACE === '1'
+const TRACE = process.env.JIANJINGOFFICE_VOICE_TRACE === '1'
 function trace(label: string, since: number, extra = ''): void {
   if (TRACE) console.error(`[voice] ${label} ${Date.now() - since}ms ${extra}`)
 }
@@ -3900,7 +3900,7 @@ function modelAccount(): VoiceModelAccount {
     mainModel: target ? target.config.model || target.provider : '',
     mainNeedsSignIn:
       !signedIn &&
-      activeProvider(resolveAiSettings(aiSettingsFile(), defaultAiSettings())) === 'jianjioffice',
+      activeProvider(resolveAiSettings(aiSettingsFile(), defaultAiSettings())) === 'jianjingoffice',
   }
 }
 
@@ -3921,8 +3921,8 @@ function requireReady(settings: VoiceModelSettings, block: VoiceModelBlock): voi
   const reason =
     gap === 'sign-in'
       ? block === 'asr' && account.signedIn
-        ? `JianjiOffice did not accept this sign-in for speech recognition. Sign in again and retry in a minute, or choose another provider under ${SETTINGS_PLACE}.`
-        : `JianjiOffice is chosen and you are signed out. Sign in, or choose another provider under ${SETTINGS_PLACE}.`
+        ? `JianjingOffice did not accept this sign-in for speech recognition. Sign in again and retry in a minute, or choose another provider under ${SETTINGS_PLACE}.`
+        : `JianjingOffice is chosen and you are signed out. Sign in, or choose another provider under ${SETTINGS_PLACE}.`
       : gap === 'main-model'
         ? 'the main model is chosen, and none is set up under Settings \u203a AI Model.'
         : `fill in the Base URL and the model under ${SETTINGS_PLACE}.`
@@ -3944,12 +3944,12 @@ async function fastRound(
     return message
   }
   const { message, usage } = await completeOpenAi(
-    provider === 'jianjioffice'
+    provider === 'jianjingoffice'
       ? {
-          baseUrl: JIANJIOFFICE_LLM_BASE_URLS.openai,
+          baseUrl: JIANJINGOFFICE_LLM_BASE_URLS.openai,
           apiKey: gskApiKey(),
-          model: JIANJIOFFICE_FAST_MODEL,
-          headers: JIANJIOFFICE_HEADERS,
+          model: JIANJINGOFFICE_FAST_MODEL,
+          headers: JIANJINGOFFICE_HEADERS,
           // this tier has no no-thinking alias; left alone it reasons on some rounds
           extra: { reasoning_effort: 'none' },
         }
@@ -3957,7 +3957,7 @@ async function fastRound(
     request,
     signal,
     TRACE
-      ? (body) => void writeFile(join(tmpdir(), 'jianjioffice-voice-request.json'), body)
+      ? (body) => void writeFile(join(tmpdir(), 'jianjingoffice-voice-request.json'), body)
       : undefined,
   )
   trace('model', began, `in ${usage.prompt_tokens} out ${usage.completion_tokens}`)
@@ -4044,7 +4044,7 @@ async function runCommand(text: string, asrMs: number, files: VoiceFile[]): Prom
           if (tool.mutates && changesIn([tool.name]).length) mayHaveChanged = true
           const result = await tool.run(args)
           if (readsTheScreen(tool.name, args)) yielding.read(stamp)
-          // after either, the picture of JianjiOffice says nothing about where the command is
+          // after either, the picture of JianjingOffice says nothing about where the command is
           outsideActed = OUTSIDE_ACTS.has(tool.name) || tool.name === 'point_out'
           if (tool.mutates) {
             const clipboard = CLIPBOARD_TOOLS.has(tool.name)
@@ -4131,7 +4131,7 @@ async function runCommand(text: string, asrMs: number, files: VoiceFile[]): Prom
                     : '') +
                   'the menu commands and the screen are there too.'
                 : ownPage
-                  ? "No document is in front: the window shows one of JianjiOffice's own pages (its home page, its settings), and the screenshot shows which. Whatever is on it (a recent file, a template, a setting, a button) is worked with click_screen, type_text and press_key."
+                  ? "No document is in front: the window shows one of JianjingOffice's own pages (its home page, its settings), and the screenshot shows which. Whatever is on it (a recent file, a template, a setting, a button) is worked with click_screen, type_text and press_key."
                   : 'No document is open.',
               sheet: '',
             },
@@ -4223,7 +4223,7 @@ async function runCommand(text: string, asrMs: number, files: VoiceFile[]): Prom
             return whole
           }
           sawDisplay = false
-          // another application answers with its window as text: a picture of JianjiOffice says nothing about it
+          // another application answers with its window as text: a picture of JianjingOffice says nothing about it
           if (outsideActed) {
             outsideActed = false
             return null
@@ -4430,7 +4430,8 @@ function dropWarm(): void {
 /** `ready` is a connection already open and unused, kept instead of dialing again. */
 function warmUp(ready: CloudAsrStream | null = null): void {
   const online =
-    chosenVoiceModels(voiceModels(), Boolean(gskApiKey())).asr === 'jianjioffice' && cloudAsrAvailable()
+    chosenVoiceModels(voiceModels(), Boolean(gskApiKey())).asr === 'jianjingoffice' &&
+    cloudAsrAvailable()
   if (!online) return void ready?.cancel()
   dropWarm()
   const stream = ready?.usable() ? ready : openLive()
@@ -4462,7 +4463,8 @@ function onUtteranceStart(pcm: ArrayBuffer): void {
   utteranceBegan = Date.now()
   dropUtterance()
   const online =
-    chosenVoiceModels(voiceModels(), Boolean(gskApiKey())).asr === 'jianjioffice' && cloudAsrAvailable()
+    chosenVoiceModels(voiceModels(), Boolean(gskApiKey())).asr === 'jianjingoffice' &&
+    cloudAsrAvailable()
   live = online ? takeLive() : null
   live?.push(pcm)
 }
@@ -4504,7 +4506,7 @@ function onUtteranceCancel(): void {
   emit({ type: 'partial', text: '' })
 }
 
-/** JianjiOffice recognizes while it is said; a custom endpoint gets the whole utterance once it has ended. */
+/** JianjingOffice recognizes while it is said; a custom endpoint gets the whole utterance once it has ended. */
 async function recognizeWith(
   settings: VoiceModelSettings,
   pcm: ArrayBuffer,
@@ -4585,7 +4587,7 @@ async function status(): Promise<VoiceStatus> {
 }
 
 function isEnabled(): boolean {
-  return process.env.JIANJIOFFICE_VOICE_CONTROL === '1' || Boolean(deps?.enabled())
+  return process.env.JIANJINGOFFICE_VOICE_CONTROL === '1' || Boolean(deps?.enabled())
 }
 
 function requireEnabled(): boolean {
@@ -4611,7 +4613,7 @@ function setLink(format: SpeechFormat, timed: boolean): void {
 }
 const SPEECH_TIMEOUT_MS = 60_000
 
-/** JianjiOffice sends the audio while it is made; a custom endpoint sends one file once it is whole. */
+/** JianjingOffice sends the audio while it is made; a custom endpoint sends one file once it is whole. */
 async function speakWith(
   settings: VoiceModelSettings,
   text: string,
@@ -4646,14 +4648,14 @@ async function speakWith(
   try {
     await streamSpeechOpenAi(
       {
-        baseUrl: JIANJIOFFICE_LLM_BASE_URLS.openai,
+        baseUrl: JIANJINGOFFICE_LLM_BASE_URLS.openai,
         apiKey: gskApiKey(),
         // the fast voices are English speakers and read CJK text with an accent (heard 2026-12-17);
         // kana marks Japanese, which the Mandarin voice was not tried on
         ...(/[\u4e00-\u9fff]/.test(text) && !/[\u3040-\u30ff]/.test(text)
           ? { model: 'bytedance/seed-tts-2.0' }
           : { model: 'elevenlabs/eleven_flash_v2_5', voice: ELEVENLABS_VOICE }),
-        headers: JIANJIOFFICE_HEADERS,
+        headers: JIANJINGOFFICE_HEADERS,
       },
       text,
       AbortSignal.any([silent.signal, slow.signal, AbortSignal.timeout(SPEECH_TIMEOUT_MS)]),
@@ -4748,7 +4750,7 @@ async function testVoiceModels(settings: VoiceModelSettings): Promise<VoiceModel
   }
   const [asr, tts, fast] = await Promise.all([
     timed('asr', async () => {
-      if (chosenVoiceModels(settings, Boolean(gskApiKey())).asr === 'jianjioffice') {
+      if (chosenVoiceModels(settings, Boolean(gskApiKey())).asr === 'jianjingoffice') {
         requireReady(settings, 'asr')
         // the streaming recognizer waits seconds on silence: its ticket is what can be refused
         await checkCloudAsr()
@@ -4983,5 +4985,5 @@ export function installVoiceControl(runtime: VoiceControlDeps): void {
   registerIpc()
   bindSummon()
   // the env switch is for scripted runs, which expect the window without a click
-  if (process.env.JIANJIOFFICE_VOICE_CONTROL === '1') openWindow()
+  if (process.env.JIANJINGOFFICE_VOICE_CONTROL === '1') openWindow()
 }

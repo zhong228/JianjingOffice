@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { BORDER_GLYPHS } from '@jianjioffice/ui/office-glyphs'
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import { BORDER_GLYPHS } from '@jianjingoffice/ui/office-glyphs'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 
 /**
  * Table Design and Table Layout glyphs (see word-icons.tsx for the grid and

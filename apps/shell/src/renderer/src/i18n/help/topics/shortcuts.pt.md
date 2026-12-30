@@ -18,7 +18,6 @@ Cada editor tem as suas próprias combinações de teclas, e apenas algumas func
 - **O interruptor da faixa de opções é `Ctrl+F1`, ou `⌥⌘R` no macOS.** Pressionar `F1` sozinho não faz nada — F1 é o manual, e a tecla da faixa de opções deliberadamente não compartilha essa combinação. `Ctrl+F1` também é aceito no macOS, mas `⌥⌘R` é a tecla que o Office para Mac usa.
 - **A folha de atalhos de teclado é só do Word** (`⌘/`). Lista exatamente a tabela do Word abaixo. Nenhum outro editor tem uma.
 
-
 - **`⌘O`, `⌘S` e `⌘P` estão implementados à parte por trás de cada editor**, e não se comportam exatamente da mesma forma. O `⌘P` do Word dispõe primeiro uma pré-visualização de impressão, de modo que uma folha impressa corresponda exatamente a uma página na tela; o do PDF abre a caixa de diálogo de impressão de PDF; o Sheets e o Slides têm novamente as suas.
 - **O resto é por aplicativo.** Quando a guia do Word está ativa, `⌘B` é o Negrito do Word. Quando está o do Slides, `⌘B` é o Negrito do Slides, e o menu a que pertence não é aquele a que está habituado. Sempre que uma combinação só dispara com algo selecionado, ou em um painel concreto, a coluna Ação indica-o.
 
@@ -26,7 +25,7 @@ Cada editor tem as suas próprias combinações de teclas, e apenas algumas func
 
 - A coluna de macOS usa os símbolos habituais: `⌘` Command, `⌥` Option, `⇧` Shift, `⌃` Control.
 - A coluna de Windows / Linux escreve-os por extenso: `Ctrl`, `Alt`, `Shift`.
-- Onde o JianjiOffice precisa mesmo de teclas diferentes nas duas plataformas, a tabela mostra-o. Os casos comuns são `⌃H` para Localizar e substituir (no macOS, `⌘H` é para Ocultar) e `⌥⌘G` para Ir para.
+- Onde o JianjingOffice precisa mesmo de teclas diferentes nas duas plataformas, a tabela mostra-o. Os casos comuns são `⌃H` para Localizar e substituir (no macOS, `⌘H` é para Ocultar) e `⌥⌘G` para Ir para.
 - Uma combinação que só funciona com uma seleção escreve-se na coluna Ação em vez de ter coluna própria, para que a tabela se mantenha com três colunas.
 
 ## Word
@@ -271,7 +270,7 @@ O F1 abre o **guia do usuário**, não esta lista. A folha de atalhos é `⌘/` 
 
 ## Sheets
 
-O JianjiOffice Sheets é uma grade compatível com o Excel. A maioria dos atalhos abaixo são os do Excel que já conhece.
+O JianjingOffice Sheets é uma grade compatível com o Excel. A maioria dos atalhos abaixo são os do Excel que já conhece.
 
 > **A edição ganha.** Quase todos os atalhos do Sheets são ignorados enquanto edita uma célula ou escreve na **barra de fórmulas**, para que escrever, mover o cursor e a tecla Retrocesso mantenham o seu significado habitual de edição de texto. Se uma tecla parecer não fazer nada, verifique se está no meio de uma edição: pressione primeiro Esc ou Enter e tente de novo. Os comandos que atuam sobre a seleção também não fazem nada enquanto houver uma caixa de diálogo aberta. Onde uma combinação seja a exceção a esta regra, a tabela indica-o.
 
@@ -399,7 +398,7 @@ O atalho de filtro do Excel, Ctrl+Shift+L, não faz nada no Windows nem no Linux
 
 ## Slides
 
-O JianjiOffice Slides é um editor de apresentações ao estilo do PowerPoint. A maioria das teclas faz o mesmo onde quer que esteja, mas algumas mudam de significado conforme o foco — dentro de uma caixa de texto, ou enquanto o **painel de miniaturas**, o **painel de esquema** ou o **organizador de slides** tiver o foco de teclado. Esses casos estão marcados na coluna Ação.
+O JianjingOffice Slides é um editor de apresentações ao estilo do PowerPoint. A maioria das teclas faz o mesmo onde quer que esteja, mas algumas mudam de significado conforme o foco — dentro de uma caixa de texto, ou enquanto o **painel de miniaturas**, o **painel de esquema** ou o **organizador de slides** tiver o foco de teclado. Esses casos estão marcados na coluna Ação.
 
 ### Arquivo e aplicativo
 
@@ -594,7 +593,7 @@ O Escape desfaz uma camada de cada vez — primeiro uma caixa de diálogo aberta
 
 ## Markdown
 
-O JianjiOffice Markdown edita Markdown com uma pré-visualização em tempo real ao lado.
+O JianjingOffice Markdown edita Markdown com uma pré-visualização em tempo real ao lado.
 
 ### Arquivo e vista
 
@@ -635,7 +634,7 @@ Aplicar uma fórmula vazia elimina o bloco. O editor também fecha a qualquer al
 
 ## HTML
 
-O JianjiOffice HTML mostra um editor de código ao lado de uma pré-visualização em tempo real. As teclas que atuam sobre um elemento da página aplicam-se apenas quando a própria pré-visualização tem o foco de teclado.
+O JianjingOffice HTML mostra um editor de código ao lado de uma pré-visualização em tempo real. As teclas que atuam sobre um elemento da página aplicam-se apenas quando a própria pré-visualização tem o foco de teclado.
 
 ### Arquivo e vista de origem
 

@@ -14,8 +14,8 @@ import {
   savePptx,
   setSlideBackground,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
-import { buildRenderSlide } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide } from '@jianjingoffice/pptx-render'
 import { THEME_PRESETS } from '../src/renderer/themes'
 
 const FIT = 1280

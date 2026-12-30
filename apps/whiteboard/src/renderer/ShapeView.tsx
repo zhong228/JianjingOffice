@@ -1,4 +1,4 @@
-import { darkPageColor } from '@jianjioffice/ui/dark-page-color'
+import { darkPageColor } from '@jianjingoffice/ui/dark-page-color'
 import { memo, useId, type CSSProperties } from 'react'
 import { lineEnds, turnOf, type Gradient, type Shape } from '../shared/board'
 import { midpoint } from './connectors'

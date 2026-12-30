@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
-import { trapTab, useEscapeLayer } from '@jianjioffice/ui'
+import { trapTab, useEscapeLayer } from '@jianjingoffice/ui'
 
 const FIELDS =
   'input:not(:disabled, [type="file"]), textarea:not(:disabled), select:not(:disabled), .gs-dd-btn:not(:disabled)'
@@ -24,7 +24,7 @@ function pressDefault(root: HTMLElement, event: KeyboardEvent): void {
 
 /** the open dialogs, the one opened last on top */
 const openDialogs: HTMLElement[] = []
-/** z-index of .modal-backdrop in @jianjioffice/ui/dialog-base.css */
+/** z-index of .modal-backdrop in @jianjingoffice/ui/dialog-base.css */
 const BACKDROP_Z = 100
 
 /** Whether no other dialog lies over this one */

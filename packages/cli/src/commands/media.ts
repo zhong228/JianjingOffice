@@ -1,6 +1,6 @@
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { analyzeMediaTool, localMediaRoots } from '@jianjioffice/ai-search'
+import { analyzeMediaTool, localMediaRoots } from '@jianjingoffice/ai-search'
 import { flagString } from '../args'
 import { aiSettingsPath, prepareCloud } from '../cloud'
 import { resolveInput } from '../fs'
@@ -41,7 +41,7 @@ export const mediaCommand: CommandDef = {
     if (r.text === undefined)
       throw new CliError(EXIT.app, r.error ?? 'media analysis failed', undefined, {
         suggestion:
-          'retry once later; if it persists, check the JianjiOffice login in the JianjiOffice app or configure a BYOK analysis provider under Settings (AI Media)',
+          'retry once later; if it persists, check the JianjingOffice login in the JianjingOffice app or configure a BYOK analysis provider under Settings (AI Media)',
       })
     const failure = providerFailure(r.text)
     if (failure) throw new CliError(EXIT.conversion, `media analysis failed: ${failure}`)
@@ -53,7 +53,7 @@ export const mediaCommand: CommandDef = {
   },
 }
 
-/** JianjiOffice reports a fetch/analysis failure as { status: "error", error|message } per file. */
+/** JianjingOffice reports a fetch/analysis failure as { status: "error", error|message } per file. */
 export function providerFailure(text: string): string | null {
   if (!text.trimStart().startsWith('{')) return null
   try {
@@ -68,7 +68,7 @@ export function providerFailure(text: string): string | null {
   }
 }
 
-/** JianjiOffice answers with a JSON map of upload → { analysis }; BYOK providers with prose. */
+/** JianjingOffice answers with a JSON map of upload → { analysis }; BYOK providers with prose. */
 export function analysisText(text: string): string {
   if (!text.trimStart().startsWith('{')) return text
   try {

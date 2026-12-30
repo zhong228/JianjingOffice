@@ -4,13 +4,13 @@ import {
   SECTION_PAGES_MARK,
   TOTAL_PAGES_MARK,
   type HeaderFooter,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { makeGapHfEl } from '../src/renderer/editor/hf-dom'
 import { hfDocJson, hfValueFromDoc } from '../src/renderer/editor/hf-editor'
 import { applyHfText, hfEditText } from '../src/renderer/editor/hf-text'
 import { sectionPageCounts, type PageSlice } from '../src/renderer/pagination'
 
-/** SECTIONPAGES (jianjioffice#2331): the strip shows the page count of its own section */
+/** SECTIONPAGES (jianjingoffice#2331): the strip shows the page count of its own section */
 
 const FOOTER: HeaderFooter = {
   text: `- ${PAGE_MARK} / ${SECTION_PAGES_MARK} -`,

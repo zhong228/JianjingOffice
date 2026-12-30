@@ -16,9 +16,9 @@ export const ko = {
   aiQcPageFailed: '{n}페이지: 검사 실패({error})',
   aiQcPageSkipped: '{n}페이지: 자동 레이아웃 검사 건너뜀',
   aiQcStopped: '레이아웃 검사를 중지했습니다',
-  aiGskLoginBtn: 'JianjiOffice 로그인',
-  aiGskLoginOk: 'JianjiOffice에 로그인했습니다',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'JianjingOffice 로그인',
+  aiGskLoginOk: 'JianjingOffice에 로그인했습니다',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'AI 도우미 열기',
   aiFactCheckBtn: 'AI 팩트체크',
   aiFactCheckPrompt:
@@ -119,8 +119,7 @@ export const ko = {
   aiErrOverloaded: 'AI 서비스가 혼잡합니다. 잠시 후 다시 시도해 주세요',
   aiErrNetwork:
     '네트워크에 문제가 있어 AI 서비스에 연결할 수 없습니다. 연결을 확인한 후 다시 시도해 주세요',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: '요청 전송 실패: {msg}',
   aiErrGenerateFailed: '생성 실패',
   aiErrRegenFailed: '페이지 다시 생성 실패',

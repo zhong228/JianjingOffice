@@ -1,4 +1,4 @@
-import { convertLegacyDocToDocx, convertRtfToDocx, LegacyDocError } from '@jianjioffice/doc2docx'
+import { convertLegacyDocToDocx, convertRtfToDocx, LegacyDocError } from '@jianjingoffice/doc2docx'
 import { CliError, EXIT } from '../result'
 
 /**

@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import {
   spillsDynamicArray,
   withFutureFunctionMarkers,
-} from '@jianjioffice/xlsx-gateway/gateway/future-functions'
-import { dynamicArrayCellMetaIndex } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+} from '@jianjingoffice/xlsx-gateway/gateway/future-functions'
+import { dynamicArrayCellMetaIndex } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 
 describe('withFutureFunctionMarkers', () => {
   it('prefixes future functions for storage', () => {

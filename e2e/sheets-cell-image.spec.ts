@@ -8,7 +8,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } fr
 import { cellCentre } from './sheets-grid'
 
 // the selection and the cell positions are read through Univer's Facade
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-basic.xlsx')
 
@@ -27,7 +27,7 @@ async function clickCell(page: Page, row: number, column: number): Promise<void>
 /// [startRow, startColumn, endRow, endColumn] of the active selection.
 function activeRange(page: Page): Promise<number[] | null> {
   return page.evaluate(() => {
-    const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+    const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
       univerAPI: {
         getActiveWorkbook(): {
           getActiveRange(): {
@@ -70,7 +70,7 @@ async function insertIconPicture(sheets: Page): Promise<void> {
 
 test.describe('sheets: picture in cell', () => {
   test('embeds floating pictures, previews them, and round-trips Excel rich values', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-cell-image-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-cell-image-e2e-'))
     const workbook = join(scratch, 'cell-image.xlsx')
     await copyFile(FIXTURE, workbook)
 
@@ -212,8 +212,8 @@ test.describe('sheets: picture in cell', () => {
     }
   })
 
-  test('clearing or overwriting a cell removes its picture (jianjioffice#3216)', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-cell-image-clear-e2e-'))
+  test('clearing or overwriting a cell removes its picture (jianjingoffice#3216)', async () => {
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-cell-image-clear-e2e-'))
     const workbook = join(scratch, 'cell-image-clear.xlsx')
     await copyFile(FIXTURE, workbook)
 
@@ -324,8 +324,8 @@ test.describe('sheets: picture in cell', () => {
     }
   })
 
-  test('a picture in a cell converts to a floating picture (jianjioffice#3270)', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-cell-image-float-e2e-'))
+  test('a picture in a cell converts to a floating picture (jianjingoffice#3270)', async () => {
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-cell-image-float-e2e-'))
     const workbook = join(scratch, 'cell-image-float.xlsx')
     await copyFile(FIXTURE, workbook)
 

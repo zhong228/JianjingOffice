@@ -19,7 +19,7 @@
  * parts back once per transaction (the flush also re-materializes every deck
  * slide, because slides resolve inherited styles against the chrome).
  */
-import { NAMED_ACTIONS, LINKABLE_SCHEME_SLOTS } from '@jianjioffice/pptx-engine'
+import { NAMED_ACTIONS, LINKABLE_SCHEME_SLOTS } from '@jianjingoffice/pptx-engine'
 import {
   cNvPrIdsInXml,
   elementDurableId,
@@ -35,9 +35,14 @@ import {
   setDiagramNodeFormat,
   slideDurableId,
   type DiagramFormatPatch,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 export { elementDurableId, matchesElementRef, slideDurableId }
-import type { OpenedPptx, PassthroughElement, Slide, SlideElement } from '@jianjioffice/pptx-engine'
+import type {
+  OpenedPptx,
+  PassthroughElement,
+  Slide,
+  SlideElement,
+} from '@jianjingoffice/pptx-engine'
 
 export class GuidedError extends Error {}
 

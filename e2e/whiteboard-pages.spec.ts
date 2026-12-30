@@ -16,7 +16,7 @@ const box = (id: string, type: string, text: string) => ({
 })
 
 async function closeAi(board: Page) {
-  const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+  const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
   if (await ai.count()) await ai.click()
 }
 
@@ -31,12 +31,12 @@ async function drawRectangle(board: Page) {
 
 test('a board shows one page at a time, and its pages are added, renamed, deleted and saved', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-pages-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-pages-'))
   const source = join(dir, 'pages.board')
   await writeFile(
     source,
     JSON.stringify({
-      format: 'jianjioffice-whiteboard',
+      format: 'jianjingoffice-whiteboard',
       version: 2,
       title: 'pages',
       pages: [
@@ -145,12 +145,12 @@ test('a board shows one page at a time, and its pages are added, renamed, delete
 
 test('a board saved before boards had pages opens as one page and saves with pages', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-pages-v1-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-pages-v1-'))
   const source = join(dir, 'old.whiteboard')
   await writeFile(
     source,
     JSON.stringify({
-      format: 'jianjioffice-whiteboard',
+      format: 'jianjingoffice-whiteboard',
       version: 1,
       title: 'old',
       shapes: [box('a', 'rectangle', 'First'), { ...box('b', 'ellipse', 'Second'), y: 300 }],
@@ -197,12 +197,12 @@ test('a board saved before boards had pages opens as one page and saves with pag
 
 test('undo and redo show the page the change was made on', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-pages-undo-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-pages-undo-'))
   const source = join(dir, 'undo.board')
   await writeFile(
     source,
     JSON.stringify({
-      format: 'jianjioffice-whiteboard',
+      format: 'jianjingoffice-whiteboard',
       version: 2,
       title: 'undo',
       pages: [
@@ -264,12 +264,12 @@ test('undo and redo show the page the change was made on', async () => {
 
 test('a page tab dropped on another takes its place', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-pages-move-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-pages-move-'))
   const source = join(dir, 'move.board')
   await writeFile(
     source,
     JSON.stringify({
-      format: 'jianjioffice-whiteboard',
+      format: 'jianjingoffice-whiteboard',
       version: 2,
       title: 'move',
       pages: ['A', 'B', 'C', 'D'].map((name) => ({ id: name, name, shapes: [] })),
@@ -297,12 +297,12 @@ test('a page tab dropped on another takes its place', async () => {
 
 test('an object links to another page, and its mark turns the board to it', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-pages-link-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-pages-link-'))
   const source = join(dir, 'link.board')
   await writeFile(
     source,
     JSON.stringify({
-      format: 'jianjioffice-whiteboard',
+      format: 'jianjingoffice-whiteboard',
       version: 2,
       title: 'link',
       pages: [

@@ -16,7 +16,7 @@ async function pageMargins(archive: string): Promise<string> {
 test.describe('sheets: Custom Margins', () => {
   test('typed margins and header/footer distances are saved and shown again', async () => {
     test.setTimeout(120_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-custom-margins-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-custom-margins-'))
     const workbook = join(scratch, 'margins.xlsx')
     await copyFile(FIXTURE, workbook)
     const launched = await launchShell({

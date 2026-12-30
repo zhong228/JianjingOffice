@@ -7,7 +7,7 @@ import type { TabsApi } from '../apps/shell/src/shared/tabs-api'
 import type { HtmlApi } from '../apps/html/src/shared/ipc'
 
 test('tab context menu saves current edits from a background tab, and the tab shows the whole file name', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-tab-context-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-tab-context-'))
   const source = join(dir, 'notes.md')
   const target = join(dir, 'notes-copy.md')
   await writeFile(source, '# Context menu\n\nOriginal paragraph.\n')
@@ -96,7 +96,7 @@ test('tab context menu saves current edits from a background tab, and the tab sh
 })
 
 test('Present tab has no enabled Save, Save As or Print commands', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-tab-present-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-tab-present-'))
   const source = join(dir, 'preview.html')
   await writeFile(source, '<!doctype html><html><body><h1>Present preview</h1></body></html>')
   const launched = await launchShell({
@@ -174,7 +174,7 @@ const restOn = async (page: Page, tab: Locator): Promise<void> => {
 }
 
 test('hover card has the whole name of a tab, and the folder only for same-named files', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-tab-card-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-tab-card-'))
   const longName = 'Quarterly product plan and roadmap review minutes, final draft.md'
   const long = join(dir, longName)
   const first = join(dir, 'notes.md')

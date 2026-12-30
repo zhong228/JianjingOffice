@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { ColorPickerThemeContext, fieldLabel } from '@jianjioffice/ui'
+import { ColorPickerThemeContext, fieldLabel } from '@jianjingoffice/ui'
 import { t, type StringKey } from '../src/renderer/i18n/locale'
 import { ColumnsDialog, FontDialog, ParagraphDialog } from '../src/renderer/components/TextDialogs'
 import {

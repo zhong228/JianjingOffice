@@ -1,14 +1,13 @@
 # La schermata Home: dove si trovano i tuoi file
 
-Home è la pagina iniziale di JianjiOffice: una barra di navigazione a sinistra, elenchi di file e schede di creazione rapida a destra.
-
+Home è la pagina iniziale di JianjingOffice: una barra di navigazione a sinistra, elenchi di file e schede di creazione rapida a destra.
 
 ## Navigazione laterale
 
 - **Recenti**: i file che hai aperto di recente. Ogni riga è datata — oggi, ieri o la data.
 - **Preferiti**: i file che hai messo tra i preferiti. Passa il puntatore su una riga di file e fai clic sulla stella per aggiungerlo o rimuoverlo. **Sposta nel gruppo** nel menu ⋯ ordina i preferiti in gruppi con nome; la vista Preferiti filtra per gruppo.
 - **Ask AI**: il pannello della base di conoscenza — poni domande e ottieni risposte citate dai tuoi file preferiti (vedi sotto).
-- **JianjiOffice Projects**: dopo aver effettuato l'accesso al tuo account JianjiOffice, mostra i progetti che hai creato sul web con JianjiOffice AI; fai clic su uno per continuare a modificarlo nel browser. Sono disponibili ricerca, ordinamento per data, aggiornamento e caricamento di altri elementi.
+- **JianjingOffice Projects**: dopo aver effettuato l'accesso al tuo account JianjingOffice, mostra i progetti che hai creato sul web con JianjingOffice AI; fai clic su uno per continuare a modificarlo nel browser. Sono disponibili ricerca, ordinamento per data, aggiornamento e caricamento di altri elementi.
 - **Cartelle**: le directory che aggiungi alla barra laterale con **Aggiungi cartella…**, oppure che ci trascini dal gestore di file. Ognuna diventa una radice che puoi aprire, riempire di sottocartelle, rinominare e rimuovere; una radice che va offline viene mostrata come non disponibile e può essere tolta dall'elenco. **Nuova cartella** ne crea un'altra.
 
 Qui non c’è alcuna voce Cestino. I file eliminati finiscono nel cestino di sistema, e recuperarli è compito del sistema operativo.
@@ -35,7 +34,7 @@ Spunta la casella di una riga, o fai ⌘/ctrl-clic, per comporre una selezione; 
 La casella di ricerca in alto filtra contemporaneamente due cose:
 
 - **Nomi dei file**: filtro rapido per nome.
-- **Contenuto dei file**: JianjiOffice indicizza i tuoi file in background (il testo dentro docx/xlsx/pptx/pdf/md/html), così cercando nel corpo del testo trovi file. L'ambito e le opzioni si impostano nelle impostazioni di ricerca.
+- **Contenuto dei file**: JianjingOffice indicizza i tuoi file in background (il testo dentro docx/xlsx/pptx/pdf/md/html), così cercando nel corpo del testo trovi file. L'ambito e le opzioni si impostano nelle impostazioni di ricerca.
 
 ## Schede di avvio rapido
 
@@ -60,12 +59,12 @@ Cosa fa ogni scheda:
 
 - Preferisci prima dei file (qualsiasi tipo che l'app legga); l'intestazione del pannello conta il corpus, e una base vuota ti invita a preferire qualcosa.
 - Le risposte citano i file di provenienza; clicca una citazione per aprire il file nel suo editor.
-- Richiede l'accesso a JianjiOffice. Le conversazioni vengono salvate in locale e sopravvivono al riavvio: la barra **Conversazioni** in alto elenca i tuoi fili di discussione in base alla prima domanda, con **Nuova conversazione** e un pulsante di eliminazione su ogni chip. Ogni risposta può essere salvata singolarmente come Markdown o Word; ogni chip esporta la propria conversazione in JSON e il pulsante di esportazione della barra raggruppa tutte le conversazioni in un archivio ZIP.
+- Richiede l'accesso a JianjingOffice. Le conversazioni vengono salvate in locale e sopravvivono al riavvio: la barra **Conversazioni** in alto elenca i tuoi fili di discussione in base alla prima domanda, con **Nuova conversazione** e un pulsante di eliminazione su ogni chip. Ogni risposta può essere salvata singolarmente come Markdown o Word; ogni chip esporta la propria conversazione in JSON e il pulsante di esportazione della barra raggruppa tutte le conversazioni in un archivio ZIP.
 - La ricerca gira sull'indice locale dei file, come quella della Home; i file spariti escono dal corpus in silenzio.
 - I gruppi ordinano solo l'elenco Preferiti — la base di conoscenza abbraccia sempre tutti i file preferiti.
 
-## Progetti cloud (JianjiOffice Projects)
+## Progetti cloud (JianjingOffice Projects)
 
-- Il primo utilizzo richiede l'accesso al tuo account JianjiOffice (flusso con codice dispositivo: JianjiOffice mostra un codice e tu completi l'accesso nel browser).
+- Il primo utilizzo richiede l'accesso al tuo account JianjingOffice (flusso con codice dispositivo: JianjingOffice mostra un codice e tu completi l'accesso nel browser).
 - L'elenco dei progetti si sincronizza con il web; Apri nel browser porta a quella pagina per continuare.
 - Non effettuare l'accesso non compromette nessuna delle funzioni locali.

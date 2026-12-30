@@ -7,8 +7,8 @@ import {
   assertOnlyTouchedEntriesChanged,
   toA1Address,
   type CellEdit,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import { blankXlsxBuffer } from '@jianjioffice/xlsx-gateway/gateway/csv-import-xlsx'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import { blankXlsxBuffer } from '@jianjingoffice/xlsx-gateway/gateway/csv-import-xlsx'
 import { createEditJournal, recordSetRangeValues, toSaveEdits } from '../src/renderer/edit-journal'
 import { buildEditFixture } from './fixture-builder'
 

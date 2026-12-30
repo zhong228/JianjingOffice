@@ -4,7 +4,7 @@ import type {
   RenderNode,
   RenderTextLayout,
   SmartArtTextItem,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import {
   DGM_COLOR_CHOICES,
   type DgmColorChoice,

@@ -1,12 +1,12 @@
-import type { AiPanelPrefs } from '@jianjioffice/ui'
-import { MEASUREMENT_UNIT_CHANNELS } from '@jianjioffice/ui/measurement'
+import type { AiPanelPrefs } from '@jianjingoffice/ui'
+import { MEASUREMENT_UNIT_CHANNELS } from '@jianjingoffice/ui/measurement'
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
 import type { IpcRendererEvent } from 'electron'
 import { toCommandMenuState, type CommandMenuState } from '../shared/commands'
 import { CREATE_DOCUMENT_CHANNEL } from '../shared/create-document'
 import type { PictureAlternates } from '../shared/picture-alternates'
-import type { ProjectApi } from '@jianjioffice/project-store'
-import { installDropOpenBridge } from '@jianjioffice/electron-utils/drop-open'
+import type { ProjectApi } from '@jianjingoffice/project-store'
+import { installDropOpenBridge } from '@jianjingoffice/electron-utils/drop-open'
 import type {
   DeckChange,
   AddChartOp,

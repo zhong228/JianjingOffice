@@ -607,7 +607,7 @@ m68 -47 c-9 -29 -13 -31 -26 -18 -9 9 -7 13 6 18 15 6 15 8 -4 21 -29 21 -25
         fill="none" stroke="#E7EAF2" stroke-width="3"/>
 </g>
   <text x="166" y="88" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"
-        font-size="60" font-weight="800" fill="#0F172A">简极Office</text>
+        font-size="60" font-weight="800" fill="#0F172A">简境Office</text>
   <text x="168" y="126" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif"
-        font-size="19" font-weight="600" fill="#64748B" letter-spacing="3">极简 · 高效 · 本地优先</text>
+        font-size="19" font-weight="600" fill="#64748B" letter-spacing="3">简约 · 专注 · 本地优先</text>
 </svg>

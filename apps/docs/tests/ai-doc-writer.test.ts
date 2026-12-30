@@ -6,8 +6,8 @@ import {
   type AgentMessage,
   type AgentToolCall,
   type AgentTransport,
-} from '@jianjioffice/agent-core'
-import { defaultAiSettings } from '@jianjioffice/ai-provider'
+} from '@jianjingoffice/agent-core'
+import { defaultAiSettings } from '@jianjingoffice/ai-provider'
 import { Editor } from '@tiptap/core'
 import { undoDepth } from '@tiptap/pm/history'
 import {
@@ -15,7 +15,7 @@ import {
   BLANK_ORDERED_NUM_ID,
   buildBlankDocx,
   parseDocx,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { blocksToPmDoc } from '../src/renderer/editor/convert'
 import {
   buildDocWriterRequest,

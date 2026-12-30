@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { jianjiofficeUserDataDir, guiOpenDocuments } from '../src/gui'
+import { jianjingofficeUserDataDir, guiOpenDocuments } from '../src/gui'
 import { run, tempDir } from './helpers'
 
 function writeRegistry(dir: string, pid: number, paths: string[]): void {
@@ -14,7 +14,7 @@ function writeRegistry(dir: string, pid: number, paths: string[]): void {
 
 function registry(dir: string, pid: number, paths: string[]): Record<string, string> {
   writeRegistry(dir, pid, paths)
-  return { ...process.env, JIANJIOFFICE_AUDIT_LOG: 'off', JIANJIOFFICE_USER_DATA: dir }
+  return { ...process.env, JIANJINGOFFICE_AUDIT_LOG: 'off', JIANJINGOFFICE_USER_DATA: dir }
 }
 
 async function workbook(dir: string): Promise<string> {
@@ -22,7 +22,7 @@ async function workbook(dir: string): Promise<string> {
   writeFileSync(table, JSON.stringify([['a'], [1]]))
   const xlsx = join(dir, 't.xlsx')
   const r = await run(['create', '--type', 'xlsx', '--from', table, '--out', xlsx], {
-    env: { ...process.env, JIANJIOFFICE_AUDIT_LOG: 'off' },
+    env: { ...process.env, JIANJINGOFFICE_AUDIT_LOG: 'off' },
   })
   expect(r.code).toBe(0)
   return xlsx
@@ -30,19 +30,19 @@ async function workbook(dir: string): Promise<string> {
 
 describe('GUI-open documents', () => {
   it('locates the shell userData directory and honours the override', () => {
-    expect(jianjiofficeUserDataDir({ JIANJIOFFICE_USER_DATA: '/u' })).toBe('/u')
-    expect(jianjiofficeUserDataDir({}).endsWith('JianjiOffice')).toBe(true)
+    expect(jianjingofficeUserDataDir({ JIANJINGOFFICE_USER_DATA: '/u' })).toBe('/u')
+    expect(jianjingofficeUserDataDir({}).endsWith('JianjingOffice')).toBe(true)
   })
 
   it('ignores a missing, malformed or crash-leftover registry', () => {
     const dir = tempDir()
-    expect(guiOpenDocuments({ JIANJIOFFICE_USER_DATA: dir })).toEqual([])
+    expect(guiOpenDocuments({ JIANJINGOFFICE_USER_DATA: dir })).toEqual([])
     writeFileSync(join(dir, 'open-documents.json'), '{not json')
-    expect(guiOpenDocuments({ JIANJIOFFICE_USER_DATA: dir })).toEqual([])
+    expect(guiOpenDocuments({ JIANJINGOFFICE_USER_DATA: dir })).toEqual([])
     registry(dir, 2 ** 22 + 12345, ['/x.docx'])
-    expect(guiOpenDocuments({ JIANJIOFFICE_USER_DATA: dir })).toEqual([])
+    expect(guiOpenDocuments({ JIANJINGOFFICE_USER_DATA: dir })).toEqual([])
     registry(dir, process.pid, ['/x.docx'])
-    expect(guiOpenDocuments({ JIANJIOFFICE_USER_DATA: dir })).toEqual([
+    expect(guiOpenDocuments({ JIANJINGOFFICE_USER_DATA: dir })).toEqual([
       { pid: process.pid, paths: ['/x.docx'] },
     ])
   })
@@ -56,12 +56,12 @@ describe('GUI-open documents', () => {
     const env: NodeJS.ProcessEnv = {
       ...process.env,
       APPDATA: appRoot,
-      JIANJIOFFICE_AUDIT_LOG: 'off',
+      JIANJINGOFFICE_AUDIT_LOG: 'off',
       HOME: appRoot,
       XDG_CONFIG_HOME: appRoot,
     }
-    delete env.JIANJIOFFICE_USER_DATA
-    const packagedDir = jianjiofficeUserDataDir(env)
+    delete env.JIANJINGOFFICE_USER_DATA
+    const packagedDir = jianjingofficeUserDataDir(env)
     // The in-process CLI must resolve userData from this env, never the real home directory.
     expect(packagedDir.startsWith(appRoot)).toBe(true)
     writeRegistry(packagedDir, process.pid, [join(dir, 'packaged.xlsx')])

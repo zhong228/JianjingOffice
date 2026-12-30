@@ -1,20 +1,20 @@
 /** Home tab of the slides ribbon. Extracted from Ribbon.tsx. */
 import { Fragment, useState } from 'react'
-import { platformShortcuts } from '@jianjioffice/i18n'
+import { platformShortcuts } from '@jianjingoffice/i18n'
 import {
   ColorPicker,
   isSymbolFontFamily,
   partitionFontFamilies,
   useScrollWindow,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { saveEditSelection } from '../TextEditOverlay'
 import { armColorInput } from '../color-input'
 import { displayFontFamily } from '../konva-adapter'
 import { useSystemFontFamilies } from '../system-fonts'
 import { useFontCatalog } from '../font-manager'
-import { parseLengthEmu } from '@jianjioffice/ui/measurement'
+import { parseLengthEmu } from '@jianjingoffice/ui/measurement'
 import { unitSuffixes, useMeasurementUnit } from '../measurement-unit'
-import { JianjiOfficeMark, IconAiBeautify, IconAiFactCheck, IconAiImage } from './icons'
+import { JianjingOfficeMark, IconAiBeautify, IconAiFactCheck, IconAiImage } from './icons'
 import { Fl, Og, Sg, GLYPH_ROW, FL_SMALL } from './ribbon-glyphs'
 import { SmartArtPreview } from './gallery-previews'
 import { CONVERT_SMARTART } from '../insert-presets'
@@ -69,7 +69,7 @@ const fontPreviewFamily = (f: string): string | undefined =>
   isSymbolFontFamily(f) ? undefined : displayFontFamily(f)
 
 /**
- * JianjiOffice on a card of its own beside the band, on every tab: one split button
+ * JianjingOffice on a card of its own beside the band, on every tab: one split button
  * as in Docs, the glyph half opens and closes the assistant, the ⌄ lists the
  * one-click AI actions
  */
@@ -87,7 +87,7 @@ export function RibbonAiCard({ rb, locked }: { rb: RibbonTabCtx; locked: boolean
   } = rb
   return (
     <div className="ribbon-body ribbon-ai-card" inert={locked}>
-      <Group label="JianjiOffice" groupId="ai">
+      <Group label="JianjingOffice" groupId="ai">
         <div className="rb-drop-wrap">
           <button
             className={`rb-big rb-split ai-entry${aiOpen ? ' active' : ''}`}
@@ -96,12 +96,12 @@ export function RibbonAiCard({ rb, locked }: { rb: RibbonTabCtx; locked: boolean
           >
             <span className="rb-big-icon">
               <span className="rb-split-main">
-                <JianjiOfficeMark size={26} />
+                <JianjingOfficeMark size={26} />
               </span>
               <span
                 className={`rb-caret-hit${homeDrop === 'aiActions' ? ' active' : ''}`}
                 role="button"
-                aria-label="JianjiOffice"
+                aria-label="JianjingOffice"
                 aria-haspopup="menu"
                 aria-expanded={homeDrop === 'aiActions'}
                 onMouseDown={(e) => {
@@ -117,7 +117,7 @@ export function RibbonAiCard({ rb, locked }: { rb: RibbonTabCtx; locked: boolean
                 <RbCaret />
               </span>
             </span>
-            <span>JianjiOffice</span>
+            <span>JianjingOffice</span>
           </button>
           {homeDrop === 'aiActions' && (
             <div

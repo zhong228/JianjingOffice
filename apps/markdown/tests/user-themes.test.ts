@@ -1,4 +1,4 @@
-// zhong228/Jianjioffice#3170: the themes folder as the menu and the editor read it
+// zhong228/JianjingOffice#3170: the themes folder as the menu and the editor read it
 import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'

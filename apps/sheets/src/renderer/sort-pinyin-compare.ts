@@ -6,7 +6,7 @@ import {
   type Nullable,
 } from '@univerjs/core'
 import { SheetsSortService, SortType } from '@univerjs/preset-sheets-sort'
-import { compareToolbarTextAsc } from '@jianjioffice/xlsx-gateway/domain/text-compare'
+import { compareToolbarTextAsc } from '@jianjingoffice/xlsx-gateway/domain/text-compare'
 
 import type { UniverRuntime } from './univer-state'
 

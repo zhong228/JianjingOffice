@@ -7,7 +7,7 @@ import { createRequire } from 'node:module'
 import { holdEvaluations } from './helpers'
 
 /**
- * An RTL UI must not re-author a deck that gets exported (jianjioffice#1861).
+ * An RTL UI must not re-author a deck that gets exported (jianjingoffice#1861).
  *
  * The six document surfaces pin `direction: ltr`, but Konva hosts in Slides sit
  * outside the pinned ones: the thumbnail stages in `.slide-list`, the slideshow,
@@ -45,7 +45,7 @@ interface Run {
 
 /** One deck, one language: the PNG bytes a selection copy puts on the clipboard. */
 async function run(lang: string): Promise<Run> {
-  const dir = await mkdtemp(join(tmpdir(), `jianjioffice-rtl-png-${lang}-`))
+  const dir = await mkdtemp(join(tmpdir(), `jianjingoffice-rtl-png-${lang}-`))
   try {
     const fixture = join(dir, 'fixture')
     await cp(resolve('e2e/assets/font-manager-rubik'), fixture, { recursive: true })
@@ -65,7 +65,7 @@ async function run(lang: string): Promise<Run> {
         resolve('apps/slides'),
         pptx,
       ],
-      env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: lang },
+      env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: lang },
     })
     holdEvaluations(app)
     try {

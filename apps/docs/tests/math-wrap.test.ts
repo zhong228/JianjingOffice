@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_MATH_PR } from '@jianjioffice/docx-engine'
+import { DEFAULT_MATH_PR } from '@jianjingoffice/docx-engine'
 import {
   breakCandidates,
   mathWrapRulesOf,

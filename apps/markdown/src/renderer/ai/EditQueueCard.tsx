@@ -5,7 +5,7 @@
  */
 import { useState } from 'react'
 import type { ReactElement } from 'react'
-import { useImeEnterGuard } from '@jianjioffice/ui'
+import { useImeEnterGuard } from '@jianjingoffice/ui'
 import type { Editor } from '@tiptap/core'
 import { useI18n } from '../i18n/locale'
 import {

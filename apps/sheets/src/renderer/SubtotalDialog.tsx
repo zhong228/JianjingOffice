@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Dropdown } from '@jianjioffice/ui'
+import { Dropdown } from '@jianjingoffice/ui'
 import type { PivotField } from './PivotDialog'
 import { useI18n } from './i18n/locale'
 import { useErrorSlot, useInputError, type FieldFailure } from './error-slot'

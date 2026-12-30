@@ -1,5 +1,5 @@
 import { WHITEBOARD_NAME } from '../shared/name'
-import { darkPageColor } from '@jianjioffice/ui/dark-page-color'
+import { darkPageColor } from '@jianjingoffice/ui/dark-page-color'
 import {
   useCallback,
   useEffect,
@@ -15,7 +15,7 @@ import {
 import {
   Dropdown,
   IS_MAC_PLATFORM,
-  JianjiOfficeMark,
+  JianjingOfficeMark,
   NumberSpin,
   aiPanelInitiallyOpen,
   rememberAiPanelOpen,
@@ -23,7 +23,7 @@ import {
   useAiSidebarEnabled,
   useAutoSavePref,
   useDismissablePopover,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   textOf,
   turnOf,
@@ -720,8 +720,8 @@ export function App({ initial, api }: { initial: Snapshot; api: WhiteboardApi })
       setAiOpen(true)
       setAiAsked((last) => ({ text, nonce: (last?.nonce ?? 0) + 1 }))
     }
-    window.addEventListener('jianjioffice:ask-assistant', ask)
-    return () => window.removeEventListener('jianjioffice:ask-assistant', ask)
+    window.addEventListener('jianjingoffice:ask-assistant', ask)
+    return () => window.removeEventListener('jianjingoffice:ask-assistant', ask)
   }, [])
   const [query, setQuery] = useState('')
   // which objects the Find list shows; the Comments button opens it on comments
@@ -3003,18 +3003,18 @@ export function App({ initial, api }: { initial: Snapshot; api: WhiteboardApi })
           {aiSidebarEnabled && (
             <>
               <button
-                className="icon-button labeled jianjioffice-toggle"
+                className="icon-button labeled jianjingoffice-toggle"
                 type="button"
-                data-tip="JianjiOffice"
-                aria-label="JianjiOffice"
+                data-tip="JianjingOffice"
+                aria-label="JianjingOffice"
                 aria-pressed={aiOpen}
                 onClick={() => {
                   setPanel(undefined)
                   setAiOpen((value) => !value)
                 }}
               >
-                <JianjiOfficeMark size={18} />
-                <span className="button-text">JianjiOffice</span>
+                <JianjingOfficeMark size={18} />
+                <span className="button-text">JianjingOffice</span>
               </button>
               <span className="divider" />
             </>

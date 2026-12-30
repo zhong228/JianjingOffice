@@ -6,7 +6,7 @@ import type { Page } from '@playwright/test'
 import JSZip from 'jszip'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl, type LaunchedApp } from './helpers'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const CONTENT_TYPES = `<?xml version="1.0" encoding="UTF-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`
@@ -48,7 +48,7 @@ async function makeWorkbook(): Promise<string> {
   zip.file('xl/_rels/workbook.xml.rels', WORKBOOK_RELS)
   zip.file('xl/styles.xml', STYLES)
   zip.file('xl/worksheets/sheet1.xml', WORKSHEET)
-  const path = join(await mkdtemp(join(tmpdir(), 'jianjioffice-new-cell-format-')), 'styled.xlsx')
+  const path = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-new-cell-format-')), 'styled.xlsx')
   await writeFile(path, await zip.generateAsync({ type: 'nodebuffer' }))
   return path
 }
@@ -63,7 +63,7 @@ async function openWorkbook(launched: LaunchedApp): Promise<Page> {
 }
 
 interface DebugWindow {
-  __jianjiofficeDebug: {
+  __jianjingofficeDebug: {
     univerAPI: {
       getActiveWorkbook(): {
         getActiveSheet(): {
@@ -86,7 +86,7 @@ interface DebugWindow {
 
 function shown(page: Page): Promise<Record<Address, Shown>> {
   return page.evaluate((cells) => {
-    const sheet = (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+    const sheet = (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
       .getActiveWorkbook()
       .getActiveSheet()
       .getSheet()
@@ -107,7 +107,7 @@ function shown(page: Page): Promise<Record<Address, Shown>> {
 
 async function typeInto(page: Page, address: Address, text: string): Promise<void> {
   await page.evaluate(([row, column]) => {
-    ;(window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+    ;(window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
       .getActiveWorkbook()
       .getActiveSheet()
       .getRange(row, column)
@@ -166,7 +166,7 @@ test('sheets: a cell typed into a formatted row or column keeps that format afte
     await typeInto(sheets, 'C5', 'both')
     await typeInto(sheets, 'F3', 'plain')
     await sheets.evaluate(([row, column]) => {
-      ;(window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+      ;(window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
         .getActiveWorkbook()
         .getActiveSheet()
         .getRange(row, column)

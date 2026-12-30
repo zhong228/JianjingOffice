@@ -1,8 +1,8 @@
 /** Insert tab of the slides ribbon. Extracted from Ribbon.tsx. */
 import { Fragment } from 'react'
 import type { InsertKind } from '../../shared/ipc'
-import { platformShortcuts } from '@jianjioffice/i18n'
-import { WORDART_PRESETS, wordArtStrokePx } from '@jianjioffice/ui'
+import { platformShortcuts } from '@jianjingoffice/i18n'
+import { WORDART_PRESETS, wordArtStrokePx } from '@jianjingoffice/ui'
 import {
   CHART_CATEGORIES,
   EQUATION_GALLERY,

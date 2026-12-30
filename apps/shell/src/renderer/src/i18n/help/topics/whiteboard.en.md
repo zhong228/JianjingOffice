@@ -18,7 +18,7 @@ Whiteboard is the seventh editor, for brainstorming and diagrams on an infinite 
 
 ## AI on the board
 
-Whiteboard shares the JianjiOffice chat panel with Docs: describe a system, process or team and the assistant draws flowcharts, swimlanes, org charts, mind maps, layered architecture or sequence diagrams as objects you can move and restyle.
+Whiteboard shares the JianjingOffice chat panel with Docs: describe a system, process or team and the assistant draws flowcharts, swimlanes, org charts, mind maps, layered architecture or sequence diagrams as objects you can move and restyle.
 
 - Ask again to recolour, move, connect or annotate what is already there — the panel lists the edits it will make, and nothing changes until you apply them.
 - Presets such as **Group sticky notes by theme** start from the notes already on the board.

@@ -28,12 +28,12 @@ import {
 import { UniverSheetsFormulaPlugin } from '@univerjs/sheets-formula'
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { columnIndex, columnLabel } from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import { escapeXmlText } from '@jianjioffice/xlsx-gateway/gateway/xlsx-defined-names'
+import { columnIndex, columnLabel } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import { escapeXmlText } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-defined-names'
 import {
   applyStructuralOps,
   type StructuralOp,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-structure'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-structure'
 
 import { CF_MUTATIONS, DV_MUTATIONS } from '../src/renderer/app-constants'
 import { lineChange, moveWholeFormula } from '../src/renderer/rule-formula-moves'

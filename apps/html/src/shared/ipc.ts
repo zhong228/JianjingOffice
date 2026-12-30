@@ -1,12 +1,12 @@
-import type { AiPanelPrefs } from '@jianjioffice/ui'
-import type { HeadlessExportTarget } from '@jianjioffice/electron-utils/headless-export'
-import type { Lang } from '@jianjioffice/i18n'
+import type { AiPanelPrefs } from '@jianjingoffice/ui'
+import type { HeadlessExportTarget } from '@jianjingoffice/electron-utils/headless-export'
+import type { Lang } from '@jianjingoffice/i18n'
 import type {
   AiSettings,
   AiStreamChunk,
   AiStreamRequest,
-  JianjiOfficeAccountStatus,
-} from '@jianjioffice/ai-provider'
+  JianjingOfficeAccountStatus,
+} from '@jianjingoffice/ai-provider'
 
 export const HTML_CHANNELS = {
   consumePending: 'html:consume-pending',
@@ -315,12 +315,12 @@ export interface HtmlApi {
   openAiModelSettings(): Promise<void>
   /** shell only: switch to Home and open Settings › Integrations (the skills list) */
   openSkillsSettings(): Promise<void>
-  /** the skills the user installed into JianjiOffice (userData/skills) */
+  /** the skills the user installed into JianjingOffice (userData/skills) */
   skillsList(): Promise<UserSkillEntry[]>
   /** the body of one installed skill, by name — the main process resolves the path */
   skillText(name: string): Promise<string>
-  /** JianjiOffice login state (shell-registered ai:gsk-status) — gates generate_image with the cloud-tools toggle */
-  aiGskStatus(): Promise<JianjiOfficeAccountStatus>
+  /** JianjingOffice login state (shell-registered ai:gsk-status) — gates generate_image with the cloud-tools toggle */
+  aiGskStatus(): Promise<JianjingOfficeAccountStatus>
   aiStream(request: AiStreamRequest): Promise<void>
   aiStreamCancel(requestId: string): Promise<void>
   onAiStream(handler: (chunk: AiStreamChunk) => void): () => void
@@ -330,7 +330,7 @@ export interface HtmlApi {
   imageSearch(query: string, maxResults?: number): Promise<ImageSearchResult>
   /** Download an image URL in the main process (CORS-free, scheme/target validated) */
   fetchImage(url: string): Promise<ImageData | null>
-  /** JianjiOffice cloud image generation (html-owned channel, gsk login required) */
+  /** JianjingOffice cloud image generation (html-owned channel, gsk login required) */
   aiGenerateImage(op: { prompt: string; aspectRatio?: string }): Promise<{
     url?: string
     error?: string

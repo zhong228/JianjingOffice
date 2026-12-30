@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react'
-import type { MeasurementUnit } from '@jianjioffice/ui/measurement'
-import { useMeasurementUnit } from '@jianjioffice/ui/use-measurement-unit'
+import type { MeasurementUnit } from '@jianjingoffice/ui/measurement'
+import { useMeasurementUnit } from '@jianjingoffice/ui/use-measurement-unit'
 
 import { useI18n } from './i18n/locale'
 import { pageGrid, parseCellRef, rulerTicks } from './page-layout-view'

@@ -1,4 +1,4 @@
-import type { DocGrid, NoteInfo, NoteParaFormat, NoteRun } from '@jianjioffice/docx-engine'
+import type { DocGrid, NoteInfo, NoteParaFormat, NoteRun } from '@jianjingoffice/docx-engine'
 import type { NoteSqueeze, PageNoteItem } from '../pagination-types'
 import { noteMarkText, type NoteKind } from '../note-format'
 import { t } from '../i18n/locale'

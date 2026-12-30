@@ -4,7 +4,7 @@
  * around the end of the document and back to where it started, then through the headers,
  * footers and text boxes. The findings of those are part of the same check.
  */
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useEffect, useRef, useState } from 'react'
 import type { Editor } from '@tiptap/core'
 import { useI18n } from '../i18n/locale'

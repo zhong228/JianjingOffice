@@ -1,7 +1,7 @@
 /**
  * A document whose sections differ in orientation prints on one paper, its
  * landscape sheets turned onto it; a document of one orientation prints with
- * the same sheets and the same paper as before (jianjioffice#3250).
+ * the same sheets and the same paper as before (jianjingoffice#3250).
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'

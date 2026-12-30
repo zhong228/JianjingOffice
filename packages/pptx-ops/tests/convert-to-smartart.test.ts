@@ -15,12 +15,12 @@ import {
   type Paragraph,
   type PassthroughElement,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   buildRenderSlide,
   type GroupRenderNode,
   type ShapeRenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import { runTxn } from '../src/ops/executor'
 import '../src/ops/index'
 

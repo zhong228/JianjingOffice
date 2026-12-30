@@ -2,8 +2,8 @@ import {
   decodeCsvBuffer,
   parseCsv,
   sniffDelimiter,
-} from '@jianjioffice/xlsx-gateway/gateway/csv-import'
-import { csvToXlsxBuffer } from '@jianjioffice/xlsx-gateway/gateway/csv-import-xlsx'
+} from '@jianjingoffice/xlsx-gateway/gateway/csv-import'
+import { csvToXlsxBuffer } from '@jianjingoffice/xlsx-gateway/gateway/csv-import-xlsx'
 
 export interface CsvInfo {
   rows: number

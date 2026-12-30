@@ -1,4 +1,4 @@
-import { buildTimingXml, readSlideTimingXml } from '@jianjioffice/pptx-engine'
+import { buildTimingXml, readSlideTimingXml } from '@jianjingoffice/pptx-engine'
 import { describe, expect, it } from 'vitest'
 import {
   buildSteps,

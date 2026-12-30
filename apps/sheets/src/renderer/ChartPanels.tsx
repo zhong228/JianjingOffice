@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { dialogTitle, Dropdown, fieldLabel, NumberSpin, rangeAt } from '@jianjioffice/ui'
+import { dialogTitle, Dropdown, fieldLabel, NumberSpin, rangeAt } from '@jianjingoffice/ui'
 
 import {
   comboSeriesSetDefaults,
   transposeChartSeries,
   type ChartVisualState,
-} from '@jianjioffice/xlsx-gateway/domain/chart-visual'
+} from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
 import {
   editedSeriesRef,
   hasRefError,

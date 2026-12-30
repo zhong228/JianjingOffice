@@ -17,16 +17,16 @@ export function CaretIcon(): ReactElement {
 }
 
 /// Quick-access Save / Undo / Redo: the suite's one copy of Docs' drawings
-/// (@jianjioffice/ui/chrome-icons), under the names this app reads them by.
+/// (@jianjingoffice/ui/chrome-icons), under the names this app reads them by.
 export {
   IconSave as SaveIcon,
   IconUndo as UndoIcon,
   IconRedo as RedoIcon,
-} from '@jianjioffice/ui/chrome-icons'
+} from '@jianjingoffice/ui/chrome-icons'
 
-/** JianjiOffice brand mark (rounded-square sparkle badge), inline so it renders
+/** JianjingOffice brand mark (rounded-square sparkle badge), inline so it renders
  * crisply at device resolution instead of going through <img> rasterization */
-export function JianjiOfficeMark({ size = 18 }: { readonly size?: number }): ReactElement {
+export function JianjingOfficeMark({ size = 18 }: { readonly size?: number }): ReactElement {
   return (
     <svg
       width={size}

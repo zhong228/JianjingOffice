@@ -18,7 +18,6 @@ Chaque éditeur a ses propres combinaisons de touches, et seules quelques-unes f
 - **Le bouton du ruban est `Ctrl+F1`, ou `⌥⌘R` sur macOS.** Appuyer sur `F1` seul ne fait rien — F1 est le manuel, et la touche du ruban ne partage volontairement pas ce code. `Ctrl+F1` est acceptée sur macOS également, mais `⌥⌘R` est la touche qu’utilise Office pour Mac.
 - **La feuille des raccourcis clavier appartient au seul Word** (`⌘/`). Elle reprend exactement la table Word ci-dessous. Aucun autre éditeur n’en possède.
 
-
 - **`⌘O`, `⌘S` et `⌘P` sont implémentés séparément derrière chaque éditeur**, et ils ne se comportent pas tout à fait de la même façon. Le `⌘P` de Word met d’abord en page un aperçu d’impression, afin qu’une feuille imprimée corresponde exactement à une page à l’écran ; celui de PDF ouvre la boîte de dialogue d’impression PDF ; Sheets et Slides ont de nouveau les leurs.
 - **Le reste est propre à chaque application.** Lorsque l’onglet Word est actif, `⌘B` correspond au Gras de Word. Lorsque Slides est actif, `⌘B` correspond au Gras de Slides, et le menu auquel il appartient n’est pas celui auquel vous êtes habitué. Lorsqu’une combinaison ne se déclenche qu’avec une sélection, ou dans un volet particulier, la colonne Action l’indique.
 
@@ -26,7 +25,7 @@ Chaque éditeur a ses propres combinaisons de touches, et seules quelques-unes f
 
 - La colonne macOS utilise les symboles habituels : `⌘` Commande, `⌥` Option, `⇧` Maj, `⌃` Contrôle.
 - La colonne Windows / Linux les écrit en toutes lettres : `Ctrl`, `Alt`, `Shift`.
-- Lorsque JianjiOffice a réellement besoin de touches différentes sur les deux plateformes, la table le montre. Les cas courants sont `⌃H` pour Rechercher et remplacer (sur macOS, `⌘H` est réservé à Masquer) et `⌥⌘G` pour Aller à.
+- Lorsque JianjingOffice a réellement besoin de touches différentes sur les deux plateformes, la table le montre. Les cas courants sont `⌃H` pour Rechercher et remplacer (sur macOS, `⌘H` est réservé à Masquer) et `⌥⌘G` pour Aller à.
 - Une combinaison qui ne fonctionne qu’avec une sélection est écrite dans la colonne Action plutôt que de recevoir une colonne à elle, afin que chaque table reste large de trois colonnes.
 
 ## Word
@@ -271,7 +270,7 @@ F1 ouvre le **guide de l’utilisateur**, pas cette liste. La feuille des raccou
 
 ## Sheets
 
-JianjiOffice Sheets est une grille compatible avec Excel. La plupart des raccourcis ci-dessous sont ceux d’Excel que vous connaissez déjà.
+JianjingOffice Sheets est une grille compatible avec Excel. La plupart des raccourcis ci-dessous sont ceux d’Excel que vous connaissez déjà.
 
 > **L’édition l’emporte.** Presque tous les raccourcis de Sheets sont ignorés pendant que vous modifiez une cellule ou que vous tapez dans la **barre de formule**, afin que la saisie, le déplacement du curseur et la touche Retour arrière conservent leur sens habituel en édition de texte. Si une touche semble ne rien faire, vérifiez si vous êtes en cours d’édition : appuyez d’abord sur Esc ou Enter, puis réessayez. Les commandes qui agissent sur la sélection ne font rien non plus tant qu’une boîte de dialogue est ouverte. Lorsqu’une combinaison fait exception à cette règle, la table le précise.
 
@@ -399,7 +398,7 @@ Le raccourci de filtre d’Excel, Ctrl+Shift+L, ne fait rien sous Windows ni sou
 
 ## Slides
 
-JianjiOffice Slides est un éditeur de présentations de style PowerPoint. La plupart des touches font la même chose où que vous soyez, mais quelques-unes changent de sens selon l’élément qui a le focus — dans une zone de texte, ou quand le **volet des miniatures**, le **volet du plan** ou le **mode trieur de diapositives** a le focus clavier. Ces cas sont signalés dans la colonne Action.
+JianjingOffice Slides est un éditeur de présentations de style PowerPoint. La plupart des touches font la même chose où que vous soyez, mais quelques-unes changent de sens selon l’élément qui a le focus — dans une zone de texte, ou quand le **volet des miniatures**, le **volet du plan** ou le **mode trieur de diapositives** a le focus clavier. Ces cas sont signalés dans la colonne Action.
 
 ### Fichier et application
 
@@ -594,7 +593,7 @@ Actif uniquement lorsqu’une annotation, un tampon, une occultation ou une imag
 
 ## Markdown
 
-JianjiOffice Markdown édite du Markdown avec un aperçu en direct à côté.
+JianjingOffice Markdown édite du Markdown avec un aperçu en direct à côté.
 
 ### Fichier et affichage
 
@@ -635,7 +634,7 @@ Appliquer une formule vide supprime le bloc. L’éditeur se ferme aussi dès qu
 
 ## HTML
 
-JianjiOffice HTML affiche un éditeur de code à côté d’un aperçu en direct. Les touches qui agissent sur un élément de page ne s’appliquent que lorsque l’aperçu lui-même a le focus clavier.
+JianjingOffice HTML affiche un éditeur de code à côté d’un aperçu en direct. Les touches qui agissent sur un élément de page ne s’appliquent que lorsque l’aperçu lui-même a le focus clavier.
 
 ### Fichier et vue source
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PAGE_MARK, TOTAL_PAGES_MARK, type HeaderFooter } from '@jianjioffice/docx-engine'
+import { PAGE_MARK, TOTAL_PAGES_MARK, type HeaderFooter } from '@jianjingoffice/docx-engine'
 import {
   applyHfText,
   hfEditText,

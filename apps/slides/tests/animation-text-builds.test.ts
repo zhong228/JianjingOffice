@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { parProgram, presetProgram } from '@jianjioffice/pptx-engine/anim-behaviors'
+import { parProgram, presetProgram } from '@jianjingoffice/pptx-engine/anim-behaviors'
 import type {
   GlyphRun,
   RenderNode,
   RenderTextLayout,
   ShapeRenderNode,
   TextLine,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import { animBuildOf, animTextStyles } from '../src/main/anim-text'
 import { animPieces, buildSlots, reflowText, restylePieces } from '../src/renderer/anim-text'
 import {

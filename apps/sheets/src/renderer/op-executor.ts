@@ -5,29 +5,29 @@
  * AI proposes; every function receives its App-scope context explicitly.
  */
 import { IUndoRedoService } from '@univerjs/core'
-import type { CellBounds } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
+import type { CellBounds } from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
 import {
   columnIndex,
   columnLabel,
   formatAddress,
   parseAddress,
   parseRange,
-} from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import { offsetFormulaRefs } from '@jianjioffice/xlsx-gateway/domain/formula-shift'
-import { MAX_GRID_COLUMNS, MAX_GRID_ROWS } from '@jianjioffice/xlsx-gateway/shared/grid-bounds'
-import { computeSortedRowOrder } from '@jianjioffice/xlsx-gateway/domain/sort-range'
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import { offsetFormulaRefs } from '@jianjingoffice/xlsx-gateway/domain/formula-shift'
+import { MAX_GRID_COLUMNS, MAX_GRID_ROWS } from '@jianjingoffice/xlsx-gateway/shared/grid-bounds'
+import { computeSortedRowOrder } from '@jianjingoffice/xlsx-gateway/domain/sort-range'
 import {
   copyTargetBounds,
   filteredCopySourceRows,
   matchableCellText,
   replaceOccurrences,
   type WorkbookOperation,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
 import type {
   ApplyOutcome,
   ChangePlan,
   StructuralChange,
-} from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { pushBulkFillUndo } from './bulk-fill-undo'
 import {
   journalCellContentAt,
@@ -62,7 +62,7 @@ import { effectiveSheetProtection, mergeSheetProtectionAllow } from './sheet-pro
 import {
   hashSheetPassword,
   verifySheetPassword,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-protection-hash'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-protection-hash'
 import type {
   ActiveWorkbook,
   LazyWorkbookState,

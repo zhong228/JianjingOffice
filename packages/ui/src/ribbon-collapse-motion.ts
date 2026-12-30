@@ -5,7 +5,7 @@
  * was drawn, as one movement: one duration and one curve that sets off at once
  * and lands softly, no overshoot and no stagger. The ribbon's height leads the
  * document below, the band fades with it, and the tab row slides over in one
- * piece. The JianjiOffice entry stands still: it fades in where it belongs once the
+ * piece. The JianjingOffice entry stands still: it fades in where it belongs once the
  * row has cleared the place.
  *
  * A toggle during the motion starts from what is drawn at that moment.
@@ -14,7 +14,7 @@ const MOTION_ID = 'ribbon-collapse-motion'
 const TIMING = { id: MOTION_ID, duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
 /** how far the band's cards travel while they fade */
 const BAND_SHIFT = 6
-/** how much of the row's way is behind it when the JianjiOffice entry starts to show */
+/** how much of the row's way is behind it when the JianjingOffice entry starts to show */
 const ENTRY_FROM = 0.6
 /** root attribute while the motion runs: clips the band, and keeps it drawn while it closes */
 const MOVING = 'data-ribbon-moving'

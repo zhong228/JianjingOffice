@@ -1,4 +1,4 @@
-import type { RenderNode } from '@jianjioffice/pptx-render'
+import type { RenderNode } from '@jianjingoffice/pptx-render'
 import { describe, expect, it } from 'vitest'
 import {
   dblClickActionFor,

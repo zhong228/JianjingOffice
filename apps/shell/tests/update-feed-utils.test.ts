@@ -101,20 +101,24 @@ describe('update-feed-utils', () => {
     const feed = [
       'version: 0.12.29',
       'files:',
-      '  - url: JianjiOffice-0.12.29-mac.zip',
+      '  - url: JianjingOffice-0.12.29-mac.zip',
       '    sha512: ZIP==',
       '    size: 10',
-      '  - url: JianjiOffice-0.12.29-arm64.dmg',
+      '  - url: JianjingOffice-0.12.29-arm64.dmg',
       '    sha512: OLD==',
       '    size: 1',
-      'path: JianjiOffice-0.12.29-mac.zip',
+      'path: JianjingOffice-0.12.29-mac.zip',
       'sha512: ZIP==',
     ].join('\n')
     const out = refreshFeedEntries(feed, {
-      'JianjiOffice-0.12.29-arm64.dmg': { sha512: 'NEW==', size: 2 },
+      'JianjingOffice-0.12.29-arm64.dmg': { sha512: 'NEW==', size: 2 },
     })
-    expect(out).toContain('  - url: JianjiOffice-0.12.29-arm64.dmg\n    sha512: NEW==\n    size: 2')
-    expect(out).toContain('  - url: JianjiOffice-0.12.29-mac.zip\n    sha512: ZIP==\n    size: 10')
-    expect(out).toContain('path: JianjiOffice-0.12.29-mac.zip\nsha512: ZIP==')
+    expect(out).toContain(
+      '  - url: JianjingOffice-0.12.29-arm64.dmg\n    sha512: NEW==\n    size: 2',
+    )
+    expect(out).toContain(
+      '  - url: JianjingOffice-0.12.29-mac.zip\n    sha512: ZIP==\n    size: 10',
+    )
+    expect(out).toContain('path: JianjingOffice-0.12.29-mac.zip\nsha512: ZIP==')
   })
 })

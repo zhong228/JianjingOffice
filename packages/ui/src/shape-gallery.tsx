@@ -12,7 +12,7 @@ import {
   isPillPreset,
   presetPath,
   presetPolygon,
-} from '@jianjioffice/pptx-render/preset-geometry'
+} from '@jianjingoffice/pptx-render/preset-geometry'
 
 export interface ShapeGalleryShape {
   prst: string

@@ -17,7 +17,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { parseDocx, type ParsedDoc } from '@jianjioffice/docx-engine'
+import { parseDocx, type ParsedDoc } from '@jianjingoffice/docx-engine'
 import {
   computeSectionedSlicesF2,
   sliceWithLineSplit,

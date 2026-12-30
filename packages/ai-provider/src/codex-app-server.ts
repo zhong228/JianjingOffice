@@ -9,7 +9,7 @@ import type {
   AgentMessage,
   AgentToolCall,
   AgentToolDef,
-} from '@jianjioffice/agent-core'
+} from '@jianjingoffice/agent-core'
 import type { AiChatResponse, AiProviderConfig, CodexModelCatalog } from './types'
 import {
   parseToolInput,
@@ -70,9 +70,9 @@ const REQUEST_TIMEOUT_MS = 30_000
 const IDLE_SHUTDOWN_MS = 120_000
 const MAX_NATIVE_SESSIONS = 64
 const MAX_MODEL_PAGES = 10
-const CODEX_TEMP_PREFIX = 'jianjioffice-codex-app-server-'
+const CODEX_TEMP_PREFIX = 'jianjingoffice-codex-app-server-'
 const CODEX_BASE_INSTRUCTIONS =
-  'You are the language-model backend embedded in JianjiOffice. Never inspect or modify local files, run shell commands, browse, call MCP, use apps, or invoke any built-in Codex tool. The caller supplies the complete relevant conversation and a JSON Schema. Return exactly one assistant response matching that schema; JianjiOffice itself executes document tools.'
+  'You are the language-model backend embedded in JianjingOffice. Never inspect or modify local files, run shell commands, browse, call MCP, use apps, or invoke any built-in Codex tool. The caller supplies the complete relevant conversation and a JSON Schema. Return exactly one assistant response matching that schema; JianjingOffice itself executes document tools.'
 
 /** Max buffered stdout line: a child that writes megabytes without a newline would grow the RPC
  *  buffer until the process dies. The SSE reader and this bridge's stderr reader are both capped;
@@ -477,7 +477,7 @@ class CodexAppServerClient {
 
   private async initialize(): Promise<void> {
     await this.requestWire('initialize', {
-      clientInfo: { name: 'jianjioffice', title: 'JianjiOffice', version: '0.2.0' },
+      clientInfo: { name: 'jianjingoffice', title: 'JianjingOffice', version: '0.2.0' },
       capabilities: { experimentalApi: false, requestAttestation: false },
     })
     this.notify('initialized')
@@ -523,7 +523,7 @@ class CodexAppServerClient {
       return
     }
     if (typeof message.method === 'string' && message.id !== undefined) {
-      // JianjiOffice deliberately disables Codex-owned tools. Reply instead of
+      // JianjingOffice deliberately disables Codex-owned tools. Reply instead of
       // leaving an unexpected server request pending forever.
       this.write({
         id: message.id,
@@ -694,13 +694,13 @@ export function buildCodexAppServerPrompt(
     })),
   }
   return [
-    'Treat the payload below as the new JianjiOffice conversation events for this turn and follow its system instruction.',
-    'Do not use Codex tools. JianjiOffice will execute only the tool calls returned in the required response schema.',
-    'Put user-visible prose in text. Put requested JianjiOffice tool calls in toolCalls; inputJson must be a JSON-encoded object matching the listed inputSchema. Use only listed tool names. If no tool is needed, return an empty toolCalls array.',
+    'Treat the payload below as the new JianjingOffice conversation events for this turn and follow its system instruction.',
+    'Do not use Codex tools. JianjingOffice will execute only the tool calls returned in the required response schema.',
+    'Put user-visible prose in text. Put requested JianjingOffice tool calls in toolCalls; inputJson must be a JSON-encoded object matching the listed inputSchema. Use only listed tool names. If no tool is needed, return an empty toolCalls array.',
     `Keep this one-turn response within roughly ${maxTokens} output tokens.`,
-    '<jianjioffice_payload>',
+    '<jianjingoffice_payload>',
     JSON.stringify(payload),
-    '</jianjioffice_payload>',
+    '</jianjingoffice_payload>',
   ].join('\n')
 }
 
@@ -771,7 +771,7 @@ function incrementalMessages(
   for (let index = 0; index < existing.messageFingerprints.length; index++) {
     if (fingerprint(messages[index]!) !== existing.messageFingerprints[index]) return null
   }
-  // The assistant response is already native app-server history. JianjiOffice's
+  // The assistant response is already native app-server history. JianjingOffice's
   // following tool results or user message are the only new events to inject.
   return messages.slice(existing.messageFingerprints.length).filter((m) => m.role !== 'assistant')
 }
@@ -801,7 +801,7 @@ function finalMessageFromTurn(params: unknown): string {
   return ''
 }
 
-const CODEX_PERMISSION_PROFILE = 'jianjioffice'
+const CODEX_PERMISSION_PROFILE = 'jianjingoffice'
 
 /**
  * Codex keeps its own shell tool even when told not to use it, and the plain
@@ -818,7 +818,7 @@ export function codexThreadStartParams(
     ...(config.model.trim() ? { model: config.model.trim() } : {}),
     cwd: tempDir,
     approvalPolicy: 'never',
-    serviceName: 'jianjioffice',
+    serviceName: 'jianjingoffice',
     baseInstructions: CODEX_BASE_INSTRUCTIONS,
     ephemeral: true,
   }

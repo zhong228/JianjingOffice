@@ -1,6 +1,6 @@
 {
-  "name": "@jianjioffice/pptx-engine",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/pptx-engine",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -29,10 +29,10 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@jianjioffice/zip-gate": "*",
+    "@jianjingoffice/zip-gate": "*",
     "fast-xml-parser": "^5.12.1",
     "jszip": "^3.10.1",
-    "@jianjioffice/agent-core": "*"
+    "@jianjingoffice/agent-core": "*"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

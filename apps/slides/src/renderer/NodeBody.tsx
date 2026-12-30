@@ -21,8 +21,8 @@ import type {
   GroupRenderNode,
   ArrowEndRender,
   RenderReflection,
-} from '@jianjioffice/pptx-render'
-import { SHADE_FILL, extrusionShadowCaster } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
+import { SHADE_FILL, extrusionShadowCaster } from '@jianjingoffice/pptx-render'
 import {
   featheredImage,
   featheredShapeCanvas,

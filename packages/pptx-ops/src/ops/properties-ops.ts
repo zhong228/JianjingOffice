@@ -23,7 +23,7 @@ import {
   setAppElementXml,
   type CustomPropertyKind,
   type PropertyValue,
-} from '@jianjioffice/docx-engine/doc-properties'
+} from '@jianjingoffice/docx-engine/doc-properties'
 import {
   addContentTypeOverride,
   appendRelationship,
@@ -34,7 +34,7 @@ import {
   setReadOnlyRecommended,
   unescapeXml,
   type OpenedPptx,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import { GuidedError, register, type OpRecord } from './registry'
 
 const CUSTOM_PATH = 'docProps/custom.xml'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Block, GeneratedBlock, SectionInfo, TableModel } from '@jianjioffice/docx-engine'
+import type { Block, GeneratedBlock, SectionInfo, TableModel } from '@jianjingoffice/docx-engine'
 import {
   blocksToPmDoc,
   capTableRowHeights,
@@ -211,7 +211,7 @@ describe('paragraph format signatures', () => {
     expect(ltr).not.toBe(rtl)
   })
 
-  it('keeps a bare <w:br/> run between formatted runs its own run (jianjioffice#524)', () => {
+  it('keeps a bare <w:br/> run between formatted runs its own run (jianjingoffice#524)', () => {
     const runs = [
       { text: 'First line', bold: true },
       { text: '\n' },

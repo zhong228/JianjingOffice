@@ -4,7 +4,6 @@ Każdy edytor może przywołać panel AI: zaznacz coś, wydaj polecenie i obserw
 
 ## Otwieranie i używanie
 
-
 - Wejścia: **przycisk AI** na wstążce każdego edytora, **Zapytaj AI** w menu kontekstowych albo Zapytaj AI na pasku oznaczeń.
 - Opisz zadanie zwykłymi słowami (przepisz to / zamień tę kolumnę na procenty / ułóż tę stronę od nowa...) i naciśnij Enter.
 - Odpowiedzi są renderowane **strumieniowo**; gdy AI potrzebuje narzędzi (odczytać dokument, go zmienić), wykonuje je i kontynuuje aż do końca.
@@ -37,5 +36,5 @@ Każdy edytor może przywołać panel AI: zaznacz coś, wydaj polecenie i obserw
 
 ## Prywatność
 
-- Polecenia i odpowiednia treść dokumentu trafiają do **usługi modelu, którą skonfigurowałeś** (JianjiOffice w chmurze lub własny punkt końcowy, następny rozdział); bez konfiguracji nic nie jest wysyłane.
+- Polecenia i odpowiednia treść dokumentu trafiają do **usługi modelu, którą skonfigurowałeś** (JianjingOffice w chmurze lub własny punkt końcowy, następny rozdział); bez konfiguracji nic nie jest wysyłane.
 - Pliki lokalne nie są nigdzie indziej przesyłane; klucze BYK są przechowywane w pliku ustawień aplikacji na tym komputerze i wysyłane wyłącznie w nagłówkach żądań.

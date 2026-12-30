@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { AgentMessage } from '@jianjioffice/agent-core'
+import type { AgentMessage } from '@jianjingoffice/agent-core'
 import { streamAnthropic } from '../src/protocols/anthropic'
-import { JIANJIOFFICE_LLM_BASE_URLS } from '../src/providers'
+import { JIANJINGOFFICE_LLM_BASE_URLS } from '../src/providers'
 import { okResponse, sseStream } from './test-utils'
 
 afterEach(() => {
@@ -64,8 +64,8 @@ describe('anthropic prompt-cache breakpoints', () => {
     ])
   })
 
-  it('marks requests to the JianjiOffice proxy', async () => {
-    const body = await requestBody(JIANJIOFFICE_LLM_BASE_URLS.anthropic)
+  it('marks requests to the JianjingOffice proxy', async () => {
+    const body = await requestBody(JIANJINGOFFICE_LLM_BASE_URLS.anthropic)
     expect(JSON.stringify(body)).toContain('cache_control')
   })
 
@@ -127,7 +127,7 @@ describe('anthropic prompt-cache breakpoints', () => {
       [],
       100,
       cb(),
-      JIANJIOFFICE_LLM_BASE_URLS.anthropic,
+      JIANJINGOFFICE_LLM_BASE_URLS.anthropic,
     )
     const body = JSON.parse(fetchMock.mock.calls[0]![1].body as string) as {
       messages: Array<{ role: string; content: unknown }>

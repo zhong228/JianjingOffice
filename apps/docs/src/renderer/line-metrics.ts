@@ -25,7 +25,7 @@
 
 import { isEastAsianFaceName, isJapaneseFaceName, isKoreanFaceName } from './text-layout/face-info'
 import { openDocumentText } from './text-layout/open-document'
-import { turnedBoxOf, type DocGrid } from '@jianjioffice/docx-engine'
+import { turnedBoxOf, type DocGrid } from '@jianjingoffice/docx-engine'
 import { LINE_GRIDS } from './char-grid'
 import {
   isCjkLetterChar,
@@ -33,7 +33,7 @@ import {
   isEastAsianChar,
   isHangulChar,
   textHasEastAsian,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   SEGOE_SYMBOL_CSS,
   declaredFaceMetrics,

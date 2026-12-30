@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { HeaderFooter, HfTableCell, HfTableRow } from '@jianjioffice/docx-engine'
+import type { HeaderFooter, HfTableCell, HfTableRow } from '@jianjingoffice/docx-engine'
 import {
   hfCellGeometry,
   hfCellParaStyle,

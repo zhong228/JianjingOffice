@@ -126,7 +126,7 @@ describe('the picture layouts', () => {
     const opened = await diagram(layout, NESTED)
     const xml = part(opened, 'layout')
     expect(ownDgmLayout(xml)).toBe(layout)
-    expect(xml).toContain(`uniqueId="urn:jianjioffice/officeart/layout/${layout}"`)
+    expect(xml).toContain(`uniqueId="urn:jianjingoffice/officeart/layout/${layout}"`)
     expect(xml).toContain('blipPhldr="1"')
     expect(xml).not.toContain('microsoft')
     expect(

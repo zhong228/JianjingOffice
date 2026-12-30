@@ -1,4 +1,4 @@
-import type { ParsedDoc, TableModel } from '@jianjioffice/docx-engine'
+import type { ParsedDoc, TableModel } from '@jianjingoffice/docx-engine'
 
 // The document stylesheet carries rules only for the table styles some table
 // names: a file can define a hundred it never uses, and every cell and cell

@@ -1,4 +1,4 @@
-import type { RenderNode } from '@jianjioffice/pptx-render'
+import type { RenderNode } from '@jianjingoffice/pptx-render'
 
 /**
  * 'pictures' = several pictures, 'mixed' = pictures with shapes or groups: only

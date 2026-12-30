@@ -4,7 +4,6 @@
 
 Die Kontenzeile unten links auf der Startseite öffnet den Einstellungsbereich (wenn Sie abgemeldet sind, steht dort „Anmelden“). Er hat sechs Abschnitte: Konto, KI-Modell, KI-Medien & Suche, Allgemein, Integrationen und Über.
 
-
 Die Modellkonfiguration hat einen eigenen Artikel; unter **KI-Medien & Suche** schalten Sie je nach Anbieter Bildgenerierung, Bildanalyse, Videoanalyse, Websuche und lokale Dateisuche ein.
 
 ## Sprache
@@ -24,7 +23,7 @@ Hell / Dunkel / System folgen. „System folgen“ richtet sich nach dem Erschei
 - **Alle Dokumente automatisch speichern** schaltet AutoSave in jedem Editor standardmäßig ein; für ein einzelnes Fenster können Sie es weiterhin abschalten.
 - **Ausgeschlossene Ordner** — Dateien in diesen Ordnern bleiben außerhalb von „Zuletzt verwendet“, der Suche und der Sitzungswiederherstellung.
 - **Maßeinheit** wird einmal für die ganze App festgelegt und von jedem Editor übernommen; der schwebende KI-Bearbeitungs-Chip bei einer Auswahl lässt sich ausblenden, und die Dokumente sowie die Fensterposition der letzten Sitzung werden beim Start wiederhergestellt.
-- **Speicherort** mit der Schaltfläche **Ändern** und **Standard-App für Office-Dokumente**, um .docx / .xlsx / .pptx für JianjiOffice zu beanspruchen.
+- **Speicherort** mit der Schaltfläche **Ändern** und **Standard-App für Office-Dokumente**, um .docx / .xlsx / .pptx für JianjingOffice zu beanspruchen.
 
 ## KI-Medien & Suche
 
@@ -40,7 +39,7 @@ Keine Schalter — jede Fähigkeit wählt den Anbieter, der sie bedient, und Sch
 
 ## Standard-App-Zuordnungen
 
-Die Einstellungen können JianjiOffice als Programm für .docx / .xlsx / .pptx / .pdf und verwandte Formate hinterlegen (Registrierung als Standard-App auf Plattformebene; bestätigen Sie, wenn Sie dazu aufgefordert werden).
+Die Einstellungen können JianjingOffice als Programm für .docx / .xlsx / .pptx / .pdf und verwandte Formate hinterlegen (Registrierung als Standard-App auf Plattformebene; bestätigen Sie, wenn Sie dazu aufgefordert werden).
 
 ## Hinweise zu Drittanbietersoftware und Updates
 
@@ -49,23 +48,22 @@ Die Einstellungen können JianjiOffice als Programm für .docx / .xlsx / .pptx /
 
 - **Leise Updates**: Aktualisierungen können im Hintergrund heruntergeladen und beim Beenden installiert werden, oder automatische Update-Prüfungen lassen sich ganz abschalten.
 
-## Bei JianjiOffice anmelden
+## Bei JianjingOffice anmelden
 
-- Der Anmeldeeinstieg (Einstellungen oder Liste der Cloud-Projekte) nutzt ein **Gerätecode**-Verfahren: JianjiOffice zeigt einen Code und öffnet die Anmeldung im Browser; danach geht es automatisch weiter.
-- Die Anmeldung wird nur genutzt für: die Liste der Cloud-Projekte und die gehosteten Modelle von JianjiOffice. Ohne sie funktionieren alle lokalen Funktionen und benutzerdefinierten Modelle weiter.
-- Beim Abmelden wird zuerst nachgefragt; danach werden alle JianjiOffice-gestützten KI-Funktionen (Cloud-Projekte und gehostete Modelle) abgemeldet. Lokale Funktionen bleiben nutzbar.
+- Der Anmeldeeinstieg (Einstellungen oder Liste der Cloud-Projekte) nutzt ein **Gerätecode**-Verfahren: JianjingOffice zeigt einen Code und öffnet die Anmeldung im Browser; danach geht es automatisch weiter.
+- Die Anmeldung wird nur genutzt für: die Liste der Cloud-Projekte und die gehosteten Modelle von JianjingOffice. Ohne sie funktionieren alle lokalen Funktionen und benutzerdefinierten Modelle weiter.
+- Beim Abmelden wird zuerst nachgefragt; danach werden alle JianjingOffice-gestützten KI-Funktionen (Cloud-Projekte und gehostete Modelle) abgemeldet. Lokale Funktionen bleiben nutzbar.
 
 ## MCP-Integration (für erfahrene Anwender / KI-Clients)
 
-**Integrationen** ist der Bereich, der JianjiOffice mit einem Coding-Agenten verbindet, und er hat einen eigenen Artikel: Einen Coding-Agenten anbinden. Die Kurzfassung — wählen Sie einen Weg (die Kommandozeile oder MCP), folgen Sie dem jeweiligen Abschnitt und starten Sie dann einen neuen Chat.
-
+**Integrationen** ist der Bereich, der JianjingOffice mit einem Coding-Agenten verbindet, und er hat einen eigenen Artikel: Einen Coding-Agenten anbinden. Die Kurzfassung — wählen Sie einen Weg (die Kommandozeile oder MCP), folgen Sie dem jeweiligen Abschnitt und starten Sie dann einen neuen Chat.
 
 Unter **Lokaler HTTP-Server** kann die App den Server auch selbst betreiben — ein Schalter zum Aktivieren und ein Port —, während **Erweitert** die Zustandsprüfung-URL und die Protokolldatei hinzufügt, statt ihn dem Assistenten zu überlassen. Er lauscht nur auf localhost.
 
 ## Spickzettel für die Kommandozeile
 
-| Befehl             | Was er bewirkt             |
-| ------------------ | -------------------------- |
-| `jianjioffice <file>` | eine Datei öffnen          |
-| `jianjioffice mcp`    | lokalen MCP-Server starten |
-| `jianjioffice --help` | alle Befehle und Optionen  |
+| Befehl                  | Was er bewirkt             |
+| ----------------------- | -------------------------- |
+| `jianjingoffice <file>` | eine Datei öffnen          |
+| `jianjingoffice mcp`    | lokalen MCP-Server starten |
+| `jianjingoffice --help` | alle Befehle und Optionen  |

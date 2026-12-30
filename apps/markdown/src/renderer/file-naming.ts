@@ -1,6 +1,6 @@
 /**
  * Model file naming for the markdown editor: the app-side half of
- * `suggestFileName` (`@jianjioffice/ui`).
+ * `suggestFileName` (`@jianjingoffice/ui`).
  *
  * ## The text is the projected text
  *
@@ -20,7 +20,7 @@
  * reader's explicit request reaches the model.
  */
 import type { Editor } from '@tiptap/core'
-import { suggestFileName } from '@jianjioffice/ui'
+import { suggestFileName } from '@jianjingoffice/ui'
 import { modelTextOf } from './editor/redact'
 import { deriveAutoFileName } from './auto-file-name'
 

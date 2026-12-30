@@ -90,10 +90,10 @@ const app = await electron.launch({
   args: [SHELL, ...files.map(([, f]) => f)],
   env: {
     ...env,
-    JIANJIOFFICE_USER_DATA: userData,
-    JIANJIOFFICE_LANG: 'en',
-    JIANJIOFFICE_E2E: '1',
-    JIANJIOFFICE_NO_SPARE_VIEW: '1',
+    JIANJINGOFFICE_USER_DATA: userData,
+    JIANJINGOFFICE_LANG: 'en',
+    JIANJINGOFFICE_E2E: '1',
+    JIANJINGOFFICE_NO_SPARE_VIEW: '1',
   },
 })
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))

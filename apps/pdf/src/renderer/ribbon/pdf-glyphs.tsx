@@ -1,11 +1,11 @@
-import { WordGlyph, type Glyph } from '@jianjioffice/ui/word-glyph'
-import { SHARED_GLYPHS, type SharedGlyphName } from '@jianjioffice/ui/shared-glyphs'
+import { WordGlyph, type Glyph } from '@jianjingoffice/ui/word-glyph'
+import { SHARED_GLYPHS, type SharedGlyphName } from '@jianjingoffice/ui/shared-glyphs'
 
 /**
  * The PDF ribbon's own hand-drawn glyphs: the PDF-only commands (page
  * organisation, redaction, form fields, signing, markup tools Docs has no
  * button for). A command Docs also has wears Docs' drawing instead, taken from
- * @jianjioffice/ui/shared-glyphs through `DocsGlyph` below; nothing here copies a
+ * @jianjingoffice/ui/shared-glyphs through `DocsGlyph` below; nothing here copies a
  * Docs drawing. They follow the Docs ribbon's drawing rules (packages/ui
  * RIBBON-SPEC.md, word-glyph.tsx): a 32-unit box on big buttons and a
  * 16-unit box in menus, one 1px round-capped line in currentColor, paper
@@ -834,7 +834,7 @@ export function PdfGlyph({ name, accent }: { name: PdfGlyphName; accent?: string
 
 /**
  * A glyph PDF shares with Docs (and the other editors): Docs' own drawing from
- * @jianjioffice/ui/shared-glyphs under Docs' key name, so the same command is the
+ * @jianjingoffice/ui/shared-glyphs under Docs' key name, so the same command is the
  * same glyph on both ribbons. On a big button a 16-unit drawing (Highlight,
  * Underline, Page Width...) fills the 32px plate on the same 1px line (the
  * stylesheet draws it at 32 with stroke-width 0.5, the rule Docs applies the

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { IPC_STREAM_SILENCE_TIMEOUT_MS, type AgentToolCall } from '@jianjioffice/agent-core'
+import { IPC_STREAM_SILENCE_TIMEOUT_MS, type AgentToolCall } from '@jianjingoffice/agent-core'
 import { streamForProvider } from '../src/stream'
 import {
   AI_CHAT_RESPONSE_TIMEOUT_MS,

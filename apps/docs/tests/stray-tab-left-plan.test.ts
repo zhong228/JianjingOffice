@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { TabStop } from '@jianjioffice/docx-engine'
+import type { TabStop } from '@jianjingoffice/docx-engine'
 import { planStrayTab, widthBeforeTabAtLeast } from '../src/renderer/text-layout/stray-tab-stop'
 
 const left = (pos: number): TabStop => ({ pos, val: 'left' })
@@ -29,7 +29,7 @@ describe('planStrayTab: several left stops on a stray line', () => {
 })
 
 describe('planStrayTab: a stop the text has passed', () => {
-  // jianjioffice#3319: a numbered line with a stop one twip past its indent and
+  // jianjingoffice#3319: a numbered line with a stop one twip past its indent and
   // an underlined tab after the sentence, drawn out to the stop near the margin
   it('is skipped for the stop past the text', () => {
     expect(planStrayTab([left(547), left(7261)], 546, 1, 0, 2000)).toEqual({

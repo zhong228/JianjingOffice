@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 
 import { useI18n } from './i18n/locale'
 import { errorText } from './error-text'

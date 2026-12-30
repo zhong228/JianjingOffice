@@ -5,7 +5,7 @@
  * textboxes; the flags name what each emitter has always added on top (the
  * differences are recorded, not decided, here).
  */
-import type { Run } from '@jianjioffice/docx-engine'
+import type { Run } from '@jianjingoffice/docx-engine'
 import {
   declaredCjkStrutClass,
   eaStrutClass,

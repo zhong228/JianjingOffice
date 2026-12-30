@@ -1,4 +1,4 @@
-import type { TableRenderNode } from '@jianjioffice/pptx-render'
+import type { TableRenderNode } from '@jianjingoffice/pptx-render'
 import { describe, expect, it } from 'vitest'
 import {
   tableCellAtPoint,

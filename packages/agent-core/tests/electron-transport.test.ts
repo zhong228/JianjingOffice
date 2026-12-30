@@ -32,7 +32,7 @@ function setup(
       return startImpl?.(request)
     },
     cancel: (requestId) => cancelled.push(requestId),
-    getSettings: () => ({ provider: 'jianjioffice' }),
+    getSettings: () => ({ provider: 'jianjingoffice' }),
     unknownErrorText: () => 'unknown error',
     timeoutErrorText: () => 'timed out',
     ...(creditsErrorText ? { creditsErrorText } : {}),
@@ -58,7 +58,7 @@ describe('createIpcTransport', () => {
   it('starts one request with settings and forwards deltas and tool calls', () => {
     const { started, cb, emit } = setup()
     expect(started).toHaveLength(1)
-    expect(started[0]!.settings).toEqual({ provider: 'jianjioffice' })
+    expect(started[0]!.settings).toEqual({ provider: 'jianjingoffice' })
     expect(started[0]!.system).toBe('sys')
 
     emit({ type: 'delta', text: 'hi' })
@@ -133,7 +133,7 @@ describe('createIpcTransport', () => {
     const { cb, emit } = setup(undefined, () => 'credits used up')
     emit({
       type: 'error',
-      error: 'Your JianjiOffice credits have been exhausted.',
+      error: 'Your JianjingOffice credits have been exhausted.',
       errorCode: 'credits',
     })
     expect(cb.onError).toHaveBeenCalledWith('credits used up')
@@ -163,10 +163,10 @@ describe('createIpcTransport', () => {
     const { cb, emit } = setup()
     emit({
       type: 'error',
-      error: 'Your JianjiOffice credits have been exhausted.',
+      error: 'Your JianjingOffice credits have been exhausted.',
       errorCode: 'credits',
     })
-    expect(cb.onError).toHaveBeenCalledWith('Your JianjiOffice credits have been exhausted.')
+    expect(cb.onError).toHaveBeenCalledWith('Your JianjingOffice credits have been exhausted.')
   })
 
   it('maps an overloaded error code to the localized busy message', () => {

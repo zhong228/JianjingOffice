@@ -5,7 +5,7 @@
  * changed slides refresh.
  */
 import { useEffect, useId, useRef, useState } from 'react'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 import type { SlideUpdate } from '../../shared/ipc'
 import type {
@@ -15,7 +15,7 @@ import type {
   RenderTextLayout,
   ShapeRenderNode,
   TableRenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 
 export interface FindMatch {
   slideIndex: number

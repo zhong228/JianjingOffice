@@ -98,7 +98,7 @@ async function launch(dir: string, pptx: string): Promise<Deck> {
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()
@@ -107,7 +107,7 @@ async function launch(dir: string, pptx: string): Promise<Deck> {
 }
 
 async function openDeck(): Promise<Deck> {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-file-tools-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-file-tools-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   return launch(dir, pptx)

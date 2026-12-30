@@ -9,7 +9,7 @@ import { pressCell } from './sheets-grid'
 import type { ElectronApplication } from 'playwright'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
  * Withholding a cell from the model, driven through the real app.
@@ -77,7 +77,7 @@ async function saveViaMenu(app: ElectronApplication, workbook: string) {
 test.describe('sheets: withhold a cell from the model', () => {
   test('the mark rides in the file and the cell keeps its value', async () => {
     test.setTimeout(180_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-redact-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-redact-'))
     const workbook = join(scratch, 'redact.xlsx')
     await copyFile(FIXTURE, workbook)
     const before = sheetXml(workbook)
@@ -148,7 +148,7 @@ test.describe('sheets: withhold a cell from the model', () => {
 
   test('reopening the workbook keeps the mark', async () => {
     test.setTimeout(180_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-redact2-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-redact2-'))
     const workbook = join(scratch, 'redact-reopen.xlsx')
     await copyFile(FIXTURE, workbook)
 

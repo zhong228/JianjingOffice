@@ -6,7 +6,7 @@ import { buildDocx, type BuildDocxOptions } from '../../docx-engine/tests/helper
 import { run, tempDir } from './helpers'
 
 /**
- * jianjioffice#3311: a findReplace in the body changes the matched text and nothing else. The
+ * jianjingoffice#3311: a findReplace in the body changes the matched text and nothing else. The
  * paragraph that holds the match keeps its run properties, run boundaries, comment and
  * bookmark anchors and revision records as bytes, and no other part of the package is rewritten.
  */

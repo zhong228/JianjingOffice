@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { cellCentre } from './sheets-grid'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 interface SheetFacade {
   getActiveWorkbook(): {
@@ -25,7 +25,7 @@ interface SheetFacade {
 }
 
 test('Insert Function leads into Function Arguments; fx reopens the call pre-filled', async () => {
-  const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-fn-args-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-fn-args-'))
   const launched = await launchShell({
     onboardingSeen: true,
     videoDir: 'sheets-function-arguments',
@@ -44,8 +44,8 @@ test('Insert Function leads into Function Arguments; fx reopens the call pre-fil
     await sheets.waitForTimeout(1_500)
     const debugSheet = (fn: string) =>
       sheets.evaluate((body) => {
-        const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetFacade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetFacade } })
+          .__jianjingofficeDebug
         const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet()
         return new Function('sheet', body)(sheet) as unknown
       }, fn)

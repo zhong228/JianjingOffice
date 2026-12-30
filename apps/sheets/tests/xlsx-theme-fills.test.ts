@@ -6,10 +6,10 @@ import {
   echoStyleColor,
   normalizeStyleColor,
   resolveStyleColor,
-} from '@jianjioffice/xlsx-gateway/domain/style-color'
-import { StylesheetEditor } from '@jianjioffice/xlsx-gateway/gateway/xlsx-styles'
-import { parseStylesheetFormats } from '@jianjioffice/xlsx-gateway/gateway/xlsx-style-read'
-import { formatOpLabel } from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
+} from '@jianjingoffice/xlsx-gateway/domain/style-color'
+import { StylesheetEditor } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-styles'
+import { parseStylesheetFormats } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-style-read'
+import { formatOpLabel } from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
 import { fromNeutralStyle } from '../src/renderer/edit-journal'
 
 const STYLES = `<?xml version="1.0" encoding="UTF-8"?>

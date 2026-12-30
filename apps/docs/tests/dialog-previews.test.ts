@@ -1,6 +1,6 @@
 /** The samples Word draws in its dialogs follow the fields and never leave their sheet. */
 import { describe, expect, it } from 'vitest'
-import type { SectionSettings, StyleInfo } from '@jianjioffice/docx-engine'
+import type { SectionSettings, StyleInfo } from '@jianjingoffice/docx-engine'
 import {
   pageNumberSide,
   pageSamples,

@@ -5,14 +5,14 @@ import {
   assembleWithJsZip,
   createBufferEntrySource,
   planCellEditsToXlsx,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetCellImageAddition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetCellImageAddition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 import {
   applyCellImageAdditions,
   applyCellImageRemovals,
   type CellImageAddition,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-cell-image-add'
-import type { MutablePackage } from '@jianjioffice/xlsx-gateway/gateway/xlsx-drawing-add'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-cell-image-add'
+import type { MutablePackage } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-drawing-add'
 import { buildEditFixture } from './fixture-builder'
 
 /// 1×1 PNG; the save copies the bytes, so the payload only has to decode.

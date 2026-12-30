@@ -25,30 +25,30 @@ describe('aiFetch', () => {
     vi.stubGlobal('fetch', fetchMock)
     await aiFetch('https://x/', { headers: { Authorization: 'Bearer k' } })
     const headers = sentHeaders(fetchMock)
-    expect(headers.get('user-agent')).toBe('JianjiOffice')
+    expect(headers.get('user-agent')).toBe('JianjingOffice')
     expect(headers.get('authorization')).toBe('Bearer k')
   })
 
-  it('tags gsk-keyed JianjiOffice proxy requests with the app id and nothing else', async () => {
+  it('tags gsk-keyed JianjingOffice proxy requests with the app id and nothing else', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('ok'))
     vi.stubGlobal('fetch', fetchMock)
-    vi.stubEnv('JIANJIOFFICE_NATIVE_WAF', '0')
+    vi.stubEnv('JIANJINGOFFICE_NATIVE_WAF', '0')
     setGskAppId('gapp_test')
-    const app = () => sentHeaders(fetchMock).get('x-jianjioffice-app')
+    const app = () => sentHeaders(fetchMock).get('x-jianjingoffice-app')
 
-    await aiFetch('https://api.jianjioffice.invalid/v1/chat/completions', {
+    await aiFetch('https://api.jianjingoffice.invalid/v1/chat/completions', {
       headers: { Authorization: 'Bearer gsk-abc' },
     })
     expect(app()).toBe('gapp_test')
 
     fetchMock.mockClear()
-    await aiFetch('https://api.jianjioffice.invalid/anthropic/v1/messages', {
+    await aiFetch('https://api.jianjingoffice.invalid/anthropic/v1/messages', {
       headers: { 'x-api-key': 'gsk-abc' },
     })
     expect(app()).toBe('gapp_test')
 
     fetchMock.mockClear()
-    await aiFetch('https://api.jianjioffice.invalid/v1/chat/completions', {
+    await aiFetch('https://api.jianjingoffice.invalid/v1/chat/completions', {
       headers: { Authorization: 'Bearer sk-byok' },
     })
     expect(app()).toBeNull()
@@ -64,20 +64,20 @@ describe('aiFetch', () => {
   it('sends no app header when the build supplies no app id', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('ok'))
     vi.stubGlobal('fetch', fetchMock)
-    vi.stubEnv('JIANJIOFFICE_NATIVE_WAF', '0')
-    await aiFetch('https://api.jianjioffice.invalid/v1/chat/completions', {
+    vi.stubEnv('JIANJINGOFFICE_NATIVE_WAF', '0')
+    await aiFetch('https://api.jianjingoffice.invalid/v1/chat/completions', {
       headers: { Authorization: 'Bearer gsk-abc' },
     })
-    expect(sentHeaders(fetchMock).get('x-jianjioffice-app')).toBeNull()
+    expect(sentHeaders(fetchMock).get('x-jianjingoffice-app')).toBeNull()
     vi.unstubAllEnvs()
   })
 
   it('lets the host refine the user agent and never overrides an explicit one', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('ok'))
     vi.stubGlobal('fetch', fetchMock)
-    setAiUserAgent('JianjiOffice/1.2.3')
+    setAiUserAgent('JianjingOffice/1.2.3')
     await aiFetch('https://x/', {})
-    expect(sentHeaders(fetchMock).get('user-agent')).toBe('JianjiOffice/1.2.3')
+    expect(sentHeaders(fetchMock).get('user-agent')).toBe('JianjingOffice/1.2.3')
 
     fetchMock.mockClear()
     await aiFetch('https://x/', { headers: { 'User-Agent': 'custom/9' } })
@@ -89,7 +89,7 @@ describe('aiFetch', () => {
     const rescue = vi.fn().mockResolvedValue(new Response('rescued'))
     setRescueFetch(rescue)
     await aiFetch('https://x/', {})
-    expect(sentHeaders(rescue).get('user-agent')).toBe('JianjiOffice')
+    expect(sentHeaders(rescue).get('user-agent')).toBe('JianjingOffice')
   })
 
   it('returns the primary response without touching the rescue path', async () => {
@@ -131,14 +131,16 @@ describe('aiFetch', () => {
     const ok = new Response('{}', { headers: { 'content-type': 'application/json' } })
     const rescue = vi.fn().mockResolvedValue(ok)
     setRescueFetch(rescue)
-    expect(await aiFetch('https://jianjioffice.invalid/api/x', { method: 'POST', body: '{}' })).toBe(ok)
+    expect(
+      await aiFetch('https://jianjingoffice.invalid/api/x', { method: 'POST', body: '{}' }),
+    ).toBe(ok)
     expect(rescue).toHaveBeenCalledOnce()
 
     // still blocked on the rescue path: the primary answer stands
     const primary = blocked()
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(primary))
     setRescueFetch(vi.fn().mockResolvedValue(blocked()))
-    expect(await aiFetch('https://jianjioffice.invalid/api/x', { body: '{}' })).toBe(primary)
+    expect(await aiFetch('https://jianjingoffice.invalid/api/x', { body: '{}' })).toBe(primary)
   })
 
   it('does not treat an API 403 or a stream body as a block page', async () => {

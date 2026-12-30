@@ -6,7 +6,7 @@ import type {
   ControlTarget,
   RendererControlReply,
   RendererControlRequest,
-} from '@jianjioffice/cli/control-protocol'
+} from '@jianjingoffice/cli/control-protocol'
 import type { TabKind } from '../shared/tabs-api'
 
 export interface ControlHost {
@@ -27,7 +27,7 @@ const TARGET_KIND_BY_TAB: Partial<Record<TabKind, ControlTarget['kind']>> = {
 
 /**
  * Runs one CLI control request against the open tabs. Renderers register
- * `window.__jianjiofficeControl`; the shell evaluates it through the debugger
+ * `window.__jianjingofficeControl`; the shell evaluates it through the debugger
  * channel, so no preload surface grows and an unloaded document simply
  * answers `not_ready` until its file is in.
  */
@@ -42,7 +42,7 @@ export function controlHandler(host: ControlHost): (req: ControlRequest) => Prom
       const existing = host.findTab(req.path)
       if (existing) host.activateTab(existing.id)
       else if (!host.openDocument(req.path)) {
-        return fail('unsupported', `JianjiOffice cannot open ${req.path}`)
+        return fail('unsupported', `JianjingOffice cannot open ${req.path}`)
       }
       if (!req.target) return { ok: true, result: { opened: req.path } }
       const tab = existing ?? host.findTab(req.path)
@@ -57,8 +57,8 @@ export function controlHandler(host: ControlHost): (req: ControlRequest) => Prom
     }
     const tab = host.findTab(req.path)
     if (!tab) {
-      return fail('file_not_open_in_gui', `JianjiOffice does not have ${req.path} open`, {
-        suggestion: `jianjioffice open ${req.path}`,
+      return fail('file_not_open_in_gui', `JianjingOffice does not have ${req.path} open`, {
+        suggestion: `jianjingoffice open ${req.path}`,
       })
     }
     return askTab(tab.webContents, { cmd: 'selection' }, host.readyTimeoutMs)
@@ -98,7 +98,7 @@ export function parseOpenPage(opts: unknown): number | undefined {
 
 /**
  * Ask an open editor view to jump to a control target (e.g. a 1-based PDF page),
- * reusing the same `window.__jianjiofficeControl` hook as `jianjioffice open --page`.
+ * reusing the same `window.__jianjingofficeControl` hook as `jianjingoffice open --page`.
  */
 export async function gotoTabTarget(
   wc: WebContents,
@@ -108,7 +108,7 @@ export async function gotoTabTarget(
   return askTab(wc, { cmd: 'goto', target }, readyTimeoutMs)
 }
 
-/** One request to an open tab's `window.__jianjiofficeControl`, asked again while its document is still loading. */
+/** One request to an open tab's `window.__jianjingofficeControl`, asked again while its document is still loading. */
 export async function askTab(
   wc: WebContents,
   request: RendererControlRequest,
@@ -135,7 +135,7 @@ async function evaluateControl(
 ): Promise<RendererControlReply> {
   if (wc.isDestroyed() || wc.isLoading()) return { status: 'not_ready' }
   const script = `(async () => {
-    const handler = window.__jianjiofficeControl
+    const handler = window.__jianjingofficeControl
     if (typeof handler !== 'function') return { status: 'not_ready' }
     try {
       return await handler(${JSON.stringify(request)})

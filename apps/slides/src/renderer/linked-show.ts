@@ -6,7 +6,7 @@
  * the app does not play still go to the system's app.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import type { LinkedDeck } from '../shared/ipc'
 import { createImageLoader } from './image-loader'
 import { collectSlideImageUrls } from './slide-image-urls'

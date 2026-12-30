@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonTr } from '@jianjioffice/i18n'
+import { ribbonCommonTr } from '@jianjingoffice/i18n'
 
 export const tr = {
   ...ribbonCommonTr,
@@ -1437,7 +1437,7 @@ export const tr = {
   ribbonPasteFormatHtml: 'HTML Biçimi',
   ribbonPasteFormatText: 'Biçimlendirilmemiş Unicode Metin',
   ribbonPasteFormatPicture: 'Resim (PNG)',
-  ribbonPasteFormatObject: 'JianjiOffice Slides Nesnesi',
+  ribbonPasteFormatObject: 'JianjingOffice Slides Nesnesi',
   ribbonAnimPainter: 'Animasyon Boyacısı',
   ribbonAnimTrigger: 'Tetikleyici',
   ribbonAnimTriggerOnClickOf: 'Tıklandığında',

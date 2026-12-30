@@ -6,31 +6,31 @@ import { defineConfig, externalizeDepsPlugin } from 'electron-vite'
 // node_modules is a symlink into the main checkout, so bare specifiers would
 // silently bundle the other checkout's (possibly stale) code.
 const localAlias = {
-  '@jianjioffice/docx-engine/lazy-media': resolve(
+  '@jianjingoffice/docx-engine/lazy-media': resolve(
     __dirname,
     '../../packages/docx-engine/src/lazy-media.ts',
   ),
-  '@jianjioffice/docx-engine/zip-splice': resolve(
+  '@jianjingoffice/docx-engine/zip-splice': resolve(
     __dirname,
     '../../packages/docx-engine/src/zip-splice.ts',
   ),
-  '@jianjioffice/docx-engine': resolve(__dirname, '../../packages/docx-engine/src/index.ts'),
+  '@jianjingoffice/docx-engine': resolve(__dirname, '../../packages/docx-engine/src/index.ts'),
 }
 
 export default defineConfig({
   // Main and preload use only electron + node builtins; bundle everything so
   // the packaged app doesn't rely on node_modules at runtime.
-  // @jianjioffice/* deps ship as raw TS source with extensionless imports, so they
+  // @jianjingoffice/* deps ship as raw TS source with extensionless imports, so they
   // must be bundled — externalizing them yields ERR_MODULE_NOT_FOUND under Node
   // (same setup as apps/slides).
   main: {
     plugins: [
       externalizeDepsPlugin({
         exclude: [
-          '@jianjioffice/docx-engine',
-          '@jianjioffice/electron-utils',
-          '@jianjioffice/font-metrics',
-          '@jianjioffice/xlsx-gateway',
+          '@jianjingoffice/docx-engine',
+          '@jianjingoffice/electron-utils',
+          '@jianjingoffice/font-metrics',
+          '@jianjingoffice/xlsx-gateway',
         ],
       }),
     ],
@@ -39,13 +39,13 @@ export default defineConfig({
   preload: {
     // Sandboxed preload scripts cannot require arbitrary npm packages at
     // runtime, so the drop-open bridge must be bundled, not externalized.
-    plugins: [externalizeDepsPlugin({ exclude: ['@jianjioffice/electron-utils'] })],
+    plugins: [externalizeDepsPlugin({ exclude: ['@jianjingoffice/electron-utils'] })],
   },
   renderer: {
     plugins: [react()],
     resolve: { alias: localAlias },
     server: {
-      // Overridable so multiple jianjioffice dev instances can coexist (default 5173).
+      // Overridable so multiple jianjingoffice dev instances can coexist (default 5173).
       port: Number(process.env.DOCS_DEV_PORT) || 5173,
       strictPort: Boolean(process.env.DOCS_DEV_PORT),
     },

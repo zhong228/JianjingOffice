@@ -5,8 +5,8 @@ export const hu = {
   aiEmptyBuildTitle: 'Hagyd, hogy az AI elkészítse a munkafüzetet',
   aiEmptyBuildBody:
     'Írd le a szükséges táblázatot, adatot vagy diagramot — az AI a helyén hozza létre.',
-  aiGskLoginBtn: 'Bejelentkezés a JianjiOfficeba',
-  aiGskLoginOk: 'Bejelentkezve a JianjiOfficeba',
+  aiGskLoginBtn: 'Bejelentkezés a JianjingOfficeba',
+  aiGskLoginOk: 'Bejelentkezve a JianjingOfficeba',
   aiUndelivered: 'Nem sikerült elküldeni',
   aiRetry: 'Újra',
   aiOpenAssistant: 'AI-asszisztens megnyitása',
@@ -63,13 +63,13 @@ export const hu = {
   aiFileTooltip:
     'SHA-256: {sha}\nMentéskor csak a szerkesztett bejegyzések íródnak felül; minden más megmarad.',
   aiFileMeta: '{sheets} munkalap · {entries} bejegyzés',
-  aiJianjiOfficeAccount: 'JianjiOffice-fiók',
+  aiJianjingOfficeAccount: 'JianjingOffice-fiók',
   aiAccountChecking: 'Ellenőrzés…',
   aiLoggedIn: 'Bejelentkezve',
   aiLoggedInAs: 'Bejelentkezve: {email}',
-  aiNotLoggedIn: 'Nem vagy bejelentkezve (az AI-funkciókhoz JianjiOffice-fiók szükséges)',
+  aiNotLoggedIn: 'Nem vagy bejelentkezve (az AI-funkciókhoz JianjingOffice-fiók szükséges)',
   aiWaitingBrowserLogin: 'Várakozás a böngészős bejelentkezésre…',
-  aiLoginJianjiOffice: 'Bejelentkezés a JianjiOfficeba',
+  aiLoginJianjingOffice: 'Bejelentkezés a JianjingOfficeba',
   aiModel: 'Modell',
   aiCancel: 'Mégse',
   aiSave: 'Mentés',
@@ -81,8 +81,7 @@ export const hu = {
   aiOverloadedError: 'Az AI-szolgáltatás jelenleg túlterhelt — próbáld újra egy pillanat múlva',
   aiNetworkError:
     'Hálózati probléma: nem sikerült elérni az AI-szolgáltatást. Ellenőrizd a kapcsolatot, és próbáld újra',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiToolWorkbookContext: 'Munkafüzet-információk beolvasása',
   aiToolReadRange: 'Tartomány beolvasása',
   aiToolReadRangeOf: 'Tartomány beolvasása: {range}',

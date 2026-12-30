@@ -4,7 +4,7 @@
  * The strip never scrolls. As room runs out it gives ground in a fixed order,
  * each step complete before the next begins:
  *
- *   1. Home drops its "JianjiOffice" label and keeps the icon.
+ *   1. Home drops its "JianjingOffice" label and keeps the icon.
  *   2. Long names shorten first: background tabs are levelled down to a common
  *      cap, so a short name stays whole while a long one is cut to its size.
  *      Then they all narrow together, as far as a name that still reads.

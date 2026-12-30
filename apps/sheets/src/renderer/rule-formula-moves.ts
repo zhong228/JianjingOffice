@@ -8,10 +8,10 @@
  * stays with the cells that it had. The distance changes for a part of the rule
  * then, and the rule is split there. A fixed reference ($B$2) follows its cell.
  */
-import { columnIndex, columnLabel } from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import { splitFormulaForRewrite } from '@jianjioffice/xlsx-gateway/domain/formula-shift'
-import { FORMULA_REFERENCE_PATTERN } from '@jianjioffice/xlsx-gateway/gateway/xlsx-structure'
-import { MAX_GRID_COLUMNS, MAX_GRID_ROWS } from '@jianjioffice/xlsx-gateway/shared/grid-bounds'
+import { columnIndex, columnLabel } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import { splitFormulaForRewrite } from '@jianjingoffice/xlsx-gateway/domain/formula-shift'
+import { FORMULA_REFERENCE_PATTERN } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-structure'
+import { MAX_GRID_COLUMNS, MAX_GRID_ROWS } from '@jianjingoffice/xlsx-gateway/shared/grid-bounds'
 
 export type Axis = 'row' | 'column'
 export type Cell = Readonly<Record<Axis, number>>

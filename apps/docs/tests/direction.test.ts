@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { Editor } from '@tiptap/core'
 import { TextSelection } from '@tiptap/pm/state'
-import { generateParagraphXml } from '@jianjioffice/docx-engine'
+import { generateParagraphXml } from '@jianjingoffice/docx-engine'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import { pmNodeToGeneratedBlock } from '../src/renderer/editor/convert'
 import {

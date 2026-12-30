@@ -5,7 +5,7 @@
  * only what is open.
  */
 import { useState, type ReactNode } from 'react'
-import { Dropdown, NumberSpin, fieldLabel, type DropdownOption } from '@jianjioffice/ui'
+import { Dropdown, NumberSpin, fieldLabel, type DropdownOption } from '@jianjingoffice/ui'
 import { FluentIcon } from './ribbon/fluent-icon'
 import { useI18n, type StringKey } from './i18n/locale'
 import { FieldError, describeDropdown, errorSlot } from './field-error'

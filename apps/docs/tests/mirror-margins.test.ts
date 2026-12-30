@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { SectionInfo, SectionSettings } from '@jianjioffice/docx-engine'
+import type { SectionInfo, SectionSettings } from '@jianjingoffice/docx-engine'
 import { mirrorShiftPx, pageMargins } from '../src/renderer/page-margins'
 import {
   insertParityBlanks,

@@ -18,7 +18,7 @@ Whiteboard je sedmý editor pro brainstorming a tvorbu diagramů na nekonečném
 
 ## AI na tabuli
 
-Whiteboard sdílí chatovací panel JianjiOffice s Docs: popište systém, proces nebo tým a asistent nakreslí vývojové diagramy, plavecké dráhy, organizační schémata, myšlenkové mapy, vrstvovou architekturu nebo sekvenční diagramy jako objekty, které lze přesouvat a upravovat.
+Whiteboard sdílí chatovací panel JianjingOffice s Docs: popište systém, proces nebo tým a asistent nakreslí vývojové diagramy, plavecké dráhy, organizační schémata, myšlenkové mapy, vrstvovou architekturu nebo sekvenční diagramy jako objekty, které lze přesouvat a upravovat.
 
 - Požádejte znovu o přebarvení, přesunutí, propojení nebo popisky toho, co už na tabuli je — panel vypíše úpravy, které provede, a nic se nezmění, dokud je nepoužijete.
 - Předvolby jako **Seskupit lístky podle tématu** vycházejí z lístků, které jsou již na tabuli.

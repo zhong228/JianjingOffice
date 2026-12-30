@@ -346,7 +346,7 @@ describe('syncFloatShifts keeps a flow box on its anchor page', () => {
   })
 })
 
-describe('a page lead that drops its space before (jianjioffice#3320)', () => {
+describe('a page lead that drops its space before (jianjingoffice#3320)', () => {
   const rectOf3 = (top: number, height: number) =>
     ({ top, height, bottom: top + height, left: 0, right: 100, width: 100 }) as DOMRect
   it('drops the part of the margin the previous space after does not cover', () => {

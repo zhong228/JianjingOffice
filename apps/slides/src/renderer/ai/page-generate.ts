@@ -1,4 +1,4 @@
-import { applyPagePatch } from '@jianjioffice/pipelines/slides/page-patch'
+import { applyPagePatch } from '@jianjingoffice/pipelines/slides/page-patch'
 import {
   PAGE_TRUNCATED_ERROR,
   pagePatchFollowUp,
@@ -6,7 +6,7 @@ import {
   pageRepairFollowUp,
   pageTruncatedFollowUp,
   type PagePromptVariant,
-} from '@jianjioffice/pipelines/slides/prompts'
+} from '@jianjingoffice/pipelines/slides/prompts'
 import type { LocalPageResult } from '../../shared/ipc'
 
 export interface PageGenDeps {

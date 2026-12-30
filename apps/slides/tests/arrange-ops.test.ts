@@ -11,8 +11,8 @@ import {
   savePptx,
   type OpenedPptx,
   type SlideElement,
-} from '@jianjioffice/pptx-engine'
-import { runTxn } from '@jianjioffice/pptx-ops'
+} from '@jianjingoffice/pptx-engine'
+import { runTxn } from '@jianjingoffice/pptx-ops'
 
 let opened: OpenedPptx
 let a: string

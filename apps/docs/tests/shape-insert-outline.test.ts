@@ -1,6 +1,6 @@
 import { Editor } from '@tiptap/core'
 import { describe, expect, it } from 'vitest'
-import { parseDocx, type TextboxDisplay } from '@jianjioffice/docx-engine'
+import { parseDocx, type TextboxDisplay } from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { insertShapeAt } from '../src/renderer/components/ribbon-tabs'
 import { blocksToPmDoc } from '../src/renderer/editor/convert'

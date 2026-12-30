@@ -1,4 +1,4 @@
-import '@jianjioffice/ui/tokens.css'
+import '@jianjingoffice/ui/tokens.css'
 import './tab-card.css'
 import {
   HOVER_CARD_NAME_LINES,

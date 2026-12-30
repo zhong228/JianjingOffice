@@ -1,4 +1,4 @@
-import type { NoteParaFormat, SectionSettings } from '@jianjioffice/docx-engine'
+import type { NoteParaFormat, SectionSettings } from '@jianjingoffice/docx-engine'
 import type { NoteCut } from './pagination-types'
 
 /** how a page's footnote area is laid out: its columns and the gap between them (px) */

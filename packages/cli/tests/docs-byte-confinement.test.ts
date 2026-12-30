@@ -6,7 +6,7 @@ import { buildDocx } from '../../docx-engine/tests/helpers/build-docx'
 import { run, tempDir } from './helpers'
 
 /**
- * The last byte-confinement gaps from jianjioffice#524: an edit must not rewrite
+ * The last byte-confinement gaps from jianjingoffice#524: an edit must not rewrite
  * paragraphs it did not target, and the attributes a regenerated revision
  * element carries must survive the round trip.
  *
@@ -123,7 +123,7 @@ it('keeps w16du:dateUtc on an untouched tracked paragraph and on a regenerated o
   expect(ins).toContain('w16du:dateUtc="2026-01-01T10:00:00Z"')
 })
 
-// jianjioffice#3311: a text edit rebuilt the whole paragraph around the match
+// jianjingoffice#3311: a text edit rebuilt the whole paragraph around the match
 const REF =
   '<w:r><w:rPr><w:rStyle w:val="CommentReference"/></w:rPr><w:commentReference w:id="0"/></w:r>'
 const NBSP_OP = { op: 'findReplace', find: '\u00a0', replace: ' ', matchCase: true }

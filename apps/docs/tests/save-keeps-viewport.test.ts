@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import JSZip from 'jszip'
 import { Editor } from '@tiptap/core'
-import { parseDocx, readSections } from '@jianjioffice/docx-engine'
+import { parseDocx, readSections } from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import { blocksToPmDoc, pmDocOptions } from '../src/renderer/editor/convert'
@@ -28,7 +28,7 @@ async function fixture(changed: boolean) {
   noteDocumentSwapped()
   const bytes = await buildDocx({ bodyXml: first + second })
   const parsed = await parseDocx(bytes)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-save-viewport-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-save-viewport-'))
   dirs.push(dir)
   const path = join(dir, 'fixture.docx')
   await writeFile(path, bytes)

@@ -34,7 +34,7 @@ import type { SettingsFile, SettingsRecord } from './settings-file'
  * Such a run does not encrypt with the keychain of the installed app: on macOS
  * it uses Chromium's mock keychain (see the shell's main process), whose one
  * key every such run has and the installed app has not. Its profile folder is
- * its own by default, but JIANJIOFFICE_USER_DATA points it at any folder, the
+ * its own by default, but JIANJINGOFFICE_USER_DATA points it at any folder, the
  * installed app's included. Reading the settings file there, it would move a
  * plaintext key to a form the installed app cannot decrypt and then remove the
  * plaintext, or replace the installed app's encrypted key with its own. With a

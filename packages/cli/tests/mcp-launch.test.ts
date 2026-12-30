@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { isJianjiOfficeLauncher, mcpSnippet, readMcpEntry, writeMcpEntry } from '../src/agent-mcp'
+import { isJianjingOfficeLauncher, mcpSnippet, readMcpEntry, writeMcpEntry } from '../src/agent-mcp'
 import {
   mcpLaunch,
   mcpLaunchFromLauncher,
@@ -10,27 +10,29 @@ import {
 } from '../src/mcp-launch'
 import { tempDir } from './helpers'
 
-const WIN_DIR = 'C:\\Users\\Jane Doe\\AppData\\Local\\Programs\\JianjiOffice\\resources\\cli'
+const WIN_DIR = 'C:\\Users\\Jane Doe\\AppData\\Local\\Programs\\JianjingOffice\\resources\\cli'
 const WIN_APP: McpLaunch = {
-  command: `${WIN_DIR}\\..\\..\\JianjiOffice.exe`,
-  args: [`${WIN_DIR}\\jianjioffice.cjs`, 'mcp'],
+  command: `${WIN_DIR}\\..\\..\\JianjingOffice.exe`,
+  args: [`${WIN_DIR}\\jianjingoffice.cjs`, 'mcp'],
   env: { ELECTRON_RUN_AS_NODE: '1' },
 }
 
 describe('mcp launch entry', () => {
   it('is the absolute launcher on macOS and Linux', () => {
     expect(
-      mcpLaunchFromLauncher('/Applications/JianjiOffice.app/Contents/Resources/cli/jianjioffice'),
+      mcpLaunchFromLauncher(
+        '/Applications/JianjingOffice.app/Contents/Resources/cli/jianjingoffice',
+      ),
     ).toEqual({
-      command: '/Applications/JianjiOffice.app/Contents/Resources/cli/jianjioffice',
+      command: '/Applications/JianjingOffice.app/Contents/Resources/cli/jianjingoffice',
       args: ['mcp'],
     })
   })
 
-  it('uses the absolute launcher while the linked dir is still off the PATH (jianjioffice#1019)', () => {
-    const launcherDir = '/Applications/JianjiOffice.app/Contents/Resources/cli'
+  it('uses the absolute launcher while the linked dir is still off the PATH (jianjingoffice#1019)', () => {
+    const launcherDir = '/Applications/JianjingOffice.app/Contents/Resources/cli'
     expect(mcpLaunch({ status: 'present', launcherDir })).toEqual({
-      command: 'jianjioffice',
+      command: 'jianjingoffice',
       args: ['mcp'],
     })
     expect(
@@ -39,41 +41,45 @@ describe('mcp launch entry', () => {
         launcherDir,
         pathHint: 'export PATH="$HOME/.local/bin:$PATH"',
       }),
-    ).toEqual({ command: `${launcherDir}/jianjioffice`, args: ['mcp'] })
+    ).toEqual({ command: `${launcherDir}/jianjingoffice`, args: ['mcp'] })
   })
 
   it('runs the packaged Windows app as Node on the bundle, exactly as the app snippet does', () => {
-    const exists = (p: string) => p === `${WIN_DIR}\\..\\..\\JianjiOffice.exe`
-    const fromCli = mcpLaunchFromLauncher(`${WIN_DIR}\\jianjioffice.cmd`, { exists })
+    const exists = (p: string) => p === `${WIN_DIR}\\..\\..\\JianjingOffice.exe`
+    const fromCli = mcpLaunchFromLauncher(`${WIN_DIR}\\jianjingoffice.cmd`, { exists })
     expect(fromCli).toEqual(WIN_APP)
     expect(fromCli).toEqual(mcpLaunch({ status: 'missing', launcherDir: WIN_DIR }))
     expect(fromCli).toEqual(mcpLaunch({ status: 'present', launcherDir: WIN_DIR }))
   })
 
   it('runs a Windows checkout on the system node with the built bundle', () => {
-    const dir = 'D:\\src\\jianjioffice\\packages\\cli\\bin'
-    expect(mcpLaunchFromLauncher(`${dir}\\jianjioffice`, { exists: () => false })).toEqual({
+    const dir = 'D:\\src\\jianjingoffice\\packages\\cli\\bin'
+    expect(mcpLaunchFromLauncher(`${dir}\\jianjingoffice`, { exists: () => false })).toEqual({
       command: 'node',
-      args: [`${dir}\\..\\dist\\jianjioffice.cjs`, 'mcp'],
+      args: [`${dir}\\..\\dist\\jianjingoffice.cjs`, 'mcp'],
     })
     expect(
-      mcpLaunchFromLauncher('/mnt/src/packages/cli/bin/jianjioffice', {
+      mcpLaunchFromLauncher('/mnt/src/packages/cli/bin/jianjingoffice', {
         platform: 'win32',
-        exists: (p) => p.endsWith('/bin/jianjioffice.cjs'),
+        exists: (p) => p.endsWith('/bin/jianjingoffice.cjs'),
       }),
-    ).toEqual({ command: 'node', args: ['/mnt/src/packages/cli/bin/jianjioffice.cjs', 'mcp'] })
+    ).toEqual({ command: 'node', args: ['/mnt/src/packages/cli/bin/jianjingoffice.cjs', 'mcp'] })
   })
 
   it('recognises every launcher shape as ours', () => {
-    expect(isJianjiOfficeLauncher('/opt/JianjiOffice/resources/cli/jianjioffice')).toBe(true)
-    expect(isJianjiOfficeLauncher('C:\\JianjiOffice\\resources\\cli\\jianjioffice.cmd')).toBe(true)
-    expect(isJianjiOfficeLauncher('C:\\Program Files\\JianjiOffice\\JianjiOffice.exe')).toBe(true)
-    expect(isJianjiOfficeLauncher(WIN_APP.command, WIN_APP.args)).toBe(true)
+    expect(isJianjingOfficeLauncher('/opt/JianjingOffice/resources/cli/jianjingoffice')).toBe(true)
+    expect(isJianjingOfficeLauncher('C:\\JianjingOffice\\resources\\cli\\jianjingoffice.cmd')).toBe(
+      true,
+    )
+    expect(isJianjingOfficeLauncher('C:\\Program Files\\JianjingOffice\\JianjingOffice.exe')).toBe(
+      true,
+    )
+    expect(isJianjingOfficeLauncher(WIN_APP.command, WIN_APP.args)).toBe(true)
     expect(
-      isJianjiOfficeLauncher('node', ['C:\\src\\packages\\cli\\dist\\jianjioffice.cjs', 'mcp']),
+      isJianjingOfficeLauncher('node', ['C:\\src\\packages\\cli\\dist\\jianjingoffice.cjs', 'mcp']),
     ).toBe(true)
-    expect(isJianjiOfficeLauncher('npx', ['-y', 'other-mcp'])).toBe(false)
-    expect(isJianjiOfficeLauncher(null)).toBe(false)
+    expect(isJianjingOfficeLauncher('npx', ['-y', 'other-mcp'])).toBe(false)
+    expect(isJianjingOfficeLauncher(null)).toBe(false)
   })
 
   it('carries env in every config format', () => {
@@ -82,23 +88,23 @@ describe('mcp launch entry', () => {
       mkdirSync(join(home, d))
     const cursor = join(home, '.cursor', 'mcp.json')
     writeMcpEntry('cursor', cursor, WIN_APP)
-    expect(JSON.parse(readFileSync(cursor, 'utf-8')).mcpServers.jianjioffice).toEqual({
+    expect(JSON.parse(readFileSync(cursor, 'utf-8')).mcpServers.jianjingoffice).toEqual({
       type: 'stdio',
       ...WIN_APP,
     })
     const gemini = join(home, '.gemini', 'settings.json')
     writeMcpEntry('gemini', gemini, WIN_APP)
-    expect(JSON.parse(readFileSync(gemini, 'utf-8')).mcpServers.jianjioffice).toEqual(WIN_APP)
+    expect(JSON.parse(readFileSync(gemini, 'utf-8')).mcpServers.jianjingoffice).toEqual(WIN_APP)
     const copilot = join(home, '.copilot', 'mcp-config.json')
     writeMcpEntry('copilot', copilot, WIN_APP)
-    expect(JSON.parse(readFileSync(copilot, 'utf-8')).mcpServers.jianjioffice).toEqual({
+    expect(JSON.parse(readFileSync(copilot, 'utf-8')).mcpServers.jianjingoffice).toEqual({
       type: 'local',
       ...WIN_APP,
       tools: ['*'],
     })
     const opencode = join(home, 'opencode', 'opencode.json')
     writeMcpEntry('opencode', opencode, WIN_APP)
-    expect(JSON.parse(readFileSync(opencode, 'utf-8')).mcp.jianjioffice).toEqual({
+    expect(JSON.parse(readFileSync(opencode, 'utf-8')).mcp.jianjingoffice).toEqual({
       type: 'local',
       command: [WIN_APP.command, ...WIN_APP.args],
       enabled: true,
@@ -109,8 +115,8 @@ describe('mcp launch entry', () => {
     writeMcpEntry('codex', codex, WIN_APP)
     expect(readFileSync(codex, 'utf-8')).toBe(
       '[mcp_servers.other]\ncommand = "npx"\n\n' +
-        `[mcp_servers.jianjioffice]\ncommand = ${JSON.stringify(WIN_APP.command)}\nargs = ${JSON.stringify(WIN_APP.args)}\n\n` +
-        '[mcp_servers.jianjioffice.env]\nELECTRON_RUN_AS_NODE = "1"\n',
+        `[mcp_servers.jianjingoffice]\ncommand = ${JSON.stringify(WIN_APP.command)}\nargs = ${JSON.stringify(WIN_APP.args)}\n\n` +
+        '[mcp_servers.jianjingoffice.env]\nELECTRON_RUN_AS_NODE = "1"\n',
     )
     for (const [id, file] of [
       ['cursor', cursor],
@@ -121,11 +127,11 @@ describe('mcp launch entry', () => {
     ] as const) {
       expect(readMcpEntry(id, file, WIN_APP).status, id).toBe('registered')
       expect(
-        readMcpEntry(id, file, { command: '/elsewhere/cli/jianjioffice', args: ['mcp'] }).status,
+        readMcpEntry(id, file, { command: '/elsewhere/cli/jianjingoffice', args: ['mcp'] }).status,
         id,
       ).toBe('stale')
     }
-    expect(mcpSnippet('codex', WIN_APP)).toContain('[mcp_servers.jianjioffice.env]')
+    expect(mcpSnippet('codex', WIN_APP)).toContain('[mcp_servers.jianjingoffice.env]')
   })
 
   it('recognises an entry that asks for compact schemas as registered, not stale', () => {
@@ -133,23 +139,26 @@ describe('mcp launch entry', () => {
     const compact = withCompactSchemas(WIN_APP)
     expect(compact.env).toEqual({
       ELECTRON_RUN_AS_NODE: '1',
-      JIANJIOFFICE_MCP_COMPACT_SCHEMAS: '1',
+      JIANJINGOFFICE_MCP_COMPACT_SCHEMAS: '1',
     })
-    const exists = (p: string) => p === `${WIN_DIR}\\..\\..\\JianjiOffice.exe`
+    const exists = (p: string) => p === `${WIN_DIR}\\..\\..\\JianjingOffice.exe`
     expect(
       mcpLaunch({ status: 'present', launcherDir: WIN_DIR }, { compactSchemas: true }),
     ).toEqual(compact)
     expect(
-      mcpLaunchFromLauncher(`${WIN_DIR}\\jianjioffice.cmd`, { exists, compactSchemas: true }),
+      mcpLaunchFromLauncher(`${WIN_DIR}\\jianjingoffice.cmd`, { exists, compactSchemas: true }),
     ).toEqual(compact)
     expect(
-      mcpLaunchFromLauncher('/Applications/JianjiOffice.app/Contents/Resources/cli/jianjioffice', {
-        compactSchemas: true,
-      }),
+      mcpLaunchFromLauncher(
+        '/Applications/JianjingOffice.app/Contents/Resources/cli/jianjingoffice',
+        {
+          compactSchemas: true,
+        },
+      ),
     ).toEqual({
-      command: '/Applications/JianjiOffice.app/Contents/Resources/cli/jianjioffice',
+      command: '/Applications/JianjingOffice.app/Contents/Resources/cli/jianjingoffice',
       args: ['mcp'],
-      env: { JIANJIOFFICE_MCP_COMPACT_SCHEMAS: '1' },
+      env: { JIANJINGOFFICE_MCP_COMPACT_SCHEMAS: '1' },
     })
 
     const cursor = join(home, 'mcp.json')
@@ -168,7 +177,7 @@ describe('mcp launch entry', () => {
 
     const dsh = join(home, 'cordis.patch.yml')
     writeMcpEntry('dsh', dsh, compact)
-    expect(readFileSync(dsh, 'utf-8')).toContain("JIANJIOFFICE_MCP_COMPACT_SCHEMAS: '1'")
+    expect(readFileSync(dsh, 'utf-8')).toContain("JIANJINGOFFICE_MCP_COMPACT_SCHEMAS: '1'")
     expect(readMcpEntry('dsh', dsh, WIN_APP)).toMatchObject({
       status: 'registered',
       compactSchemas: true,
@@ -176,18 +185,18 @@ describe('mcp launch entry', () => {
 
     const codex = join(home, 'config.toml')
     writeMcpEntry('codex', codex, compact)
-    expect(readFileSync(codex, 'utf-8')).toContain('JIANJIOFFICE_MCP_COMPACT_SCHEMAS = "1"')
+    expect(readFileSync(codex, 'utf-8')).toContain('JIANJINGOFFICE_MCP_COMPACT_SCHEMAS = "1"')
     expect(readMcpEntry('codex', codex, WIN_APP)).toMatchObject({
       status: 'registered',
       compactSchemas: true,
     })
   })
 
-  it('treats the app snippet entry (JianjiOffice.exe on jianjioffice.cjs) as ours, not occupied', () => {
+  it('treats the app snippet entry (JianjingOffice.exe on jianjingoffice.cjs) as ours, not occupied', () => {
     const home = tempDir()
     const file = join(home, 'mcp.json')
-    writeFileSync(file, JSON.stringify({ mcpServers: { jianjioffice: WIN_APP } }))
-    const posix = { command: '/opt/JianjiOffice/resources/cli/jianjioffice', args: ['mcp'] }
+    writeFileSync(file, JSON.stringify({ mcpServers: { jianjingoffice: WIN_APP } }))
+    const posix = { command: '/opt/JianjingOffice/resources/cli/jianjingoffice', args: ['mcp'] }
     expect(readMcpEntry('cursor', file, posix)).toEqual({
       status: 'stale',
       command: WIN_APP.command,
@@ -195,14 +204,16 @@ describe('mcp launch entry', () => {
     writeFileSync(
       file,
       JSON.stringify({
-        mcpServers: { jianjioffice: { command: 'node', args: ['/src/dist/jianjioffice.cjs', 'mcp'] } },
+        mcpServers: {
+          jianjingoffice: { command: 'node', args: ['/src/dist/jianjingoffice.cjs', 'mcp'] },
+        },
       }),
     )
     expect(readMcpEntry('cursor', file, posix).status).toBe('stale')
     const toml = join(home, 'config.toml')
     writeFileSync(
       toml,
-      `[mcp_servers.jianjioffice]\ncommand = ${JSON.stringify(WIN_APP.command)}\nargs = ${JSON.stringify(WIN_APP.args)}\n[mcp_servers.jianjioffice.env]\nELECTRON_RUN_AS_NODE = "1"\n`,
+      `[mcp_servers.jianjingoffice]\ncommand = ${JSON.stringify(WIN_APP.command)}\nargs = ${JSON.stringify(WIN_APP.args)}\n[mcp_servers.jianjingoffice.env]\nELECTRON_RUN_AS_NODE = "1"\n`,
     )
     expect(readMcpEntry('codex', toml, posix).status).toBe('stale')
     expect(readMcpEntry('codex', toml, WIN_APP).status).toBe('registered')

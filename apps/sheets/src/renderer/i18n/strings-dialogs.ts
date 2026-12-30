@@ -1,4 +1,4 @@
-import { defineStrings } from '@jianjioffice/i18n'
+import { defineStrings } from '@jianjingoffice/i18n'
 import { zh } from './dialogs/zh'
 import { en } from './dialogs/en'
 import { ja } from './dialogs/ja'

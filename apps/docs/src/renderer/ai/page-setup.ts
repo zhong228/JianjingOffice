@@ -5,7 +5,7 @@ import {
   gutterSide,
   type SectionInfo,
   type SectionSettings,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type { AgentToolDef } from '../../shared/ipc'
 
 /**

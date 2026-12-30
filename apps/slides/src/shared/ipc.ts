@@ -1,5 +1,5 @@
 import type { CreateDocumentRequest, CreateDocumentResult } from './create-document'
-import type { AiPanelPrefs, ThemeColorPick, ThemePaletteCell } from '@jianjioffice/ui'
+import type { AiPanelPrefs, ThemeColorPick, ThemePaletteCell } from '@jianjingoffice/ui'
 /**
  * slides main-process <-> renderer IPC contract (Phase 3: open/save/edit, AI not included yet).
  *
@@ -9,7 +9,7 @@ import type { AiPanelPrefs, ThemeColorPick, ThemePaletteCell } from '@jianjioffi
  * renderer sends edit intents (text/geometry changes) back to the main process, which applies
  * them to the model and rebuilds the RenderSlide.
  */
-import type { RenderSlide, TextLine } from '@jianjioffice/pptx-render'
+import type { RenderSlide, TextLine } from '@jianjingoffice/pptx-render'
 import type { PictureAlternates } from './picture-alternates'
 import type { NotesMath } from './notes-math'
 import type { CommandId, CommandMenuState } from './commands'
@@ -19,17 +19,21 @@ import type {
   PictureFormatPatch,
   SlideComment,
   SectionInfo,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import type {
   SlideTransitionKind,
   SlideTransitionVariant,
-} from '@jianjioffice/pptx-engine/transition-kinds'
-import type { AnimPresetKind } from '@jianjioffice/pptx-engine/anim-presets'
-import type { FontSizeStep } from '@jianjioffice/pptx-ops/font-size'
+} from '@jianjingoffice/pptx-engine/transition-kinds'
+import type { AnimPresetKind } from '@jianjingoffice/pptx-engine/anim-presets'
+import type { FontSizeStep } from '@jianjingoffice/pptx-ops/font-size'
 // the font catalog's shape is the store's to declare, not a copy kept in step by hand
-import type { CatalogEntry as FontCatalogEntry } from '@jianjioffice/electron-utils/font-store'
-import type { PrintDuplex, PrintJobOptions, PrinterInfo } from '@jianjioffice/electron-utils/print-job'
-import type { PrinterOption } from '@jianjioffice/electron-utils/printer-options'
+import type { CatalogEntry as FontCatalogEntry } from '@jianjingoffice/electron-utils/font-store'
+import type {
+  PrintDuplex,
+  PrintJobOptions,
+  PrinterInfo,
+} from '@jianjingoffice/electron-utils/print-job'
+import type { PrinterOption } from '@jianjingoffice/electron-utils/printer-options'
 
 export type { PrintDuplex, PrintJobOptions, PrinterInfo }
 export type { PrinterOption }
@@ -38,8 +42,8 @@ import type {
   AiSettings,
   AiStreamChunk,
   AiStreamRequest,
-  JianjiOfficeAccountStatus,
-} from '@jianjioffice/ai-provider'
+  JianjingOfficeAccountStatus,
+} from '@jianjingoffice/ai-provider'
 
 import type {
   EditRun,
@@ -50,7 +54,7 @@ import type {
   ApplyEditScriptOp,
   LinkTargetOp,
   ActionTargetOp,
-} from '@jianjioffice/pptx-ops'
+} from '@jianjingoffice/pptx-ops'
 
 // edit payload types moved to the op package; re-exported so IPC consumers keep one import site
 export type {
@@ -72,7 +76,7 @@ export type {
   NotesPageText,
   PageHeaderFooter,
   PageMasterPlaceholder,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import type {
   HandoutSetup,
   NotesPageFrames,
@@ -80,9 +84,9 @@ import type {
   PageHeaderFooter,
   PageMasterKind,
   PageMasterPlaceholder,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 
-// Canonical definitions of AI-related types live in @jianjioffice/ai-provider / @jianjioffice/agent-core (shared with docs)
+// Canonical definitions of AI-related types live in @jianjingoffice/ai-provider / @jianjingoffice/agent-core (shared with docs)
 export type {
   AiProviderConfig,
   AiProviderId,
@@ -90,10 +94,10 @@ export type {
   AiSettings,
   AiStreamChunk,
   AiStreamRequest,
-  JianjiOfficeAccountStatus,
-} from '@jianjioffice/ai-provider'
-export { AI_PROVIDERS } from '@jianjioffice/ai-provider/browser'
-export type { AgentToolCall, AgentToolDef } from '@jianjioffice/agent-core'
+  JianjingOfficeAccountStatus,
+} from '@jianjingoffice/ai-provider'
+export { AI_PROVIDERS } from '@jianjingoffice/ai-provider/browser'
+export type { AgentToolCall, AgentToolDef } from '@jianjingoffice/agent-core'
 
 export type UiTheme = 'light' | 'dark' | 'system'
 
@@ -3066,17 +3070,17 @@ export interface SlidesApi {
   openAiModelSettings: () => Promise<void>
   /** shell only: switch to Home and open Settings › Integrations (the skills list) */
   openSkillsSettings: () => Promise<void>
-  /** the skills installed into JianjiOffice's own folder */
+  /** the skills installed into JianjingOffice's own folder */
   skillsList: () => Promise<UserSkillEntry[]>
   /** one installed skill's body, by name; the main process resolves the path */
   skillText: (name: string) => Promise<string>
   aiStream: (request: AiStreamRequest) => Promise<void>
   aiStreamCancel: (requestId: string) => Promise<void>
-  /** JianjiOffice account status (gsk login state); with withEmail also fetches the email (needs a network request, slower) */
-  aiGskStatus: (withEmail?: boolean) => Promise<JianjiOfficeAccountStatus>
-  /** Open the browser to log into JianjiOffice (fire-and-forget; aiGskStatus turns logged-in once done) */
+  /** JianjingOffice account status (gsk login state); with withEmail also fetches the email (needs a network request, slower) */
+  aiGskStatus: (withEmail?: boolean) => Promise<JianjingOfficeAccountStatus>
+  /** Open the browser to log into JianjingOffice (fire-and-forget; aiGskStatus turns logged-in once done) */
   aiGskLogin: () => Promise<void>
-  /** A browser-approved JianjiOffice login landed (whichever surface started it) */
+  /** A browser-approved JianjingOffice login landed (whichever surface started it) */
   onGskLoginLanded: (handler: () => void) => () => void
   /** Record a run that ended without a usable reply, for post-mortem (fire-and-forget, never throws) */
   aiLogRunFailure: (entry: AiRunFailure) => Promise<void>
@@ -3128,7 +3132,7 @@ export interface SlidesApi {
     ext?: string
     keepSrcRect?: boolean
   }) => Promise<RenderSlide | null>
-  /** gsk (JianjiOffice) AI image generation/editing, returns the image URL (error prompts login when logged out) */
+  /** gsk (JianjingOffice) AI image generation/editing, returns the image URL (error prompts login when logged out) */
   generateImage: (op: {
     prompt: string
     model?: string
@@ -3137,7 +3141,7 @@ export interface SlidesApi {
     imageSize?: string
     transparentBackground?: boolean
   }) => Promise<{ url?: string; error?: string }>
-  /** gsk (JianjiOffice) media analysis: image/audio/video content understanding, returns analysis text */
+  /** gsk (JianjingOffice) media analysis: image/audio/video content understanding, returns analysis text */
   analyzeMedia: (op: {
     mediaUrls: string[]
     requirements: string

@@ -1,6 +1,6 @@
 {
-  "name": "@jianjioffice/odf2ooxml",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/odf2ooxml",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -14,8 +14,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@jianjioffice/docx-engine": "*",
-    "@jianjioffice/pptx-engine": "*",
+    "@jianjingoffice/docx-engine": "*",
+    "@jianjingoffice/pptx-engine": "*",
     "fast-xml-parser": "^5.12.1",
     "jszip": "^3.10.1"
   },

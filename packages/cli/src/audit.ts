@@ -4,8 +4,8 @@ import { dirname, join } from 'node:path'
 
 /**
  * One JSON line per executed command, so the person who let an agent loose
- * with jianjioffice can see afterwards what it touched. Default location
- * ~/.jianjioffice/cli-audit.jsonl; JIANJIOFFICE_AUDIT_LOG=<path> redirects, `off`
+ * with jianjingoffice can see afterwards what it touched. Default location
+ * ~/.jianjingoffice/cli-audit.jsonl; JIANJINGOFFICE_AUDIT_LOG=<path> redirects, `off`
  * disables. Never throws: a failed audit write must not fail the command.
  */
 export interface AuditRecord {
@@ -21,10 +21,10 @@ export interface AuditRecord {
 const MAX_BYTES = 2_000_000
 
 export function auditLogPath(env: NodeJS.ProcessEnv): string | null {
-  const raw = env.JIANJIOFFICE_AUDIT_LOG?.trim()
+  const raw = env.JIANJINGOFFICE_AUDIT_LOG?.trim()
   if (raw?.toLowerCase() === 'off') return null
   if (raw) return raw
-  return join(env.JIANJIOFFICE_AUTH_DIR || join(homedir(), '.jianjioffice'), 'cli-audit.jsonl')
+  return join(env.JIANJINGOFFICE_AUTH_DIR || join(homedir(), '.jianjingoffice'), 'cli-audit.jsonl')
 }
 
 export function appendAudit(env: NodeJS.ProcessEnv, record: AuditRecord): void {

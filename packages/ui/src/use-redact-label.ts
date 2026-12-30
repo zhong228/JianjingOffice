@@ -4,7 +4,7 @@ import {
   MAX_LABEL_LENGTH,
   placeholderSource,
   sanitizeLabel,
-} from '@jianjioffice/agent-core/redact-core'
+} from '@jianjingoffice/agent-core/redact-core'
 import { useImeEnterGuard } from './ime-enter'
 
 /**

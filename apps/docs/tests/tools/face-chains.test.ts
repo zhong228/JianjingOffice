@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import wordFaces from '@jianjioffice/font-metrics/word-faces.json'
+import wordFaces from '@jianjingoffice/font-metrics/word-faces.json'
 import { cssFontFamily, setDocFontTable } from '../../src/renderer/text-layout/font-rules'
 
 const out = process.env.FACE_CHAINS_OUT ?? ''

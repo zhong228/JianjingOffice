@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 test('an object is given an address, which its mark opens, and which is saved with it', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-link-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-link-'))
   const source = join(dir, 'link.whiteboard')
   await writeFile(
     source,
@@ -56,7 +56,7 @@ test('an object is given an address, which its mark opens, and which is saved wi
     })
     const opened = () =>
       app.evaluate(() => (globalThis as { __openedLinks?: string[] }).__openedLinks)
-    const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
     if (await ai.count()) await ai.click()
     const rect = board.locator('[data-shape="a"] rect').first()
     const mark = board.locator('[data-link="a"]')

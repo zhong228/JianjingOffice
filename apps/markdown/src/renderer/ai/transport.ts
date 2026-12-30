@@ -1,5 +1,5 @@
-import { createIpcTransport, type AgentTransport } from '@jianjioffice/agent-core'
-import type { AiSettings } from '@jianjioffice/ai-provider'
+import { createIpcTransport, type AgentTransport } from '@jianjingoffice/agent-core'
+import type { AiSettings } from '@jianjingoffice/ai-provider'
 import { t } from '../i18n/locale'
 
 /** The shared IPC transport wired to the markdown preload bridge (window.markdownApi). */

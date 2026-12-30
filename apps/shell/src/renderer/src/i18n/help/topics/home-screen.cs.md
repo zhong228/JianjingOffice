@@ -1,14 +1,13 @@
 # Obrazovka domovské stránky: kde žijí vaše soubory
 
-Domů je startovní stránka JianjiOffice: navigační panel vlevo, seznamy souborů a karty pro rychlé vytvoření vpravo.
-
+Domů je startovní stránka JianjingOffice: navigační panel vlevo, seznamy souborů a karty pro rychlé vytvoření vpravo.
 
 ## Navigace v postranním panelu
 
 - **Nedávné**: soubory, které jste nedávno otevřeli. Každý řádek nese svůj čas — dnes, včera nebo datum.
 - **Oblíbené**: soubory, které jste si označili hvězdičkou. Přejděte na řádek souboru a klikněte na hvězdičku, abyste jej přidali nebo odebrali. **Přesunout do skupiny** v nabídce ⋯ třídí soubory s hvězdičkou do pojmenovaných skupin; zobrazení S hvězdičkou se podle nich filtruje.
 - **Ask AI**: panel znalostní báze — ptejte se a dostávejte odpovědi s citacemi z vašich souborů s hvězdičkou (viz níže).
-- **JianjiOffice Projects**: po přihlášení k účtu JianjiOffice zobrazí projekty, které jste vytvořili na webu pomocí JianjiOffice AI; kliknutím na projekt pokračujete v úpravách v prohlížeči. K dispozici je vyhledávání, řazení podle času, obnovení a načtení dalších.
+- **JianjingOffice Projects**: po přihlášení k účtu JianjingOffice zobrazí projekty, které jste vytvořili na webu pomocí JianjingOffice AI; kliknutím na projekt pokračujete v úpravách v prohlížeči. K dispozici je vyhledávání, řazení podle času, obnovení a načtení dalších.
 - **Složky**: adresáře, které do postranního panelu přidáte tlačítkem **Přidat složku…** nebo do něj přetáhnete ze správce souborů. Každý se stane kořenem, který můžete otevřít, vytvořit v něm podsložky, přejmenovat a odebrat; ten, který se stane nedostupným, se zobrazí jako nedostupný a lze ho ze seznamu sundat. **Nová složka** vytvoří další.
 
 Zde není žádná položka Koš. Odstraněné soubory putují do systémového koše a jejich obnova je věcí operačního systému.
@@ -35,7 +34,7 @@ Zaškrtněte pole u řádku nebo klepněte s ⌘/ctrl, abyste vytvořili výběr
 Vyhledávací pole nahoře filtruje najednou dvě věci:
 
 - **Názvy souborů**: rychlé filtrování podle názvu.
-- **Obsah souborů**: JianjiOffice na pozadí indexuje vaše soubory (text uvnitř docx/xlsx/pptx/pdf/md/html), takže hledáním v textu najdete i soubory. Rozsah a přepínače se nastavují v nastavení vyhledávání.
+- **Obsah souborů**: JianjingOffice na pozadí indexuje vaše soubory (text uvnitř docx/xlsx/pptx/pdf/md/html), takže hledáním v textu najdete i soubory. Rozsah a přepínače se nastavují v nastavení vyhledávání.
 
 ## Karty rychlého startu
 
@@ -60,12 +59,12 @@ Co která karta dělá:
 
 - Nejdřív dejte souborům hvězdičku (jakýkoli typ, který aplikace čte); hlavička panelu počítá korpus a prázdná báze vás vyzve, něco si označit.
 - Odpovědi citují zdrojové soubory; kliknutí na citaci otevře soubor v jeho editoru.
-- Vyžaduje přihlášení ke JianjiOffice. Konverzace se ukládají místně a zůstávají i po restartu: lišta **Konverzace** nahoře vypisuje vaše vlákna podle první otázky, s tlačítkem **Nová konverzace** a tlačítkem pro smazání na každém čipu. Každou odpověď lze uložit samostatně jako Markdown nebo Word; každý čip exportuje svou konverzaci do JSON a tlačítko pro export na liště zabalí všechny konverzace do archivu ZIP.
+- Vyžaduje přihlášení ke JianjingOffice. Konverzace se ukládají místně a zůstávají i po restartu: lišta **Konverzace** nahoře vypisuje vaše vlákna podle první otázky, s tlačítkem **Nová konverzace** a tlačítkem pro smazání na každém čipu. Každou odpověď lze uložit samostatně jako Markdown nebo Word; každý čip exportuje svou konverzaci do JSON a tlačítko pro export na liště zabalí všechny konverzace do archivu ZIP.
 - Hledání běží na lokálním indexu souborů jako na Domově; zmizelé soubory z korpusu tiše vypadnou.
 - Skupiny organizují jen seznam S hvězdičkou — znalostní báze vždy zahrnuje všechny soubory s hvězdičkou.
 
-## Projekty v cloudu (JianjiOffice Projects)
+## Projekty v cloudu (JianjingOffice Projects)
 
-- Při prvním použití je nutné přihlásit se k účtu JianjiOffice (postup s kódem zařízení: JianjiOffice zobrazí kód a vy dokončíte přihlášení v prohlížeči).
+- Při prvním použití je nutné přihlásit se k účtu JianjingOffice (postup s kódem zařízení: JianjingOffice zobrazí kód a vy dokončíte přihlášení v prohlížeči).
 - Seznam projektů se synchronizuje s webem; Otevřít v prohlížeči vás přesune tam, kde lze pokračovat.
 - Nepřihlášení nijak neomezuje žádnou místní funkci.

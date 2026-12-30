@@ -4,7 +4,6 @@ Setiap editor boleh memanggil panel AI. Pilih sesuatu, berikan arahan, dan lihat
 
 ## Membuka dan menggunakannya
 
-
 - Akses kepada panel ini ialah melalui **butang AI** pada reben setiap editor, **Tanya AI** dalam menu konteks, atau Tanya AI pada bar anotasi.
 - Terangkan tugas itu dalam bahasa biasa, kemudian tekan Enter.
 - Balasan dipaparkan secara berperingkat. Apabila AI memerlukan alatan, ia akan menggunakan alatan itu dan meneruskan sehingga selesai.
@@ -37,5 +36,5 @@ Setiap editor boleh memanggil panel AI. Pilih sesuatu, berikan arahan, dan lihat
 
 ## Privasi
 
-- Arahan dan kandungan dokumen yang berkaitan dihantar ke **perkhidmatan model yang anda konfigurasikan**, iaitu JianjiOffice yang dihoskan atau titik akhir tersuai. Tanpa konfigurasi, tiada apa-apa yang dihantar.
+- Arahan dan kandungan dokumen yang berkaitan dihantar ke **perkhidmatan model yang anda konfigurasikan**, iaitu JianjingOffice yang dihoskan atau titik akhir tersuai. Tanpa konfigurasi, tiada apa-apa yang dihantar.
 - Fail setempat tidak dimuat naik ke tempat lain. Kunci BYOK disimpan dalam fail tetapan aplikasi pada mesin ini dan dihantar hanya dalam pengepala permintaan.

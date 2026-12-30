@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../i18n/locale'
 import { clampDocsZoom, DOCS_ZOOM_MAX, DOCS_ZOOM_MIN, type ZoomFitMode } from '../wheel-zoom'
 import { useModalKeys } from './modal-keys'
-import { NumberSpin } from '@jianjioffice/ui'
+import { NumberSpin } from '@jianjingoffice/ui'
 
 const PRESETS = [200, 100, 75] as const
 type Preset = (typeof PRESETS)[number]

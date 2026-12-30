@@ -94,7 +94,7 @@ async function launch(
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()
@@ -212,7 +212,7 @@ async function inShow(
 
 test('an effect on a trigger plays when its object is clicked in the show, not when the slide advances', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-anim-trigger-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-anim-trigger-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const pick = { timeout: 15_000 }

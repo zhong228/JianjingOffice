@@ -13,7 +13,7 @@ async function part(path: string, name: string): Promise<string> {
   return zip.file(name)!.async('string')
 }
 
-describe('jianjioffice create --type xlsx / sheet', () => {
+describe('jianjingoffice create --type xlsx / sheet', () => {
   it('builds a workbook from a JSON table with formulas', async () => {
     const dir = tempDir()
     const table = join(dir, 'table.json')
@@ -402,7 +402,7 @@ describe('jianjioffice create --type xlsx / sheet', () => {
   )
 })
 
-describe('jianjioffice sheet read: --cols, --max-rows, --where, --stats', () => {
+describe('jianjingoffice sheet read: --cols, --max-rows, --where, --stats', () => {
   async function book(dir: string): Promise<string> {
     const table = join(dir, 'r.json')
     writeFileSync(
@@ -515,7 +515,7 @@ describe('jianjioffice sheet read: --cols, --max-rows, --where, --stats', () => 
   })
 })
 
-describe('jianjioffice convert xlsx → csv', () => {
+describe('jianjingoffice convert xlsx → csv', () => {
   it.skipIf(!sidecar)('writes the active sheet as displayed text with a BOM', async () => {
     const dir = tempDir()
     const table = join(dir, 'table.json')

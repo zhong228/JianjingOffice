@@ -24,20 +24,20 @@ describe('installCliLink', () => {
     const dir = tempDir()
     const bin = join(dir, 'bin')
     mkdirSync(bin)
-    const launcher = join(dir, 'app', 'jianjioffice')
+    const launcher = join(dir, 'app', 'jianjingoffice')
     mkdirSync(join(dir, 'app'))
     writeFileSync(launcher, '#!/bin/sh\n')
     expect(inspectCliLink({ launcher, platform: 'linux', candidateDirs: [bin] }).status).toBe(
       'missing',
     )
     const first = installCliLink({ launcher, platform: 'linux', candidateDirs: [bin] })
-    expect(first).toEqual({ status: 'linked', location: join(bin, 'jianjioffice') })
-    expect(readlinkSync(join(bin, 'jianjioffice'))).toBe(launcher)
+    expect(first).toEqual({ status: 'linked', location: join(bin, 'jianjingoffice') })
+    expect(readlinkSync(join(bin, 'jianjingoffice'))).toBe(launcher)
     const again = installCliLink({ launcher, platform: 'linux', candidateDirs: [bin] })
     expect(again.status).toBe('present')
     expect(inspectCliLink({ launcher, platform: 'linux', candidateDirs: [bin] })).toEqual({
       status: 'present',
-      location: join(bin, 'jianjioffice'),
+      location: join(bin, 'jianjingoffice'),
     })
   })
 
@@ -45,28 +45,28 @@ describe('installCliLink', () => {
     const dir = tempDir()
     const bin = join(dir, 'bin')
     mkdirSync(bin)
-    const launcher = join(dir, 'new-app', 'cli', 'jianjioffice')
+    const launcher = join(dir, 'new-app', 'cli', 'jianjingoffice')
     mkdirSync(join(dir, 'new-app', 'cli'), { recursive: true })
     writeFileSync(launcher, '')
-    symlinkSync(join(dir, 'old-app', 'cli', 'jianjioffice'), join(bin, 'jianjioffice'))
+    symlinkSync(join(dir, 'old-app', 'cli', 'jianjingoffice'), join(bin, 'jianjingoffice'))
     expect(inspectCliLink({ launcher, platform: 'linux', candidateDirs: [bin] }).status).toBe(
       'missing',
     )
     expect(installCliLink({ launcher, platform: 'linux', candidateDirs: [bin] }).status).toBe(
       'linked',
     )
-    expect(readlinkSync(join(bin, 'jianjioffice'))).toBe(launcher)
+    expect(readlinkSync(join(bin, 'jianjingoffice'))).toBe(launcher)
 
     const npm = join(dir, 'npm-bin')
     mkdirSync(npm)
-    const npmTarget = join(dir, 'lib', 'node_modules', 'jianjioffice', 'bin', 'jianjioffice.js')
+    const npmTarget = join(dir, 'lib', 'node_modules', 'jianjingoffice', 'bin', 'jianjingoffice.js')
     mkdirSync(join(npmTarget, '..'), { recursive: true })
     writeFileSync(npmTarget, '')
-    symlinkSync(npmTarget, join(npm, 'jianjioffice'))
+    symlinkSync(npmTarget, join(npm, 'jianjingoffice'))
     expect(installCliLink({ launcher, platform: 'linux', candidateDirs: [npm] }).status).toBe(
       'occupied',
     )
-    expect(readlinkSync(join(npm, 'jianjioffice'))).toBe(npmTarget)
+    expect(readlinkSync(join(npm, 'jianjingoffice'))).toBe(npmTarget)
     expect(inspectCliLink({ launcher, platform: 'linux', candidateDirs: [npm] }).status).toBe(
       'occupied',
     )
@@ -74,22 +74,22 @@ describe('installCliLink', () => {
     mkdirSync(spare)
     expect(inspectCliLink({ launcher, platform: 'linux', candidateDirs: [npm, spare] })).toEqual({
       status: 'missing',
-      location: join(spare, 'jianjioffice'),
+      location: join(spare, 'jianjingoffice'),
       manual: expect.any(String),
     })
     expect(installCliLink({ launcher, platform: 'linux', candidateDirs: [npm, spare] })).toEqual({
       status: 'linked',
-      location: join(spare, 'jianjioffice'),
+      location: join(spare, 'jianjingoffice'),
     })
 
     const taken = join(dir, 'taken')
     mkdirSync(taken)
-    writeFileSync(join(taken, 'jianjioffice'), 'someone else')
+    writeFileSync(join(taken, 'jianjingoffice'), 'someone else')
     const occupied = installCliLink({ launcher, platform: 'linux', candidateDirs: [taken] })
     expect(occupied.status).toBe('occupied')
     expect(occupied.manual).toContain('sudo')
     expect(occupied.manual).toContain('ln -sf')
-    expect(lstatSync(join(taken, 'jianjioffice')).isSymbolicLink()).toBe(false)
+    expect(lstatSync(join(taken, 'jianjingoffice')).isSymbolicLink()).toBe(false)
     expect(inspectCliLink({ launcher, platform: 'linux', candidateDirs: [taken] }).status).toBe(
       'occupied',
     )
@@ -107,58 +107,68 @@ describe('installCliLink', () => {
     }
   })
 
-  it('owns only launchers shipped with the app, not any path ending in /cli/jianjioffice (jianjioffice#895)', () => {
+  it('owns only launchers shipped with the app, not any path ending in /cli/jianjingoffice (jianjingoffice#895)', () => {
     const dir = tempDir()
-    const launcher = join(dir, 'JianjiOffice.app', 'Contents', 'Resources', 'cli', 'jianjioffice')
+    const launcher = join(
+      dir,
+      'JianjingOffice.app',
+      'Contents',
+      'Resources',
+      'cli',
+      'jianjingoffice',
+    )
     mkdirSync(join(launcher, '..'), { recursive: true })
     writeFileSync(launcher, '#!/bin/sh\n')
-    writeFileSync(join(launcher, '..', 'jianjioffice.cjs'), '')
+    writeFileSync(join(launcher, '..', 'jianjingoffice.cjs'), '')
 
-    const vendor = join(dir, 'opt', 'vendor', 'cli', 'jianjioffice')
+    const vendor = join(dir, 'opt', 'vendor', 'cli', 'jianjingoffice')
     mkdirSync(join(vendor, '..'), { recursive: true })
     writeFileSync(vendor, '#!/bin/sh\necho vendor\n')
     expect(isOurLauncher(vendor, launcher)).toBe(false)
     const bin = join(dir, 'bin')
     mkdirSync(bin)
-    symlinkSync(vendor, join(bin, 'jianjioffice'))
+    symlinkSync(vendor, join(bin, 'jianjingoffice'))
     expect(installCliLink({ launcher, platform: 'linux', candidateDirs: [bin] })).toEqual({
       status: 'occupied',
-      location: join(bin, 'jianjioffice'),
+      location: join(bin, 'jianjingoffice'),
       manual: expect.any(String),
     })
-    expect(readlinkSync(join(bin, 'jianjioffice'))).toBe(vendor)
+    expect(readlinkSync(join(bin, 'jianjingoffice'))).toBe(vendor)
     expect(inspectCliLink({ launcher, platform: 'linux', candidateDirs: [bin] }).status).toBe(
       'occupied',
     )
 
     const dead = join(dir, 'dead-bin')
     mkdirSync(dead)
-    symlinkSync(join(dir, 'gone', 'cli', 'jianjioffice'), join(dead, 'jianjioffice'))
+    symlinkSync(join(dir, 'gone', 'cli', 'jianjingoffice'), join(dead, 'jianjingoffice'))
     expect(installCliLink({ launcher, platform: 'linux', candidateDirs: [dead] }).status).toBe(
       'linked',
     )
-    expect(readlinkSync(join(dead, 'jianjioffice'))).toBe(launcher)
+    expect(readlinkSync(join(dead, 'jianjingoffice'))).toBe(launcher)
 
-    const older = join(dir, 'opt', 'JianjiOffice', 'resources', 'cli', 'jianjioffice')
+    const older = join(dir, 'opt', 'JianjingOffice', 'resources', 'cli', 'jianjingoffice')
     mkdirSync(join(older, '..'), { recursive: true })
     writeFileSync(older, '#!/bin/sh\n')
-    writeFileSync(join(older, '..', 'jianjioffice.cjs'), '')
+    writeFileSync(join(older, '..', 'jianjingoffice.cjs'), '')
     expect(isOurLauncher(older, launcher)).toBe(true)
     const upgraded = join(dir, 'upgraded-bin')
     mkdirSync(upgraded)
-    symlinkSync(older, join(upgraded, 'jianjioffice'))
+    symlinkSync(older, join(upgraded, 'jianjingoffice'))
     expect(installCliLink({ launcher, platform: 'linux', candidateDirs: [upgraded] }).status).toBe(
       'linked',
     )
-    expect(readlinkSync(join(upgraded, 'jianjioffice'))).toBe(launcher)
+    expect(readlinkSync(join(upgraded, 'jianjingoffice'))).toBe(launcher)
 
     const alias = join(dir, 'Applications')
-    symlinkSync(join(dir, 'JianjiOffice.app'), alias, 'dir')
-    const viaAlias = join(alias, 'Contents', 'Resources', 'cli', 'jianjioffice')
+    symlinkSync(join(dir, 'JianjingOffice.app'), alias, 'dir')
+    const viaAlias = join(alias, 'Contents', 'Resources', 'cli', 'jianjingoffice')
     expect(isOurLauncher(viaAlias, launcher)).toBe(true)
     const relative = join(dir, 'relative-bin')
     mkdirSync(relative)
-    symlinkSync(join('..', 'opt', 'vendor', 'cli', 'jianjioffice'), join(relative, 'jianjioffice'))
+    symlinkSync(
+      join('..', 'opt', 'vendor', 'cli', 'jianjingoffice'),
+      join(relative, 'jianjingoffice'),
+    )
     expect(installCliLink({ launcher, platform: 'linux', candidateDirs: [relative] }).status).toBe(
       'occupied',
     )
@@ -166,12 +176,12 @@ describe('installCliLink', () => {
 
   it('reports a missing /usr/local/bin as unwritable instead of skipping it', () => {
     const dir = tempDir()
-    const launcher = join(dir, 'jianjioffice')
+    const launcher = join(dir, 'jianjingoffice')
     writeFileSync(launcher, '')
     const absent = join(dir, 'no-such-bin')
     const r = installCliLink({ launcher, platform: 'linux', candidateDirs: [absent] })
     expect(r.status).toBe('unwritable')
-    expect(r.location).toBe(join(absent, 'jianjioffice'))
+    expect(r.location).toBe(join(absent, 'jianjingoffice'))
     expect(r.manual).toContain('mkdir -p /usr/local/bin')
     expect(defaultCandidateDirs('darwin')[0]).toBe('/usr/local/bin')
 
@@ -181,7 +191,7 @@ describe('installCliLink', () => {
     expect(inspectCliLink({ launcher, platform: 'darwin', candidateDirs: [absent, brew] })).toEqual(
       {
         status: 'missing',
-        location: join(brew, 'jianjioffice'),
+        location: join(brew, 'jianjingoffice'),
         manual: expect.stringContaining('ln -sf'),
       },
     )
@@ -190,7 +200,7 @@ describe('installCliLink', () => {
     )
   })
 
-  it('falls back to $XDG_BIN_HOME, then ~/.local/bin, when the system dirs refuse (jianjioffice#1019)', () => {
+  it('falls back to $XDG_BIN_HOME, then ~/.local/bin, when the system dirs refuse (jianjingoffice#1019)', () => {
     const home = tempDir()
     expect(defaultCandidateDirs('linux', { HOME: home })).toEqual([
       '/usr/local/bin',
@@ -204,7 +214,7 @@ describe('installCliLink', () => {
       join(home, '.local', 'bin'),
     ])
 
-    const launcher = join(home, 'app', 'jianjioffice')
+    const launcher = join(home, 'app', 'jianjingoffice')
     mkdirSync(join(home, 'app'))
     writeFileSync(launcher, '#!/bin/sh\n')
     const locked = join(home, 'locked')
@@ -217,25 +227,29 @@ describe('installCliLink', () => {
       if (process.getuid?.() === 0) return
       expect(inspectCliLink({ launcher, platform: 'linux', candidateDirs: dirs, env })).toEqual({
         status: 'missing',
-        location: join(userBin, 'jianjioffice'),
+        location: join(userBin, 'jianjingoffice'),
         manual: expect.stringContaining('sudo'),
         pathHint: 'export PATH="$HOME/.local/bin:$PATH"',
       })
       expect(existsSync(userBin)).toBe(false)
       expect(installCliLink({ launcher, platform: 'linux', candidateDirs: dirs, env })).toEqual({
         status: 'linked',
-        location: join(userBin, 'jianjioffice'),
+        location: join(userBin, 'jianjingoffice'),
         pathHint: 'export PATH="$HOME/.local/bin:$PATH"',
       })
-      expect(readlinkSync(join(userBin, 'jianjioffice'))).toBe(launcher)
+      expect(readlinkSync(join(userBin, 'jianjingoffice'))).toBe(launcher)
       const onPath = { ...env, PATH: `${userBin}/:${env.PATH}` }
       expect(
         installCliLink({ launcher, platform: 'linux', candidateDirs: dirs, env: onPath }),
-      ).toEqual({ status: 'present', location: join(userBin, 'jianjioffice') })
+      ).toEqual({ status: 'present', location: join(userBin, 'jianjingoffice') })
       // an explicit non-user dir never gets created or a PATH hint
       const absent = join(home, 'no-such-bin')
       expect(installCliLink({ launcher, platform: 'linux', candidateDirs: [absent], env })).toEqual(
-        { status: 'unwritable', location: join(absent, 'jianjioffice'), manual: expect.any(String) },
+        {
+          status: 'unwritable',
+          location: join(absent, 'jianjingoffice'),
+          manual: expect.any(String),
+        },
       )
       expect(existsSync(absent)).toBe(false)
     } finally {
@@ -259,8 +273,9 @@ describe('installCliLink', () => {
       return { ok: true, stdout: scripts.length === 1 ? 'linked\n' : 'present\n' }
     }
     const launcher =
-      "C:\\Users\\O'Brien\\AppData\\Local\\Programs\\JianjiOffice\\resources\\jianjioffice\\jianjioffice.cmd"
-    const dir = "C:\\Users\\O'Brien\\AppData\\Local\\Programs\\JianjiOffice\\resources\\jianjioffice"
+      "C:\\Users\\O'Brien\\AppData\\Local\\Programs\\JianjingOffice\\resources\\jianjingoffice\\jianjingoffice.cmd"
+    const dir =
+      "C:\\Users\\O'Brien\\AppData\\Local\\Programs\\JianjingOffice\\resources\\jianjingoffice"
     const first = installCliLink({ launcher, platform: 'win32', runPowerShell: run })
     expect(first).toEqual({ status: 'linked', location: dir })
     expect(scripts[0]).toContain("$dir = 'C:\\Users\\O''Brien\\AppData")
@@ -282,14 +297,14 @@ describe('installCliLink', () => {
 
   it('inspects the Windows PATH read-only', () => {
     const scripts: string[] = []
-    const launcher = 'C:\\JianjiOffice\\resources\\jianjioffice\\jianjioffice.cmd'
+    const launcher = 'C:\\JianjingOffice\\resources\\jianjingoffice\\jianjingoffice.cmd'
     const present = inspectCliLink({
       launcher,
       platform: 'win32',
       runPowerShell: (s) => (scripts.push(s), { ok: true, stdout: 'present\n' }),
     })
     expect(present.status).toBe('present')
-    expect(present.location).toBe('C:\\JianjiOffice\\resources\\jianjioffice')
+    expect(present.location).toBe('C:\\JianjingOffice\\resources\\jianjingoffice')
     expect(scripts[0]).not.toContain('SetValue')
     const missing = inspectCliLink({
       launcher,
@@ -301,7 +316,7 @@ describe('installCliLink', () => {
   })
 })
 
-describe('the Homebrew prefix is never written uninvited (jianjioffice#1914)', () => {
+describe('the Homebrew prefix is never written uninvited (jianjingoffice#1914)', () => {
   const none = () => false
 
   it('never offers /opt/homebrew/bin, and keeps the user directory', () => {
@@ -337,7 +352,7 @@ describe('the Homebrew prefix is never written uninvited (jianjioffice#1914)', (
 
   it('does not break the unwritable report when the only system dir was the brew prefix', () => {
     const home = tempDir()
-    const launcher = join(home, 'app', 'jianjioffice')
+    const launcher = join(home, 'app', 'jianjingoffice')
     mkdirSync(join(home, 'app'))
     writeFileSync(launcher, '#!/bin/sh\n')
     const r = installCliLink({
@@ -351,7 +366,7 @@ describe('the Homebrew prefix is never written uninvited (jianjioffice#1914)', (
       ),
     })
     expect(r.status).toBe('linked')
-    expect(r.location).toBe(join(home, '.local', 'bin', 'jianjioffice'))
+    expect(r.location).toBe(join(home, '.local', 'bin', 'jianjingoffice'))
   })
   it('leaves a Homebrew-prefix directory alone even when it is the one writable', () => {
     // the shape that produced the report: every system dir is unwritable, and
@@ -360,7 +375,7 @@ describe('the Homebrew prefix is never written uninvited (jianjioffice#1914)', (
     const locked = join(home, 'locked')
     mkdirSync(locked)
     chmodSync(locked, 0o555)
-    const launcher = join(home, 'app', 'jianjioffice')
+    const launcher = join(home, 'app', 'jianjingoffice')
     mkdirSync(join(home, 'app'))
     writeFileSync(launcher, '#!/bin/sh\n')
     const userBin = join(home, '.local', 'bin')
@@ -373,9 +388,9 @@ describe('the Homebrew prefix is never written uninvited (jianjioffice#1914)', (
         candidateDirs: [locked, userBin],
       })
       expect(r.status).toBe('linked')
-      expect(r.location).toBe(join(userBin, 'jianjioffice'))
+      expect(r.location).toBe(join(userBin, 'jianjingoffice'))
       // nothing landed anywhere but the directory we were told to consider
-      expect(existsSync(join(userBin, 'jianjioffice'))).toBe(true)
+      expect(existsSync(join(userBin, 'jianjingoffice'))).toBe(true)
     } finally {
       chmodSync(locked, 0o755)
     }

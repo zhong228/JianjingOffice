@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonKo } from '@jianjioffice/i18n'
+import { ribbonCommonKo } from '@jianjingoffice/i18n'
 
 export const ko = {
   ...ribbonCommonKo,
@@ -1448,7 +1448,7 @@ export const ko = {
   ribbonPasteFormatHtml: 'HTML 형식',
   ribbonPasteFormatText: '서식 없는 유니코드 텍스트',
   ribbonPasteFormatPicture: '그림 (PNG)',
-  ribbonPasteFormatObject: 'JianjiOffice Slides 개체',
+  ribbonPasteFormatObject: 'JianjingOffice Slides 개체',
   ribbonAnimPainter: '애니메이션 복사',
   ribbonAnimTrigger: '트리거',
   ribbonAnimTriggerOnClickOf: '클릭할 때',

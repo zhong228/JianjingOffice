@@ -52,26 +52,26 @@ interface Facade {
 }
 
 test('sheets: SUM of a name includes a row that was inserted into it', async () => {
-  const path = join(await mkdtemp(join(tmpdir(), 'jianjioffice-name-rows-')), 'costs.xlsx')
+  const path = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-name-rows-')), 'costs.xlsx')
   await writeFile(path, await workbook())
   const launched = await launchShell({
     onboardingSeen: true,
     videoDir: 'sheets-names-follow-rows',
     openFile: path,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
   })
   try {
     const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
     const value = (cell: string): Promise<unknown> =>
       sheets.evaluate((cell) => {
-        const debug = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+          .__jianjingofficeDebug
         return debug?.univerAPI.getActiveWorkbook()?.getActiveSheet().getRange(cell).getValue()
       }, cell)
     const change = (step: 'type' | 'insert' | 'fill'): Promise<void> =>
       sheets.evaluate((step) => {
-        const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: Facade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: Facade } })
+          .__jianjingofficeDebug
         const sheet = debug.univerAPI.getActiveWorkbook()!.getActiveSheet()
         if (step === 'type') sheet.getRange('C1').setValue({ f: '=SUM(Costs)' })
         if (step === 'insert') sheet.insertRowsBefore(3, 1)

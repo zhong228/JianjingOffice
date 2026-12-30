@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import type { NoteProps } from '@jianjioffice/docx-engine'
+import type { NoteProps } from '@jianjingoffice/docx-engine'
 import { fontSymbolDisplay } from '../editor/font-symbol'
 import { useI18n } from '../i18n/locale'
 import type { NoteKind } from '../note-format'
 import type { NoteConversion } from '../review-actions'
 import { useModalKeys } from './modal-keys'
-import { SpinField, stepOnGrid } from '@jianjioffice/ui'
+import { SpinField, stepOnGrid } from '@jianjingoffice/ui'
 import { SymbolDialog } from './SymbolDialog'
 
 export type NoteSettings = Record<NoteKind, NoteProps>

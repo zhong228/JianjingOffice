@@ -1,9 +1,9 @@
 /**
- * JianjiOffice cloud sync (beginner-friendly)
+ * JianjingOffice cloud sync (beginner-friendly)
  *
  * Defaults to a local sync folder with zero account setup: documents land in one predictable directory.
  * For cross-device use, the Settings page guides the user through binding one WebDAV provider (Guangya / Jianguoyun / custom) in three steps,
- * with only one provider bound at a time. The app creates the JianjiOffice folder automatically and handles upload, compare and restore.
+ * with only one provider bound at a time. The app creates the JianjingOffice folder automatically and handles upload, compare and restore.
  */
 
 export type CloudPresetId = 'guangya' | 'jianguoyun' | 'custom' | 'localFolder'
@@ -61,7 +61,7 @@ export interface CloudSyncPresetMeta {
   steps: readonly string[]
 }
 
-export const CLOUD_FOLDER_NAME = '简极Office'
+export const CLOUD_FOLDER_NAME = '简境Office'
 
 export const CLOUD_SYNC_PRESETS: readonly CloudSyncPresetMeta[] = [
   {
@@ -72,7 +72,7 @@ export const CLOUD_SYNC_PRESETS: readonly CloudSyncPresetMeta[] = [
     helpUrl: 'https://www.guangyapan.com/',
     steps: [
       '输入手机号，点「获取验证码」，用短信验证码直接登录光鸭（不用安装光鸭客户端）',
-      '登录成功后会自动创建「简极Office」文件夹，并把本机文档同步上去',
+      '登录成功后会自动创建「简境Office」文件夹，并把本机文档同步上去',
       '换电脑时用同一个手机号登录，文档会自动回来，删掉的文件也能从云端找回',
     ],
   },

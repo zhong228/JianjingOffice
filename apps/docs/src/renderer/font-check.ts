@@ -1,4 +1,4 @@
-import type { ParsedDoc, TableModel } from '@jianjioffice/docx-engine'
+import type { ParsedDoc, TableModel } from '@jianjingoffice/docx-engine'
 import { resolveDeclaredFace } from './font-resolve'
 import { textHasCjk } from './line-metrics'
 import { BUNDLED_FONTS, cssFontFamily, isBundledFont } from './text-layout/font-rules'
@@ -111,7 +111,7 @@ export function collectDocTextFonts(parsed: ParsedDoc): string[] {
 /**
  * The document's declared fonts that an alias update covers: the alias map
  * only matters for a font the open document declares, so an update that
- * touches no declared font must not reflow it (jianjioffice#2449).
+ * touches no declared font must not reflow it (jianjingoffice#2449).
  */
 export function docFontsCoveredBy(parsed: ParsedDoc, names: readonly string[]): string[] {
   const declared = new Set(collectDocFonts(parsed))

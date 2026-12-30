@@ -1,5 +1,5 @@
 /**
- * Word-style continuous text selection across table cells (zhong228/Jianjioffice#2329).
+ * Word-style continuous text selection across table cells (zhong228/JianjingOffice#2329).
  *
  * prosemirror-tables hijacks every drag that starts inside a cell: its
  * document-level mousemove listener dispatches a `CellSelection` the moment
@@ -65,7 +65,7 @@ export function selectionCrossesCellBoundary(doc: PmNode, from: number, to: numb
  * into the cell it starts in, which over empty cells leaves a bare caret. Such
  * a range ends at the close of the paragraph before instead, and where the
  * cell has no text there (every empty cell) the drag selects the cells it runs from
- * and to, as in Word (zhong228/Jianjioffice#3312).
+ * and to, as in Word (zhong228/JianjingOffice#3312).
  */
 export function dragSelection(doc: PmNode, anchorPos: number, headPos: number): Selection {
   const $anchor = doc.resolve(anchorPos)
@@ -140,7 +140,7 @@ export function deleteCrossCellSelection(view: EditorView): boolean {
 
 /**
  * A right-press inside selected cells keeps them, so the context menu acts on
- * the whole selection, as Word's does (zhong228/Jianjioffice#3152). A cell
+ * the whole selection, as Word's does (zhong228/JianjingOffice#3152). A cell
  * selection has no native selection behind it, so Chromium sees every press as
  * outside it and moves the caret to the press. On Windows the `contextmenu`
  * event comes after mouseup, once the editor has already followed that caret,

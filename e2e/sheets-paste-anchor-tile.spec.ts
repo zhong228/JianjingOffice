@@ -6,8 +6,8 @@ import type { Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { pressCell } from './sheets-grid'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+// the preload exposes window.__jianjingofficeDebug only under this env var
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
  * Regression for "copied C2:E2, selected C2:C14, paste didn't repeat" (user
@@ -39,7 +39,7 @@ function facade(sheets: Page): Promise<void> {
 
 test.describe('sheets: paste repeats into an anchor-shaped target', () => {
   test('a copied 1×3 row tiles down a 4×1 selection', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-anchor-tile-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-anchor-tile-'))
     const launched = await launchShell({
       onboardingSeen: true,
       videoDir: 'sheets-paste-anchor-tile',
@@ -64,8 +64,8 @@ test.describe('sheets: paste repeats into an anchor-shaped target', () => {
 
       // source row A1:C1, copy it
       await sheets.evaluate(async () => {
-        const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetFacade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetFacade } })
+          .__jianjingofficeDebug
         const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet()
         await sheet.getRange(0, 0, 1, 3).setValues([['a', 'b', 'c']])
         sheet.getRange(0, 0, 1, 3).activate()
@@ -75,16 +75,16 @@ test.describe('sheets: paste repeats into an anchor-shaped target', () => {
 
       // paste into the 4×1 anchor selection A2:A5
       await sheets.evaluate(() => {
-        const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetFacade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetFacade } })
+          .__jianjingofficeDebug
         debug.univerAPI.getActiveWorkbook().getActiveSheet().getRange(1, 0, 4, 1).activate()
       })
       await sheets.keyboard.press('ControlOrMeta+v')
 
       await expect(async () => {
         const values = await sheets.evaluate(() => {
-          const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: SheetFacade } })
-            .__jianjiofficeDebug
+          const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: SheetFacade } })
+            .__jianjingofficeDebug
           return debug.univerAPI
             .getActiveWorkbook()
             .getActiveSheet()

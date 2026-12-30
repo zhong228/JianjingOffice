@@ -127,8 +127,8 @@ def src_box(src, system):
         m = re.match(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)", part)
         if m:
             url = m.group(1).split("?")[0]
-            if url.startswith("@jianjioffice/ui/fonts/"):
-                path = os.path.join(UI_FONTS, url[len("@jianjioffice/ui/fonts/"):])
+            if url.startswith("@jianjingoffice/ui/fonts/"):
+                path = os.path.join(UI_FONTS, url[len("@jianjingoffice/ui/fonts/"):])
             else:
                 path = os.path.join(os.path.dirname(FONTS_CSS), url)
             if not os.path.isfile(path):

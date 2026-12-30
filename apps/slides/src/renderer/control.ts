@@ -1,4 +1,4 @@
-import type { RenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 
 import {
   isBackward,
@@ -9,10 +9,10 @@ import {
   type ViewRequest,
   type ViewZoom,
   type ZoomResult,
-} from '@jianjioffice/ui/view-control'
+} from '@jianjingoffice/ui/view-control'
 import type { ShowNav, ShowRemote } from './show-remote'
 
-/** Request/reply the shell relays from `jianjioffice open --slide/--el`, `jianjioffice selection` and voice control. */
+/** Request/reply the shell relays from `jianjingoffice open --slide/--el`, `jianjingoffice selection` and voice control. */
 export type ControlRequest =
   | { cmd: 'goto'; target: { kind: string; slide?: number; el?: string } }
   | { cmd: 'selection' }

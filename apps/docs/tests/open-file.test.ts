@@ -12,25 +12,29 @@ import {
 describe('findOpenableDocPath', () => {
   it('finds Finder and Explorer document arguments case-insensitively', () => {
     expect(
-      findOpenableDocPath(['/Applications/JianjiOffice Docs.app', '/tmp/Quarterly Plan.docx']),
+      findOpenableDocPath(['/Applications/JianjingOffice Docs.app', '/tmp/Quarterly Plan.docx']),
     ).toBe('/tmp/Quarterly Plan.docx')
-    expect(findOpenableDocPath(['JianjiOffice Docs.exe', 'C:\\Users\\Me\\REPORT.DOCX'])).toBe(
+    expect(findOpenableDocPath(['JianjingOffice Docs.exe', 'C:\\Users\\Me\\REPORT.DOCX'])).toBe(
       'C:\\Users\\Me\\REPORT.DOCX',
     )
     // an .odt argument routes through the import filter like the shell open
-    expect(findOpenableDocPath(['JianjiOffice Docs', '/tmp/notes.odt'])).toBe('/tmp/notes.odt')
+    expect(findOpenableDocPath(['JianjingOffice Docs', '/tmp/notes.odt'])).toBe('/tmp/notes.odt')
     // and so do the .ott template and legacy Word .doc/.dot, in either case
-    expect(findOpenableDocPath(['JianjiOffice Docs', '/tmp/letter.ott'])).toBe('/tmp/letter.ott')
+    expect(findOpenableDocPath(['JianjingOffice Docs', '/tmp/letter.ott'])).toBe('/tmp/letter.ott')
     // .hwpx (Hancom) joins too, as a converted .docx copy
-    expect(findOpenableDocPath(['JianjiOffice Docs', '/tmp/신고서.HWPX'])).toBe('/tmp/신고서.HWPX')
-    expect(findOpenableDocPath(['JianjiOffice Docs', '/tmp/LETTER.OTT'])).toBe('/tmp/LETTER.OTT')
-    expect(findOpenableDocPath(['JianjiOffice Docs', '/tmp/legacy.doc'])).toBe('/tmp/legacy.doc')
-    expect(findOpenableDocPath(['JianjiOffice Docs', '/tmp/TEMPLATE.DOT'])).toBe('/tmp/TEMPLATE.DOT')
+    expect(findOpenableDocPath(['JianjingOffice Docs', '/tmp/신고서.HWPX'])).toBe(
+      '/tmp/신고서.HWPX',
+    )
+    expect(findOpenableDocPath(['JianjingOffice Docs', '/tmp/LETTER.OTT'])).toBe('/tmp/LETTER.OTT')
+    expect(findOpenableDocPath(['JianjingOffice Docs', '/tmp/legacy.doc'])).toBe('/tmp/legacy.doc')
+    expect(findOpenableDocPath(['JianjingOffice Docs', '/tmp/TEMPLATE.DOT'])).toBe(
+      '/tmp/TEMPLATE.DOT',
+    )
   })
 
   it('ignores Electron switches and unrelated files', () => {
     expect(
-      findOpenableDocPath(['JianjiOffice Docs', '--inspect=document.docx', '/tmp/notes.txt']),
+      findOpenableDocPath(['JianjingOffice Docs', '--inspect=document.docx', '/tmp/notes.txt']),
     ).toBeNull()
   })
 })

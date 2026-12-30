@@ -1,8 +1,8 @@
 // Moved out of App.tsx verbatim; App passes its state and handlers in `h`.
-import { IconRedo, IconSave, IconUndo } from '@jianjioffice/ui/chrome-icons'
+import { IconRedo, IconSave, IconUndo } from '@jianjingoffice/ui/chrome-icons'
 import { RIBBON_TABS } from './host'
-import { RibbonAiButton, RibbonEdgeScroll } from '@jianjioffice/ui'
-import { platformShortcuts } from '@jianjioffice/i18n'
+import { RibbonAiButton, RibbonEdgeScroll } from '@jianjingoffice/ui'
+import { platformShortcuts } from '@jianjingoffice/i18n'
 import type { PdfRibbonHost } from './host'
 import { sharedGroups } from './shared-groups'
 import { AiCard, HomeTab } from './tab-home'

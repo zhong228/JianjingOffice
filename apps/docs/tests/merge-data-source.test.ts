@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vitest'
 import { mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { csvToXlsxBuffer } from '@jianjioffice/xlsx-gateway/gateway/csv-import-xlsx'
+import { csvToXlsxBuffer } from '@jianjingoffice/xlsx-gateway/gateway/csv-import-xlsx'
 import { readMergeDataSource } from '../src/main/merge-data-source'
 
 /**
  * The data source of the mail merge: a local .xlsx or .csv read as a field
- * list plus records. jianjioffice#2097.
+ * list plus records. jianjingoffice#2097.
  */
 
 async function tempDir(): Promise<string> {
-  return mkdtemp(join(tmpdir(), 'jianjioffice-merge-'))
+  return mkdtemp(join(tmpdir(), 'jianjingoffice-merge-'))
 }
 
 describe('readMergeDataSource', () => {

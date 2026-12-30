@@ -11,7 +11,7 @@ import {
   type ChartDisplay,
   type ChartSeries,
   type NewChart,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   SINGLE_SERIES_TYPES,
   STOCK_MAX_SERIES,

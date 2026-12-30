@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { createRequire } from 'node:module'
 import JSZip from 'jszip'
-import { ensurePageMaster, openPptx, savePptx, setSlideNotes } from '@jianjioffice/pptx-engine'
+import { ensurePageMaster, openPptx, savePptx, setSlideNotes } from '@jianjingoffice/pptx-engine'
 import type { SlidesApi } from '../apps/slides/src/shared/ipc'
 import { holdEvaluations } from './helpers'
 
@@ -44,7 +44,7 @@ async function launch(dir: string, pptx: string): Promise<ElectronApplication> {
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
     timeout: 60_000,
   })
   holdEvaluations(app)
@@ -109,7 +109,7 @@ const part = async (pptx: string, path: string) => (await zipOf(pptx)).file(path
 for (const size of SIZES) {
   test(`Notes Master at ${size.width} wide: looking changes nothing; edits reach the file, the Notes Page view and notes printing`, async () => {
     test.setTimeout(240_000)
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-notes-master-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-notes-master-'))
     const pptx = join(dir, 'deck.pptx')
     await writeFile(pptx, await readFile(FIXTURE))
     const app = await launch(dir, pptx)
@@ -270,7 +270,7 @@ for (const size of SIZES) {
 
 test('Handout Master: four placeholders; a deck that has a notes master keeps it byte for byte', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-handout-master-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-handout-master-'))
   const pptx = join(dir, 'deck.pptx')
   const opened = await openPptx(await readFile(FIXTURE))
   ensurePageMaster(opened.archive, 'notes')
@@ -340,7 +340,7 @@ const checkedMasters = (app: ElectronApplication): Promise<string[]> =>
 
 test('the Master items switch between the three masters; text being typed in one is kept', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-master-switch-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-master-switch-'))
   const pptx = join(dir, 'deck.pptx')
   await writeFile(pptx, await readFile(FIXTURE))
   const app = await launch(dir, pptx)
@@ -417,7 +417,7 @@ const NOTES_FURNITURE =
 for (const size of SIZES) {
   test(`notes header, footer and page number at ${size.width} wide: on the Notes Page view and on printed notes, both ways up`, async () => {
     test.setTimeout(240_000)
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-notes-furniture-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-notes-furniture-'))
     const pptx = join(dir, 'deck.pptx')
     const opened = await openPptx(await readFile(FIXTURE))
     setSlideNotes(opened, 1, 'second slide note')
@@ -497,7 +497,7 @@ for (const size of SIZES) {
 
 test('Handout Master: Slides Per Page and Handout Orientation reach the file, the notes master and the print dialog', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-handout-setup-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-handout-setup-'))
   const pptx = join(dir, 'deck.pptx')
   const opened = await openPptx(await readFile(FIXTURE))
   ensurePageMaster(opened.archive, 'notes')
@@ -655,7 +655,7 @@ const LAYOUTS: ReadonlyArray<{ name: string; platform?: string }> =
 for (const layout of LAYOUTS) {
   test(`View tab, ${layout.name}: the three master buttons in their own group, which stays on the band at every width`, async () => {
     test.setTimeout(240_000)
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-master-ribbon-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-master-ribbon-'))
     const pptx = join(dir, 'deck.pptx')
     await writeFile(pptx, await readFile(FIXTURE))
     const app = await launch(dir, pptx)

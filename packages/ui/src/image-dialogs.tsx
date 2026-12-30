@@ -20,7 +20,7 @@ import { SUBJECT_TOLERANCE, cutoutGuardOf, type CutoutGuard } from './cutout-gua
 import { useModalKeys } from './modal-keys'
 import { rangeAt } from './range-at'
 import { CROP_EDGE_LABELS } from './strings-crop-edges'
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 
 export interface ImageDialogLabels {
   cancel: string

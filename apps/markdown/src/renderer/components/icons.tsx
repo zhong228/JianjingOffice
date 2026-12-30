@@ -18,7 +18,7 @@ export {
   IconRowInsertBelow,
   IconTableDelete,
 } from '../../../../docs/src/renderer/components/icons'
-export { IconRedo, IconSave, IconUndo } from '@jianjioffice/ui/chrome-icons'
+export { IconRedo, IconSave, IconUndo } from '@jianjingoffice/ui/chrome-icons'
 
 interface IconProps {
   size?: number

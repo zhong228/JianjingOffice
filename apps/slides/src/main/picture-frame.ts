@@ -1,5 +1,5 @@
 import { gunzipSync } from 'node:zlib'
-import { imageSizeFromBytes, type ImageDpi } from '@jianjioffice/pptx-render'
+import { imageSizeFromBytes, type ImageDpi } from '@jianjingoffice/pptx-render'
 import { MAX_METAFILE_GUNZIP_BYTES } from './metafile-fonts'
 import type { Size } from './video-size'
 

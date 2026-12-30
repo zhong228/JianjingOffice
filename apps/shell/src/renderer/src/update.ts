@@ -1,5 +1,5 @@
 // theme tokens for update.html's own <style> (light / dark / system)
-import '@jianjioffice/ui/tokens.css'
+import '@jianjingoffice/ui/tokens.css'
 import type { UpdateUiState, UpdateWindowApi } from '../../shared/update-api'
 
 // exposed by src/preload/update.ts

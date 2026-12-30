@@ -13,7 +13,7 @@ import {
   type InsertCellsMode,
 } from '../editor/table-ops'
 import { useModalKeys } from './modal-keys'
-import { dialogTitle, NumberSpin, SpinField } from '@jianjioffice/ui'
+import { dialogTitle, NumberSpin, SpinField } from '@jianjingoffice/ui'
 import { LengthInput } from './LengthInput'
 import { TWIPS_PER_CM } from '../list-presets'
 import { applyTableValue, tableValueOf, type TableValue } from './TablePropertiesDialog'

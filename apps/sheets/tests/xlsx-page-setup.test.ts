@@ -5,7 +5,7 @@ import {
   applyPrintAreas,
   buildHeaderFooterXml,
   PageSetupError,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-page-setup'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-page-setup'
 import {
   createEditJournal,
   recordPageSetup,

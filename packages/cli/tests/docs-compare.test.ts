@@ -61,7 +61,7 @@ async function fixtures(): Promise<{ dir: string; original: string; revised: str
   return { dir, original, revised }
 }
 
-describe('jianjioffice docs compare', () => {
+describe('jianjingoffice docs compare', () => {
   it('writes a redline with the differences marked as tracked changes', async () => {
     const { dir, original, revised } = await fixtures()
     const out = join(dir, 'redline.docx')
@@ -84,7 +84,7 @@ describe('jianjioffice docs compare', () => {
     ).toContain('red fox jumps.')
     const revisions = read.json().detail.revisions as { author: string }[]
     expect(revisions.length).toBeGreaterThan(0)
-    expect(revisions.every((r) => r.author === 'JianjiOffice')).toBe(true)
+    expect(revisions.every((r) => r.author === 'JianjingOffice')).toBe(true)
   })
 
   it.each([

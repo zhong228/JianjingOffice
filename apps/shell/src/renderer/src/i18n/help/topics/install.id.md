@@ -1,6 +1,6 @@
-# Memasang JianjiOffice
+# Memasang JianjingOffice
 
-Setiap build dipublikasikan di [halaman Rilis](https://github.com/zhong228/Jianjioffice/releases/latest). Semuanya berasal dari `main`; installer untuk macOS dan Windows sudah ditandatangani.
+Setiap build dipublikasikan di [halaman Rilis](https://github.com/zhong228/JianjingOffice/releases/latest). Semuanya berasal dari `main`; installer untuk macOS dan Windows sudah ditandatangani.
 
 ## Pilih berkas untuk komputer Anda
 
@@ -18,32 +18,32 @@ Versi lama tetap ada di halaman Rilis.
 
 ## Di macOS
 
-Buka `.dmg` lalu seret **JianjiOffice** ke Applications. Pada build Intel, peluncuran pertama meminta Anda mengonfirmasi pembukaan: klik kanan aplikasinya di Applications ▸ Buka. Itu Gatekeeper bertemu citra disk yang tampak tidak ditandatangani, bukan unduhan yang rusak.
+Buka `.dmg` lalu seret **JianjingOffice** ke Applications. Pada build Intel, peluncuran pertama meminta Anda mengonfirmasi pembukaan: klik kanan aplikasinya di Applications ▸ Buka. Itu Gatekeeper bertemu citra disk yang tampak tidak ditandatangani, bukan unduhan yang rusak.
 
 ## Di Windows
 
-Jalankan installer `.exe`. Ia menaruh JianjiOffice di menu Start dan mendaftarkan `.docx`, `.xlsx`, `.pptx`, `.pdf` dan sejenisnya sehingga klik ganda pada berkas langsung membukanya.
+Jalankan installer `.exe`. Ia menaruh JianjingOffice di menu Start dan mendaftarkan `.docx`, `.xlsx`, `.pptx`, `.pdf` dan sejenisnya sehingga klik ganda pada berkas langsung membukanya.
 
 ## Di Linux
 
 **Debian / Ubuntu**
 
 ```sh
-sudo apt install ./jianjioffice_<version>_amd64.deb
+sudo apt install ./jianjingoffice_<version>_amd64.deb
 ```
 
 **Fedora / RHEL / openSUSE**
 
 ```sh
-sudo dnf install ./jianjioffice-<version>.x86_64.rpm     # Fedora / RHEL family
-sudo zypper install ./jianjioffice-<version>.x86_64.rpm  # openSUSE
+sudo dnf install ./jianjingoffice-<version>.x86_64.rpm     # Fedora / RHEL family
+sudo zypper install ./jianjingoffice-<version>.x86_64.rpm  # openSUSE
 ```
 
 **AppImage** — berjalan di mana pun diletakkan, tanpa langkah pemasangan:
 
 ```sh
-chmod +x JianjiOffice-<version>.AppImage
-./JianjiOffice-<version>.AppImage
+chmod +x JianjingOffice-<version>.AppImage
+./JianjingOffice-<version>.AppImage
 ```
 
 Ia membutuhkan runtime FUSE 2. Jika Anda lebih suka tidak memasangnya, jalankan dengan `--appimage-extract-and-run` dan sandbox tetap berjalan dari direktori hasil ekstrak.
@@ -51,7 +51,6 @@ Ia membutuhkan runtime FUSE 2. Jika Anda lebih suka tidak memasangnya, jalankan 
 ## Build yang sedang Anda jalankan
 
 **Pengaturan ▸ Tentang** adalah tempat aplikasi melaporkan build yang Anda pakai, kanal yang diikutinya, dan letak proyeknya. Ketika build yang lebih baru diterbitkan di kanal itu, panel yang sama menawarkan pembaruan; instalasi Flatpak, Nix, atau Docker tidak, karena semuanya digantikan oleh alat yang memasang mereka di sana.
-
 
 ## Tiga jalur lain
 
@@ -63,4 +62,4 @@ Ketiganya membungkus artefak yang sudah diterbitkan, bukan membangun ulang aplik
 
 ## Baris perintahnya sudah ikut
 
-Setiap pemasangan membawa perintah `jianjioffice` yang berbicara dengan mesin yang sama dengan jendela, sehingga keduanya tidak pernah berbeda pendapat tentang sebuah berkas. Di macOS dan Windows perintahnya berada di dalam bundel aplikasi; `jianjioffice install-cli` menaruhnya di `PATH` Anda. Lihat **Perintah baris perintah dan agen** untuk mengetahui apa saja yang dapat dilaukannya.
+Setiap pemasangan membawa perintah `jianjingoffice` yang berbicara dengan mesin yang sama dengan jendela, sehingga keduanya tidak pernah berbeda pendapat tentang sebuah berkas. Di macOS dan Windows perintahnya berada di dalam bundel aplikasi; `jianjingoffice install-cli` menaruhnya di `PATH` Anda. Lihat **Perintah baris perintah dan agen** untuk mengetahui apa saja yang dapat dilaukannya.

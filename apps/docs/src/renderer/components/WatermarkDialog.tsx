@@ -3,7 +3,7 @@
  * Text (face, size, bold, italic, transparency, color, layout), with a page
  * preview drawn through the same helpers the page preview and save use.
  */
-import { fieldLabel, rangeAt } from '@jianjioffice/ui'
+import { fieldLabel, rangeAt } from '@jianjingoffice/ui'
 import { useEffect, useState } from 'react'
 import {
   pictureWatermarkPreviewImage,
@@ -13,7 +13,7 @@ import {
   type SectionSettings,
   type Watermark,
   type WatermarkSpec,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { useI18n } from '../i18n/locale'
 import { fontFamiliesFor } from '../font-list'
 import { hfWashoutFilter, wordArtSvgMarkup } from '../editor/hf-dom'

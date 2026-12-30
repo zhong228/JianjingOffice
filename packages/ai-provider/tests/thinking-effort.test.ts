@@ -148,7 +148,7 @@ describe('thinkingShapeFor', () => {
       kind: 'openai-effort',
       levels: ['none', 'low', 'medium', 'high', 'xhigh', 'max'],
     })
-    // the JianjiOffice-facing alias spells it with the hyphen (DEEPSEEK_V41_FLASH)
+    // the JianjingOffice-facing alias spells it with the hyphen (DEEPSEEK_V41_FLASH)
     expect(thinkingShapeFor('deep-seek-v4.1-flash')).toEqual({
       kind: 'openai-effort',
       levels: ['none', 'low', 'medium', 'high', 'xhigh', 'max'],

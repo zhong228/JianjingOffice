@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { addElement, createBlankPptx, openPptx } from '@jianjioffice/pptx-engine'
+import { addElement, createBlankPptx, openPptx } from '@jianjingoffice/pptx-engine'
 import { runTxn } from '../src/ops/executor'
 import '../src/ops/index'
 

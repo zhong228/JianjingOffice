@@ -9,9 +9,9 @@ export const hu = {
   aiStarterPolishAll: 'Tedd professzionálisabbá a hangnemet',
   aiStarterContinue: 'Folytasd az írást a végétől',
   aiStarterFillTemplate: 'Töltsd ki a helyőrzőket',
-  aiGskLoginBtn: 'Bejelentkezés a JianjiOfficeba',
-  aiGskLoginOk: 'Bejelentkezve a JianjiOfficeba',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Bejelentkezés a JianjingOfficeba',
+  aiGskLoginOk: 'Bejelentkezve a JianjingOfficeba',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'AI-asszisztens megnyitása',
   aiSummarizeBtn: 'AI-összefoglalás',
   aiSummarizePrompt: 'Foglald össze a dokumentum fő tartalmát és legfontosabb pontjait',
@@ -137,8 +137,7 @@ export const hu = {
   aiOverloadedError: 'Az AI-szolgáltatás jelenleg elfoglalt — próbáld újra egy pillanat múlva',
   aiNetworkError:
     'Hálózati probléma: nem sikerült elérni az AI-szolgáltatást. Ellenőrizd a kapcsolatot, és próbáld újra',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiSumReadAttachment: 'Melléklet elolvasva',
   aiSumImageAttachment: 'Képmelléklet: {name}',
   aiSumRead: '{name} elolvasva',

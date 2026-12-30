@@ -7,7 +7,7 @@ import {
   builtInQuickStyleInfos,
   parseDocx,
   type StyleInfo,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { applyGalleryStyle } from '../src/renderer/components/ribbon-tabs'
 import {
   replayedDesign,

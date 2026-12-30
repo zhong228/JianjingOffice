@@ -13,7 +13,7 @@ import {
   IconAiSpark,
   useAiPanelPrefs,
   type AiAskIconName,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { useI18n, type StringKey } from '../i18n/locale'
 import {
   EDIT_INSTRUCTION_MAX,

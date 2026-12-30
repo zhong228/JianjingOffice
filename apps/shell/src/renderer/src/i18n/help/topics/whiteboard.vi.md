@@ -18,7 +18,7 @@ Whiteboard là trình soạn thảo thứ bảy, dùng để lên ý tưởng v�
 
 ## AI trên bảng
 
-Whiteboard dùng chung bảng trò chuyện JianjiOffice với Docs: mô tả một hệ thống, quy trình hoặc nhóm và trợ lý sẽ vẽ lưu đồ, sơ đồ bơi, sơ đồ tổ chức, sơ đồ tư duy, kiến trúc phân tầng hoặc sơ đồ trình tự dưới dạng đối tượng có thể di chuyển và đổi kiểu.
+Whiteboard dùng chung bảng trò chuyện JianjingOffice với Docs: mô tả một hệ thống, quy trình hoặc nhóm và trợ lý sẽ vẽ lưu đồ, sơ đồ bơi, sơ đồ tổ chức, sơ đồ tư duy, kiến trúc phân tầng hoặc sơ đồ trình tự dưới dạng đối tượng có thể di chuyển và đổi kiểu.
 
 - Yêu cầu lại để đổi màu, di chuyển, nối hoặc chú thích những gì đã có — bảng sẽ liệt kê các thay đổi sẽ thực hiện, và không có gì thay đổi cho đến khi bạn áp dụng.
 - Các thiết lập sẵn như **Nhóm giấy ghi chú theo chủ đề** bắt đầu từ những ghi chú đã có trên bảng.

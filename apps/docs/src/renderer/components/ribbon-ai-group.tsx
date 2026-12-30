@@ -1,17 +1,17 @@
 import type { ReactNode } from 'react'
-import { RibbonAiButton, type RibbonCollapse } from '@jianjioffice/ui'
+import { RibbonAiButton, type RibbonCollapse } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 import { useRibbonCommand, useRunCommand } from './ribbon-command'
 import type { RibbonFormatState } from './ribbon-format-state'
-import { JianjiOfficeMark, IconCaret } from './icons'
+import { JianjingOfficeMark, IconCaret } from './icons'
 
 /**
- * Home ▸ JianjiOffice AI as one split button, like Paste: the glyph half opens and
+ * Home ▸ JianjingOffice AI as one split button, like Paste: the glyph half opens and
  * closes the panel, the ⌄ lists the one-click AI actions (summarize, polish,
  * tidy, mind map). They need text to work on, so they stay greyed out on an
  * empty document.
  */
-const MENU = 'jianjioffice'
+const MENU = 'jianjingoffice'
 
 const glyph = (body: ReactNode) => (
   <svg
@@ -121,13 +121,13 @@ export function AiRibbonGroup({
             onClick={aiEntry.run}
           >
             <span className="rb-big-icon">
-              <JianjiOfficeMark size={26} />
+              <JianjingOfficeMark size={26} />
             </span>
-            <span>JianjiOffice</span>
+            <span>JianjingOffice</span>
           </button>
           <button
             className={`rb-big-split-caret ${open ? 'active' : ''}`}
-            aria-label="JianjiOffice"
+            aria-label="JianjingOffice"
             aria-haspopup="menu"
             aria-expanded={open}
             onClick={() => setDropdown((v) => (v === MENU ? null : MENU))}
@@ -154,7 +154,7 @@ export function AiRibbonGroup({
           )}
         </div>
       </div>
-      <div className="ribbon-group-label">JianjiOffice</div>
+      <div className="ribbon-group-label">JianjingOffice</div>
     </div>
   )
 }

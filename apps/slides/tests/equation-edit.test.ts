@@ -8,9 +8,9 @@ import {
   makeViewport,
   HeuristicMetrics,
   type FontMetricsProvider,
-} from '@jianjioffice/pptx-render'
-import type { Paragraph } from '@jianjioffice/pptx-engine'
-import { applyEditParagraphs, equationLatex, equationRun } from '@jianjioffice/pptx-ops'
+} from '@jianjingoffice/pptx-render'
+import type { Paragraph } from '@jianjingoffice/pptx-engine'
+import { applyEditParagraphs, equationLatex, equationRun } from '@jianjingoffice/pptx-ops'
 import {
   adoptTextBesideFields,
   extractParagraphs,

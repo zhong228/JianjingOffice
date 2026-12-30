@@ -1,5 +1,5 @@
 /**
- * Table Properties > Table direction (jianjioffice#13): right-to-left mirrors
+ * Table Properties > Table direction (jianjingoffice#13): right-to-left mirrors
  * the columns on the page, is saved as w:bidiVisual, Insert Left puts the new
  * column on the left of the screen, and one undo brings the table back.
  */
@@ -45,7 +45,7 @@ const onScreen = (page: Page) =>
 
 test('Table direction mirrors the columns, saves w:bidiVisual and undoes in one step', async () => {
   test.setTimeout(180_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-table-direction-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-table-direction-')))
   const docPath = join(dir, 'table.docx')
   writeFileSync(docPath, await docxWith(para('Before') + TABLE + para('After')))
   const launched = await launchShell({

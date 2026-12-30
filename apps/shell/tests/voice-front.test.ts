@@ -5,18 +5,18 @@ import { appOnTop, computerLine } from '../src/main/voice/voice-guard'
 const OWN = 1
 const voice = (window: { title?: string }): boolean => window.title === 'voice'
 
-describe('the application in front of JianjiOffice', () => {
+describe('the application in front of JianjingOffice', () => {
   it('is the one whose window is first in the order', () => {
     const windows = [
       { app: 'Google Chrome', pid: 7 },
-      { app: 'JianjiOffice', pid: OWN },
+      { app: 'JianjingOffice', pid: OWN },
     ]
     expect(appOnTop(windows, OWN, voice)).toBe('Google Chrome')
   })
 
-  it('is none while a window of JianjiOffice is on top', () => {
+  it('is none while a window of JianjingOffice is on top', () => {
     const windows = [
-      { app: 'JianjiOffice', pid: OWN },
+      { app: 'JianjingOffice', pid: OWN },
       { app: 'Google Chrome', pid: 7 },
     ]
     expect(appOnTop(windows, OWN, voice)).toBeNull()
@@ -24,9 +24,9 @@ describe('the application in front of JianjiOffice', () => {
 
   it('looks past the voice window, which floats above whatever is in front', () => {
     const windows = [
-      { app: 'JianjiOffice', pid: OWN, title: 'voice' },
+      { app: 'JianjingOffice', pid: OWN, title: 'voice' },
       { app: 'Google Chrome', pid: 7 },
-      { app: 'JianjiOffice', pid: OWN },
+      { app: 'JianjingOffice', pid: OWN },
     ]
     expect(appOnTop(windows, OWN, voice)).toBe('Google Chrome')
   })
@@ -34,7 +34,7 @@ describe('the application in front of JianjiOffice', () => {
   it('does not send a command to a terminal', () => {
     const windows = [
       { app: 'Terminal', pid: 9 },
-      { app: 'JianjiOffice', pid: OWN },
+      { app: 'JianjingOffice', pid: OWN },
     ]
     expect(appOnTop(windows, OWN, voice)).toBeNull()
   })
@@ -42,7 +42,7 @@ describe('the application in front of JianjiOffice', () => {
   it('knows a terminal by its bundle name on a translated system', () => {
     const windows = [
       { app: 'U\u00e7birim', plain: 'Terminal', pid: 9 },
-      { app: 'JianjiOffice', pid: OWN },
+      { app: 'JianjingOffice', pid: OWN },
     ]
     expect(appOnTop(windows, OWN, voice)).toBeNull()
   })

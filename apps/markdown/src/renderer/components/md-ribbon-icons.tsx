@@ -6,16 +6,16 @@
  * knock, colours only from --wd-ico-*).
  *
  * A command that does what a Docs ribbon command does wears the very same
- * glyph: those come from the shared layer (@jianjioffice/ui/shared-glyphs),
+ * glyph: those come from the shared layer (@jianjingoffice/ui/shared-glyphs),
  * Docs' drawings copied and held equal to Docs' source by a test. Office has no Markdown product, so the
  * glyphs below cover only what Markdown has and Docs does not (inline code,
  * the task list, the divider, the source view, the properties pane, the
  * image host and the note-linking commands), drawn the same way.
  */
-import { FluentIcon, type FluentIconProps } from '@jianjioffice/ui/fluent-icon'
-import { WordGlyph, type Glyph } from '@jianjioffice/ui/word-glyph'
-import { FL_BIG, FL_STACK } from '@jianjioffice/ui/ribbon-metrics'
-import { SharedGlyph } from '@jianjioffice/ui/shared-glyphs'
+import { FluentIcon, type FluentIconProps } from '@jianjingoffice/ui/fluent-icon'
+import { WordGlyph, type Glyph } from '@jianjingoffice/ui/word-glyph'
+import { FL_BIG, FL_STACK } from '@jianjingoffice/ui/ribbon-metrics'
+import { SharedGlyph } from '@jianjingoffice/ui/shared-glyphs'
 import { MD_FLUENT_ICONS, type MdFluentIconName } from './fluent-ribbon-icons'
 
 export { FL_BIG, FL_STACK }
@@ -177,7 +177,7 @@ export function MdIcon({ name }: { name: MdGlyphName }) {
 
 /**
  * A glyph that means exactly what a Docs ribbon glyph means: Docs' own
- * drawing from the shared layer (@jianjioffice/ui/shared-glyphs): Bold, Italic,
+ * drawing from the shared layer (@jianjingoffice/ui/shared-glyphs): Bold, Italic,
  * Strikethrough, Highlight, Bullets, Numbering, Table, Picture, Link,
  * Spelling, and Navigation Pane / Themes / Size for Outline, Document theme
  * and Paper size, which do the same job here.

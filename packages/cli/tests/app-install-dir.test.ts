@@ -4,28 +4,28 @@ import { appBinaryForResources } from '../src/resources'
 
 describe('appBinaryForResources', () => {
   it('finds the app in a custom Windows install directory', () => {
-    expect(appBinaryForResources(join('D:\\Apps\\JianjiOffice', 'resources'), 'win32')).toBe(
-      join('D:\\Apps\\JianjiOffice', 'JianjiOffice.exe'),
+    expect(appBinaryForResources(join('D:\\Apps\\JianjingOffice', 'resources'), 'win32')).toBe(
+      join('D:\\Apps\\JianjingOffice', 'JianjingOffice.exe'),
     )
   })
 
   it('resolves the same binary for the default Windows install directory', () => {
     const localAppData = 'C:\\Users\\test\\AppData\\Local'
-    const resources = join(localAppData, 'Programs', 'JianjiOffice', 'resources')
+    const resources = join(localAppData, 'Programs', 'JianjingOffice', 'resources')
     expect(appBinaryForResources(resources, 'win32')).toBe(
-      join(localAppData, 'Programs', 'JianjiOffice', 'JianjiOffice.exe'),
+      join(localAppData, 'Programs', 'JianjingOffice', 'JianjingOffice.exe'),
     )
   })
 
   it('finds the app in a custom macOS bundle location', () => {
     expect(
-      appBinaryForResources(join('/Volumes/Work/JianjiOffice.app/Contents/Resources'), 'darwin'),
-    ).toBe(join('/Volumes/Work/JianjiOffice.app/Contents/MacOS/JianjiOffice'))
+      appBinaryForResources(join('/Volumes/Work/JianjingOffice.app/Contents/Resources'), 'darwin'),
+    ).toBe(join('/Volumes/Work/JianjingOffice.app/Contents/MacOS/JianjingOffice'))
   })
 
   it('finds the app in a custom Linux prefix', () => {
-    expect(appBinaryForResources(join('/opt/jianjioffice-custom/resources'), 'linux')).toBe(
-      join('/opt/jianjioffice-custom/jianjioffice'),
+    expect(appBinaryForResources(join('/opt/jianjingoffice-custom/resources'), 'linux')).toBe(
+      join('/opt/jianjingoffice-custom/jianjingoffice'),
     )
   })
 })

@@ -87,7 +87,7 @@ interface Deck {
 }
 
 async function openDeck(withBox = true): Promise<Deck> {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-chartex-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-chartex-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx, withBox)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -99,7 +99,7 @@ async function openDeck(withBox = true): Promise<Deck> {
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()

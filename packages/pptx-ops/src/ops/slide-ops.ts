@@ -83,7 +83,7 @@ import {
   type SlideAnimation,
   type SlideTransitionVariant,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   coerceBytes,
   dataUrlExt,

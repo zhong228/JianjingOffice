@@ -7,7 +7,7 @@ import type {
   VsdxDrawPage,
   VsdxDrawShape,
   VsdxDrawText,
-} from '@jianjioffice/vsdx-reader'
+} from '@jianjingoffice/vsdx-reader'
 import {
   lineEnds,
   turnOf,

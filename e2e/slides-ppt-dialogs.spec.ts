@@ -87,7 +87,7 @@ interface Deck {
 }
 
 async function openDeck(): Promise<Deck> {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-ppt-dialogs-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-ppt-dialogs-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -101,10 +101,10 @@ async function openDeck(): Promise<Deck> {
     ],
     env: {
       ...env,
-      JIANJIOFFICE_USER_DATA: join(dir, 'user-data'),
-      JIANJIOFFICE_LANG: 'en',
+      JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'),
+      JIANJINGOFFICE_LANG: 'en',
       // on macOS Insert > Symbol… would otherwise open the system Character Viewer
-      JIANJIOFFICE_E2E: '1',
+      JIANJINGOFFICE_E2E: '1',
     },
   })
   holdEvaluations(app)

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import type { ReactElement } from 'react'
 import { flushSync } from 'react-dom'
-import { ColorDropdown, NumberSpin, dialogTitle, fieldLabel, rangeAt } from '@jianjioffice/ui'
+import { ColorDropdown, NumberSpin, dialogTitle, fieldLabel, rangeAt } from '@jianjingoffice/ui'
 import { DEFAULT_HEADER_FOOTER, DEFAULT_WATERMARK, renderWatermark } from './stamps'
 import type { HeaderFooterConfig, WatermarkConfig } from './stamps'
 import type { TFunc } from './i18n/locale'

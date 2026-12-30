@@ -13,9 +13,9 @@ import {
   type PictureElement,
   type Slide,
   type SlideElement,
-} from '@jianjioffice/pptx-engine'
-import { runTxn } from '@jianjioffice/pptx-ops'
-import { imageDpiFromBytes, resolveFill } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import { runTxn } from '@jianjingoffice/pptx-ops'
+import { imageDpiFromBytes, resolveFill } from '@jianjingoffice/pptx-render'
 import {
   compressOps,
   compressTargets,

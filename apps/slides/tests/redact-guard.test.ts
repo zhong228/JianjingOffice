@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { parseSlide, setRedactExt } from '@jianjioffice/pptx-engine'
-import { buildRenderSlide, type RenderSlide, type RenderNode } from '@jianjioffice/pptx-render'
+import { parseSlide, setRedactExt } from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide, type RenderSlide, type RenderNode } from '@jianjingoffice/pptx-render'
 import { redactGuardFor } from '../src/renderer/ai/redact-guard'
 
 /**

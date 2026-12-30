@@ -89,7 +89,7 @@ const caretParagraph = () =>
   )
 
 test.beforeEach(async () => {
-  dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-focus-order-')))
+  dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-focus-order-')))
   const docPath = join(dir, 'focus.docx')
   writeFileSync(docPath, await docxWith(para('apple') + para('banana') + para('cherry')))
   launched = await launchShell({ onboardingSeen: true, videoDir: VIDEO_DIR, openFile: docPath })

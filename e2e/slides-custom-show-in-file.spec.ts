@@ -94,7 +94,7 @@ async function launch(
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()
@@ -127,7 +127,7 @@ const clickMenu = (app: ElectronApplication, top: string, label: string): Promis
 
 test('a custom show is saved in the deck, and Set Up Show plays it', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-custom-show-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-custom-show-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const pick = { timeout: 15_000 }

@@ -122,7 +122,7 @@ async function buildPptx(path: string, bodies: string[]): Promise<void> {
 }
 
 async function openDeck(bodies: string[]) {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-bevel-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-bevel-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx, bodies)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -134,7 +134,7 @@ async function openDeck(bodies: string[]) {
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()

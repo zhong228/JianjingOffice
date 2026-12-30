@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Editor } from '@tiptap/core'
-import type { ParsedDocFull, StyleDisplay, StyleInfo } from '@jianjioffice/docx-engine'
+import type { ParsedDocFull, StyleDisplay, StyleInfo } from '@jianjingoffice/docx-engine'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import { docStyleCss } from '../src/renderer/doc-style-css'
 

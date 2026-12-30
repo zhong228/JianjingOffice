@@ -311,7 +311,7 @@ describe('row pruning of a long table', () => {
   })
 })
 
-// jianjioffice#3319: a fraction whose denominator is a lowered run on the last
+// jianjingoffice#3319: a fraction whose denominator is a lowered run on the last
 // line of a column. Its ink hangs below the paragraph, into what the flow
 // holds next: the first paragraph of the following column.
 describe('region windows of one page', () => {

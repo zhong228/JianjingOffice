@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { applyDvRules } from '@jianjioffice/xlsx-gateway/gateway/xlsx-dv'
+import { applyDvRules } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-dv'
 import { toUniverDvRule } from '../src/renderer/univer-sync'
 
 const SHEET =

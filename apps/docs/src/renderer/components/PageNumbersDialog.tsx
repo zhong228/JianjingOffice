@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { SectionSettings } from '@jianjioffice/docx-engine'
+import type { SectionSettings } from '@jianjingoffice/docx-engine'
 import { useI18n } from '../i18n/locale'
 import { PagePreview } from './DialogPreviews'
 import { useModalKeys } from './modal-keys'

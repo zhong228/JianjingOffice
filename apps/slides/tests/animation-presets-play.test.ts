@@ -1,7 +1,7 @@
 import { Transform } from 'konva/lib/Util'
 import { describe, expect, it } from 'vitest'
-import { parProgram } from '@jianjioffice/pptx-engine/anim-behaviors'
-import { ANIM_PRESET_KINDS } from '@jianjioffice/pptx-engine/anim-presets'
+import { parProgram } from '@jianjingoffice/pptx-engine/anim-behaviors'
+import { ANIM_PRESET_KINDS } from '@jianjingoffice/pptx-engine/anim-presets'
 import {
   drawAnimMask,
   lettersOnly,

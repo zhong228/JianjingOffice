@@ -1,7 +1,7 @@
 # Optional native admission
 
 The auth module's explicit-cookie API-key create/revoke requests use cookie-v1
-admission by default (gen-spark#72015). `JIANJIOFFICE_NATIVE_WAF=0` is the rollback:
+admission by default (gen-spark#72015). `JIANJINGOFFICE_NATIVE_WAF=0` is the rollback:
 no issuer request, wait, timer or transport change. Device-code polling and the
 Bearer session exchange stay unchanged, as do all provider/agent/subprocess requests.
 
@@ -13,12 +13,12 @@ send the original business request without a pass; no new 403 replay is added.
 Opt-in cookie traffic uses explicit Cookie with credentials omitted and manual
 redirects, retaining a 302 response without leaking credentials across origins.
 
-## JianjiOffice provider requests (gsk key)
+## JianjingOffice provider requests (gsk key)
 
-The provider lane is on by default in Node host processes (`JIANJIOFFICE_NATIVE_WAF=0`
-turns it off): the AI provider's JianjiOffice LLM proxy requests use token admission (native-tok-v1, family `llm`) at the shared `aiFetch` seam. Only
+The provider lane is on by default in Node host processes (`JIANJINGOFFICE_NATIVE_WAF=0`
+turns it off): the AI provider's JianjingOffice LLM proxy requests use token admission (native-tok-v1, family `llm`) at the shared `aiFetch` seam. Only
 HTTPS requests to an admitted host (the default proxy host, the `GSK_BASE_URL` host and any
-hosts in `JIANJIOFFICE_NATIVE_WAF_HOSTS`) on `/api/llm_proxy/` or `/api/anthropic` that carry
+hosts in `JIANJINGOFFICE_NATIVE_WAF_HOSTS`) on `/api/llm_proxy/` or `/api/anthropic` that carry
 exactly one gsk credential (`Authorization: Bearer gsk-…` or `x-api-key: gsk-…`)
 qualify. The issuer call binds that exact header; bootstrap is bounded to 2s and
 4096 bytes with no redirects; the memory cache is at most 240s and never past
@@ -32,5 +32,5 @@ The prod edge token rules are gen-spark#77242; without them the pass is ignored
 at the edge and legacy rules still apply.
 
 Admitted hosts come from configuration, not source: the `GSK_BASE_URL` host
-(default `www.jianjioffice.invalid`) plus any comma-separated hostnames in
-`JIANJIOFFICE_NATIVE_WAF_HOSTS`. Requests to any other origin are sent unchanged.
+(default `www.jianjingoffice.invalid`) plus any comma-separated hostnames in
+`JIANJINGOFFICE_NATIVE_WAF_HOSTS`. Requests to any other origin are sent unchanged.

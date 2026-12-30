@@ -1,5 +1,5 @@
 /**
- * zhong228/Jianjioffice#2990: with "Stay on Home when opening a document" on,
+ * zhong228/JianjingOffice#2990: with "Stay on Home when opening a document" on,
  * a document opened from Home is added as a tab in the background (dormant,
  * loaded when first shown) while Home stays on screen; and however many tabs
  * are open, the Home tab stays on the strip. The strip does not scroll: the
@@ -55,7 +55,7 @@ const allInView = (page: Page) =>
 
 test('opening from Home stays on Home, and the Home tab never leaves the strip', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-home-stays-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-home-stays-'))
   const notes = Array.from({ length: 14 }, (_, i) => join(dir, `note-${i + 1}.md`))
   for (const [i, path] of notes.entries()) await writeFile(path, `# Note ${i + 1}\n`)
   const launched = await launchShell({
@@ -131,7 +131,7 @@ test('opening from Home stays on Home, and the Home tab never leaves the strip',
 
 test('with the setting off, opening from Home still switches to the document', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-home-switch-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-home-switch-'))
   const path = join(dir, 'plain.md')
   await writeFile(path, '# Plain\n')
   const launched = await launchShell({ onboardingSeen: true, videoDir: VIDEO_DIR })

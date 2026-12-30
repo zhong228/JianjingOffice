@@ -20,7 +20,7 @@ import {
   type HeadlessExportModule,
   type HeadlessExportOutcome,
   type HeadlessExportRequest,
-} from '@jianjioffice/electron-utils'
+} from '@jianjingoffice/electron-utils'
 
 type HeadlessFailure = Extract<HeadlessExportOutcome, { ok: false }>
 

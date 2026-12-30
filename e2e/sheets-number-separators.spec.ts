@@ -7,20 +7,20 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } fr
 import { pressCell } from './sheets-grid'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
- * jianjioffice#2883: in a decimal-comma region `5,47` was stored as text, so every
+ * jianjingoffice#2883: in a decimal-comma region `5,47` was stored as text, so every
  * formula over it returned #VALUE!. The grid and the editors follow the
  * region's separators like Excel; the saved file stays canonical.
  */
 test.describe('sheets: region number separators', () => {
   test('a decimal-comma region types 5,47 and =SUM(A1;A2) and saves canonical values', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-separators-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-separators-'))
     const launched = await launchShell({
       onboardingSeen: true,
       videoDir: 'sheets-number-separators',
-      env: { JIANJIOFFICE_NUMBER_LOCALE: 'pt-BR' },
+      env: { JIANJINGOFFICE_NUMBER_LOCALE: 'pt-BR' },
     })
     try {
       const { app, page } = launched

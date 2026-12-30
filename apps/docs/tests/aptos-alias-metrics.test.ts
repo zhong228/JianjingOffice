@@ -44,8 +44,8 @@ const fonts = new Map<string, opentype.Font>()
 function font(file: string): opentype.Font {
   let f = fonts.get(file)
   if (!f) {
-    const path = file.startsWith('@jianjioffice/ui/fonts/')
-      ? join(FONT_DIR, file.slice('@jianjioffice/ui/fonts/'.length))
+    const path = file.startsWith('@jianjingoffice/ui/fonts/')
+      ? join(FONT_DIR, file.slice('@jianjingoffice/ui/fonts/'.length))
       : join(APP_FONT_DIR, file)
     const buf = readFileSync(path)
     f = opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength))
@@ -53,7 +53,7 @@ function font(file: string): opentype.Font {
   }
   return f
 }
-const CARLITO = '@jianjioffice/ui/fonts/Carlito-Regular.ttf'
+const CARLITO = '@jianjingoffice/ui/fonts/Carlito-Regular.ttf'
 
 /** later faces win inside their unicode-range (CSS Fonts 4) */
 function widthEm(text: string, faces: Face[]): number {

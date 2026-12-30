@@ -5,7 +5,7 @@
  * mirrors the same way is mirrored whole, and a reflected run among other text is not
  * drawn.
  */
-import type { Run, StyleInfo, TextReflection } from '@jianjioffice/docx-engine'
+import type { Run, StyleInfo, TextReflection } from '@jianjingoffice/docx-engine'
 import { unobserved } from './unobserved'
 
 /** what one run says about its reflection */

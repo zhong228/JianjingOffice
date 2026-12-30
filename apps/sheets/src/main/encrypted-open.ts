@@ -1,4 +1,4 @@
-import { OoxmlDecryptError } from '@jianjioffice/electron-utils'
+import { OoxmlDecryptError } from '@jianjingoffice/electron-utils'
 
 import type { EncryptedOpenProblem } from '../shared/encrypted-open'
 import { WorkbookPasswordError } from './xlsx-sidecar-client'

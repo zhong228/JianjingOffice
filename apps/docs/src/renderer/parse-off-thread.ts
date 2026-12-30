@@ -1,4 +1,4 @@
-import { parseDocx } from '@jianjioffice/docx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
 
 type Parsed = Awaited<ReturnType<typeof parseDocx>>
 

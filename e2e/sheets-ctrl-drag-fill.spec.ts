@@ -6,12 +6,12 @@ import type { Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { cellCentre, fillHandle, gridOrigin, pressCell } from './sheets-grid'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var; the
+// the preload exposes window.__jianjingofficeDebug only under this env var; the
 // spec seeds cells and reads them back through Univer's Facade
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
- * Excel's Ctrl+drag on the fill handle (jianjioffice#808): a lone number fills
+ * Excel's Ctrl+drag on the fill handle (jianjingoffice#808): a lone number fills
  * a series instead of repeating, a two-cell series repeats instead of
  * extending. Plain drags keep Univer's defaults.
  */
@@ -28,7 +28,7 @@ interface FacadeRange {
 function range(page: Page, row: number, column: number, rows = 1, columns = 1) {
   return page.evaluateHandle(
     ([r, c, nr, nc]) => {
-      const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+      const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
         univerAPI: {
           getActiveWorkbook(): {
             getActiveSheet(): {
@@ -76,7 +76,7 @@ async function dragFillDown(
 
 test.describe('sheets: modifier-drag on the fill handle flips copy and series', () => {
   test('a lone number repeats on a plain drag and counts up under the modifier', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-ctrl-fill-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-ctrl-fill-'))
     const launched = await launchShell({ onboardingSeen: true, videoDir: 'sheets-ctrl-drag-fill' })
     try {
       const { app, page } = launched

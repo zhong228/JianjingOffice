@@ -48,7 +48,7 @@ for (const task of process.env.VOICE_TASKS_SET === 'hard' ? HARD : TASKS) {
       videoDir: 'voice-tasks',
       openFile: doc,
       settings: { defaultSaveDir: dir },
-      env: { JIANJIOFFICE_VOICE_CONTROL: '1' },
+      env: { JIANJINGOFFICE_VOICE_CONTROL: '1' },
     })
     const closers: Array<() => void> = []
     const tidy = leftovers(site)

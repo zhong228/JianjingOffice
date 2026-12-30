@@ -1,4 +1,4 @@
-import type { ChartexLayout, NewChart } from '@jianjioffice/docx-engine'
+import type { ChartexLayout, NewChart } from '@jianjingoffice/docx-engine'
 import type { StringKey } from '../i18n/locale'
 
 /** the chart types Insert > Chart can start, in Word's menu order */

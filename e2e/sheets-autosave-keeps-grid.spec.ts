@@ -7,12 +7,12 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { pressCell } from './sheets-grid'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
  * AutoSave used to reopen the workbook after every write: the grid was torn
  * down and rebuilt, and a cell editor opened while the save was in flight was
- * closed under the reader, losing what had been typed (jianjioffice#3207).
+ * closed under the reader, losing what had been typed (jianjingoffice#3207).
  */
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-basic.xlsx')
 
@@ -23,7 +23,7 @@ function textIn(path: string): string {
 }
 
 async function autoSaveKeepsGrid(kind: 'file' | 'new workbook'): Promise<void> {
-  const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-autosave-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-autosave-'))
   const workbook = join(scratch, 'autosave.xlsx')
   await copyFile(FIXTURE, workbook)
 

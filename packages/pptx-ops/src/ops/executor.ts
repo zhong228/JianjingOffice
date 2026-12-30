@@ -29,7 +29,7 @@ import {
   type ConnectorGlue,
   type OpenedPptx,
   type Slide,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import { opUsage } from '../op-docs'
 import {
   assertXmlSafeStrings,

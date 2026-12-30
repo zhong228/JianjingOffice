@@ -1,10 +1,10 @@
 {
-  "name": "@jianjioffice/cli",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/cli",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
-  "description": "jianjioffice: the JianjiOffice command line (create, convert, read, edit and render documents) built on the same engines as the app; runs headless on the app's bundled Node runtime",
+  "description": "jianjingoffice: the JianjingOffice command line (create, convert, read, edit and render documents) built on the same engines as the app; runs headless on the app's bundled Node runtime",
   "exports": {
     ".": "./src/index.ts",
     "./install": "./src/install.ts",
@@ -14,7 +14,7 @@
     "./control-protocol": "./src/control-protocol.ts"
   },
   "bin": {
-    "jianjioffice": "./bin/jianjioffice"
+    "jianjingoffice": "./bin/jianjingoffice"
   },
   "scripts": {
     "build": "node build.mjs && node collect-deps.mjs",
@@ -23,20 +23,20 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@jianjioffice/ai-provider": "*",
-    "@jianjioffice/ai-search": "*",
-    "@jianjioffice/doc2docx": "*",
-    "@jianjioffice/docx-engine": "*",
-    "@jianjioffice/hwp2docx": "*",
-    "@jianjioffice/odf2ooxml": "*",
-    "@jianjioffice/pdf2docx": "*",
-    "@jianjioffice/pipelines": "*",
-    "@jianjioffice/ppt2pptx": "*",
-    "@jianjioffice/pptx-engine": "*",
-    "@jianjioffice/pptx-ops": "*",
-    "@jianjioffice/pptx-render": "*",
-    "@jianjioffice/xlsx-gateway": "*",
-    "@jianjioffice/zip-gate": "*",
+    "@jianjingoffice/ai-provider": "*",
+    "@jianjingoffice/ai-search": "*",
+    "@jianjingoffice/doc2docx": "*",
+    "@jianjingoffice/docx-engine": "*",
+    "@jianjingoffice/hwp2docx": "*",
+    "@jianjingoffice/odf2ooxml": "*",
+    "@jianjingoffice/pdf2docx": "*",
+    "@jianjingoffice/pipelines": "*",
+    "@jianjingoffice/ppt2pptx": "*",
+    "@jianjingoffice/pptx-engine": "*",
+    "@jianjingoffice/pptx-ops": "*",
+    "@jianjingoffice/pptx-render": "*",
+    "@jianjingoffice/xlsx-gateway": "*",
+    "@jianjingoffice/zip-gate": "*",
     "@modelcontextprotocol/sdk": "^1.32.1",
     "@rhwp/core": "0.8.7",
     "@tiptap/core": "3.31.0",

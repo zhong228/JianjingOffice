@@ -1,4 +1,4 @@
-import type { EmbeddedFont, EmbeddedFontLineMetrics } from '@jianjioffice/docx-engine'
+import type { EmbeddedFont, EmbeddedFontLineMetrics } from '@jianjingoffice/docx-engine'
 import { noteEmbeddedFontsChanged } from './line-metrics'
 import { setEmbeddedLineMetrics } from './text-layout/font-rules'
 

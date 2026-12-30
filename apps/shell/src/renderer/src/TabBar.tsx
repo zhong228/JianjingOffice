@@ -903,7 +903,7 @@ export function TabBar() {
   useEffect(() => hideCard, [hideCard])
 
   // With the strip full the gutter is the only place that drags the window, and a
-  // blank 48px is hard to find (jianjioffice#2930): it shows a grip while that is so.
+  // blank 48px is hard to find (jianjingoffice#2930): it shows a grip while that is so.
   // Full means some tab is already cut, or less than a gutter's width of blank
   // is left between the last tab and the strip's end ("+" sits in that blank).
   const stripFull =

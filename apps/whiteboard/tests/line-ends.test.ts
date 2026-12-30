@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readVsdx, writeVsdx } from '@jianjioffice/vsdx-reader'
+import { readVsdx, writeVsdx } from '@jianjingoffice/vsdx-reader'
 import { boardToVisio } from '../src/main/board-to-visio'
 import { visioToBoard } from '../src/main/visio-to-board'
 import { bendPath, followConnectors, routePoints, withBend } from '../src/renderer/connectors'

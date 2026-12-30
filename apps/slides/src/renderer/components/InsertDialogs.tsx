@@ -2,10 +2,10 @@
  * The Insert tab's dialogs: hyperlink / header & footer / equation / table.
  */
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { latexToOmml, ommlToMathML } from '@jianjioffice/docx-engine/math'
+import { latexToOmml, ommlToMathML } from '@jianjingoffice/docx-engine/math'
 import { FieldError } from './FieldError'
 import { useModalDialog } from './modal-dialog'
-import { NumberSpin, dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { NumberSpin, dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 import type { LinkTargetOp, PageHeaderFooter } from '../../shared/ipc'
 import { EQUATION_GALLERY } from '../insert-presets'
 import { useI18n } from '../i18n/locale'

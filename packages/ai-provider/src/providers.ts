@@ -5,31 +5,31 @@ import { defaultAiSearchSettings, resolveAiSearchSettings } from './search-setti
 import type { AiProviderId, AiProviderMeta, AiSettings, LegacyAiSettings } from './types'
 
 /**
- * JianjiOffice server-side LLM proxy endpoints. All three protocols share the
+ * JianjingOffice server-side LLM proxy endpoints. All three protocols share the
  * api_key from the gsk login; model ids follow the proxy's own naming scheme,
  * which differs from the official vendor ids.
  */
-export const JIANJIOFFICE_LLM_BASE_URLS = {
-  anthropic: 'https://jianjioffice.invalid/api/anthropic',
-  openai: 'https://jianjioffice.invalid/api/llm_proxy/v1',
+export const JIANJINGOFFICE_LLM_BASE_URLS = {
+  anthropic: 'https://jianjingoffice.invalid/api/anthropic',
+  openai: 'https://jianjingoffice.invalid/api/llm_proxy/v1',
 } as const
 
 /**
- * Splits JianjiOffice usage out of the proxy's default "Claw" billing bucket
+ * Splits JianjingOffice usage out of the proxy's default "Claw" billing bucket
  * (the backend attributes gsk-key traffic by X-Agent-Type). Only sent to the
- * JianjiOffice proxy — never to direct vendor APIs.
+ * JianjingOffice proxy — never to direct vendor APIs.
  */
-export const JIANJIOFFICE_AGENT_TYPE = 'jianjioffice'
+export const JIANJINGOFFICE_AGENT_TYPE = 'jianjingoffice'
 
-export function jianjiofficeAttributionHeaders(baseUrl?: string): Record<string, string> {
-  return baseUrl?.startsWith('https://jianjioffice.invalid')
-    ? { 'X-Agent-Type': JIANJIOFFICE_AGENT_TYPE }
+export function jianjingofficeAttributionHeaders(baseUrl?: string): Record<string, string> {
+  return baseUrl?.startsWith('https://jianjingoffice.invalid')
+    ? { 'X-Agent-Type': JIANJINGOFFICE_AGENT_TYPE }
     : {}
 }
 
 /**
  * OpenCode Zen / Go route and cache per conversation and answer 400
- * MissingSessionID without this header (jianjioffice#331). The renderer's
+ * MissingSessionID without this header (jianjingoffice#331). The renderer's
  * transport id is stable for a chat; a one-shot call is its own conversation.
  */
 export function opencodeSessionHeaders(
@@ -42,7 +42,7 @@ export function opencodeSessionHeaders(
 }
 
 /**
- * DeepSeek V4.1 Flash under the JianjiOffice pool spelling. Only the proxy serves
+ * DeepSeek V4.1 Flash under the JianjingOffice pool spelling. Only the proxy serves
  * this id; api.deepseek.com knows the model as `deepseek-flash`, so the direct
  * provider lists the vendor spelling and keeps this one as an accepted alias.
  */
@@ -114,7 +114,7 @@ export const AI_PROVIDERS: AiProviderMeta[] = [
     // name `deepseek-flash` (served by DeepSeek-V4.1-Flash-1017, native vision)
     // and `deepseek-v4-pro` (list verified 2026-09-21, docs re-read 2026-10-18).
     // List the vendor's own ids: this picker is what a user carries into curl
-    // or another client, and `deep-seek-v4.1-flash` is the JianjiOffice pool
+    // or another client, and `deep-seek-v4.1-flash` is the JianjingOffice pool
     // spelling, which the direct API does not know. Saved picks of that alias
     // are still rewritten on load (see RETIRED_MODELS).
     models: ['deepseek-v4-pro', 'deepseek-flash'],
@@ -125,7 +125,7 @@ export const AI_PROVIDERS: AiProviderMeta[] = [
     id: 'openai',
     label: 'OpenAI',
     // Settings also lists the other chat models the key can reach (GET /v1/models,
-    // filtered by liveModelList); these stay first as the tuned set (jianjioffice#3038).
+    // filtered by liveModelList); these stay first as the tuned set (jianjingoffice#3038).
     liveModels: true,
     // Tier names: astra/sol = flagship, terra = balanced cost/intelligence,
     // luna = high-volume. GPT-5.4+ and GPT-6 run on the Responses API (see
@@ -648,7 +648,7 @@ export function activeProvider(settings: AiSettings): AiProviderId {
 const RETIRED_MODELS: Partial<Record<AiProviderId, Record<string, string>>> = {
   // chat/reasoner retired 2026-07-24 (thinking became a request parameter);
   // V4 Flash and V4 Flash Vision Exp retired 2026-09-10 in favour of V4.1
-  // Flash; every one of them, and the JianjiOffice pool spelling that was the
+  // Flash; every one of them, and the JianjingOffice pool spelling that was the
   // listed id until 0.11, now resolves to the vendor's own `deepseek-flash`.
   deepseek: {
     'deepseek-chat': 'deepseek-flash',
@@ -676,7 +676,7 @@ const RETIRED_MODELS: Partial<Record<AiProviderId, Record<string, string>>> = {
     'gemini-2.5-pro': 'gemini-3.8-flash',
     'gemini-2.5-flash': 'gemini-3.5-flash-lite',
   },
-  jianjioffice: {
+  jianjingoffice: {
     'gpt-5.6': 'gpt-5.6-terra',
     'gemini-3.1-pro-preview': 'claude-opus-5-5',
     'gemini-3-flash-preview': 'claude-opus-5-5',

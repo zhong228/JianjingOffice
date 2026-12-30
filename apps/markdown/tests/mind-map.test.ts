@@ -13,8 +13,8 @@ import {
   mindMapToMermaid,
   parseMindMapTree,
   wrapLabel,
-} from '@jianjioffice/agent-core/mind-map'
-import type { MindMapTreeNode } from '@jianjioffice/agent-core'
+} from '@jianjingoffice/agent-core/mind-map'
+import type { MindMapTreeNode } from '@jianjingoffice/agent-core'
 
 // Undestroyed views leave DOMObserver flush timers that fire after jsdom teardown
 // ("document is not defined" unhandled error) — destroy every editor we create.
@@ -38,7 +38,7 @@ function createEditor(): Editor {
     content: '',
   })
   editor.commands.setContent(
-    '# Chapter 1 Overview\n\nJianjiOffice is an AI office suite.\n\n## Risk Notes\n\nThis document is for reference only.',
+    '# Chapter 1 Overview\n\nJianjingOffice is an AI office suite.\n\n## Risk Notes\n\nThis document is for reference only.',
     { contentType: 'markdown' },
   )
   editors.push(editor)
@@ -417,7 +417,7 @@ describe('generate_mindmap tool', () => {
 
 describe('MIND_MAP_TOOL schema', () => {
   it('gives every array an items schema (Gemini refuses the whole request without one)', () => {
-    // jianjioffice#2059: the leaf `children` array carried only a description,
+    // jianjingoffice#2059: the leaf `children` array carried only a description,
     // and the API answered "...properties[children].items: missing field".
     const walk = (node: unknown): void => {
       if (typeof node !== 'object' || node === null) return

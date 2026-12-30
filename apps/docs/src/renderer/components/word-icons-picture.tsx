@@ -1,4 +1,4 @@
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 
 /**
  * Picture Format tab glyphs: our own drawings on the shared 32-unit grid (see

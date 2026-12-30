@@ -15,11 +15,11 @@ export const hi = {
   micOffState: 'माइक्रोफ़ोन बंद है — शुरू करने के लिए क्लिक करें',
   noDocument: 'कोई दस्तावेज़ खुला नहीं है',
   fastNotReady:
-    'तेज़ मॉडल सेट अप नहीं है। JianjiOffice में साइन इन करें, या इसे सेटिंग्स \u203a सामान्य \u203a वॉइस कंट्रोल मॉडल में भरें।',
+    'तेज़ मॉडल सेट अप नहीं है। JianjingOffice में साइन इन करें, या इसे सेटिंग्स \u203a सामान्य \u203a वॉइस कंट्रोल मॉडल में भरें।',
   asrNotReady:
-    'वाक् पहचान सेट अप नहीं है, इसलिए केवल टाइप की गई कमांड काम करती हैं। JianjiOffice में साइन इन करें, या इसे सेटिंग्स \u203a सामान्य \u203a वॉइस कंट्रोल मॉडल में भरें।',
+    'वाक् पहचान सेट अप नहीं है, इसलिए केवल टाइप की गई कमांड काम करती हैं। JianjingOffice में साइन इन करें, या इसे सेटिंग्स \u203a सामान्य \u203a वॉइस कंट्रोल मॉडल में भरें।',
   ttsNotReady:
-    'बोलकर जवाब सेट अप नहीं हैं, इसलिए जवाब केवल टेक्स्ट में दिखते हैं। JianjiOffice में साइन इन करें, या इन्हें सेटिंग्स \u203a सामान्य \u203a वॉइस कंट्रोल मॉडल में भरें।',
+    'बोलकर जवाब सेट अप नहीं हैं, इसलिए जवाब केवल टेक्स्ट में दिखते हैं। JianjingOffice में साइन इन करें, या इन्हें सेटिंग्स \u203a सामान्य \u203a वॉइस कंट्रोल मॉडल में भरें।',
   micDenied: 'माइक्रोफ़ोन की अनुमति नहीं मिली।',
   micMissing: 'कोई माइक्रोफ़ोन नहीं मिला। माइक्रोफ़ोन जोड़ें, फिर दोबारा कोशिश करें।',
   micBusy: 'माइक्रोफ़ोन खोला नहीं जा सका। हो सकता है कोई दूसरा ऐप इसका उपयोग कर रहा हो।',
@@ -55,26 +55,26 @@ export const hi = {
   asr: 'वाक् पहचान',
   tts: 'बोलकर जवाब',
   fast: 'तेज़ मॉडल',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'मुख्य मॉडल',
   custom: 'कस्टम (OpenAI-संगत)',
   voice: 'आवाज़',
-  asrJianjiOffice: 'आपके JianjiOffice खाते के ज़रिए, आपके बोलते समय ही पहचानता है।',
-  ttsJianjiOffice: 'आपके JianjiOffice खाते के ज़रिए आवाज़ें।',
-  fastJianjiOffice:
-    'आपके JianjiOffice खाते के ज़रिए DeepSeek V4.1 Flash Ultra-fast। हर कमांड को समझता है और कार्रवाई चुनता है।',
+  asrJianjingOffice: 'आपके JianjingOffice खाते के ज़रिए, आपके बोलते समय ही पहचानता है।',
+  ttsJianjingOffice: 'आपके JianjingOffice खाते के ज़रिए आवाज़ें।',
+  fastJianjingOffice:
+    'आपके JianjingOffice खाते के ज़रिए DeepSeek V4.1 Flash Ultra-fast। हर कमांड को समझता है और कार्रवाई चुनता है।',
   fastMain:
     'AI मॉडल में चुने गए मॉडल का उपयोग करता है (अभी: {model})। इसमें टूल कॉल और इमेज इनपुट का समर्थन होना चाहिए; धीमा मॉडल हर कमांड को धीमा कर देता है।',
   fastMainNone: 'AI मॉडल में अभी कोई मॉडल सेट अप नहीं है।',
   fastMainSignIn:
-    'AI मॉडल में चुना गया मॉडल JianjiOffice का है। JianjiOffice में साइन इन करें, या वहाँ कोई दूसरा मॉडल चुनें।',
+    'AI मॉडल में चुना गया मॉडल JianjingOffice का है। JianjingOffice में साइन इन करें, या वहाँ कोई दूसरा मॉडल चुनें।',
   asrUrlHint: '/audio/transcriptions उपलब्ध होना चाहिए',
   ttsUrlHint: '/audio/speech उपलब्ध होना चाहिए',
   fastUrlHint: 'टूल कॉल और इमेज इनपुट के साथ /chat/completions उपलब्ध होना चाहिए',
   signedOut:
-    'आप JianjiOffice में साइन इन नहीं हैं। तीनों के लिए JianjiOffice इस्तेमाल करने के लिए साइन इन करें, या नीचे अपने प्रदाता भरें।',
+    'आप JianjingOffice में साइन इन नहीं हैं। तीनों के लिए JianjingOffice इस्तेमाल करने के लिए साइन इन करें, या नीचे अपने प्रदाता भरें।',
   notSetUp: 'सेट अप नहीं है',
-  needsSignIn: 'JianjiOffice में साइन इन करें',
+  needsSignIn: 'JianjingOffice में साइन इन करें',
   needs: 'सेट अप नहीं है: {blocks}',
   prefsTitle: 'वॉइस कंट्रोल प्राथमिकताएँ',
   shortcut: 'शॉर्टकट',

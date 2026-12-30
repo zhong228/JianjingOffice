@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { isAiOverloadedError } from '../src/overload-error'
 
 describe('isAiOverloadedError', () => {
-  it('matches the JianjiOffice gateway 429 engine-overloaded body', () => {
+  it('matches the JianjingOffice gateway 429 engine-overloaded body', () => {
     expect(
       isAiOverloadedError(
         new Error(
@@ -33,7 +33,9 @@ describe('isAiOverloadedError', () => {
   it('never claims credits-exhausted notices (a separate error class)', () => {
     expect(
       isAiOverloadedError(
-        new Error('Your JianjiOffice credits have been exhausted. Visit jianjioffice.invalid/pricing to top up'),
+        new Error(
+          'Your JianjingOffice credits have been exhausted. Visit jianjingoffice.invalid/pricing to top up',
+        ),
       ),
     ).toBe(false)
   })
@@ -41,7 +43,9 @@ describe('isAiOverloadedError', () => {
   it('still exempts a credits-exhausted body that carries an HTTP status', () => {
     expect(
       isAiOverloadedError(
-        new Error('HTTP 429: {"error":{"message":"Your JianjiOffice credits have been exhausted"}}'),
+        new Error(
+          'HTTP 429: {"error":{"message":"Your JianjingOffice credits have been exhausted"}}',
+        ),
       ),
     ).toBe(false)
     expect(

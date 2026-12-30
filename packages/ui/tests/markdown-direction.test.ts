@@ -29,7 +29,7 @@ const render = (text: string): void => {
 const dirs = (selector: string): Array<string | null> =>
   Array.from(host.querySelectorAll(selector)).map((el) => el.getAttribute('dir'))
 
-describe('each block of a reply takes its direction from its own text (jianjioffice#13)', () => {
+describe('each block of a reply takes its direction from its own text (jianjingoffice#13)', () => {
   it('paragraphs and headings resolve their own direction', () => {
     render('# عنوان\n\nمرحبا بالعالم\n\nHello world')
     expect(dirs('.ai-md > p')).toEqual(['auto', 'auto', 'auto'])

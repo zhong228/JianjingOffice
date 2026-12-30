@@ -1,17 +1,17 @@
 import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import type { RunStyle } from '@jianjioffice/pptx-render'
+import type { RunStyle } from '@jianjingoffice/pptx-render'
 
-vi.mock('@jianjioffice/ui/fonts/Carlito-Regular.ttf?asset', () => ({
+vi.mock('@jianjingoffice/ui/fonts/Carlito-Regular.ttf?asset', () => ({
   default: resolve(process.cwd(), '../../packages/ui/src/fonts/Carlito-Regular.ttf'),
 }))
-vi.mock('@jianjioffice/ui/fonts/Carlito-Bold.ttf?asset', () => ({
+vi.mock('@jianjingoffice/ui/fonts/Carlito-Bold.ttf?asset', () => ({
   default: resolve(process.cwd(), '../../packages/ui/src/fonts/Carlito-Bold.ttf'),
 }))
-vi.mock('@jianjioffice/ui/fonts/Carlito-Italic.ttf?asset', () => ({
+vi.mock('@jianjingoffice/ui/fonts/Carlito-Italic.ttf?asset', () => ({
   default: resolve(process.cwd(), '../../packages/ui/src/fonts/Carlito-Italic.ttf'),
 }))
-vi.mock('@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf?asset', () => ({
+vi.mock('@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf?asset', () => ({
   default: resolve(process.cwd(), '../../packages/ui/src/fonts/Carlito-BoldItalic.ttf'),
 }))
 

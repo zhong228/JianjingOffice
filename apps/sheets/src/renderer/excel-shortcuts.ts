@@ -81,22 +81,22 @@ const KEY_HOME = 36
 const KEY_NUMPAD_ADD = 107
 const KEY_NUMPAD_SUBTRACT = 109
 
-const ACTIVATE_ADJACENT_SHEET_ID = 'jianjioffice.command.activate-adjacent-sheet'
-export const SELECT_SHEET_HOME_ID = 'jianjioffice.command.select-sheet-home'
-export const SELECT_SHEET_END_ID = 'jianjioffice.command.select-sheet-end'
-const SELECT_ROW_HOME_ID = 'jianjioffice.command.select-row-home'
-const SELECT_WHOLE_COLUMN_ID = 'jianjioffice.command.select-whole-column'
-const SELECT_WHOLE_ROW_ID = 'jianjioffice.command.select-whole-row'
-const HIDE_SELECTED_ROWS_ID = 'jianjioffice.command.hide-selected-rows'
-const UNHIDE_SELECTED_ROWS_ID = 'jianjioffice.command.unhide-selected-rows'
-const HIDE_SELECTED_COLS_ID = 'jianjioffice.command.hide-selected-cols'
-const UNHIDE_SELECTED_COLS_ID = 'jianjioffice.command.unhide-selected-cols'
-const INSERT_CELLS_ID = 'jianjioffice.command.insert-cells'
-const DELETE_CELLS_ID = 'jianjioffice.command.delete-cells'
-const EXPAND_ROW_HOME_ID = 'jianjioffice.command.expand-row-home'
-const EXPAND_SHEET_HOME_ID = 'jianjioffice.command.expand-sheet-home'
-const EXPAND_SHEET_END_ID = 'jianjioffice.command.expand-sheet-end'
-const SELECT_CURRENT_REGION_ID = 'jianjioffice.command.select-current-region'
+const ACTIVATE_ADJACENT_SHEET_ID = 'jianjingoffice.command.activate-adjacent-sheet'
+export const SELECT_SHEET_HOME_ID = 'jianjingoffice.command.select-sheet-home'
+export const SELECT_SHEET_END_ID = 'jianjingoffice.command.select-sheet-end'
+const SELECT_ROW_HOME_ID = 'jianjingoffice.command.select-row-home'
+const SELECT_WHOLE_COLUMN_ID = 'jianjingoffice.command.select-whole-column'
+const SELECT_WHOLE_ROW_ID = 'jianjingoffice.command.select-whole-row'
+const HIDE_SELECTED_ROWS_ID = 'jianjingoffice.command.hide-selected-rows'
+const UNHIDE_SELECTED_ROWS_ID = 'jianjingoffice.command.unhide-selected-rows'
+const HIDE_SELECTED_COLS_ID = 'jianjingoffice.command.hide-selected-cols'
+const UNHIDE_SELECTED_COLS_ID = 'jianjingoffice.command.unhide-selected-cols'
+const INSERT_CELLS_ID = 'jianjingoffice.command.insert-cells'
+const DELETE_CELLS_ID = 'jianjingoffice.command.delete-cells'
+const EXPAND_ROW_HOME_ID = 'jianjingoffice.command.expand-row-home'
+const EXPAND_SHEET_HOME_ID = 'jianjingoffice.command.expand-sheet-home'
+const EXPAND_SHEET_END_ID = 'jianjingoffice.command.expand-sheet-end'
+const SELECT_CURRENT_REGION_ID = 'jianjingoffice.command.select-current-region'
 
 /** first visible line at or after `from` (hidden rows/columns are not landing spots) */
 function firstVisible(worksheet: Worksheet, axis: 'row' | 'column', from: number): number {

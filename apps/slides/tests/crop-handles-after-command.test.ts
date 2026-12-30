@@ -1,6 +1,6 @@
 /** After a crop command on one picture the handles go back up on the picture as it is now, not as it was. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { PictureRenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import type { PictureRenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 import type { ActionCtx } from '../src/renderer/action-context'
 import { runCropCommand } from '../src/renderer/picture-format-actions'
 

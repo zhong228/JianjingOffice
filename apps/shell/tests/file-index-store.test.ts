@@ -8,7 +8,7 @@ let dir: string
 let store: FileIndexStore
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'jianjioffice-index-'))
+  dir = mkdtempSync(join(tmpdir(), 'jianjingoffice-index-'))
   store = new FileIndexStore(join(dir, 'index.db'))
 })
 afterEach(() => {

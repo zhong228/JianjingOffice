@@ -9,11 +9,11 @@ import {
   type AgentImage,
   type AgentSkill,
   type AgentTransport,
-} from '@jianjioffice/agent-core'
-import { endpointSupportsVision, type AiSettings } from '@jianjioffice/ai-provider/browser'
-import { auditSlideLayout } from '@jianjioffice/pipelines/slides/layout-audit'
+} from '@jianjingoffice/agent-core'
+import { endpointSupportsVision, type AiSettings } from '@jianjingoffice/ai-provider/browser'
+import { auditSlideLayout } from '@jianjingoffice/pipelines/slides/layout-audit'
 import { createSlidesSkill, formatSlideDump, type DeckAccess } from './slides-skill'
-import { DESIGN_PARTS, fillTemplate } from '@jianjioffice/pipelines/slides/design-parts'
+import { DESIGN_PARTS, fillTemplate } from '@jianjingoffice/pipelines/slides/design-parts'
 import qcLookMd from './prompts/qc-look.md?raw'
 import qcVisualMd from './prompts/qc-visual.md?raw'
 import qcGeometryPrompt from './prompts/qc-geometry.md?raw'

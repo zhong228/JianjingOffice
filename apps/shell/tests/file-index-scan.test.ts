@@ -6,7 +6,7 @@ import { scanFiles } from '../src/main/file-index/scan'
 
 let dir: string
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'jianjioffice-scan-'))
+  dir = mkdtempSync(join(tmpdir(), 'jianjingoffice-scan-'))
 })
 afterEach(() => rmSync(dir, { recursive: true, force: true }))
 

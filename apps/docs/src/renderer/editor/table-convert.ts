@@ -2,7 +2,7 @@
 import { isInTable, selectedRect } from '@tiptap/pm/tables'
 import { RANGE_BOOKMARK_MARK } from './bookmark-range'
 import type { Editor } from '@tiptap/core'
-import type { TableAutoFitMode, TableModel, TextboxDisplay } from '@jianjioffice/docx-engine'
+import type { TableAutoFitMode, TableModel, TextboxDisplay } from '@jianjingoffice/docx-engine'
 import { Fragment, type Node as PmNode } from '@tiptap/pm/model'
 import { TextSelection, type EditorState, type Transaction } from '@tiptap/pm/state'
 import { tableModelToPmNode } from './convert'

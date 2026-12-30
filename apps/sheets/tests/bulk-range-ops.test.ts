@@ -5,8 +5,8 @@ import {
   MAX_EXPANDED_CELL_OPS,
   replaceOccurrences,
   type WorkbookCommandBatch,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
-import { InMemoryWorkbookAdapter } from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
+import { InMemoryWorkbookAdapter } from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
 import { buildLazyChangePlan } from '../src/renderer/lazy-plan'
 
 const readCell = (): { value: null } => ({ value: null })

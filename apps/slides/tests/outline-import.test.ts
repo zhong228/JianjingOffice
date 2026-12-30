@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { createBlankPptx, listSlideLayouts, openPptx, savePptx } from '@jianjioffice/pptx-engine'
-import { docxToText } from '@jianjioffice/file-parse'
-import { runTxn } from '@jianjioffice/pptx-ops'
+import { createBlankPptx, listSlideLayouts, openPptx, savePptx } from '@jianjingoffice/pptx-engine'
+import { docxToText } from '@jianjingoffice/file-parse'
+import { runTxn } from '@jianjingoffice/pptx-ops'
 import JSZip from 'jszip'
 import { insertOutlineSlides } from '../src/main/outline-slides'
 import {

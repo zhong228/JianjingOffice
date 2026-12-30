@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Editor } from '@tiptap/core'
 import { describe, expect, it } from 'vitest'
-import { parseDocx } from '@jianjioffice/docx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { blocksToPmDoc } from '../src/renderer/editor/convert'
 import { editorExtensions } from '../src/renderer/editor/extensions'
@@ -12,11 +12,11 @@ import {
   paraRunFontFamily,
 } from '../src/renderer/editor/para-layout-spec'
 import { runFaceDecls } from '../src/renderer/text-layout/run-faces'
-import type { Run } from '@jianjioffice/docx-engine'
+import type { Run } from '@jianjingoffice/docx-engine'
 
 const fontsCss = readFileSync(join(__dirname, '../src/renderer/fonts/fonts.generated.css'), 'utf8')
 
-describe('display face of text decoded from the Symbol font (jianjioffice#3319)', () => {
+describe('display face of text decoded from the Symbol font (jianjingoffice#3319)', () => {
   it('draws the run in the metric face', () => {
     const { decls } = runFaceDecls({ metricFace: 'Times New Roman' }, null)
     expect(decls.some((d) => /^font-family:.*Times New Roman/.test(d))).toBe(true)
@@ -48,14 +48,16 @@ describe('display face of text decoded from the Symbol font (jianjioffice#3319)'
 
   it('puts the Symbol font of the system ahead of it', () => {
     const { decls, family } = runFaceDecls({ metricFace: 'Times New Roman' }, null)
-    expect(family).toMatch(/^'JianjiOffice Symbol','Times New Roman'/)
+    expect(family).toMatch(/^'JianjingOffice Symbol','Times New Roman'/)
     expect(decls).toContain(`--doc-run-ff:${family}`)
   })
 
   // Symbol's own line metrics (0.70 up, 0.30 down) would lower the line the
   // run sits on; ASCII stays with the text face, cut to the same widths
   it('declares that font on the line metrics of Times New Roman, for the codes past ASCII', () => {
-    const face = /@font-face\s*\{[^}]*font-family:\s*'JianjiOffice Symbol'[^}]*\}/.exec(fontsCss)?.[0]
+    const face = /@font-face\s*\{[^}]*font-family:\s*'JianjingOffice Symbol'[^}]*\}/.exec(
+      fontsCss,
+    )?.[0]
     expect(face).toContain("src: local('Symbol')")
     expect(face).toContain('ascent-override: 89.11%')
     expect(face).toContain('descent-override: 21.63%')
@@ -90,7 +92,7 @@ describe('display face of text decoded from the Symbol font (jianjioffice#3319)'
     })
     const html = editor.view.dom.innerHTML
     editor.destroy()
-    expect(html).toContain('JianjiOffice Symbol')
+    expect(html).toContain('JianjingOffice Symbol')
     expect(html).not.toContain('--doc-latin-chain')
   })
 
@@ -118,7 +120,7 @@ describe('display face of text decoded from the Symbol font (jianjioffice#3319)'
     const p = editor.view.dom.querySelector('p') as HTMLElement
     const style = p.getAttribute('style') ?? ''
     editor.destroy()
-    expect(style).toMatch(/font-family:\s*['"]?JianjiOffice Symbol['"]?,\s*['"]?Times New Roman/)
+    expect(style).toMatch(/font-family:\s*['"]?JianjingOffice Symbol['"]?,\s*['"]?Times New Roman/)
   })
 
   it('lets a declared face win', () => {

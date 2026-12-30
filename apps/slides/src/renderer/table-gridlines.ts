@@ -1,4 +1,4 @@
-import type { TableCellRender } from '@jianjioffice/pptx-render'
+import type { TableCellRender } from '@jianjingoffice/pptx-render'
 
 type Cell = Pick<TableCellRender, 'x' | 'y' | 'w' | 'h' | 'borders'>
 type Side = 'l' | 'r' | 't' | 'b'

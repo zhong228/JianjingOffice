@@ -2,11 +2,11 @@
 import { randomUUID } from 'node:crypto'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { opensAsProgram } from '@jianjioffice/electron-utils/program-files'
+import { opensAsProgram } from '@jianjingoffice/electron-utils/program-files'
 import type { EmbeddedFile } from '../../../../packages/compound-file/src'
 import type { WorkbookOpenObjectRequest, WorkbookOpenObjectResult } from '../shared/desktop-api'
 
-export const EMBEDDED_COPIES_DIR = 'jianjioffice-embedded-objects'
+export const EMBEDDED_COPIES_DIR = 'jianjingoffice-embedded-objects'
 
 export interface EmbeddedCopyHost {
   readonly tempRoot: string
@@ -19,7 +19,7 @@ export interface EmbeddedCopyHost {
     defaultId?: number
     cancelId?: number
   }) => Promise<number>
-  /** a JianjiOffice tab for the file; false when no app here takes its type */
+  /** a JianjingOffice tab for the file; false when no app here takes its type */
   readonly openInSuite: (path: string) => boolean
   /** the system's app for the file; '' when it opened */
   readonly openWithSystem: (path: string) => Promise<string>

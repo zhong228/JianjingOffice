@@ -9,7 +9,7 @@ import {
   parseSeqInstruction,
   seqFieldsOfXml,
   unlinkFieldsXml,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type {
   Block,
   CitationStyleId,
@@ -17,7 +17,7 @@ import type {
   FieldTablePageRun,
   FieldTextRun,
   SourceInfo,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   bibliographyFieldNodes,
   bibliographyRange,

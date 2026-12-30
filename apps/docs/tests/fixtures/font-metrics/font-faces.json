@@ -9,7 +9,7 @@
       "font-weight": "normal",
       "line-gap-override": "22.33%",
       "size-adjust": "98.7%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf')"
     },
     {
       "ascent-override": "73.33%",
@@ -20,7 +20,7 @@
       "font-weight": "bold",
       "line-gap-override": "21.58%",
       "size-adjust": "102.2%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Bold.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Bold.ttf')"
     },
     {
       "ascent-override": "75.54%",
@@ -31,7 +31,7 @@
       "font-weight": "normal",
       "line-gap-override": "22.23%",
       "size-adjust": "99.2%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Italic.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf')"
     },
     {
       "ascent-override": "73.03%",
@@ -42,7 +42,7 @@
       "font-weight": "bold",
       "line-gap-override": "21.49%",
       "size-adjust": "102.6%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf')"
     },
     {
       "font-display": "block",
@@ -87,7 +87,7 @@
       "font-weight": "normal",
       "line-gap-override": "22.11%",
       "size-adjust": "106.3%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf')"
     },
     {
       "ascent-override": "72.52%",
@@ -98,7 +98,7 @@
       "font-weight": "bold",
       "line-gap-override": "21.34%",
       "size-adjust": "110.1%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Bold.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Bold.ttf')"
     },
     {
       "ascent-override": "74.88%",
@@ -109,7 +109,7 @@
       "font-weight": "normal",
       "line-gap-override": "22.04%",
       "size-adjust": "106.7%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Italic.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf')"
     },
     {
       "ascent-override": "72.37%",
@@ -120,7 +120,7 @@
       "font-weight": "bold",
       "line-gap-override": "21.3%",
       "size-adjust": "110.4%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf')"
     },
     {
       "font-display": "block",
@@ -165,7 +165,7 @@
       "font-weight": "normal",
       "line-gap-override": "22.59%",
       "size-adjust": "97.7%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf')"
     },
     {
       "ascent-override": "75.15%",
@@ -176,7 +176,7 @@
       "font-weight": "bold",
       "line-gap-override": "22.11%",
       "size-adjust": "99.8%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Bold.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Bold.ttf')"
     },
     {
       "ascent-override": "76.77%",
@@ -187,7 +187,7 @@
       "font-weight": "normal",
       "line-gap-override": "22.59%",
       "size-adjust": "97.7%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Italic.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf')"
     },
     {
       "ascent-override": "75.87%",
@@ -198,7 +198,7 @@
       "font-weight": "bold",
       "line-gap-override": "22.33%",
       "size-adjust": "98.8%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf')"
     },
     {
       "font-display": "block",
@@ -1322,7 +1322,7 @@
       "font-style": "normal",
       "font-weight": "normal",
       "size-adjust": "98.9%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf')"
     },
     {
       "font-display": "block",
@@ -1330,7 +1330,7 @@
       "font-style": "normal",
       "font-weight": "normal",
       "size-adjust": "94.5%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf')",
       "unicode-range": "U+0022, U+002F, U+005C, U+007B, U+007D"
     },
     {
@@ -1339,7 +1339,7 @@
       "font-style": "normal",
       "font-weight": "normal",
       "size-adjust": "96.9%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf')",
       "unicode-range": "U+0027, U+002E, U+0041, U+0049, U+004B, U+0058-0059, U+005B, U+005D, U+0069-006C, U+0076, U+0078-0079, U+00A8, U+00AB, U+00B7, U+00BB, U+00C0-00C5, U+00CC-00CF, U+00DD, U+00DF, U+00EC-00EF, U+00FD, U+00FF"
     },
     {
@@ -1348,7 +1348,7 @@
       "font-style": "normal",
       "font-weight": "normal",
       "size-adjust": "98.6%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf')",
       "unicode-range": "U+0025-0026, U+0028-0029, U+002C, U+003A-003B, U+0042, U+0044, U+004A, U+004D-0053, U+0055-0057, U+005A, U+0060-0062, U+0064, U+0066, U+0068, U+006D-0075, U+0077, U+007C, U+00AA, U+00B4-00B6, U+00B9-00BA, U+00BC-00BE, U+00D0-00D6, U+00D8-00DC, U+00DE, U+00E0-00E5, U+00F0-00F6, U+00F8-00FC, U+00FE, U+2018-201E, U+2026"
     },
     {
@@ -1357,7 +1357,7 @@
       "font-style": "normal",
       "font-weight": "normal",
       "size-adjust": "99.9%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf')",
       "unicode-range": "U+0020-0021, U+0023-0024, U+002A-002B, U+002D, U+0030-0039, U+003C-0040, U+0043, U+0045-0048, U+004C, U+0054, U+005E-005F, U+0063, U+0065, U+0067, U+007A, U+007E, U+00A1-00A7, U+00A9, U+00AC, U+00AE-00B3, U+00BF, U+00C6-00CB, U+00D7, U+00E6-00EB, U+00F7, U+2013-2015, U+2017, U+2020-2022, U+20AC"
     },
     {
@@ -1366,7 +1366,7 @@
       "font-style": "normal",
       "font-weight": "normal",
       "size-adjust": "100.8%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf')",
       "unicode-range": "U+00B8"
     },
     {
@@ -1375,7 +1375,7 @@
       "font-style": "italic",
       "font-weight": "normal",
       "size-adjust": "98.6%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Italic.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf')"
     },
     {
       "font-display": "block",
@@ -1383,7 +1383,7 @@
       "font-style": "italic",
       "font-weight": "normal",
       "size-adjust": "93.9%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Italic.ttf')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf')",
       "unicode-range": "U+002F, U+005C"
     },
     {
@@ -1392,7 +1392,7 @@
       "font-style": "italic",
       "font-weight": "normal",
       "size-adjust": "95.9%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Italic.ttf')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf')",
       "unicode-range": "U+0022, U+0059, U+0069-006A, U+006C, U+007B, U+007D, U+00DD, U+00EC-00EF"
     },
     {
@@ -1401,7 +1401,7 @@
       "font-style": "italic",
       "font-weight": "normal",
       "size-adjust": "97.3%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Italic.ttf')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf')",
       "unicode-range": "U+0027, U+002C, U+002E, U+0041, U+0049-004B, U+0052, U+0056, U+0058, U+005B, U+005D, U+0066, U+006B, U+0076-0079, U+00A8, U+00AB, U+00B7, U+00BB, U+00BE, U+00C0-00C5, U+00CC-00CF, U+00DF, U+00FD, U+00FF, U+2018-201E"
     },
     {
@@ -1410,7 +1410,7 @@
       "font-style": "italic",
       "font-weight": "normal",
       "size-adjust": "98.7%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Italic.ttf')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf')",
       "unicode-range": "U+0025-0026, U+0028-0029, U+003A-003B, U+0042, U+0044, U+0047-0048, U+004D-0051, U+0053-0055, U+0057, U+005A, U+0060-0062, U+0064-0065, U+0067-0068, U+006D-0075, U+007C, U+00AA, U+00B0, U+00B4-00B6, U+00B9-00BA, U+00BC-00BD, U+00C6, U+00D0-00D6, U+00D8-00DC, U+00DE, U+00E0-00E6, U+00E8-00EB, U+00F0-00F6, U+00F8-00FC, U+00FE, U+2026"
     },
     {
@@ -1419,7 +1419,7 @@
       "font-style": "italic",
       "font-weight": "normal",
       "size-adjust": "100%",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Italic.ttf')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf')",
       "unicode-range": "U+0020-0021, U+0023-0024, U+002A-002B, U+002D, U+0030-0039, U+003C-0040, U+0043, U+0045-0046, U+004C, U+005E-005F, U+0063, U+007A, U+007E, U+00A1-00A7, U+00A9, U+00AC, U+00AE-00AF, U+00B1-00B3, U+00B8, U+00BF, U+00C7-00CB, U+00D7, U+00E7, U+00F7, U+2013-2015, U+2017, U+2020-2022, U+20AC"
     }
   ],
@@ -1500,28 +1500,28 @@
       "font-family": "'Carlito GO'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf')"
     },
     {
       "font-display": "block",
       "font-family": "'Carlito GO'",
       "font-style": "normal",
       "font-weight": "bold",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Bold.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Bold.ttf')"
     },
     {
       "font-display": "block",
       "font-family": "'Carlito GO'",
       "font-style": "italic",
       "font-weight": "normal",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Italic.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf')"
     },
     {
       "font-display": "block",
       "font-family": "'Carlito GO'",
       "font-style": "italic",
       "font-weight": "bold",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf')"
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf')"
     }
   ],
   "Century Gothic GO": [
@@ -1907,94 +1907,94 @@
       "unicode-range": "U+0021-002F, U+003A-0040, U+005B-0060, U+007B-007E"
     }
   ],
-  "JianjiOffice Balanced Space": [
+  "JianjingOffice Balanced Space": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Balanced Space'",
+      "font-family": "'JianjingOffice Balanced Space'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeBalancedSpace.woff2') format('woff2')",
+      "src": "url('./JianjingOfficeBalancedSpace.woff2') format('woff2')",
       "unicode-range": "U+0020"
     }
   ],
-  "JianjiOffice Barlow": [
+  "JianjingOffice Barlow": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Barlow'",
+      "font-family": "'JianjingOffice Barlow'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeBarlow-Regular-subset.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeBarlow-Regular-subset.woff2') format('woff2')"
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Barlow'",
+      "font-family": "'JianjingOffice Barlow'",
       "font-style": "normal",
       "font-weight": "bold",
-      "src": "url('./JianjiOfficeBarlow-Bold-subset.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeBarlow-Bold-subset.woff2') format('woff2')"
     }
   ],
-  "JianjiOffice Batang": [
+  "JianjingOffice Batang": [
     {
-      "font-family": "'JianjiOffice Batang'",
+      "font-family": "'JianjingOffice Batang'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "local('Batang'), local('BatangChe')",
       "unicode-range": "U+2160-217F, U+2E80-303F, U+3041-33FF, U+3400-4DBF, U+4E00-9FFF, U+AC00-D7A3, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F"
     }
   ],
-  "JianjiOffice Bengali": [
+  "JianjingOffice Bengali": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Bengali'",
+      "font-family": "'JianjingOffice Bengali'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeBengali-Regular.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeBengali-Regular.woff2') format('woff2')"
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Bengali'",
+      "font-family": "'JianjingOffice Bengali'",
       "font-style": "normal",
       "font-weight": "bold",
-      "src": "url('./JianjiOfficeBengali-Bold.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeBengali-Bold.woff2') format('woff2')"
     }
   ],
-  "JianjiOffice Box Drawing": [
+  "JianjingOffice Box Drawing": [
     {
-      "font-family": "'JianjiOffice Box Drawing'",
+      "font-family": "'JianjingOffice Box Drawing'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "local('Menlo-Regular'), local('Menlo Regular'), local('Menlo'), local('Consolas')",
       "unicode-range": "U+2500-257F"
     }
   ],
-  "JianjiOffice Che Latin KR": [
+  "JianjingOffice Che Latin KR": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Che Latin KR'",
+      "font-family": "'JianjingOffice Che Latin KR'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeCheLatinKR.woff2') format('woff2')",
+      "src": "url('./JianjingOfficeCheLatinKR.woff2') format('woff2')",
       "unicode-range": "U+0020-007E"
     }
   ],
-  "JianjiOffice Cordia": [
+  "JianjingOffice Cordia": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Cordia'",
+      "font-family": "'JianjingOffice Cordia'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeCordia-Regular.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeCordia-Regular.woff2') format('woff2')"
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Cordia'",
+      "font-family": "'JianjingOffice Cordia'",
       "font-style": "normal",
       "font-weight": "bold",
-      "src": "url('./JianjiOfficeCordia-Bold.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeCordia-Bold.woff2') format('woff2')"
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Cordia'",
+      "font-family": "'JianjingOffice Cordia'",
       "font-style": "normal",
       "font-weight": "normal",
       "size-adjust": "64.9%",
@@ -2003,7 +2003,7 @@
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Cordia'",
+      "font-family": "'JianjingOffice Cordia'",
       "font-style": "normal",
       "font-weight": "bold",
       "size-adjust": "64.3%",
@@ -2011,172 +2011,172 @@
       "unicode-range": "U+0000-0DFF, U+0E80-F6FF, U+F71B-10FFFF"
     }
   ],
-  "JianjiOffice DM Sans": [
+  "JianjingOffice DM Sans": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice DM Sans'",
+      "font-family": "'JianjingOffice DM Sans'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeDMSans-Regular-subset.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeDMSans-Regular-subset.woff2') format('woff2')"
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice DM Sans'",
+      "font-family": "'JianjingOffice DM Sans'",
       "font-style": "normal",
       "font-weight": "bold",
-      "src": "url('./JianjiOfficeDMSans-Bold-subset.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeDMSans-Bold-subset.woff2') format('woff2')"
     }
   ],
-  "JianjiOffice Ethiopic": [
+  "JianjingOffice Ethiopic": [
     {
-      "font-family": "'JianjiOffice Ethiopic'",
+      "font-family": "'JianjingOffice Ethiopic'",
       "font-style": "normal",
       "font-weight": "normal",
       "size-adjust": "72%",
       "src": "local('Kefa-Regular'), local('Kefa Regular'), local('Kefa')"
     }
   ],
-  "JianjiOffice Fullwidth TC": [
+  "JianjingOffice Fullwidth TC": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Fullwidth TC'",
+      "font-family": "'JianjingOffice Fullwidth TC'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "url('./NotoSerifCJKsc-Regular-subset.woff2') format('woff2')",
       "unicode-range": "U+FF0D, U+FF0F, U+FF3C, U+FF3F, U+FF5E"
     }
   ],
-  "JianjiOffice Gothic KR": [
+  "JianjingOffice Gothic KR": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Gothic KR'",
+      "font-family": "'JianjingOffice Gothic KR'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeGothicKR-Regular-subset.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeGothicKR-Regular-subset.woff2') format('woff2')"
     }
   ],
-  "JianjiOffice Heiti TC": [
+  "JianjingOffice Heiti TC": [
     {
-      "font-family": "'JianjiOffice Heiti TC'",
+      "font-family": "'JianjingOffice Heiti TC'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "local('Heiti TC'), local('Heiti TC Light'), local('STHeitiTC-Light')",
       "unicode-range": "U+2160-217F, U+2E80-303F, U+3041-33FF, U+3400-4DBF, U+4E00-9FFF, U+AC00-D7A3, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F"
     }
   ],
-  "JianjiOffice Hiragino Mincho": [
+  "JianjingOffice Hiragino Mincho": [
     {
-      "font-family": "'JianjiOffice Hiragino Mincho'",
+      "font-family": "'JianjingOffice Hiragino Mincho'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "local('Hiragino Mincho ProN'), local('HiraMinProN-W3')",
       "unicode-range": "U+2160-217F, U+2E80-303F, U+3041-33FF, U+3400-4DBF, U+4E00-9FFF, U+AC00-D7A3, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F"
     }
   ],
-  "JianjiOffice Hiragino Sans": [
+  "JianjingOffice Hiragino Sans": [
     {
-      "font-family": "'JianjiOffice Hiragino Sans'",
+      "font-family": "'JianjingOffice Hiragino Sans'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "local('Hiragino Sans'), local('HiraginoSans-W3'), local('MS Gothic')",
       "unicode-range": "U+2160-217F, U+2E80-303F, U+3041-33FF, U+3400-4DBF, U+4E00-9FFF, U+AC00-D7A3, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F"
     },
     {
-      "font-family": "'JianjiOffice Hiragino Sans'",
+      "font-family": "'JianjingOffice Hiragino Sans'",
       "font-style": "normal",
       "font-weight": "bold",
       "src": "local('HiraginoSans-W6'), local('Hiragino Sans W6')",
       "unicode-range": "U+2160-217F, U+2E80-303F, U+3041-33FF, U+3400-4DBF, U+4E00-9FFF, U+AC00-D7A3, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F"
     }
   ],
-  "JianjiOffice MingLiU": [
+  "JianjingOffice MingLiU": [
     {
-      "font-family": "'JianjiOffice MingLiU'",
+      "font-family": "'JianjingOffice MingLiU'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "local('PMingLiU'), local('MingLiU')",
       "unicode-range": "U+2160-217F, U+2E80-303F, U+3041-33FF, U+3400-4DBF, U+4E00-9FFF, U+AC00-D7A3, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F"
     }
   ],
-  "JianjiOffice MS Mincho": [
+  "JianjingOffice MS Mincho": [
     {
-      "font-family": "'JianjiOffice MS Mincho'",
+      "font-family": "'JianjingOffice MS Mincho'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "local('MS Mincho'), local('MS PMincho')",
       "unicode-range": "U+2160-217F, U+2E80-303F, U+3041-33FF, U+3400-4DBF, U+4E00-9FFF, U+AC00-D7A3, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F"
     }
   ],
-  "JianjiOffice Myungjo": [
+  "JianjingOffice Myungjo": [
     {
-      "font-family": "'JianjiOffice Myungjo'",
+      "font-family": "'JianjingOffice Myungjo'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "local('AppleMyungjo')",
       "unicode-range": "U+2160-217F, U+2E80-303F, U+3041-33FF, U+3400-4DBF, U+4E00-9FFF, U+AC00-D7A3, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F"
     }
   ],
-  "JianjiOffice Poppins": [
+  "JianjingOffice Poppins": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Poppins'",
+      "font-family": "'JianjingOffice Poppins'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficePoppins-Regular-subset.woff2') format('woff2')"
+      "src": "url('./JianjingOfficePoppins-Regular-subset.woff2') format('woff2')"
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Poppins'",
+      "font-family": "'JianjingOffice Poppins'",
       "font-style": "normal",
       "font-weight": "bold",
-      "src": "url('./JianjiOfficePoppins-Bold-subset.woff2') format('woff2')"
+      "src": "url('./JianjingOfficePoppins-Bold-subset.woff2') format('woff2')"
     }
   ],
-  "JianjiOffice PUA Blank": [
+  "JianjingOffice PUA Blank": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice PUA Blank'",
+      "font-family": "'JianjingOffice PUA Blank'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficePUABlank.woff2') format('woff2')",
+      "src": "url('./JianjingOfficePUABlank.woff2') format('woff2')",
       "unicode-range": "U+E000-F8FF"
     }
   ],
-  "JianjiOffice Sans KR": [
+  "JianjingOffice Sans KR": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Sans KR'",
+      "font-family": "'JianjingOffice Sans KR'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeSansKR-Regular-subset.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeSansKR-Regular-subset.woff2') format('woff2')"
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Sans KR'",
+      "font-family": "'JianjingOffice Sans KR'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf') format('truetype')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf') format('truetype')",
       "unicode-range": "U+2070-209F, U+00B2-00B3, U+00B9"
     }
   ],
-  "JianjiOffice Sarabun": [
+  "JianjingOffice Sarabun": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Sarabun'",
+      "font-family": "'JianjingOffice Sarabun'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeSarabun-Regular.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeSarabun-Regular.woff2') format('woff2')"
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Sarabun'",
+      "font-family": "'JianjingOffice Sarabun'",
       "font-style": "normal",
       "font-weight": "bold",
-      "src": "url('./JianjiOfficeSarabun-Bold.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeSarabun-Bold.woff2') format('woff2')"
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Sarabun'",
+      "font-family": "'JianjingOffice Sarabun'",
       "font-style": "normal",
       "font-weight": "normal",
       "size-adjust": "64.4%",
@@ -2185,7 +2185,7 @@
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Sarabun'",
+      "font-family": "'JianjingOffice Sarabun'",
       "font-style": "normal",
       "font-weight": "bold",
       "size-adjust": "65.7%",
@@ -2193,54 +2193,54 @@
       "unicode-range": "U+0000-0DFF, U+0E80-F6FF, U+F71B-10FFFF"
     }
   ],
-  "JianjiOffice Serif KR": [
+  "JianjingOffice Serif KR": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Serif KR'",
+      "font-family": "'JianjingOffice Serif KR'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeSerifKR-Regular-subset.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeSerifKR-Regular-subset.woff2') format('woff2')"
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Serif KR'",
+      "font-family": "'JianjingOffice Serif KR'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf') format('truetype')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf') format('truetype')",
       "unicode-range": "U+2070-209F, U+00B2-00B3, U+00B9"
     }
   ],
-  "JianjiOffice SimSun Latin": [
+  "JianjingOffice SimSun Latin": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice SimSun Latin'",
+      "font-family": "'JianjingOffice SimSun Latin'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeCheLatinKR.woff2') format('woff2')",
+      "src": "url('./JianjingOfficeCheLatinKR.woff2') format('woff2')",
       "unicode-range": "U+0020-007E"
     }
   ],
-  "JianjiOffice Songti SC": [
+  "JianjingOffice Songti SC": [
     {
-      "font-family": "'JianjiOffice Songti SC'",
+      "font-family": "'JianjingOffice Songti SC'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "local('STSongti-SC-Regular'), local('Songti SC Regular')"
     }
   ],
-  "JianjiOffice Songti TC": [
+  "JianjingOffice Songti TC": [
     {
-      "font-family": "'JianjiOffice Songti TC'",
+      "font-family": "'JianjingOffice Songti TC'",
       "font-style": "normal",
       "font-weight": "normal",
       "src": "local('STSongti-TC-Regular'), local('Songti TC Regular')"
     }
   ],
-  "JianjiOffice Symbol": [
+  "JianjingOffice Symbol": [
     {
       "ascent-override": "89.11%",
       "descent-override": "21.63%",
-      "font-family": "'JianjiOffice Symbol'",
+      "font-family": "'JianjingOffice Symbol'",
       "font-style": "normal",
       "font-weight": "normal",
       "line-gap-override": "4.25%",
@@ -2248,19 +2248,19 @@
       "unicode-range": "U+A0-BF, U+D7, U+F7, U+192, U+391-3D6, U+2000-23FF, U+25CA, U+2660-2666, U+F8E5-F8FF"
     }
   ],
-  "JianjiOffice Tamil": [
+  "JianjingOffice Tamil": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice Tamil'",
+      "font-family": "'JianjingOffice Tamil'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeTamil-Regular.woff2') format('woff2')"
+      "src": "url('./JianjingOfficeTamil-Regular.woff2') format('woff2')"
     }
   ],
-  "JianjiOffice YaHei Latin": [
+  "JianjingOffice YaHei Latin": [
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice YaHei Latin'",
+      "font-family": "'JianjingOffice YaHei Latin'",
       "font-style": "normal",
       "font-weight": "normal",
       "size-adjust": "106%",
@@ -2269,7 +2269,7 @@
     },
     {
       "font-display": "block",
-      "font-family": "'JianjiOffice YaHei Latin'",
+      "font-family": "'JianjingOffice YaHei Latin'",
       "font-style": "normal",
       "font-weight": "bold",
       "size-adjust": "108%",
@@ -2542,7 +2542,7 @@
       "font-family": "'Meiryo UI GO'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficeUIKanaJP-Regular.woff2') format('woff2')",
+      "src": "url('./JianjingOfficeUIKanaJP-Regular.woff2') format('woff2')",
       "unicode-range": "U+3000-3002, U+3008-3011, U+3014-3015, U+3041-3096, U+3099-30FF"
     },
     {
@@ -2550,7 +2550,7 @@
       "font-family": "'Meiryo UI GO'",
       "font-style": "normal",
       "font-weight": "bold",
-      "src": "url('./JianjiOfficeUIKanaJP-Bold.woff2') format('woff2')",
+      "src": "url('./JianjingOfficeUIKanaJP-Bold.woff2') format('woff2')",
       "unicode-range": "U+3000-3002, U+3008-3011, U+3014-3015, U+3041-3096, U+3099-30FF"
     },
     {
@@ -3367,7 +3367,7 @@
       "font-family": "'MS PMincho JA GO'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('./JianjiOfficePMinchoKanaJP-Regular.woff2') format('woff2')",
+      "src": "url('./JianjingOfficePMinchoKanaJP-Regular.woff2') format('woff2')",
       "unicode-range": "U+3000-3002, U+3008-3011, U+3014-3015, U+3041-3049, U+304B-3058, U+305D-3063, U+3066-306B, U+306E-306F, U+307B-307E, U+3081-3083, U+3085-3096, U+309B-309E, U+30A1-30C6, U+30C8-30D7, U+30DB-30FB, U+30FD-30FE, U+FF08-FF09, U+FF0C, U+FF0E, U+FF1A-FF1B, U+FF3B, U+FF3D-FF3E, U+FF40, U+FF5B, U+FF5D, U+FF5F-FF60"
     }
   ],
@@ -3829,7 +3829,7 @@
       "font-family": "'Noto Sans CJK SC'",
       "font-style": "normal",
       "font-weight": "normal",
-      "src": "url('@jianjioffice/ui/fonts/Carlito-Regular.ttf') format('truetype')",
+      "src": "url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf') format('truetype')",
       "unicode-range": "U+2070-2071, U+2074-2094"
     }
   ],
@@ -5440,7 +5440,7 @@
       "font-weight": "normal",
       "line-gap-override": "0%",
       "size-adjust": "68.7%",
-      "src": "url('./JianjiOfficeBengali-Regular.woff2') format('woff2')",
+      "src": "url('./JianjingOfficeBengali-Regular.woff2') format('woff2')",
       "unicode-range": "U+0964-0965, U+0980-09FF, U+200C-200D"
     },
     {
@@ -5452,7 +5452,7 @@
       "font-weight": "bold",
       "line-gap-override": "0%",
       "size-adjust": "68.6%",
-      "src": "url('./JianjiOfficeBengali-Bold.woff2') format('woff2')",
+      "src": "url('./JianjingOfficeBengali-Bold.woff2') format('woff2')",
       "unicode-range": "U+0964-0965, U+0980-09FF, U+200C-200D"
     }
   ],

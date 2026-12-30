@@ -1,5 +1,5 @@
 import { Editor } from '@tiptap/core'
-import { parseDocx } from '@jianjioffice/docx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'

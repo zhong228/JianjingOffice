@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { Markdown } from '@jianjioffice/ui'
+import { Markdown } from '@jianjingoffice/ui'
 
 const render = (text: string): string => renderToStaticMarkup(createElement(Markdown, { text }))
 

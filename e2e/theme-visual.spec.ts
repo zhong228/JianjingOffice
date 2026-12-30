@@ -6,7 +6,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } fr
 import { pressCell } from './sheets-grid'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 async function findShellPage(app: ElectronApplication, timeoutMs = 15_000): Promise<Page> {
   const deadline = Date.now() + timeoutMs
@@ -63,7 +63,7 @@ function minimalPdf(): Buffer {
 
 test.describe('theme visual adoption', () => {
   test('html editor surface follows dark theme', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-theme-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-theme-html-'))
     const htmlPath = join(dir, 'doc.html')
     await writeFile(htmlPath, '<html><body><p>Body.</p></body></html>\n')
 
@@ -95,7 +95,7 @@ test.describe('theme visual adoption', () => {
   })
 
   test('markdown editor surface follows dark theme', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-theme-md-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-theme-md-'))
     const mdPath = join(dir, 'doc.md')
     await writeFile(mdPath, '# Doc\n\nBody.\n')
 
@@ -209,7 +209,7 @@ test.describe('theme visual adoption', () => {
     }
   })
 
-  // jianjioffice#2041: Univer renders its menus from the DOCUMENT theme while
+  // jianjingoffice#2041: Univer renders its menus from the DOCUMENT theme while
   // `color-scheme` on :root follows the APP theme. With a dark app and the
   // document theme pinned light the UA button text went white, so every
   // context-menu label vanished on the light menu surface.
@@ -282,7 +282,7 @@ test.describe('theme visual adoption', () => {
   })
 
   test('pdf chrome follows dark theme; the page reads in night mode until that is turned off', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-theme-pdf-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-theme-pdf-'))
     const pdfPath = join(dir, 'doc.pdf')
     await writeFile(pdfPath, minimalPdf())
 

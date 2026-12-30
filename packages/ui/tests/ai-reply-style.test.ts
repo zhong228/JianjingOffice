@@ -8,7 +8,7 @@ import {
 } from '../src/ai-panel-prefs'
 import { AI_REPLY_STYLE_LABELS } from '../src/ai-reply-style'
 import { applyAiPanelPrefs, aiReplyStyleSuffix } from '../src/ai-panel-prefs-store'
-import { LANGS } from '@jianjioffice/i18n'
+import { LANGS } from '@jianjingoffice/i18n'
 
 describe('AI reply style preference', () => {
   it('defaults to default and rejects malformed values', () => {

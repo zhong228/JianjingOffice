@@ -18,7 +18,6 @@ Minden szerkesztőnek megvannak a saját billentyűhozzárendelései, és csak n
 - **A menüszalag megjelenítését a `Ctrl+F1` kapcsolja, macOS-en az `⌥⌘R`.** Az önmagában lenyomott `F1` nem csinál semmit — az F1 az útmutatóé, és a menüszalag billentyűje szándékosan nem osztozik rajta. A `Ctrl+F1` macOS-en is elfogadott, bár az `⌥⌘R` az a billentyű, amelyet az Office for Mac használ.
 - **A Billentyűparancsok panel kizárólag a Wordé** (`⌘/`). Pontosan a lenti Word-táblázatot sorolja fel. Egyetlen más szerkesztőben sincs ilyen.
 
-
 - **A `⌘O`, a `⌘S` és a `⌘P` minden szerkesztő mögött külön megvalósítású**, és nem pontosan ugyanúgy viselkednek. A Word `⌘P` parancsa először oldalrendezést készít a nyomtatási előnézethez, hogy egy nyomtatott lap egy képernyőn látható oldalnak feleljen meg; a PDF-é a PDF nyomtatási párbeszédpanelét nyitja meg; a Sheets és a Slides megint csak a sajátját használja.
 - **A többi alkalmazásonkénti.** Amikor a Word lap aktív, a `⌘B` a Word Félkövér parancsa. Amikor a Slides aktív, a `⌘B` a Slides Félkövér parancsa, és a menü, amelyhez tartozik, nem az, amelyhez szoktál. Ahol a hozzárendelés csak valaminek a kijelölésekor vagy egy adott panelen működik, azt a Művelet oszlop jelzi.
 
@@ -26,7 +25,7 @@ Minden szerkesztőnek megvannak a saját billentyűhozzárendelései, és csak n
 
 - A macOS oszlop a megszokott szimbólumokat használja: `⌘` Command, `⌥` Option, `⇧` Shift, `⌃` Control.
 - A Windows / Linux oszlop szövegesen írja őket ki: `Ctrl`, `Alt`, `Shift`.
-- Ahol a JianjiOffice a két platformon valóban eltérő billentyűt igényel, azt a táblázat mutatja. A jellemző esetek: `⌃H` a Keresés és csere parancshoz (macOS-en a `⌘H` az Elrejtés funkcióé) és `⌥⌘G` az Ugráshoz.
+- Ahol a JianjingOffice a két platformon valóban eltérő billentyűt igényel, azt a táblázat mutatja. A jellemző esetek: `⌃H` a Keresés és csere parancshoz (macOS-en a `⌘H` az Elrejtés funkcióé) és `⌥⌘G` az Ugráshoz.
 - Az olyan kombinációt, amely csak kijelölés mellett működik, a Művelet oszlopban jelöljük, külön oszlop helyett, így a táblázat három oszlopos marad.
 
 ## Word
@@ -271,7 +270,7 @@ Az F1 a **Felhasználói útmutatót** nyitja meg, nem ezt a listát. A billenty
 
 ## Sheets
 
-A JianjiOffice Sheets az Excellel kompatibilis táblázatrács. Az alábbi billentyűparancsok többsége azok az Excel-billentyűparancsok, amelyeket már ismersz.
+A JianjingOffice Sheets az Excellel kompatibilis táblázatrács. Az alábbi billentyűparancsok többsége azok az Excel-billentyűparancsok, amelyeket már ismersz.
 
 > **A szerkesztés elsőbbséget élvez.** Szinte minden Sheets-billentyűparancs figyelmen kívül marad, amíg cellát szerkesztesz, vagy a **szerkesztőlécen** gépelsz, hogy a gépelés, a kurzor mozgatása és a Backspace megtartsa a szövegszerkesztés megszokott jelentését. Ha egy billentyű úgy tűnik, hogy nem csinál semmit, ellenőrizd, hogy éppen szerkesztés közben vagy-e: előbb nyomd meg az Esc vagy az Enter billentyűt, majd próbáld újra. A kijelölésre ható parancsok akkor sem csinálnak semmit, ha párbeszédpanel van nyitva. Ahol egy billentyűkombináció kivételt jelent ez alól a szabály alól, azt a táblázat jelzi.
 
@@ -399,7 +398,7 @@ Az Excel szűrési billentyűparancsa, a Ctrl+Shift+L, nem csinál semmit Window
 
 ## Slides
 
-A JianjiOffice Slides egy PowerPoint-stílusú bemutatószerkesztő. A legtöbb billentyű bárhol ugyanazt teszi, de néhányé a fókusztól függően változik — szövegdobozon belül, illetve ha a **miniatűrpanel**, a **vázlatpanel** vagy a **diarendező** kapja a billentyűfókuszt. Ezek az esetek a Művelet oszlopban vannak megjelölve.
+A JianjingOffice Slides egy PowerPoint-stílusú bemutatószerkesztő. A legtöbb billentyű bárhol ugyanazt teszi, de néhányé a fókusztól függően változik — szövegdobozon belül, illetve ha a **miniatűrpanel**, a **vázlatpanel** vagy a **diarendező** kapja a billentyűfókuszt. Ezek az esetek a Művelet oszlopban vannak megjelölve.
 
 ### Fájl és alkalmazás
 
@@ -594,7 +593,7 @@ Az Escape egyszerre csak egy réteget bont le — először a nyitott párbeszé
 
 ## Markdown
 
-A JianjiOffice Markdown a Markdownot szerkeszti, mellette élő előnézettel.
+A JianjingOffice Markdown a Markdownot szerkeszti, mellette élő előnézettel.
 
 ### Fájl és nézet
 
@@ -635,7 +634,7 @@ Ezek csak akkor érvényesek, amíg a lebegő LaTeX-szerkesztő nyitva van.
 
 ## HTML
 
-A JianjiOffice HTML egy kódszerkesztőt mutat élő előnézet mellett. Az oldalelemekre ható billentyűk csak akkor működnek, ha maga az előnézet kapta a billentyűfókuszt.
+A JianjingOffice HTML egy kódszerkesztőt mutat élő előnézet mellett. Az oldalelemekre ható billentyűk csak akkor működnek, ha maga az előnézet kapta a billentyűfókuszt.
 
 ### Fájl és forrásnézet
 

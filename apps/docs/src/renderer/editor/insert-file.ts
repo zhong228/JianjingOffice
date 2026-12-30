@@ -11,7 +11,7 @@ import {
   parseDocx,
   type NoteInfo,
   type ParsedDoc,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { renumber } from '../ai/note-ops'
 import { fetchDocBytes } from '../doc-bytes'
 import { blockFingerprint, whileCarrying, type CarriedNodes } from './carried-nodes'

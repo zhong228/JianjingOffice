@@ -1,12 +1,12 @@
 /**
- * Search utilities (main process) — gsk (JianjiOffice CLI) first, then Serper Google API,
+ * Search utilities (main process) — gsk (JianjingOffice CLI) first, then Serper Google API,
  * then Serply, SearchApi, Tavily, Parallel (whose free Search MCP answers keyless), Exa,
  * Firecrawl and Keenable (keyless only when selected), before the DuckDuckGo last resort. Runs
  * in the main process (Node fetch / child process) to avoid renderer CORS; the Serper key reuses
  * SERPER_API_KEY, the Serply key reuses SERPLY_API_KEY, the SearchApi key reuses
  * SEARCHAPI_API_KEY, the Tavily key reuses TAVILY_API_KEY, Parallel uses PARALLEL_API_KEY, Exa
  * uses EXA_API_KEY, Firecrawl uses FIRECRAWL_API_KEY and Keenable uses KEENABLE_API_KEY.
- * For JianjiOffice auth see ./gsk.ts (JianjiOffice sign-in or explicit GSK_API_KEY).
+ * For JianjingOffice auth see ./gsk.ts (JianjingOffice sign-in or explicit GSK_API_KEY).
  */
 
 import {
@@ -21,7 +21,7 @@ import { parallelMcpSearch } from './parallel-mcp'
 
 export type { ImageSearchResult, WebSearchResult } from './shared'
 export * from './gsk'
-export * from './jianjioffice-auth'
+export * from './jianjingoffice-auth'
 export * from './media-tools'
 export * from './search-tools'
 
@@ -40,7 +40,7 @@ const KEENABLE_KEY = () => process.env.KEENABLE_API_KEY ?? ''
  * callers (search-tools.ts) pass the user's key and turn gsk off so the chosen backend runs first.
  */
 export interface SearchOptions {
-  /** false = skip the JianjiOffice backend (cloud tools off, or a BYOK search provider is active) */
+  /** false = skip the JianjingOffice backend (cloud tools off, or a BYOK search provider is active) */
   useGsk?: boolean
   serperKey?: string
   serplyKey?: string
@@ -138,7 +138,7 @@ async function serperWebSearch(
 }
 
 /** Serply's Google results API authenticates with X-Api-Key on a GET query string. */
-const SERPLY_HEADERS = (key: string) => ({ 'X-Api-Key': key, 'User-Agent': 'jianjioffice' })
+const SERPLY_HEADERS = (key: string) => ({ 'X-Api-Key': key, 'User-Agent': 'jianjingoffice' })
 
 /** Serply Google web search; null when the key is empty, the call fails, or nothing comes back */
 async function serplyWebSearch(
@@ -178,7 +178,7 @@ async function serplyWebSearch(
 /** SearchApi's Google results API authenticates with a Bearer token on a GET query string. */
 const SEARCHAPI_HEADERS = (key: string) => ({
   Authorization: `Bearer ${key}`,
-  'User-Agent': 'jianjioffice',
+  'User-Agent': 'jianjingoffice',
 })
 
 /**
@@ -298,7 +298,7 @@ async function parallelWebSearch(
     const raw: unknown[] = Array.isArray(data.results) ? data.results : []
     const results: WebSearchResult[] = []
     for (const item of raw) {
-      // v1 search has no result-count parameter, so JianjiOffice's limit is applied
+      // v1 search has no result-count parameter, so JianjingOffice's limit is applied
       // here. Cut the loop off once the list is full instead of slicing the source
       // first: the URL check below drops entries, and slicing first would both
       // concatenate excerpts for results that are then thrown away and under-fill
@@ -419,7 +419,7 @@ async function firecrawlWebSearch(
 }
 
 /** The keyless endpoint identifies the calling app by this header instead of a key. */
-const KEENABLE_TITLE = 'JianjiOffice'
+const KEENABLE_TITLE = 'JianjingOffice'
 const KEENABLE_SNIPPET_CHARS = 500
 
 /**
@@ -498,7 +498,7 @@ export async function webSearch(
 ): Promise<WebSearchResponse> {
   const o = normalizeOptions(options)
   const { query: q, max } = normalizeSearchArgs(query, maxResults, 6)
-  // useGsk=false: the user turned JianjiOffice cloud tools off or picked their own
+  // useGsk=false: the user turned JianjingOffice cloud tools off or picked their own
   // search key — skip straight to the keyed/free backends
   if (o.useGsk && hasGskAuth()) {
     try {
@@ -593,7 +593,7 @@ export async function imageSearch(
 
 /** Icons, buttons and avatars render as junk when a slide crops them into a
  * content frame — anything a backend reports smaller than this is dropped
- * (jianjioffice#1819). Entries without dimension metadata are kept (no evidence, no verdict). */
+ * (jianjingoffice#1819). Entries without dimension metadata are kept (no evidence, no verdict). */
 export const MIN_USABLE_IMAGE_PX = 200
 
 export function filterUsableImages(images: ImageSearchResult[]): ImageSearchResult[] {

@@ -1,4 +1,4 @@
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 
 export interface NamedFontSize {
   readonly name: string

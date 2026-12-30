@@ -11,7 +11,7 @@ import './shell-entry.css'
 // Settings and, while it is on, a microphone button in the tab bar.
 
 const api = (): VoiceShellApi | undefined =>
-  (window as unknown as { jianjiofficeVoiceShell?: VoiceShellApi }).jianjiofficeVoiceShell
+  (window as unknown as { jianjingofficeVoiceShell?: VoiceShellApi }).jianjingofficeVoiceShell
 
 function useVoiceEnabled(): [boolean, (on: boolean) => void] {
   const [enabled, setEnabled] = useState(false)

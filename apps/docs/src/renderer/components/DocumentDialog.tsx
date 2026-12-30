@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { DEFAULT_LINE_PITCH_TWIPS, gutterSide } from '@jianjioffice/docx-engine'
-import type { DocGrid, DrawingGrid, SectionSettings } from '@jianjioffice/docx-engine'
+import { DEFAULT_LINE_PITCH_TWIPS, gutterSide } from '@jianjingoffice/docx-engine'
+import type { DocGrid, DrawingGrid, SectionSettings } from '@jianjingoffice/docx-engine'
 import type { SectionScope } from '../commands/menu-commands'
 import type { PageDefault } from '../design-default'
 import { useI18n, type StringKey } from '../i18n/locale'
@@ -9,7 +9,7 @@ import { PagePreview } from './DialogPreviews'
 import { LengthInput } from './LengthInput'
 import { marginsFitPage, type PageMargins } from './MarginDialog'
 import { useModalKeys } from './modal-keys'
-import { NumberSpin, SpinField } from '@jianjioffice/ui'
+import { NumberSpin, SpinField } from '@jianjingoffice/ui'
 import { sectionVertical } from '../pagination-sections'
 import {
   CHAR_GRIDS,

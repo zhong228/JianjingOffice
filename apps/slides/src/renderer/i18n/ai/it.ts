@@ -16,9 +16,9 @@ export const it = {
   aiQcPageFailed: 'Pagina {n}: controllo non riuscito ({error})',
   aiQcPageSkipped: 'Pagina {n}: controllo automatico del layout saltato',
   aiQcStopped: 'Controllo del layout interrotto',
-  aiGskLoginBtn: 'Accedi a JianjiOffice',
-  aiGskLoginOk: 'Accesso a JianjiOffice effettuato',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Accedi a JianjingOffice',
+  aiGskLoginOk: 'Accesso a JianjingOffice effettuato',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: "Apri l'assistente IA",
   aiFactCheckBtn: 'Fact-check IA',
   aiFactCheckPrompt:
@@ -121,8 +121,7 @@ export const it = {
   aiErrOverloaded: 'Il servizio IA è momentaneamente sovraccarico — riprova tra poco',
   aiErrNetwork:
     'Problema di rete: impossibile raggiungere il servizio IA. Controlla la connessione e riprova',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'Invio della richiesta non riuscito: {msg}',
   aiErrGenerateFailed: 'Generazione non riuscita',
   aiErrRegenFailed: 'Rigenerazione della diapositiva non riuscita',

@@ -4,7 +4,6 @@ Ez a fejezet a minden szerkesztőben közös fájlműveleteket ismerteti; az egy
 
 A fájl sorának **⋯ menüje** (vidd az egérmutatót egy fájl sora fölé) egy helyen gyűjti össze ezeket a műveleteket:
 
-
 ## Átnevezés
 
 Két belépési pont, ugyanazok az ellenőrzések:
@@ -16,7 +15,7 @@ Szabályok: a kiterjesztés automatikusan megmarad; az érvénytelen karaktereke
 
 ## Törlés
 
-- A Kezdőképernyőn a **⋯ ▸ Törlés** parancs: megkérdezi, mely fájlokat töröljön, majd áthelyezi őket a **rendszer kukájába**, ahonnan az operációs rendszer vissza tudja állítani őket. A JianjiOffice ehhez nem kínál saját visszavonást — a helyreállítás a kuka dolga, nem egy felugró értesítésé.
+- A Kezdőképernyőn a **⋯ ▸ Törlés** parancs: megkérdezi, mely fájlokat töröljön, majd áthelyezi őket a **rendszer kukájába**, ahonnan az operációs rendszer vissza tudja állítani őket. A JianjingOffice ehhez nem kínál saját visszavonást — a helyreállítás a kuka dolga, nem egy felugró értesítésé.
 
 ## Duplikálás
 

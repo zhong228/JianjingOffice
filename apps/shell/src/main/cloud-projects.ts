@@ -1,6 +1,6 @@
 import { readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { gskApiKey, gskListPastProjects, hasGskAuth } from '@jianjioffice/ai-search'
+import { gskApiKey, gskListPastProjects, hasGskAuth } from '@jianjingoffice/ai-search'
 import type { CloudProjectEntry, CloudProjectKind, CloudProjectsSnapshot } from '../shared/home-api'
 
 const SYNC_PAGE = 100
@@ -14,7 +14,7 @@ export function kindFromType(type: string): CloudProjectKind | 'other' {
   return KINDS.find((k) => type.startsWith(k)) ?? 'other'
 }
 
-export const JIANJIOFFICE_ORIGIN = 'https://jianjioffice.invalid'
+export const JIANJINGOFFICE_ORIGIN = 'https://jianjingoffice.invalid'
 
 /** API ctime carries no timezone marker and is UTC; append Z before parsing */
 function ctimeToMs(ctime: string): number {
@@ -33,7 +33,7 @@ function ctimeToMs(ctime: string): number {
 export function cloudStoreOwner(): string {
   const key = gskApiKey()
   if (!key) return ''
-  return createHash('sha256').update(`jianjioffice-cloud-store:${key}`).digest('hex').slice(0, 16)
+  return createHash('sha256').update(`jianjingoffice-cloud-store:${key}`).digest('hex').slice(0, 16)
 }
 
 /** disk shape: the snapshot plus the owner tag (stripped before it reaches the renderer) */
@@ -154,9 +154,9 @@ async function doSync(storePath: string, owner: string): Promise<CloudProjectsSn
   return snapshot
 }
 
-/** Only relative jianjioffice paths may be opened externally (renderer input is untrusted). */
+/** Only relative jianjingoffice paths may be opened externally (renderer input is untrusted). */
 export function cloudProjectExternalUrl(projectUrl: unknown): string | null {
   if (typeof projectUrl !== 'string') return null
   if (!projectUrl.startsWith('/') || projectUrl.startsWith('//')) return null
-  return `${JIANJIOFFICE_ORIGIN}${projectUrl}`
+  return `${JIANJINGOFFICE_ORIGIN}${projectUrl}`
 }

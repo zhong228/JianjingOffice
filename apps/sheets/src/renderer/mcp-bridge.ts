@@ -4,7 +4,7 @@ import {
   describeOperationErrors,
   workbookOperationSchema,
   type WorkbookOperation,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
 import {
   normalizeSheetRefs,
   opRuns,

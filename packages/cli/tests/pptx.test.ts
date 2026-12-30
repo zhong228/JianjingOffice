@@ -13,7 +13,7 @@ function opsFile(dir: string, name: string, ops: unknown[]): string {
   return path
 }
 
-describe('jianjioffice create/slides (pptx ops)', () => {
+describe('jianjingoffice create/slides (pptx ops)', () => {
   it('reads the data of a chart, whole with --full', async () => {
     const dir = tempDir()
     const months = Array.from({ length: 30 }, (_, i) => `M${i + 1}`)
@@ -71,7 +71,7 @@ describe('jianjioffice create/slides (pptx ops)', () => {
         target: { slide: 0 },
         kind: 'textbox',
         offset: { x: INCH, y: INCH, cx: 8 * INCH, cy: INCH },
-        paragraphs: [{ runs: [{ text: 'Hello jianjioffice', bold: true, fontSize: 32 }] }],
+        paragraphs: [{ runs: [{ text: 'Hello jianjingoffice', bold: true, fontSize: 32 }] }],
       },
       { op: 'addBlankSlide', target: { slide: 0 } },
       {
@@ -88,7 +88,9 @@ describe('jianjioffice create/slides (pptx ops)', () => {
     expect(created.code).toBe(0)
     expect(created.json().detail).toMatchObject({ applied: true, ops: 4 })
     const zip = await JSZip.loadAsync(readFileSync(out))
-    expect(await zip.file('ppt/slides/slide1.xml')!.async('string')).toContain('Hello jianjioffice')
+    expect(await zip.file('ppt/slides/slide1.xml')!.async('string')).toContain(
+      'Hello jianjingoffice',
+    )
     expect(zip.file('ppt/slides/slide2.xml')).not.toBeNull()
 
     const read = await run(['slides', 'read', out, '--json'])
@@ -97,7 +99,7 @@ describe('jianjioffice create/slides (pptx ops)', () => {
     expect(deck.slides).toBe(2)
     expect(deck.pages[0].id).toMatch(/^s_/)
     const styled = deck.pages[0].elements.find(
-      (e: { text?: string }) => e.text === 'Hello jianjioffice',
+      (e: { text?: string }) => e.text === 'Hello jianjingoffice',
     )
     expect(styled.effective).toMatchObject({ fontSizePt: 32, bold: true, italic: false })
     expect(styled.effective.src.fontSize).toBe('run')
@@ -105,7 +107,7 @@ describe('jianjioffice create/slides (pptx ops)', () => {
     expect(styled.effective.src.italic).not.toBe('run')
     expect(typeof styled.effective.src.fontFamily).toBe('string')
     const textbox = deck.pages[0].elements.find(
-      (e: { text?: string }) => e.text === 'Hello jianjioffice',
+      (e: { text?: string }) => e.text === 'Hello jianjingoffice',
     )
     expect(textbox.id).toMatch(/^e_/)
     expect(textbox.box).toEqual({ x: INCH, y: INCH, cx: 8 * INCH, cy: INCH })
@@ -116,7 +118,7 @@ describe('jianjioffice create/slides (pptx ops)', () => {
       {
         op: 'setText',
         target: { slide: 0, el: textbox.id },
-        paragraphs: [{ runs: [{ text: 'Edited by jianjioffice' }] }],
+        paragraphs: [{ runs: [{ text: 'Edited by jianjingoffice' }] }],
       },
     ])
     const applied = await run(['slides', 'apply', out, '--ops', edit, '--json'])
@@ -124,7 +126,7 @@ describe('jianjioffice create/slides (pptx ops)', () => {
     expect(applied.json().detail.records[0]).toMatchObject({ op: 'setText', slide: 's_1' })
     const after = await run(['slides', 'read', out, '--slide', '0', '--json'])
     expect(after.json().detail.pages).toHaveLength(1)
-    expect(after.json().detail.pages[0].elements[0].text).toBe('Edited by jianjioffice')
+    expect(after.json().detail.pages[0].elements[0].text).toBe('Edited by jianjingoffice')
   })
 
   it('read --full keeps whole text, every table row and the speaker notes', async () => {
@@ -424,7 +426,7 @@ describe('slides apply runs ops in order', () => {
   })
 })
 
-describe('jianjioffice slides (arrangement, table styles, layouts)', () => {
+describe('jianjingoffice slides (arrangement, table styles, layouts)', () => {
   it('lists layouts, adds a slide by layout name, styles a table and glues a connector', async () => {
     const dir = tempDir()
     const out = join(dir, 'arrange.pptx')
@@ -781,7 +783,7 @@ describe('setLink / setText named show actions', () => {
   })
 })
 
-describe('jianjioffice slides read: diagrams', () => {
+describe('jianjingoffice slides read: diagrams', () => {
   it("lists the items of this app's diagram and of another application's, with what can be edited", async () => {
     const { foreignDiagramDeck } = await import('../../pptx-engine/tests/dgm-foreign-fixture')
     const dir = tempDir()

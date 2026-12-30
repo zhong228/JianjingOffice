@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState, type CSSProperties } from 'react'
 import type React from 'react'
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 import { AI_REPLY_STYLES, type AiReplyStyle } from './ai-panel-prefs'
 import { AI_REPLY_STYLE_LABELS } from './ai-reply-style'
 import { setAiPanelReplyStyle, useAiPanelPrefs } from './ai-panel-prefs-store'

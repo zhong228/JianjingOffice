@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { applyChartEdit } from '@jianjioffice/xlsx-gateway/gateway/xlsx-chart'
-import { buildChartXml, type ChartAdd } from '@jianjioffice/xlsx-gateway/gateway/xlsx-drawing-add'
+import { applyChartEdit } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-chart'
+import { buildChartXml, type ChartAdd } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-drawing-add'
 
 const chart = (overrides: Partial<ChartAdd> = {}): ChartAdd => ({
   chartType: 'column',

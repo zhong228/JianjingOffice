@@ -5,7 +5,7 @@ import {
   openPptx,
   replacePictureBytes,
   type PictureElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import type { Session } from '../src/main/session-state'
 import {
   beginHistoryBatch,

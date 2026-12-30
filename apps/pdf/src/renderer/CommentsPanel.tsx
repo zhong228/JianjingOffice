@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { ReactElement } from 'react'
-import { IconReply } from '@jianjioffice/ui/chrome-icons'
+import { IconReply } from '@jianjingoffice/ui/chrome-icons'
 import type { NoteThreadItem } from './note-threads'
 import type { TFunc } from './i18n/locale'
 

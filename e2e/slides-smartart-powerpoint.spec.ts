@@ -164,7 +164,7 @@ async function openDeck(
   dir: string
   pptx: string
 }> {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-smartart-powerpoint-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-smartart-powerpoint-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx, layout, data)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -176,7 +176,7 @@ async function openDeck(
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()
@@ -279,7 +279,7 @@ test("a PowerPoint diagram in a layout this app has is edited from SmartArt Desi
     await page.locator('[data-smartart-colors="accent2"]').click(pick)
     await expect
       .poll(async () => (await savedParts(page, pptx)).colors, pick)
-      .toContain('uniqueId="urn:jianjioffice/officeart/colors/accent2"')
+      .toContain('uniqueId="urn:jianjingoffice/officeart/colors/accent2"')
     now = await savedParts(page, pptx)
     expect(now.layout).toBe(made.layout)
     await page.screenshot({
@@ -291,7 +291,7 @@ test("a PowerPoint diagram in a layout this app has is edited from SmartArt Desi
     await page.locator('.rb-menu-wide [data-smartart-layout="cycle"]').click(pick)
     await expect
       .poll(async () => (await savedParts(page, pptx)).layout, pick)
-      .toContain('uniqueId="urn:jianjioffice/officeart/layout/basicCycle"')
+      .toContain('uniqueId="urn:jianjingoffice/officeart/layout/basicCycle"')
     now = await savedParts(page, pptx)
     expect(texts(now.drawing).filter(Boolean)).toEqual(['Plan', 'Make', 'Ship'])
     expect(count(now.drawing, /prst="ellipse"/g)).toBe(4)

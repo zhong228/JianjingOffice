@@ -1,6 +1,6 @@
 /**
  * Insert Function shows the formula being built in its target cell
- * (zhong228/Jianjioffice#3172), as Excel and WPS do: `=` while the catalog is
+ * (zhong228/JianjingOffice#3172), as Excel and WPS do: `=` while the catalog is
  * open, the call as the arguments are filled. It is drawn only: the stored
  * cell stays empty until OK, and Cancel leaves it as it was.
  */
@@ -11,16 +11,16 @@ import { join } from 'node:path'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { pressCell } from './sheets-grid'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /** run `body` with the active worksheet facade as `sheet` */
 const debugSheet = (sheets: Page, body: string) =>
   sheets.evaluate((source) => {
     const debug = (
       window as unknown as {
-        __jianjiofficeDebug: { univerAPI: { getActiveWorkbook(): { getActiveSheet(): unknown } } }
+        __jianjingofficeDebug: { univerAPI: { getActiveWorkbook(): { getActiveSheet(): unknown } } }
       }
-    ).__jianjiofficeDebug
+    ).__jianjingofficeDebug
     const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet()
     return new Function('sheet', source)(sheet) as unknown
   }, body)
@@ -34,7 +34,7 @@ const a5 = (sheets: Page) =>
   ) as Promise<{ shown: unknown; formula: string }>
 
 test('the target cell shows the formula while Insert Function is open', async () => {
-  const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-fn-preview-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-fn-preview-'))
   const launched = await launchShell({ onboardingSeen: true, videoDir: 'sheets-function-preview' })
   try {
     const { app, page } = launched

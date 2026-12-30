@@ -1,4 +1,4 @@
-import { pictureCropOf, turnedBoxOf, type ImageEffects } from '@jianjioffice/docx-engine'
+import { pictureCropOf, turnedBoxOf, type ImageEffects } from '@jianjingoffice/docx-engine'
 
 /**
  * DrawingML picture transform (pic a:xfrm rot / flipH / flipV) as CSS.

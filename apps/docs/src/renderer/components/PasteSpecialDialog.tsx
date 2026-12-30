@@ -1,5 +1,5 @@
 /** Paste ▸ Paste Special…: the clipboard flavors actually present, pasted as the chosen one. */
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useEffect, useState } from 'react'
 import type { Editor } from '@tiptap/core'
 import {

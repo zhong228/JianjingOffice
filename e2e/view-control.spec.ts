@@ -6,7 +6,7 @@ import { PDFDocument } from 'pdf-lib'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 /**
- * The `view` request of `window.__jianjiofficeControl`: what voice control sends for
+ * The `view` request of `window.__jianjingofficeControl`: what voice control sends for
  * "next page", "back to the top" or "zoom in". Each app moves its own view and
  * answers with whether it moved and where it is.
  */
@@ -24,8 +24,8 @@ async function view(page: Page, request: Record<string, unknown>): Promise<Reply
   const deadline = Date.now() + 30_000
   for (;;) {
     const reply = await page.evaluate(async (sent) => {
-      const hook = (window as unknown as { __jianjiofficeControl?: (req: unknown) => unknown })
-        .__jianjiofficeControl
+      const hook = (window as unknown as { __jianjingofficeControl?: (req: unknown) => unknown })
+        .__jianjingofficeControl
       return hook ? await hook({ cmd: 'view', view: sent }) : { status: 'not_ready' }
     }, request)
     if ((reply as Reply).status !== 'not_ready' || Date.now() > deadline) return reply as Reply
@@ -144,7 +144,7 @@ test.describe('view control', () => {
 
   test('a PDF turns its pages', async () => {
     test.setTimeout(120_000)
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-view-pdf-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-view-pdf-'))
     const pdfPath = join(dir, 'five.pdf')
     const doc = await PDFDocument.create()
     for (let n = 0; n < 5; n++) doc.addPage([400, 600])
@@ -173,7 +173,7 @@ test.describe('view control', () => {
 
   test('a Markdown file scrolls by the screen', async () => {
     test.setTimeout(120_000)
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-view-md-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-view-md-'))
     const mdPath = join(dir, 'long.md')
     await writeFile(mdPath, `# Long note\n\n${paragraphs(200).join('\n\n')}\n`)
     const launched = await launchShell({
@@ -198,7 +198,7 @@ test.describe('view control', () => {
 
   test('an HTML page scrolls inside its preview frame', async () => {
     test.setTimeout(120_000)
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-view-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-view-html-'))
     const htmlPath = join(dir, 'long.html')
     const body = paragraphs(200)
       .map((text) => `<p>${text}</p>`)

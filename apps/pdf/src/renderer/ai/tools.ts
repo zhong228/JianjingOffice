@@ -1,12 +1,12 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist'
 import { textUnderRect } from './region'
-import type { AgentToolCall, AgentToolDef, ToolExecution } from '@jianjioffice/agent-core'
+import type { AgentToolCall, AgentToolDef, ToolExecution } from '@jianjingoffice/agent-core'
 import type { OutlineNode } from '../OutlinePanel'
 import type { PageEntry, SearchIndex } from '../search'
 import { findPatternsInIndex, patternMarks, searchInIndex } from '../search'
 import { REDACT_PATTERNS } from '../redact-patterns'
 import type { RedactPattern } from '../redact-patterns'
-import { foldCase } from '@jianjioffice/ui'
+import { foldCase } from '@jianjingoffice/ui'
 import { geomDispSize, pdfRectToCss, pdfToView, quadToRect, viewToPdf } from '../annotations'
 import type { PageGeom } from '../annotations'
 import { MAX_REDACTION_REGIONS } from '../../shared/ipc'
@@ -81,7 +81,7 @@ export interface PdfAiDeps {
     page: number
     lastPage: number
     text: string
-    /** set when the scope is a dragged region (jianjioffice#3161) rather than a text selection */
+    /** set when the scope is a dragged region (jianjingoffice#3161) rather than a text selection */
     region?: {
       /** points from the page's top-left as displayed */
       x: number
@@ -92,7 +92,7 @@ export interface PdfAiDeps {
       picture: boolean
     }
   } | null
-  /** the run about to start is limited to the selection ("Selection only", jianjioffice#3161) */
+  /** the run about to start is limited to the selection ("Selection only", jianjingoffice#3161) */
   selectionOnly?(): boolean
   /** this run's message carries the region's picture (a vision model, a picture region) */
   regionPictureSent?(): boolean

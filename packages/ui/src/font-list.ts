@@ -1,11 +1,11 @@
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 import {
   CJK_FAMILY_ALIASES,
   JAPANESE_FAMILIES,
   KOREAN_FAMILIES,
   SIMPLIFIED_CJK_FAMILIES,
   TRADITIONAL_CJK_FAMILIES,
-} from '@jianjioffice/i18n'
+} from '@jianjingoffice/i18n'
 
 /**
  * Font dropdown candidates grouped by script, ordered per UI language so the

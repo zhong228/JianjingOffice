@@ -79,7 +79,7 @@ function sourceUnits(raw: string): { text: string; units: string[] } | null {
 
 /**
  * Where the text of one body paragraph sits in its XML, so an edit that changes text only is
- * written into the w:t elements it touches (jianjioffice#3311). null when the paragraph holds
+ * written into the w:t elements it touches (jianjingoffice#3311). null when the paragraph holds
  * something this walk does not read the way parse does; the caller then rebuilds the paragraph.
  */
 export function mapParagraphText(xml: string): ParagraphTextMap | null {

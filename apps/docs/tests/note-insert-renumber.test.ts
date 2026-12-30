@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Editor } from '@tiptap/core'
-import { nextNoteId, parseNotesXml, type NoteInfo } from '@jianjioffice/docx-engine'
+import { nextNoteId, parseNotesXml, type NoteInfo } from '@jianjingoffice/docx-engine'
 import { buildNotesXml } from '../../../packages/docx-engine/src/notes'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import {

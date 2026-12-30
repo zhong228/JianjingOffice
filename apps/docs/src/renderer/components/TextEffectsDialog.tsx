@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import type { TextFill, ThemeColors } from '@jianjioffice/docx-engine'
+import type { TextFill, ThemeColors } from '@jianjingoffice/docx-engine'
 import {
   FX_COLORS,
   GLOW_SIZES_PT,
@@ -38,7 +38,7 @@ import {
 import { declStyle, textFillGradientCss } from '../editor/text-effects'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { ColorDropdown } from './ColorDropdown'
-import { fieldLabel, rangeAt } from '@jianjioffice/ui'
+import { fieldLabel, rangeAt } from '@jianjingoffice/ui'
 import { useModalKeys } from './modal-keys'
 
 export const SHADOW_LABELS: Record<(typeof SHADOW_PRESETS)[number]['id'], StringKey> = {

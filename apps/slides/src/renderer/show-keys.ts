@@ -3,7 +3,7 @@
  * blackout toggles, digits + Enter go-to, H for a hidden slide, E to erase ink, pointer keys. No React/DOM dependency so the mapping is unit-testable.
  */
 
-import { IS_MAC_PLATFORM, isCommandKey } from '@jianjioffice/ui/command-key'
+import { IS_MAC_PLATFORM, isCommandKey } from '@jianjingoffice/ui/command-key'
 
 export type ShowScreen = 'none' | 'black' | 'white'
 

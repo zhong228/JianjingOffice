@@ -6,7 +6,7 @@ import type {
   HfPartInfo,
   SectionInfo,
   SectionSettings,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   pageTextEnds,
   bodyBottomPx,

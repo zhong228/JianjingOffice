@@ -1,7 +1,7 @@
 /**
  * A floating picture takes Word's Tight wrap from the ribbon, and a distance
  * from text and the frame its offset measures from in Size and Position; the
- * picture stays where it is and the saved file says all three (jianjioffice#3193).
+ * picture stays where it is and the saved file says all three (jianjingoffice#3193).
  */
 import { test, expect, type Page, type Locator } from '@playwright/test'
 import JSZip from 'jszip'
@@ -48,7 +48,7 @@ const showTab = (dialog: Locator, name: string) =>
 
 test('a picture is wrapped tight, kept clear of the text and measured from the page', async () => {
   test.setTimeout(180_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-picture-wrap-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-picture-wrap-')))
   const docPath = join(dir, 'wrap.docx')
   writeFileSync(
     docPath,

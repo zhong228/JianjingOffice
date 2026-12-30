@@ -18,7 +18,7 @@ import { GapCursor } from '@tiptap/pm/gapcursor'
 import { history } from '@tiptap/pm/history'
 import type { Node as ProseMirrorNode, ResolvedPos } from '@tiptap/pm/model'
 import { NodeSelection, Selection, TextSelection } from '@tiptap/pm/state'
-import { suggestFileName } from '@jianjioffice/ui'
+import { suggestFileName } from '@jianjingoffice/ui'
 import { modelTextOf, type RedactableNode } from './ai/redact-view'
 import {
   applyPageNumType,
@@ -73,7 +73,7 @@ import {
   type WrittenFontConversion,
   type KinsokuCustom,
   type DrawingGrid,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type { Dispatch, SetStateAction } from 'react'
 import { labelTableIndex } from './mail-merge/label-sheet'
 import type { AiDocContent, OpenDocxResult } from '../shared/ipc'
@@ -197,7 +197,7 @@ import type { SaveAsExportFormat } from '../shared/save-as-format'
 import { showToast } from './components/toast-bus'
 import { buildStandaloneHtml } from './html-export'
 import { canvasColumnMode, readModeColumnFlow } from './pagination-sections'
-import { aiPanelInitiallyOpen, shortFileError } from '@jianjioffice/ui'
+import { aiPanelInitiallyOpen, shortFileError } from '@jianjingoffice/ui'
 
 /** An export waiting for the pagination preview to mount; resolve settles the caller's exportPdf promise. */
 export type PendingPdfExport = {
@@ -528,7 +528,7 @@ function applyAnchorRebase(
     .setMeta(SECTION_GUARD_PASS, true)
   if (patches.length > 0) {
     tr.step(new BatchTopLevelAttrStep(patches))
-    // Step sets docChanged, which would otherwise clear storedMarks (jianjioffice#2004).
+    // Step sets docChanged, which would otherwise clear storedMarks (jianjingoffice#2004).
     if (editor.state.storedMarks !== null) {
       tr.setStoredMarks(editor.state.storedMarks)
     }
@@ -734,7 +734,7 @@ let openGeneration = 0
  * them may be known under another spelling (a CJK font declared by its
  * localized name needs the English one the browser takes). The main process
  * reads the name tables of the installed faces, so the answer needs no user
- * activation; it lands over IPC and never blocks the open (jianjioffice#2449).
+ * activation; it lands over IPC and never blocks the open (jianjingoffice#2449).
  */
 function requestFontAliases(declared: readonly string[]): void {
   void resolveFontAliases(declared.filter((name) => !isBundledFont(name) && !isFontAvailable(name)))
@@ -782,7 +782,7 @@ export async function loadFile(
     // the font picker's family list needs the Local Font Access query, which
     // wants transient user activation: an open often has none (window boot, a
     // native open dialog, an AI-created document), so it never blocks the
-    // open and a rejected query is not cached (jianjioffice#2449)
+    // open and a rejected query is not cached (jianjingoffice#2449)
     void loadSystemFontFamilies()
     // the localized-name aliases come from the main process, which reads the
     // installed faces' name tables: no user activation needed, and the answer
@@ -1081,7 +1081,7 @@ export async function newFile(ctx: FileActionContext): Promise<boolean | undefin
     // the font picker's family list needs the Local Font Access query, which
     // wants transient user activation: an open often has none (window boot, a
     // native open dialog, an AI-created document), so it never blocks the
-    // open and a rejected query is not cached (jianjioffice#2449)
+    // open and a rejected query is not cached (jianjingoffice#2449)
     void loadSystemFontFamilies()
     // the localized-name aliases come from the main process, which reads the
     // installed faces' name tables: no user activation needed, and the answer
@@ -2091,7 +2091,7 @@ async function saveOnce(
       // The caret's marks — the ribbon's font/size live here as storedMarks and
       // apply to whatever is typed next. setContent replaces the doc, so they
       // have to travel with the selection or an autosave silently drops the
-      // font the user just picked (jianjioffice#2004). Both are read live, not
+      // font the user just picked (jianjingoffice#2004). Both are read live, not
       // before the await: a font chosen or a caret moved during the save must
       // win, and the marks must belong to the position they are restored at.
       // a stretch of selected text stays selected: what is picked next (a dialog, a format) acts on it

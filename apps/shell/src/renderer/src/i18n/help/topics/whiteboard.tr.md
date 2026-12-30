@@ -18,7 +18,7 @@ Whiteboard, sonsuz bir tuvalde beyin fırtınası ve diyagram çizmek için yedi
 
 ## Tahtada AI
 
-Whiteboard, Docs ile aynı JianjiOffice sohbet panelini kullanır: bir sistemi, süreci veya ekibi tarif edin; yardımcı, taşıyıp yeniden biçimlendirebileceğiniz nesneler olarak akış şemaları, yüzme şeritleri, organizasyon şemaları, zihin haritaları, katmanlı mimari veya sıra diyagramları çizer.
+Whiteboard, Docs ile aynı JianjingOffice sohbet panelini kullanır: bir sistemi, süreci veya ekibi tarif edin; yardımcı, taşıyıp yeniden biçimlendirebileceğiniz nesneler olarak akış şemaları, yüzme şeritleri, organizasyon şemaları, zihin haritaları, katmanlı mimari veya sıra diyagramları çizer.
 
 - Mevcut öğeleri yeniden renklendirmeyi, taşımayı, bağlamayı veya notlandırmayı tekrar isteyin — panel yapacağı değişiklikleri listeler ve siz uygulayana kadar hiçbir şey değişmez.
 - **Yapışkan notları temaya göre grupla** gibi hazır ayarlar, tahtada zaten bulunan notlardan yola çıkar.

@@ -10,7 +10,7 @@
  *   lifts, justification symbols, hinted East Asian curly quotes, whitespace
  *   runs that give up their line box.
  */
-import { textHasEastAsian } from '@jianjioffice/docx-engine'
+import { textHasEastAsian } from '@jianjingoffice/docx-engine'
 import {
   asciiOnlyCjkFace,
   autospaceHangulSeam,

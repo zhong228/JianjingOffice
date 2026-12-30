@@ -11,23 +11,23 @@ const requested = new Set<string>()
 declare global {
   interface Window {
     /** Set after each private-font sync completes; the fidelity harness waits on it before screenshots. */
-    __jianjiofficeDocFontsSynced?: boolean
+    __jianjingofficeDocFontsSynced?: boolean
   }
 }
 
 /** Fetch and register any private faces not yet requested. Safe to call often (idempotent). */
 export async function syncPrivateFonts(): Promise<void> {
-  window.__jianjiofficeDocFontsSynced = false
+  window.__jianjingofficeDocFontsSynced = false
   let faces: Array<{ id: string; family: string; bold: boolean; italic: boolean }>
   try {
     faces = await window.slidesApi.privateFontFaces()
   } catch {
-    window.__jianjiofficeDocFontsSynced = true
+    window.__jianjingofficeDocFontsSynced = true
     return
   }
   // Test harnesses stub the bridge with null results
   if (!Array.isArray(faces)) {
-    window.__jianjiofficeDocFontsSynced = true
+    window.__jianjingofficeDocFontsSynced = true
     return
   }
   const added = await Promise.all(
@@ -61,5 +61,5 @@ export async function syncPrivateFonts(): Promise<void> {
     // redraw has actually presented (two rAFs = schedule + commit).
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
   }
-  window.__jianjiofficeDocFontsSynced = true
+  window.__jianjingofficeDocFontsSynced = true
 }

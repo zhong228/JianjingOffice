@@ -28,7 +28,7 @@ type Content = {
   resource?: { uri: string; blob?: string }
 }
 
-describe('jianjioffice mcp --http', () => {
+describe('jianjingoffice mcp --http', () => {
   let handle: HttpHandle
   let client: Client
   let dir: string
@@ -41,7 +41,7 @@ describe('jianjioffice mcp --http', () => {
       host: '127.0.0.1',
       token: TOKEN,
       cwd: dir,
-      env: { ...process.env, JIANJIOFFICE_AUDIT_LOG: 'off', JIANJIOFFICE_ALLOWED_ROOTS: '' },
+      env: { ...process.env, JIANJINGOFFICE_AUDIT_LOG: 'off', JIANJINGOFFICE_ALLOWED_ROOTS: '' },
       log: () => {},
       registry,
     })
@@ -145,7 +145,7 @@ describe('jianjioffice mcp --http', () => {
     const first = (before.json().detail.items[0].text as string).split(' ')[0]!
     const r = await call('docs_apply', {
       file: url,
-      ops: [{ op: 'findReplace', find: first, replace: 'JIANJIOFFICE' }],
+      ops: [{ op: 'findReplace', find: first, replace: 'JIANJINGOFFICE' }],
     })
     expect(r.isError).toBe(false)
     const ok = r.json()
@@ -278,13 +278,13 @@ describe('jianjioffice mcp --http', () => {
   })
 })
 
-describe('http mode with JIANJIOFFICE_ALLOWED_ROOTS set', () => {
+describe('http mode with JIANJINGOFFICE_ALLOWED_ROOTS set', () => {
   it('still lets the tools read uploads', async () => {
     const roots = tempDir()
     const handle = await startHttp({
       port: 0,
       cwd: roots,
-      env: { ...process.env, JIANJIOFFICE_AUDIT_LOG: 'off', JIANJIOFFICE_ALLOWED_ROOTS: roots },
+      env: { ...process.env, JIANJINGOFFICE_AUDIT_LOG: 'off', JIANJINGOFFICE_ALLOWED_ROOTS: roots },
       log: () => {},
       registry,
     })

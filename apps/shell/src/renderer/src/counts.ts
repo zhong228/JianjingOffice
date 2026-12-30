@@ -1,4 +1,4 @@
-import type { Lang, Params } from '@jianjioffice/i18n'
+import type { Lang, Params } from '@jianjingoffice/i18n'
 import type { RecentPage } from '../../shared/home-api'
 import type { StringKey } from './locale'
 

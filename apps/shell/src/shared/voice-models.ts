@@ -28,8 +28,8 @@ function pick<T extends string>(raw: unknown, allowed: readonly T[]): T | null {
   return allowed.includes(raw as T) ? (raw as T) : null
 }
 
-const SPEECH: readonly VoiceSpeechProvider[] = ['jianjioffice', 'custom']
-const FAST: readonly VoiceFastProvider[] = ['jianjioffice', 'main', 'custom']
+const SPEECH: readonly VoiceSpeechProvider[] = ['jianjingoffice', 'custom']
+const FAST: readonly VoiceFastProvider[] = ['jianjingoffice', 'main', 'custom']
 
 /** Anything read from disk or sent over IPC, as settings with every field present. */
 export function sanitizeVoiceModels(raw: unknown): VoiceModelSettings {
@@ -61,9 +61,9 @@ export function chosenVoiceModels(
   signedIn: boolean,
 ): VoiceModelChoice {
   return {
-    asr: settings.asr.provider ?? (signedIn ? 'jianjioffice' : 'custom'),
-    tts: settings.tts.provider ?? (signedIn ? 'jianjioffice' : 'custom'),
-    fast: settings.fast.provider ?? (signedIn ? 'jianjioffice' : 'main'),
+    asr: settings.asr.provider ?? (signedIn ? 'jianjingoffice' : 'custom'),
+    tts: settings.tts.provider ?? (signedIn ? 'jianjingoffice' : 'custom'),
+    fast: settings.fast.provider ?? (signedIn ? 'jianjingoffice' : 'main'),
   }
 }
 
@@ -79,7 +79,7 @@ export function voiceModelGaps(
   for (const name of ['asr', 'tts', 'fast'] as const) {
     const provider = choice[name]
     const custom = settings[name].custom
-    if (provider === 'jianjioffice') {
+    if (provider === 'jianjingoffice') {
       if (!(name === 'asr' ? account.speechSignedIn : account.signedIn)) gaps[name] = 'sign-in'
     } else if (provider === 'main') {
       if (account.mainNeedsSignIn) gaps[name] = 'sign-in'

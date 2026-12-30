@@ -1,4 +1,4 @@
-import { latexToOmml } from '@jianjioffice/docx-engine'
+import { latexToOmml } from '@jianjingoffice/docx-engine'
 import { autocorrectEnabled, autocorrectLists } from '../autocorrect-pref'
 
 /** function names LaTeX has a command for; any other recognized name goes through \operatorname */

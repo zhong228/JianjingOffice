@@ -4,7 +4,7 @@
  * to a link of the document's text.
  */
 import type { Editor } from '@tiptap/core'
-import type { HeaderFooter } from '@jianjioffice/docx-engine'
+import type { HeaderFooter } from '@jianjingoffice/docx-engine'
 import type { Node as PMNode } from '@tiptap/pm/model'
 import type { Transaction } from '@tiptap/pm/state'
 import { Step, StepResult } from '@tiptap/pm/transform'

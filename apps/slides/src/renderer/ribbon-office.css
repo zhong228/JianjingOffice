@@ -7,7 +7,7 @@
  * silhouettes, the pen tray and the 14px check box. The shell is the Docs
  * flat band (#f5f5f5 from title bar through the ribbon to the status bar).
  *
- * Numbers mirror @jianjioffice/ui/ribbon-metrics by value (CSS cannot import
+ * Numbers mirror @jianjingoffice/ui/ribbon-metrics by value (CSS cannot import
  * them): FL_BIG 32, FL_SMALL 20, GLYPH_ROW 18, FL_STACK 16, BIG_PLATE 32,
  * SMALL_PLATE 24 x 22, SMALL_ROW_GAP 9, PLATE_RADIUS 5, CARET 6 x 4,
  * FONT_NAME_FIELD 84, FONT_SIZE_FIELD 36. Loaded after styles.css, so a rule
@@ -87,9 +87,9 @@
   min-height: 32px;
 }
 
-/* the JianjiOffice mark leads the band at 24px on the same 32px plate, in full
+/* the JianjingOffice mark leads the band at 24px on the same 32px plate, in full
    text ink (Docs) */
-.ribbon-body .rb-big.ai-entry .rb-big-icon svg.jianjioffice-mark {
+.ribbon-body .rb-big.ai-entry .rb-big-icon svg.jianjingoffice-mark {
   width: 24px;
   height: 24px;
   margin: 4px 2px;
@@ -165,7 +165,7 @@
   opacity: 1;
 }
 
-/* ---- split big buttons (Paste, New Slide, JianjiOffice AI, Eraser, Preview) ----
+/* ---- split big buttons (Paste, New Slide, JianjingOffice AI, Eraser, Preview) ----
  * glyph and ⌄ side by side on the 32px plate, the ⌄ half as tall as the glyph's */
 .ribbon-body .rb-split .rb-split-main {
   padding: 0 4px;
@@ -175,7 +175,7 @@
   width: 14px;
 }
 
-/* the JianjiOffice entry opens and closes the assistant, which shows for itself
+/* the JianjingOffice entry opens and closes the assistant, which shows for itself
    whether it is open: no pressed plate on the glyph half */
 .ribbon-body .rb-big.ai-entry.active:not(:hover) .rb-big-icon {
   background: transparent;
@@ -522,7 +522,7 @@
 /* ---- Draw ▸ Pens: Word's tray ----
  * the pens share one white hairline field; each slot is a 40 x 56 plate, as
  * tall as the field, with one pen hanging from its top edge; Add stands
- * outside. The pens themselves are @jianjioffice/ui's (ink-pens.css). */
+ * outside. The pens themselves are @jianjingoffice/ui's (ink-pens.css). */
 .ribbon-body .ink-pens {
   gap: 0;
 }
@@ -720,7 +720,7 @@
   font-size: 11px;
 }
 
-/* ---- the JianjiOffice entry holds still across editors ----
+/* ---- the JianjingOffice entry holds still across editors ----
  * It leads the band in every editor, so switching tabs must not move it: a
  * tight band keeps the entry's own inset, and compact density draws the mark
  * at 20px on the same spot everywhere. Change these numbers in all six. */
@@ -746,7 +746,7 @@
   padding: 1px 3px;
 }
 
-.ribbon-compact .ribbon-body .rb-big.ai-entry .rb-big-icon svg.jianjioffice-mark {
+.ribbon-compact .ribbon-body .rb-big.ai-entry .rb-big-icon svg.jianjingoffice-mark {
   width: 20px;
   height: 20px;
   margin: 0 2px;
@@ -758,7 +758,7 @@
   margin-inline-end: -14px;
 }
 
-.ribbon:not(.ribbon-compact) .ribbon-ai-card .rb-big.ai-entry .rb-big-icon svg.jianjioffice-mark {
+.ribbon:not(.ribbon-compact) .ribbon-ai-card .rb-big.ai-entry .rb-big-icon svg.jianjingoffice-mark {
   width: 28px;
   height: 28px;
   margin: 2px 0;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { personIdFor } from '@jianjioffice/xlsx-gateway/gateway/xlsx-threaded-comments'
+import { personIdFor } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-threaded-comments'
 
 import { restoreRemoved } from '../src/renderer/edit-journal'
 import {

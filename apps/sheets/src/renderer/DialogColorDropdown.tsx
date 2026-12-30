@@ -1,4 +1,4 @@
-import { ColorDropdown } from '@jianjioffice/ui'
+import { ColorDropdown } from '@jianjingoffice/ui'
 
 import { useI18n } from './i18n/locale'
 

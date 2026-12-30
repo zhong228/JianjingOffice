@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { dialogTitle } from '@jianjioffice/ui'
+import { dialogTitle } from '@jianjingoffice/ui'
 
 import { useI18n } from './i18n/locale'
 import {

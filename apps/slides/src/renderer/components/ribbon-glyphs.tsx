@@ -7,7 +7,7 @@
  *   keys from the suite-wide dictionary, so Bold here is Bold in Docs).
  * - `Og`: a hand-drawn Office glyph the suite already has (Paste, Format
  *   Painter, Picture, Table, Chart, Comment, the Review / View glyphs...),
- *   shared from @jianjioffice/ui/office-glyphs: the same command wears the same
+ *   shared from @jianjingoffice/ui/office-glyphs: the same command wears the same
  *   glyph in Docs and Slides.
  * - `Sg`: a glyph only a presentation needs (play from start, animation pane,
  *   slide sorter...), drawn in the same format (slides-glyphs.tsx).
@@ -18,10 +18,10 @@
  * the 16 / 20px slots only: a big button always wears an `Og` / `Sg` glyph
  * drawn on the 32 grid.
  */
-import { WordGlyph } from '@jianjioffice/ui/word-glyph'
-import { FluentIcon, type FluentIconProps } from '@jianjioffice/ui/fluent-icon'
-import { OfficeGlyph, type OfficeGlyphName } from '@jianjioffice/ui/office-glyphs'
-import { FL_BIG, FL_SMALL, FL_STACK, GLYPH_ROW } from '@jianjioffice/ui/ribbon-metrics'
+import { WordGlyph } from '@jianjingoffice/ui/word-glyph'
+import { FluentIcon, type FluentIconProps } from '@jianjingoffice/ui/fluent-icon'
+import { OfficeGlyph, type OfficeGlyphName } from '@jianjingoffice/ui/office-glyphs'
+import { FL_BIG, FL_SMALL, FL_STACK, GLYPH_ROW } from '@jianjingoffice/ui/ribbon-metrics'
 import { FLUENT_RIBBON_ICONS, type FluentRibbonIconName } from './fluent-ribbon-icons'
 import { SLIDES_GLYPHS, type SlidesGlyphName } from './slides-glyphs'
 

@@ -3,7 +3,7 @@
  * prints on the first page's paper stated portrait, and each landscape sheet
  * goes onto it turned a quarter counter-clockwise (the print stylesheet's
  * .pv-print-turn), instead of the wide sheet shrinking the whole job to fit
- * (jianjioffice#3250). A document of one orientation prints as it always did.
+ * (jianjingoffice#3250). A document of one orientation prints as it always did.
  */
 
 export interface SheetPx {

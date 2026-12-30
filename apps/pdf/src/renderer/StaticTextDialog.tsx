@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ColorDropdown, Dropdown, NumberSpin, dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { ColorDropdown, Dropdown, NumberSpin, dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 import type { TFunc } from './i18n/locale'
 import { FieldError } from './field-error'
 import { focusWrongField, useModalDialog } from './modal-dialog'

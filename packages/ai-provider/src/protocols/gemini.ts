@@ -1,7 +1,7 @@
-import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjioffice/agent-core'
+import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjingoffice/agent-core'
 import { aiFetch } from '../fetch'
 import { httpBodyDetail } from '../http-error'
-import { jianjiofficeAttributionHeaders, opencodeSessionHeaders } from '../providers'
+import { jianjingofficeAttributionHeaders, opencodeSessionHeaders } from '../providers'
 import type { AiChatResponse, AiProviderConfig, AiTokenUsage } from '../types'
 import { createEndpointWatchdog, type StreamWatchdog } from '../watchdog'
 import { toGeminiSchema } from './gemini-schema'
@@ -223,7 +223,7 @@ async function geminiTurn(
     headers: {
       'Content-Type': 'application/json',
       'x-goog-api-key': config.apiKey,
-      ...jianjiofficeAttributionHeaders(baseUrl),
+      ...jianjingofficeAttributionHeaders(baseUrl),
       ...opencodeSessionHeaders(baseUrl, cb.sessionId),
       ...options.headers,
     },
@@ -343,7 +343,7 @@ export async function chatGemini(
     headers: {
       'Content-Type': 'application/json',
       'x-goog-api-key': config.apiKey,
-      ...jianjiofficeAttributionHeaders(baseUrl),
+      ...jianjingofficeAttributionHeaders(baseUrl),
       ...opencodeSessionHeaders(baseUrl),
       ...options.headers,
     },

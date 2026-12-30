@@ -36,7 +36,7 @@ async function controlWith(
   call: (args: Record<string, unknown>) => Promise<Record<string, unknown>>
   deps: OpenDocumentsBridgeDeps
 }> {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-mcp-bridge-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-mcp-bridge-'))
   const deps: OpenDocumentsBridgeDeps = {
     list: async () => documents,
     webContentsFor: () => contentsFor(),

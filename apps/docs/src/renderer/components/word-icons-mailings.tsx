@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react'
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 
 /**
  * Mailings tab glyphs (see word-icons.tsx for the grid and colour classes).
- * Word's layout for each button, drawn from JianjiOffice's own parts: Insert's
+ * Word's layout for each button, drawn from JianjingOffice's own parts: Insert's
  * dog-eared page, one recipient table, plain text lines. A mark laid over a
  * corner is a `badge`: the page or table keeps its full size, and the badge's
  * `knock` (its own shape, grown by the clearance) stops the outline short of it.

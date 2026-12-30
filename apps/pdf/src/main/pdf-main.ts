@@ -27,22 +27,22 @@ import {
   installRendererProtocol,
   registerRendererScheme,
   rendererUrl,
-} from '@jianjioffice/electron-utils'
-import { createI18n, getUiLang } from '@jianjioffice/i18n'
-import { generateImageTool, documentMediaRoots } from '@jianjioffice/ai-search'
+} from '@jianjingoffice/electron-utils'
+import { createI18n, getUiLang } from '@jianjingoffice/i18n'
+import { generateImageTool, documentMediaRoots } from '@jianjingoffice/ai-search'
 import { PDF_CHANNELS, PDF_READ_CHUNK_BYTES } from '../shared/ipc'
-import { printJobOptions, printOutcome } from '@jianjioffice/electron-utils/print-job'
+import { printJobOptions, printOutcome } from '@jianjingoffice/electron-utils/print-job'
 import {
   printFileViaCups,
   printPdfViaCups,
   printToPdfOptionsFor,
-} from '@jianjioffice/electron-utils/print-cups'
+} from '@jianjingoffice/electron-utils/print-cups'
 import {
   DRIVER_OPTION_NAMES,
   queryPrinterOptions,
   queueHasDuplex,
-} from '@jianjioffice/electron-utils/printer-options'
-import { copyFileExclusiveSync } from '@jianjioffice/electron-utils/copy-file'
+} from '@jianjingoffice/electron-utils/printer-options'
+import { copyFileExclusiveSync } from '@jianjingoffice/electron-utils/copy-file'
 
 /** 1-based file page positions for the lp `-P` page-list: integers within a
  * real document's reach, undefined = the whole document. Anything else is
@@ -62,7 +62,7 @@ import {
   defaultPrinterName,
   queryPaperSizes,
   standardPapers,
-} from '@jianjioffice/electron-utils/paper-sizes'
+} from '@jianjingoffice/electron-utils/paper-sizes'
 import { sanitizePrintLayout } from '../shared/print-layout'
 import { buildExportImagePaths, hasValidExportPageNumbers } from './export-images'
 import type {
@@ -113,7 +113,7 @@ import type {
   SignWithCertificateResult,
   SignaturePosition,
 } from '../shared/ipc'
-import { atomicCopyFile } from '@jianjioffice/electron-utils/atomic-write'
+import { atomicCopyFile } from '@jianjingoffice/electron-utils/atomic-write'
 import { writePdfAtomically } from './atomic-write'
 import {
   carriesOldVersions,
@@ -683,7 +683,7 @@ interface RuntimePaths {
   preloadPath: string
   rendererUrl?: string
   rendererFile?: string
-  /** Shell router used to open generated PDFs in a new JianjiOffice tab. */
+  /** Shell router used to open generated PDFs in a new JianjingOffice tab. */
   openGeneratedPath?: (path: string) => boolean
   /** Host-owned cross-app document creator (the shell routes DOCX into Docs). */
   createDocument?: (request: CreateDocumentRequest) => Promise<CreateDocumentResult>
@@ -740,7 +740,7 @@ async function createStandaloneDocument(
   if (request.type === 'docx') {
     return {
       ok: false,
-      error: 'Creating DOCX files requires the JianjiOffice shell or Docs app.',
+      error: 'Creating DOCX files requires the JianjingOffice shell or Docs app.',
     }
   }
   const title = sanitizeGeneratedDocumentTitle(request.title)
@@ -1281,7 +1281,7 @@ function registerPdfIpc(): void {
     // the renderer's print stylesheet already lays one rasterized page per sheet
     if (process.platform === 'darwin' && opts.silent) {
       // Chromium's silent print on macOS can drop the job outright — no queue
-      // entry, no callback error (jianjioffice#2347). Route through CUPS:
+      // entry, no callback error (jianjingoffice#2347). Route through CUPS:
       // printToPDF bakes the sheets at the document's own paper size (the
       // renderer measured it), and lp spools a real, diagnosable job.
       const printed = await e.sender.printToPDF(
@@ -1373,7 +1373,7 @@ function registerPdfIpc(): void {
       // shared temp could be planted
       let dir = printDirByWc.get(id)
       if (!dir) {
-        const made = mkdtemp(join(app.getPath('temp'), 'jianjioffice-print-'))
+        const made = mkdtemp(join(app.getPath('temp'), 'jianjingoffice-print-'))
         dir = made
         printDirByWc.set(id, made)
         made.catch(() => printDirByWc.delete(id))
@@ -1427,7 +1427,7 @@ function registerPdfIpc(): void {
   })
 
   // Chunked reads for the same grant: one 42 MB ArrayBuffer over IPC has
-  // killed renderers before first paint on Windows (jianjioffice#2366), while
+  // killed renderers before first paint on Windows (jianjingoffice#2366), while
   // small slices deserialize fine. The size rides along so the renderer's
   // loop needs no separate stat.
   ipcMain.handle(
@@ -2242,7 +2242,7 @@ function registerPdfIpc(): void {
       }
       let kept = snapshotsByWc.get(id)
       if (!kept) {
-        const dir = mkdtemp(join(app.getPath('temp'), 'jianjioffice-undo-'))
+        const dir = mkdtemp(join(app.getPath('temp'), 'jianjingoffice-undo-'))
         kept = { dir, files: new Map() }
         snapshotsByWc.set(id, kept)
         dir.catch(() => snapshotsByWc.delete(id))
@@ -2404,7 +2404,7 @@ function registerPdfIpc(): void {
         // pdf keeps its media (exported/edited images) beside the open file
         mediaRoots: documentMediaRoots(
           openPathByWc.get(e.sender.id),
-          join(app.getPath('temp'), 'jianjioffice-pasted'),
+          join(app.getPath('temp'), 'jianjingoffice-pasted'),
         ),
       },
     ),
@@ -2472,7 +2472,7 @@ function registerPdfIpc(): void {
     const entry = entries?.get(certId)
     if (!entry) return
     releaseCertEntry(entry)
-    // The renderer releases when its dialog closes (jianjioffice#2927): the id stops
+    // The renderer releases when its dialog closes (jianjingoffice#2927): the id stops
     // resolving, so inspect and sign cannot start from it again
     entries!.delete(certId)
     if (entries!.size === 0) certEntriesByWc.delete(e.sender.id)
@@ -2679,7 +2679,7 @@ export function createPdfView(openPath?: string | null): WebContentsView {
   return view
 }
 
-/** Standalone window mode: `npm run dev -w @jianjioffice/pdf`, pdf path passed via argv */
+/** Standalone window mode: `npm run dev -w @jianjingoffice/pdf`, pdf path passed via argv */
 export function startPdfStandalone(): void {
   registerRendererScheme()
   installNavigationGuard(app)

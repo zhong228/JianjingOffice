@@ -20,10 +20,10 @@ function qualifiedRange(destination: NonNullable<Query['destination']>): string 
   return `'${destination.sheet.replaceAll("'", "''")}'!${destination.range}`
 }
 
-/// Data › Queries & Connections (jianjioffice#2051): the workbook's Power Query
+/// Data › Queries & Connections (jianjingoffice#2051): the workbook's Power Query
 /// queries and data connections, and where each one's rows are loaded.
 /// Clicking a loaded query selects its rows. A loaded query the app can
-/// refresh (a web query, jianjioffice#2363) ends with a Refresh button that runs
+/// refresh (a web query, jianjingoffice#2363) ends with a Refresh button that runs
 /// the Data menu's refresh; the dialog closes on it and the status bar reports
 /// the outcome. The other queries stay in the file for Excel.
 export function QueriesDialog({

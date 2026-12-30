@@ -1,7 +1,7 @@
 /// How the band gives up room in a narrow window: the shared Office steps
-/// (@jianjioffice/ui ribbon-group-fit) in this ribbon's own order.
+/// (@jianjingoffice/ui ribbon-group-fit) in this ribbon's own order.
 
-import { fitOrder, installRibbonGroupFit } from '@jianjioffice/ui/ribbon-group-fit'
+import { fitOrder, installRibbonGroupFit } from '@jianjingoffice/ui/ribbon-group-fit'
 
 export const SPACING = ['ribbon-tight', 'ribbon-snug'] as const
 export const FIT_ORDER = fitOrder('view', 'insert')

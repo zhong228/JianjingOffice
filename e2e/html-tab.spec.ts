@@ -22,7 +22,7 @@ test.describe('html editor', () => {
       await expect(editorPage.locator('.preview-frame')).toBeVisible()
       // blank document: the AI panel offers the design / write intent cards and swaps its starters
       const copilot = editorPage.locator('.copilot')
-      // collapsed, the panel leaves no rail: the ribbon's JianjiOffice AI button opens it
+      // collapsed, the panel leaves no rail: the ribbon's JianjingOffice AI button opens it
       if (!(await copilot.isVisible())) await editorPage.locator('.ribbon .ai-entry').click()
       const cards = copilot.getByRole('radio')
       await expect(cards).toHaveCount(2)
@@ -41,7 +41,7 @@ test.describe('html editor', () => {
   })
 
   test('opens an .html file from argv, renders it in the preview, edits and saves it back', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-'))
     const htmlPath = join(dir, 'page.html')
     const source =
       '<!doctype html>\n<html>\n<body>\n<h1 class="hero" style="color: rgb(200, 0, 0)">Hello</h1>\n</body>\n</html>\n'
@@ -97,7 +97,7 @@ test.describe('html editor', () => {
   })
 
   test('relative stylesheets and images next to the file load in the preview', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-'))
     await writeFile(join(dir, 'site.css'), 'h1 { color: rgb(0, 0, 200); }\n')
     // 1x1 PNG
     const png = Buffer.from(
@@ -161,7 +161,7 @@ test.describe('html editor', () => {
   })
 
   test('saving without edits keeps BOM, CRLF and the missing trailing newline byte-identical', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-'))
     const htmlPath = join(dir, 'legacy.htm')
     const source = '﻿<html>\r\n<body>\r\n<p>café &amp; <b>bold</p>\r\n</body>\r\n</html>'
     await writeFile(htmlPath, source, 'utf8')
@@ -226,7 +226,7 @@ test.describe('html editor', () => {
   })
 
   test('Source view takes the keyboard back from the preview it hides', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-'))
     const htmlPath = join(dir, 'focus.html')
     await writeFile(htmlPath, '<html><body><p>Body.</p></body></html>\n')
     const launched = await launchShell({
@@ -276,7 +276,7 @@ test.describe('html editor', () => {
   })
 
   test('AI panel toggles from the toolbar and accepts an instruction', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-'))
     const htmlPath = join(dir, 'ai.html')
     await writeFile(htmlPath, '<html><body><h1>Topic</h1><p>Body.</p></body></html>\n')
 
@@ -349,7 +349,7 @@ test.describe('html editor', () => {
       await toggle.click()
       await expect(editorPage.locator('.ai-msg-user')).toContainText('Rename the heading')
 
-      // page-wide AI actions sit under the JianjiOffice AI split's ⌄ (as on the Docs ribbon):
+      // page-wide AI actions sit under the JianjingOffice AI split's ⌄ (as on the Docs ribbon):
       // Theme flies out its directions, a pick sends the instruction (or parks it in the
       // composer while a run is still busy); Summarize sends right away
       const aiCaret = editorPage.locator('.rb-ai-split .rb-big-split-caret')
@@ -373,7 +373,7 @@ test.describe('html editor', () => {
   })
 
   test('preview inspector: click selects, double-click edits text, toolbar deletes, Ask AI drafts', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-'))
     const htmlPath = join(dir, 'inspect.html')
     const source =
       '<!doctype html>\n<html>\n<body>\n<section class="hero">\n  <h1 id="title">Hello</h1>\n  <p class="lead">First line.</p>\n  <p class="note">Second line.</p>\n</section>\n</body>\n</html>\n'
@@ -545,7 +545,7 @@ test.describe('html editor', () => {
   })
 
   test('Ctrl+Z inside the preview undoes the last edit; pinch over the frame zooms the stage', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-'))
     const htmlPath = join(dir, 'undo.html')
     await writeFile(
       htmlPath,
@@ -605,7 +605,7 @@ test.describe('html editor', () => {
   })
 
   test('Ctrl+F searches the source pane and Replace All saves the rewritten markup', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-'))
     const htmlPath = join(dir, 'find.html')
     const source =
       '<!doctype html>\n<html>\n<body>\n<h1>Alpha</h1>\n<p>alpha and alpha</p>\n</body>\n</html>\n'
@@ -662,7 +662,7 @@ test.describe('html editor', () => {
   })
 
   test('Ctrl+F inside the preview opens Find and hands its field the keyboard', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-'))
     const htmlPath = join(dir, 'find-preview.html')
     await writeFile(
       htmlPath,
@@ -718,7 +718,7 @@ test.describe('html editor', () => {
   })
 
   test('Ctrl+F inside the preview opens nothing while a dialog is open', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-html-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-html-'))
     const htmlPath = join(dir, 'find-dialog.html')
     // a drawn picture, so that the crop dialog has pixels to work on
     const picture =

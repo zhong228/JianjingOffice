@@ -24,7 +24,7 @@ const UNTITLED = 'Untitled document 12'
 const home: TabSummary = {
   id: 'home',
   kind: 'home',
-  title: 'JianjiOffice',
+  title: 'JianjingOffice',
   closable: false,
   active: false,
 }
@@ -128,7 +128,7 @@ describe('the name a screen reader gets from a tab', () => {
   it('is the whole name, once, while the strip draws it whole', async () => {
     await show(2400, [home, doc('t1', 'budget.docx', { active: true }), doc('t2', 'notes.docx')])
     expect(drawnName('t1')).toBe('budget.docx')
-    expect(readTexts(item('home'))).toEqual(['JianjiOffice'])
+    expect(readTexts(item('home'))).toEqual(['JianjingOffice'])
     expect(readTexts(item('t1'))).toEqual(['budget.docx'])
     expect(readTexts(item('t2'))).toEqual(['notes.docx'])
   })
@@ -148,7 +148,7 @@ describe('the name a screen reader gets from a tab', () => {
   it('is the whole name, once, on a tab down to its icon', async () => {
     await show(560, someTabs(12))
     for (const [id, title] of [
-      ['home', 'JianjiOffice'],
+      ['home', 'JianjingOffice'],
       ['plain', LONG],
       ['pinned', `Pinned ${LONG}`],
       ['untitled', UNTITLED],

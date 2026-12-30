@@ -1,4 +1,4 @@
-import type { DocDefaults, DocGrid, StyleInfo } from '@jianjioffice/docx-engine'
+import type { DocDefaults, DocGrid, StyleInfo } from '@jianjingoffice/docx-engine'
 
 /** the grids that give every line a pitch */
 export const LINE_GRIDS: ReadonlyArray<DocGrid['type']> = ['lines', 'linesAndChars', 'snapToChars']

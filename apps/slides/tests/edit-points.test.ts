@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { presetPath, presetPolygon } from '@jianjioffice/pptx-render/preset-geometry'
-import { custGeomXml, parseCustGeom } from '@jianjioffice/pptx-engine'
-import type { ShapeRenderNode } from '@jianjioffice/pptx-render'
+import { presetPath, presetPolygon } from '@jianjingoffice/pptx-render/preset-geometry'
+import { custGeomXml, parseCustGeom } from '@jianjingoffice/pptx-engine'
+import type { ShapeRenderNode } from '@jianjingoffice/pptx-render'
 import {
   canEditPoints,
   deleteVertex,

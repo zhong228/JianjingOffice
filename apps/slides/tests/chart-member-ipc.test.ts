@@ -47,8 +47,8 @@ import {
   openPptx,
   savePptx,
   type GroupElement,
-} from '@jianjioffice/pptx-engine'
-import type { ChartRenderNode, GroupRenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import type { ChartRenderNode, GroupRenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 import { registerSlidesIpc } from '../src/main/slides-main'
 import { sessions, type Session } from '../src/main/session-state'
 import type { ActionCtx } from '../src/renderer/action-context'

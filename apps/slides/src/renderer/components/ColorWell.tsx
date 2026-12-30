@@ -1,4 +1,4 @@
-import type { ThemeColorPick } from '@jianjioffice/ui'
+import type { ThemeColorPick } from '@jianjingoffice/ui'
 import { armColorInput } from '../color-input'
 import { ColorDropdown } from './ColorDropdown'
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { transitionVariantsOf as engineVariantsOf } from '@jianjioffice/pptx-engine'
+import { transitionVariantsOf as engineVariantsOf } from '@jianjingoffice/pptx-engine'
 import { buildSteps, computeNodeStates } from '../src/renderer/animation-play'
 import { patchAnimTiming } from '../src/renderer/animation-actions'
 import {

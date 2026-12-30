@@ -75,7 +75,7 @@ function wereApart(
 /**
  * Word has no command to join tables: two tables are apart only while a
  * paragraph stands between them, and deleting it makes the lower table's rows
- * rows of the upper one (jianjioffice#3312). Only the user's own removal joins:
+ * rows of the upper one (jianjingoffice#3312). Only the user's own removal joins:
  * tables a document already holds side by side are left as they came. With
  * Track Changes on the tables stay apart, the removal being a pending one.
  */

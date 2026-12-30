@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { addElement, createBlankPptx, openPptx } from '@jianjioffice/pptx-engine'
-import { runTxn } from '@jianjioffice/pptx-ops'
+import { addElement, createBlankPptx, openPptx } from '@jianjingoffice/pptx-engine'
+import { runTxn } from '@jianjingoffice/pptx-ops'
 
 describe('setEffects op end-to-end probe', () => {
   it('applies an outer shadow through the op registry', async () => {

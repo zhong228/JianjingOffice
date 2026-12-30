@@ -105,7 +105,7 @@ async function launch(
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()
@@ -150,7 +150,7 @@ const objectAt = (page: Page, index: number) =>
 
 test('Tab walks the objects, Option+arrow turns one, Enter selects its text and F2 puts the caret after it', async () => {
   test.setTimeout(180_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-canvas-keys-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-canvas-keys-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const { app, page } = await launch(dir, pptx)
@@ -209,7 +209,7 @@ test('Tab walks the objects, Option+arrow turns one, Enter selects its text and 
 
 test('the show takes N, P, Delete, H, =, the pen chord and - as PowerPoint for Mac does', async () => {
   test.setTimeout(180_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-show-keys-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-show-keys-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const { app, page } = await launch(dir, pptx)

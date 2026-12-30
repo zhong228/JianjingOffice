@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { dialogTitle, Dropdown, fieldLabel, NumberSpin } from '@jianjioffice/ui'
+import { dialogTitle, Dropdown, fieldLabel, NumberSpin } from '@jianjingoffice/ui'
 
 import { DialogColorDropdown } from './DialogColorDropdown'
 import { draftFromSelection, formatCellsCommands, type FormatCellsDraft } from './format-cells'

@@ -8,19 +8,23 @@ import { CliError, EXIT } from '../result'
 export function launcherPath(): string | null {
   const packaged = packagedResourcesDir()
   if (packaged)
-    return join(packaged, 'cli', process.platform === 'win32' ? 'jianjioffice.cmd' : 'jianjioffice')
+    return join(
+      packaged,
+      'cli',
+      process.platform === 'win32' ? 'jianjingoffice.cmd' : 'jianjingoffice',
+    )
   const root = repoRoot()
-  return root ? join(root, 'packages', 'cli', 'bin', 'jianjioffice') : null
+  return root ? join(root, 'packages', 'cli', 'bin', 'jianjingoffice') : null
 }
 
 export const installCommand: CommandDef = {
   name: 'install-cli',
   summary:
-    'Put jianjioffice on the PATH (symlink into /usr/local/bin or ~/.local/bin, or the user PATH on Windows).',
+    'Put jianjingoffice on the PATH (symlink into /usr/local/bin or ~/.local/bin, or the user PATH on Windows).',
   usage: 'install-cli',
   async run() {
     const launcher = launcherPath()
-    if (!launcher) throw new CliError(EXIT.app, 'cannot locate the jianjioffice launcher')
+    if (!launcher) throw new CliError(EXIT.app, 'cannot locate the jianjingoffice launcher')
     const r = installCliLink({ launcher })
     const detail = {
       status: r.status,
@@ -30,8 +34,8 @@ export const installCommand: CommandDef = {
     }
     const onPath = (verb: string) =>
       r.pathHint
-        ? `jianjioffice is ${verb} linked at ${r.location}, but ${dirname(r.location ?? '')} is not on your PATH; add it with: ${r.pathHint}`
-        : `jianjioffice is ${verb} on the PATH (${r.location})`
+        ? `jianjingoffice is ${verb} linked at ${r.location}, but ${dirname(r.location ?? '')} is not on your PATH; add it with: ${r.pathHint}`
+        : `jianjingoffice is ${verb} on the PATH (${r.location})`
     switch (r.status) {
       case 'linked':
         return { summary: onPath('now'), detail }

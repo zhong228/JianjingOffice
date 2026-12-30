@@ -419,7 +419,7 @@ export const fetchTransport: JevTransport = async (url, body, key, signal, auth 
   }
   try {
     if (new URL(url).hostname.toLowerCase() === 'api.perplexity.ai') {
-      headers['X-Pplx-Integration'] = 'jianjioffice'
+      headers['X-Pplx-Integration'] = 'jianjingoffice'
     }
   } catch {
     // Ignore malformed URLs and let fetch report the error.

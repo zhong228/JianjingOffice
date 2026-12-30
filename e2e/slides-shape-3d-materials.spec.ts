@@ -130,7 +130,7 @@ const clickMenu = (app: ElectronApplication, top: string, label: string): Promis
 
 test('a clear 3-D shape shows what is behind it; a round bevel is lit smoothly', async () => {
   test.setTimeout(180_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-shape-3d-materials-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-shape-3d-materials-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -142,7 +142,7 @@ test('a clear 3-D shape shows what is behind it; a round bevel is lit smoothly',
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   try {

@@ -15,7 +15,7 @@ import {
 import {} from '@tiptap/pm/state'
 import type { EditorView } from '@tiptap/pm/view'
 import {} from '@tiptap/pm/tables'
-import { WORDART_PRESETS, wordArtStrokePx } from '@jianjioffice/ui'
+import { WORDART_PRESETS, wordArtStrokePx } from '@jianjingoffice/ui'
 import {
   autospaceMode,
   cssAutoLineMult,
@@ -99,7 +99,7 @@ import {
   type TextboxDisplay,
   type TextboxParaDisplay,
   type AutoSpace,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 
 /**
  * Custom schema mirroring the docx-engine Block model 1:1.

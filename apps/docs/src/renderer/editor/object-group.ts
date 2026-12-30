@@ -9,7 +9,7 @@ import {
   type GroupCorner,
   type TextboxDisplay,
   type UngroupedMember,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { setObjectDragFollower, setSharedDrawingDrag, type ObjectDragFollow } from './extensions'
 import {
   boundsOf,

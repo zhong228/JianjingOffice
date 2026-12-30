@@ -1,11 +1,11 @@
-import { FONT_CATALOG } from '@jianjioffice/electron-utils/font-catalog'
-import { isFamilyInstalled } from '@jianjioffice/font-metrics'
+import { FONT_CATALOG } from '@jianjingoffice/electron-utils/font-catalog'
+import { isFamilyInstalled } from '@jianjingoffice/font-metrics'
 import {
   JAPANESE_FAMILIES,
   KOREAN_FAMILIES,
   SIMPLIFIED_CJK_FAMILIES,
   TRADITIONAL_CJK_FAMILIES,
-} from '@jianjioffice/i18n'
+} from '@jianjingoffice/i18n'
 import {
   familySpellings,
   fontMenuGroups,
@@ -15,8 +15,8 @@ import {
   type FontChoice,
   type FontScript,
   type FontSettling,
-} from '@jianjioffice/pipelines/slides'
-import { BUILTIN_FONT_FAMILIES } from '@jianjioffice/ui/font-list'
+} from '@jianjingoffice/pipelines/slides'
+import { BUILTIN_FONT_FAMILIES } from '@jianjingoffice/ui/font-list'
 
 function scriptOf(family: string): FontScript {
   if (SIMPLIFIED_CJK_FAMILIES.includes(family)) return 'sc'
@@ -123,7 +123,7 @@ export function fontsDetail(swaps: readonly FontSwap[]): { fonts?: object } {
   return {
     fonts: {
       replaced: swaps,
-      note: 'these names are not families this machine has under that name: the deck is measured and built in `used`; name families from `jianjioffice capabilities` (detail.fonts)',
+      note: 'these names are not families this machine has under that name: the deck is measured and built in `used`; name families from `jianjingoffice capabilities` (detail.fonts)',
     },
   }
 }

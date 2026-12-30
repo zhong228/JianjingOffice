@@ -1,5 +1,5 @@
 import type { MenuItemConstructorOptions } from 'electron'
-import { isProgramFile } from '@jianjioffice/electron-utils/program-files'
+import { isProgramFile } from '@jianjingoffice/electron-utils/program-files'
 import type { TabSummary } from '../shared/tabs-api'
 
 export type TabMenuStringKey =

@@ -15,12 +15,12 @@ import { resolveDeclaredFace } from '../src/renderer/font-resolve'
 import { advanceEm, glyphBoundsEm, readWoff2 } from './helpers/woff2-metrics'
 
 const FONTS = join(__dirname, '../src/renderer/fonts')
-const cordia = readWoff2(join(FONTS, 'JianjiOfficeCordia-Regular.woff2'))
-const cordiaBold = readWoff2(join(FONTS, 'JianjiOfficeCordia-Bold.woff2'))
-const sarabun = readWoff2(join(FONTS, 'JianjiOfficeSarabun-Regular.woff2'))
-const sarabunBold = readWoff2(join(FONTS, 'JianjiOfficeSarabun-Bold.woff2'))
+const cordia = readWoff2(join(FONTS, 'JianjingOfficeCordia-Regular.woff2'))
+const cordiaBold = readWoff2(join(FONTS, 'JianjingOfficeCordia-Bold.woff2'))
+const sarabun = readWoff2(join(FONTS, 'JianjingOfficeSarabun-Regular.woff2'))
+const sarabunBold = readWoff2(join(FONTS, 'JianjingOfficeSarabun-Bold.woff2'))
 
-describe('JianjiOffice Cordia / Sarabun (Word Thai metrics)', () => {
+describe('JianjingOffice Cordia / Sarabun (Word Thai metrics)', () => {
   it('Thai letters and marks match Cordia New', () => {
     const expected: Record<number, number> = {
       0x0e01: 0.4, // ko kai
@@ -79,11 +79,11 @@ describe('JianjiOffice Cordia / Sarabun (Word Thai metrics)', () => {
 
   it('missing Thai families chain to the Cordia face, TH SarabunPSK to its own', () => {
     expect(cssFontFamily('TH SarabunIT\u0e59')).toMatch(
-      /^['"]TH SarabunIT\u0e59['"],'JianjiOffice Cordia'/,
+      /^['"]TH SarabunIT\u0e59['"],'JianjingOffice Cordia'/,
     )
-    expect(cssFontFamily('Angsana New')).toContain("'JianjiOffice Cordia'")
-    expect(cssFontFamily('TH SarabunPSK')).toContain("'JianjiOffice Sarabun'")
-    expect(cssFontFamily('Tahoma')).not.toContain('JianjiOffice Cordia')
+    expect(cssFontFamily('Angsana New')).toContain("'JianjingOffice Cordia'")
+    expect(cssFontFamily('TH SarabunPSK')).toContain("'JianjingOffice Sarabun'")
+    expect(cssFontFamily('Tahoma')).not.toContain('JianjingOffice Cordia')
   })
 
   it('line factors follow the Word faces (Cordia hhea 1.147, Sarabun 1.31; shipped faces real)', () => {

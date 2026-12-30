@@ -1,4 +1,4 @@
-import type { CellBounds } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
+import type { CellBounds } from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
 
 export interface FormulaCellLike {
   readonly f?: string | null | undefined | void
@@ -116,7 +116,7 @@ export interface FormulaResultEventLike {
 /// Engine result mutations are not user edits, but the cells they write can
 /// sit inside a chart series ref and must be dirtied for the live sync. Without
 /// this, editing a formula's precedent leaves the chart cache stale until the
-/// result cells are edited directly (zhong228/Jianjioffice#2647).
+/// result cells are edited directly (zhong228/JianjingOffice#2647).
 export function formulaResultSyncBounds(
   event: FormulaResultEventLike,
   isSetRangeValues: (id: string) => boolean,

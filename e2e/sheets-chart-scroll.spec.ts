@@ -9,7 +9,7 @@ import {
   createBufferEntrySource,
   planCellEditsToXlsx,
   type SheetVisualAddition,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 import { buildStructureFixture } from '../apps/sheets/tests/fixture-builder'
 import { closeAndSaveVideo, launchShell, waitForPageWithUrl } from './helpers'
 
@@ -60,7 +60,7 @@ test('wheel scrolling moves existing charts without remounting their SVG text', 
   await writeFile(file, await chartWorkbook())
   const launched = await launchShell({
     onboardingSeen: true,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
     openFile: file,
     videoDir: 'sheets-chart-scroll',
   })
@@ -80,7 +80,7 @@ test('wheel scrolling moves existing charts without remounting their SVG text', 
     const monitor = await page.evaluateHandle(() => {
       const api = (
         window as unknown as {
-          __jianjiofficeDebug: {
+          __jianjingofficeDebug: {
             univerAPI: {
               registerComponent(key: string, ...args: unknown[]): unknown
               getActiveWorkbook(): {
@@ -90,7 +90,7 @@ test('wheel scrolling moves existing charts without remounting their SVG text', 
             }
           }
         }
-      ).__jianjiofficeDebug.univerAPI
+      ).__jianjingofficeDebug.univerAPI
       const original = api.registerComponent.bind(api)
       const keys: string[] = []
       api.registerComponent = (key, ...args) => {
@@ -138,7 +138,7 @@ test('chart frames follow row and column changes without switching sheets', asyn
   await writeFile(file, await chartWorkbook(30, 1))
   const launched = await launchShell({
     onboardingSeen: true,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
     openFile: file,
     videoDir: 'sheets-chart-geometry',
   })
@@ -150,8 +150,8 @@ test('chart frames follow row and column changes without switching sheets', asyn
     await expect.poll(height).toBeGreaterThan(0)
     const sheet = await page.evaluateHandle(() => {
       type API = { getActiveWorkbook(): { getActiveSheet(): FWorksheet } }
-      const { univerAPI } = (window as unknown as { __jianjiofficeDebug: { univerAPI: API } })
-        .__jianjiofficeDebug
+      const { univerAPI } = (window as unknown as { __jianjingofficeDebug: { univerAPI: API } })
+        .__jianjingofficeDebug
       return univerAPI.getActiveWorkbook().getActiveSheet()
     })
 

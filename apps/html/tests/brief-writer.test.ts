@@ -4,7 +4,7 @@ import type {
   AgentStreamCallbacks,
   AgentStreamRequest,
   AgentTransport,
-} from '@jianjioffice/agent-core'
+} from '@jianjingoffice/agent-core'
 import {
   buildBriefWriterRequest,
   extractBriefJson,

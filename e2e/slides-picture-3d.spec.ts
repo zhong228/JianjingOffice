@@ -173,7 +173,7 @@ async function openPictureControl(page: Page, group: string, label: string): Pro
 
 test('a picture under a 3-D camera is drawn through it, selected by its flat frame, and takes a 3-D picture style', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-picture-3d-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-picture-3d-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -185,7 +185,7 @@ test('a picture under a 3-D camera is drawn through it, selected by its flat fra
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   try {

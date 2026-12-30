@@ -7,7 +7,7 @@
  * (cs/he/hi/ms/nl/th/tr/zh-TW, plus en, which boots directly) stay English.
  */
 import { LocaleService, LocaleType, mergeLocales, type ILocales } from '@univerjs/core'
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 
 import { translateFor } from './i18n/locale'
 import { parameterName } from './parameter-name'

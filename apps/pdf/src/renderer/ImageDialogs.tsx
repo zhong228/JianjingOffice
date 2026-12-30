@@ -17,7 +17,7 @@ import {
   fieldLabel,
   rangeAt,
   type CutoutGuard,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { removeBackground, sampleBackgroundColors, type PixelImage, type RGB } from './cutout'
 import { DEFAULT_CUTOUT_TOLERANCE, type CropFractions } from './image-bake'
 import type { StringKey, TFunc } from './i18n/locale'

@@ -5,7 +5,7 @@
 import React, { useEffect, useRef } from 'react'
 import { Stage, Layer, Rect } from 'react-konva'
 import type Konva from 'konva'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import { fillToKonva } from './konva-adapter'
 import { StaticNode } from './NodeBody'
 

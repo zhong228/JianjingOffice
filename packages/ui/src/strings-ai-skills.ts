@@ -1,4 +1,4 @@
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 
 /** Labels for the composer "+" menu (add file / skills) and the attached-skill chips. */
 export interface AiSkillsLabels {

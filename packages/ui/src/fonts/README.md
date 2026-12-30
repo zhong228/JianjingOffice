@@ -18,9 +18,9 @@ Reference the files through the package export, from CSS or from a main-process
 asset import:
 
 ```css
-src: url('@jianjioffice/ui/fonts/Carlito-Regular.ttf');
+src: url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf');
 ```
 
 ```ts
-import carlitoRegular from '@jianjioffice/ui/fonts/Carlito-Regular.ttf?asset'
+import carlitoRegular from '@jianjingoffice/ui/fonts/Carlito-Regular.ttf?asset'
 ```

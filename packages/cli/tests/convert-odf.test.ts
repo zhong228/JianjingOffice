@@ -30,7 +30,7 @@ async function entryText(path: string, entry: string): Promise<string> {
   return file ? file.async('string') : ''
 }
 
-describe('jianjioffice convert ODF import filters', () => {
+describe('jianjingoffice convert ODF import filters', () => {
   it('converts .odt to .docx headlessly', async () => {
     const dir = tempDir()
     const content =

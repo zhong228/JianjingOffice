@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, screenshotPath, waitForPageWithUrl } fr
 
 /**
  * Two tables one above the other become one table when the paragraph between
- * them is deleted, as in Word (jianjioffice#3312): the lower table's rows keep
+ * them is deleted, as in Word (jianjingoffice#3312): the lower table's rows keep
  * their own cell widths, one undo brings both tables back, and the file saves
  * as a single w:tbl.
  */
@@ -64,7 +64,7 @@ test.describe('docs join tables', () => {
   let docPath: string
 
   test.beforeEach(async () => {
-    dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-table-join-')))
+    dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-table-join-')))
     docPath = join(dir, 'two-tables.docx')
     writeFileSync(docPath, await twoTablesDocx())
   })

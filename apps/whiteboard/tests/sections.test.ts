@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
-import type { VsdxDrawShape } from '@jianjioffice/vsdx-reader'
+import type { VsdxDrawShape } from '@jianjingoffice/vsdx-reader'
 import { boardToVisio } from '../src/main/board-to-visio'
 import { sectionsOf } from '../src/renderer/shape-layout'
 import { editorBox, fitSections } from '../src/renderer/ShapeView'

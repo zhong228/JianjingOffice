@@ -25,7 +25,7 @@ import {
 import { addAiRanges, aiHighlightField, clearAiRanges } from './cm-highlight'
 import { cmFindTarget } from './find-target'
 import { useI18n } from '../i18n/locale'
-import type { FindTarget } from '@jianjioffice/ui'
+import type { FindTarget } from '@jianjingoffice/ui'
 import type { Patch } from '../document/patch'
 
 const setMirrored = StateEffect.define<boolean>()

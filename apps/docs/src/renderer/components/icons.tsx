@@ -1984,7 +1984,7 @@ export function IconGear(props: IconProps) {
 /** collapse the left-docked AI panel: sheets-parity glyph (16-canvas, 1.248 units =
  *  the 1.17px chrome line at 15px), self-contained so the shared Svg wrapper's pinned
  *  stroke doesn't alter its weight */
-export { IconSidebarCollapse } from '@jianjioffice/ui'
+export { IconSidebarCollapse } from '@jianjingoffice/ui'
 
 export function IconClock(props: IconProps) {
   return (
@@ -2006,7 +2006,7 @@ export function IconPaperclip(props: IconProps) {
   )
 }
 
-export { IconNewChat } from '@jianjioffice/ui'
+export { IconNewChat } from '@jianjingoffice/ui'
 
 /* ---------- titlebar quick access ---------- */
 
@@ -2249,9 +2249,9 @@ export function IconClose(props: IconProps) {
   )
 }
 
-/** JianjiOffice brand mark (rounded-square sparkle badge), inline so it renders
+/** JianjingOffice brand mark (rounded-square sparkle badge), inline so it renders
  * crisply at device resolution instead of going through <img> rasterization */
-export { JianjiOfficeMark } from '@jianjioffice/ui'
+export { JianjingOfficeMark } from '@jianjingoffice/ui'
 
 export function IconReplace(props: IconProps) {
   return (

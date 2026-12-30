@@ -1,9 +1,9 @@
 import type { Editor } from '@tiptap/core'
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 import { Extension } from '@tiptap/core'
 import { NodeSelection, Plugin, PluginKey } from '@tiptap/pm/state'
 import { Mapping } from '@tiptap/pm/transform'
-import type { ParaFormat, Run } from '@jianjioffice/docx-engine'
+import type { ParaFormat, Run } from '@jianjingoffice/docx-engine'
 import { selectedParagraphRanges } from './multi-select'
 
 /** paragraph-like blocks that carry the bidi attribute */

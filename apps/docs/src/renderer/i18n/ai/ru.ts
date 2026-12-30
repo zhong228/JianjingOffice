@@ -8,9 +8,9 @@ export const ru = {
   aiStarterPolishAll: 'Сделай тон профессиональнее',
   aiStarterContinue: 'Продолжи текст с конца',
   aiStarterFillTemplate: 'Заполни местозаполнители',
-  aiGskLoginBtn: 'Войти в JianjiOffice',
-  aiGskLoginOk: 'Выполнен вход в JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Войти в JianjingOffice',
+  aiGskLoginOk: 'Выполнен вход в JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'Открыть ИИ-помощника',
   aiSummarizeBtn: 'ИИ-резюме',
   aiSummarizePrompt: 'Кратко изложите основное содержание и ключевые моменты этого документа',
@@ -135,8 +135,7 @@ export const ru = {
   aiOverloadedError: 'Сервис ИИ сейчас перегружен — повторите попытку чуть позже',
   aiNetworkError:
     'Проблема с сетью: не удалось подключиться к сервису ИИ. Проверьте подключение и повторите попытку',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiSumReadAttachment: 'Чтение вложения',
   aiSumImageAttachment: 'Вложенное изображение {name}',
   aiSumRead: 'Чтение {name}',

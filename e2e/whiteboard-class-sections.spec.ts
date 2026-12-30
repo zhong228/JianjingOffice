@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 test('a class is parted into sections by lines of dashes typed in its text', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-sections-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-sections-'))
   const source = join(dir, 'classes.whiteboard')
   const shape = { type: 'rectangle', width: 220, height: 170, color: '#ffffff' }
   await writeFile(

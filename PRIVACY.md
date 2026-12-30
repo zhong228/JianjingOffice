@@ -1,9 +1,9 @@
-# JianjiOffice Privacy
+# JianjingOffice Privacy
 
 Last updated: December 21, 2026
 
-JianjiOffice opens, edits, and saves documents locally. Document editing does not
-upload files to JianjiOffice. AI features require a network connection and send
+JianjingOffice opens, edits, and saves documents locally. Document editing does not
+upload files to JianjingOffice. AI features require a network connection and send
 requests only when you use them.
 
 ## Search reranking (off by default)
@@ -31,13 +31,13 @@ reranking** off stops these requests entirely.
 ## Voice control (experimental, off by default)
 
 Voice control is off until you turn it on under **Settings → General**. While
-its window is listening, it sends data to the services it runs on: JianjiOffice
+its window is listening, it sends data to the services it runs on: JianjingOffice
 when you are signed in, or the speech and model endpoints you set under
 **Voice control models**.
 
 - **Microphone audio** goes to the speech recognition service while voice
   control is listening. Telling speech from other sound is done on this device,
-  and JianjiOffice keeps no recording.
+  and JianjingOffice keeps no recording.
 - **Each command** goes to the model as text, together with what the command
   needs to be carried out: the open document's content, any file or screenshot
   you put with the command, and, when the command involves another application
@@ -98,7 +98,7 @@ user's physical location.
 
 The Google Analytics 4 payload also uses a random install UUID as `client_id`.
 The country code is sent through GA4's country-only `user_location` field; the
-app does not send a city or region. Neither identifier is a JianjiOffice account or
+app does not send a city or region. Neither identifier is a JianjingOffice account or
 email address.
 
 ## Network information
@@ -106,17 +106,17 @@ email address.
 Events are sent to Google Analytics 4 using the Measurement Protocol over
 HTTPS. As the HTTPS recipient, Google necessarily sees the connection's public
 IP address and transport metadata, and may use them for coarse geolocation and
-security or spam-abuse processing. JianjiOffice does not add an IP address to the
+security or spam-abuse processing. JianjingOffice does not add an IP address to the
 event payload.
 
 ## Data not collected by analytics
 
-JianjiOffice analytics never sends:
+JianjingOffice analytics never sends:
 
 - document content
 - file names
 - file paths
-- JianjiOffice account identity
+- JianjingOffice account identity
 - email addresses
 
 The analytics metadata is injected only into packaged official builds and is

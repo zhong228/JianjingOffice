@@ -1,14 +1,14 @@
 export {
-  JianjiOfficePanel,
-  JianjiOfficeChat,
-  JianjiOfficeEmptyState,
-  JianjiOfficeComposer,
-  JianjiOfficeLoginButton,
-  JianjiOfficeRetryIcon,
-  JianjiOfficeMark,
+  JianjingOfficePanel,
+  JianjingOfficeChat,
+  JianjingOfficeEmptyState,
+  JianjingOfficeComposer,
+  JianjingOfficeLoginButton,
+  JianjingOfficeRetryIcon,
+  JianjingOfficeMark,
   IconSidebarCollapse,
   IconNewChat,
-} from './JianjiOfficePanel'
+} from './JianjingOfficePanel'
 export { shortFileError } from './file-error'
 export { AiComposer } from './AiComposer'
 export {

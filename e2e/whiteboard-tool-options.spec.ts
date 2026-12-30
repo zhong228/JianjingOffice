@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 test('the pen and the sticky note put down the look picked beside the rail, and the title row and status bar carry the board', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-tool-options-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-tool-options-'))
   const source = join(dir, 'plan.board')
   await writeFile(
     source,

@@ -26,7 +26,7 @@ import {
   type MouseEvent,
   type RefObject,
 } from 'react'
-import { JianjiOfficeMark } from './JianjiOfficePanel'
+import { JianjingOfficeMark } from './JianjingOfficePanel'
 import { playRibbonMotion, snapshotRibbon, type RibbonSnapshot } from './ribbon-collapse-motion'
 
 const IS_MAC = typeof navigator !== 'undefined' && navigator.platform.toLowerCase().includes('mac')
@@ -196,7 +196,7 @@ export function useRibbonCollapse(
   // two clicks already ran onTabPress, and must end up toggled relative to the
   // state before the first of them
   const pressHistory = useRef<RibbonDensity[]>([])
-  // Collapsing puts the JianjiOffice entry first on the tab row and expanding takes
+  // Collapsing puts the JianjingOffice entry first on the tab row and expanding takes
   // it away, so the tabs move under a resting pointer. The second click of a
   // double-click would land on another control: once a press has toggled the
   // band, the rest of that double-click is dropped.
@@ -364,7 +364,7 @@ export function RibbonExpandButton({ state, label }: { state: RibbonCollapse; la
 }
 
 /**
- * The JianjiOffice entry while the ribbon is collapsed: first on the tab row, above
+ * The JianjingOffice entry while the ribbon is collapsed: first on the tab row, above
  * where its card stands in the open ribbon. It comes and goes with the band, in
  * the same frame.
  */
@@ -394,7 +394,7 @@ export function RibbonAiButton({
       onMouseDown={(e) => e.preventDefault()}
       onClick={onToggle}
     >
-      <JianjiOfficeMark size={20} />
+      <JianjingOfficeMark size={20} />
     </button>
   )
 }

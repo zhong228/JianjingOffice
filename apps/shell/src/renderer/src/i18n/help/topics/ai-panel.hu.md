@@ -4,7 +4,6 @@ Minden szerkesztőben előhívható az AI-panel: jelölj ki valamit, adj egy uta
 
 ## Megnyitás és használat
 
-
 - Belépési pontok: az **AI gomb** az egyes szerkesztők menüszalagján, az **AI kérdezése** a helyi menükben, illetve az AI kérdezése a jelölősávon.
 - Írd le a feladatot köznyelven (írd át ezt / ez az oszlop legyen százalékos / alakítsd át az oldal elrendezését...), majd nyomd meg az Entert.
 - A válaszok **folyamatosan, szavanként** jelennek meg; ha az AI eszközöket használ (a dokumentum elolvasása, szerkesztése), végrehajtja őket, és addig folytatja, amíg el nem készül.
@@ -37,5 +36,5 @@ Minden szerkesztőben előhívható az AI-panel: jelölj ki valamit, adj egy uta
 
 ## Adatvédelem
 
-- Az utasítások és a vonatkozó dokumentumtartalom az **általad beállított modellszolgáltatóhoz** kerül (JianjiOffice által üzemeltetett vagy egyéni végpont, lásd a következő fejezetet); ha nincs beállítva, nem megy el semmi.
+- Az utasítások és a vonatkozó dokumentumtartalom az **általad beállított modellszolgáltatóhoz** kerül (JianjingOffice által üzemeltetett vagy egyéni végpont, lásd a következő fejezetet); ha nincs beállítva, nem megy el semmi.
 - A helyi fájlokat máshová nem tölti fel a program; a BYOK-kulcsok az alkalmazás beállítási fájljában tárolódnak ezen a gépen, és csak a kérések fejlécében kerülnek elküldésre.

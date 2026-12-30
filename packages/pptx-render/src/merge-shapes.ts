@@ -12,7 +12,7 @@ import type {
   PictureSrcRect,
   SlideElement,
   TextElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import { isConnectorPreset, isPillPreset, presetPath, presetPolygon } from './preset-geometry'
 import { ellipseRing, flattenSvgPath, roundRectRing } from './scene3d'
 

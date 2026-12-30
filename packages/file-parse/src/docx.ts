@@ -1,6 +1,6 @@
 import JSZip from 'jszip'
 import { XMLParser } from 'fast-xml-parser'
-import { assertZipInflatesWithinLimits, assertZipWithinLimits } from '@jianjioffice/docx-engine'
+import { assertZipInflatesWithinLimits, assertZipWithinLimits } from '@jianjingoffice/docx-engine'
 import { resolveTarget } from './opc'
 
 export interface DocxTextOptions {

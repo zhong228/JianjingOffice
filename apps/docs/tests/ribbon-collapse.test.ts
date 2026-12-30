@@ -8,7 +8,7 @@ import {
   readRibbonCollapsed,
   RibbonAiButton,
   useRibbonCollapse,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 
 const TABS = ['home', 'insert'] as const
 const LABELS = { collapse: 'Collapse', expand: 'Expand' }
@@ -27,7 +27,7 @@ function Ribbon() {
       createElement(RibbonAiButton, {
         state: collapse,
         open: false,
-        tip: 'JianjiOffice',
+        tip: 'JianjingOffice',
         onToggle: onToggleAi,
       }),
       ...TABS.map((name) =>
@@ -122,7 +122,7 @@ describe('ribbon collapse', () => {
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F1', ctrlKey: true }))
     })
 
-  it('collapsed, the JianjiOffice entry leads the tab row and leaves the ribbon collapsed', () => {
+  it('collapsed, the JianjingOffice entry leads the tab row and leaves the ribbon collapsed', () => {
     expect(ai()).toBeNull()
     toggleKey()
     expect(document.querySelector('.ribbon-tabs')!.firstElementChild).toBe(ai())

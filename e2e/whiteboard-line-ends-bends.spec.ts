@@ -17,7 +17,7 @@ const pick = async (pane: Locator, label: string, option: string) => {
 
 test('a line takes a mark at each end, and a straight line bends where it is pulled', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-line-ends-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-line-ends-'))
   const source = join(dir, 'ends.whiteboard')
   const box = (id: string, x: number, text: string) => ({
     id,

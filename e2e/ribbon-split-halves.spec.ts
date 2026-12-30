@@ -123,7 +123,7 @@ for (const { id, card, splits } of EDITORS) {
 
 for (const id of ['pdf', 'markdown'] as const) {
   test(`${id}: only the half under the pointer lights up`, async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-split-halves-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-split-halves-'))
     const openFile = join(dir, id === 'pdf' ? 'blank.pdf' : 'note.md')
     if (id === 'pdf') {
       const blank = await PDFDocument.create()

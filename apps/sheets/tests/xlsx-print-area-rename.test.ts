@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import {
   applyCellEditsToXlsx,
   assertOnlyTouchedEntriesChanged,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 import { buildSheetsFixture } from './fixture-builder'
 
 async function entryText(buffer: Buffer, path: string): Promise<string> {

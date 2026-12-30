@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach, beforeAll } from 'vitest'
 import { webSearch, imageSearch } from '../src/index'
 import { searchOptionsFromSettings, testSearchProvider } from '../src/search-tools'
-import { defaultAiSettings } from '@jianjioffice/ai-provider'
+import { defaultAiSettings } from '@jianjingoffice/ai-provider'
 
 // These cases only test the Serper/DuckDuckGo paths; a local gsk login would take priority, so disable it explicitly
 beforeAll(() => {
@@ -502,7 +502,7 @@ describe('webSearch (Keenable)', () => {
     expect(urls).toEqual(['https://api.keenable.ai/v1/search/public'])
     expect(init?.headers).toEqual({
       'Content-Type': 'application/json',
-      'X-Keenable-Title': 'JianjiOffice',
+      'X-Keenable-Title': 'JianjingOffice',
     })
     expect(JSON.parse(String(init?.body))).toEqual({ query: 'q', max_results: 5 })
     expect(r.method).toBe('keenable')
@@ -630,7 +630,7 @@ describe('search-tools', () => {
       firecrawlKey: 'fc-1',
       prefer: 'firecrawl',
     })
-    // no key → jianjioffice chain
+    // no key → jianjingoffice chain
     const empty = {
       ...base,
       search: {

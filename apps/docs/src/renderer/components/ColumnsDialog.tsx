@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import type { SectionSettings } from '@jianjioffice/docx-engine'
+import type { SectionSettings } from '@jianjingoffice/docx-engine'
 import type { SectionScope } from '../commands/menu-commands'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { ApplyToSelect, defaultScope } from './ApplyToSelect'
 import { PagePreview } from './DialogPreviews'
 import { LengthInput } from './LengthInput'
 import { useModalKeys } from './modal-keys'
-import { NumberSpin, SpinField } from '@jianjioffice/ui'
+import { NumberSpin, SpinField } from '@jianjingoffice/ui'
 
 export const MAX_COLUMNS = 12
 

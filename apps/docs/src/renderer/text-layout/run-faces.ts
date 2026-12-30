@@ -4,7 +4,7 @@
  * inherits from its paragraph style chain, and the CSS declarations a run's
  * declared slots turn into.
  */
-import type { StyleDisplay } from '@jianjioffice/docx-engine'
+import type { StyleDisplay } from '@jianjingoffice/docx-engine'
 import type { ListNumberingStorage } from '../editor/extensions'
 import { SYMBOL_LOCAL } from './face-chains'
 import {

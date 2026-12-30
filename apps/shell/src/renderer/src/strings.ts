@@ -181,9 +181,9 @@ export const strings = {
     // Account
     account: '账号',
     login: '登录',
-    loginJianjiOffice: '使用自带 API Key',
+    loginJianjingOffice: '使用自带 API Key',
     loggedIn: '已登录',
-    loggedInJianjiOffice: '本地模式',
+    loggedInJianjingOffice: '本地模式',
     waitingLogin: '等待浏览器登录…点击可重新拉起登录页',
     waitingShort: '等待登录…',
     loginTimeout: '登录超时,点击重试',
@@ -191,7 +191,7 @@ export const strings = {
     loginOpenManually: '浏览器没有打开?点此手动打开',
     loginOpenShort: '手动打开登录页',
     loginCopyUrl: '复制登录链接',
-    accountSignInLead: '简极Office默认本地运行，AI 功能使用你自己的 API Key，无需注册账号。',
+    accountSignInLead: '简境Office默认本地运行，AI 功能使用你自己的 API Key，无需注册账号。',
     accountWaitingLead: '正在等待浏览器登录…',
     loginReopenPage: '重新打开登录页',
     loginRetry: '重新登录',
@@ -235,7 +235,7 @@ export const strings = {
     docThemeFollowApp: '跟随应用主题',
     saveLocation: '默认保存位置',
     setRestoreSession: '启动时重新打开上次的文档',
-    setRestoreSessionDesc: '关闭简极Office时打开的文档会在下次启动时自动重新打开。',
+    setRestoreSessionDesc: '关闭简境Office时打开的文档会在下次启动时自动重新打开。',
     setExcludedFolders: '排除的文件夹',
     setExcludedFoldersDesc: '这些文件夹下的文件不会进入最近列表、搜索和会话恢复。',
     setExcludedFoldersAdd: '添加文件夹…',
@@ -279,8 +279,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       '打开 .doc、.odt、.hwp、.ods、.odp 等旧格式文件时，先说明哪些内容会转换过来。关闭后直接进入另存为。',
     setDefaultApp: '设为 Office 文档默认程序',
-    setDefaultAppDesc: '双击 .docx、.xlsx、.pptx 文件时用简极Office打开。',
-    setDefaultAppIs: '简极Office已是默认程序。',
+    setDefaultAppDesc: '双击 .docx、.xlsx、.pptx 文件时用简境Office打开。',
+    setDefaultAppIs: '简境Office已是默认程序。',
     setDefaultAppOther: '当前默认程序：{app}',
     setDefaultAppSet: '设为默认',
     setDefaultAppOpenSettings: '打开系统设置',
@@ -330,11 +330,11 @@ export const strings = {
     setGrpExperimental: '实验性功能',
     setVoiceControl: '语音控制',
     setVoiceControlDesc:
-      '说出或输入指令，简极Office就会编辑当前打开的文档，也可以替你打开、读取和操作其他应用。登录后，你的语音和指令会发送到简极Office进行识别和执行。开启后，标签栏会出现一个麦克风按钮。',
+      '说出或输入指令，简境Office就会编辑当前打开的文档，也可以替你打开、读取和操作其他应用。登录后，你的语音和指令会发送到简境Office进行识别和执行。开启后，标签栏会出现一个麦克风按钮。',
     setSecAbout: '关于',
     setSecIntegrations: '集成',
     setSecSkills: '技能',
-    intgHeroTitle: '在 AI 助手里使用简极Office',
+    intgHeroTitle: '在 AI 助手里使用简境Office',
     intgHeroDesc:
       '接好后，Claude Code、Codex、Cursor、Claude Desktop 等助手就能替你创建、转换、读取和编辑 Word、Excel、PowerPoint、PDF 和 Markdown 文件。全部在本机完成，不会上传任何内容。',
     intgHeroStep1: '选接法：助手能运行终端命令就用 CLI，不能就用 MCP',
@@ -342,21 +342,21 @@ export const strings = {
     intgHeroStep3: '新开一个对话，直接提需求',
     intgStep1Title: '把 skill 安装到你的助手',
     intgStep1Desc: '这里只列出本机检测到的助手。装到你实际在用的那一个即可，不必全装。',
-    intgStep1Update: '简极Office升级带来新版 skill 时，对应助手旁会出现「更新」按钮。',
+    intgStep1Update: '简境Office升级带来新版 skill 时，对应助手旁会出现「更新」按钮。',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'skill 未安装',
     intgSharedReaders: '{list} 共用的 skills 目录',
     intgStateInstalled: '已安装 skill {v} · 下次对话即可使用',
     intgLegacyTitle: '旧版 skill 副本',
     intgLegacyDesc:
-      '简极Office以前会把副本写进每个工具自己的目录。现在还有 {n} 份留在那里:工具仍在读取它们,所以永远拿不到当前版本。',
+      '简境Office以前会把副本写进每个工具自己的目录。现在还有 {n} 份留在那里:工具仍在读取它们,所以永远拿不到当前版本。',
     intgLegacyClean: '删除旧副本',
     intgLegacyCleaned: '已删除 {n} 份旧副本,{k} 份被手动改过的保留未动。',
     intgLegacyFailed: '删除旧副本失败:{msg}',
     intgOtherToggle: '没有列出我的助手',
     intgOtherDesc: '以下三种方式任选一种即可。装的是同一份 skill，不需要重复操作。',
     intgOtherFolderTitle: '任何能读取 SKILL.md 目录的助手',
-    intgOtherFolderDesc: '选择它的 skills 目录，简极Office把文件写进去。',
+    intgOtherFolderDesc: '选择它的 skills 目录，简境Office把文件写进去。',
     intgOtherZipTitle: '把文件交给助手',
     intgOtherZipDesc: '把 skill 保存为 zip，然后让助手自己安装。',
     intgOtherNpxTitle: '用 skills 命令安装（需要 Node.js）',
@@ -366,20 +366,20 @@ export const strings = {
     intgStep2Desc: '在助手里新开一个对话，用平常说话的方式提需求，例如：',
     intgExample1: '把 ~/Downloads/report.md 转成 Word 文档',
     intgExample2: '做一份 6 页的幻灯片，介绍我们第三季度的业绩',
-    intgExample3: '把 budget.xlsx 转成 PDF，并在简极Office里打开',
-    intgStep2Note: '助手会自己调用简极Office（命令行或 MCP），你不需要输入任何命令。',
+    intgExample3: '把 budget.xlsx 转成 PDF，并在简境Office里打开',
+    intgStep2Note: '助手会自己调用简境Office（命令行或 MCP），你不需要输入任何命令。',
     intgCliPartTitle: 'CLI · 命令行 + skill',
     intgCliPartDesc:
-      '适合能运行终端命令的助手（Claude Code、Codex、Cursor 等）。安装 skill 后，助手会自己调用 jianjioffice 命令行创建、转换、读取和编辑文件，你不需要输入任何命令。',
+      '适合能运行终端命令的助手（Claude Code、Codex、Cursor 等）。安装 skill 后，助手会自己调用 jianjingoffice 命令行创建、转换、读取和编辑文件，你不需要输入任何命令。',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP 是 AI 助手调用外部工具的通用协议。助手不能运行命令（如 Claude Desktop），或你想让它直接操作简极Office窗口时用这条路。下面两种接法任选一种。',
+      'MCP 是 AI 助手调用外部工具的通用协议。助手不能运行命令（如 Claude Desktop），或你想让它直接操作简境Office窗口时用这条路。下面两种接法任选一种。',
     intgMcpStdioTitle: '由助手启动（推荐）',
     intgMcpStdioDesc:
-      '助手自己拉起 jianjioffice mcp，不需要在这里开任何开关，简极Office也不用开着。功能与 CLI 完全相同。',
+      '助手自己拉起 jianjingoffice mcp，不需要在这里开任何开关，简境Office也不用开着。功能与 CLI 完全相同。',
     intgMcpHttpTitle: '本地 HTTP 服务',
     intgMcpHttpDesc:
-      '在简极Office内运行，助手通过网址连接，可以看着它在 Word、PowerPoint 或 Excel 编辑器里逐步生成。需要简极Office保持打开。',
+      '在简境Office内运行，助手通过网址连接，可以看着它在 Word、PowerPoint 或 Excel 编辑器里逐步生成。需要简境Office保持打开。',
     intgMcpHttpAdvanced: '高级：其他地址与日志',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: '在终端运行一次：',
@@ -387,10 +387,10 @@ export const strings = {
     intgMcpOtherDesc:
       '把这段加进它的 MCP 服务器配置（一个 JSON 文件，或设置里的「添加 MCP 服务器」）：',
     intgMcpNote: 'skill 和 MCP 可以同时存在，助手会自己选用；两者做的事完全一样。',
-    intgCliTitle: '高级：命令行 jianjioffice',
-    intgCliReady: 'jianjioffice {v} · 已可在终端直接使用（{path}）',
+    intgCliTitle: '高级：命令行 jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · 已可在终端直接使用（{path}）',
     intgCliNotOnPath:
-      'jianjioffice {v} · 尚未加入终端 PATH。助手仍能通过 ~/.jianjioffice/launcher 找到它，skill 不受影响。若想自己在终端输入 jianjioffice，运行一次：',
+      'jianjingoffice {v} · 尚未加入终端 PATH。助手仍能通过 ~/.jianjingoffice/launcher 找到它，skill 不受影响。若想自己在终端输入 jianjingoffice，运行一次：',
     intgCliLauncher: '启动器目录',
     intgStateOutdated: '已安装 {v}，可更新到 {next}',
     intgStateModified: '已安装 {v}（已被修改）',
@@ -414,9 +414,9 @@ export const strings = {
     intgSaveZipTitle: '保存 skill',
     intgSavedTo: '已保存到 {path}',
     intgCopied: '已复制',
-    intgCliEphemeral: '请先把简极Office拖到「应用程序」，再使用命令行。',
+    intgCliEphemeral: '请先把简境Office拖到「应用程序」，再使用命令行。',
     intgCopyPath: '复制路径',
-    intgCliNeedsUpdate: '此 skill 需要命令行 {v} 或更新版本，请更新简极Office。',
+    intgCliNeedsUpdate: '此 skill 需要命令行 {v} 或更新版本，请更新简境Office。',
     intgLoading: '正在检测…',
     intgUpdateDue: 'skill 有新版本可更新',
     setSecCloudSync: '云同步',
@@ -437,7 +437,7 @@ export const strings = {
     setAiEndpointAdd: '添加端点',
     setAiEndpointRemove: '删除',
     setAiEndpointName: '名称',
-    setAiJianjiOfficeHint: '使用你自己的 API Key，支持主流模型服务商与本地端点。',
+    setAiJianjingOfficeHint: '使用你自己的 API Key，支持主流模型服务商与本地端点。',
     setAiCodexPath: 'Codex 可执行文件',
     setAiCodexPathHint: '仅自定义安装时填写；留空会自动检测。',
     setAiCodexAutoPlaceholder: '留空自动检测（推荐）',
@@ -458,8 +458,8 @@ export const strings = {
     setAiMaxTokensDesc:
       '一次回合的输出预算。推理模型会先消耗预算用于思考，预算用完时回复可能变成空白，遇到这种情况请调大此项。',
     setSecAiMedia: '生图、媒体与搜索',
-    setAiMediaJianjiOfficeHint: '生图与媒体解析请在设置中配置对应的服务商与 API Key。',
-    setAiSearchJianjiOfficeHint: '网页与图片搜索请在设置中配置搜索服务商与 API Key。',
+    setAiMediaJianjingOfficeHint: '生图与媒体解析请在设置中配置对应的服务商与 API Key。',
+    setAiSearchJianjingOfficeHint: '网页与图片搜索请在设置中配置搜索服务商与 API Key。',
     setAiSearchSerperHint: 'Serper 用你的 key 同时提供网页与图片搜索。',
     setAiSearchSerplyHint: 'Serply 用你的 key 同时提供网页与图片搜索。',
     setAiSearchSearchApiHint: 'SearchApi 用你的 key 同时提供网页与图片搜索。',
@@ -478,13 +478,13 @@ export const strings = {
     setAiGskToolsDesc: '启用后，网页搜索、生图与媒体解析将使用你在设置中配置的第三方云服务与密钥。',
     setGithub: '开源项目',
     starOnGitHub: '去 GitHub 点 Star',
-    starPromptTitle: '喜欢简极Office吗？',
-    starPromptTitleN: '你已经用简极Office打开了 {n} 个文档',
-    starPromptBody: '简极Office是免费开源软件。到 GitHub 给我们一个 Star，是对团队最好的支持。',
+    starPromptTitle: '喜欢简境Office吗？',
+    starPromptTitleN: '你已经用简境Office打开了 {n} 个文档',
+    starPromptBody: '简境Office是免费开源软件。到 GitHub 给我们一个 Star，是对团队最好的支持。',
     starPromptGo: '去点 Star',
     starPromptDone: '已经点过了',
     starPromptLater: '以后再说',
-    onbStarHint: '如果你喜欢简极Office，欢迎到 GitHub 给我们一个 Star。',
+    onbStarHint: '如果你喜欢简境Office，欢迎到 GitHub 给我们一个 Star。',
     setEmail: '邮箱',
     setNotLoggedIn: '未登录',
     setViewUsage: '查看用量',
@@ -500,11 +500,11 @@ export const strings = {
     appMenu: '菜单',
     newTab: '新建标签页',
     // First-run onboarding
-    onbTitle1: '欢迎使用简极Office',
-    onbSubtitle1: '极简 · 高效 · 本地优先的开源 AI 办公套件',
+    onbTitle1: '欢迎使用简境Office',
+    onbSubtitle1: '简约 · 专注 · 本地优先的开源 AI 办公套件',
     onbBody1: '创建文档、制作表格、生成演示、审阅 PDF。AI 深度融入每个环节。',
     onbTitle2: '这只是一个开始',
-    onbBody2: '简极Office正在持续迭代。欢迎通过 GitHub Issues 提交反馈与建议。',
+    onbBody2: '简境Office正在持续迭代。欢迎通过 GitHub Issues 提交反馈与建议。',
     onbCredits: '完全开源 · 无需账号 · 自带 API Key',
     onbJoinGenTeam: '加入 GenTeam',
     onbSkip: '跳过',
@@ -513,10 +513,10 @@ export const strings = {
     onbStepAria: '第 {n} 页，共 {total} 页',
     onbTitle3: '人人免费',
     onbBody3: '无授权费用，无广告，无水印。',
-    onbNote3: 'AI 功能按你所选服务商的计费规则执行，与简极Office无关。',
+    onbNote3: 'AI 功能按你所选服务商的计费规则执行，与简境Office无关。',
     onbBack: '上一步',
     intgSkillsDesc:
-      '简极Office只使用自己技能文件夹里的技能。从文件夹或 zip 导入会把整个技能复制进来；导入不会自动运行任何东西。',
+      '简境Office只使用自己技能文件夹里的技能。从文件夹或 zip 导入会把整个技能复制进来；导入不会自动运行任何东西。',
     intgSkillsEmpty: '还没有安装技能。',
     intgSkillsImportFolder: '导入文件夹…',
     intgSkillsImportZip: '导入技能包（zip / .md）…',
@@ -525,7 +525,7 @@ export const strings = {
     intgSkillsImportDone: '已导入 {name}',
     intgSkillsImportFailed: '导入失败：{reason}',
     intgSkillsRemove: '移除',
-    intgSkillsRemoveConfirm: '移除技能「{name}」？其文件夹会从简极Office中删除。',
+    intgSkillsRemoveConfirm: '移除技能「{name}」？其文件夹会从简境Office中删除。',
     intgSkillsRemoved: '已移除 {name}',
     skillDetailClose: '关闭',
     skillDetailLoading: '正在加载说明…',
@@ -762,9 +762,9 @@ export const strings = {
     untitled: 'Untitled',
     account: 'Account',
     login: 'Sign in',
-    loginJianjiOffice: 'Bring your own API key',
+    loginJianjingOffice: 'Bring your own API key',
     loggedIn: 'Signed in',
-    loggedInJianjiOffice: 'Local / BYOK mode',
+    loggedInJianjingOffice: 'Local / BYOK mode',
     waitingLogin: 'Waiting for browser sign-in… Click to relaunch the sign-in page',
     loginTimeout: 'Sign-in timed out — click to retry',
     loginLaunchFailed: 'Could not start sign-in — click to retry',
@@ -794,10 +794,10 @@ export const strings = {
     setUpdateRestart: 'Restart & install',
     setAutoUpdateCheck: 'Check for updates automatically',
     setAutoUpdateCheckDesc:
-      'When off, JianjiOffice no longer checks for new versions at launch or in the background. You can still check from Help › Check for Updates.',
+      'When off, JianjingOffice no longer checks for new versions at launch or in the background. You can still check from Help › Check for Updates.',
     setSilentInstall: 'Install updates silently',
     setSilentInstallDesc:
-      'When on, a new version found by the background check is downloaded quietly and installed when you quit JianjiOffice; nothing interrupts you while you work. When off, an update prompt lets you decide when to update.',
+      'When on, a new version found by the background check is downloaded quietly and installed when you quit JianjingOffice; nothing interrupts you while you work. When off, an update prompt lets you decide when to update.',
     updateChannel: 'Update Channel',
     channelStable: 'Stable',
     channelBeta: 'Beta',
@@ -817,7 +817,7 @@ export const strings = {
     saveLocation: 'Save Location',
     setRestoreSession: 'Reopen documents from last time',
     setRestoreSessionDesc:
-      'Documents open when JianjiOffice closes reopen automatically the next time it starts.',
+      'Documents open when JianjingOffice closes reopen automatically the next time it starts.',
     setExcludedFolders: 'Excluded folders',
     setExcludedFoldersDesc:
       'Files under these folders stay out of recents, search and session restore.',
@@ -864,8 +864,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Explain what carries over before opening .doc, .odt, .hwp, .ods or .odp files. When off, Save As opens right away.',
     setDefaultApp: 'Default app for Office documents',
-    setDefaultAppDesc: 'Open .docx, .xlsx and .pptx files in JianjiOffice when double-clicked.',
-    setDefaultAppIs: 'JianjiOffice is already the default.',
+    setDefaultAppDesc: 'Open .docx, .xlsx and .pptx files in JianjingOffice when double-clicked.',
+    setDefaultAppIs: 'JianjingOffice is already the default.',
     setDefaultAppOther: 'Current default: {app}',
     setDefaultAppSet: 'Make default',
     setDefaultAppOpenSettings: 'Open system settings',
@@ -917,11 +917,11 @@ export const strings = {
     setGrpExperimental: 'Experimental',
     setVoiceControl: 'Voice control',
     setVoiceControlDesc:
-      'Speak or type a command and JianjiOffice edits the open document, or opens, reads and operates other applications for you. When you are signed in, your speech and the command go to JianjiOffice to be recognized and carried out. Turning this on adds a microphone button to the tab bar.',
+      'Speak or type a command and JianjingOffice edits the open document, or opens, reads and operates other applications for you. When you are signed in, your speech and the command go to JianjingOffice to be recognized and carried out. Turning this on adds a microphone button to the tab bar.',
     setSecAbout: 'About',
     setSecIntegrations: 'Integrations',
     setSecSkills: 'Skills',
-    intgHeroTitle: 'Use JianjiOffice from your AI assistant',
+    intgHeroTitle: 'Use JianjingOffice from your AI assistant',
     intgHeroDesc:
       'Once connected, Claude Code, Codex, Cursor, Claude Desktop and similar assistants can create, convert, read and edit Word, Excel, PowerPoint, PDF and Markdown files for you. Everything runs on this computer; nothing is uploaded.',
     intgHeroStep1:
@@ -932,14 +932,14 @@ export const strings = {
     intgStep1Desc:
       'Only assistants found on this computer are listed. Install into the one you actually use; you do not need all of them.',
     intgStep1Update:
-      'When a JianjiOffice update ships a newer skill, an Update button appears next to that assistant.',
+      'When a JianjingOffice update ships a newer skill, an Update button appears next to that assistant.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'Skill not installed',
     intgSharedReaders: 'Shared skills folder read by {list}',
     intgStateInstalled: 'Skill {v} installed · ready in your next chat',
     intgLegacyTitle: 'Older skill copies',
     intgLegacyDesc:
-      'JianjiOffice used to write a copy into the folder of each tool. {n} of them are still there: the tool keeps reading them, so they never get the current skill.',
+      'JianjingOffice used to write a copy into the folder of each tool. {n} of them are still there: the tool keeps reading them, so they never get the current skill.',
     intgLegacyClean: 'Remove old copies',
     intgLegacyCleaned: 'Removed {n} old copies, {k} edited by hand left in place.',
     intgLegacyFailed: 'Could not remove the old copies: {msg}',
@@ -947,7 +947,7 @@ export const strings = {
     intgOtherDesc:
       'Pick any one of these three ways. They all install the same skill, so there is no need to do more than one.',
     intgOtherFolderTitle: 'Any assistant that reads SKILL.md folders',
-    intgOtherFolderDesc: 'Pick its skills folder and JianjiOffice writes the file there.',
+    intgOtherFolderDesc: 'Pick its skills folder and JianjingOffice writes the file there.',
     intgOtherZipTitle: 'Hand the file to the assistant',
     intgOtherZipDesc: 'Save the skill as a zip, then ask the assistant to install it.',
     intgOtherNpxTitle: 'With the skills command (needs Node.js)',
@@ -957,21 +957,21 @@ export const strings = {
     intgStep2Desc: 'Open a new chat in your assistant and ask in plain words, for example:',
     intgExample1: 'Turn ~/Downloads/report.md into a Word document',
     intgExample2: 'Make a 6-slide deck about our Q3 results',
-    intgExample3: 'Convert budget.xlsx to PDF and open it in JianjiOffice',
+    intgExample3: 'Convert budget.xlsx to PDF and open it in JianjingOffice',
     intgStep2Note:
-      'The assistant calls JianjiOffice itself, through the command line or MCP; you never have to type a command.',
+      'The assistant calls JianjingOffice itself, through the command line or MCP; you never have to type a command.',
     intgCliPartTitle: 'CLI · command line + skill',
     intgCliPartDesc:
-      'For assistants that can run terminal commands (Claude Code, Codex, Cursor and others). Once the skill is installed, the assistant calls the jianjioffice command line itself to create, convert, read and edit files; you never type a command.',
+      'For assistants that can run terminal commands (Claude Code, Codex, Cursor and others). Once the skill is installed, the assistant calls the jianjingoffice command line itself to create, convert, read and edit files; you never type a command.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP is the common protocol AI assistants use to call external tools. Use it when your assistant cannot run commands (Claude Desktop, for example) or when you want it to drive the JianjiOffice window directly. Pick either of the two ways below.',
+      'MCP is the common protocol AI assistants use to call external tools. Use it when your assistant cannot run commands (Claude Desktop, for example) or when you want it to drive the JianjingOffice window directly. Pick either of the two ways below.',
     intgMcpStdioTitle: 'Started by the assistant (recommended)',
     intgMcpStdioDesc:
-      'The assistant launches jianjioffice mcp itself: nothing to switch on here, and JianjiOffice does not need to be open. Same features as the CLI.',
+      'The assistant launches jianjingoffice mcp itself: nothing to switch on here, and JianjingOffice does not need to be open. Same features as the CLI.',
     intgMcpHttpTitle: 'Local HTTP server',
     intgMcpHttpDesc:
-      'Runs inside JianjiOffice; the assistant connects to a URL and you can watch it build the document step by step in the Word, PowerPoint or Excel editor. JianjiOffice must stay open.',
+      'Runs inside JianjingOffice; the assistant connects to a URL and you can watch it build the document step by step in the Word, PowerPoint or Excel editor. JianjingOffice must stay open.',
     intgMcpHttpAdvanced: 'Advanced: other endpoints and log',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Run this once in a terminal:',
@@ -980,10 +980,10 @@ export const strings = {
       'Add this to its MCP server settings (a JSON file, or "Add MCP server" in its settings):',
     intgMcpNote:
       'The skill and MCP can be set up side by side; the assistant picks one. They do exactly the same things.',
-    intgCliTitle: 'Advanced: jianjioffice command line',
-    intgCliReady: 'jianjioffice {v} · ready in your terminal ({path})',
+    intgCliTitle: 'Advanced: jianjingoffice command line',
+    intgCliReady: 'jianjingoffice {v} · ready in your terminal ({path})',
     intgCliNotOnPath:
-      "jianjioffice {v} · not on your terminal's PATH. Assistants still find it through ~/.jianjioffice/launcher, so the skill works. To type jianjioffice yourself, run this once:",
+      "jianjingoffice {v} · not on your terminal's PATH. Assistants still find it through ~/.jianjingoffice/launcher, so the skill works. To type jianjingoffice yourself, run this once:",
     intgCliLauncher: 'Launcher folder',
     intgStateOutdated: 'Installed {v}, update to {next} available',
     intgStateModified: 'Installed {v} (modified)',
@@ -1007,9 +1007,9 @@ export const strings = {
     intgSaveZipTitle: 'Save skill',
     intgSavedTo: 'Saved to {path}',
     intgCopied: 'Copied',
-    intgCliEphemeral: 'Drag JianjiOffice into Applications first, then use the command line.',
+    intgCliEphemeral: 'Drag JianjingOffice into Applications first, then use the command line.',
     intgCopyPath: 'Copy path',
-    intgCliNeedsUpdate: 'This skill needs command line {v} or newer; update JianjiOffice.',
+    intgCliNeedsUpdate: 'This skill needs command line {v} or newer; update JianjingOffice.',
     intgLoading: 'Checking…',
     intgUpdateDue: 'Skill update available',
     setSecCloudSync: 'Cloud Sync',
@@ -1030,7 +1030,8 @@ export const strings = {
     setAiEndpointAdd: 'Add endpoint',
     setAiEndpointRemove: 'Remove',
     setAiEndpointName: 'Name',
-    setAiJianjiOfficeHint: 'Bring your own API key; supports major providers and local endpoints.',
+    setAiJianjingOfficeHint:
+      'Bring your own API key; supports major providers and local endpoints.',
     setAiCodexPath: 'Codex executable',
     setAiCodexPathHint: 'Only set this for a custom install; leave blank to auto-detect.',
     setAiCodexAutoPlaceholder: 'Auto-detect (recommended)',
@@ -1051,10 +1052,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Output budget for one turn. Reasoning models spend part of it thinking, so an answer can come back empty once the budget runs out; raise this value if that happens.',
     setSecAiMedia: 'AI Media & Search',
-    setAiMediaJianjiOfficeHint:
+    setAiMediaJianjingOfficeHint:
       'Configure your image and media provider with an API key in Settings.',
-    setAiSearchJianjiOfficeHint:
-      'Web and image search use your JianjiOffice sign-in; signed out or with cloud tools off they fall back to free sources.',
+    setAiSearchJianjingOfficeHint:
+      'Web and image search use your JianjingOffice sign-in; signed out or with cloud tools off they fall back to free sources.',
     setAiSearchSerperHint: 'Serper serves both web and image search with your key.',
     setAiSearchSerplyHint: 'Serply serves both web and image search with your key.',
     setAiSearchSearchApiHint: 'SearchApi serves both web and image search with your key.',
@@ -1071,19 +1072,19 @@ export const strings = {
     setAiCapFileSearch: 'Local file search',
     setAiSharedKeyHint:
       "A vendor's key and base URL are shared across capabilities; enter them once.",
-    setAiGskTools: 'JianjiOffice cloud tools',
+    setAiGskTools: 'JianjingOffice cloud tools',
     setAiGskToolsDesc:
-      'Web search, image generation and media analysis run through JianjiOffice and use credits while their provider is set to JianjiOffice; when off, search uses free sources and the JianjiOffice image tools are unavailable.',
+      'Web search, image generation and media analysis run through JianjingOffice and use credits while their provider is set to JianjingOffice; when off, search uses free sources and the JianjingOffice image tools are unavailable.',
     setGithub: 'Open Source',
     starOnGitHub: 'Star on GitHub',
-    starPromptTitle: 'Enjoying JianjiOffice?',
-    starPromptTitleN: "You've opened {n} documents with JianjiOffice",
+    starPromptTitle: 'Enjoying JianjingOffice?',
+    starPromptTitleN: "You've opened {n} documents with JianjingOffice",
     starPromptBody:
-      'JianjiOffice is free and open source. A star on GitHub is the best way to support the team.',
+      'JianjingOffice is free and open source. A star on GitHub is the best way to support the team.',
     starPromptGo: 'Star on GitHub',
     starPromptDone: 'Already starred',
     starPromptLater: 'Maybe later',
-    onbStarHint: 'If you like JianjiOffice, give us a star on GitHub.',
+    onbStarHint: 'If you like JianjingOffice, give us a star on GitHub.',
     setEmail: 'Email',
     setNotLoggedIn: 'Not signed in',
     setViewUsage: 'View usage',
@@ -1097,12 +1098,12 @@ export const strings = {
     appMenu: 'Menu',
     newTab: 'New tab',
     // First-run onboarding
-    onbTitle1: 'Welcome to JianjiOffice',
+    onbTitle1: 'Welcome to JianjingOffice',
     onbSubtitle1: 'A simple, fast, local-first open-source AI office suite',
     onbBody1:
       'Create docs, build sheets, make slides, and review PDFs. AI is built into every step.',
     onbTitle2: 'This is just the beginning',
-    onbBody2: 'JianjiOffice is an early release. Your feedback helps shape what comes next.',
+    onbBody2: 'JianjingOffice is an early release. Your feedback helps shape what comes next.',
     onbCredits: 'Open source, local-first, and free to use',
     onbJoinGenTeam: 'Join GenTeam',
     onbSkip: 'Skip',
@@ -1114,7 +1115,7 @@ export const strings = {
     onbNote3: 'AI features use your own API keys.',
     onbBack: 'Back',
     intgSkillsDesc:
-      'JianjiOffice only uses skills in its own skills folder. Importing a folder or a zip copies the whole skill in; nothing runs on import.',
+      'JianjingOffice only uses skills in its own skills folder. Importing a folder or a zip copies the whole skill in; nothing runs on import.',
     intgSkillsEmpty: 'No skills installed yet.',
     intgSkillsImportFolder: 'Import folder…',
     intgSkillsImportZip: 'Import skill package (zip / .md)…',
@@ -1123,7 +1124,8 @@ export const strings = {
     intgSkillsImportDone: 'Imported {name}',
     intgSkillsImportFailed: 'Import failed: {reason}',
     intgSkillsRemove: 'Remove',
-    intgSkillsRemoveConfirm: 'Remove the skill "{name}"? Its folder is deleted from JianjiOffice.',
+    intgSkillsRemoveConfirm:
+      'Remove the skill "{name}"? Its folder is deleted from JianjingOffice.',
     intgSkillsRemoved: 'Removed {name}',
     skillDetailClose: 'Close',
     skillDetailLoading: 'Loading instructions…',
@@ -1218,7 +1220,7 @@ export const strings = {
     askSavedAs: 'Đã lưu: {name}',
     askSaveFailed: 'Không thể lưu: {error}',
     askEmptyCorpus: 'Cơ sở tri thức trống: hãy đánh dấu tệp trước rồi hỏi.',
-    askNeedsLogin: 'Đăng nhập JianjiOffice để dùng trò chuyện AI.',
+    askNeedsLogin: 'Đăng nhập JianjingOffice để dùng trò chuyện AI.',
     askPlaceholder: 'Hỏi về các tệp đã đánh dấu…',
     askMentionTitle: 'Tham chiếu tệp trong cơ sở tri thức',
     askMentionEmpty: 'Không có tệp nào khớp trong cơ sở tri thức',
@@ -1247,15 +1249,15 @@ export const strings = {
     askExportFailed: 'Không thể xuất: {error}',
     askExportNone: 'Chưa có cuộc trò chuyện nào để xuất',
     askUnknownError: 'Yêu cầu AI thất bại. Thử lại.',
-    navCloud: 'Dự án JianjiOffice',
+    navCloud: 'Dự án JianjingOffice',
     cloudSubtitle:
-      'Các dự án được tạo trên web với JianjiOffice AI. Tiếp tục chỉnh sửa trên trình duyệt của bạn — nhấp vào bất kỳ dự án nào để mở.',
+      'Các dự án được tạo trên web với JianjingOffice AI. Tiếp tục chỉnh sửa trên trình duyệt của bạn — nhấp vào bất kỳ dự án nào để mở.',
     cloudSearchPlaceholder: 'Tìm kiếm {n} dự án…',
     cloudNoResults: 'Không có dự án phù hợp.',
     cloudSortRecent: 'Gần đây',
     cloudSortOldest: 'Cũ nhất',
     cloudRefresh: 'Làm mới',
-    cloudLoginHint: 'Đăng nhập vào tài khoản JianjiOffice để xem các dự án bạn đã tạo trên web.',
+    cloudLoginHint: 'Đăng nhập vào tài khoản JianjingOffice để xem các dự án bạn đã tạo trên web.',
     cloudEmpty: 'Chưa có dự án web nào.',
     cloudError: 'Tải thất bại. Vui lòng thử lại sau.',
     cloudRetry: 'Thử lại',
@@ -1365,28 +1367,29 @@ export const strings = {
     untitled: 'Chưa có tiêu đề',
     account: 'Tài khoản',
     login: 'Đăng nhập',
-    loginJianjiOffice: 'Đăng nhập bằng JianjiOffice',
+    loginJianjingOffice: 'Đăng nhập bằng JianjingOffice',
     loggedIn: 'Đã đăng nhập',
-    loggedInJianjiOffice: 'Đã đăng nhập vào JianjiOffice',
+    loggedInJianjingOffice: 'Đã đăng nhập vào JianjingOffice',
     waitingLogin: 'Đang đợi đăng nhập trên trình duyệt… Nhấp để mở lại trang đăng nhập',
     loginTimeout: 'Hết thời gian chờ đăng nhập — nhấp để thử lại',
     loginLaunchFailed: 'Không thể mở trang đăng nhập — nhấp để thử lại',
     loginOpenManually: 'Trình duyệt không mở? Nhấp để mở thủ công',
     loginOpenShort: 'Mở trang đăng nhập thủ công',
     loginCopyUrl: 'Sao chép liên kết đăng nhập',
-    accountSignInLead: 'Đăng nhập JianjiOffice để dùng tính năng AI và tín dụng',
+    accountSignInLead: 'Đăng nhập JianjingOffice để dùng tính năng AI và tín dụng',
     accountWaitingLead: 'Đang chờ đăng nhập trên trình duyệt…',
     loginReopenPage: 'Mở lại trang đăng nhập',
     loginRetry: 'Đăng nhập lại',
     loginCopied: 'Đã sao chép',
-    loginNetworkError: 'Không thể kết nối tới JianjiOffice — hãy kiểm tra cài đặt mạng hoặc proxy',
+    loginNetworkError:
+      'Không thể kết nối tới JianjingOffice — hãy kiểm tra cài đặt mạng hoặc proxy',
     loginExpired: 'Phiên đăng nhập đã hết hạn — nhấp để thử lại',
     loginFailed: 'Đăng nhập thất bại — nhấp để thử lại',
     waitingShort: 'Đang đợi…',
     loggingOut: 'Đang đăng xuất…',
-    confirmSignOutTitle: 'Đăng xuất khỏi JianjiOffice?',
+    confirmSignOutTitle: 'Đăng xuất khỏi JianjingOffice?',
     confirmSignOutBody:
-      'Các tính năng AI dùng tài khoản JianjiOffice sẽ ngừng hoạt động cho đến khi bạn đăng nhập lại.',
+      'Các tính năng AI dùng tài khoản JianjingOffice sẽ ngừng hoạt động cho đến khi bạn đăng nhập lại.',
     logout: 'Đăng xuất',
     credits: 'Credits',
     creditsTip: 'Xem chi tiết mức sử dụng credit',
@@ -1398,10 +1401,10 @@ export const strings = {
     setUpdateRestart: 'Khởi động lại và cài đặt',
     setAutoUpdateCheck: 'Tự động kiểm tra cập nhật',
     setAutoUpdateCheckDesc:
-      'Khi tắt, JianjiOffice không còn kiểm tra phiên bản mới khi khởi động hoặc chạy nền. Bạn vẫn có thể kiểm tra trong Trợ giúp › Kiểm tra bản cập nhật.',
+      'Khi tắt, JianjingOffice không còn kiểm tra phiên bản mới khi khởi động hoặc chạy nền. Bạn vẫn có thể kiểm tra trong Trợ giúp › Kiểm tra bản cập nhật.',
     setSilentInstall: 'Cài đặt cập nhật âm thầm',
     setSilentInstallDesc:
-      'Khi bật, phiên bản mới được phát hiện ở chế độ nền sẽ tự tải âm thầm và cài khi bạn thoát JianjiOffice; không làm gián đoạn khi bạn đang làm việc. Khi tắt, một lời nhắc cập nhật sẽ hiện để bạn tự quyết định.',
+      'Khi bật, phiên bản mới được phát hiện ở chế độ nền sẽ tự tải âm thầm và cài khi bạn thoát JianjingOffice; không làm gián đoạn khi bạn đang làm việc. Khi tắt, một lời nhắc cập nhật sẽ hiện để bạn tự quyết định.',
     updateChannel: 'Kênh cập nhật',
     channelStable: 'Ổn định',
     channelBeta: 'Beta',
@@ -1421,7 +1424,7 @@ export const strings = {
     saveLocation: 'Vị trí lưu',
     setRestoreSession: 'Mở lại tài liệu của lần trước',
     setRestoreSessionDesc:
-      'Các tài liệu đang mở khi đóng JianjiOffice sẽ tự động mở lại vào lần khởi động tiếp theo.',
+      'Các tài liệu đang mở khi đóng JianjingOffice sẽ tự động mở lại vào lần khởi động tiếp theo.',
     setExcludedFolders: 'Thư mục loại trừ',
     setExcludedFoldersDesc:
       'Tệp trong các thư mục này không vào danh sách gần đây, tìm kiếm và khôi phục phiên.',
@@ -1468,8 +1471,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Giải thích nội dung được giữ lại trước khi mở tệp .doc, .odt, .hwp, .ods hoặc .odp. Khi tắt, hộp thoại Lưu dưới dạng mở ngay.',
     setDefaultApp: 'Ứng dụng mặc định cho tài liệu Office',
-    setDefaultAppDesc: 'Mở các tệp .docx, .xlsx và .pptx bằng JianjiOffice khi bấm đúp.',
-    setDefaultAppIs: 'JianjiOffice đã là ứng dụng mặc định.',
+    setDefaultAppDesc: 'Mở các tệp .docx, .xlsx và .pptx bằng JianjingOffice khi bấm đúp.',
+    setDefaultAppIs: 'JianjingOffice đã là ứng dụng mặc định.',
     setDefaultAppOther: 'Mặc định hiện tại: {app}',
     setDefaultAppSet: 'Đặt làm mặc định',
     setDefaultAppOpenSettings: 'Mở cài đặt hệ thống',
@@ -1521,11 +1524,11 @@ export const strings = {
     setGrpExperimental: 'Thử nghiệm',
     setVoiceControl: 'Điều khiển bằng giọng nói',
     setVoiceControlDesc:
-      'Nói hoặc nhập một lệnh và JianjiOffice sẽ chỉnh sửa tài liệu đang mở, hoặc mở, đọc và thao tác các ứng dụng khác thay bạn. Khi bạn đã đăng nhập, giọng nói và lệnh của bạn được gửi đến JianjiOffice để nhận dạng và thực hiện. Khi bật, một nút micrô sẽ xuất hiện trên thanh thẻ.',
+      'Nói hoặc nhập một lệnh và JianjingOffice sẽ chỉnh sửa tài liệu đang mở, hoặc mở, đọc và thao tác các ứng dụng khác thay bạn. Khi bạn đã đăng nhập, giọng nói và lệnh của bạn được gửi đến JianjingOffice để nhận dạng và thực hiện. Khi bật, một nút micrô sẽ xuất hiện trên thanh thẻ.',
     setSecAbout: 'Giới thiệu',
     setSecIntegrations: 'Tích hợp',
     setSecSkills: 'Kỹ năng',
-    intgHeroTitle: 'Sử dụng JianjiOffice từ trợ lý AI của bạn',
+    intgHeroTitle: 'Sử dụng JianjingOffice từ trợ lý AI của bạn',
     intgHeroDesc:
       'Sau khi kết nối, Claude Code, Codex, Cursor, Claude Desktop và các trợ lý tương tự có thể tạo, chuyển đổi, đọc và chỉnh sửa các tệp Word, Excel, PowerPoint, PDF và Markdown cho bạn. Mọi thứ đều chạy trên máy tính này; không có gì được tải lên.',
     intgHeroStep1:
@@ -1536,14 +1539,14 @@ export const strings = {
     intgStep1Desc:
       'Chỉ các trợ lý được tìm thấy trên máy tính này mới được liệt kê. Hãy cài đặt vào trợ lý bạn thực sự sử dụng; bạn không cần phải cài đặt tất cả.',
     intgStep1Update:
-      'Khi bản cập nhật JianjiOffice cung cấp kỹ năng mới hơn, nút Cập nhật sẽ xuất hiện bên cạnh trợ lý đó.',
+      'Khi bản cập nhật JianjingOffice cung cấp kỹ năng mới hơn, nút Cập nhật sẽ xuất hiện bên cạnh trợ lý đó.',
     intgSkillVersion: 'kỹ năng {v}',
     intgStateMissing: 'Chưa cài đặt kỹ năng',
     intgSharedReaders: 'Thư mục kỹ năng dùng chung mà {list} đọc',
     intgStateInstalled: 'Đã cài đặt kỹ năng {v} · sẵn sàng cho cuộc trò chuyện tiếp theo của bạn',
     intgLegacyTitle: 'Bản sao skill cũ',
     intgLegacyDesc:
-      'Trước đây JianjiOffice ghi một bản sao vào thư mục riêng của từng công cụ. Còn {n} bản vẫn nằm đó: công cụ vẫn đọc chúng, nên chúng không bao giờ có bản skill hiện hành.',
+      'Trước đây JianjingOffice ghi một bản sao vào thư mục riêng của từng công cụ. Còn {n} bản vẫn nằm đó: công cụ vẫn đọc chúng, nên chúng không bao giờ có bản skill hiện hành.',
     intgLegacyClean: 'Xóa bản sao cũ',
     intgLegacyCleaned: 'Đã xóa {n} bản sao cũ, giữ lại {k} bản đã sửa tay.',
     intgLegacyFailed: 'Không xóa được bản sao cũ: {msg}',
@@ -1551,7 +1554,7 @@ export const strings = {
     intgOtherDesc:
       'Chọn bất kỳ cách nào trong ba cách này. Tất cả đều cài đặt cùng một kỹ năng, vì vậy không cần làm nhiều hơn một cách.',
     intgOtherFolderTitle: 'Bất kỳ trợ lý nào đọc thư mục SKILL.md',
-    intgOtherFolderDesc: 'Chọn thư mục kỹ năng của trợ lý và JianjiOffice sẽ ghi tệp vào đó.',
+    intgOtherFolderDesc: 'Chọn thư mục kỹ năng của trợ lý và JianjingOffice sẽ ghi tệp vào đó.',
     intgOtherZipTitle: 'Giao tệp cho trợ lý',
     intgOtherZipDesc: 'Lưu kỹ năng dưới dạng zip, sau đó yêu cầu trợ lý cài đặt.',
     intgOtherNpxTitle: 'Bằng lệnh skills (yêu cầu Node.js)',
@@ -1562,21 +1565,21 @@ export const strings = {
       'Mở một cuộc trò chuyện mới trong trợ lý của bạn và hỏi bằng ngôn ngữ tự nhiên, ví dụ:',
     intgExample1: 'Chuyển đổi ~/Downloads/report.md thành tài liệu Word',
     intgExample2: 'Tạo bài thuyết trình 6 trang trình bày về kết quả quý 3 của chúng tôi',
-    intgExample3: 'Chuyển đổi budget.xlsx sang PDF và mở trong JianjiOffice',
+    intgExample3: 'Chuyển đổi budget.xlsx sang PDF và mở trong JianjingOffice',
     intgStep2Note:
-      'Trợ lý tự gọi JianjiOffice qua dòng lệnh hoặc MCP; bạn không bao giờ phải nhập lệnh.',
+      'Trợ lý tự gọi JianjingOffice qua dòng lệnh hoặc MCP; bạn không bao giờ phải nhập lệnh.',
     intgCliPartTitle: 'CLI · dòng lệnh + kỹ năng',
     intgCliPartDesc:
-      'Dành cho các trợ lý có thể chạy lệnh terminal (Claude Code, Codex, Cursor và các trợ lý khác). Khi kỹ năng đã được cài đặt, trợ lý sẽ tự gọi dòng lệnh jianjioffice để tạo, chuyển đổi, đọc và chỉnh sửa tệp; bạn không cần nhập lệnh.',
+      'Dành cho các trợ lý có thể chạy lệnh terminal (Claude Code, Codex, Cursor và các trợ lý khác). Khi kỹ năng đã được cài đặt, trợ lý sẽ tự gọi dòng lệnh jianjingoffice để tạo, chuyển đổi, đọc và chỉnh sửa tệp; bạn không cần nhập lệnh.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP là giao thức tiêu chuẩn mà các trợ lý AI dùng để gọi công cụ bên ngoài. Sử dụng khi trợ lý của bạn không thể chạy lệnh (ví dụ Claude Desktop) hoặc khi bạn muốn trợ lý điều khiển trực tiếp cửa sổ JianjiOffice. Chọn một trong hai cách bên dưới.',
+      'MCP là giao thức tiêu chuẩn mà các trợ lý AI dùng để gọi công cụ bên ngoài. Sử dụng khi trợ lý của bạn không thể chạy lệnh (ví dụ Claude Desktop) hoặc khi bạn muốn trợ lý điều khiển trực tiếp cửa sổ JianjingOffice. Chọn một trong hai cách bên dưới.',
     intgMcpStdioTitle: 'Được khởi động bởi trợ lý (khuyến nghị)',
     intgMcpStdioDesc:
-      'Trợ lý sẽ tự khởi chạy jianjioffice mcp: không cần bật gì ở đây và JianjiOffice không cần phải mở. Có đầy đủ tính năng tương tự CLI.',
+      'Trợ lý sẽ tự khởi chạy jianjingoffice mcp: không cần bật gì ở đây và JianjingOffice không cần phải mở. Có đầy đủ tính năng tương tự CLI.',
     intgMcpHttpTitle: 'Máy chủ HTTP cục bộ',
     intgMcpHttpDesc:
-      'Chạy bên trong JianjiOffice; trợ lý kết nối với một URL và bạn có thể theo dõi nó tạo tài liệu từng bước trong trình chỉnh sửa Word, PowerPoint hoặc Excel. JianjiOffice phải luôn mở.',
+      'Chạy bên trong JianjingOffice; trợ lý kết nối với một URL và bạn có thể theo dõi nó tạo tài liệu từng bước trong trình chỉnh sửa Word, PowerPoint hoặc Excel. JianjingOffice phải luôn mở.',
     intgMcpHttpAdvanced: 'Nâng cao: các điểm cuối khác và nhật ký',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Chạy lệnh này một lần trong terminal:',
@@ -1585,10 +1588,10 @@ export const strings = {
       'Thêm nội dung này vào cài đặt máy chủ MCP của trợ lý (tệp JSON hoặc "Add MCP server" trong phần cài đặt):',
     intgMcpNote:
       'Kỹ năng và MCP có thể được thiết lập song song; trợ lý sẽ chọn một trong hai. Chúng thực hiện chức năng hoàn toàn giống nhau.',
-    intgCliTitle: 'Nâng cao: dòng lệnh jianjioffice',
-    intgCliReady: 'jianjioffice {v} · đã sẵn sàng trong terminal của bạn ({path})',
+    intgCliTitle: 'Nâng cao: dòng lệnh jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · đã sẵn sàng trong terminal của bạn ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · không có trong PATH của terminal. Trợ lý vẫn tìm thấy qua ~/.jianjioffice/launcher, vì vậy kỹ năng vẫn hoạt động. Để tự chạy lệnh jianjioffice, hãy thực hiện lệnh này một lần:',
+      'jianjingoffice {v} · không có trong PATH của terminal. Trợ lý vẫn tìm thấy qua ~/.jianjingoffice/launcher, vì vậy kỹ năng vẫn hoạt động. Để tự chạy lệnh jianjingoffice, hãy thực hiện lệnh này một lần:',
     intgCliLauncher: 'Thư mục trình khởi chạy',
     intgStateOutdated: 'Đã cài đặt {v}, có bản cập nhật lên {next}',
     intgStateModified: 'Đã cài đặt {v} (đã sửa đổi)',
@@ -1613,10 +1616,10 @@ export const strings = {
     intgSavedTo: 'Đã lưu vào {path}',
     intgCopied: 'Đã sao chép',
     intgCliEphemeral:
-      'Trước tiên hãy kéo JianjiOffice vào Applications, sau đó mới sử dụng dòng lệnh.',
+      'Trước tiên hãy kéo JianjingOffice vào Applications, sau đó mới sử dụng dòng lệnh.',
     intgCopyPath: 'Sao chép đường dẫn',
     intgCliNeedsUpdate:
-      'Kỹ năng này yêu cầu dòng lệnh {v} hoặc mới hơn; vui lòng cập nhật JianjiOffice.',
+      'Kỹ năng này yêu cầu dòng lệnh {v} hoặc mới hơn; vui lòng cập nhật JianjingOffice.',
     intgLoading: 'Đang kiểm tra…',
     intgUpdateDue: 'Có bản cập nhật kỹ năng',
     setSecCloudSync: 'Đồng bộ đám mây',
@@ -1637,14 +1640,15 @@ export const strings = {
     setAiEndpointAdd: 'Thêm điểm cuối',
     setAiEndpointRemove: 'Xóa',
     setAiEndpointName: 'Tên',
-    setAiJianjiOfficeHint: 'Sử dụng thông tin đăng nhập JianjiOffice của bạn; không cần khóa API.',
+    setAiJianjingOfficeHint:
+      'Sử dụng thông tin đăng nhập JianjingOffice của bạn; không cần khóa API.',
     setAiCodexPath: 'Tệp thực thi Codex',
     setAiCodexPathHint: 'Chỉ đặt mục này nếu cài đặt tùy chỉnh; để trống để tự động phát hiện.',
     setAiCodexAutoPlaceholder: 'Tự động phát hiện (khuyến nghị)',
     setAiCodexHint:
       'Tự động tìm CLI Codex đã đăng nhập hiện tại sau các bản cập nhật; đường dẫn tùy chỉnh là không bắt buộc. Không cần khóa API.',
     setAiByokNote:
-      'Các cuộc trò chuyện sử dụng khóa của riêng bạn. Việc tạo hình ảnh và phân tích phương tiện tuân theo phần Phương tiện AI; tìm kiếm web vẫn sử dụng đăng nhập JianjiOffice hoặc các nguồn miễn phí.',
+      'Các cuộc trò chuyện sử dụng khóa của riêng bạn. Việc tạo hình ảnh và phân tích phương tiện tuân theo phần Phương tiện AI; tìm kiếm web vẫn sử dụng đăng nhập JianjingOffice hoặc các nguồn miễn phí.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -1658,10 +1662,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Ngân sách đầu ra cho một lượt trao đổi. Các mô hình suy luận dành một phần trong đó để suy nghĩ, do đó câu trả lời có thể trống nếu hết ngân sách; hãy tăng giá trị này nếu gặp tình trạng trên.',
     setSecAiMedia: 'Phương tiện AI & Tìm kiếm',
-    setAiMediaJianjiOfficeHint:
-      'Tạo hình ảnh và phân tích hình ảnh/video sử dụng thông tin đăng nhập JianjiOffice của bạn.',
-    setAiSearchJianjiOfficeHint:
-      'Tìm kiếm web và hình ảnh sử dụng thông tin đăng nhập JianjiOffice của bạn; khi đăng xuất hoặc tắt công cụ đám mây, hệ thống sẽ chuyển sang dùng các nguồn miễn phí.',
+    setAiMediaJianjingOfficeHint:
+      'Tạo hình ảnh và phân tích hình ảnh/video sử dụng thông tin đăng nhập JianjingOffice của bạn.',
+    setAiSearchJianjingOfficeHint:
+      'Tìm kiếm web và hình ảnh sử dụng thông tin đăng nhập JianjingOffice của bạn; khi đăng xuất hoặc tắt công cụ đám mây, hệ thống sẽ chuyển sang dùng các nguồn miễn phí.',
     setAiSearchSerperHint: 'Serper cung cấp cả tìm kiếm web và hình ảnh bằng khóa của bạn.',
     setAiSearchSerplyHint: 'Serply cung cấp cả tìm kiếm web và hình ảnh bằng key của bạn.',
     setAiSearchSearchApiHint: 'SearchApi cung cấp cả tìm kiếm web và hình ảnh bằng key của bạn.',
@@ -1678,19 +1682,19 @@ export const strings = {
     setAiCapFileSearch: 'Tìm kiếm tệp cục bộ',
     setAiSharedKeyHint:
       'Khóa và URL cơ sở của nhà cung cấp được dùng chung cho các chức năng; chỉ cần nhập một lần.',
-    setAiGskTools: 'Công cụ đám mây JianjiOffice',
+    setAiGskTools: 'Công cụ đám mây JianjingOffice',
     setAiGskToolsDesc:
-      'Tìm kiếm web, tạo hình ảnh và phân tích phương tiện được xử lý qua JianjiOffice và tiêu tốn credit khi nhà cung cấp được đặt là JianjiOffice; khi tắt, tìm kiếm sẽ dùng các nguồn miễn phí và công cụ hình ảnh JianjiOffice sẽ không khả dụng.',
+      'Tìm kiếm web, tạo hình ảnh và phân tích phương tiện được xử lý qua JianjingOffice và tiêu tốn credit khi nhà cung cấp được đặt là JianjingOffice; khi tắt, tìm kiếm sẽ dùng các nguồn miễn phí và công cụ hình ảnh JianjingOffice sẽ không khả dụng.',
     setGithub: 'Mã nguồn mở',
     starOnGitHub: 'Gắn sao trên GitHub',
-    starPromptTitle: 'Bạn thích JianjiOffice chứ?',
-    starPromptTitleN: 'Bạn đã mở {n} tài liệu với JianjiOffice',
+    starPromptTitle: 'Bạn thích JianjingOffice chứ?',
+    starPromptTitleN: 'Bạn đã mở {n} tài liệu với JianjingOffice',
     starPromptBody:
-      'JianjiOffice là phần mềm nguồn mở và miễn phí. Tặng một sao trên GitHub là cách tuyệt vời nhất để ủng hộ đội ngũ phát triển.',
+      'JianjingOffice là phần mềm nguồn mở và miễn phí. Tặng một sao trên GitHub là cách tuyệt vời nhất để ủng hộ đội ngũ phát triển.',
     starPromptGo: 'Gắn sao trên GitHub',
     starPromptDone: 'Đã gắn sao',
     starPromptLater: 'Để sau',
-    onbStarHint: 'Nếu bạn yêu thích JianjiOffice, hãy tặng chúng tôi một sao trên GitHub.',
+    onbStarHint: 'Nếu bạn yêu thích JianjingOffice, hãy tặng chúng tôi một sao trên GitHub.',
     setEmail: 'Email',
     setNotLoggedIn: 'Chưa đăng nhập',
     setViewUsage: 'Xem mức sử dụng',
@@ -1704,14 +1708,14 @@ export const strings = {
     appMenu: 'Menu',
     newTab: 'Tab mới',
     // First-run onboarding
-    onbTitle1: 'Chào mừng đến với JianjiOffice',
+    onbTitle1: 'Chào mừng đến với JianjingOffice',
     onbSubtitle1: 'Bộ ứng dụng văn phòng AI nguồn mở đầu tiên',
     onbBody1:
       'Tạo tài liệu, xây dựng bảng tính, tạo bản trình bày và xem lại PDF. AI được tích hợp trong từng bước.',
     onbTitle2: 'Đây mới chỉ là khởi đầu',
     onbBody2:
-      'JianjiOffice vẫn đang trong giai đoạn alpha. Hãy tham gia nhóm trò chuyện trên GenTeam để chia sẻ phản hồi và định hình những bước phát triển tiếp theo.',
-    onbCredits: 'Thành viên đóng góp tích cực nhận được **1.000+ credit JianjiOffice**',
+      'JianjingOffice vẫn đang trong giai đoạn alpha. Hãy tham gia nhóm trò chuyện trên GenTeam để chia sẻ phản hồi và định hình những bước phát triển tiếp theo.',
+    onbCredits: 'Thành viên đóng góp tích cực nhận được **1.000+ credit JianjingOffice**',
     onbJoinGenTeam: 'Tham gia GenTeam',
     onbSkip: 'Bỏ qua',
     onbNext: 'Tiếp theo',
@@ -1719,10 +1723,10 @@ export const strings = {
     onbStepAria: 'Trang {n} / {total}',
     onbTitle3: 'Miễn phí cho mọi người',
     onbBody3: 'Không phí bản quyền. Không quảng cáo. Không hình mờ.',
-    onbNote3: 'Các tính năng AI có thể tiêu tốn credit JianjiOffice.',
+    onbNote3: 'Các tính năng AI có thể tiêu tốn credit JianjingOffice.',
     onbBack: 'Quay lại',
     intgSkillsDesc:
-      'JianjiOffice chỉ dùng kỹ năng trong thư mục kỹ năng của chính nó. Nhập từ thư mục hoặc zip sẽ sao chép toàn bộ kỹ năng vào; không có gì chạy khi nhập.',
+      'JianjingOffice chỉ dùng kỹ năng trong thư mục kỹ năng của chính nó. Nhập từ thư mục hoặc zip sẽ sao chép toàn bộ kỹ năng vào; không có gì chạy khi nhập.',
     intgSkillsEmpty: 'Chưa cài kỹ năng nào.',
     intgSkillsImportFolder: 'Nhập thư mục…',
     intgSkillsImportZip: 'Nhập gói kỹ năng (zip / .md)…',
@@ -1731,7 +1735,7 @@ export const strings = {
     intgSkillsImportDone: 'Đã nhập {name}',
     intgSkillsImportFailed: 'Nhập thất bại: {reason}',
     intgSkillsRemove: 'Gỡ bỏ',
-    intgSkillsRemoveConfirm: 'Gỡ kỹ năng "{name}"? Thư mục của nó sẽ bị xóa khỏi JianjiOffice.',
+    intgSkillsRemoveConfirm: 'Gỡ kỹ năng "{name}"? Thư mục của nó sẽ bị xóa khỏi JianjingOffice.',
     intgSkillsRemoved: 'Đã gỡ {name}',
     skillDetailClose: 'Đóng',
     skillDetailLoading: 'Đang tải hướng dẫn…',
@@ -1827,7 +1831,7 @@ export const strings = {
     askSavedAs: 'Kaydedildi: {name}',
     askSaveFailed: 'Kaydedilemedi: {error}',
     askEmptyCorpus: 'Bilgi tabanı boş: önce bazı dosyaları yıldızlayın, sonra sorun.',
-    askNeedsLogin: 'AI sohbetini kullanmak için JianjiOffice’a giriş yapın.',
+    askNeedsLogin: 'AI sohbetini kullanmak için JianjingOffice’a giriş yapın.',
     askPlaceholder: 'Yıldızlı dosyalarınız hakkında sorun…',
     askMentionTitle: 'Bilgi tabanı dosyasına başvur',
     askMentionEmpty: 'Bilgi tabanında eşleşen dosya yok',
@@ -1856,16 +1860,16 @@ export const strings = {
     askExportFailed: 'Dışa aktarılamadı: {error}',
     askExportNone: 'Henüz dışa aktarılacak konuşma yok',
     askUnknownError: 'AI isteği başarısız oldu. Yeniden deneyin.',
-    navCloud: 'JianjiOffice Projeleri',
+    navCloud: 'JianjingOffice Projeleri',
     cloudSubtitle:
-      'JianjiOffice AI ile web’de oluşturulan projeler. Düzenleme tarayıcınızda devam eder — açmak için bir projeye tıklayın.',
+      'JianjingOffice AI ile web’de oluşturulan projeler. Düzenleme tarayıcınızda devam eder — açmak için bir projeye tıklayın.',
     cloudSearchPlaceholder: '{n} projede ara…',
     cloudNoResults: 'Eşleşen proje yok.',
     cloudSortRecent: 'En yeni',
     cloudSortOldest: 'En eski',
     cloudRefresh: 'Yenile',
     cloudLoginHint:
-      'Web’de oluşturduğunuz projeleri görmek için JianjiOffice hesabınıza giriş yapın.',
+      'Web’de oluşturduğunuz projeleri görmek için JianjingOffice hesabınıza giriş yapın.',
     cloudEmpty: 'Henüz web projesi yok.',
     cloudError: 'Yüklenemedi. Daha sonra yeniden deneyin.',
     cloudRetry: 'Yeniden dene',
@@ -1975,9 +1979,9 @@ export const strings = {
     untitled: 'Adsız',
     account: 'Hesap',
     login: 'Giriş yap',
-    loginJianjiOffice: 'JianjiOffice ile giriş yap',
+    loginJianjingOffice: 'JianjingOffice ile giriş yap',
     loggedIn: 'Giriş yapıldı',
-    loggedInJianjiOffice: 'JianjiOffice’a giriş yapıldı',
+    loggedInJianjingOffice: 'JianjingOffice’a giriş yapıldı',
     waitingLogin: 'Tarayıcıda giriş bekleniyor… Giriş sayfasını yeniden açmak için tıklayın',
     loginTimeout: 'Giriş zaman aşımına uğradı — yeniden denemek için tıklayın',
     loginLaunchFailed: 'Giriş başlatılamadı — yeniden denemek için tıklayın',
@@ -1985,19 +1989,19 @@ export const strings = {
     loginOpenShort: 'Giriş sayfasını elle aç',
     loginCopyUrl: 'Giriş bağlantısını kopyala',
     accountSignInLead:
-      'Yapay zekâ özelliklerini ve kredileri kullanmak için JianjiOffice’a giriş yapın',
+      'Yapay zekâ özelliklerini ve kredileri kullanmak için JianjingOffice’a giriş yapın',
     accountWaitingLead: 'Tarayıcıda giriş bekleniyor…',
     loginReopenPage: 'Giriş sayfasını yeniden aç',
     loginRetry: 'Yeniden giriş yap',
     loginCopied: 'Kopyalandı',
-    loginNetworkError: 'JianjiOffice’a ulaşılamıyor — ağ veya proxy ayarlarınızı kontrol edin',
+    loginNetworkError: 'JianjingOffice’a ulaşılamıyor — ağ veya proxy ayarlarınızı kontrol edin',
     loginExpired: 'Girişin süresi doldu — yeniden denemek için tıklayın',
     loginFailed: 'Giriş başarısız oldu — yeniden denemek için tıklayın',
     waitingShort: 'Bekleniyor…',
     loggingOut: 'Çıkış yapılıyor…',
-    confirmSignOutTitle: 'JianjiOffice oturumu kapatılsın mı?',
+    confirmSignOutTitle: 'JianjingOffice oturumu kapatılsın mı?',
     confirmSignOutBody:
-      'JianjiOffice hesabınızı kullanan yapay zekâ özellikleri, yeniden oturum açana kadar çalışmaz.',
+      'JianjingOffice hesabınızı kullanan yapay zekâ özellikleri, yeniden oturum açana kadar çalışmaz.',
     logout: 'Çıkış yap',
     credits: 'Krediler',
     creditsTip: 'Kredi kullanım ayrıntılarını görüntüle',
@@ -2009,10 +2013,10 @@ export const strings = {
     setUpdateRestart: 'Yeniden başlat ve yükle',
     setAutoUpdateCheck: 'Güncellemeleri otomatik denetle',
     setAutoUpdateCheckDesc:
-      'Kapalıyken JianjiOffice açılışta veya arka planda yeni sürümleri denetlemez. Yardım › Güncellemeleri Denetle üzerinden yine de denetleyebilirsiniz.',
+      'Kapalıyken JianjingOffice açılışta veya arka planda yeni sürümleri denetlemez. Yardım › Güncellemeleri Denetle üzerinden yine de denetleyebilirsiniz.',
     setSilentInstall: 'Güncellemeleri sessizce yükle',
     setSilentInstallDesc:
-      'Açıkken arka plan denetiminin bulduğu yeni sürüm sessizce indirilir ve JianjiOffice’ten çıkarken yüklenir; çalışırken hiçbir şey sizi kesmez. Kapalıyken bir güncelleme bildirimi ne zaman güncelleyeceğinize karar vermenizi sağlar.',
+      'Açıkken arka plan denetiminin bulduğu yeni sürüm sessizce indirilir ve JianjingOffice’ten çıkarken yüklenir; çalışırken hiçbir şey sizi kesmez. Kapalıyken bir güncelleme bildirimi ne zaman güncelleyeceğinize karar vermenizi sağlar.',
     updateChannel: 'Güncelleme Kanalı',
     channelStable: 'Kararlı',
     channelBeta: 'Beta',
@@ -2032,7 +2036,7 @@ export const strings = {
     saveLocation: 'Kayıt Konumu',
     setRestoreSession: 'Son oturumdaki belgeleri yeniden aç',
     setRestoreSessionDesc:
-      'JianjiOffice kapatılırken açık olan belgeler bir sonraki başlatmada otomatik olarak yeniden açılır.',
+      'JianjingOffice kapatılırken açık olan belgeler bir sonraki başlatmada otomatik olarak yeniden açılır.',
     setExcludedFolders: 'Hariç tutulan klasörler',
     setExcludedFoldersDesc:
       'Bu klasörlerdeki dosyalar son kullanılanlar, arama ve oturum geri yükleme dışında tutulur.',
@@ -2081,8 +2085,8 @@ export const strings = {
       '.doc, .odt, .hwp, .ods veya .odp dosyalarını açmadan önce nelerin aktarılacağını açıklar. Kapalıyken doğrudan Farklı Kaydet açılır.',
     setDefaultApp: 'Office belgeleri için varsayılan uygulama',
     setDefaultAppDesc:
-      '.docx, .xlsx ve .pptx dosyalarını çift tıklandığında JianjiOffice ile açar.',
-    setDefaultAppIs: 'JianjiOffice zaten varsayılan.',
+      '.docx, .xlsx ve .pptx dosyalarını çift tıklandığında JianjingOffice ile açar.',
+    setDefaultAppIs: 'JianjingOffice zaten varsayılan.',
     setDefaultAppOther: 'Geçerli varsayılan: {app}',
     setDefaultAppSet: 'Varsayılan yap',
     setDefaultAppOpenSettings: 'Sistem ayarlarını aç',
@@ -2134,11 +2138,11 @@ export const strings = {
     setGrpExperimental: 'Deneysel',
     setVoiceControl: 'Sesle kontrol',
     setVoiceControlDesc:
-      'Bir komut söyleyin veya yazın; JianjiOffice açık belgeyi düzenler ya da sizin için başka uygulamaları açar, okur ve kullanır. Oturum açtığınızda konuşmanız ve komut, tanınmak ve yerine getirilmek üzere JianjiOffice’a gönderilir. Bu ayar açıldığında sekme çubuğuna bir mikrofon düğmesi eklenir.',
+      'Bir komut söyleyin veya yazın; JianjingOffice açık belgeyi düzenler ya da sizin için başka uygulamaları açar, okur ve kullanır. Oturum açtığınızda konuşmanız ve komut, tanınmak ve yerine getirilmek üzere JianjingOffice’a gönderilir. Bu ayar açıldığında sekme çubuğuna bir mikrofon düğmesi eklenir.',
     setSecAbout: 'Hakkında',
     setSecIntegrations: 'Tümleştirmeler',
     setSecSkills: 'Beceriler',
-    intgHeroTitle: 'JianjiOffice’i AI asistanınızdan kullanın',
+    intgHeroTitle: 'JianjingOffice’i AI asistanınızdan kullanın',
     intgHeroDesc:
       'Bağlandıktan sonra Claude Code, Codex, Cursor, Claude Desktop ve benzeri asistanlar sizin için Word, Excel, PowerPoint, PDF ve Markdown dosyaları oluşturabilir, dönüştürebilir, okuyabilir ve düzenleyebilir. Her şey bu bilgisayarda çalışır; hiçbir şey yüklenmez.',
     intgHeroStep1:
@@ -2149,14 +2153,14 @@ export const strings = {
     intgStep1Desc:
       'Yalnızca bu bilgisayarda bulunan asistanlar listelenir. Gerçekten kullandığınıza yükleyin; hepsine gerek yok.',
     intgStep1Update:
-      'Bir JianjiOffice güncellemesi daha yeni bir beceri getirdiğinde o asistanın yanında bir Güncelle düğmesi görünür.',
+      'Bir JianjingOffice güncellemesi daha yeni bir beceri getirdiğinde o asistanın yanında bir Güncelle düğmesi görünür.',
     intgSkillVersion: 'beceri {v}',
     intgStateMissing: 'Beceri yüklü değil',
     intgSharedReaders: '{list} tarafından okunan ortak beceri klasörü',
     intgStateInstalled: 'Beceri {v} yüklü · bir sonraki sohbetinizde hazır',
     intgLegacyTitle: 'Eski skill kopyaları',
     intgLegacyDesc:
-      'JianjiOffice eskiden her aracın kendi klasörüne bir kopya yazıyordu. Hâlâ orada {n} tane var: araç bunları okumaya devam ediyor, bu yüzden hiçbir zaman güncel skilli göremiyor.',
+      'JianjingOffice eskiden her aracın kendi klasörüne bir kopya yazıyordu. Hâlâ orada {n} tane var: araç bunları okumaya devam ediyor, bu yüzden hiçbir zaman güncel skilli göremiyor.',
     intgLegacyClean: 'Eski kopyaları kaldır',
     intgLegacyCleaned: '{n} eski kopya kaldırıldı, elle düzenlenen {k} tanesi yerinde bırakıldı.',
     intgLegacyFailed: 'Eski kopyalar kaldırılamadı: {msg}',
@@ -2164,7 +2168,7 @@ export const strings = {
     intgOtherDesc:
       'Bu üç yoldan herhangi birini seçin. Hepsi aynı beceriyi yükler, bu yüzden birden fazlasını yapmanıza gerek yok.',
     intgOtherFolderTitle: 'SKILL.md klasörlerini okuyan herhangi bir asistan',
-    intgOtherFolderDesc: 'Beceri klasörünü seçin, JianjiOffice dosyayı oraya yazsın.',
+    intgOtherFolderDesc: 'Beceri klasörünü seçin, JianjingOffice dosyayı oraya yazsın.',
     intgOtherZipTitle: 'Dosyayı asistana verin',
     intgOtherZipDesc: 'Beceriyi zip olarak kaydedin, sonra asistandan yüklemesini isteyin.',
     intgOtherNpxTitle: 'skills komutuyla (Node.js gerekir)',
@@ -2174,21 +2178,21 @@ export const strings = {
     intgStep2Desc: 'Asistanınızda yeni bir sohbet açın ve düz sözcüklerle isteyin, örneğin:',
     intgExample1: '~/Downloads/report.md dosyasını Word belgesine dönüştür',
     intgExample2: '3. çeyrek sonuçlarımız hakkında 6 slaytlık bir sunu hazırla',
-    intgExample3: 'budget.xlsx dosyasını PDF’e dönüştür ve JianjiOffice’te aç',
+    intgExample3: 'budget.xlsx dosyasını PDF’e dönüştür ve JianjingOffice’te aç',
     intgStep2Note:
-      'Asistan JianjiOffice’i komut satırı veya MCP üzerinden kendisi çağırır; sizin yazmanız hiç gerekmez.',
+      'Asistan JianjingOffice’i komut satırı veya MCP üzerinden kendisi çağırır; sizin yazmanız hiç gerekmez.',
     intgCliPartTitle: 'CLI · komut satırı + beceri',
     intgCliPartDesc:
-      'Terminal komutları çalıştırabilen asistanlar için (Claude Code, Codex, Cursor ve diğerleri). Beceri yüklendikten sonra asistan, dosya oluşturmak, dönüştürmek, okumak ve düzenlemek için jianjioffice komut satırını kendisi çağırır; siz hiç komut yazmazsınız.',
+      'Terminal komutları çalıştırabilen asistanlar için (Claude Code, Codex, Cursor ve diğerleri). Beceri yüklendikten sonra asistan, dosya oluşturmak, dönüştürmek, okumak ve düzenlemek için jianjingoffice komut satırını kendisi çağırır; siz hiç komut yazmazsınız.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP, AI asistanlarının harici araçları çağırmak için kullandığı ortak protokoldür. Asistanınız komut çalıştıramıyorsa (örneğin Claude Desktop) ya da JianjiOffice penceresini doğrudan yönetmesini istiyorsanız kullanın. Aşağıdaki iki yoldan birini seçin.',
+      'MCP, AI asistanlarının harici araçları çağırmak için kullandığı ortak protokoldür. Asistanınız komut çalıştıramıyorsa (örneğin Claude Desktop) ya da JianjingOffice penceresini doğrudan yönetmesini istiyorsanız kullanın. Aşağıdaki iki yoldan birini seçin.',
     intgMcpStdioTitle: 'Asistan tarafından başlatılır (önerilen)',
     intgMcpStdioDesc:
-      'Asistan jianjioffice mcp’yi kendisi başlatır: burada açılacak bir şey yoktur ve JianjiOffice’in açık olması gerekmez. CLI ile aynı özellikler.',
+      'Asistan jianjingoffice mcp’yi kendisi başlatır: burada açılacak bir şey yoktur ve JianjingOffice’in açık olması gerekmez. CLI ile aynı özellikler.',
     intgMcpHttpTitle: 'Yerel HTTP sunucusu',
     intgMcpHttpDesc:
-      'JianjiOffice içinde çalışır; asistan bir URL’ye bağlanır ve belgeyi Word, PowerPoint veya Excel düzenleyicisinde adım adım oluşturmasını izleyebilirsiniz. JianjiOffice açık kalmalıdır.',
+      'JianjingOffice içinde çalışır; asistan bir URL’ye bağlanır ve belgeyi Word, PowerPoint veya Excel düzenleyicisinde adım adım oluşturmasını izleyebilirsiniz. JianjingOffice açık kalmalıdır.',
     intgMcpHttpAdvanced: 'Gelişmiş: diğer uç noktalar ve günlük',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Bunu bir terminalde bir kez çalıştırın:',
@@ -2197,10 +2201,10 @@ export const strings = {
       'Bunu MCP sunucu ayarlarına ekleyin (bir JSON dosyası ya da ayarlarındaki "MCP sunucusu ekle"):',
     intgMcpNote:
       'Beceri ve MCP yan yana kurulabilir; asistan birini seçer. İkisi de tamamen aynı şeyleri yapar.',
-    intgCliTitle: 'Gelişmiş: jianjioffice komut satırı',
-    intgCliReady: 'jianjioffice {v} · terminalinizde hazır ({path})',
+    intgCliTitle: 'Gelişmiş: jianjingoffice komut satırı',
+    intgCliReady: 'jianjingoffice {v} · terminalinizde hazır ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · terminalinizin PATH’inde değil. Asistanlar onu yine de ~/.jianjioffice/launcher üzerinden bulur, bu yüzden beceri çalışır. jianjioffice’i kendiniz yazmak için bunu bir kez çalıştırın:',
+      'jianjingoffice {v} · terminalinizin PATH’inde değil. Asistanlar onu yine de ~/.jianjingoffice/launcher üzerinden bulur, bu yüzden beceri çalışır. jianjingoffice’i kendiniz yazmak için bunu bir kez çalıştırın:',
     intgCliLauncher: 'Başlatıcı klasörü',
     intgStateOutdated: '{v} yüklü, {next} sürümüne güncelleme mevcut',
     intgStateModified: '{v} yüklü (değiştirilmiş)',
@@ -2225,10 +2229,10 @@ export const strings = {
     intgSavedTo: '{path} konumuna kaydedildi',
     intgCopied: 'Kopyalandı',
     intgCliEphemeral:
-      'Önce JianjiOffice’i Uygulamalar klasörüne sürükleyin, sonra komut satırını kullanın.',
+      'Önce JianjingOffice’i Uygulamalar klasörüne sürükleyin, sonra komut satırını kullanın.',
     intgCopyPath: 'Yolu kopyala',
     intgCliNeedsUpdate:
-      'Bu beceri komut satırı {v} veya daha yenisini gerektirir; JianjiOffice’i güncelleyin.',
+      'Bu beceri komut satırı {v} veya daha yenisini gerektirir; JianjingOffice’i güncelleyin.',
     intgLoading: 'Denetleniyor…',
     intgUpdateDue: 'Beceri güncellemesi mevcut',
     setSecCloudSync: 'Bulut Senkronizasyonu',
@@ -2250,7 +2254,7 @@ export const strings = {
     setAiEndpointAdd: 'Uç nokta ekle',
     setAiEndpointRemove: 'Kaldır',
     setAiEndpointName: 'Ad',
-    setAiJianjiOfficeHint: 'JianjiOffice girişinizi kullanır; API anahtarı gerekmez.',
+    setAiJianjingOfficeHint: 'JianjingOffice girişinizi kullanır; API anahtarı gerekmez.',
     setAiCodexPath: 'Codex yürütülebilir dosyası',
     setAiCodexPathHint:
       'Yalnızca özel bir kurulum için ayarlayın; otomatik algılama için boş bırakın.',
@@ -2258,7 +2262,7 @@ export const strings = {
     setAiCodexHint:
       'Güncellemelerden sonra oturum açılmış geçerli Codex CLI’yi otomatik bulur; özel yol isteğe bağlıdır. API anahtarı gerekmez.',
     setAiByokNote:
-      'Sohbetler kendi anahtarınızı kullanır. Görüntü oluşturma ve medya analizi AI Medya bölümünü izler; web araması yine JianjiOffice girişini veya ücretsiz kaynakları kullanır.',
+      'Sohbetler kendi anahtarınızı kullanır. Görüntü oluşturma ve medya analizi AI Medya bölümünü izler; web araması yine JianjingOffice girişini veya ücretsiz kaynakları kullanır.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -2272,10 +2276,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Tek bir tur için çıktı bütçesi. Akıl yürüten modeller bunun bir kısmını düşünmeye harcar, bu yüzden bütçe bittiğinde yanıt boş dönebilir; böyle olursa bu değeri artırın.',
     setSecAiMedia: 'AI Medya ve Arama',
-    setAiMediaJianjiOfficeHint:
-      'Görüntü oluşturma ve görüntü/video analizi JianjiOffice girişinizi kullanır.',
-    setAiSearchJianjiOfficeHint:
-      'Web ve görüntü araması JianjiOffice girişinizi kullanır; çıkış yapılmışsa veya bulut araçları kapalıysa ücretsiz kaynaklara döner.',
+    setAiMediaJianjingOfficeHint:
+      'Görüntü oluşturma ve görüntü/video analizi JianjingOffice girişinizi kullanır.',
+    setAiSearchJianjingOfficeHint:
+      'Web ve görüntü araması JianjingOffice girişinizi kullanır; çıkış yapılmışsa veya bulut araçları kapalıysa ücretsiz kaynaklara döner.',
     setAiSearchSerperHint: 'Serper, anahtarınızla hem web hem görüntü aramasını sağlar.',
     setAiSearchSerplyHint: 'Serply, anahtarınızla hem web hem görüntü aramasını sağlar.',
     setAiSearchSearchApiHint: 'SearchApi, anahtarınızla hem web hem görüntü aramasını sağlar.',
@@ -2292,19 +2296,19 @@ export const strings = {
     setAiCapFileSearch: 'Yerel dosya araması',
     setAiSharedKeyHint:
       'Bir sağlayıcının anahtarı ve temel URL’si yetenekler arasında paylaşılır; bir kez girin.',
-    setAiGskTools: 'JianjiOffice bulut araçları',
+    setAiGskTools: 'JianjingOffice bulut araçları',
     setAiGskToolsDesc:
-      'Sağlayıcıları JianjiOffice olarak ayarlıyken web araması, görüntü oluşturma ve medya analizi JianjiOffice üzerinden çalışır ve kredi kullanır; kapalıyken arama ücretsiz kaynakları kullanır ve JianjiOffice görüntü araçları kullanılamaz.',
+      'Sağlayıcıları JianjingOffice olarak ayarlıyken web araması, görüntü oluşturma ve medya analizi JianjingOffice üzerinden çalışır ve kredi kullanır; kapalıyken arama ücretsiz kaynakları kullanır ve JianjingOffice görüntü araçları kullanılamaz.',
     setGithub: 'Açık Kaynak',
     starOnGitHub: 'GitHub’da yıldızla',
-    starPromptTitle: 'JianjiOffice’i beğeniyor musunuz?',
-    starPromptTitleN: 'JianjiOffice ile {n} belge açtınız',
+    starPromptTitle: 'JianjingOffice’i beğeniyor musunuz?',
+    starPromptTitleN: 'JianjingOffice ile {n} belge açtınız',
     starPromptBody:
-      'JianjiOffice ücretsiz ve açık kaynaklıdır. GitHub’da bir yıldız, ekibi desteklemenin en iyi yoludur.',
+      'JianjingOffice ücretsiz ve açık kaynaklıdır. GitHub’da bir yıldız, ekibi desteklemenin en iyi yoludur.',
     starPromptGo: 'GitHub’da yıldızla',
     starPromptDone: 'Zaten yıldızladım',
     starPromptLater: 'Belki daha sonra',
-    onbStarHint: 'JianjiOffice’i beğendiyseniz GitHub’da bize bir yıldız verin.',
+    onbStarHint: 'JianjingOffice’i beğendiyseniz GitHub’da bize bir yıldız verin.',
     setEmail: 'E-posta',
     setNotLoggedIn: 'Giriş yapılmadı',
     setViewUsage: 'Kullanımı görüntüle',
@@ -2318,14 +2322,14 @@ export const strings = {
     appMenu: 'Menü',
     newTab: 'Yeni sekme',
     // First-run onboarding
-    onbTitle1: 'JianjiOffice’e hoş geldiniz',
+    onbTitle1: 'JianjingOffice’e hoş geldiniz',
     onbSubtitle1: 'İlk açık kaynaklı, AI yerlisi ofis paketi',
     onbBody1:
       'Belgeler oluşturun, tablolar hazırlayın, sunular yapın ve PDF’leri inceleyin. AI her adıma yerleşiktir.',
     onbTitle2: 'Bu daha başlangıç',
     onbBody2:
-      'JianjiOffice hâlâ alfa aşamasında. Geri bildirim paylaşmak ve sıradakileri şekillendirmeye yardım etmek için GenTeam’deki grup sohbetine katılın.',
-    onbCredits: 'Etkin katkıda bulunanlar **1.000+ JianjiOffice kredisi** kazanır',
+      'JianjingOffice hâlâ alfa aşamasında. Geri bildirim paylaşmak ve sıradakileri şekillendirmeye yardım etmek için GenTeam’deki grup sohbetine katılın.',
+    onbCredits: 'Etkin katkıda bulunanlar **1.000+ JianjingOffice kredisi** kazanır',
     onbJoinGenTeam: 'GenTeam’e katıl',
     onbSkip: 'Atla',
     onbNext: 'İleri',
@@ -2333,10 +2337,10 @@ export const strings = {
     onbStepAria: 'Sayfa {n} / {total}',
     onbTitle3: 'Herkes için ücretsiz',
     onbBody3: 'Lisans ücreti yok. Reklam yok. Filigran yok.',
-    onbNote3: 'AI özellikleri JianjiOffice kredisi tüketebilir.',
+    onbNote3: 'AI özellikleri JianjingOffice kredisi tüketebilir.',
     onbBack: 'Geri',
     intgSkillsDesc:
-      'JianjiOffice yalnızca kendi beceri klasöründeki becerileri kullanır. Bir klasör veya zip içe aktarıldığında becerinin tamamı kopyalanır; içe aktarma sırasında hiçbir şey çalıştırılmaz.',
+      'JianjingOffice yalnızca kendi beceri klasöründeki becerileri kullanır. Bir klasör veya zip içe aktarıldığında becerinin tamamı kopyalanır; içe aktarma sırasında hiçbir şey çalıştırılmaz.',
     intgSkillsEmpty: 'Henüz beceri yüklenmedi.',
     intgSkillsImportFolder: 'Klasörü içe aktar…',
     intgSkillsImportZip: 'Beceri paketini içe aktar (zip / .md)…',
@@ -2345,7 +2349,8 @@ export const strings = {
     intgSkillsImportDone: '{name} içe aktarıldı',
     intgSkillsImportFailed: 'İçe aktarma başarısız oldu: {reason}',
     intgSkillsRemove: 'Kaldır',
-    intgSkillsRemoveConfirm: '"{name}" becerisi kaldırılsın mı? Klasörü JianjiOffice’ten silinir.',
+    intgSkillsRemoveConfirm:
+      '"{name}" becerisi kaldırılsın mı? Klasörü JianjingOffice’ten silinir.',
     intgSkillsRemoved: '{name} kaldırıldı',
     skillDetailClose: 'Kapat',
     skillDetailLoading: 'Talimatlar yükleniyor…',
@@ -2442,7 +2447,7 @@ export const strings = {
     askSavedAs: 'Elmentve: {name}',
     askSaveFailed: 'Nem sikerült menteni: {error}',
     askEmptyCorpus: 'A tudásbázis üres: előbb csillagozz néhány fájlt, utána kérdezz.',
-    askNeedsLogin: 'Az AI-csevegés használatához jelentkezz be a JianjiOfficeba.',
+    askNeedsLogin: 'Az AI-csevegés használatához jelentkezz be a JianjingOfficeba.',
     askPlaceholder: 'Kérdezz a csillagozott fájljaidról…',
     askMentionTitle: 'Tudásbázisfájl hivatkozása',
     askMentionEmpty: 'Nincs egyező fájl a tudásbázisban',
@@ -2471,16 +2476,16 @@ export const strings = {
     askExportFailed: 'Nem sikerült exportálni: {error}',
     askExportNone: 'Még nincs exportálható beszélgetés',
     askUnknownError: 'Az AI-kérés nem sikerült. Próbáld újra.',
-    navCloud: 'JianjiOffice-projektek',
+    navCloud: 'JianjingOffice-projektek',
     cloudSubtitle:
-      'A weben, a JianjiOffice AI segítségével létrehozott projektek. A szerkesztés a böngésződben folytatódik — kattints bármelyik projektre a megnyitásához.',
+      'A weben, a JianjingOffice AI segítségével létrehozott projektek. A szerkesztés a böngésződben folytatódik — kattints bármelyik projektre a megnyitásához.',
     cloudSearchPlaceholder: 'Keresés {n} projekt között…',
     cloudNoResults: 'Nincs egyező projekt.',
     cloudSortRecent: 'Legutóbbi',
     cloudSortOldest: 'Legrégebbi',
     cloudRefresh: 'Frissítés',
     cloudLoginHint:
-      'Jelentkezz be a JianjiOffice-fiókodba a weben létrehozott projektek megtekintéséhez.',
+      'Jelentkezz be a JianjingOffice-fiókodba a weben létrehozott projektek megtekintéséhez.',
     cloudEmpty: 'Még nincsenek webes projektek.',
     cloudError: 'A betöltés nem sikerült. Próbáld újra később.',
     cloudRetry: 'Újra',
@@ -2592,9 +2597,9 @@ export const strings = {
     untitled: 'Névtelen',
     account: 'Fiók',
     login: 'Bejelentkezés',
-    loginJianjiOffice: 'Bejelentkezés JianjiOffice-fiókkal',
+    loginJianjingOffice: 'Bejelentkezés JianjingOffice-fiókkal',
     loggedIn: 'Bejelentkezve',
-    loggedInJianjiOffice: 'Bejelentkezve a JianjiOfficeba',
+    loggedInJianjingOffice: 'Bejelentkezve a JianjingOfficeba',
     waitingLogin:
       'Várakozás a böngészős bejelentkezésre… Kattints a bejelentkezési oldal újraindításához',
     loginTimeout: 'A bejelentkezés időkorlátja lejárt — kattints az újrapróbálkozáshoz',
@@ -2603,20 +2608,20 @@ export const strings = {
     loginOpenShort: 'Bejelentkezési oldal kézi megnyitása',
     loginCopyUrl: 'Bejelentkezési hivatkozás másolása',
     accountSignInLead:
-      'Jelentkezzen be a JianjiOffice-fiókjába az AI-funkciók és kreditek használatához',
+      'Jelentkezzen be a JianjingOffice-fiókjába az AI-funkciók és kreditek használatához',
     accountWaitingLead: 'Várakozás a böngészőben történő bejelentkezésre…',
     loginReopenPage: 'Bejelentkezési oldal újranyitása',
     loginRetry: 'Bejelentkezés újra',
     loginCopied: 'Másolva',
     loginNetworkError:
-      'A JianjiOffice nem érhető el — ellenőrizd a hálózati vagy proxybeállításokat',
+      'A JianjingOffice nem érhető el — ellenőrizd a hálózati vagy proxybeállításokat',
     loginExpired: 'A bejelentkezés lejárt — kattints az újrapróbálkozáshoz',
     loginFailed: 'A bejelentkezés nem sikerült — kattints az újrapróbálkozáshoz',
     waitingShort: 'Várakozás…',
     loggingOut: 'Kijelentkezés…',
-    confirmSignOutTitle: 'Kijelentkezel a JianjiOfficeból?',
+    confirmSignOutTitle: 'Kijelentkezel a JianjingOfficeból?',
     confirmSignOutBody:
-      'A JianjiOffice-fiókodat használó AI-funkciók nem működnek, amíg újra be nem jelentkezel.',
+      'A JianjingOffice-fiókodat használó AI-funkciók nem működnek, amíg újra be nem jelentkezel.',
     logout: 'Kijelentkezés',
     credits: 'Kreditek',
     creditsTip: 'Kredithasználat részleteinek megtekintése',
@@ -2628,10 +2633,10 @@ export const strings = {
     setUpdateRestart: 'Újraindítás és telepítés',
     setAutoUpdateCheck: 'Frissítések automatikus keresése',
     setAutoUpdateCheckDesc:
-      'Ha kikapcsolod, a JianjiOffice nem keres új verziót indításkor és a háttérben sem. A frissítést továbbra is elindíthatod a Súgó › Frissítések keresése menüből.',
+      'Ha kikapcsolod, a JianjingOffice nem keres új verziót indításkor és a háttérben sem. A frissítést továbbra is elindíthatod a Súgó › Frissítések keresése menüből.',
     setSilentInstall: 'Frissítések csendes telepítése',
     setSilentInstallDesc:
-      'Ha bekapcsolod, a háttérbeli ellenőrzés által megtalált új verzió csendben letöltődik, és a JianjiOffice bezárásakor települ; munka közben semmi sem zavar meg. Ha kikapcsolod, egy frissítési értesítésnél döntheted el, mikor telepítsd.',
+      'Ha bekapcsolod, a háttérbeli ellenőrzés által megtalált új verzió csendben letöltődik, és a JianjingOffice bezárásakor települ; munka közben semmi sem zavar meg. Ha kikapcsolod, egy frissítési értesítésnél döntheted el, mikor telepítsd.',
     updateChannel: 'Frissítési csatorna',
     channelStable: 'Stabil',
     channelBeta: 'Béta',
@@ -2651,7 +2656,7 @@ export const strings = {
     saveLocation: 'Mentési hely',
     setRestoreSession: 'Legutóbbi dokumentumok újranyitása',
     setRestoreSessionDesc:
-      'A JianjiOffice bezárásakor nyitva lévő dokumentumok a következő indításkor automatikusan megnyílnak.',
+      'A JianjingOffice bezárásakor nyitva lévő dokumentumok a következő indításkor automatikusan megnyílnak.',
     setExcludedFolders: 'Kizárt mappák',
     setExcludedFoldersDesc:
       'E mappák fájljai nem kerülnek a legutóbbiakba, a keresésbe és a munkamenet-helyreállításba.',
@@ -2700,8 +2705,8 @@ export const strings = {
       'Megmutatja, mi kerül át a .doc, .odt, .hwp, .ods vagy .odp fájlok megnyitása előtt. Kikapcsolva a Mentés másként azonnal megnyílik.',
     setDefaultApp: 'Alapértelmezett alkalmazás Office-dokumentumokhoz',
     setDefaultAppDesc:
-      'A .docx, .xlsx és .pptx fájlok dupla kattintáskor a JianjiOffice-ban nyílnak meg.',
-    setDefaultAppIs: 'A JianjiOffice már most az alapértelmezett.',
+      'A .docx, .xlsx és .pptx fájlok dupla kattintáskor a JianjingOffice-ban nyílnak meg.',
+    setDefaultAppIs: 'A JianjingOffice már most az alapértelmezett.',
     setDefaultAppOther: 'Aktuális alapértelmezett: {app}',
     setDefaultAppSet: 'Beállítás alapértelmezettként',
     setDefaultAppOpenSettings: 'Rendszerbeállítások megnyitása',
@@ -2754,11 +2759,11 @@ export const strings = {
     setGrpExperimental: 'Kísérleti',
     setVoiceControl: 'Hangvezérlés',
     setVoiceControlDesc:
-      'Mondjon ki vagy írjon be egy parancsot, és a JianjiOffice szerkeszti a megnyitott dokumentumot, vagy más alkalmazásokat nyit meg, olvas és kezel Ön helyett. Ha be van jelentkezve, a beszéde és a parancs a JianjiOfficehoz kerül felismerésre és végrehajtásra. Bekapcsolásakor egy mikrofongomb jelenik meg a lapsávon.',
+      'Mondjon ki vagy írjon be egy parancsot, és a JianjingOffice szerkeszti a megnyitott dokumentumot, vagy más alkalmazásokat nyit meg, olvas és kezel Ön helyett. Ha be van jelentkezve, a beszéde és a parancs a JianjingOfficehoz kerül felismerésre és végrehajtásra. Bekapcsolásakor egy mikrofongomb jelenik meg a lapsávon.',
     setSecAbout: 'Névjegy',
     setSecIntegrations: 'Integrációk',
     setSecSkills: 'Képességek',
-    intgHeroTitle: 'JianjiOffice használata az AI-asszisztensedből',
+    intgHeroTitle: 'JianjingOffice használata az AI-asszisztensedből',
     intgHeroDesc:
       'Csatlakozás után a Claude Code, a Codex, a Cursor, a Claude Desktop és hasonló asszisztensek Word-, Excel-, PowerPoint-, PDF- és Markdown-fájlokat hozhatnak létre, konvertálhatnak, olvashatnak és szerkeszthetnek helyetted. Minden ezen a számítógépen fut; semmi nem kerül feltöltésre.',
     intgHeroStep1:
@@ -2769,14 +2774,14 @@ export const strings = {
     intgStep1Desc:
       'Csak az ezen a számítógépen talált asszisztensek szerepelnek a listán. Telepítsd azt, amelyet valójában használsz; nem kell mindegyikbe.',
     intgStep1Update:
-      'Ha egy JianjiOffice-frissítés újabb képességet tartalmaz, egy Frissítés gomb jelenik meg az adott asszisztens mellett.',
+      'Ha egy JianjingOffice-frissítés újabb képességet tartalmaz, egy Frissítés gomb jelenik meg az adott asszisztens mellett.',
     intgSkillVersion: 'képesség {v}',
     intgStateMissing: 'A képesség nincs telepítve',
     intgSharedReaders: 'Megosztott képességmappa, amelyet ezek olvasnak: {list}',
     intgStateInstalled: 'Képesség telepítve: {v} · a következő csevegésben már elérhető',
     intgLegacyTitle: 'Régebbi képességmásolatok',
     intgLegacyDesc:
-      'A JianjiOffice korábban minden eszköz mappájába írt egy másolatot. Ezek közül {n} még mindig ott van: az eszköz továbbra is ezeket olvassa, így soha nem kapja meg az aktuális képességet.',
+      'A JianjingOffice korábban minden eszköz mappájába írt egy másolatot. Ezek közül {n} még mindig ott van: az eszköz továbbra is ezeket olvassa, így soha nem kapja meg az aktuális képességet.',
     intgLegacyClean: 'Régi másolatok eltávolítása',
     intgLegacyCleaned: '{n} régi másolat eltávolítva, {k} kézzel szerkesztett a helyén maradt.',
     intgLegacyFailed: 'Nem sikerült eltávolítani a régi másolatokat: {msg}',
@@ -2784,7 +2789,7 @@ export const strings = {
     intgOtherDesc:
       'Válassz e három módszer közül bármelyiket. Mindegyik ugyanazt a képességet telepíti, így egy is elég.',
     intgOtherFolderTitle: 'Bármely asszisztens, amely SKILL.md mappákat olvas',
-    intgOtherFolderDesc: 'Válaszd ki a képességmappáját, és a JianjiOffice oda írja a fájlt.',
+    intgOtherFolderDesc: 'Válaszd ki a képességmappáját, és a JianjingOffice oda írja a fájlt.',
     intgOtherZipTitle: 'A fájl átadása az asszisztensnek',
     intgOtherZipDesc:
       'Mentsd a képességet zip-fájlként, majd kérd meg az asszisztenst a telepítésére.',
@@ -2795,21 +2800,21 @@ export const strings = {
     intgStep2Desc: 'Nyiss új csevegést az asszisztensedben, és kérdezz közérthetően, például:',
     intgExample1: 'Alakítsd át a ~/Downloads/report.md fájlt Word-dokumentummá',
     intgExample2: 'Készíts egy 6 diás bemutatót a Q3-as eredményeinkről',
-    intgExample3: 'Konvertáld a budget.xlsx fájlt PDF-be, és nyisd meg a JianjiOffice-ban',
+    intgExample3: 'Konvertáld a budget.xlsx fájlt PDF-be, és nyisd meg a JianjingOffice-ban',
     intgStep2Note:
-      'Az asszisztens maga hívja a JianjiOffice-ot, parancssorból vagy MCP-n keresztül; neked soha nem kell parancsot beírnod.',
+      'Az asszisztens maga hívja a JianjingOffice-ot, parancssorból vagy MCP-n keresztül; neked soha nem kell parancsot beírnod.',
     intgCliPartTitle: 'CLI · parancssor + képesség',
     intgCliPartDesc:
-      'Olyan asszisztenseknek, amelyek terminálparancsokat tudnak futtatni (Claude Code, Codex, Cursor és mások). A képesség telepítése után az asszisztens maga hívja a jianjioffice parancssort fájlok létrehozására, konvertálására, olvasására és szerkesztésére; neked soha nem kell parancsot beírnod.',
+      'Olyan asszisztenseknek, amelyek terminálparancsokat tudnak futtatni (Claude Code, Codex, Cursor és mások). A képesség telepítése után az asszisztens maga hívja a jianjingoffice parancssort fájlok létrehozására, konvertálására, olvasására és szerkesztésére; neked soha nem kell parancsot beírnod.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'Az MCP az a közös protokoll, amellyel az AI-asszisztensek külső eszközöket hívnak meg. Akkor használd, ha az asszisztensed nem tud parancsokat futtatni (például a Claude Desktop), vagy ha azt szeretnéd, hogy közvetlenül irányítsa a JianjiOffice ablakát. Az alábbi két mód közül válassz egyet.',
+      'Az MCP az a közös protokoll, amellyel az AI-asszisztensek külső eszközöket hívnak meg. Akkor használd, ha az asszisztensed nem tud parancsokat futtatni (például a Claude Desktop), vagy ha azt szeretnéd, hogy közvetlenül irányítsa a JianjingOffice ablakát. Az alábbi két mód közül válassz egyet.',
     intgMcpStdioTitle: 'Az asszisztens indítja (ajánlott)',
     intgMcpStdioDesc:
-      'Az asszisztens maga indítja a jianjioffice mcp parancsot: itt nincs semmi bekapcsolnivaló, és nem kell, hogy a JianjiOffice nyitva legyen. Ugyanazok a funkciók, mint a CLI-nél.',
+      'Az asszisztens maga indítja a jianjingoffice mcp parancsot: itt nincs semmi bekapcsolnivaló, és nem kell, hogy a JianjingOffice nyitva legyen. Ugyanazok a funkciók, mint a CLI-nél.',
     intgMcpHttpTitle: 'Helyi HTTP-kiszolgáló',
     intgMcpHttpDesc:
-      'A JianjiOffice-on belül fut; az asszisztens egy URL-hez csatlakozik, te pedig lépésről lépésre nézheted, ahogy elkészíti a dokumentumot a Word-, PowerPoint- vagy Excel-szerkesztőben. A JianjiOffice-nak nyitva kell maradnia.',
+      'A JianjingOffice-on belül fut; az asszisztens egy URL-hez csatlakozik, te pedig lépésről lépésre nézheted, ahogy elkészíti a dokumentumot a Word-, PowerPoint- vagy Excel-szerkesztőben. A JianjingOffice-nak nyitva kell maradnia.',
     intgMcpHttpAdvanced: 'Speciális: egyéb végpontok és a napló',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Futtasd egyszer egy terminálban:',
@@ -2818,10 +2823,10 @@ export const strings = {
       'Add hozzá ezt az asszisztens MCP-kiszolgáló beállításaihoz (JSON-fájlhoz, vagy a beállításaiban lévő „Add MCP server” lehetőséghez):',
     intgMcpNote:
       'A képesség és az MCP egymás mellett is beállítható; az asszisztens választ egyet közülük. Pontosan ugyanazt tudják.',
-    intgCliTitle: 'Speciális: jianjioffice parancssor',
-    intgCliReady: 'jianjioffice {v} · elérhető a terminálodban ({path})',
+    intgCliTitle: 'Speciális: jianjingoffice parancssor',
+    intgCliReady: 'jianjingoffice {v} · elérhető a terminálodban ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · nem szerepel a terminálod PATH-jában. Az asszisztensek így is megtalálják a ~/.jianjioffice/launcher útvonalon, így a képesség működik. Ha magad akarod beírni a jianjioffice parancsot, futtasd egyszer ezt:',
+      'jianjingoffice {v} · nem szerepel a terminálod PATH-jában. Az asszisztensek így is megtalálják a ~/.jianjingoffice/launcher útvonalon, így a képesség működik. Ha magad akarod beírni a jianjingoffice parancsot, futtasd egyszer ezt:',
     intgCliLauncher: 'Indítóprogram mappája',
     intgStateOutdated: 'Telepítve: {v}, frissítés érhető el erre: {next}',
     intgStateModified: 'Telepítve: {v} (módosítva)',
@@ -2846,10 +2851,10 @@ export const strings = {
     intgSavedTo: 'Mentve ide: {path}',
     intgCopied: 'Másolva',
     intgCliEphemeral:
-      'Előbb húzd a JianjiOffice-ot az Alkalmazások mappába, csak utána használd a parancssort.',
+      'Előbb húzd a JianjingOffice-ot az Alkalmazások mappába, csak utána használd a parancssort.',
     intgCopyPath: 'Elérési út másolása',
     intgCliNeedsUpdate:
-      'Ez a képesség {v} vagy újabb parancssort igényel; frissítsd a JianjiOffice-ot.',
+      'Ez a képesség {v} vagy újabb parancssort igényel; frissítsd a JianjingOffice-ot.',
     intgLoading: 'Ellenőrzés…',
     intgUpdateDue: 'Képességfrissítés érhető el',
     setSecCloudSync: 'Felhőszinkron',
@@ -2871,7 +2876,8 @@ export const strings = {
     setAiEndpointAdd: 'Végpont hozzáadása',
     setAiEndpointRemove: 'Eltávolítás',
     setAiEndpointName: 'Név',
-    setAiJianjiOfficeHint: 'A JianjiOffice-bejelentkezésedet használja; nincs szükség API-kulcsra.',
+    setAiJianjingOfficeHint:
+      'A JianjingOffice-bejelentkezésedet használja; nincs szükség API-kulcsra.',
     setAiCodexPath: 'Codex végrehajtható fájl',
     setAiCodexPathHint:
       'Csak egyéni telepítés esetén állítsd be; az automatikus észleléshez hagyd üresen.',
@@ -2879,7 +2885,7 @@ export const strings = {
     setAiCodexHint:
       'A frissítések után automatikusan megkeresi az aktuálisan bejelentkezett Codex CLI-t; egyéni útvonal megadása nem kötelező. Nincs szükség API-kulcsra.',
     setAiByokNote:
-      'A csevegések a saját kulcsodat használják. A képgenerálásra és a médiaelemzésre az AI média és keresés szakasz beállításai vonatkoznak; a webes keresés továbbra is a JianjiOffice-bejelentkezést vagy ingyenes forrásokat használja.',
+      'A csevegések a saját kulcsodat használják. A képgenerálásra és a médiaelemzésre az AI média és keresés szakasz beállításai vonatkoznak; a webes keresés továbbra is a JianjingOffice-bejelentkezést vagy ingyenes forrásokat használja.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -2893,10 +2899,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Egy kör kimeneti kerete. A gondolkodó modellek ennek egy részét a gondolkodásra fordítják, ezért ha a keret kifogy, a válasz üres lehet; ilyenkor emeld meg ezt az értéket.',
     setSecAiMedia: 'AI média és keresés',
-    setAiMediaJianjiOfficeHint:
-      'A képgenerálás, valamint a kép- és videóelemzés a JianjiOffice-bejelentkezésedet használja.',
-    setAiSearchJianjiOfficeHint:
-      'A webes és a képkeresés a JianjiOffice-bejelentkezésedet használja; kijelentkezés vagy kikapcsolt felhőeszközök esetén ingyenes forrásokra vált.',
+    setAiMediaJianjingOfficeHint:
+      'A képgenerálás, valamint a kép- és videóelemzés a JianjingOffice-bejelentkezésedet használja.',
+    setAiSearchJianjingOfficeHint:
+      'A webes és a képkeresés a JianjingOffice-bejelentkezésedet használja; kijelentkezés vagy kikapcsolt felhőeszközök esetén ingyenes forrásokra vált.',
     setAiSearchSerperHint: 'A Serper a kulcsoddal a webes és a képkeresést is biztosítja.',
     setAiSearchSerplyHint: 'A Serply a kulcsoddal a webes és a képkeresést is biztosítja.',
     setAiSearchSearchApiHint: 'A SearchApi a kulcsoddal a webes és a képkeresést is biztosítja.',
@@ -2913,19 +2919,19 @@ export const strings = {
     setAiCapFileSearch: 'Helyi fájlkeresés',
     setAiSharedKeyHint:
       'A szolgáltató kulcsa és alap URL-je a képességek között közös; elég egyszer megadni.',
-    setAiGskTools: 'JianjiOffice felhőeszközök',
+    setAiGskTools: 'JianjingOffice felhőeszközök',
     setAiGskToolsDesc:
-      'A webes keresés, a képgenerálás és a médiaelemzés a JianjiOfficeon keresztül fut, és krediteket fogyaszt, amíg a szolgáltatójuk JianjiOffice; kikapcsoláskor a keresés ingyenes forrásokat használ, és a JianjiOffice képeszközei nem érhetők el.',
+      'A webes keresés, a képgenerálás és a médiaelemzés a JianjingOfficeon keresztül fut, és krediteket fogyaszt, amíg a szolgáltatójuk JianjingOffice; kikapcsoláskor a keresés ingyenes forrásokat használ, és a JianjingOffice képeszközei nem érhetők el.',
     setGithub: 'Nyílt forráskód',
     starOnGitHub: 'Csillag a GitHubon',
-    starPromptTitle: 'Tetszik a JianjiOffice?',
-    starPromptTitleN: 'Már {n} dokumentumot nyitottál meg a JianjiOffice-szal',
+    starPromptTitle: 'Tetszik a JianjingOffice?',
+    starPromptTitleN: 'Már {n} dokumentumot nyitottál meg a JianjingOffice-szal',
     starPromptBody:
-      'A JianjiOffice ingyenes és nyílt forráskódú. Egy csillag a GitHubon a legjobb módja a csapat támogatásának.',
+      'A JianjingOffice ingyenes és nyílt forráskódú. Egy csillag a GitHubon a legjobb módja a csapat támogatásának.',
     starPromptGo: 'Csillag a GitHubon',
     starPromptDone: 'Már csillagozva',
     starPromptLater: 'Talán később',
-    onbStarHint: 'Ha tetszik a JianjiOffice, csillagozz minket a GitHubon.',
+    onbStarHint: 'Ha tetszik a JianjingOffice, csillagozz minket a GitHubon.',
     setEmail: 'E-mail',
     setNotLoggedIn: 'Nem vagy bejelentkezve',
     setViewUsage: 'Használat megtekintése',
@@ -2939,14 +2945,14 @@ export const strings = {
     appMenu: 'Menü',
     newTab: 'Új lap',
     // First-run onboarding
-    onbTitle1: 'Üdvözlünk a JianjiOffice-ban',
+    onbTitle1: 'Üdvözlünk a JianjingOffice-ban',
     onbSubtitle1: 'Az első nyílt forráskódú, AI-natív irodai csomag',
     onbBody1:
       'Készíts dokumentumokat, táblázatokat, bemutatókat, és nézd át a PDF-eket. Az AI minden lépésbe be van építve.',
     onbTitle2: 'Ez csak a kezdet',
     onbBody2:
-      'A JianjiOffice még alfa állapotban van. Csatlakozz a GenTeam csoportcsevegőjéhez, oszd meg a visszajelzésedet, és segíts alakítani a jövőbeli fejlesztéseket.',
-    onbCredits: 'Az aktív közreműködők **1000+ JianjiOffice-kreditet** kapnak',
+      'A JianjingOffice még alfa állapotban van. Csatlakozz a GenTeam csoportcsevegőjéhez, oszd meg a visszajelzésedet, és segíts alakítani a jövőbeli fejlesztéseket.',
+    onbCredits: 'Az aktív közreműködők **1000+ JianjingOffice-kreditet** kapnak',
     onbJoinGenTeam: 'Csatlakozás a GenTeamhez',
     onbSkip: 'Kihagyás',
     onbNext: 'Tovább',
@@ -2954,10 +2960,10 @@ export const strings = {
     onbStepAria: 'Oldal: {n}/{total}',
     onbTitle3: 'Mindenki számára ingyenes',
     onbBody3: 'Nincs licencdíj. Nincs reklám. Nincs vízjel.',
-    onbNote3: 'Az AI-funkciók JianjiOffice-krediteket használhatnak fel.',
+    onbNote3: 'Az AI-funkciók JianjingOffice-krediteket használhatnak fel.',
     onbBack: 'Vissza',
     intgSkillsDesc:
-      'A JianjiOffice csak a saját képességmappájában lévő képességeket használja. Mappa vagy zip importálásakor a teljes képesség bemásolódik; importáláskor semmi nem fut le.',
+      'A JianjingOffice csak a saját képességmappájában lévő képességeket használja. Mappa vagy zip importálásakor a teljes képesség bemásolódik; importáláskor semmi nem fut le.',
     intgSkillsEmpty: 'Még nincs telepített képesség.',
     intgSkillsImportFolder: 'Mappa importálása…',
     intgSkillsImportZip: 'Képességcsomag importálása (zip / .md)…',
@@ -2967,7 +2973,7 @@ export const strings = {
     intgSkillsImportFailed: 'Az importálás nem sikerült: {reason}',
     intgSkillsRemove: 'Eltávolítás',
     intgSkillsRemoveConfirm:
-      'Eltávolítod ezt a képességet: {name}? A mappája törlődik a JianjiOffice-ból.',
+      'Eltávolítod ezt a képességet: {name}? A mappája törlődik a JianjingOffice-ból.',
     intgSkillsRemoved: 'Eltávolítva: {name}',
     intgSkillsRead: 'Részletek',
     intgSkillsMine: 'Saját képességek',
@@ -3064,7 +3070,7 @@ export const strings = {
     askSavedAs: '保存済み: {name}',
     askSaveFailed: '保存できませんでした: {error}',
     askEmptyCorpus: 'ナレッジベースは空です:先にファイルをスターしてから質問してください。',
-    askNeedsLogin: 'AI チャットには简极Officeへのログインが必要です。',
+    askNeedsLogin: 'AI チャットには简境Officeへのログインが必要です。',
     askPlaceholder: 'スター付きファイルについて質問…',
     askMentionTitle: 'ナレッジベースのファイルを参照',
     askMentionEmpty: '一致するナレッジベースのファイルがありません',
@@ -3094,14 +3100,14 @@ export const strings = {
     askUnknownError: 'AI リクエストに失敗しました。もう一度お試しください。',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Web で简极OfficeAI を使って作成したプロジェクト。編集はブラウザで続行します。クリックで開きます。',
+      'Web で简境OfficeAI を使って作成したプロジェクト。編集はブラウザで続行します。クリックで開きます。',
     cloudSearchPlaceholder: '{n} 件のプロジェクトを検索…',
     cloudNoResults: '一致するプロジェクトはありません。',
     cloudSortRecent: '新しい順',
     cloudSortOldest: '古い順',
     cloudRefresh: '更新',
     cloudLoginHint:
-      '简极Officeアカウントにサインインすると、Web で作成したプロジェクトを表示できます。',
+      '简境Officeアカウントにサインインすると、Web で作成したプロジェクトを表示できます。',
     cloudEmpty: 'Web のプロジェクトはまだありません。',
     cloudError: '読み込みに失敗しました。後でもう一度お試しください。',
     cloudRetry: '再試行',
@@ -3218,9 +3224,9 @@ export const strings = {
     // Account
     account: 'アカウント',
     login: 'サインイン',
-    loginJianjiOffice: 'JianjiOffice アカウントでサインイン',
+    loginJianjingOffice: 'JianjingOffice アカウントでサインイン',
     loggedIn: 'サインイン済み',
-    loggedInJianjiOffice: '简极Officeにサインイン済み',
+    loggedInJianjingOffice: '简境Officeにサインイン済み',
     waitingLogin:
       'ブラウザーでのサインインを待っています… クリックするとサインインページを再表示します',
     waitingShort: 'サインイン待ち…',
@@ -3229,19 +3235,19 @@ export const strings = {
     loginOpenManually: 'ブラウザが開かない場合はこちらをクリック',
     loginOpenShort: 'ログインページを手動で開く',
     loginCopyUrl: 'ログインリンクをコピー',
-    accountSignInLead: '简极Officeにログインして AI 機能とクレジットを利用',
+    accountSignInLead: '简境Officeにログインして AI 機能とクレジットを利用',
     accountWaitingLead: 'ブラウザでのログインを待っています…',
     loginReopenPage: 'ログインページを再度開く',
     loginRetry: '再ログイン',
     loginCopied: 'コピーしました',
     loginNetworkError:
-      '简极Officeに接続できません。ネットワークまたはプロキシ設定を確認してください',
+      '简境Officeに接続できません。ネットワークまたはプロキシ設定を確認してください',
     loginExpired: 'サインインの有効期限が切れました。クリックして再試行',
     loginFailed: 'サインインに失敗しました。クリックして再試行',
     loggingOut: 'サインアウトしています…',
-    confirmSignOutTitle: 'JianjiOffice からサインアウトしますか?',
+    confirmSignOutTitle: 'JianjingOffice からサインアウトしますか?',
     confirmSignOutBody:
-      '简极Officeアカウントを使う AI 機能は、再度サインインするまで使えなくなります。',
+      '简境Officeアカウントを使う AI 機能は、再度サインインするまで使えなくなります。',
     logout: 'サインアウト',
     credits: 'クレジット',
     creditsTip: 'クレジット使用状況を確認',
@@ -3256,7 +3262,7 @@ export const strings = {
       'オフにすると、起動時やバックグラウンドで新しいバージョンを確認しなくなります。「ヘルプ › 更新を確認」から手動で確認できます。',
     setSilentInstall: 'アップデートをサイレントインストール',
     setSilentInstallDesc:
-      'オンにすると、バックグラウンドで見つかった新バージョンをサイレントにダウンロードし、简极Officeの終了時にインストールします。作業中に中断や再起動はありません。オフの場合は更新の案内が表示され、更新のタイミングを自分で決められます。',
+      'オンにすると、バックグラウンドで見つかった新バージョンをサイレントにダウンロードし、简境Officeの終了時にインストールします。作業中に中断や再起動はありません。オフの場合は更新の案内が表示され、更新のタイミングを自分で決められます。',
     updateChannel: '更新チャネル',
     channelStable: '安定版',
     channelBeta: 'ベータ版',
@@ -3276,7 +3282,7 @@ export const strings = {
     saveLocation: '保存先',
     setRestoreSession: '前回のドキュメントを再度開く',
     setRestoreSessionDesc:
-      '简极Officeを閉じたときに開いていたドキュメントを、次回起動時に自動で開き直します。',
+      '简境Officeを閉じたときに開いていたドキュメントを、次回起動時に自動で開き直します。',
     setExcludedFolders: '除外フォルダー',
     setExcludedFoldersDesc:
       'これらのフォルダー内のファイルは、最近使った項目・検索・セッション復元の対象外になります。',
@@ -3323,8 +3329,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       '.doc、.odt、.hwp、.ods、.odp を開く前に、引き継がれる内容を説明します。オフにすると直接「名前を付けて保存」が開きます。',
     setDefaultApp: 'Office 文書の既定のアプリ',
-    setDefaultAppDesc: '.docx、.xlsx、.pptx ファイルをダブルクリックしたとき简极Officeで開きます。',
-    setDefaultAppIs: '简极Officeはすでに既定のアプリです。',
+    setDefaultAppDesc: '.docx、.xlsx、.pptx ファイルをダブルクリックしたとき简境Officeで開きます。',
+    setDefaultAppIs: '简境Officeはすでに既定のアプリです。',
     setDefaultAppOther: '現在の既定：{app}',
     setDefaultAppSet: '既定にする',
     setDefaultAppOpenSettings: 'システム設定を開く',
@@ -3376,11 +3382,11 @@ export const strings = {
     setGrpExperimental: '試験的な機能',
     setVoiceControl: '音声コントロール',
     setVoiceControlDesc:
-      'コマンドを話すか入力すると、简极Officeが開いているドキュメントを編集したり、ほかのアプリを開いて読み取り、操作したりします。サインイン中は、音声とコマンドが認識と実行のために简极Officeに送信されます。オンにすると、タブバーにマイクボタンが追加されます。',
+      'コマンドを話すか入力すると、简境Officeが開いているドキュメントを編集したり、ほかのアプリを開いて読み取り、操作したりします。サインイン中は、音声とコマンドが認識と実行のために简境Officeに送信されます。オンにすると、タブバーにマイクボタンが追加されます。',
     setSecAbout: '情報',
     setSecIntegrations: '連携',
     setSecSkills: 'スキル',
-    intgHeroTitle: 'AI アシスタントから简极Officeを使う',
+    intgHeroTitle: 'AI アシスタントから简境Officeを使う',
     intgHeroDesc:
       '接続すると、Claude Code、Codex、Cursor、Claude Desktop などのアシスタントが Word、Excel、PowerPoint、PDF、Markdown ファイルの作成・変換・読み取り・編集を代行します。すべてこの PC 上で完結し、何もアップロードされません。',
     intgHeroStep1:
@@ -3391,14 +3397,14 @@ export const strings = {
     intgStep1Desc:
       'このパソコンで見つかったアシスタントだけを表示しています。実際に使っているものにだけインストールすれば十分で、すべてに入れる必要はありません。',
     intgStep1Update:
-      '简极Officeの更新で新しいスキルが届くと、そのアシスタントの横に「更新」ボタンが表示されます。',
+      '简境Officeの更新で新しいスキルが届くと、そのアシスタントの横に「更新」ボタンが表示されます。',
     intgSkillVersion: 'スキル {v}',
     intgStateMissing: 'スキル未インストール',
     intgSharedReaders: '{list} が共通で読み込む skills フォルダー',
     intgStateInstalled: 'スキル {v} をインストール済み · 次のチャットから使えます',
     intgLegacyTitle: '古い skill のコピー',
     intgLegacyDesc:
-      '简极Officeはかつて各ツールのフォルダーごとにコピーを書き込んでいました。まだ {n} 個残っています:ツールはそれらを読み続けるため、現在の skill に更新されません。',
+      '简境Officeはかつて各ツールのフォルダーごとにコピーを書き込んでいました。まだ {n} 個残っています:ツールはそれらを読み続けるため、現在の skill に更新されません。',
     intgLegacyClean: '古いコピーを削除',
     intgLegacyCleaned:
       '古いコピーを {n} 個削除しました。手動で編集した {k} 個はそのまま残しました。',
@@ -3407,7 +3413,7 @@ export const strings = {
     intgOtherDesc:
       '次の 3 つの方法からどれか 1 つを選んでください。どれも同じスキルをインストールするので、複数行う必要はありません。',
     intgOtherFolderTitle: 'SKILL.md フォルダーを読むアシスタント全般',
-    intgOtherFolderDesc: 'その skills フォルダーを選ぶと、简极Officeがファイルを書き込みます。',
+    intgOtherFolderDesc: 'その skills フォルダーを選ぶと、简境Officeがファイルを書き込みます。',
     intgOtherZipTitle: 'ファイルをアシスタントに渡す',
     intgOtherZipDesc: 'スキルを zip で保存し、アシスタントにインストールを頼みます。',
     intgOtherNpxTitle: 'skills コマンドで入れる（Node.js が必要）',
@@ -3417,21 +3423,21 @@ export const strings = {
     intgStep2Desc: 'アシスタントで新しいチャットを開き、普通の言葉で頼んでください。例：',
     intgExample1: '~/Downloads/report.md を Word 文書にして',
     intgExample2: '第 3 四半期の業績について 6 枚のスライドを作って',
-    intgExample3: 'budget.xlsx を PDF に変換して简极Officeで開いて',
+    intgExample3: 'budget.xlsx を PDF に変換して简境Officeで開いて',
     intgStep2Note:
-      'アシスタントがコマンドラインまたは MCP 経由で简极Officeを自分で呼び出します。あなたが入力する必要はありません。',
+      'アシスタントがコマンドラインまたは MCP 経由で简境Officeを自分で呼び出します。あなたが入力する必要はありません。',
     intgCliPartTitle: 'CLI · コマンドライン + skill',
     intgCliPartDesc:
-      'ターミナルコマンドを実行できるアシスタント（Claude Code、Codex、Cursor など）向け。skill をインストールすると、アシスタントが自分で jianjioffice コマンドラインを呼び出してファイルを作成・変換・読み取り・編集します。コマンドを入力する必要はありません。',
+      'ターミナルコマンドを実行できるアシスタント（Claude Code、Codex、Cursor など）向け。skill をインストールすると、アシスタントが自分で jianjingoffice コマンドラインを呼び出してファイルを作成・変換・読み取り・編集します。コマンドを入力する必要はありません。',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP は AI アシスタントが外部ツールを呼び出すための共通プロトコルです。アシスタントがコマンドを実行できない場合（Claude Desktop など）や、简极Officeのウィンドウを直接操作させたい場合に使います。下の 2 つの方法からどちらか 1 つを選んでください。',
+      'MCP は AI アシスタントが外部ツールを呼び出すための共通プロトコルです。アシスタントがコマンドを実行できない場合（Claude Desktop など）や、简境Officeのウィンドウを直接操作させたい場合に使います。下の 2 つの方法からどちらか 1 つを選んでください。',
     intgMcpStdioTitle: 'アシスタントが起動する（推奨）',
     intgMcpStdioDesc:
-      'アシスタントが jianjioffice mcp を自分で起動します。ここで何かをオンにする必要はなく、简极Officeを開いておく必要もありません。機能は CLI と同じです。',
+      'アシスタントが jianjingoffice mcp を自分で起動します。ここで何かをオンにする必要はなく、简境Officeを開いておく必要もありません。機能は CLI と同じです。',
     intgMcpHttpTitle: 'ローカル HTTP サーバー',
     intgMcpHttpDesc:
-      '简极Office内で動作し、アシスタントは URL で接続します。Word、PowerPoint、Excel のエディター上で文書が段階的に生成される様子を見られます。简极Officeを開いたままにする必要があります。',
+      '简境Office内で動作し、アシスタントは URL で接続します。Word、PowerPoint、Excel のエディター上で文書が段階的に生成される様子を見られます。简境Officeを開いたままにする必要があります。',
     intgMcpHttpAdvanced: '詳細：その他のエンドポイントとログ',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'ターミナルで一度だけ実行します：',
@@ -3440,10 +3446,10 @@ export const strings = {
       'これを MCP サーバー設定（JSON ファイル、または設定の「MCP サーバーを追加」）に追加します：',
     intgMcpNote:
       'スキルと MCP は併用できます。アシスタントがどちらかを選びます。両者の機能はまったく同じです。',
-    intgCliTitle: '上級：コマンドライン jianjioffice',
-    intgCliReady: 'jianjioffice {v} · ターミナルで使えます（{path}）',
+    intgCliTitle: '上級：コマンドライン jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · ターミナルで使えます（{path}）',
     intgCliNotOnPath:
-      'jianjioffice {v} · ターミナルの PATH にありません。アシスタントは ~/.jianjioffice/launcher 経由で見つけられるため、スキルは動作します。自分で jianjioffice を入力したい場合は一度だけ次を実行：',
+      'jianjingoffice {v} · ターミナルの PATH にありません。アシスタントは ~/.jianjingoffice/launcher 経由で見つけられるため、スキルは動作します。自分で jianjingoffice を入力したい場合は一度だけ次を実行：',
     intgCliLauncher: 'ランチャーフォルダー',
     intgStateOutdated: 'インストール済み {v}、{next} に更新できます',
     intgStateModified: 'インストール済み {v}（変更されています）',
@@ -3468,10 +3474,10 @@ export const strings = {
     intgSavedTo: '{path} に保存しました',
     intgCopied: 'コピーしました',
     intgCliEphemeral:
-      '先に简极Officeを「アプリケーション」に移してから、コマンドラインを使ってください。',
+      '先に简境Officeを「アプリケーション」に移してから、コマンドラインを使ってください。',
     intgCopyPath: 'パスをコピー',
     intgCliNeedsUpdate:
-      'このスキルにはコマンドライン {v} 以降が必要です。简极Officeを更新してください。',
+      'このスキルにはコマンドライン {v} 以降が必要です。简境Officeを更新してください。',
     intgLoading: '確認中…',
     intgUpdateDue: 'スキルの更新があります',
     setSecCloudSync: 'クラウド同期',
@@ -3492,13 +3498,13 @@ export const strings = {
     setAiEndpointAdd: 'エンドポイントを追加',
     setAiEndpointRemove: '削除',
     setAiEndpointName: '名前',
-    setAiJianjiOfficeHint: '简极Officeアカウントでサインインするため、API キーは不要です。',
+    setAiJianjingOfficeHint: '简境Officeアカウントでサインインするため、API キーは不要です。',
     setAiCodexPath: 'Codex 実行ファイル',
     setAiCodexPathHint: 'カスタムインストール時のみ指定します。空欄なら自動検出します。',
     setAiCodexAutoPlaceholder: '自動検出（推奨）',
     setAiCodexHint: 'ローカルでサインイン済みの Codex CLI を使用します。API キーは不要です。',
     setAiByokNote:
-      'チャットは自分のキーを使用します。画像生成とメディア解析は「AI メディア」の設定に従い、Web 検索は引き続き简极Officeのサインインまたは無料ソースを使用します。',
+      'チャットは自分のキーを使用します。画像生成とメディア解析は「AI メディア」の設定に従い、Web 検索は引き続き简境Officeのサインインまたは無料ソースを使用します。',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -3512,9 +3518,9 @@ export const strings = {
     setAiMaxTokensDesc:
       '1 ターンの出力予算です。推論モデルは思考にも消費するため、使い切ると返信が空になることがあります。その場合は値を大きくしてください。',
     setSecAiMedia: 'AI メディアと検索',
-    setAiMediaJianjiOfficeHint: '画像生成と画像/動画解析は简极Officeのサインインを使用します。',
-    setAiSearchJianjiOfficeHint:
-      'Web 検索と画像検索は简极Officeのサインインを使用します。サインアウト時やクラウドツールがオフのときは無料ソースにフォールバックします。',
+    setAiMediaJianjingOfficeHint: '画像生成と画像/動画解析は简境Officeのサインインを使用します。',
+    setAiSearchJianjingOfficeHint:
+      'Web 検索と画像検索は简境Officeのサインインを使用します。サインアウト時やクラウドツールがオフのときは無料ソースにフォールバックします。',
     setAiSearchSerperHint: 'Serper はあなたのキーで Web 検索と画像検索の両方を提供します。',
     setAiSearchSerplyHint: 'Serply はあなたのキーで Web 検索と画像検索の両方を提供します。',
     setAiSearchSearchApiHint: 'SearchApi はあなたのキーで Web 検索と画像検索の両方を提供します。',
@@ -3531,19 +3537,19 @@ export const strings = {
     setAiCapFileSearch: 'ローカルファイル検索',
     setAiSharedKeyHint:
       '同じプロバイダーのキーと Base URL は各機能で共有されます。一度入力すれば済みます。',
-    setAiGskTools: 'JianjiOffice クラウドツール',
+    setAiGskTools: 'JianjingOffice クラウドツール',
     setAiGskToolsDesc:
-      'プロバイダーが简极Officeのとき、Web 検索・画像生成・メディア解析は简极Office経由でクレジットを消費します。オフにすると検索は無料ソースを使い、简极Officeの画像ツールは利用できません。',
+      'プロバイダーが简境Officeのとき、Web 検索・画像生成・メディア解析は简境Office経由でクレジットを消費します。オフにすると検索は無料ソースを使い、简境Officeの画像ツールは利用できません。',
     setGithub: 'オープンソース',
     starOnGitHub: 'GitHub でスターを付ける',
-    starPromptTitle: 'JianjiOffice はいかがですか？',
-    starPromptTitleN: '简极Officeで {n} 件のドキュメントを開きました',
+    starPromptTitle: 'JianjingOffice はいかがですか？',
+    starPromptTitleN: '简境Officeで {n} 件のドキュメントを開きました',
     starPromptBody:
-      '简极Officeは無料のオープンソースソフトウェアです。GitHub のスターがチームへの何よりの応援になります。',
+      '简境Officeは無料のオープンソースソフトウェアです。GitHub のスターがチームへの何よりの応援になります。',
     starPromptGo: 'スターを付ける',
     starPromptDone: 'スター済み',
     starPromptLater: 'あとで',
-    onbStarHint: '简极Officeが気に入ったら、GitHub でスターをお願いします。',
+    onbStarHint: '简境Officeが気に入ったら、GitHub でスターをお願いします。',
     setEmail: 'メール',
     setNotLoggedIn: '未ログイン',
     setViewUsage: '使用状況を見る',
@@ -3559,14 +3565,14 @@ export const strings = {
     appMenu: 'メニュー',
     newTab: '新しいタブ',
     // First-run onboarding
-    onbTitle1: 'JianjiOffice へようこそ',
+    onbTitle1: 'JianjingOffice へようこそ',
     onbSubtitle1: '初のオープンソース AI ネイティブ Office スイート',
     onbBody1:
       '文書の作成、表計算、プレゼン作成、PDF のレビュー。あらゆるステップに AI が組み込まれています。',
     onbTitle2: 'これはまだ始まりにすぎません',
     onbBody2:
-      '简极Officeはまだアルファ版です。GenTeam のグループチャットに参加して、フィードバックを共有し、今後の開発を一緒に形作りましょう。',
-    onbCredits: 'アクティブな貢献者への特典 **1,000+简极Officeクレジット**',
+      '简境Officeはまだアルファ版です。GenTeam のグループチャットに参加して、フィードバックを共有し、今後の開発を一緒に形作りましょう。',
+    onbCredits: 'アクティブな貢献者への特典 **1,000+简境Officeクレジット**',
     onbJoinGenTeam: 'GenTeam に参加',
     onbSkip: 'スキップ',
     onbNext: '次へ',
@@ -3574,10 +3580,10 @@ export const strings = {
     onbStepAria: '{total} ページ中 {n} ページ目',
     onbTitle3: 'すべての人に無料',
     onbBody3: 'ライセンス料なし、広告なし、透かしなし。',
-    onbNote3: 'AI 機能は简极Officeクレジットを消費する場合があります。',
+    onbNote3: 'AI 機能は简境Officeクレジットを消費する場合があります。',
     onbBack: '戻る',
     intgSkillsDesc:
-      '简极Officeは自身のスキルフォルダ内のスキルのみ使用します。フォルダまたは zip からの読み込みはスキル全体をコピーします。読み込み時に何も実行されません。',
+      '简境Officeは自身のスキルフォルダ内のスキルのみ使用します。フォルダまたは zip からの読み込みはスキル全体をコピーします。読み込み時に何も実行されません。',
     intgSkillsEmpty: 'スキルはまだインストールされていません。',
     intgSkillsImportFolder: 'フォルダを読み込む…',
     intgSkillsImportZip: 'スキルパッケージを読み込む（zip / .md）…',
@@ -3587,7 +3593,7 @@ export const strings = {
     intgSkillsImportFailed: '読み込みに失敗しました：{reason}',
     intgSkillsRemove: '削除',
     intgSkillsRemoveConfirm:
-      'スキル「{name}」を削除しますか？フォルダーは简极Officeから削除されます。',
+      'スキル「{name}」を削除しますか？フォルダーは简境Officeから削除されます。',
     intgSkillsRemoved: '{name} を削除しました',
     skillDetailClose: '閉じる',
     skillDetailLoading: '手順を読み込み中…',
@@ -3682,7 +3688,7 @@ export const strings = {
     askSavedAs: '저장됨: {name}',
     askSaveFailed: '저장하지 못했습니다: {error}',
     askEmptyCorpus: '지식 베이스가 비어 있습니다. 먼저 파일을 즐겨찾기한 후 질문해 주세요.',
-    askNeedsLogin: 'AI 채팅을 사용하려면 JianjiOffice에 로그인하세요.',
+    askNeedsLogin: 'AI 채팅을 사용하려면 JianjingOffice에 로그인하세요.',
     askPlaceholder: '즐겨찾기한 파일에 대해 질문…',
     askMentionTitle: '지식 베이스 파일 참조',
     askMentionEmpty: '일치하는 지식 베이스 파일이 없습니다',
@@ -3712,13 +3718,13 @@ export const strings = {
     askUnknownError: 'AI 요청에 실패했습니다. 다시 시도해 주세요.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'JianjiOffice AI로 웹에서 만든 프로젝트입니다. 편집은 브라우저에서 계속됩니다. 프로젝트를 클릭하면 열립니다.',
+      'JianjingOffice AI로 웹에서 만든 프로젝트입니다. 편집은 브라우저에서 계속됩니다. 프로젝트를 클릭하면 열립니다.',
     cloudSearchPlaceholder: '프로젝트 {n}개 검색…',
     cloudNoResults: '일치하는 프로젝트가 없습니다.',
     cloudSortRecent: '최신순',
     cloudSortOldest: '오래된순',
     cloudRefresh: '새로고침',
-    cloudLoginHint: 'JianjiOffice 계정에 로그인하면 웹에서 만든 프로젝트를 볼 수 있습니다.',
+    cloudLoginHint: 'JianjingOffice 계정에 로그인하면 웹에서 만든 프로젝트를 볼 수 있습니다.',
     cloudEmpty: '아직 웹 프로젝트가 없습니다.',
     cloudError: '불러오지 못했습니다. 나중에 다시 시도해 주세요.',
     cloudRetry: '다시 시도',
@@ -3834,9 +3840,9 @@ export const strings = {
     // Account
     account: '계정',
     login: '로그인',
-    loginJianjiOffice: 'JianjiOffice 계정으로 로그인',
+    loginJianjingOffice: 'JianjingOffice 계정으로 로그인',
     loggedIn: '로그인됨',
-    loggedInJianjiOffice: 'JianjiOffice에 로그인됨',
+    loggedInJianjingOffice: 'JianjingOffice에 로그인됨',
     waitingLogin: '브라우저 로그인을 기다리는 중… 클릭하면 로그인 페이지를 다시 엽니다',
     waitingShort: '로그인 대기 중…',
     loginTimeout: '로그인 시간이 초과되었습니다. 클릭하여 다시 시도',
@@ -3844,18 +3850,19 @@ export const strings = {
     loginOpenManually: '브라우저가 열리지 않았나요? 여기를 클릭해 직접 열기',
     loginOpenShort: '로그인 페이지 직접 열기',
     loginCopyUrl: '로그인 링크 복사',
-    accountSignInLead: 'JianjiOffice에 로그인하여 AI 기능과 크레딧 사용',
+    accountSignInLead: 'JianjingOffice에 로그인하여 AI 기능과 크레딧 사용',
     accountWaitingLead: '브라우저에서 로그인을 기다리는 중…',
     loginReopenPage: '로그인 페이지 다시 열기',
     loginRetry: '다시 로그인',
     loginCopied: '복사됨',
-    loginNetworkError: 'JianjiOffice에 연결할 수 없습니다. 네트워크 또는 프록시 설정을 확인하세요',
+    loginNetworkError:
+      'JianjingOffice에 연결할 수 없습니다. 네트워크 또는 프록시 설정을 확인하세요',
     loginExpired: '로그인이 만료되었습니다. 클릭하여 다시 시도',
     loginFailed: '로그인에 실패했습니다. 클릭하여 다시 시도',
     loggingOut: '로그아웃 중…',
-    confirmSignOutTitle: 'JianjiOffice에서 로그아웃할까요?',
+    confirmSignOutTitle: 'JianjingOffice에서 로그아웃할까요?',
     confirmSignOutBody:
-      'JianjiOffice 계정을 사용하는 AI 기능은 다시 로그인할 때까지 작동하지 않습니다.',
+      'JianjingOffice 계정을 사용하는 AI 기능은 다시 로그인할 때까지 작동하지 않습니다.',
     logout: '로그아웃',
     credits: '크레딧',
     creditsTip: '크레딧 사용 내역 보기',
@@ -3870,7 +3877,7 @@ export const strings = {
       '끄면 실행 시나 백그라운드에서 새 버전을 확인하지 않습니다. 도움말 › 업데이트 확인에서 직접 확인할 수 있습니다.',
     setSilentInstall: '업데이트 자동 설치',
     setSilentInstallDesc:
-      '켜면 백그라운드 검사에서 발견된 새 버전을 조용히 다운로드하고 JianjiOffice를 종료할 때 설치합니다. 작업 중에는 방해하거나 다시 시작하지 않습니다. 끄면 업데이트 알림이 표시되어 직접 시점을 정할 수 있습니다.',
+      '켜면 백그라운드 검사에서 발견된 새 버전을 조용히 다운로드하고 JianjingOffice를 종료할 때 설치합니다. 작업 중에는 방해하거나 다시 시작하지 않습니다. 끄면 업데이트 알림이 표시되어 직접 시점을 정할 수 있습니다.',
     updateChannel: '업데이트 채널',
     channelStable: '안정 버전',
     channelBeta: '베타 버전',
@@ -3890,7 +3897,7 @@ export const strings = {
     saveLocation: '저장 위치',
     setRestoreSession: '지난번 문서 다시 열기',
     setRestoreSessionDesc:
-      'JianjiOffice를 닫을 때 열려 있던 문서를 다음 실행 시 자동으로 다시 엽니다.',
+      'JianjingOffice를 닫을 때 열려 있던 문서를 다음 실행 시 자동으로 다시 엽니다.',
     setExcludedFolders: '제외된 폴더',
     setExcludedFoldersDesc: '이 폴더 안의 파일은 최근 목록, 검색, 세션 복원에서 제외됩니다.',
     setExcludedFoldersAdd: '폴더 추가…',
@@ -3935,8 +3942,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       '.doc, .odt, .hwp, .ods, .odp 파일을 열기 전에 어떤 내용이 유지되는지 안내합니다. 끄면 바로 다른 이름으로 저장이 열립니다.',
     setDefaultApp: 'Office 문서 기본 앱',
-    setDefaultAppDesc: '.docx, .xlsx, .pptx 파일을 두 번 클릭하면 JianjiOffice로 엽니다.',
-    setDefaultAppIs: 'JianjiOffice가 이미 기본 앱입니다.',
+    setDefaultAppDesc: '.docx, .xlsx, .pptx 파일을 두 번 클릭하면 JianjingOffice로 엽니다.',
+    setDefaultAppIs: 'JianjingOffice가 이미 기본 앱입니다.',
     setDefaultAppOther: '현재 기본 앱: {app}',
     setDefaultAppSet: '기본으로 설정',
     setDefaultAppOpenSettings: '시스템 설정 열기',
@@ -3988,11 +3995,11 @@ export const strings = {
     setGrpExperimental: '실험적 기능',
     setVoiceControl: '음성 제어',
     setVoiceControlDesc:
-      '명령을 말하거나 입력하면 JianjiOffice가 열려 있는 문서를 편집하거나 다른 앱을 대신 열고 읽고 조작합니다. 로그인한 상태에서는 음성과 명령이 인식 및 실행을 위해 JianjiOffice로 전송됩니다. 켜면 탭 막대에 마이크 버튼이 추가됩니다.',
+      '명령을 말하거나 입력하면 JianjingOffice가 열려 있는 문서를 편집하거나 다른 앱을 대신 열고 읽고 조작합니다. 로그인한 상태에서는 음성과 명령이 인식 및 실행을 위해 JianjingOffice로 전송됩니다. 켜면 탭 막대에 마이크 버튼이 추가됩니다.',
     setSecAbout: '정보',
     setSecIntegrations: '연동',
     setSecSkills: '스킬',
-    intgHeroTitle: 'AI 어시스턴트에서 JianjiOffice 사용하기',
+    intgHeroTitle: 'AI 어시스턴트에서 JianjingOffice 사용하기',
     intgHeroDesc:
       '연결하면 Claude Code, Codex, Cursor, Claude Desktop 등의 어시스턴트가 Word, Excel, PowerPoint, PDF, Markdown 파일을 대신 만들고 변환하고 읽고 편집합니다. 모두 이 컴퓨터에서 처리되며 어떤 내용도 업로드되지 않습니다.',
     intgHeroStep1: '연결 방식 선택: 어시스턴트가 터미널 명령을 실행할 수 있으면 CLI, 없으면 MCP',
@@ -4002,14 +4009,14 @@ export const strings = {
     intgStep1Desc:
       '이 컴퓨터에서 발견된 어시스턴트만 표시됩니다. 실제로 사용하는 하나에만 설치하면 되고, 모두 설치할 필요는 없습니다.',
     intgStep1Update:
-      'JianjiOffice 업데이트에 새 스킬이 포함되면 해당 어시스턴트 옆에 업데이트 버튼이 나타납니다.',
+      'JianjingOffice 업데이트에 새 스킬이 포함되면 해당 어시스턴트 옆에 업데이트 버튼이 나타납니다.',
     intgSkillVersion: '스킬 {v}',
     intgStateMissing: '스킬 미설치',
     intgSharedReaders: '{list}이(가) 함께 읽는 공용 스킬 폴더',
     intgStateInstalled: '스킬 {v} 설치됨 · 다음 대화부터 사용 가능',
     intgLegacyTitle: '오래된 skill 사본',
     intgLegacyDesc:
-      'JianjiOffice는 예전에 각 도구 폴더마다 사본을 썼습니다. 아직 {n}개가 남아 있습니다: 도구가 계속 읽기 때문에 현재 skill로 갱신되지 않습니다.',
+      'JianjingOffice는 예전에 각 도구 폴더마다 사본을 썼습니다. 아직 {n}개가 남아 있습니다: 도구가 계속 읽기 때문에 현재 skill로 갱신되지 않습니다.',
     intgLegacyClean: '오래된 사본 삭제',
     intgLegacyCleaned: '오래된 사본 {n}개를 삭제했고, 직접 수정한 {k}개는 그대로 두었습니다.',
     intgLegacyFailed: '오래된 사본을 삭제하지 못했습니다: {msg}',
@@ -4017,7 +4024,7 @@ export const strings = {
     intgOtherDesc:
       '다음 세 가지 방법 중 하나만 선택하세요. 모두 같은 스킬을 설치하므로 여러 번 할 필요가 없습니다.',
     intgOtherFolderTitle: 'SKILL.md 폴더를 읽는 모든 어시스턴트',
-    intgOtherFolderDesc: '해당 skills 폴더를 선택하면 JianjiOffice가 파일을 기록합니다.',
+    intgOtherFolderDesc: '해당 skills 폴더를 선택하면 JianjingOffice가 파일을 기록합니다.',
     intgOtherZipTitle: '파일을 어시스턴트에게 전달',
     intgOtherZipDesc: '스킬을 zip으로 저장한 뒤 어시스턴트에게 설치를 요청하세요.',
     intgOtherNpxTitle: 'skills 명령으로 설치(Node.js 필요)',
@@ -4027,21 +4034,21 @@ export const strings = {
     intgStep2Desc: '어시스턴트에서 새 대화를 열고 평소 말투로 요청하세요. 예:',
     intgExample1: '~/Downloads/report.md를 Word 문서로 만들어 줘',
     intgExample2: '3분기 실적을 소개하는 6장짜리 슬라이드를 만들어 줘',
-    intgExample3: 'budget.xlsx를 PDF로 변환해서 JianjiOffice에서 열어 줘',
+    intgExample3: 'budget.xlsx를 PDF로 변환해서 JianjingOffice에서 열어 줘',
     intgStep2Note:
-      '어시스턴트가 명령줄 또는 MCP를 통해 JianjiOffice를 직접 호출하므로 여러분이 입력할 필요가 없습니다.',
+      '어시스턴트가 명령줄 또는 MCP를 통해 JianjingOffice를 직접 호출하므로 여러분이 입력할 필요가 없습니다.',
     intgCliPartTitle: 'CLI · 명령줄 + skill',
     intgCliPartDesc:
-      '터미널 명령을 실행할 수 있는 어시스턴트(Claude Code, Codex, Cursor 등)용입니다. skill을 설치하면 어시스턴트가 스스로 jianjioffice 명령줄을 호출해 파일을 만들고 변환하고 읽고 편집합니다. 명령을 직접 입력할 필요가 없습니다.',
+      '터미널 명령을 실행할 수 있는 어시스턴트(Claude Code, Codex, Cursor 등)용입니다. skill을 설치하면 어시스턴트가 스스로 jianjingoffice 명령줄을 호출해 파일을 만들고 변환하고 읽고 편집합니다. 명령을 직접 입력할 필요가 없습니다.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP는 AI 어시스턴트가 외부 도구를 호출하는 공통 프로토콜입니다. 어시스턴트가 명령을 실행할 수 없거나(예: Claude Desktop) JianjiOffice 창을 직접 조작하게 하려면 이 방식을 사용하세요. 아래 두 방법 중 하나를 선택하면 됩니다.',
+      'MCP는 AI 어시스턴트가 외부 도구를 호출하는 공통 프로토콜입니다. 어시스턴트가 명령을 실행할 수 없거나(예: Claude Desktop) JianjingOffice 창을 직접 조작하게 하려면 이 방식을 사용하세요. 아래 두 방법 중 하나를 선택하면 됩니다.',
     intgMcpStdioTitle: '어시스턴트가 실행(권장)',
     intgMcpStdioDesc:
-      '어시스턴트가 jianjioffice mcp를 직접 실행합니다. 여기서 켤 것이 없고 JianjiOffice가 열려 있을 필요도 없습니다. 기능은 CLI와 같습니다.',
+      '어시스턴트가 jianjingoffice mcp를 직접 실행합니다. 여기서 켤 것이 없고 JianjingOffice가 열려 있을 필요도 없습니다. 기능은 CLI와 같습니다.',
     intgMcpHttpTitle: '로컬 HTTP 서버',
     intgMcpHttpDesc:
-      'JianjiOffice 안에서 실행되며 어시스턴트가 URL로 연결합니다. Word, PowerPoint, Excel 편집기에서 문서가 단계별로 만들어지는 과정을 볼 수 있습니다. JianjiOffice를 열어 두어야 합니다.',
+      'JianjingOffice 안에서 실행되며 어시스턴트가 URL로 연결합니다. Word, PowerPoint, Excel 편집기에서 문서가 단계별로 만들어지는 과정을 볼 수 있습니다. JianjingOffice를 열어 두어야 합니다.',
     intgMcpHttpAdvanced: '고급: 기타 주소와 로그',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: '터미널에서 한 번만 실행하세요:',
@@ -4050,10 +4057,10 @@ export const strings = {
       '이 내용을 해당 어시스턴트의 MCP 서버 설정(JSON 파일 또는 설정의 "MCP 서버 추가")에 추가하세요:',
     intgMcpNote:
       '스킬과 MCP는 함께 설정할 수 있으며 어시스턴트가 하나를 선택합니다. 두 방식이 하는 일은 완전히 같습니다.',
-    intgCliTitle: '고급: 명령줄 jianjioffice',
-    intgCliReady: 'jianjioffice {v} · 터미널에서 바로 사용 가능({path})',
+    intgCliTitle: '고급: 명령줄 jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · 터미널에서 바로 사용 가능({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · 터미널 PATH에 없습니다. 어시스턴트는 ~/.jianjioffice/launcher로 찾을 수 있어 스킬은 정상 작동합니다. 직접 jianjioffice를 입력하려면 한 번만 실행:',
+      'jianjingoffice {v} · 터미널 PATH에 없습니다. 어시스턴트는 ~/.jianjingoffice/launcher로 찾을 수 있어 스킬은 정상 작동합니다. 직접 jianjingoffice를 입력하려면 한 번만 실행:',
     intgCliLauncher: '런처 폴더',
     intgStateOutdated: '설치됨 {v}, {next}(으)로 업데이트 가능',
     intgStateModified: '설치됨 {v} (수정됨)',
@@ -4077,9 +4084,9 @@ export const strings = {
     intgSaveZipTitle: '스킬 저장',
     intgSavedTo: '{path}에 저장됨',
     intgCopied: '복사됨',
-    intgCliEphemeral: '먼저 JianjiOffice를 응용 프로그램 폴더로 옮긴 뒤 명령줄을 사용하세요.',
+    intgCliEphemeral: '먼저 JianjingOffice를 응용 프로그램 폴더로 옮긴 뒤 명령줄을 사용하세요.',
     intgCopyPath: '경로 복사',
-    intgCliNeedsUpdate: '이 스킬은 명령줄 {v} 이상이 필요합니다. JianjiOffice를 업데이트하세요.',
+    intgCliNeedsUpdate: '이 스킬은 명령줄 {v} 이상이 필요합니다. JianjingOffice를 업데이트하세요.',
     intgLoading: '확인 중…',
     intgUpdateDue: '스킬 업데이트 가능',
     setSecCloudSync: '클라우드 동기화',
@@ -4100,13 +4107,13 @@ export const strings = {
     setAiEndpointAdd: '엔드포인트 추가',
     setAiEndpointRemove: '삭제',
     setAiEndpointName: '이름',
-    setAiJianjiOfficeHint: 'JianjiOffice 로그인으로 사용하며 API 키가 필요 없습니다.',
+    setAiJianjingOfficeHint: 'JianjingOffice 로그인으로 사용하며 API 키가 필요 없습니다.',
     setAiCodexPath: 'Codex 실행 파일',
     setAiCodexPathHint: '사용자 지정 설치에만 입력하세요. 비워 두면 자동 감지합니다.',
     setAiCodexAutoPlaceholder: '자동 감지(권장)',
     setAiCodexHint: '로컬에서 로그인된 Codex CLI를 사용하므로 API 키가 필요 없습니다.',
     setAiByokNote:
-      '채팅은 내 키를 사용합니다. 이미지 생성과 미디어 분석은 「AI 미디어」 설정을 따르며, 웹 검색은 여전히 JianjiOffice 로그인 또는 무료 소스를 사용합니다.',
+      '채팅은 내 키를 사용합니다. 이미지 생성과 미디어 분석은 「AI 미디어」 설정을 따르며, 웹 검색은 여전히 JianjingOffice 로그인 또는 무료 소스를 사용합니다.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -4120,10 +4127,10 @@ export const strings = {
     setAiMaxTokensDesc:
       '한 턴의 출력 예산입니다. 추론 모델은 생각하는 데 소모하므로 예산이 떨어지면 응답이 비어 올 수 있습니다. 그럴 때 값을 키우세요.',
     setSecAiMedia: 'AI 미디어 및 검색',
-    setAiMediaJianjiOfficeHint:
-      '이미지 생성과 이미지/동영상 분석은 JianjiOffice 로그인을 사용합니다.',
-    setAiSearchJianjiOfficeHint:
-      '웹 검색과 이미지 검색은 JianjiOffice 로그인을 사용합니다. 로그아웃 상태거나 클라우드 도구가 꺼져 있으면 무료 소스로 대체됩니다.',
+    setAiMediaJianjingOfficeHint:
+      '이미지 생성과 이미지/동영상 분석은 JianjingOffice 로그인을 사용합니다.',
+    setAiSearchJianjingOfficeHint:
+      '웹 검색과 이미지 검색은 JianjingOffice 로그인을 사용합니다. 로그아웃 상태거나 클라우드 도구가 꺼져 있으면 무료 소스로 대체됩니다.',
     setAiSearchSerperHint: 'Serper는 내 키로 웹 검색과 이미지 검색을 모두 제공합니다.',
     setAiSearchSerplyHint: 'Serply는 내 키로 웹 검색과 이미지 검색을 모두 제공합니다.',
     setAiSearchSearchApiHint: 'SearchApi는 내 키로 웹 검색과 이미지 검색을 모두 제공합니다.',
@@ -4140,19 +4147,19 @@ export const strings = {
     setAiCapFileSearch: '로컬 파일 검색',
     setAiSharedKeyHint:
       '같은 제공자의 키와 Base URL은 모든 기능에서 공유되므로 한 번만 입력하면 됩니다.',
-    setAiGskTools: 'JianjiOffice 클라우드 도구',
+    setAiGskTools: 'JianjingOffice 클라우드 도구',
     setAiGskToolsDesc:
-      '제공자가 JianjiOffice일 때 웹 검색, 이미지 생성, 미디어 분석은 JianjiOffice를 거쳐 크레딧을 사용합니다. 끄면 검색은 무료 소스를 사용하고 JianjiOffice 이미지 도구는 사용할 수 없습니다.',
+      '제공자가 JianjingOffice일 때 웹 검색, 이미지 생성, 미디어 분석은 JianjingOffice를 거쳐 크레딧을 사용합니다. 끄면 검색은 무료 소스를 사용하고 JianjingOffice 이미지 도구는 사용할 수 없습니다.',
     setGithub: '오픈 소스',
     starOnGitHub: 'GitHub에서 스타 누르기',
-    starPromptTitle: 'JianjiOffice가 마음에 드시나요?',
-    starPromptTitleN: 'JianjiOffice로 문서를 {n}개 열어보셨네요',
+    starPromptTitle: 'JianjingOffice가 마음에 드시나요?',
+    starPromptTitleN: 'JianjingOffice로 문서를 {n}개 열어보셨네요',
     starPromptBody:
-      'JianjiOffice는 무료 오픈 소스 소프트웨어입니다. GitHub 스타 하나가 팀에게 가장 큰 응원이 됩니다.',
+      'JianjingOffice는 무료 오픈 소스 소프트웨어입니다. GitHub 스타 하나가 팀에게 가장 큰 응원이 됩니다.',
     starPromptGo: '스타 누르기',
     starPromptDone: '이미 눌렀어요',
     starPromptLater: '나중에',
-    onbStarHint: 'JianjiOffice가 마음에 들면 GitHub에서 스타를 눌러 주세요.',
+    onbStarHint: 'JianjingOffice가 마음에 들면 GitHub에서 스타를 눌러 주세요.',
     setEmail: '이메일',
     setNotLoggedIn: '로그인되지 않음',
     setViewUsage: '사용량 보기',
@@ -4168,14 +4175,14 @@ export const strings = {
     appMenu: '메뉴',
     newTab: '새 탭',
     // First-run onboarding
-    onbTitle1: 'JianjiOffice에 오신 것을 환영합니다',
+    onbTitle1: 'JianjingOffice에 오신 것을 환영합니다',
     onbSubtitle1: '최초의 오픈소스 AI 네이티브 오피스 제품군',
     onbBody1:
       '문서 작성, 스프레드시트 제작, 프레젠테이션 생성, PDF 검토. 모든 단계에 AI가 녹아 있습니다.',
     onbTitle2: '이제 시작일 뿐입니다',
     onbBody2:
-      'JianjiOffice는 아직 알파 단계입니다. GenTeam 그룹 채팅에 참여해 피드백을 공유하고 앞으로의 방향을 함께 만들어 가세요.',
-    onbCredits: '활발한 기여자를 위한 혜택 **1,000+ JianjiOffice 크레딧**',
+      'JianjingOffice는 아직 알파 단계입니다. GenTeam 그룹 채팅에 참여해 피드백을 공유하고 앞으로의 방향을 함께 만들어 가세요.',
+    onbCredits: '활발한 기여자를 위한 혜택 **1,000+ JianjingOffice 크레딧**',
     onbJoinGenTeam: 'GenTeam 참여하기',
     onbSkip: '건너뛰기',
     onbNext: '다음',
@@ -4183,10 +4190,10 @@ export const strings = {
     onbStepAria: '총 {total}페이지 중 {n}페이지',
     onbTitle3: '모두에게 무료',
     onbBody3: '라이선스 비용 없음, 광고 없음, 워터마크 없음.',
-    onbNote3: 'AI 기능은 JianjiOffice 크레딧을 소모할 수 있습니다.',
+    onbNote3: 'AI 기능은 JianjingOffice 크레딧을 소모할 수 있습니다.',
     onbBack: '이전',
     intgSkillsDesc:
-      'JianjiOffice는 자체 스킬 폴더의 스킬만 사용합니다. 폴더나 zip에서 가져오면 스킬 전체가 복사되며, 가져오기 시 아무것도 실행되지 않습니다.',
+      'JianjingOffice는 자체 스킬 폴더의 스킬만 사용합니다. 폴더나 zip에서 가져오면 스킬 전체가 복사되며, 가져오기 시 아무것도 실행되지 않습니다.',
     intgSkillsEmpty: '설치된 스킬이 없습니다.',
     intgSkillsImportFolder: '폴더 가져오기…',
     intgSkillsImportZip: '스킬 패키지 가져오기(zip / .md)…',
@@ -4196,7 +4203,7 @@ export const strings = {
     intgSkillsImportFailed: '가져오기 실패: {reason}',
     intgSkillsRemove: '제거',
     intgSkillsRemoveConfirm:
-      '스킬 "{name}"을(를) 제거할까요? 해당 폴더가 JianjiOffice에서 삭제됩니다.',
+      '스킬 "{name}"을(를) 제거할까요? 해당 폴더가 JianjingOffice에서 삭제됩니다.',
     intgSkillsRemoved: '{name} 제거됨',
     skillDetailClose: '닫기',
     skillDetailLoading: '지침을 불러오는 중…',
@@ -4293,7 +4300,7 @@ export const strings = {
     askSavedAs: 'Enregistré : {name}',
     askSaveFailed: 'Enregistrement impossible : {error}',
     askEmptyCorpus: 'La base de connaissances est vide : ajoutez d’abord des fichiers favoris.',
-    askNeedsLogin: 'Connectez-vous à JianjiOffice pour utiliser le chat IA.',
+    askNeedsLogin: 'Connectez-vous à JianjingOffice pour utiliser le chat IA.',
     askPlaceholder: 'Posez une question sur vos fichiers…',
     askMentionTitle: 'Référencer un fichier de la base de connaissances',
     askMentionEmpty: 'Aucun fichier de la base ne correspond',
@@ -4324,14 +4331,14 @@ export const strings = {
     askUnknownError: 'La requête IA a échoué. Réessayez.',
     navCloud: '本地项目',
     cloudSubtitle:
-      "Projets créés sur le web avec JianjiOffice AI. L'édition continue dans votre navigateur — cliquez sur un projet pour l'ouvrir.",
+      "Projets créés sur le web avec JianjingOffice AI. L'édition continue dans votre navigateur — cliquez sur un projet pour l'ouvrir.",
     cloudSearchPlaceholder: 'Rechercher parmi {n} projets…',
     cloudNoResults: 'Aucun projet correspondant.',
     cloudSortRecent: 'Récents',
     cloudSortOldest: 'Plus anciens',
     cloudRefresh: 'Actualiser',
     cloudLoginHint:
-      'Connectez-vous à votre compte JianjiOffice pour voir les projets créés sur le web.',
+      'Connectez-vous à votre compte JianjingOffice pour voir les projets créés sur le web.',
     cloudEmpty: 'Aucun projet web pour le moment.',
     cloudError: 'Échec du chargement. Réessayez plus tard.',
     cloudRetry: 'Réessayer',
@@ -4449,9 +4456,9 @@ export const strings = {
     // Account
     account: 'Compte',
     login: 'Se connecter',
-    loginJianjiOffice: 'Se connecter avec JianjiOffice',
+    loginJianjingOffice: 'Se connecter avec JianjingOffice',
     loggedIn: 'Connecté',
-    loggedInJianjiOffice: 'Connecté à JianjiOffice',
+    loggedInJianjingOffice: 'Connecté à JianjingOffice',
     waitingLogin:
       'En attente de la connexion dans le navigateur… Cliquez pour rouvrir la page de connexion',
     waitingShort: 'En attente…',
@@ -4461,19 +4468,19 @@ export const strings = {
     loginOpenShort: 'Ouvrir la page de connexion',
     loginCopyUrl: 'Copier le lien de connexion',
     accountSignInLead:
-      'Connectez-vous à JianjiOffice pour utiliser les fonctions IA et les crédits',
+      'Connectez-vous à JianjingOffice pour utiliser les fonctions IA et les crédits',
     accountWaitingLead: 'En attente de la connexion dans le navigateur…',
     loginReopenPage: 'Rouvrir la page de connexion',
     loginRetry: 'Se reconnecter',
     loginCopied: 'Copié',
     loginNetworkError:
-      'Impossible de joindre JianjiOffice — vérifiez votre réseau ou vos paramètres de proxy',
+      'Impossible de joindre JianjingOffice — vérifiez votre réseau ou vos paramètres de proxy',
     loginExpired: 'L’autorisation a expiré — cliquez pour réessayer',
     loginFailed: 'Échec de la connexion — cliquez pour réessayer',
     loggingOut: 'Déconnexion…',
-    confirmSignOutTitle: 'Se déconnecter de JianjiOffice ?',
+    confirmSignOutTitle: 'Se déconnecter de JianjingOffice ?',
     confirmSignOutBody:
-      'Les fonctions d’IA qui utilisent votre compte JianjiOffice cessent de fonctionner jusqu’à votre reconnexion.',
+      'Les fonctions d’IA qui utilisent votre compte JianjingOffice cessent de fonctionner jusqu’à votre reconnexion.',
     logout: 'Se déconnecter',
     credits: 'Crédits',
     creditsTip: 'Voir le détail de la consommation de crédits',
@@ -4485,10 +4492,10 @@ export const strings = {
     setUpdateRestart: 'Redémarrer et installer',
     setAutoUpdateCheck: 'Rechercher automatiquement les mises à jour',
     setAutoUpdateCheckDesc:
-      'Désactivé, JianjiOffice ne recherche plus de nouvelle version au démarrage ni en arrière-plan. Vous pouvez toujours vérifier via Aide › Rechercher des mises à jour.',
+      'Désactivé, JianjingOffice ne recherche plus de nouvelle version au démarrage ni en arrière-plan. Vous pouvez toujours vérifier via Aide › Rechercher des mises à jour.',
     setSilentInstall: 'Installer les mises à jour silencieusement',
     setSilentInstallDesc:
-      'Si activé, une nouvelle version détectée en arrière-plan est téléchargée silencieusement et installée à la fermeture de JianjiOffice ; rien ne vous interrompt pendant le travail. Sinon, une invite de mise à jour vous laisse choisir le moment.',
+      'Si activé, une nouvelle version détectée en arrière-plan est téléchargée silencieusement et installée à la fermeture de JianjingOffice ; rien ne vous interrompt pendant le travail. Sinon, une invite de mise à jour vous laisse choisir le moment.',
     updateChannel: 'Canal de mise à jour',
     channelStable: 'Stable',
     channelBeta: 'Bêta',
@@ -4508,7 +4515,7 @@ export const strings = {
     saveLocation: "Emplacement d'enregistrement",
     setRestoreSession: 'Rouvrir les documents de la dernière fois',
     setRestoreSessionDesc:
-      'Les documents ouverts à la fermeture de JianjiOffice se rouvrent automatiquement au prochain démarrage.',
+      'Les documents ouverts à la fermeture de JianjingOffice se rouvrent automatiquement au prochain démarrage.',
     setExcludedFolders: 'Dossiers exclus',
     setExcludedFoldersDesc:
       'Les fichiers de ces dossiers sont exclus des récents, de la recherche et de la restauration de session.',
@@ -4557,8 +4564,8 @@ export const strings = {
       'Explique ce qui est conservé avant d’ouvrir un fichier .doc, .odt, .hwp, .ods ou .odp. Désactivé, Enregistrer sous s’ouvre directement.',
     setDefaultApp: 'Application par défaut pour les documents Office',
     setDefaultAppDesc:
-      'Ouvrir les fichiers .docx, .xlsx et .pptx dans JianjiOffice par double-clic.',
-    setDefaultAppIs: 'JianjiOffice est déjà l’application par défaut.',
+      'Ouvrir les fichiers .docx, .xlsx et .pptx dans JianjingOffice par double-clic.',
+    setDefaultAppIs: 'JianjingOffice est déjà l’application par défaut.',
     setDefaultAppOther: 'Par défaut actuellement : {app}',
     setDefaultAppSet: 'Définir par défaut',
     setDefaultAppOpenSettings: 'Ouvrir les réglages système',
@@ -4611,11 +4618,11 @@ export const strings = {
     setGrpExperimental: 'Expérimental',
     setVoiceControl: 'Commande vocale',
     setVoiceControlDesc:
-      'Énoncez ou saisissez une commande et JianjiOffice modifie le document ouvert, ou ouvre, lit et utilise d’autres applications pour vous. Lorsque vous êtes connecté, votre voix et la commande sont envoyées à JianjiOffice pour être reconnues et exécutées. L’activation ajoute un bouton de microphone à la barre d’onglets.',
+      'Énoncez ou saisissez une commande et JianjingOffice modifie le document ouvert, ou ouvre, lit et utilise d’autres applications pour vous. Lorsque vous êtes connecté, votre voix et la commande sont envoyées à JianjingOffice pour être reconnues et exécutées. L’activation ajoute un bouton de microphone à la barre d’onglets.',
     setSecAbout: 'À propos',
     setSecIntegrations: 'Intégrations',
     setSecSkills: 'Compétences',
-    intgHeroTitle: 'Utiliser JianjiOffice depuis votre assistant IA',
+    intgHeroTitle: 'Utiliser JianjingOffice depuis votre assistant IA',
     intgHeroDesc:
       'Une fois connectés, Claude Code, Codex, Cursor, Claude Desktop et les assistants similaires peuvent créer, convertir, lire et modifier vos fichiers Word, Excel, PowerPoint, PDF et Markdown. Tout se passe sur cet ordinateur ; rien n’est envoyé.',
     intgHeroStep1:
@@ -4626,14 +4633,14 @@ export const strings = {
     intgStep1Desc:
       'Seuls les assistants trouvés sur cet ordinateur sont listés. Installez-le dans celui que vous utilisez vraiment ; inutile de le faire pour tous.',
     intgStep1Update:
-      'Quand une mise à jour de JianjiOffice apporte un skill plus récent, un bouton Mettre à jour apparaît à côté de cet assistant.',
+      'Quand une mise à jour de JianjingOffice apporte un skill plus récent, un bouton Mettre à jour apparaît à côté de cet assistant.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'Skill non installé',
     intgSharedReaders: 'Dossier de skills partagé, lu par {list}',
     intgStateInstalled: 'Skill {v} installé · prêt pour votre prochaine discussion',
     intgLegacyTitle: 'Anciennes copies du skill',
     intgLegacyDesc:
-      "JianjiOffice écrivait autrefois une copie dans le dossier de chaque outil. Il en reste {n} : l'outil continue de les lire, donc elles ne reçoivent jamais le skill actuel.",
+      "JianjingOffice écrivait autrefois une copie dans le dossier de chaque outil. Il en reste {n} : l'outil continue de les lire, donc elles ne reçoivent jamais le skill actuel.",
     intgLegacyClean: 'Supprimer les anciennes copies',
     intgLegacyCleaned:
       '{n} anciennes copies supprimées, {k} modifiées à la main laissées en place.',
@@ -4642,7 +4649,7 @@ export const strings = {
     intgOtherDesc:
       "Choisissez une seule de ces trois méthodes. Elles installent toutes le même skill : inutile d'en faire plusieurs.",
     intgOtherFolderTitle: 'Tout assistant qui lit des dossiers SKILL.md',
-    intgOtherFolderDesc: 'Choisissez son dossier skills et JianjiOffice y écrit le fichier.',
+    intgOtherFolderDesc: 'Choisissez son dossier skills et JianjingOffice y écrit le fichier.',
     intgOtherZipTitle: "Remettre le fichier à l'assistant",
     intgOtherZipDesc: "Enregistrez le skill en zip, puis demandez à l'assistant de l'installer.",
     intgOtherNpxTitle: 'Avec la commande skills (nécessite Node.js)',
@@ -4653,21 +4660,21 @@ export const strings = {
       'Ouvrez une nouvelle discussion dans votre assistant et demandez simplement, par exemple :',
     intgExample1: 'Transforme ~/Downloads/report.md en document Word',
     intgExample2: 'Prépare une présentation de 6 diapositives sur nos résultats du T3',
-    intgExample3: 'Convertis budget.xlsx en PDF et ouvre-le dans JianjiOffice',
+    intgExample3: 'Convertis budget.xlsx en PDF et ouvre-le dans JianjingOffice',
     intgStep2Note:
-      "L'assistant appelle lui-même JianjiOffice, par la ligne de commande ou MCP ; vous n'avez jamais à saisir de commande.",
+      "L'assistant appelle lui-même JianjingOffice, par la ligne de commande ou MCP ; vous n'avez jamais à saisir de commande.",
     intgCliPartTitle: 'CLI · ligne de commande + skill',
     intgCliPartDesc:
-      'Pour les assistants capables de lancer des commandes dans le terminal (Claude Code, Codex, Cursor, etc.). Une fois le skill installé, l’assistant appelle lui-même la ligne de commande jianjioffice pour créer, convertir, lire et modifier les fichiers ; vous ne tapez jamais de commande.',
+      'Pour les assistants capables de lancer des commandes dans le terminal (Claude Code, Codex, Cursor, etc.). Une fois le skill installé, l’assistant appelle lui-même la ligne de commande jianjingoffice pour créer, convertir, lire et modifier les fichiers ; vous ne tapez jamais de commande.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP est le protocole commun que les assistants IA utilisent pour appeler des outils externes. Utilisez-le si votre assistant ne peut pas lancer de commandes (Claude Desktop, par exemple) ou si vous voulez qu’il pilote directement la fenêtre JianjiOffice. Choisissez l’une des deux méthodes ci-dessous.',
+      'MCP est le protocole commun que les assistants IA utilisent pour appeler des outils externes. Utilisez-le si votre assistant ne peut pas lancer de commandes (Claude Desktop, par exemple) ou si vous voulez qu’il pilote directement la fenêtre JianjingOffice. Choisissez l’une des deux méthodes ci-dessous.',
     intgMcpStdioTitle: 'Lancé par l’assistant (recommandé)',
     intgMcpStdioDesc:
-      'L’assistant lance lui-même jianjioffice mcp : rien à activer ici, et JianjiOffice n’a pas besoin d’être ouvert. Mêmes fonctions que la CLI.',
+      'L’assistant lance lui-même jianjingoffice mcp : rien à activer ici, et JianjingOffice n’a pas besoin d’être ouvert. Mêmes fonctions que la CLI.',
     intgMcpHttpTitle: 'Serveur HTTP local',
     intgMcpHttpDesc:
-      'Tourne dans JianjiOffice ; l’assistant se connecte à une URL et vous voyez le document se construire pas à pas dans l’éditeur Word, PowerPoint ou Excel. JianjiOffice doit rester ouvert.',
+      'Tourne dans JianjingOffice ; l’assistant se connecte à une URL et vous voyez le document se construire pas à pas dans l’éditeur Word, PowerPoint ou Excel. JianjingOffice doit rester ouvert.',
     intgMcpHttpAdvanced: 'Avancé : autres adresses et journal',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Exécutez ceci une fois dans un terminal :',
@@ -4676,10 +4683,10 @@ export const strings = {
       'Ajoutez ceci à sa configuration de serveurs MCP (un fichier JSON, ou « Ajouter un serveur MCP » dans ses réglages) :',
     intgMcpNote:
       "Le skill et MCP peuvent coexister ; l'assistant choisit l'un des deux. Ils font exactement la même chose.",
-    intgCliTitle: 'Avancé : ligne de commande jianjioffice',
-    intgCliReady: 'jianjioffice {v} · prêt dans votre terminal ({path})',
+    intgCliTitle: 'Avancé : ligne de commande jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · prêt dans votre terminal ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · absent du PATH de votre terminal. Les assistants le trouvent quand même via ~/.jianjioffice/launcher, le skill fonctionne donc. Pour taper jianjioffice vous-même, exécutez ceci une fois :',
+      'jianjingoffice {v} · absent du PATH de votre terminal. Les assistants le trouvent quand même via ~/.jianjingoffice/launcher, le skill fonctionne donc. Pour taper jianjingoffice vous-même, exécutez ceci une fois :',
     intgCliLauncher: 'Dossier du lanceur',
     intgStateOutdated: 'Installé {v}, mise à jour {next} disponible',
     intgStateModified: 'Installé {v} (modifié)',
@@ -4704,10 +4711,10 @@ export const strings = {
     intgSavedTo: 'Enregistré dans {path}',
     intgCopied: 'Copié',
     intgCliEphemeral:
-      "Glissez d'abord JianjiOffice dans Applications, puis utilisez la ligne de commande.",
+      "Glissez d'abord JianjingOffice dans Applications, puis utilisez la ligne de commande.",
     intgCopyPath: 'Copier le chemin',
     intgCliNeedsUpdate:
-      'Ce skill requiert la ligne de commande {v} ou plus récente ; mettez JianjiOffice à jour.',
+      'Ce skill requiert la ligne de commande {v} ou plus récente ; mettez JianjingOffice à jour.',
     intgLoading: 'Vérification…',
     intgUpdateDue: 'Mise à jour du skill disponible',
     setSecCloudSync: 'Synchronisation cloud',
@@ -4728,14 +4735,14 @@ export const strings = {
     setAiEndpointAdd: 'Ajouter un point de terminaison',
     setAiEndpointRemove: 'Supprimer',
     setAiEndpointName: 'Nom',
-    setAiJianjiOfficeHint: 'Utilise votre connexion JianjiOffice ; aucune clé API requise.',
+    setAiJianjingOfficeHint: 'Utilise votre connexion JianjingOffice ; aucune clé API requise.',
     setAiCodexPath: 'Exécutable Codex',
     setAiCodexPathHint:
       'À renseigner uniquement pour une installation personnalisée ; sinon, détection automatique.',
     setAiCodexAutoPlaceholder: 'Détection auto (recommandé)',
     setAiCodexHint: 'Utilise le CLI Codex connecté localement ; aucune clé API requise.',
     setAiByokNote:
-      "Les conversations utilisent votre propre clé. La génération d'images et l'analyse de médias suivent la section « Médias IA » ; la recherche web utilise toujours la connexion JianjiOffice ou des sources gratuites.",
+      "Les conversations utilisent votre propre clé. La génération d'images et l'analyse de médias suivent la section « Médias IA » ; la recherche web utilise toujours la connexion JianjingOffice ou des sources gratuites.",
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -4749,10 +4756,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Budget de sortie pour un tour. Les modèles à raisonnement le dépensent en réflexion ; quand il est épuisé, la réponse arrive vide : augmentez cette valeur.',
     setSecAiMedia: 'Médias IA et recherche',
-    setAiMediaJianjiOfficeHint:
-      "La génération d'images et l'analyse d'images/vidéos utilisent votre connexion JianjiOffice.",
-    setAiSearchJianjiOfficeHint:
-      "La recherche web et d'images utilise votre connexion JianjiOffice ; déconnecté ou avec les outils cloud désactivés, elle se rabat sur des sources gratuites.",
+    setAiMediaJianjingOfficeHint:
+      "La génération d'images et l'analyse d'images/vidéos utilisent votre connexion JianjingOffice.",
+    setAiSearchJianjingOfficeHint:
+      "La recherche web et d'images utilise votre connexion JianjingOffice ; déconnecté ou avec les outils cloud désactivés, elle se rabat sur des sources gratuites.",
     setAiSearchSerperHint:
       "Serper assure la recherche web et la recherche d'images avec votre clé.",
     setAiSearchSerplyHint:
@@ -4772,19 +4779,19 @@ export const strings = {
     setAiCapFileSearch: 'Recherche de fichiers locaux',
     setAiSharedKeyHint:
       "La clé et l'URL de base d'un fournisseur sont partagées entre les capacités ; saisissez-les une seule fois.",
-    setAiGskTools: 'Outils cloud JianjiOffice',
+    setAiGskTools: 'Outils cloud JianjingOffice',
     setAiGskToolsDesc:
-      "Lorsque leur fournisseur est JianjiOffice, la recherche web, la génération d'images et l'analyse de médias passent par JianjiOffice et consomment des crédits ; désactivé, la recherche utilise des sources gratuites et les outils d'image JianjiOffice sont indisponibles.",
+      "Lorsque leur fournisseur est JianjingOffice, la recherche web, la génération d'images et l'analyse de médias passent par JianjingOffice et consomment des crédits ; désactivé, la recherche utilise des sources gratuites et les outils d'image JianjingOffice sont indisponibles.",
     setGithub: 'Open source',
     starOnGitHub: 'Mettre une étoile sur GitHub',
-    starPromptTitle: 'JianjiOffice vous plaît ?',
-    starPromptTitleN: 'Vous avez ouvert {n} documents avec JianjiOffice',
+    starPromptTitle: 'JianjingOffice vous plaît ?',
+    starPromptTitleN: 'Vous avez ouvert {n} documents avec JianjingOffice',
     starPromptBody:
-      'JianjiOffice est gratuit et open source. Une étoile sur GitHub est le meilleur moyen de soutenir l’équipe.',
+      'JianjingOffice est gratuit et open source. Une étoile sur GitHub est le meilleur moyen de soutenir l’équipe.',
     starPromptGo: 'Mettre une étoile',
     starPromptDone: 'Déjà fait',
     starPromptLater: 'Plus tard',
-    onbStarHint: 'Si JianjiOffice vous plaît, mettez-nous une étoile sur GitHub.',
+    onbStarHint: 'Si JianjingOffice vous plaît, mettez-nous une étoile sur GitHub.',
     setEmail: 'E-mail',
     setNotLoggedIn: 'Non connecté',
     setViewUsage: "Voir l'utilisation",
@@ -4800,14 +4807,14 @@ export const strings = {
     appMenu: 'Menu',
     newTab: 'Nouvel onglet',
     // First-run onboarding
-    onbTitle1: 'Bienvenue dans JianjiOffice',
+    onbTitle1: 'Bienvenue dans JianjingOffice',
     onbSubtitle1: 'La première suite bureautique open source et native IA',
     onbBody1:
       'Créez des documents, des feuilles de calcul et des présentations, et relisez des PDF. L’IA est intégrée à chaque étape.',
     onbTitle2: 'Ce n’est qu’un début',
     onbBody2:
-      'JianjiOffice est encore en alpha. Rejoignez la discussion de groupe sur GenTeam pour partager vos retours et façonner la suite.',
-    onbCredits: 'Les contributeurs actifs reçoivent **1 000+ crédits JianjiOffice**',
+      'JianjingOffice est encore en alpha. Rejoignez la discussion de groupe sur GenTeam pour partager vos retours et façonner la suite.',
+    onbCredits: 'Les contributeurs actifs reçoivent **1 000+ crédits JianjingOffice**',
     onbJoinGenTeam: 'Rejoindre GenTeam',
     onbSkip: 'Passer',
     onbNext: 'Suivant',
@@ -4815,10 +4822,10 @@ export const strings = {
     onbStepAria: 'Page {n} sur {total}',
     onbTitle3: 'Gratuit pour tous',
     onbBody3: 'Pas de licence. Pas de publicité. Pas de filigrane.',
-    onbNote3: 'Les fonctions IA peuvent consommer des crédits JianjiOffice.',
+    onbNote3: 'Les fonctions IA peuvent consommer des crédits JianjingOffice.',
     onbBack: 'Retour',
     intgSkillsDesc:
-      'JianjiOffice n’utilise que les compétences de son propre dossier. Importer un dossier ou un zip copie toute la compétence ; rien ne s’exécute à l’import.',
+      'JianjingOffice n’utilise que les compétences de son propre dossier. Importer un dossier ou un zip copie toute la compétence ; rien ne s’exécute à l’import.',
     intgSkillsEmpty: 'Aucune compétence installée.',
     intgSkillsImportFolder: 'Importer un dossier…',
     intgSkillsImportZip: 'Importer un paquet de compétence (zip / .md)…',
@@ -4828,7 +4835,7 @@ export const strings = {
     intgSkillsImportFailed: 'Échec de l’import : {reason}',
     intgSkillsRemove: 'Supprimer',
     intgSkillsRemoveConfirm:
-      'Supprimer la compétence « {name} » ? Son dossier sera supprimé de JianjiOffice.',
+      'Supprimer la compétence « {name} » ? Son dossier sera supprimé de JianjingOffice.',
     intgSkillsRemoved: '{name} supprimée',
     skillDetailClose: 'Fermer',
     skillDetailLoading: 'Chargement des instructions…',
@@ -4926,7 +4933,7 @@ export const strings = {
     askSavedAs: 'Gespeichert: {name}',
     askSaveFailed: 'Speichern fehlgeschlagen: {error}',
     askEmptyCorpus: 'Die Wissensbasis ist leer: markieren Sie zuerst Dateien, dann fragen Sie.',
-    askNeedsLogin: 'Melden Sie sich bei JianjiOffice an, um den KI-Chat zu nutzen.',
+    askNeedsLogin: 'Melden Sie sich bei JianjingOffice an, um den KI-Chat zu nutzen.',
     askPlaceholder: 'Fragen Sie zu Ihren Favoriten…',
     askMentionTitle: 'Datei aus der Wissensbasis referenzieren',
     askMentionEmpty: 'Keine passende Datei in der Wissensbasis',
@@ -4957,14 +4964,14 @@ export const strings = {
     askUnknownError: 'Die KI-Anfrage ist fehlgeschlagen. Bitte erneut versuchen.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Mit JianjiOffice AI im Web erstellte Projekte. Die Bearbeitung läuft im Browser weiter – klicken Sie auf ein Projekt, um es zu öffnen.',
+      'Mit JianjingOffice AI im Web erstellte Projekte. Die Bearbeitung läuft im Browser weiter – klicken Sie auf ein Projekt, um es zu öffnen.',
     cloudSearchPlaceholder: '{n} Projekte durchsuchen…',
     cloudNoResults: 'Keine passenden Projekte.',
     cloudSortRecent: 'Neueste',
     cloudSortOldest: 'Älteste',
     cloudRefresh: 'Aktualisieren',
     cloudLoginHint:
-      'Melden Sie sich bei Ihrem JianjiOffice-Konto an, um Ihre im Web erstellten Projekte zu sehen.',
+      'Melden Sie sich bei Ihrem JianjingOffice-Konto an, um Ihre im Web erstellten Projekte zu sehen.',
     cloudEmpty: 'Noch keine Web-Projekte.',
     cloudError: 'Laden fehlgeschlagen. Bitte später erneut versuchen.',
     cloudRetry: 'Erneut versuchen',
@@ -5085,9 +5092,9 @@ export const strings = {
     // Account
     account: 'Konto',
     login: 'Anmelden',
-    loginJianjiOffice: 'Mit JianjiOffice anmelden',
+    loginJianjingOffice: 'Mit JianjingOffice anmelden',
     loggedIn: 'Angemeldet',
-    loggedInJianjiOffice: 'Bei JianjiOffice angemeldet',
+    loggedInJianjingOffice: 'Bei JianjingOffice angemeldet',
     waitingLogin:
       'Warten auf Anmeldung im Browser… Klicken Sie, um die Anmeldeseite erneut zu öffnen',
     waitingShort: 'Warten…',
@@ -5096,19 +5103,19 @@ export const strings = {
     loginOpenManually: 'Browser nicht geöffnet? Hier klicken, um manuell zu öffnen',
     loginOpenShort: 'Anmeldeseite manuell öffnen',
     loginCopyUrl: 'Anmeldelink kopieren',
-    accountSignInLead: 'Bei JianjiOffice anmelden, um KI-Funktionen und Credits zu nutzen',
+    accountSignInLead: 'Bei JianjingOffice anmelden, um KI-Funktionen und Credits zu nutzen',
     accountWaitingLead: 'Warte auf Anmeldung im Browser…',
     loginReopenPage: 'Anmeldeseite erneut öffnen',
     loginRetry: 'Erneut anmelden',
     loginCopied: 'Kopiert',
     loginNetworkError:
-      'JianjiOffice ist nicht erreichbar — prüfen Sie Netzwerk- oder Proxy-Einstellungen',
+      'JianjingOffice ist nicht erreichbar — prüfen Sie Netzwerk- oder Proxy-Einstellungen',
     loginExpired: 'Die Autorisierung ist abgelaufen — klicken Sie zum Wiederholen',
     loginFailed: 'Anmeldung fehlgeschlagen — klicken Sie zum Wiederholen',
     loggingOut: 'Abmelden…',
-    confirmSignOutTitle: 'Von JianjiOffice abmelden?',
+    confirmSignOutTitle: 'Von JianjingOffice abmelden?',
     confirmSignOutBody:
-      'KI-Funktionen, die Ihr JianjiOffice-Konto nutzen, funktionieren erst nach erneuter Anmeldung wieder.',
+      'KI-Funktionen, die Ihr JianjingOffice-Konto nutzen, funktionieren erst nach erneuter Anmeldung wieder.',
     logout: 'Abmelden',
     credits: 'Credits',
     creditsTip: 'Credit-Verbrauch ansehen',
@@ -5120,10 +5127,10 @@ export const strings = {
     setUpdateRestart: 'Neustarten & installieren',
     setAutoUpdateCheck: 'Automatisch nach Updates suchen',
     setAutoUpdateCheckDesc:
-      'Wenn aus, sucht JianjiOffice weder beim Start noch im Hintergrund nach neuen Versionen. Über Hilfe › Nach Updates suchen können Sie weiterhin selbst prüfen.',
+      'Wenn aus, sucht JianjingOffice weder beim Start noch im Hintergrund nach neuen Versionen. Über Hilfe › Nach Updates suchen können Sie weiterhin selbst prüfen.',
     setSilentInstall: 'Updates still installieren',
     setSilentInstallDesc:
-      'Wenn aktiviert, wird eine im Hintergrund gefundene neue Version still heruntergeladen und beim Beenden von JianjiOffice installiert; nichts unterbricht Sie bei der Arbeit. Sonst lässt Sie eine Update-Meldung den Zeitpunkt selbst wählen.',
+      'Wenn aktiviert, wird eine im Hintergrund gefundene neue Version still heruntergeladen und beim Beenden von JianjingOffice installiert; nichts unterbricht Sie bei der Arbeit. Sonst lässt Sie eine Update-Meldung den Zeitpunkt selbst wählen.',
     updateChannel: 'Update-Kanal',
     channelStable: 'Stabil',
     channelBeta: 'Beta',
@@ -5143,7 +5150,7 @@ export const strings = {
     saveLocation: 'Speicherort',
     setRestoreSession: 'Dokumente vom letzten Mal wieder öffnen',
     setRestoreSessionDesc:
-      'Dokumente, die beim Schließen von JianjiOffice geöffnet waren, werden beim nächsten Start automatisch wieder geöffnet.',
+      'Dokumente, die beim Schließen von JianjingOffice geöffnet waren, werden beim nächsten Start automatisch wieder geöffnet.',
     setExcludedFolders: 'Ausgeschlossene Ordner',
     setExcludedFoldersDesc:
       'Dateien in diesen Ordnern bleiben außerhalb von „Zuletzt verwendet“, der Suche und der Sitzungswiederherstellung.',
@@ -5190,8 +5197,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Erklärt vor dem Öffnen von .doc-, .odt-, .hwp-, .ods- oder .odp-Dateien, was übernommen wird. Ausgeschaltet öffnet sich direkt „Speichern unter“.',
     setDefaultApp: 'Standard-App für Office-Dokumente',
-    setDefaultAppDesc: '.docx-, .xlsx- und .pptx-Dateien per Doppelklick in JianjiOffice öffnen.',
-    setDefaultAppIs: 'JianjiOffice ist bereits die Standard-App.',
+    setDefaultAppDesc: '.docx-, .xlsx- und .pptx-Dateien per Doppelklick in JianjingOffice öffnen.',
+    setDefaultAppIs: 'JianjingOffice ist bereits die Standard-App.',
     setDefaultAppOther: 'Aktueller Standard: {app}',
     setDefaultAppSet: 'Als Standard festlegen',
     setDefaultAppOpenSettings: 'Systemeinstellungen öffnen',
@@ -5244,11 +5251,11 @@ export const strings = {
     setGrpExperimental: 'Experimentell',
     setVoiceControl: 'Sprachsteuerung',
     setVoiceControlDesc:
-      'Sprechen oder tippen Sie einen Befehl, und JianjiOffice bearbeitet das geöffnete Dokument oder öffnet, liest und bedient andere Programme für Sie. Wenn Sie angemeldet sind, werden Ihre Sprache und der Befehl zur Erkennung und Ausführung an JianjiOffice gesendet. Beim Einschalten erscheint eine Mikrofontaste in der Tableiste.',
+      'Sprechen oder tippen Sie einen Befehl, und JianjingOffice bearbeitet das geöffnete Dokument oder öffnet, liest und bedient andere Programme für Sie. Wenn Sie angemeldet sind, werden Ihre Sprache und der Befehl zur Erkennung und Ausführung an JianjingOffice gesendet. Beim Einschalten erscheint eine Mikrofontaste in der Tableiste.',
     setSecAbout: 'Über',
     setSecIntegrations: 'Integrationen',
     setSecSkills: 'Skills',
-    intgHeroTitle: 'JianjiOffice aus Ihrem KI-Assistenten nutzen',
+    intgHeroTitle: 'JianjingOffice aus Ihrem KI-Assistenten nutzen',
     intgHeroDesc:
       'Einmal verbunden, können Claude Code, Codex, Cursor, Claude Desktop und ähnliche Assistenten Word-, Excel-, PowerPoint-, PDF- und Markdown-Dateien für Sie erstellen, konvertieren, lesen und bearbeiten. Alles läuft auf diesem Rechner; nichts wird hochgeladen.',
     intgHeroStep1: 'Weg wählen: CLI, wenn der Assistent Terminalbefehle ausführen kann, sonst MCP',
@@ -5258,14 +5265,14 @@ export const strings = {
     intgStep1Desc:
       'Es werden nur Assistenten angezeigt, die auf diesem Rechner gefunden wurden. Installieren Sie ihn in dem, den Sie tatsächlich nutzen; Sie brauchen nicht alle.',
     intgStep1Update:
-      'Bringt ein JianjiOffice-Update einen neueren Skill mit, erscheint neben diesem Assistenten ein Aktualisieren-Button.',
+      'Bringt ein JianjingOffice-Update einen neueren Skill mit, erscheint neben diesem Assistenten ein Aktualisieren-Button.',
     intgSkillVersion: 'Skill {v}',
     intgStateMissing: 'Skill nicht installiert',
     intgSharedReaders: 'Gemeinsamer Skill-Ordner, gelesen von {list}',
     intgStateInstalled: 'Skill {v} installiert · ab dem nächsten Chat bereit',
     intgLegacyTitle: 'Alte Skill-Kopien',
     intgLegacyDesc:
-      'JianjiOffice schrieb früher eine Kopie in den Ordner jedes Werkzeugs. {n} davon liegen noch dort: Das Werkzeug liest sie weiter, sie bekommen also nie den aktuellen Skill.',
+      'JianjingOffice schrieb früher eine Kopie in den Ordner jedes Werkzeugs. {n} davon liegen noch dort: Das Werkzeug liest sie weiter, sie bekommen also nie den aktuellen Skill.',
     intgLegacyClean: 'Alte Kopien entfernen',
     intgLegacyCleaned: '{n} alte Kopien entfernt, {k} von Hand bearbeitete stehen gelassen.',
     intgLegacyFailed: 'Alte Kopien konnten nicht entfernt werden: {msg}',
@@ -5274,7 +5281,7 @@ export const strings = {
       'Wählen Sie genau einen dieser drei Wege. Alle installieren denselben Skill, mehr als einer ist nicht nötig.',
     intgOtherFolderTitle: 'Jeder Assistent, der SKILL.md-Ordner liest',
     intgOtherFolderDesc:
-      'Wählen Sie seinen Skills-Ordner, und JianjiOffice schreibt die Datei dorthin.',
+      'Wählen Sie seinen Skills-Ordner, und JianjingOffice schreibt die Datei dorthin.',
     intgOtherZipTitle: 'Datei an den Assistenten übergeben',
     intgOtherZipDesc:
       'Speichern Sie den Skill als Zip und bitten Sie den Assistenten, ihn zu installieren.',
@@ -5286,21 +5293,21 @@ export const strings = {
       'Öffnen Sie einen neuen Chat in Ihrem Assistenten und fragen Sie in normalen Worten, zum Beispiel:',
     intgExample1: 'Mach aus ~/Downloads/report.md ein Word-Dokument',
     intgExample2: 'Erstelle eine Präsentation mit 6 Folien zu unseren Q3-Ergebnissen',
-    intgExample3: 'Wandle budget.xlsx in PDF um und öffne es in JianjiOffice',
+    intgExample3: 'Wandle budget.xlsx in PDF um und öffne es in JianjingOffice',
     intgStep2Note:
-      'Der Assistent ruft JianjiOffice selbst auf – über die Befehlszeile oder MCP; Sie müssen nie einen Befehl eintippen.',
+      'Der Assistent ruft JianjingOffice selbst auf – über die Befehlszeile oder MCP; Sie müssen nie einen Befehl eintippen.',
     intgCliPartTitle: 'CLI · Kommandozeile + Skill',
     intgCliPartDesc:
-      'Für Assistenten, die Terminalbefehle ausführen können (Claude Code, Codex, Cursor u. a.). Nach der Installation des Skills ruft der Assistent die jianjioffice-Kommandozeile selbst auf, um Dateien zu erstellen, zu konvertieren, zu lesen und zu bearbeiten; Sie tippen nie einen Befehl.',
+      'Für Assistenten, die Terminalbefehle ausführen können (Claude Code, Codex, Cursor u. a.). Nach der Installation des Skills ruft der Assistent die jianjingoffice-Kommandozeile selbst auf, um Dateien zu erstellen, zu konvertieren, zu lesen und zu bearbeiten; Sie tippen nie einen Befehl.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP ist das gemeinsame Protokoll, über das KI-Assistenten externe Werkzeuge aufrufen. Nutzen Sie es, wenn der Assistent keine Befehle ausführen kann (z. B. Claude Desktop) oder wenn er das JianjiOffice-Fenster direkt steuern soll. Wählen Sie einen der beiden Wege unten.',
+      'MCP ist das gemeinsame Protokoll, über das KI-Assistenten externe Werkzeuge aufrufen. Nutzen Sie es, wenn der Assistent keine Befehle ausführen kann (z. B. Claude Desktop) oder wenn er das JianjingOffice-Fenster direkt steuern soll. Wählen Sie einen der beiden Wege unten.',
     intgMcpStdioTitle: 'Vom Assistenten gestartet (empfohlen)',
     intgMcpStdioDesc:
-      'Der Assistent startet jianjioffice mcp selbst: hier ist nichts einzuschalten, und JianjiOffice muss nicht geöffnet sein. Gleicher Funktionsumfang wie die CLI.',
+      'Der Assistent startet jianjingoffice mcp selbst: hier ist nichts einzuschalten, und JianjingOffice muss nicht geöffnet sein. Gleicher Funktionsumfang wie die CLI.',
     intgMcpHttpTitle: 'Lokaler HTTP-Server',
     intgMcpHttpDesc:
-      'Läuft in JianjiOffice; der Assistent verbindet sich über eine URL, und Sie sehen im Word-, PowerPoint- oder Excel-Editor zu, wie das Dokument Schritt für Schritt entsteht. JianjiOffice muss geöffnet bleiben.',
+      'Läuft in JianjingOffice; der Assistent verbindet sich über eine URL, und Sie sehen im Word-, PowerPoint- oder Excel-Editor zu, wie das Dokument Schritt für Schritt entsteht. JianjingOffice muss geöffnet bleiben.',
     intgMcpHttpAdvanced: 'Erweitert: weitere Adressen und Protokoll',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Einmal im Terminal ausführen:',
@@ -5309,10 +5316,10 @@ export const strings = {
       'Fügen Sie dies in seine MCP-Server-Konfiguration ein (eine JSON-Datei oder „MCP-Server hinzufügen“ in den Einstellungen):',
     intgMcpNote:
       'Skill und MCP können nebeneinander eingerichtet sein; der Assistent wählt eines. Beide tun genau dasselbe.',
-    intgCliTitle: 'Erweitert: Befehlszeile jianjioffice',
-    intgCliReady: 'jianjioffice {v} · im Terminal verfügbar ({path})',
+    intgCliTitle: 'Erweitert: Befehlszeile jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · im Terminal verfügbar ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · nicht im PATH Ihres Terminals. Assistenten finden es trotzdem über ~/.jianjioffice/launcher, der Skill funktioniert also. Um jianjioffice selbst einzugeben, führen Sie dies einmal aus:',
+      'jianjingoffice {v} · nicht im PATH Ihres Terminals. Assistenten finden es trotzdem über ~/.jianjingoffice/launcher, der Skill funktioniert also. Um jianjingoffice selbst einzugeben, führen Sie dies einmal aus:',
     intgCliLauncher: 'Launcher-Ordner',
     intgStateOutdated: 'Installiert {v}, Update auf {next} verfügbar',
     intgStateModified: 'Installiert {v} (geändert)',
@@ -5337,10 +5344,10 @@ export const strings = {
     intgSavedTo: 'Gespeichert unter {path}',
     intgCopied: 'Kopiert',
     intgCliEphemeral:
-      'Ziehen Sie JianjiOffice zuerst in „Programme“, dann nutzen Sie die Befehlszeile.',
+      'Ziehen Sie JianjingOffice zuerst in „Programme“, dann nutzen Sie die Befehlszeile.',
     intgCopyPath: 'Pfad kopieren',
     intgCliNeedsUpdate:
-      'Dieser Skill braucht Befehlszeile {v} oder neuer; aktualisieren Sie JianjiOffice.',
+      'Dieser Skill braucht Befehlszeile {v} oder neuer; aktualisieren Sie JianjingOffice.',
     intgLoading: 'Prüfe …',
     intgUpdateDue: 'Skill-Update verfügbar',
     setSecCloudSync: 'Cloud-Synchronisierung',
@@ -5361,14 +5368,14 @@ export const strings = {
     setAiEndpointAdd: 'Endpunkt hinzufügen',
     setAiEndpointRemove: 'Entfernen',
     setAiEndpointName: 'Name',
-    setAiJianjiOfficeHint: 'Nutzt Ihre JianjiOffice-Anmeldung; kein API-Schlüssel nötig.',
+    setAiJianjingOfficeHint: 'Nutzt Ihre JianjingOffice-Anmeldung; kein API-Schlüssel nötig.',
     setAiCodexPath: 'Codex-Programmdatei',
     setAiCodexPathHint:
       'Nur bei einer benutzerdefinierten Installation angeben; leer lassen für automatische Erkennung.',
     setAiCodexAutoPlaceholder: 'Automatisch erkennen (empfohlen)',
     setAiCodexHint: 'Verwendet die lokal angemeldete Codex CLI; kein API-Schlüssel nötig.',
     setAiByokNote:
-      'Chats nutzen deinen eigenen Schlüssel. Bildgenerierung und Medienanalyse folgen dem Abschnitt „KI-Medien“; die Websuche nutzt weiterhin die JianjiOffice-Anmeldung oder kostenlose Quellen.',
+      'Chats nutzen deinen eigenen Schlüssel. Bildgenerierung und Medienanalyse folgen dem Abschnitt „KI-Medien“; die Websuche nutzt weiterhin die JianjingOffice-Anmeldung oder kostenlose Quellen.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -5382,10 +5389,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Ausgabe-Budget pro Durchlauf. Denk-Modelle verbrauchen es beim Reasoning; ist es erschöpft, kommt eine leere Antwort zurück — dann diesen Wert erhöhen.',
     setSecAiMedia: 'KI-Medien & Suche',
-    setAiMediaJianjiOfficeHint:
-      'Bildgenerierung und Bild-/Videoanalyse nutzen deine JianjiOffice-Anmeldung.',
-    setAiSearchJianjiOfficeHint:
-      'Web- und Bildsuche nutzen deine JianjiOffice-Anmeldung; abgemeldet oder mit ausgeschalteten Cloud-Tools greifen sie auf kostenlose Quellen zurück.',
+    setAiMediaJianjingOfficeHint:
+      'Bildgenerierung und Bild-/Videoanalyse nutzen deine JianjingOffice-Anmeldung.',
+    setAiSearchJianjingOfficeHint:
+      'Web- und Bildsuche nutzen deine JianjingOffice-Anmeldung; abgemeldet oder mit ausgeschalteten Cloud-Tools greifen sie auf kostenlose Quellen zurück.',
     setAiSearchSerperHint: 'Serper liefert mit deinem Schlüssel Web- und Bildsuche.',
     setAiSearchSerplyHint: 'Serply liefert mit deinem Schlüssel Web- und Bildsuche.',
     setAiSearchSearchApiHint: 'SearchApi liefert mit deinem Schlüssel Web- und Bildsuche.',
@@ -5402,19 +5409,19 @@ export const strings = {
     setAiCapFileSearch: 'Lokale Dateisuche',
     setAiSharedKeyHint:
       'Schlüssel und Base URL eines Anbieters gelten für alle Fähigkeiten; einmal eintragen genügt.',
-    setAiGskTools: 'JianjiOffice-Cloud-Tools',
+    setAiGskTools: 'JianjingOffice-Cloud-Tools',
     setAiGskToolsDesc:
-      'Steht ihr Anbieter auf JianjiOffice, laufen Websuche, Bildgenerierung und Medienanalyse über JianjiOffice und verbrauchen Credits; ausgeschaltet nutzt die Suche kostenlose Quellen und die JianjiOffice-Bildwerkzeuge sind nicht verfügbar.',
+      'Steht ihr Anbieter auf JianjingOffice, laufen Websuche, Bildgenerierung und Medienanalyse über JianjingOffice und verbrauchen Credits; ausgeschaltet nutzt die Suche kostenlose Quellen und die JianjingOffice-Bildwerkzeuge sind nicht verfügbar.',
     setGithub: 'Open Source',
     starOnGitHub: 'Auf GitHub Stern geben',
-    starPromptTitle: 'Gefällt Ihnen JianjiOffice?',
-    starPromptTitleN: 'Sie haben {n} Dokumente mit JianjiOffice geöffnet',
+    starPromptTitle: 'Gefällt Ihnen JianjingOffice?',
+    starPromptTitleN: 'Sie haben {n} Dokumente mit JianjingOffice geöffnet',
     starPromptBody:
-      'JianjiOffice ist kostenlos und Open Source. Ein Stern auf GitHub ist die beste Unterstützung für das Team.',
+      'JianjingOffice ist kostenlos und Open Source. Ein Stern auf GitHub ist die beste Unterstützung für das Team.',
     starPromptGo: 'Stern geben',
     starPromptDone: 'Schon erledigt',
     starPromptLater: 'Später',
-    onbStarHint: 'Wenn Ihnen JianjiOffice gefällt, geben Sie uns einen Stern auf GitHub.',
+    onbStarHint: 'Wenn Ihnen JianjingOffice gefällt, geben Sie uns einen Stern auf GitHub.',
     setEmail: 'E-Mail',
     setNotLoggedIn: 'Nicht angemeldet',
     setViewUsage: 'Verbrauch anzeigen',
@@ -5430,14 +5437,14 @@ export const strings = {
     appMenu: 'Menü',
     newTab: 'Neuer Tab',
     // First-run onboarding
-    onbTitle1: 'Willkommen bei JianjiOffice',
+    onbTitle1: 'Willkommen bei JianjingOffice',
     onbSubtitle1: 'Die erste quelloffene, KI-native Office-Suite',
     onbBody1:
       'Dokumente erstellen, Tabellen bauen, Präsentationen gestalten und PDFs prüfen. KI ist in jedem Schritt integriert.',
     onbTitle2: 'Das ist erst der Anfang',
     onbBody2:
-      'JianjiOffice ist noch in der Alpha-Phase. Treten Sie dem Gruppenchat auf GenTeam bei, um Feedback zu teilen und die Zukunft mitzugestalten.',
-    onbCredits: 'Aktive Mitwirkende erhalten **1.000+ JianjiOffice-Guthaben**',
+      'JianjingOffice ist noch in der Alpha-Phase. Treten Sie dem Gruppenchat auf GenTeam bei, um Feedback zu teilen und die Zukunft mitzugestalten.',
+    onbCredits: 'Aktive Mitwirkende erhalten **1.000+ JianjingOffice-Guthaben**',
     onbJoinGenTeam: 'GenTeam beitreten',
     onbSkip: 'Überspringen',
     onbNext: 'Weiter',
@@ -5445,10 +5452,10 @@ export const strings = {
     onbStepAria: 'Seite {n} von {total}',
     onbTitle3: 'Kostenlos für alle',
     onbBody3: 'Keine Lizenzgebühren. Keine Werbung. Keine Wasserzeichen.',
-    onbNote3: 'KI-Funktionen können JianjiOffice-Credits verbrauchen.',
+    onbNote3: 'KI-Funktionen können JianjingOffice-Credits verbrauchen.',
     onbBack: 'Zurück',
     intgSkillsDesc:
-      'JianjiOffice verwendet nur Skills aus seinem eigenen Skills-Ordner. Der Import eines Ordners oder einer ZIP kopiert den ganzen Skill; beim Import wird nichts ausgeführt.',
+      'JianjingOffice verwendet nur Skills aus seinem eigenen Skills-Ordner. Der Import eines Ordners oder einer ZIP kopiert den ganzen Skill; beim Import wird nichts ausgeführt.',
     intgSkillsEmpty: 'Noch keine Skills installiert.',
     intgSkillsImportFolder: 'Ordner importieren…',
     intgSkillsImportZip: 'Skill-Paket importieren (ZIP / .md)…',
@@ -5458,7 +5465,7 @@ export const strings = {
     intgSkillsImportFailed: 'Import fehlgeschlagen: {reason}',
     intgSkillsRemove: 'Entfernen',
     intgSkillsRemoveConfirm:
-      'Skill „{name}“ entfernen? Sein Ordner wird aus JianjiOffice gelöscht.',
+      'Skill „{name}“ entfernen? Sein Ordner wird aus JianjingOffice gelöscht.',
     intgSkillsRemoved: '{name} entfernt',
     skillDetailClose: 'Schließen',
     skillDetailLoading: 'Anleitung wird geladen…',
@@ -5555,7 +5562,7 @@ export const strings = {
     askSavedAs: 'Guardado: {name}',
     askSaveFailed: 'No se pudo guardar: {error}',
     askEmptyCorpus: 'La base de conocimientos está vacía: marca archivos primero y luego pregunta.',
-    askNeedsLogin: 'Inicia sesión en JianjiOffice para usar el chat de IA.',
+    askNeedsLogin: 'Inicia sesión en JianjingOffice para usar el chat de IA.',
     askPlaceholder: 'Pregunta sobre tus archivos favoritos…',
     askMentionTitle: 'Referenciar un archivo de la base de conocimientos',
     askMentionEmpty: 'Ningún archivo de la base coincide',
@@ -5586,14 +5593,14 @@ export const strings = {
     askUnknownError: 'La solicitud de IA falló. Inténtalo de nuevo.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Proyectos creados en la web con JianjiOffice AI. La edición continúa en tu navegador: haz clic en un proyecto para abrirlo.',
+      'Proyectos creados en la web con JianjingOffice AI. La edición continúa en tu navegador: haz clic en un proyecto para abrirlo.',
     cloudSearchPlaceholder: 'Buscar entre {n} proyectos…',
     cloudNoResults: 'No hay proyectos coincidentes.',
     cloudSortRecent: 'Recientes',
     cloudSortOldest: 'Más antiguos',
     cloudRefresh: 'Actualizar',
     cloudLoginHint:
-      'Inicia sesión en tu cuenta de JianjiOffice para ver los proyectos creados en la web.',
+      'Inicia sesión en tu cuenta de JianjingOffice para ver los proyectos creados en la web.',
     cloudEmpty: 'Aún no hay proyectos en la web.',
     cloudError: 'Error al cargar. Inténtalo más tarde.',
     cloudRetry: 'Reintentar',
@@ -5712,9 +5719,9 @@ export const strings = {
     // Account
     account: 'Cuenta',
     login: 'Iniciar sesión',
-    loginJianjiOffice: 'Iniciar sesión con JianjiOffice',
+    loginJianjingOffice: 'Iniciar sesión con JianjingOffice',
     loggedIn: 'Sesión iniciada',
-    loggedInJianjiOffice: 'Sesión iniciada en JianjiOffice',
+    loggedInJianjingOffice: 'Sesión iniciada en JianjingOffice',
     waitingLogin:
       'Esperando el inicio de sesión en el navegador… Haga clic para volver a abrir la página de inicio de sesión',
     waitingShort: 'Esperando…',
@@ -5723,19 +5730,20 @@ export const strings = {
     loginOpenManually: '¿No se abrió el navegador? Haga clic para abrirlo manualmente',
     loginOpenShort: 'Abrir página de inicio de sesión',
     loginCopyUrl: 'Copiar enlace de inicio de sesión',
-    accountSignInLead: 'Inicia sesión en JianjiOffice para usar las funciones de IA y los créditos',
+    accountSignInLead:
+      'Inicia sesión en JianjingOffice para usar las funciones de IA y los créditos',
     accountWaitingLead: 'Esperando el inicio de sesión en el navegador…',
     loginReopenPage: 'Volver a abrir la página de inicio de sesión',
     loginRetry: 'Volver a iniciar sesión',
     loginCopied: 'Copiado',
     loginNetworkError:
-      'No se puede conectar con JianjiOffice — compruebe su red o la configuración del proxy',
+      'No se puede conectar con JianjingOffice — compruebe su red o la configuración del proxy',
     loginExpired: 'La autorización ha caducado — haga clic para reintentar',
     loginFailed: 'Error al iniciar sesión — haga clic para reintentar',
     loggingOut: 'Cerrando sesión…',
-    confirmSignOutTitle: '¿Cerrar sesión en JianjiOffice?',
+    confirmSignOutTitle: '¿Cerrar sesión en JianjingOffice?',
     confirmSignOutBody:
-      'Las funciones de IA que usan tu cuenta de JianjiOffice dejan de funcionar hasta que vuelvas a iniciar sesión.',
+      'Las funciones de IA que usan tu cuenta de JianjingOffice dejan de funcionar hasta que vuelvas a iniciar sesión.',
     logout: 'Cerrar sesión',
     credits: 'Créditos',
     creditsTip: 'Ver el detalle del uso de créditos',
@@ -5747,10 +5755,10 @@ export const strings = {
     setUpdateRestart: 'Reiniciar e instalar',
     setAutoUpdateCheck: 'Buscar actualizaciones automáticamente',
     setAutoUpdateCheckDesc:
-      'Si está desactivado, JianjiOffice deja de buscar nuevas versiones al iniciar y en segundo plano. Puede seguir comprobándolo en Ayuda › Buscar actualizaciones.',
+      'Si está desactivado, JianjingOffice deja de buscar nuevas versiones al iniciar y en segundo plano. Puede seguir comprobándolo en Ayuda › Buscar actualizaciones.',
     setSilentInstall: 'Instalar actualizaciones en silencio',
     setSilentInstallDesc:
-      'Si está activado, una nueva versión detectada en segundo plano se descarga en silencio y se instala al salir de JianjiOffice; nada te interrumpe mientras trabajas. Si está desactivado, un aviso de actualización te deja decidir cuándo actualizar.',
+      'Si está activado, una nueva versión detectada en segundo plano se descarga en silencio y se instala al salir de JianjingOffice; nada te interrumpe mientras trabajas. Si está desactivado, un aviso de actualización te deja decidir cuándo actualizar.',
     updateChannel: 'Canal de actualización',
     channelStable: 'Estable',
     channelBeta: 'Beta',
@@ -5770,7 +5778,7 @@ export const strings = {
     saveLocation: 'Ubicación de guardado',
     setRestoreSession: 'Volver a abrir los documentos de la última vez',
     setRestoreSessionDesc:
-      'Los documentos abiertos al cerrar JianjiOffice se vuelven a abrir automáticamente la próxima vez que se inicie.',
+      'Los documentos abiertos al cerrar JianjingOffice se vuelven a abrir automáticamente la próxima vez que se inicie.',
     setExcludedFolders: 'Carpetas excluidas',
     setExcludedFoldersDesc:
       'Los archivos de estas carpetas quedan fuera de recientes, búsqueda y restauración de sesión.',
@@ -5817,8 +5825,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Explica qué se conserva antes de abrir archivos .doc, .odt, .hwp, .ods u .odp. Desactivado, se abre directamente Guardar como.',
     setDefaultApp: 'App predeterminada para documentos de Office',
-    setDefaultAppDesc: 'Abrir archivos .docx, .xlsx y .pptx en JianjiOffice al hacer doble clic.',
-    setDefaultAppIs: 'JianjiOffice ya es la app predeterminada.',
+    setDefaultAppDesc: 'Abrir archivos .docx, .xlsx y .pptx en JianjingOffice al hacer doble clic.',
+    setDefaultAppIs: 'JianjingOffice ya es la app predeterminada.',
     setDefaultAppOther: 'Predeterminada actual: {app}',
     setDefaultAppSet: 'Establecer como predeterminada',
     setDefaultAppOpenSettings: 'Abrir ajustes del sistema',
@@ -5872,11 +5880,11 @@ export const strings = {
     setGrpExperimental: 'Experimental',
     setVoiceControl: 'Control por voz',
     setVoiceControlDesc:
-      'Diga o escriba un comando y JianjiOffice edita el documento abierto, o abre, lee y maneja otras aplicaciones por usted. Cuando ha iniciado sesión, su voz y el comando se envían a JianjiOffice para reconocerlos y ejecutarlos. Al activarlo se añade un botón de micrófono a la barra de pestañas.',
+      'Diga o escriba un comando y JianjingOffice edita el documento abierto, o abre, lee y maneja otras aplicaciones por usted. Cuando ha iniciado sesión, su voz y el comando se envían a JianjingOffice para reconocerlos y ejecutarlos. Al activarlo se añade un botón de micrófono a la barra de pestañas.',
     setSecAbout: 'Acerca de',
     setSecIntegrations: 'Integraciones',
     setSecSkills: 'Habilidades',
-    intgHeroTitle: 'Usa JianjiOffice desde tu asistente de IA',
+    intgHeroTitle: 'Usa JianjingOffice desde tu asistente de IA',
     intgHeroDesc:
       'Una vez conectados, Claude Code, Codex, Cursor, Claude Desktop y asistentes similares pueden crear, convertir, leer y editar archivos Word, Excel, PowerPoint, PDF y Markdown por ti. Todo ocurre en este equipo; no se sube nada.',
     intgHeroStep1:
@@ -5887,14 +5895,14 @@ export const strings = {
     intgStep1Desc:
       'Solo se muestran los asistentes encontrados en este equipo. Instálalo en el que realmente usas; no necesitas todos.',
     intgStep1Update:
-      'Cuando una actualización de JianjiOffice traiga un skill más nuevo, aparecerá un botón Actualizar junto a ese asistente.',
+      'Cuando una actualización de JianjingOffice traiga un skill más nuevo, aparecerá un botón Actualizar junto a ese asistente.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'Skill no instalado',
     intgSharedReaders: 'Carpeta de skills compartida que leen {list}',
     intgStateInstalled: 'Skill {v} instalado · listo en tu próximo chat',
     intgLegacyTitle: 'Copias antiguas de la skill',
     intgLegacyDesc:
-      'JianjiOffice escribía antes una copia en la carpeta de cada herramienta. Quedan {n}: la herramienta sigue leyéndolas, así que nunca reciben la skill actual.',
+      'JianjingOffice escribía antes una copia en la carpeta de cada herramienta. Quedan {n}: la herramienta sigue leyéndolas, así que nunca reciben la skill actual.',
     intgLegacyClean: 'Quitar las copias antiguas',
     intgLegacyCleaned:
       'Se quitaron {n} copias antiguas; {k} editadas a mano se dejaron en su sitio.',
@@ -5903,7 +5911,7 @@ export const strings = {
     intgOtherDesc:
       'Elige solo una de estas tres formas. Todas instalan el mismo skill, así que no hace falta hacer más de una.',
     intgOtherFolderTitle: 'Cualquier asistente que lea carpetas SKILL.md',
-    intgOtherFolderDesc: 'Elige su carpeta de skills y JianjiOffice escribe el archivo ahí.',
+    intgOtherFolderDesc: 'Elige su carpeta de skills y JianjingOffice escribe el archivo ahí.',
     intgOtherZipTitle: 'Entrega el archivo al asistente',
     intgOtherZipDesc: 'Guarda el skill como zip y pide al asistente que lo instale.',
     intgOtherNpxTitle: 'Con el comando skills (requiere Node.js)',
@@ -5913,21 +5921,21 @@ export const strings = {
     intgStep2Desc: 'Abre un chat nuevo en tu asistente y pídelo con tus palabras, por ejemplo:',
     intgExample1: 'Convierte ~/Downloads/report.md en un documento de Word',
     intgExample2: 'Haz una presentación de 6 diapositivas sobre nuestros resultados del T3',
-    intgExample3: 'Convierte budget.xlsx a PDF y ábrelo en JianjiOffice',
+    intgExample3: 'Convierte budget.xlsx a PDF y ábrelo en JianjingOffice',
     intgStep2Note:
-      'El asistente llama a JianjiOffice por sí mismo, mediante la línea de comandos o MCP; nunca tienes que escribir un comando.',
+      'El asistente llama a JianjingOffice por sí mismo, mediante la línea de comandos o MCP; nunca tienes que escribir un comando.',
     intgCliPartTitle: 'CLI · línea de comandos + skill',
     intgCliPartDesc:
-      'Para asistentes que pueden ejecutar comandos de terminal (Claude Code, Codex, Cursor y otros). Con el skill instalado, el asistente llama por sí mismo a la línea de comandos jianjioffice para crear, convertir, leer y editar archivos; nunca escribes un comando.',
+      'Para asistentes que pueden ejecutar comandos de terminal (Claude Code, Codex, Cursor y otros). Con el skill instalado, el asistente llama por sí mismo a la línea de comandos jianjingoffice para crear, convertir, leer y editar archivos; nunca escribes un comando.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP es el protocolo común con el que los asistentes de IA llaman a herramientas externas. Úsalo cuando tu asistente no pueda ejecutar comandos (Claude Desktop, por ejemplo) o cuando quieras que controle directamente la ventana de JianjiOffice. Elige una de las dos formas de abajo.',
+      'MCP es el protocolo común con el que los asistentes de IA llaman a herramientas externas. Úsalo cuando tu asistente no pueda ejecutar comandos (Claude Desktop, por ejemplo) o cuando quieras que controle directamente la ventana de JianjingOffice. Elige una de las dos formas de abajo.',
     intgMcpStdioTitle: 'Iniciado por el asistente (recomendado)',
     intgMcpStdioDesc:
-      'El asistente lanza jianjioffice mcp por sí mismo: nada que activar aquí, y JianjiOffice no necesita estar abierto. Mismas funciones que la CLI.',
+      'El asistente lanza jianjingoffice mcp por sí mismo: nada que activar aquí, y JianjingOffice no necesita estar abierto. Mismas funciones que la CLI.',
     intgMcpHttpTitle: 'Servidor HTTP local',
     intgMcpHttpDesc:
-      'Se ejecuta dentro de JianjiOffice; el asistente se conecta a una URL y puedes ver cómo construye el documento paso a paso en el editor de Word, PowerPoint o Excel. JianjiOffice debe permanecer abierto.',
+      'Se ejecuta dentro de JianjingOffice; el asistente se conecta a una URL y puedes ver cómo construye el documento paso a paso en el editor de Word, PowerPoint o Excel. JianjingOffice debe permanecer abierto.',
     intgMcpHttpAdvanced: 'Avanzado: otras direcciones y registro',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Ejecuta esto una vez en una terminal:',
@@ -5936,10 +5944,10 @@ export const strings = {
       'Añade esto a su configuración de servidores MCP (un archivo JSON, o «Añadir servidor MCP» en sus ajustes):',
     intgMcpNote:
       'El skill y MCP pueden convivir; el asistente elige uno. Ambos hacen exactamente lo mismo.',
-    intgCliTitle: 'Avanzado: línea de comandos jianjioffice',
-    intgCliReady: 'jianjioffice {v} · listo en tu terminal ({path})',
+    intgCliTitle: 'Avanzado: línea de comandos jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · listo en tu terminal ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · no está en el PATH de tu terminal. Los asistentes lo encuentran igualmente mediante ~/.jianjioffice/launcher, así que el skill funciona. Para escribir jianjioffice tú mismo, ejecuta esto una vez:',
+      'jianjingoffice {v} · no está en el PATH de tu terminal. Los asistentes lo encuentran igualmente mediante ~/.jianjingoffice/launcher, así que el skill funciona. Para escribir jianjingoffice tú mismo, ejecuta esto una vez:',
     intgCliLauncher: 'Carpeta del lanzador',
     intgStateOutdated: 'Instalado {v}, actualización a {next} disponible',
     intgStateModified: 'Instalado {v} (modificado)',
@@ -5964,10 +5972,10 @@ export const strings = {
     intgSavedTo: 'Guardado en {path}',
     intgCopied: 'Copiado',
     intgCliEphemeral:
-      'Arrastra primero JianjiOffice a Aplicaciones y luego usa la línea de comandos.',
+      'Arrastra primero JianjingOffice a Aplicaciones y luego usa la línea de comandos.',
     intgCopyPath: 'Copiar ruta',
     intgCliNeedsUpdate:
-      'Este skill necesita la línea de comandos {v} o superior; actualiza JianjiOffice.',
+      'Este skill necesita la línea de comandos {v} o superior; actualiza JianjingOffice.',
     intgLoading: 'Comprobando…',
     intgUpdateDue: 'Actualización del skill disponible',
     setSecCloudSync: 'Sincronización en la nube',
@@ -5988,14 +5996,15 @@ export const strings = {
     setAiEndpointAdd: 'Añadir endpoint',
     setAiEndpointRemove: 'Eliminar',
     setAiEndpointName: 'Nombre',
-    setAiJianjiOfficeHint: 'Usa tu inicio de sesión de JianjiOffice; no se necesita clave de API.',
+    setAiJianjingOfficeHint:
+      'Usa tu inicio de sesión de JianjingOffice; no se necesita clave de API.',
     setAiCodexPath: 'Ejecutable de Codex',
     setAiCodexPathHint:
       'Indícalo solo para una instalación personalizada; déjalo vacío para detectarlo automáticamente.',
     setAiCodexAutoPlaceholder: 'Detección automática (recomendado)',
     setAiCodexHint: 'Usa la CLI de Codex con sesión local; no se necesita clave de API.',
     setAiByokNote:
-      'Los chats usan tu propia clave. La generación de imágenes y el análisis de medios siguen la sección «Medios de IA»; la búsqueda web sigue usando el inicio de sesión de JianjiOffice o fuentes gratuitas.',
+      'Los chats usan tu propia clave. La generación de imágenes y el análisis de medios siguen la sección «Medios de IA»; la búsqueda web sigue usando el inicio de sesión de JianjingOffice o fuentes gratuitas.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -6009,10 +6018,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Presupuesto de salida por turno. Los modelos de razonamiento lo gastan en pensar; si se agota, la respuesta llega vacía: suba este valor.',
     setSecAiMedia: 'Medios de IA y búsqueda',
-    setAiMediaJianjiOfficeHint:
-      'La generación de imágenes y el análisis de imágenes/vídeos usan tu inicio de sesión de JianjiOffice.',
-    setAiSearchJianjiOfficeHint:
-      'La búsqueda web y de imágenes usa tu inicio de sesión de JianjiOffice; sin sesión o con las herramientas en la nube desactivadas recurre a fuentes gratuitas.',
+    setAiMediaJianjingOfficeHint:
+      'La generación de imágenes y el análisis de imágenes/vídeos usan tu inicio de sesión de JianjingOffice.',
+    setAiSearchJianjingOfficeHint:
+      'La búsqueda web y de imágenes usa tu inicio de sesión de JianjingOffice; sin sesión o con las herramientas en la nube desactivadas recurre a fuentes gratuitas.',
     setAiSearchSerperHint: 'Serper ofrece búsqueda web y de imágenes con tu clave.',
     setAiSearchSerplyHint: 'Serply ofrece búsqueda web y de imágenes con tu clave.',
     setAiSearchSearchApiHint: 'SearchApi ofrece búsqueda web y de imágenes con tu clave.',
@@ -6029,19 +6038,19 @@ export const strings = {
     setAiCapFileSearch: 'Búsqueda de archivos locales',
     setAiSharedKeyHint:
       'La clave y la URL base de un proveedor se comparten entre capacidades; introdúcelas una sola vez.',
-    setAiGskTools: 'Herramientas en la nube de JianjiOffice',
+    setAiGskTools: 'Herramientas en la nube de JianjingOffice',
     setAiGskToolsDesc:
-      'Cuando su proveedor es JianjiOffice, la búsqueda web, la generación de imágenes y el análisis de medios pasan por JianjiOffice y consumen créditos; desactivado, la búsqueda usa fuentes gratuitas y las herramientas de imagen de JianjiOffice no están disponibles.',
+      'Cuando su proveedor es JianjingOffice, la búsqueda web, la generación de imágenes y el análisis de medios pasan por JianjingOffice y consumen créditos; desactivado, la búsqueda usa fuentes gratuitas y las herramientas de imagen de JianjingOffice no están disponibles.',
     setGithub: 'Código abierto',
     starOnGitHub: 'Dar una estrella en GitHub',
-    starPromptTitle: '¿Te gusta JianjiOffice?',
-    starPromptTitleN: 'Has abierto {n} documentos con JianjiOffice',
+    starPromptTitle: '¿Te gusta JianjingOffice?',
+    starPromptTitleN: 'Has abierto {n} documentos con JianjingOffice',
     starPromptBody:
-      'JianjiOffice es gratuito y de código abierto. Una estrella en GitHub es la mejor forma de apoyar al equipo.',
+      'JianjingOffice es gratuito y de código abierto. Una estrella en GitHub es la mejor forma de apoyar al equipo.',
     starPromptGo: 'Dar una estrella',
     starPromptDone: 'Ya la di',
     starPromptLater: 'Más tarde',
-    onbStarHint: 'Si te gusta JianjiOffice, danos una estrella en GitHub.',
+    onbStarHint: 'Si te gusta JianjingOffice, danos una estrella en GitHub.',
     setEmail: 'Correo electrónico',
     setNotLoggedIn: 'Sesión no iniciada',
     setViewUsage: 'Ver uso',
@@ -6057,14 +6066,14 @@ export const strings = {
     appMenu: 'Menú',
     newTab: 'Nueva pestaña',
     // First-run onboarding
-    onbTitle1: 'Bienvenido a JianjiOffice',
+    onbTitle1: 'Bienvenido a JianjingOffice',
     onbSubtitle1: 'La primera suite ofimática de código abierto y nativa de IA',
     onbBody1:
       'Crea documentos, hojas de cálculo y presentaciones, y revisa PDF. La IA está integrada en cada paso.',
     onbTitle2: 'Esto es solo el comienzo',
     onbBody2:
-      'JianjiOffice aún está en alfa. Únete al chat grupal en GenTeam para compartir comentarios y ayudar a dar forma a lo que viene.',
-    onbCredits: 'Los colaboradores activos reciben **1.000+ créditos de JianjiOffice**',
+      'JianjingOffice aún está en alfa. Únete al chat grupal en GenTeam para compartir comentarios y ayudar a dar forma a lo que viene.',
+    onbCredits: 'Los colaboradores activos reciben **1.000+ créditos de JianjingOffice**',
     onbJoinGenTeam: 'Unirse a GenTeam',
     onbSkip: 'Omitir',
     onbNext: 'Siguiente',
@@ -6072,10 +6081,10 @@ export const strings = {
     onbStepAria: 'Página {n} de {total}',
     onbTitle3: 'Gratis para todos',
     onbBody3: 'Sin licencias. Sin anuncios. Sin marcas de agua.',
-    onbNote3: 'Las funciones de IA pueden consumir créditos de JianjiOffice.',
+    onbNote3: 'Las funciones de IA pueden consumir créditos de JianjingOffice.',
     onbBack: 'Atrás',
     intgSkillsDesc:
-      'JianjiOffice solo usa habilidades de su propia carpeta. Importar una carpeta o un zip copia la habilidad completa; nada se ejecuta al importar.',
+      'JianjingOffice solo usa habilidades de su propia carpeta. Importar una carpeta o un zip copia la habilidad completa; nada se ejecuta al importar.',
     intgSkillsEmpty: 'Aún no hay habilidades instaladas.',
     intgSkillsImportFolder: 'Importar carpeta…',
     intgSkillsImportZip: 'Importar paquete de habilidad (zip / .md)…',
@@ -6085,7 +6094,7 @@ export const strings = {
     intgSkillsImportFailed: 'Error al importar: {reason}',
     intgSkillsRemove: 'Quitar',
     intgSkillsRemoveConfirm:
-      '¿Quitar la habilidad "{name}"? Su carpeta se eliminará de JianjiOffice.',
+      '¿Quitar la habilidad "{name}"? Su carpeta se eliminará de JianjingOffice.',
     intgSkillsRemoved: '{name} quitada',
     skillDetailClose: 'Cerrar',
     skillDetailLoading: 'Cargando instrucciones…',
@@ -6182,7 +6191,7 @@ export const strings = {
     askSavedAs: 'บันทึกแล้ว: {name}',
     askSaveFailed: 'บันทึกไม่สำเร็จ: {error}',
     askEmptyCorpus: 'คลังความรู้ว่างเปล่า: ติดดาวไฟล์ก่อนแล้วค่อยถาม',
-    askNeedsLogin: 'เข้าสู่ระบบ JianjiOffice เพื่อใช้แชท AI',
+    askNeedsLogin: 'เข้าสู่ระบบ JianjingOffice เพื่อใช้แชท AI',
     askPlaceholder: 'ถามเกี่ยวกับไฟล์ที่ติดดาว…',
     askMentionTitle: 'อ้างอิงไฟล์ในคลังความรู้',
     askMentionEmpty: 'ไม่มีไฟล์ในคลังความรู้ที่ตรงกัน',
@@ -6212,13 +6221,13 @@ export const strings = {
     askUnknownError: 'คำขอ AI ล้มเหลว โปรดลองอีกครั้ง',
     navCloud: '本地项目',
     cloudSubtitle:
-      'โปรเจกต์ที่สร้างบนเว็บด้วย JianjiOffice AI แก้ไขต่อได้ในเบราว์เซอร์ — คลิกโปรเจกต์เพื่อเปิด',
+      'โปรเจกต์ที่สร้างบนเว็บด้วย JianjingOffice AI แก้ไขต่อได้ในเบราว์เซอร์ — คลิกโปรเจกต์เพื่อเปิด',
     cloudSearchPlaceholder: 'ค้นหา {n} โปรเจกต์…',
     cloudNoResults: 'ไม่มีโปรเจกต์ที่ตรงกัน',
     cloudSortRecent: 'ล่าสุด',
     cloudSortOldest: 'เก่าสุด',
     cloudRefresh: 'รีเฟรช',
-    cloudLoginHint: 'ลงชื่อเข้าใช้บัญชี JianjiOffice เพื่อดูโปรเจกต์ที่คุณสร้างบนเว็บ',
+    cloudLoginHint: 'ลงชื่อเข้าใช้บัญชี JianjingOffice เพื่อดูโปรเจกต์ที่คุณสร้างบนเว็บ',
     cloudEmpty: 'ยังไม่มีโปรเจกต์บนเว็บ',
     cloudError: 'โหลดไม่สำเร็จ โปรดลองอีกครั้งภายหลัง',
     cloudRetry: 'ลองอีกครั้ง',
@@ -6334,9 +6343,9 @@ export const strings = {
     // Account
     account: 'บัญชี',
     login: 'ลงชื่อเข้าใช้',
-    loginJianjiOffice: 'ลงชื่อเข้าใช้ด้วย JianjiOffice',
+    loginJianjingOffice: 'ลงชื่อเข้าใช้ด้วย JianjingOffice',
     loggedIn: 'ลงชื่อเข้าใช้แล้ว',
-    loggedInJianjiOffice: 'ลงชื่อเข้าใช้ JianjiOffice แล้ว',
+    loggedInJianjingOffice: 'ลงชื่อเข้าใช้ JianjingOffice แล้ว',
     waitingLogin: 'กำลังรอการลงชื่อเข้าใช้ในเบราว์เซอร์… คลิกเพื่อเปิดหน้าลงชื่อเข้าใช้อีกครั้ง',
     waitingShort: 'กำลังรอ…',
     loginTimeout: 'การลงชื่อเข้าใช้หมดเวลา — คลิกเพื่อลองอีกครั้ง',
@@ -6344,19 +6353,19 @@ export const strings = {
     loginOpenManually: 'เบราว์เซอร์ไม่เปิด? คลิกที่นี่เพื่อเปิดด้วยตนเอง',
     loginOpenShort: 'เปิดหน้าเข้าสู่ระบบด้วยตนเอง',
     loginCopyUrl: 'คัดลอกลิงก์เข้าสู่ระบบ',
-    accountSignInLead: 'เข้าสู่ระบบ JianjiOffice เพื่อใช้ฟีเจอร์ AI และเครดิต',
+    accountSignInLead: 'เข้าสู่ระบบ JianjingOffice เพื่อใช้ฟีเจอร์ AI และเครดิต',
     accountWaitingLead: 'กำลังรอการเข้าสู่ระบบในเบราว์เซอร์…',
     loginReopenPage: 'เปิดหน้าเข้าสู่ระบบอีกครั้ง',
     loginRetry: 'เข้าสู่ระบบอีกครั้ง',
     loginCopied: 'คัดลอกแล้ว',
     loginNetworkError:
-      'ไม่สามารถเชื่อมต่อ JianjiOffice ได้ โปรดตรวจสอบเครือข่ายหรือการตั้งค่าพร็อกซี',
+      'ไม่สามารถเชื่อมต่อ JianjingOffice ได้ โปรดตรวจสอบเครือข่ายหรือการตั้งค่าพร็อกซี',
     loginExpired: 'การอนุญาตหมดอายุ — คลิกเพื่อลองอีกครั้ง',
     loginFailed: 'การลงชื่อเข้าใช้ล้มเหลว — คลิกเพื่อลองอีกครั้ง',
     loggingOut: 'กำลังออกจากระบบ…',
-    confirmSignOutTitle: 'ออกจากระบบ JianjiOffice หรือไม่',
+    confirmSignOutTitle: 'ออกจากระบบ JianjingOffice หรือไม่',
     confirmSignOutBody:
-      'ฟีเจอร์ AI ที่ใช้บัญชี JianjiOffice จะหยุดทำงานจนกว่าคุณจะเข้าสู่ระบบอีกครั้ง',
+      'ฟีเจอร์ AI ที่ใช้บัญชี JianjingOffice จะหยุดทำงานจนกว่าคุณจะเข้าสู่ระบบอีกครั้ง',
     logout: 'ออกจากระบบ',
     credits: 'เครดิต',
     creditsTip: 'ดูรายละเอียดการใช้เครดิต',
@@ -6368,10 +6377,10 @@ export const strings = {
     setUpdateRestart: 'รีสตาร์ตและติดตั้ง',
     setAutoUpdateCheck: 'ตรวจหาอัปเดตโดยอัตโนมัติ',
     setAutoUpdateCheckDesc:
-      'เมื่อปิด JianjiOffice จะไม่ตรวจหาเวอร์ชันใหม่ตอนเปิดโปรแกรมหรือในเบื้องหลัง คุณยังตรวจเองได้จาก วิธีใช้ › ตรวจหาการอัปเดต',
+      'เมื่อปิด JianjingOffice จะไม่ตรวจหาเวอร์ชันใหม่ตอนเปิดโปรแกรมหรือในเบื้องหลัง คุณยังตรวจเองได้จาก วิธีใช้ › ตรวจหาการอัปเดต',
     setSilentInstall: 'ติดตั้งอัปเดตแบบเงียบ',
     setSilentInstallDesc:
-      'เมื่อเปิด เวอร์ชันใหม่ที่ตรวจพบเบื้องหลังจะถูกดาวน์โหลดแบบเงียบและติดตั้งเมื่อคุณออกจาก JianjiOffice โดยไม่รบกวนระหว่างทำงาน เมื่อปิด จะมีข้อความแจ้งอัปเดตให้คุณตัดสินใจเอง',
+      'เมื่อเปิด เวอร์ชันใหม่ที่ตรวจพบเบื้องหลังจะถูกดาวน์โหลดแบบเงียบและติดตั้งเมื่อคุณออกจาก JianjingOffice โดยไม่รบกวนระหว่างทำงาน เมื่อปิด จะมีข้อความแจ้งอัปเดตให้คุณตัดสินใจเอง',
     updateChannel: 'ช่องทางอัปเดต',
     channelStable: 'เสถียร',
     channelBeta: 'เบต้า',
@@ -6391,7 +6400,7 @@ export const strings = {
     saveLocation: 'ตำแหน่งบันทึก',
     setRestoreSession: 'เปิดเอกสารจากครั้งที่แล้วอีกครั้ง',
     setRestoreSessionDesc:
-      'เอกสารที่เปิดอยู่ตอนปิด JianjiOffice จะเปิดขึ้นอีกครั้งโดยอัตโนมัติเมื่อเริ่มโปรแกรมครั้งถัดไป',
+      'เอกสารที่เปิดอยู่ตอนปิด JianjingOffice จะเปิดขึ้นอีกครั้งโดยอัตโนมัติเมื่อเริ่มโปรแกรมครั้งถัดไป',
     setExcludedFolders: 'โฟลเดอร์ที่ยกเว้น',
     setExcludedFoldersDesc:
       'ไฟล์ในโฟลเดอร์เหล่านี้จะไม่อยู่ในรายการล่าสุด การค้นหา และการกู้คืนเซสชัน',
@@ -6437,8 +6446,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'อธิบายว่าเนื้อหาใดจะถูกแปลงมาก่อนเปิดไฟล์ .doc, .odt, .hwp, .ods หรือ .odp เมื่อปิด จะเปิดบันทึกเป็นทันที',
     setDefaultApp: 'แอปเริ่มต้นสำหรับเอกสาร Office',
-    setDefaultAppDesc: 'เปิดไฟล์ .docx, .xlsx และ .pptx ด้วย JianjiOffice เมื่อดับเบิลคลิก',
-    setDefaultAppIs: 'JianjiOffice เป็นแอปเริ่มต้นอยู่แล้ว',
+    setDefaultAppDesc: 'เปิดไฟล์ .docx, .xlsx และ .pptx ด้วย JianjingOffice เมื่อดับเบิลคลิก',
+    setDefaultAppIs: 'JianjingOffice เป็นแอปเริ่มต้นอยู่แล้ว',
     setDefaultAppOther: 'แอปเริ่มต้นปัจจุบัน: {app}',
     setDefaultAppSet: 'ตั้งเป็นค่าเริ่มต้น',
     setDefaultAppOpenSettings: 'เปิดการตั้งค่าระบบ',
@@ -6489,11 +6498,11 @@ export const strings = {
     setGrpExperimental: 'ทดลองใช้',
     setVoiceControl: 'การควบคุมด้วยเสียง',
     setVoiceControlDesc:
-      'พูดหรือพิมพ์คำสั่ง แล้ว JianjiOffice จะแก้ไขเอกสารที่เปิดอยู่ หรือเปิด อ่าน และควบคุมแอปอื่นแทนคุณ เมื่อลงชื่อเข้าใช้แล้ว เสียงพูดและคำสั่งของคุณจะถูกส่งไปยัง JianjiOffice เพื่อรู้จำและดำเนินการ เมื่อเปิดใช้จะมีปุ่มไมโครโฟนเพิ่มในแถบแท็บ',
+      'พูดหรือพิมพ์คำสั่ง แล้ว JianjingOffice จะแก้ไขเอกสารที่เปิดอยู่ หรือเปิด อ่าน และควบคุมแอปอื่นแทนคุณ เมื่อลงชื่อเข้าใช้แล้ว เสียงพูดและคำสั่งของคุณจะถูกส่งไปยัง JianjingOffice เพื่อรู้จำและดำเนินการ เมื่อเปิดใช้จะมีปุ่มไมโครโฟนเพิ่มในแถบแท็บ',
     setSecAbout: 'เกี่ยวกับ',
     setSecIntegrations: 'การเชื่อมต่อ',
     setSecSkills: 'ทักษะ',
-    intgHeroTitle: 'ใช้ JianjiOffice จากผู้ช่วย AI ของคุณ',
+    intgHeroTitle: 'ใช้ JianjingOffice จากผู้ช่วย AI ของคุณ',
     intgHeroDesc:
       'เมื่อเชื่อมต่อแล้ว Claude Code, Codex, Cursor, Claude Desktop และผู้ช่วยลักษณะเดียวกันจะสร้าง แปลง อ่าน และแก้ไขไฟล์ Word, Excel, PowerPoint, PDF และ Markdown แทนคุณได้ ทุกอย่างทำงานบนคอมพิวเตอร์เครื่องนี้ ไม่มีการอัปโหลดใด ๆ',
     intgHeroStep1: 'เลือกวิธี: ใช้ CLI ถ้าผู้ช่วยรันคำสั่งเทอร์มินัลได้ ใช้ MCP ถ้าไม่ได้',
@@ -6503,14 +6512,14 @@ export const strings = {
     intgStep1Desc:
       'แสดงเฉพาะผู้ช่วยที่พบบนคอมพิวเตอร์เครื่องนี้ ติดตั้งเฉพาะตัวที่คุณใช้จริงก็พอ ไม่จำเป็นต้องติดตั้งทั้งหมด',
     intgStep1Update:
-      'เมื่อการอัปเดต JianjiOffice มาพร้อมสกิลเวอร์ชันใหม่ ปุ่มอัปเดตจะปรากฏข้างผู้ช่วยนั้น',
+      'เมื่อการอัปเดต JianjingOffice มาพร้อมสกิลเวอร์ชันใหม่ ปุ่มอัปเดตจะปรากฏข้างผู้ช่วยนั้น',
     intgSkillVersion: 'สกิล {v}',
     intgStateMissing: 'ยังไม่ติดตั้งสกิล',
     intgSharedReaders: 'โฟลเดอร์สกิลที่ใช้ร่วมกัน ซึ่ง {list} อ่าน',
     intgStateInstalled: 'ติดตั้งสกิล {v} แล้ว · พร้อมใช้ในแชตถัดไป',
     intgLegacyTitle: 'สำเนา skill เก่า',
     intgLegacyDesc:
-      'เมื่อก่อน JianjiOffice เขียนสำเนาไว้ในโฟลเดอร์ของแต่ละเครื่องมือ ตอนนี้ยังเหลือ {n} ชุด: เครื่องมือยังอ่านไฟล์เหล่านั้น จึงไม่เคยได้ skill ปัจจุบัน',
+      'เมื่อก่อน JianjingOffice เขียนสำเนาไว้ในโฟลเดอร์ของแต่ละเครื่องมือ ตอนนี้ยังเหลือ {n} ชุด: เครื่องมือยังอ่านไฟล์เหล่านั้น จึงไม่เคยได้ skill ปัจจุบัน',
     intgLegacyClean: 'ลบสำเนาเก่า',
     intgLegacyCleaned: 'ลบสำเนาเก่าแล้ว {n} ชุด เก็บไว้ {k} ชุดที่แก้ไขด้วยมือ',
     intgLegacyFailed: 'ลบสำเนาเก่าไม่สำเร็จ: {msg}',
@@ -6518,7 +6527,7 @@ export const strings = {
     intgOtherDesc:
       'เลือกเพียงวิธีใดวิธีหนึ่งจากสามวิธีนี้ ทุกวิธีติดตั้งสกิลเดียวกัน จึงไม่ต้องทำมากกว่าหนึ่งวิธี',
     intgOtherFolderTitle: 'ผู้ช่วยใดก็ได้ที่อ่านโฟลเดอร์ SKILL.md',
-    intgOtherFolderDesc: 'เลือกโฟลเดอร์ skills ของผู้ช่วย แล้ว JianjiOffice จะเขียนไฟล์ลงไป',
+    intgOtherFolderDesc: 'เลือกโฟลเดอร์ skills ของผู้ช่วย แล้ว JianjingOffice จะเขียนไฟล์ลงไป',
     intgOtherZipTitle: 'ส่งไฟล์ให้ผู้ช่วย',
     intgOtherZipDesc: 'บันทึกสกิลเป็น zip แล้วขอให้ผู้ช่วยติดตั้งเอง',
     intgOtherNpxTitle: 'ใช้คำสั่ง skills (ต้องมี Node.js)',
@@ -6528,21 +6537,21 @@ export const strings = {
     intgStep2Desc: 'เปิดแชตใหม่ในผู้ช่วยแล้วสั่งด้วยภาษาธรรมดา เช่น:',
     intgExample1: 'แปลง ~/Downloads/report.md เป็นเอกสาร Word',
     intgExample2: 'ทำสไลด์ 6 หน้าเกี่ยวกับผลประกอบการไตรมาส 3 ของเรา',
-    intgExample3: 'แปลง budget.xlsx เป็น PDF แล้วเปิดใน JianjiOffice',
+    intgExample3: 'แปลง budget.xlsx เป็น PDF แล้วเปิดใน JianjingOffice',
     intgStep2Note:
-      'ผู้ช่วยจะเรียก JianjiOffice เองผ่านบรรทัดคำสั่งหรือ MCP คุณไม่ต้องพิมพ์คำสั่งใด ๆ',
+      'ผู้ช่วยจะเรียก JianjingOffice เองผ่านบรรทัดคำสั่งหรือ MCP คุณไม่ต้องพิมพ์คำสั่งใด ๆ',
     intgCliPartTitle: 'CLI · บรรทัดคำสั่ง + skill',
     intgCliPartDesc:
-      'สำหรับผู้ช่วยที่รันคำสั่งเทอร์มินัลได้ (Claude Code, Codex, Cursor และอื่น ๆ) เมื่อติดตั้ง skill แล้ว ผู้ช่วยจะเรียกบรรทัดคำสั่ง jianjioffice เองเพื่อสร้าง แปลง อ่าน และแก้ไขไฟล์ คุณไม่ต้องพิมพ์คำสั่งใด ๆ',
+      'สำหรับผู้ช่วยที่รันคำสั่งเทอร์มินัลได้ (Claude Code, Codex, Cursor และอื่น ๆ) เมื่อติดตั้ง skill แล้ว ผู้ช่วยจะเรียกบรรทัดคำสั่ง jianjingoffice เองเพื่อสร้าง แปลง อ่าน และแก้ไขไฟล์ คุณไม่ต้องพิมพ์คำสั่งใด ๆ',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP คือโปรโตคอลกลางที่ผู้ช่วย AI ใช้เรียกเครื่องมือภายนอก ใช้เมื่อผู้ช่วยรันคำสั่งไม่ได้ (เช่น Claude Desktop) หรือเมื่อต้องการให้มันควบคุมหน้าต่าง JianjiOffice โดยตรง เลือกวิธีใดวิธีหนึ่งจากสองวิธีด้านล่าง',
+      'MCP คือโปรโตคอลกลางที่ผู้ช่วย AI ใช้เรียกเครื่องมือภายนอก ใช้เมื่อผู้ช่วยรันคำสั่งไม่ได้ (เช่น Claude Desktop) หรือเมื่อต้องการให้มันควบคุมหน้าต่าง JianjingOffice โดยตรง เลือกวิธีใดวิธีหนึ่งจากสองวิธีด้านล่าง',
     intgMcpStdioTitle: 'ให้ผู้ช่วยเป็นผู้เริ่ม (แนะนำ)',
     intgMcpStdioDesc:
-      'ผู้ช่วยจะเรียก jianjioffice mcp ขึ้นมาเอง ไม่ต้องเปิดสวิตช์ใดที่นี่ และไม่ต้องเปิด JianjiOffice ไว้ ความสามารถเหมือน CLI ทุกประการ',
+      'ผู้ช่วยจะเรียก jianjingoffice mcp ขึ้นมาเอง ไม่ต้องเปิดสวิตช์ใดที่นี่ และไม่ต้องเปิด JianjingOffice ไว้ ความสามารถเหมือน CLI ทุกประการ',
     intgMcpHttpTitle: 'เซิร์ฟเวอร์ HTTP ในเครื่อง',
     intgMcpHttpDesc:
-      'ทำงานอยู่ใน JianjiOffice ผู้ช่วยเชื่อมต่อผ่าน URL และคุณจะเห็นเอกสารค่อย ๆ ถูกสร้างขึ้นในตัวแก้ไข Word, PowerPoint หรือ Excel ต้องเปิด JianjiOffice ไว้ตลอด',
+      'ทำงานอยู่ใน JianjingOffice ผู้ช่วยเชื่อมต่อผ่าน URL และคุณจะเห็นเอกสารค่อย ๆ ถูกสร้างขึ้นในตัวแก้ไข Word, PowerPoint หรือ Excel ต้องเปิด JianjingOffice ไว้ตลอด',
     intgMcpHttpAdvanced: 'ขั้นสูง: ที่อยู่อื่นและบันทึก',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'รันคำสั่งนี้ครั้งเดียวในเทอร์มินัล:',
@@ -6551,10 +6560,10 @@ export const strings = {
       'เพิ่มส่วนนี้ลงในการตั้งค่าเซิร์ฟเวอร์ MCP ของผู้ช่วย (ไฟล์ JSON หรือ "เพิ่มเซิร์ฟเวอร์ MCP" ในการตั้งค่า):',
     intgMcpNote:
       'สกิลและ MCP ตั้งค่าไว้พร้อมกันได้ ผู้ช่วยจะเลือกใช้เอง ทั้งสองทำงานเหมือนกันทุกอย่าง',
-    intgCliTitle: 'ขั้นสูง: บรรทัดคำสั่ง jianjioffice',
-    intgCliReady: 'jianjioffice {v} · พร้อมใช้ในเทอร์มินัล ({path})',
+    intgCliTitle: 'ขั้นสูง: บรรทัดคำสั่ง jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · พร้อมใช้ในเทอร์มินัล ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · ยังไม่อยู่ใน PATH ของเทอร์มินัล ผู้ช่วยยังหาเจอผ่าน ~/.jianjioffice/launcher สกิลจึงใช้งานได้ตามปกติ หากต้องการพิมพ์ jianjioffice เอง ให้รันคำสั่งนี้ครั้งเดียว:',
+      'jianjingoffice {v} · ยังไม่อยู่ใน PATH ของเทอร์มินัล ผู้ช่วยยังหาเจอผ่าน ~/.jianjingoffice/launcher สกิลจึงใช้งานได้ตามปกติ หากต้องการพิมพ์ jianjingoffice เอง ให้รันคำสั่งนี้ครั้งเดียว:',
     intgCliLauncher: 'โฟลเดอร์ตัวเรียกใช้',
     intgStateOutdated: 'ติดตั้งแล้ว {v} อัปเดตเป็น {next} ได้',
     intgStateModified: 'ติดตั้งแล้ว {v} (ถูกแก้ไข)',
@@ -6578,9 +6587,9 @@ export const strings = {
     intgSaveZipTitle: 'บันทึกสกิล',
     intgSavedTo: 'บันทึกไว้ที่ {path}',
     intgCopied: 'คัดลอกแล้ว',
-    intgCliEphemeral: 'กรุณาลาก JianjiOffice ไปที่ Applications ก่อน แล้วจึงใช้บรรทัดคำสั่ง',
+    intgCliEphemeral: 'กรุณาลาก JianjingOffice ไปที่ Applications ก่อน แล้วจึงใช้บรรทัดคำสั่ง',
     intgCopyPath: 'คัดลอกพาธ',
-    intgCliNeedsUpdate: 'สกิลนี้ต้องใช้บรรทัดคำสั่ง {v} หรือใหม่กว่า โปรดอัปเดต JianjiOffice',
+    intgCliNeedsUpdate: 'สกิลนี้ต้องใช้บรรทัดคำสั่ง {v} หรือใหม่กว่า โปรดอัปเดต JianjingOffice',
     intgLoading: 'กำลังตรวจสอบ…',
     intgUpdateDue: 'มีอัปเดตสกิล',
     setSecCloudSync: 'ซิงค์คลาวด์',
@@ -6601,13 +6610,13 @@ export const strings = {
     setAiEndpointAdd: 'เพิ่มปลายทาง',
     setAiEndpointRemove: 'ลบ',
     setAiEndpointName: 'ชื่อ',
-    setAiJianjiOfficeHint: 'ใช้การลงชื่อเข้าใช้ JianjiOffice ไม่ต้องใช้คีย์ API',
+    setAiJianjingOfficeHint: 'ใช้การลงชื่อเข้าใช้ JianjingOffice ไม่ต้องใช้คีย์ API',
     setAiCodexPath: 'ไฟล์ปฏิบัติการ Codex',
     setAiCodexPathHint: 'กรอกเฉพาะเมื่อติดตั้งแบบกำหนดเอง เว้นว่างไว้เพื่อค้นหาอัตโนมัติ',
     setAiCodexAutoPlaceholder: 'ค้นหาอัตโนมัติ (แนะนำ)',
     setAiCodexHint: 'ใช้ Codex CLI ที่เข้าสู่ระบบไว้ในเครื่อง โดยไม่ต้องใช้คีย์ API',
     setAiByokNote:
-      'การแชทใช้คีย์ของคุณเอง การสร้างภาพและการวิเคราะห์สื่อเป็นไปตามส่วน "สื่อ AI" ส่วนการค้นหาเว็บยังใช้การลงชื่อเข้าใช้ JianjiOffice หรือแหล่งข้อมูลฟรี',
+      'การแชทใช้คีย์ของคุณเอง การสร้างภาพและการวิเคราะห์สื่อเป็นไปตามส่วน "สื่อ AI" ส่วนการค้นหาเว็บยังใช้การลงชื่อเข้าใช้ JianjingOffice หรือแหล่งข้อมูลฟรี',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -6621,10 +6630,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'งบผลลัพธ์ต่อหนึ่งรอบ โมเดลแบบใช้เหตุผลจะใช้ส่วนหนึ่งไปกับการคิด หากงบหมด คำตอบอาจกลับมาว่างเปล่า ให้เพิ่มค่านี้',
     setSecAiMedia: 'สื่อ AI และการค้นหา',
-    setAiMediaJianjiOfficeHint:
-      'การสร้างภาพและการวิเคราะห์ภาพ/วิดีโอใช้การลงชื่อเข้าใช้ JianjiOffice ของคุณ',
-    setAiSearchJianjiOfficeHint:
-      'การค้นหาเว็บและภาพใช้การลงชื่อเข้าใช้ JianjiOffice หากไม่ได้ลงชื่อเข้าใช้หรือปิดเครื่องมือคลาวด์ จะใช้แหล่งข้อมูลฟรีแทน',
+    setAiMediaJianjingOfficeHint:
+      'การสร้างภาพและการวิเคราะห์ภาพ/วิดีโอใช้การลงชื่อเข้าใช้ JianjingOffice ของคุณ',
+    setAiSearchJianjingOfficeHint:
+      'การค้นหาเว็บและภาพใช้การลงชื่อเข้าใช้ JianjingOffice หากไม่ได้ลงชื่อเข้าใช้หรือปิดเครื่องมือคลาวด์ จะใช้แหล่งข้อมูลฟรีแทน',
     setAiSearchSerperHint: 'Serper ให้บริการค้นหาเว็บและภาพด้วยคีย์ของคุณ',
     setAiSearchSerplyHint: 'Serply ให้บริการค้นหาเว็บและภาพด้วยคีย์ของคุณ',
     setAiSearchSearchApiHint: 'SearchApi ให้บริการค้นหาเว็บและภาพด้วยคีย์ของคุณ',
@@ -6641,19 +6650,19 @@ export const strings = {
     setAiCapFileSearch: 'ค้นหาไฟล์ในเครื่อง',
     setAiSharedKeyHint:
       'คีย์และ Base URL ของผู้ให้บริการเดียวกันใช้ร่วมกันทุกความสามารถ กรอกครั้งเดียวพอ',
-    setAiGskTools: 'เครื่องมือคลาวด์ JianjiOffice',
+    setAiGskTools: 'เครื่องมือคลาวด์ JianjingOffice',
     setAiGskToolsDesc:
-      'เมื่อผู้ให้บริการตั้งเป็น JianjiOffice การค้นหาเว็บ การสร้างภาพ และการวิเคราะห์สื่อจะผ่าน JianjiOffice และใช้เครดิต เมื่อปิด การค้นหาจะใช้แหล่งข้อมูลฟรีและเครื่องมือภาพของ JianjiOffice จะใช้ไม่ได้',
+      'เมื่อผู้ให้บริการตั้งเป็น JianjingOffice การค้นหาเว็บ การสร้างภาพ และการวิเคราะห์สื่อจะผ่าน JianjingOffice และใช้เครดิต เมื่อปิด การค้นหาจะใช้แหล่งข้อมูลฟรีและเครื่องมือภาพของ JianjingOffice จะใช้ไม่ได้',
     setGithub: 'โอเพนซอร์ส',
     starOnGitHub: 'กดดาวบน GitHub',
-    starPromptTitle: 'ชอบ JianjiOffice ไหม?',
-    starPromptTitleN: 'คุณเปิดเอกสารด้วย JianjiOffice ไปแล้ว {n} ไฟล์',
+    starPromptTitle: 'ชอบ JianjingOffice ไหม?',
+    starPromptTitleN: 'คุณเปิดเอกสารด้วย JianjingOffice ไปแล้ว {n} ไฟล์',
     starPromptBody:
-      'JianjiOffice ฟรีและเป็นโอเพนซอร์ส การกดดาวบน GitHub คือกำลังใจที่ดีที่สุดสำหรับทีม',
+      'JianjingOffice ฟรีและเป็นโอเพนซอร์ส การกดดาวบน GitHub คือกำลังใจที่ดีที่สุดสำหรับทีม',
     starPromptGo: 'กดดาวเลย',
     starPromptDone: 'กดแล้ว',
     starPromptLater: 'ไว้ทีหลัง',
-    onbStarHint: 'ถ้าชอบ JianjiOffice ฝากกดดาวให้เราบน GitHub ด้วยนะ',
+    onbStarHint: 'ถ้าชอบ JianjingOffice ฝากกดดาวให้เราบน GitHub ด้วยนะ',
     setEmail: 'อีเมล',
     setNotLoggedIn: 'ยังไม่ได้เข้าสู่ระบบ',
     setViewUsage: 'ดูการใช้งาน',
@@ -6669,13 +6678,13 @@ export const strings = {
     appMenu: 'เมนู',
     newTab: 'แท็บใหม่',
     // First-run onboarding
-    onbTitle1: 'ยินดีต้อนรับสู่ JianjiOffice',
+    onbTitle1: 'ยินดีต้อนรับสู่ JianjingOffice',
     onbSubtitle1: 'ชุดโปรแกรมออฟฟิศ AI-native โอเพนซอร์สตัวแรก',
     onbBody1: 'สร้างเอกสาร ทำสเปรดชีต สร้างงานนำเสนอ และตรวจทาน PDF ทุกขั้นตอนมี AI ในตัว',
     onbTitle2: 'นี่เป็นเพียงจุดเริ่มต้น',
     onbBody2:
-      'JianjiOffice ยังอยู่ในช่วงอัลฟ่า เข้าร่วมแชทกลุ่มบน GenTeam เพื่อแบ่งปันความคิดเห็นและร่วมกำหนดทิศทางต่อไป',
-    onbCredits: 'ผู้มีส่วนร่วมอย่างต่อเนื่องจะได้รับ **เครดิต JianjiOffice กว่า 1,000**',
+      'JianjingOffice ยังอยู่ในช่วงอัลฟ่า เข้าร่วมแชทกลุ่มบน GenTeam เพื่อแบ่งปันความคิดเห็นและร่วมกำหนดทิศทางต่อไป',
+    onbCredits: 'ผู้มีส่วนร่วมอย่างต่อเนื่องจะได้รับ **เครดิต JianjingOffice กว่า 1,000**',
     onbJoinGenTeam: 'เข้าร่วม GenTeam',
     onbSkip: 'ข้าม',
     onbNext: 'ถัดไป',
@@ -6683,10 +6692,10 @@ export const strings = {
     onbStepAria: 'หน้า {n} จาก {total}',
     onbTitle3: 'ฟรีสำหรับทุกคน',
     onbBody3: 'ไม่มีค่าลิขสิทธิ์ ไม่มีโฆษณา ไม่มีลายน้ำ',
-    onbNote3: 'ฟีเจอร์ AI อาจใช้เครดิต JianjiOffice',
+    onbNote3: 'ฟีเจอร์ AI อาจใช้เครดิต JianjingOffice',
     onbBack: 'ย้อนกลับ',
     intgSkillsDesc:
-      'JianjiOffice ใช้เฉพาะทักษะในโฟลเดอร์ทักษะของตัวเอง การนำเข้าจากโฟลเดอร์หรือ zip จะคัดลอกทักษะทั้งชุด และไม่มีสิ่งใดทำงานเมื่อนำเข้า',
+      'JianjingOffice ใช้เฉพาะทักษะในโฟลเดอร์ทักษะของตัวเอง การนำเข้าจากโฟลเดอร์หรือ zip จะคัดลอกทักษะทั้งชุด และไม่มีสิ่งใดทำงานเมื่อนำเข้า',
     intgSkillsEmpty: 'ยังไม่ได้ติดตั้งทักษะ',
     intgSkillsImportFolder: 'นำเข้าโฟลเดอร์…',
     intgSkillsImportZip: 'นำเข้าแพ็กเกจทักษะ (zip / .md)…',
@@ -6695,7 +6704,8 @@ export const strings = {
     intgSkillsImportDone: 'นำเข้า {name} แล้ว',
     intgSkillsImportFailed: 'นำเข้าไม่สำเร็จ: {reason}',
     intgSkillsRemove: 'ลบ',
-    intgSkillsRemoveConfirm: 'ลบทักษะ "{name}" หรือไม่ โฟลเดอร์ของทักษะจะถูกลบออกจาก JianjiOffice',
+    intgSkillsRemoveConfirm:
+      'ลบทักษะ "{name}" หรือไม่ โฟลเดอร์ของทักษะจะถูกลบออกจาก JianjingOffice',
     intgSkillsRemoved: 'ลบ {name} แล้ว',
     skillDetailClose: 'ปิด',
     skillDetailLoading: 'กำลังโหลดคำแนะนำ…',
@@ -6790,7 +6800,7 @@ export const strings = {
     askSavedAs: 'Tersimpan: {name}',
     askSaveFailed: 'Gagal menyimpan: {error}',
     askEmptyCorpus: 'Basis pengetahuan kosong: tandai beberapa file dahulu, lalu bertanya.',
-    askNeedsLogin: 'Masuk ke JianjiOffice untuk memakai obrolan AI.',
+    askNeedsLogin: 'Masuk ke JianjingOffice untuk memakai obrolan AI.',
     askPlaceholder: 'Tanya tentang file berbintang anda…',
     askMentionTitle: 'Rujuk file basis pengetahuan',
     askMentionEmpty: 'Tidak ada file basis pengetahuan yang cocok',
@@ -6821,13 +6831,13 @@ export const strings = {
     askUnknownError: 'Permintaan AI gagal. Coba lagi.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Proyek yang dibuat di web dengan JianjiOffice AI. Pengeditan berlanjut di browser — klik proyek untuk membukanya.',
+      'Proyek yang dibuat di web dengan JianjingOffice AI. Pengeditan berlanjut di browser — klik proyek untuk membukanya.',
     cloudSearchPlaceholder: 'Cari {n} proyek…',
     cloudNoResults: 'Tidak ada proyek yang cocok.',
     cloudSortRecent: 'Terbaru',
     cloudSortOldest: 'Terlama',
     cloudRefresh: 'Segarkan',
-    cloudLoginHint: 'Masuk ke akun JianjiOffice untuk melihat proyek yang Anda buat di web.',
+    cloudLoginHint: 'Masuk ke akun JianjingOffice untuk melihat proyek yang Anda buat di web.',
     cloudEmpty: 'Belum ada proyek web.',
     cloudError: 'Gagal memuat. Coba lagi nanti.',
     cloudRetry: 'Coba lagi',
@@ -6945,9 +6955,9 @@ export const strings = {
     // Account
     account: 'Akun',
     login: 'Masuk',
-    loginJianjiOffice: 'Masuk dengan JianjiOffice',
+    loginJianjingOffice: 'Masuk dengan JianjingOffice',
     loggedIn: 'Sudah masuk',
-    loggedInJianjiOffice: 'Sudah masuk ke JianjiOffice',
+    loggedInJianjingOffice: 'Sudah masuk ke JianjingOffice',
     waitingLogin: 'Menunggu login di browser… Klik untuk membuka kembali halaman login',
     waitingShort: 'Menunggu…',
     loginTimeout: 'Waktu login habis — klik untuk mencoba lagi',
@@ -6955,19 +6965,19 @@ export const strings = {
     loginOpenManually: 'Browser tidak terbuka? Klik untuk membuka secara manual',
     loginOpenShort: 'Buka halaman login secara manual',
     loginCopyUrl: 'Salin tautan login',
-    accountSignInLead: 'Masuk ke JianjiOffice untuk memakai fitur AI dan kredit',
+    accountSignInLead: 'Masuk ke JianjingOffice untuk memakai fitur AI dan kredit',
     accountWaitingLead: 'Menunggu login di browser…',
     loginReopenPage: 'Buka ulang halaman login',
     loginRetry: 'Login ulang',
     loginCopied: 'Disalin',
     loginNetworkError:
-      'Tidak dapat terhubung ke JianjiOffice — periksa jaringan atau pengaturan proxy Anda',
+      'Tidak dapat terhubung ke JianjingOffice — periksa jaringan atau pengaturan proxy Anda',
     loginExpired: 'Otorisasi kedaluwarsa — klik untuk mencoba lagi',
     loginFailed: 'Login gagal — klik untuk mencoba lagi',
     loggingOut: 'Keluar…',
-    confirmSignOutTitle: 'Keluar dari JianjiOffice?',
+    confirmSignOutTitle: 'Keluar dari JianjingOffice?',
     confirmSignOutBody:
-      'Fitur AI yang memakai akun JianjiOffice Anda berhenti bekerja sampai Anda masuk lagi.',
+      'Fitur AI yang memakai akun JianjingOffice Anda berhenti bekerja sampai Anda masuk lagi.',
     logout: 'Keluar',
     credits: 'Kredit',
     creditsTip: 'Lihat detail penggunaan kredit',
@@ -6979,10 +6989,10 @@ export const strings = {
     setUpdateRestart: 'Mulai ulang & instal',
     setAutoUpdateCheck: 'Periksa pembaruan secara otomatis',
     setAutoUpdateCheckDesc:
-      'Jika dimatikan, JianjiOffice tidak lagi memeriksa versi baru saat dijalankan atau di latar belakang. Anda tetap bisa memeriksa dari Bantuan › Periksa Pembaruan.',
+      'Jika dimatikan, JianjingOffice tidak lagi memeriksa versi baru saat dijalankan atau di latar belakang. Anda tetap bisa memeriksa dari Bantuan › Periksa Pembaruan.',
     setSilentInstall: 'Pasang pembaruan secara senyap',
     setSilentInstallDesc:
-      'Jika aktif, versi baru yang ditemukan di latar belakang diunduh secara senyap dan dipasang saat Anda keluar dari JianjiOffice; tidak ada yang mengganggu saat bekerja. Jika nonaktif, sebuah pemberitahuan pembaruan membiarkan Anda menentukan waktunya.',
+      'Jika aktif, versi baru yang ditemukan di latar belakang diunduh secara senyap dan dipasang saat Anda keluar dari JianjingOffice; tidak ada yang mengganggu saat bekerja. Jika nonaktif, sebuah pemberitahuan pembaruan membiarkan Anda menentukan waktunya.',
     updateChannel: 'Saluran Pembaruan',
     channelStable: 'Stabil',
     channelBeta: 'Beta',
@@ -7002,7 +7012,7 @@ export const strings = {
     saveLocation: 'Lokasi penyimpanan',
     setRestoreSession: 'Buka kembali dokumen dari sesi terakhir',
     setRestoreSessionDesc:
-      'Dokumen yang terbuka saat JianjiOffice ditutup akan dibuka kembali secara otomatis saat dijalankan berikutnya.',
+      'Dokumen yang terbuka saat JianjingOffice ditutup akan dibuka kembali secara otomatis saat dijalankan berikutnya.',
     setExcludedFolders: 'Folder yang dikecualikan',
     setExcludedFoldersDesc:
       'Berkas di folder ini tidak masuk daftar terbaru, pencarian, dan pemulihan sesi.',
@@ -7049,8 +7059,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Jelaskan apa yang ikut terbawa sebelum membuka file .doc, .odt, .hwp, .ods, atau .odp. Jika nonaktif, Simpan Sebagai langsung terbuka.',
     setDefaultApp: 'Aplikasi default untuk dokumen Office',
-    setDefaultAppDesc: 'Buka file .docx, .xlsx, dan .pptx di JianjiOffice saat diklik dua kali.',
-    setDefaultAppIs: 'JianjiOffice sudah menjadi aplikasi default.',
+    setDefaultAppDesc: 'Buka file .docx, .xlsx, dan .pptx di JianjingOffice saat diklik dua kali.',
+    setDefaultAppIs: 'JianjingOffice sudah menjadi aplikasi default.',
     setDefaultAppOther: 'Default saat ini: {app}',
     setDefaultAppSet: 'Jadikan default',
     setDefaultAppOpenSettings: 'Buka pengaturan sistem',
@@ -7102,11 +7112,11 @@ export const strings = {
     setGrpExperimental: 'Eksperimental',
     setVoiceControl: 'Kontrol suara',
     setVoiceControlDesc:
-      'Ucapkan atau ketik perintah dan JianjiOffice akan mengedit dokumen yang terbuka, atau membuka, membaca, dan mengoperasikan aplikasi lain untuk Anda. Saat Anda masuk, ucapan dan perintah Anda dikirim ke JianjiOffice untuk dikenali dan dijalankan. Mengaktifkannya menambahkan tombol mikrofon ke bilah tab.',
+      'Ucapkan atau ketik perintah dan JianjingOffice akan mengedit dokumen yang terbuka, atau membuka, membaca, dan mengoperasikan aplikasi lain untuk Anda. Saat Anda masuk, ucapan dan perintah Anda dikirim ke JianjingOffice untuk dikenali dan dijalankan. Mengaktifkannya menambahkan tombol mikrofon ke bilah tab.',
     setSecAbout: 'Tentang',
     setSecIntegrations: 'Integrasi',
     setSecSkills: 'Keterampilan',
-    intgHeroTitle: 'Gunakan JianjiOffice dari asisten AI Anda',
+    intgHeroTitle: 'Gunakan JianjingOffice dari asisten AI Anda',
     intgHeroDesc:
       'Setelah terhubung, Claude Code, Codex, Cursor, Claude Desktop, dan asisten serupa dapat membuat, mengonversi, membaca, dan mengedit file Word, Excel, PowerPoint, PDF, dan Markdown untuk Anda. Semuanya berjalan di komputer ini; tidak ada yang diunggah.',
     intgHeroStep1:
@@ -7117,14 +7127,14 @@ export const strings = {
     intgStep1Desc:
       'Hanya asisten yang ditemukan di komputer ini yang ditampilkan. Pasang ke yang benar-benar Anda pakai; tidak perlu semuanya.',
     intgStep1Update:
-      'Saat pembaruan JianjiOffice membawa skill yang lebih baru, tombol Perbarui muncul di samping asisten itu.',
+      'Saat pembaruan JianjingOffice membawa skill yang lebih baru, tombol Perbarui muncul di samping asisten itu.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'Skill belum terpasang',
     intgSharedReaders: 'Folder skill bersama yang dibaca {list}',
     intgStateInstalled: 'Skill {v} terpasang · siap di obrolan berikutnya',
     intgLegacyTitle: 'Salinan skill lama',
     intgLegacyDesc:
-      'Dulu JianjiOffice menulis satu salinan ke folder tiap alat. Masih ada {n} yang tertinggal: alat itu tetap membacanya, jadi tidak pernah dapat skill yang sekarang.',
+      'Dulu JianjingOffice menulis satu salinan ke folder tiap alat. Masih ada {n} yang tertinggal: alat itu tetap membacanya, jadi tidak pernah dapat skill yang sekarang.',
     intgLegacyClean: 'Hapus salinan lama',
     intgLegacyCleaned: '{n} salinan lama dihapus, {k} yang diedit manual tetap dibiarkan.',
     intgLegacyFailed: 'Gagal menghapus salinan lama: {msg}',
@@ -7132,7 +7142,7 @@ export const strings = {
     intgOtherDesc:
       'Pilih salah satu saja dari tiga cara ini. Semuanya memasang skill yang sama, jadi tidak perlu lebih dari satu.',
     intgOtherFolderTitle: 'Asisten apa pun yang membaca folder SKILL.md',
-    intgOtherFolderDesc: 'Pilih folder skills-nya dan JianjiOffice menulis file di sana.',
+    intgOtherFolderDesc: 'Pilih folder skills-nya dan JianjingOffice menulis file di sana.',
     intgOtherZipTitle: 'Serahkan file ke asisten',
     intgOtherZipDesc: 'Simpan skill sebagai zip, lalu minta asisten memasangnya.',
     intgOtherNpxTitle: 'Dengan perintah skills (butuh Node.js)',
@@ -7142,21 +7152,21 @@ export const strings = {
     intgStep2Desc: 'Buka obrolan baru di asisten Anda dan minta dengan bahasa biasa, misalnya:',
     intgExample1: 'Ubah ~/Downloads/report.md menjadi dokumen Word',
     intgExample2: 'Buat presentasi 6 slide tentang hasil Q3 kami',
-    intgExample3: 'Konversi budget.xlsx ke PDF dan buka di JianjiOffice',
+    intgExample3: 'Konversi budget.xlsx ke PDF dan buka di JianjingOffice',
     intgStep2Note:
-      'Asisten memanggil JianjiOffice sendiri, melalui baris perintah atau MCP; Anda tidak perlu mengetik perintah apa pun.',
+      'Asisten memanggil JianjingOffice sendiri, melalui baris perintah atau MCP; Anda tidak perlu mengetik perintah apa pun.',
     intgCliPartTitle: 'CLI · baris perintah + skill',
     intgCliPartDesc:
-      'Untuk asisten yang bisa menjalankan perintah terminal (Claude Code, Codex, Cursor, dan lainnya). Setelah skill terpasang, asisten memanggil baris perintah jianjioffice sendiri untuk membuat, mengonversi, membaca, dan mengedit file; Anda tidak pernah mengetik perintah.',
+      'Untuk asisten yang bisa menjalankan perintah terminal (Claude Code, Codex, Cursor, dan lainnya). Setelah skill terpasang, asisten memanggil baris perintah jianjingoffice sendiri untuk membuat, mengonversi, membaca, dan mengedit file; Anda tidak pernah mengetik perintah.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP adalah protokol umum yang dipakai asisten AI untuk memanggil alat eksternal. Gunakan saat asisten Anda tidak bisa menjalankan perintah (misalnya Claude Desktop) atau saat Anda ingin ia mengendalikan jendela JianjiOffice secara langsung. Pilih salah satu dari dua cara di bawah.',
+      'MCP adalah protokol umum yang dipakai asisten AI untuk memanggil alat eksternal. Gunakan saat asisten Anda tidak bisa menjalankan perintah (misalnya Claude Desktop) atau saat Anda ingin ia mengendalikan jendela JianjingOffice secara langsung. Pilih salah satu dari dua cara di bawah.',
     intgMcpStdioTitle: 'Dijalankan oleh asisten (disarankan)',
     intgMcpStdioDesc:
-      'Asisten menjalankan jianjioffice mcp sendiri: tidak ada yang perlu dinyalakan di sini, dan JianjiOffice tidak perlu terbuka. Fitur sama dengan CLI.',
+      'Asisten menjalankan jianjingoffice mcp sendiri: tidak ada yang perlu dinyalakan di sini, dan JianjingOffice tidak perlu terbuka. Fitur sama dengan CLI.',
     intgMcpHttpTitle: 'Server HTTP lokal',
     intgMcpHttpDesc:
-      'Berjalan di dalam JianjiOffice; asisten terhubung lewat URL dan Anda bisa melihat dokumen dibangun langkah demi langkah di editor Word, PowerPoint, atau Excel. JianjiOffice harus tetap terbuka.',
+      'Berjalan di dalam JianjingOffice; asisten terhubung lewat URL dan Anda bisa melihat dokumen dibangun langkah demi langkah di editor Word, PowerPoint, atau Excel. JianjingOffice harus tetap terbuka.',
     intgMcpHttpAdvanced: 'Lanjutan: alamat lain dan log',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Jalankan ini sekali di terminal:',
@@ -7165,10 +7175,10 @@ export const strings = {
       'Tambahkan ini ke pengaturan server MCP miliknya (berkas JSON, atau "Tambah server MCP" di pengaturannya):',
     intgMcpNote:
       'Skill dan MCP bisa dipasang bersamaan; asisten akan memilih salah satu. Keduanya melakukan hal yang sama persis.',
-    intgCliTitle: 'Lanjutan: baris perintah jianjioffice',
-    intgCliReady: 'jianjioffice {v} · siap di terminal Anda ({path})',
+    intgCliTitle: 'Lanjutan: baris perintah jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · siap di terminal Anda ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · belum ada di PATH terminal Anda. Asisten tetap menemukannya lewat ~/.jianjioffice/launcher, jadi skill tetap berfungsi. Untuk mengetik jianjioffice sendiri, jalankan ini sekali:',
+      'jianjingoffice {v} · belum ada di PATH terminal Anda. Asisten tetap menemukannya lewat ~/.jianjingoffice/launcher, jadi skill tetap berfungsi. Untuk mengetik jianjingoffice sendiri, jalankan ini sekali:',
     intgCliLauncher: 'Folder peluncur',
     intgStateOutdated: 'Terpasang {v}, pembaruan ke {next} tersedia',
     intgStateModified: 'Terpasang {v} (dimodifikasi)',
@@ -7192,10 +7202,10 @@ export const strings = {
     intgSaveZipTitle: 'Simpan skill',
     intgSavedTo: 'Disimpan ke {path}',
     intgCopied: 'Disalin',
-    intgCliEphemeral: 'Seret JianjiOffice ke Applications dulu, lalu gunakan baris perintah.',
+    intgCliEphemeral: 'Seret JianjingOffice ke Applications dulu, lalu gunakan baris perintah.',
     intgCopyPath: 'Salin path',
     intgCliNeedsUpdate:
-      'Skill ini memerlukan baris perintah {v} atau lebih baru; perbarui JianjiOffice.',
+      'Skill ini memerlukan baris perintah {v} atau lebih baru; perbarui JianjingOffice.',
     intgLoading: 'Memeriksa…',
     intgUpdateDue: 'Pembaruan skill tersedia',
     setSecCloudSync: 'Sinkronisasi Cloud',
@@ -7216,13 +7226,13 @@ export const strings = {
     setAiEndpointAdd: 'Tambah endpoint',
     setAiEndpointRemove: 'Hapus',
     setAiEndpointName: 'Nama',
-    setAiJianjiOfficeHint: 'Menggunakan login JianjiOffice; tanpa kunci API.',
+    setAiJianjingOfficeHint: 'Menggunakan login JianjingOffice; tanpa kunci API.',
     setAiCodexPath: 'Berkas eksekusi Codex',
     setAiCodexPathHint: 'Isi hanya untuk instalasi khusus; kosongkan agar terdeteksi otomatis.',
     setAiCodexAutoPlaceholder: 'Deteksi otomatis (disarankan)',
     setAiCodexHint: 'Menggunakan Codex CLI yang sudah login secara lokal; tanpa kunci API.',
     setAiByokNote:
-      'Chat memakai kunci Anda sendiri. Pembuatan gambar dan analisis media mengikuti bagian "Media AI"; pencarian web tetap memakai login JianjiOffice atau sumber gratis.',
+      'Chat memakai kunci Anda sendiri. Pembuatan gambar dan analisis media mengikuti bagian "Media AI"; pencarian web tetap memakai login JianjingOffice atau sumber gratis.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -7236,10 +7246,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Anggaran keluaran untuk satu giliran. Model penalaran memakainya untuk berpikir; jika habis, balasan datang kosong — naikkan nilai ini.',
     setSecAiMedia: 'Media & Pencarian AI',
-    setAiMediaJianjiOfficeHint:
-      'Pembuatan gambar dan analisis gambar/video menggunakan login JianjiOffice Anda.',
-    setAiSearchJianjiOfficeHint:
-      'Pencarian web dan gambar memakai login JianjiOffice Anda; saat keluar atau alat cloud dimatikan, keduanya memakai sumber gratis.',
+    setAiMediaJianjingOfficeHint:
+      'Pembuatan gambar dan analisis gambar/video menggunakan login JianjingOffice Anda.',
+    setAiSearchJianjingOfficeHint:
+      'Pencarian web dan gambar memakai login JianjingOffice Anda; saat keluar atau alat cloud dimatikan, keduanya memakai sumber gratis.',
     setAiSearchSerperHint: 'Serper menyediakan pencarian web dan gambar dengan kunci Anda.',
     setAiSearchSerplyHint: 'Serply menyediakan pencarian web dan gambar dengan kunci Anda.',
     setAiSearchSearchApiHint: 'SearchApi menyediakan pencarian web dan gambar dengan kunci Anda.',
@@ -7256,19 +7266,19 @@ export const strings = {
     setAiCapFileSearch: 'Pencarian file lokal',
     setAiSharedKeyHint:
       'Kunci dan Base URL satu penyedia dipakai bersama oleh semua kemampuan; cukup isi sekali.',
-    setAiGskTools: 'Alat cloud JianjiOffice',
+    setAiGskTools: 'Alat cloud JianjingOffice',
     setAiGskToolsDesc:
-      'Saat penyedianya disetel ke JianjiOffice, pencarian web, pembuatan gambar, dan analisis media berjalan lewat JianjiOffice dan memakai kredit; jika dimatikan, pencarian memakai sumber gratis dan alat gambar JianjiOffice tidak tersedia.',
+      'Saat penyedianya disetel ke JianjingOffice, pencarian web, pembuatan gambar, dan analisis media berjalan lewat JianjingOffice dan memakai kredit; jika dimatikan, pencarian memakai sumber gratis dan alat gambar JianjingOffice tidak tersedia.',
     setGithub: 'Sumber Terbuka',
     starOnGitHub: 'Beri Bintang di GitHub',
-    starPromptTitle: 'Suka JianjiOffice?',
-    starPromptTitleN: 'Anda telah membuka {n} dokumen dengan JianjiOffice',
+    starPromptTitle: 'Suka JianjingOffice?',
+    starPromptTitleN: 'Anda telah membuka {n} dokumen dengan JianjingOffice',
     starPromptBody:
-      'JianjiOffice gratis dan open source. Bintang di GitHub adalah dukungan terbaik untuk tim kami.',
+      'JianjingOffice gratis dan open source. Bintang di GitHub adalah dukungan terbaik untuk tim kami.',
     starPromptGo: 'Beri Bintang',
     starPromptDone: 'Sudah',
     starPromptLater: 'Nanti saja',
-    onbStarHint: 'Jika Anda menyukai JianjiOffice, beri kami bintang di GitHub.',
+    onbStarHint: 'Jika Anda menyukai JianjingOffice, beri kami bintang di GitHub.',
     setEmail: 'Email',
     setNotLoggedIn: 'Belum masuk',
     setViewUsage: 'Lihat penggunaan',
@@ -7284,14 +7294,14 @@ export const strings = {
     appMenu: 'Menu',
     newTab: 'Tab baru',
     // First-run onboarding
-    onbTitle1: 'Selamat datang di JianjiOffice',
+    onbTitle1: 'Selamat datang di JianjingOffice',
     onbSubtitle1: 'Suite office open source AI-native pertama',
     onbBody1:
       'Buat dokumen, susun spreadsheet, rancang presentasi, dan tinjau PDF. AI hadir di setiap langkah.',
     onbTitle2: 'Ini baru permulaan',
     onbBody2:
-      'JianjiOffice masih dalam tahap alpha. Gabung obrolan grup di GenTeam untuk berbagi masukan dan ikut menentukan arah ke depan.',
-    onbCredits: 'Kontributor aktif mendapat **1.000+ kredit JianjiOffice**',
+      'JianjingOffice masih dalam tahap alpha. Gabung obrolan grup di GenTeam untuk berbagi masukan dan ikut menentukan arah ke depan.',
+    onbCredits: 'Kontributor aktif mendapat **1.000+ kredit JianjingOffice**',
     onbJoinGenTeam: 'Gabung GenTeam',
     onbSkip: 'Lewati',
     onbNext: 'Berikutnya',
@@ -7299,10 +7309,10 @@ export const strings = {
     onbStepAria: 'Halaman {n} dari {total}',
     onbTitle3: 'Gratis untuk semua',
     onbBody3: 'Tanpa biaya lisensi. Tanpa iklan. Tanpa watermark.',
-    onbNote3: 'Fitur AI dapat menggunakan kredit JianjiOffice.',
+    onbNote3: 'Fitur AI dapat menggunakan kredit JianjingOffice.',
     onbBack: 'Kembali',
     intgSkillsDesc:
-      'JianjiOffice hanya memakai keterampilan di folder keterampilannya sendiri. Mengimpor folder atau zip menyalin seluruh keterampilan; tidak ada yang dijalankan saat impor.',
+      'JianjingOffice hanya memakai keterampilan di folder keterampilannya sendiri. Mengimpor folder atau zip menyalin seluruh keterampilan; tidak ada yang dijalankan saat impor.',
     intgSkillsEmpty: 'Belum ada keterampilan terpasang.',
     intgSkillsImportFolder: 'Impor folder…',
     intgSkillsImportZip: 'Impor paket keterampilan (zip / .md)…',
@@ -7312,7 +7322,7 @@ export const strings = {
     intgSkillsImportFailed: 'Impor gagal: {reason}',
     intgSkillsRemove: 'Hapus',
     intgSkillsRemoveConfirm:
-      'Hapus keterampilan "{name}"? Foldernya akan dihapus dari JianjiOffice.',
+      'Hapus keterampilan "{name}"? Foldernya akan dihapus dari JianjingOffice.',
     intgSkillsRemoved: '{name} dihapus',
     skillDetailClose: 'Tutup',
     skillDetailLoading: 'Memuat instruksi…',
@@ -7409,7 +7419,7 @@ export const strings = {
     askSavedAs: 'Сохранено: {name}',
     askSaveFailed: 'Не удалось сохранить: {error}',
     askEmptyCorpus: 'База знаний пуста: сначала отметьте файлы, затем спрашивайте.',
-    askNeedsLogin: 'Войдите в JianjiOffice, чтобы пользоваться чатом с ИИ.',
+    askNeedsLogin: 'Войдите в JianjingOffice, чтобы пользоваться чатом с ИИ.',
     askPlaceholder: 'Спросите о своих файлах…',
     askMentionTitle: 'Сослаться на файл базы знаний',
     askMentionEmpty: 'В базе знаний нет подходящих файлов',
@@ -7440,13 +7450,13 @@ export const strings = {
     askUnknownError: 'Запрос к ИИ не удался. Попробуйте снова.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Проекты, созданные в вебе с JianjiOffice AI. Редактирование продолжается в браузере — нажмите на проект, чтобы открыть его.',
+      'Проекты, созданные в вебе с JianjingOffice AI. Редактирование продолжается в браузере — нажмите на проект, чтобы открыть его.',
     cloudSearchPlaceholder: 'Поиск среди {n} проектов…',
     cloudNoResults: 'Нет подходящих проектов.',
     cloudSortRecent: 'Сначала новые',
     cloudSortOldest: 'Сначала старые',
     cloudRefresh: 'Обновить',
-    cloudLoginHint: 'Войдите в аккаунт JianjiOffice, чтобы увидеть проекты, созданные в вебе.',
+    cloudLoginHint: 'Войдите в аккаунт JianjingOffice, чтобы увидеть проекты, созданные в вебе.',
     cloudEmpty: 'Пока нет веб-проектов.',
     cloudError: 'Не удалось загрузить. Повторите попытку позже.',
     cloudRetry: 'Повторить',
@@ -7563,9 +7573,9 @@ export const strings = {
     // Account
     account: 'Учётная запись',
     login: 'Войти',
-    loginJianjiOffice: 'Войти через JianjiOffice',
+    loginJianjingOffice: 'Войти через JianjingOffice',
     loggedIn: 'Вход выполнен',
-    loggedInJianjiOffice: 'Выполнен вход в JianjiOffice',
+    loggedInJianjingOffice: 'Выполнен вход в JianjingOffice',
     waitingLogin: 'Ожидание входа в браузере… Нажмите, чтобы снова открыть страницу входа',
     waitingShort: 'Ожидание…',
     loginTimeout: 'Время входа истекло — нажмите, чтобы повторить',
@@ -7573,19 +7583,19 @@ export const strings = {
     loginOpenManually: 'Браузер не открылся? Нажмите, чтобы открыть вручную',
     loginOpenShort: 'Открыть страницу входа вручную',
     loginCopyUrl: 'Скопировать ссылку для входа',
-    accountSignInLead: 'Войдите в JianjiOffice, чтобы пользоваться функциями ИИ и кредитами',
+    accountSignInLead: 'Войдите в JianjingOffice, чтобы пользоваться функциями ИИ и кредитами',
     accountWaitingLead: 'Ожидание входа в браузере…',
     loginReopenPage: 'Снова открыть страницу входа',
     loginRetry: 'Войти снова',
     loginCopied: 'Скопировано',
     loginNetworkError:
-      'Не удаётся подключиться к JianjiOffice — проверьте сеть или настройки прокси',
+      'Не удаётся подключиться к JianjingOffice — проверьте сеть или настройки прокси',
     loginExpired: 'Срок авторизации истёк — нажмите, чтобы повторить',
     loginFailed: 'Не удалось войти — нажмите, чтобы повторить',
     loggingOut: 'Выход…',
-    confirmSignOutTitle: 'Выйти из JianjiOffice?',
+    confirmSignOutTitle: 'Выйти из JianjingOffice?',
     confirmSignOutBody:
-      'Функции ИИ, использующие аккаунт JianjiOffice, перестанут работать, пока вы снова не войдёте.',
+      'Функции ИИ, использующие аккаунт JianjingOffice, перестанут работать, пока вы снова не войдёте.',
     logout: 'Выйти',
     credits: 'Кредиты',
     creditsTip: 'Посмотреть расход кредитов',
@@ -7597,10 +7607,10 @@ export const strings = {
     setUpdateRestart: 'Перезапустить и установить',
     setAutoUpdateCheck: 'Автоматически проверять обновления',
     setAutoUpdateCheckDesc:
-      'Если выключено, JianjiOffice не проверяет новые версии при запуске и в фоне. Проверить вручную можно через Справка › Проверить обновления.',
+      'Если выключено, JianjingOffice не проверяет новые версии при запуске и в фоне. Проверить вручную можно через Справка › Проверить обновления.',
     setSilentInstall: 'Устанавливать обновления автоматически',
     setSilentInstallDesc:
-      'Если включено, новая версия, найденная фоновой проверкой, скачивается незаметно и устанавливается при выходе из JianjiOffice; во время работы ничто вас не прерывает. Если выключено, появляется предложение обновиться, и вы решаете сами.',
+      'Если включено, новая версия, найденная фоновой проверкой, скачивается незаметно и устанавливается при выходе из JianjingOffice; во время работы ничто вас не прерывает. Если выключено, появляется предложение обновиться, и вы решаете сами.',
     updateChannel: 'Канал обновлений',
     channelStable: 'Стабильный',
     channelBeta: 'Бета',
@@ -7620,7 +7630,7 @@ export const strings = {
     saveLocation: 'Папка сохранения',
     setRestoreSession: 'Открывать документы прошлого сеанса',
     setRestoreSessionDesc:
-      'Документы, открытые при закрытии JianjiOffice, автоматически откроются при следующем запуске.',
+      'Документы, открытые при закрытии JianjingOffice, автоматически откроются при следующем запуске.',
     setExcludedFolders: 'Исключённые папки',
     setExcludedFoldersDesc:
       'Файлы в этих папках не попадают в недавние, поиск и восстановление сеанса.',
@@ -7667,8 +7677,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Перед открытием файлов .doc, .odt, .hwp, .ods или .odp поясняет, что будет перенесено. Если выключено, сразу открывается «Сохранить как».',
     setDefaultApp: 'Приложение по умолчанию для документов Office',
-    setDefaultAppDesc: 'Открывать файлы .docx, .xlsx и .pptx в JianjiOffice по двойному щелчку.',
-    setDefaultAppIs: 'JianjiOffice уже является приложением по умолчанию.',
+    setDefaultAppDesc: 'Открывать файлы .docx, .xlsx и .pptx в JianjingOffice по двойному щелчку.',
+    setDefaultAppIs: 'JianjingOffice уже является приложением по умолчанию.',
     setDefaultAppOther: 'Сейчас по умолчанию: {app}',
     setDefaultAppSet: 'Сделать по умолчанию',
     setDefaultAppOpenSettings: 'Открыть системные настройки',
@@ -7720,11 +7730,11 @@ export const strings = {
     setGrpExperimental: 'Экспериментальные функции',
     setVoiceControl: 'Голосовое управление',
     setVoiceControlDesc:
-      'Произнесите или введите команду, и JianjiOffice изменит открытый документ либо откроет, прочитает и будет управлять другими приложениями за вас. Когда вы вошли в аккаунт, ваша речь и команда отправляются в JianjiOffice для распознавания и выполнения. При включении на панели вкладок появляется кнопка микрофона.',
+      'Произнесите или введите команду, и JianjingOffice изменит открытый документ либо откроет, прочитает и будет управлять другими приложениями за вас. Когда вы вошли в аккаунт, ваша речь и команда отправляются в JianjingOffice для распознавания и выполнения. При включении на панели вкладок появляется кнопка микрофона.',
     setSecAbout: 'О программе',
     setSecIntegrations: 'Интеграции',
     setSecSkills: 'Навыки',
-    intgHeroTitle: 'Используйте JianjiOffice из своего ИИ-ассистента',
+    intgHeroTitle: 'Используйте JianjingOffice из своего ИИ-ассистента',
     intgHeroDesc:
       'После подключения Claude Code, Codex, Cursor, Claude Desktop и похожие ассистенты смогут создавать, конвертировать, читать и редактировать файлы Word, Excel, PowerPoint, PDF и Markdown за вас. Всё выполняется на этом компьютере; ничего не загружается.',
     intgHeroStep1:
@@ -7735,14 +7745,14 @@ export const strings = {
     intgStep1Desc:
       'Показаны только ассистенты, найденные на этом компьютере. Установите скилл в тот, которым действительно пользуетесь; все не нужны.',
     intgStep1Update:
-      'Когда обновление JianjiOffice принесёт более новый скилл, рядом с этим ассистентом появится кнопка «Обновить».',
+      'Когда обновление JianjingOffice принесёт более новый скилл, рядом с этим ассистентом появится кнопка «Обновить».',
     intgSkillVersion: 'скилл {v}',
     intgStateMissing: 'Скилл не установлен',
     intgSharedReaders: 'Общая папка скиллов, которую читают {list}',
     intgStateInstalled: 'Скилл {v} установлен · готов к следующему чату',
     intgLegacyTitle: 'Старые копии skill',
     intgLegacyDesc:
-      'Раньше JianjiOffice записывал копию в папку каждого инструмента. Их ещё осталось {n}: инструмент продолжает их читать, поэтому они никогда не получают текущий skill.',
+      'Раньше JianjingOffice записывал копию в папку каждого инструмента. Их ещё осталось {n}: инструмент продолжает их читать, поэтому они никогда не получают текущий skill.',
     intgLegacyClean: 'Удалить старые копии',
     intgLegacyCleaned: 'Удалено старых копий: {n}; отредактированных вручную оставлено: {k}.',
     intgLegacyFailed: 'Не удалось удалить старые копии: {msg}',
@@ -7750,7 +7760,7 @@ export const strings = {
     intgOtherDesc:
       'Выберите только один из трёх способов. Все они устанавливают один и тот же скилл, повторять не нужно.',
     intgOtherFolderTitle: 'Любой ассистент, читающий папки SKILL.md',
-    intgOtherFolderDesc: 'Выберите его папку skills, и JianjiOffice запишет файл туда.',
+    intgOtherFolderDesc: 'Выберите его папку skills, и JianjingOffice запишет файл туда.',
     intgOtherZipTitle: 'Передать файл ассистенту',
     intgOtherZipDesc: 'Сохраните скилл как zip и попросите ассистента установить его.',
     intgOtherNpxTitle: 'Командой skills (нужен Node.js)',
@@ -7760,21 +7770,21 @@ export const strings = {
     intgStep2Desc: 'Откройте новый чат в ассистенте и попросите обычными словами, например:',
     intgExample1: 'Преврати ~/Downloads/report.md в документ Word',
     intgExample2: 'Сделай презентацию из 6 слайдов о наших результатах за 3-й квартал',
-    intgExample3: 'Конвертируй budget.xlsx в PDF и открой в JianjiOffice',
+    intgExample3: 'Конвертируй budget.xlsx в PDF и открой в JianjingOffice',
     intgStep2Note:
-      'Ассистент сам вызывает JianjiOffice — через командную строку или MCP; вам не нужно вводить команды.',
+      'Ассистент сам вызывает JianjingOffice — через командную строку или MCP; вам не нужно вводить команды.',
     intgCliPartTitle: 'CLI · командная строка + skill',
     intgCliPartDesc:
-      'Для ассистентов, умеющих выполнять команды терминала (Claude Code, Codex, Cursor и другие). После установки skill ассистент сам вызывает командную строку jianjioffice, чтобы создавать, конвертировать, читать и редактировать файлы; вам не нужно вводить команды.',
+      'Для ассистентов, умеющих выполнять команды терминала (Claude Code, Codex, Cursor и другие). После установки skill ассистент сам вызывает командную строку jianjingoffice, чтобы создавать, конвертировать, читать и редактировать файлы; вам не нужно вводить команды.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP — общий протокол, через который ИИ-ассистенты вызывают внешние инструменты. Используйте его, если ассистент не умеет выполнять команды (например, Claude Desktop) или если хотите, чтобы он напрямую управлял окном JianjiOffice. Выберите один из двух способов ниже.',
+      'MCP — общий протокол, через который ИИ-ассистенты вызывают внешние инструменты. Используйте его, если ассистент не умеет выполнять команды (например, Claude Desktop) или если хотите, чтобы он напрямую управлял окном JianjingOffice. Выберите один из двух способов ниже.',
     intgMcpStdioTitle: 'Запускает ассистент (рекомендуется)',
     intgMcpStdioDesc:
-      'Ассистент сам запускает jianjioffice mcp: здесь ничего включать не нужно, и JianjiOffice не обязан быть открыт. Те же возможности, что у CLI.',
+      'Ассистент сам запускает jianjingoffice mcp: здесь ничего включать не нужно, и JianjingOffice не обязан быть открыт. Те же возможности, что у CLI.',
     intgMcpHttpTitle: 'Локальный HTTP-сервер',
     intgMcpHttpDesc:
-      'Работает внутри JianjiOffice; ассистент подключается по URL, и вы видите, как документ шаг за шагом собирается в редакторе Word, PowerPoint или Excel. JianjiOffice должен оставаться открытым.',
+      'Работает внутри JianjingOffice; ассистент подключается по URL, и вы видите, как документ шаг за шагом собирается в редакторе Word, PowerPoint или Excel. JianjingOffice должен оставаться открытым.',
     intgMcpHttpAdvanced: 'Дополнительно: другие адреса и журнал',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Выполните один раз в терминале:',
@@ -7783,10 +7793,10 @@ export const strings = {
       'Добавьте это в его настройки MCP-серверов (JSON-файл или «Добавить MCP-сервер» в настройках):',
     intgMcpNote:
       'Скилл и MCP могут быть настроены одновременно; ассистент выберет один из них. Они делают одно и то же.',
-    intgCliTitle: 'Дополнительно: командная строка jianjioffice',
-    intgCliReady: 'jianjioffice {v} · доступен в терминале ({path})',
+    intgCliTitle: 'Дополнительно: командная строка jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · доступен в терминале ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · отсутствует в PATH терминала. Ассистенты всё равно находят его через ~/.jianjioffice/launcher, так что скилл работает. Чтобы вводить jianjioffice самостоятельно, выполните один раз:',
+      'jianjingoffice {v} · отсутствует в PATH терминала. Ассистенты всё равно находят его через ~/.jianjingoffice/launcher, так что скилл работает. Чтобы вводить jianjingoffice самостоятельно, выполните один раз:',
     intgCliLauncher: 'Папка лаунчера',
     intgStateOutdated: 'Установлен {v}, доступно обновление до {next}',
     intgStateModified: 'Установлен {v} (изменён)',
@@ -7811,9 +7821,10 @@ export const strings = {
     intgSavedTo: 'Сохранено в {path}',
     intgCopied: 'Скопировано',
     intgCliEphemeral:
-      'Сначала перетащите JianjiOffice в «Программы», затем используйте командную строку.',
+      'Сначала перетащите JianjingOffice в «Программы», затем используйте командную строку.',
     intgCopyPath: 'Копировать путь',
-    intgCliNeedsUpdate: 'Этому скиллу нужна командная строка {v} или новее; обновите JianjiOffice.',
+    intgCliNeedsUpdate:
+      'Этому скиллу нужна командная строка {v} или новее; обновите JianjingOffice.',
     intgLoading: 'Проверка…',
     intgUpdateDue: 'Доступно обновление скилла',
     setSecCloudSync: 'Облачная синхронизация',
@@ -7834,14 +7845,14 @@ export const strings = {
     setAiEndpointAdd: 'Добавить эндпоинт',
     setAiEndpointRemove: 'Удалить',
     setAiEndpointName: 'Название',
-    setAiJianjiOfficeHint: 'Использует вход в JianjiOffice; ключ API не нужен.',
+    setAiJianjingOfficeHint: 'Использует вход в JianjingOffice; ключ API не нужен.',
     setAiCodexPath: 'Исполняемый файл Codex',
     setAiCodexPathHint:
       'Указывайте только для нестандартной установки; оставьте пустым для автоопределения.',
     setAiCodexAutoPlaceholder: 'Автоопределение (рекомендуется)',
     setAiCodexHint: 'Использует локально авторизованный Codex CLI; ключ API не нужен.',
     setAiByokNote:
-      'Чаты используют ваш собственный ключ. Генерация изображений и анализ медиа настраиваются в разделе «Медиа ИИ»; веб-поиск по-прежнему использует вход в JianjiOffice или бесплатные источники.',
+      'Чаты используют ваш собственный ключ. Генерация изображений и анализ медиа настраиваются в разделе «Медиа ИИ»; веб-поиск по-прежнему использует вход в JianjingOffice или бесплатные источники.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -7855,10 +7866,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Бюджет вывода за один ход. Модели рассуждений тратят его на размышления: если бюджет иссякнет, ответ придёт пустым — увеличьте значение.',
     setSecAiMedia: 'Медиа и поиск ИИ',
-    setAiMediaJianjiOfficeHint:
-      'Генерация изображений и анализ изображений/видео используют ваш вход в JianjiOffice.',
-    setAiSearchJianjiOfficeHint:
-      'Веб-поиск и поиск изображений используют ваш вход в JianjiOffice; без входа или при выключенных облачных инструментах используются бесплатные источники.',
+    setAiMediaJianjingOfficeHint:
+      'Генерация изображений и анализ изображений/видео используют ваш вход в JianjingOffice.',
+    setAiSearchJianjingOfficeHint:
+      'Веб-поиск и поиск изображений используют ваш вход в JianjingOffice; без входа или при выключенных облачных инструментах используются бесплатные источники.',
     setAiSearchSerperHint: 'Serper обеспечивает веб-поиск и поиск изображений с вашим ключом.',
     setAiSearchSerplyHint: 'Serply обеспечивает веб-поиск и поиск изображений с вашим ключом.',
     setAiSearchSearchApiHint:
@@ -7876,19 +7887,19 @@ export const strings = {
     setAiCapFileSearch: 'Поиск локальных файлов',
     setAiSharedKeyHint:
       'Ключ и базовый URL провайдера общие для всех функций; введите их один раз.',
-    setAiGskTools: 'Облачные инструменты JianjiOffice',
+    setAiGskTools: 'Облачные инструменты JianjingOffice',
     setAiGskToolsDesc:
-      'Когда провайдером выбран JianjiOffice, веб-поиск, генерация изображений и анализ медиа идут через JianjiOffice и расходуют кредиты; при выключении поиск использует бесплатные источники, а инструменты изображений JianjiOffice недоступны.',
+      'Когда провайдером выбран JianjingOffice, веб-поиск, генерация изображений и анализ медиа идут через JianjingOffice и расходуют кредиты; при выключении поиск использует бесплатные источники, а инструменты изображений JianjingOffice недоступны.',
     setGithub: 'Открытый код',
     starOnGitHub: 'Поставить звезду на GitHub',
-    starPromptTitle: 'Нравится JianjiOffice?',
-    starPromptTitleN: 'Вы уже открыли {n} документов в JianjiOffice',
+    starPromptTitle: 'Нравится JianjingOffice?',
+    starPromptTitleN: 'Вы уже открыли {n} документов в JianjingOffice',
     starPromptBody:
-      'JianjiOffice — бесплатное ПО с открытым кодом. Звезда на GitHub — лучшая поддержка для команды.',
+      'JianjingOffice — бесплатное ПО с открытым кодом. Звезда на GitHub — лучшая поддержка для команды.',
     starPromptGo: 'Поставить звезду',
     starPromptDone: 'Уже поставлена',
     starPromptLater: 'Позже',
-    onbStarHint: 'Если вам нравится JianjiOffice, поставьте нам звезду на GitHub.',
+    onbStarHint: 'Если вам нравится JianjingOffice, поставьте нам звезду на GitHub.',
     setEmail: 'Эл. почта',
     setNotLoggedIn: 'Вы не вошли',
     setViewUsage: 'Посмотреть расход',
@@ -7904,14 +7915,14 @@ export const strings = {
     appMenu: 'Меню',
     newTab: 'Новая вкладка',
     // First-run onboarding
-    onbTitle1: 'Добро пожаловать в JianjiOffice',
+    onbTitle1: 'Добро пожаловать в JianjingOffice',
     onbSubtitle1: 'Первый открытый ИИ-нативный офисный пакет',
     onbBody1:
       'Создавайте документы, таблицы и презентации, работайте с PDF. ИИ встроен в каждый шаг.',
     onbTitle2: 'Это только начало',
     onbBody2:
-      'JianjiOffice пока в альфа-версии. Присоединяйтесь к групповому чату в GenTeam, чтобы делиться отзывами и влиять на дальнейшее развитие.',
-    onbCredits: 'Активные участники получают **1000+ кредитов JianjiOffice**',
+      'JianjingOffice пока в альфа-версии. Присоединяйтесь к групповому чату в GenTeam, чтобы делиться отзывами и влиять на дальнейшее развитие.',
+    onbCredits: 'Активные участники получают **1000+ кредитов JianjingOffice**',
     onbJoinGenTeam: 'Присоединиться к GenTeam',
     onbSkip: 'Пропустить',
     onbNext: 'Далее',
@@ -7919,10 +7930,10 @@ export const strings = {
     onbStepAria: 'Страница {n} из {total}',
     onbTitle3: 'Бесплатно для всех',
     onbBody3: 'Без лицензий. Без рекламы. Без водяных знаков.',
-    onbNote3: 'Функции ИИ могут расходовать кредиты JianjiOffice.',
+    onbNote3: 'Функции ИИ могут расходовать кредиты JianjingOffice.',
     onbBack: 'Назад',
     intgSkillsDesc:
-      'JianjiOffice использует только навыки из своей папки навыков. Импорт папки или zip копирует навык целиком; при импорте ничего не запускается.',
+      'JianjingOffice использует только навыки из своей папки навыков. Импорт папки или zip копирует навык целиком; при импорте ничего не запускается.',
     intgSkillsEmpty: 'Навыки ещё не установлены.',
     intgSkillsImportFolder: 'Импорт папки…',
     intgSkillsImportZip: 'Импорт пакета навыка (zip / .md)…',
@@ -7931,7 +7942,7 @@ export const strings = {
     intgSkillsImportDone: 'Импортирован {name}',
     intgSkillsImportFailed: 'Ошибка импорта: {reason}',
     intgSkillsRemove: 'Удалить',
-    intgSkillsRemoveConfirm: 'Удалить навык «{name}»? Его папка будет удалена из JianjiOffice.',
+    intgSkillsRemoveConfirm: 'Удалить навык «{name}»? Его папка будет удалена из JianjingOffice.',
     intgSkillsRemoved: '{name} удалён',
     skillDetailClose: 'Закрыть',
     skillDetailLoading: 'Загрузка инструкций…',
@@ -8028,7 +8039,7 @@ export const strings = {
     askSavedAs: 'تم الحفظ: {name}',
     askSaveFailed: 'تعذر الحفظ: {error}',
     askEmptyCorpus: 'قاعدة المعارف فارغة: ضع نجمة على بعض الملفات أولاً ثم اسأل.',
-    askNeedsLogin: 'سجّل الدخول إلى JianjiOffice لاستخدام محادثة الذكاء الاصطناعي.',
+    askNeedsLogin: 'سجّل الدخول إلى JianjingOffice لاستخدام محادثة الذكاء الاصطناعي.',
     askPlaceholder: 'اسأل عن ملفاتك المفضلة…',
     askMentionTitle: 'الإشارة إلى ملف في قاعدة المعارف',
     askMentionEmpty: 'لا توجد ملفات مطابقة في قاعدة المعارف',
@@ -8058,13 +8069,13 @@ export const strings = {
     askUnknownError: 'فشل طلب الذكاء الاصطناعي. حاول مجدداً.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'مشاريع أُنشئت على الويب باستخدام JianjiOffice AI. يستمر التحرير في المتصفح — انقر على أي مشروع لفتحه.',
+      'مشاريع أُنشئت على الويب باستخدام JianjingOffice AI. يستمر التحرير في المتصفح — انقر على أي مشروع لفتحه.',
     cloudSearchPlaceholder: 'ابحث في {n} مشروعًا…',
     cloudNoResults: 'لا توجد مشاريع مطابقة.',
     cloudSortRecent: 'الأحدث',
     cloudSortOldest: 'الأقدم',
     cloudRefresh: 'تحديث',
-    cloudLoginHint: 'سجّل الدخول إلى حساب JianjiOffice لعرض المشاريع التي أنشأتها على الويب.',
+    cloudLoginHint: 'سجّل الدخول إلى حساب JianjingOffice لعرض المشاريع التي أنشأتها على الويب.',
     cloudEmpty: 'لا توجد مشاريع على الويب بعد.',
     cloudError: 'فشل التحميل. حاول مرة أخرى لاحقًا.',
     cloudRetry: 'إعادة المحاولة',
@@ -8180,9 +8191,9 @@ export const strings = {
     // Account
     account: 'الحساب',
     login: 'تسجيل الدخول',
-    loginJianjiOffice: 'تسجيل الدخول باستخدام JianjiOffice',
+    loginJianjingOffice: 'تسجيل الدخول باستخدام JianjingOffice',
     loggedIn: 'تم تسجيل الدخول',
-    loggedInJianjiOffice: 'تم تسجيل الدخول إلى JianjiOffice',
+    loggedInJianjingOffice: 'تم تسجيل الدخول إلى JianjingOffice',
     waitingLogin: 'في انتظار تسجيل الدخول في المتصفح… انقر لإعادة فتح صفحة تسجيل الدخول',
     waitingShort: 'في الانتظار…',
     loginTimeout: 'انتهت مهلة تسجيل الدخول — انقر لإعادة المحاولة',
@@ -8190,18 +8201,18 @@ export const strings = {
     loginOpenManually: 'لم يفتح المتصفح؟ انقر هنا للفتح يدويًا',
     loginOpenShort: 'فتح صفحة تسجيل الدخول يدويًا',
     loginCopyUrl: 'نسخ رابط تسجيل الدخول',
-    accountSignInLead: 'سجّل الدخول إلى JianjiOffice لاستخدام ميزات الذكاء الاصطناعي والأرصدة',
+    accountSignInLead: 'سجّل الدخول إلى JianjingOffice لاستخدام ميزات الذكاء الاصطناعي والأرصدة',
     accountWaitingLead: 'في انتظار تسجيل الدخول في المتصفح…',
     loginReopenPage: 'إعادة فتح صفحة تسجيل الدخول',
     loginRetry: 'تسجيل الدخول مجددًا',
     loginCopied: 'تم النسخ',
-    loginNetworkError: 'تعذّر الاتصال بـ JianjiOffice — تحقق من الشبكة أو إعدادات الوكيل',
+    loginNetworkError: 'تعذّر الاتصال بـ JianjingOffice — تحقق من الشبكة أو إعدادات الوكيل',
     loginExpired: 'انتهت صلاحية التفويض — انقر لإعادة المحاولة',
     loginFailed: 'فشل تسجيل الدخول — انقر لإعادة المحاولة',
     loggingOut: 'جارٍ تسجيل الخروج…',
-    confirmSignOutTitle: 'تسجيل الخروج من JianjiOffice؟',
+    confirmSignOutTitle: 'تسجيل الخروج من JianjingOffice؟',
     confirmSignOutBody:
-      'تتوقف ميزات الذكاء الاصطناعي التي تستخدم حساب JianjiOffice حتى تسجّل الدخول مجددًا.',
+      'تتوقف ميزات الذكاء الاصطناعي التي تستخدم حساب JianjingOffice حتى تسجّل الدخول مجددًا.',
     logout: 'تسجيل الخروج',
     credits: 'الأرصدة',
     creditsTip: 'عرض تفاصيل استخدام الأرصدة',
@@ -8213,10 +8224,10 @@ export const strings = {
     setUpdateRestart: 'إعادة التشغيل والتثبيت',
     setAutoUpdateCheck: 'التحقق من التحديثات تلقائيًا',
     setAutoUpdateCheckDesc:
-      'عند الإيقاف، لن يتحقق JianjiOffice من الإصدارات الجديدة عند التشغيل أو في الخلفية. يمكنك التحقق يدويًا من تعليمات › التحقق من التحديثات.',
+      'عند الإيقاف، لن يتحقق JianjingOffice من الإصدارات الجديدة عند التشغيل أو في الخلفية. يمكنك التحقق يدويًا من تعليمات › التحقق من التحديثات.',
     setSilentInstall: 'تثبيت التحديثات بصمت',
     setSilentInstallDesc:
-      'عند التفعيل، يُحمَّل الإصدار الجديد الذي يكتشفه الفحص في الخلفية بصمت ويُثبَّت عند الخروج من JianjiOffice، دون أي مقاطعة أثناء العمل. عند الإيقاف، يظهر تنبيه تحديث لتقرر أنت موعد التحديث.',
+      'عند التفعيل، يُحمَّل الإصدار الجديد الذي يكتشفه الفحص في الخلفية بصمت ويُثبَّت عند الخروج من JianjingOffice، دون أي مقاطعة أثناء العمل. عند الإيقاف، يظهر تنبيه تحديث لتقرر أنت موعد التحديث.',
     updateChannel: 'قناة التحديث',
     channelStable: 'مستقر',
     channelBeta: 'تجريبي',
@@ -8236,7 +8247,7 @@ export const strings = {
     saveLocation: 'موقع الحفظ',
     setRestoreSession: 'إعادة فتح مستندات المرة السابقة',
     setRestoreSessionDesc:
-      'تُعاد فتح المستندات المفتوحة عند إغلاق JianjiOffice تلقائيًا في المرة التالية التي يبدأ فيها.',
+      'تُعاد فتح المستندات المفتوحة عند إغلاق JianjingOffice تلقائيًا في المرة التالية التي يبدأ فيها.',
     setExcludedFolders: 'مجلدات مستبعدة',
     setExcludedFoldersDesc:
       'الملفات في هذه المجلدات لا تظهر في الأخيرة ولا في البحث ولا في استعادة الجلسة.',
@@ -8283,8 +8294,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'يوضح ما سيتم نقله قبل فتح ملفات .doc أو .odt أو .hwp أو .ods أو .odp. عند الإيقاف يُفتح «حفظ باسم» مباشرة.',
     setDefaultApp: 'التطبيق الافتراضي لمستندات Office',
-    setDefaultAppDesc: 'فتح ملفات .docx و.xlsx و.pptx في JianjiOffice عند النقر المزدوج.',
-    setDefaultAppIs: 'JianjiOffice هو التطبيق الافتراضي بالفعل.',
+    setDefaultAppDesc: 'فتح ملفات .docx و.xlsx و.pptx في JianjingOffice عند النقر المزدوج.',
+    setDefaultAppIs: 'JianjingOffice هو التطبيق الافتراضي بالفعل.',
     setDefaultAppOther: 'الافتراضي الحالي: {app}',
     setDefaultAppSet: 'تعيين كافتراضي',
     setDefaultAppOpenSettings: 'فتح إعدادات النظام',
@@ -8337,11 +8348,11 @@ export const strings = {
     setGrpExperimental: 'تجريبي',
     setVoiceControl: 'التحكم الصوتي',
     setVoiceControlDesc:
-      'انطق أمرًا أو اكتبه وسيحرّر JianjiOffice المستند المفتوح، أو يفتح التطبيقات الأخرى ويقرؤها ويشغّلها نيابةً عنك. عند تسجيل الدخول يُرسَل كلامك والأمر إلى JianjiOffice للتعرّف عليهما وتنفيذهما. عند التشغيل يُضاف زر ميكروفون إلى شريط علامات التبويب.',
+      'انطق أمرًا أو اكتبه وسيحرّر JianjingOffice المستند المفتوح، أو يفتح التطبيقات الأخرى ويقرؤها ويشغّلها نيابةً عنك. عند تسجيل الدخول يُرسَل كلامك والأمر إلى JianjingOffice للتعرّف عليهما وتنفيذهما. عند التشغيل يُضاف زر ميكروفون إلى شريط علامات التبويب.',
     setSecAbout: 'حول',
     setSecIntegrations: 'التكاملات',
     setSecSkills: 'المهارات',
-    intgHeroTitle: 'استخدم JianjiOffice من مساعد الذكاء الاصطناعي',
+    intgHeroTitle: 'استخدم JianjingOffice من مساعد الذكاء الاصطناعي',
     intgHeroDesc:
       'بعد الربط، يمكن لـ Claude Code وCodex وCursor وClaude Desktop والمساعدين المشابهين إنشاء ملفات Word وExcel وPowerPoint وPDF وMarkdown وتحويلها وقراءتها وتحريرها نيابةً عنك. كل شيء يعمل على هذا الجهاز؛ لا يُرفع أي شيء.',
     intgHeroStep1: 'اختر الطريقة: CLI إذا كان مساعدك يستطيع تنفيذ أوامر الطرفية، وMCP إذا لم يستطع',
@@ -8350,14 +8361,15 @@ export const strings = {
     intgStep1Title: 'ثبّت المهارة في مساعدك',
     intgStep1Desc:
       'تُعرض فقط المساعدات الموجودة على هذا الجهاز. ثبّتها في المساعد الذي تستخدمه فعلاً؛ لا حاجة لتثبيتها في الجميع.',
-    intgStep1Update: 'عندما يجلب تحديث JianjiOffice مهارة أحدث، يظهر زر «تحديث» بجوار ذلك المساعد.',
+    intgStep1Update:
+      'عندما يجلب تحديث JianjingOffice مهارة أحدث، يظهر زر «تحديث» بجوار ذلك المساعد.',
     intgSkillVersion: 'المهارة {v}',
     intgStateMissing: 'المهارة غير مثبّتة',
     intgSharedReaders: 'مجلد مهارات مشترك يقرأه {list}',
     intgStateInstalled: 'المهارة {v} مثبّتة · جاهزة في محادثتك التالية',
     intgLegacyTitle: 'نسخ skill القديمة',
     intgLegacyDesc:
-      'كان JianjiOffice يكتب نسخة في مجلد كل أداة. ما زالت هناك {n}: الأداة ما زالت تقرأها، فلا تصل إليها نسخة skill الحالية أبدًا.',
+      'كان JianjingOffice يكتب نسخة في مجلد كل أداة. ما زالت هناك {n}: الأداة ما زالت تقرأها، فلا تصل إليها نسخة skill الحالية أبدًا.',
     intgLegacyClean: 'إزالة النسخ القديمة',
     intgLegacyCleaned: 'أُزيلت {n} نسخة قديمة، وأُبقيت {k} نسخة عدّلها المستخدم يدويًا.',
     intgLegacyFailed: 'تعذّرت إزالة النسخ القديمة: {msg}',
@@ -8365,7 +8377,7 @@ export const strings = {
     intgOtherDesc:
       'اختر طريقة واحدة فقط من هذه الطرق الثلاث. جميعها تثبّت المهارة نفسها، فلا حاجة لأكثر من واحدة.',
     intgOtherFolderTitle: 'أي مساعد يقرأ مجلدات SKILL.md',
-    intgOtherFolderDesc: 'اختر مجلد skills الخاص به وسيكتب JianjiOffice الملف هناك.',
+    intgOtherFolderDesc: 'اختر مجلد skills الخاص به وسيكتب JianjingOffice الملف هناك.',
     intgOtherZipTitle: 'سلّم الملف إلى المساعد',
     intgOtherZipDesc: 'احفظ المهارة كملف zip ثم اطلب من المساعد تثبيتها.',
     intgOtherNpxTitle: 'بأمر skills (يتطلب Node.js)',
@@ -8375,21 +8387,21 @@ export const strings = {
     intgStep2Desc: 'افتح محادثة جديدة في مساعدك واطلب بكلمات عادية، مثلاً:',
     intgExample1: 'حوّل ~/Downloads/report.md إلى مستند Word',
     intgExample2: 'أنشئ عرضاً من 6 شرائح عن نتائج الربع الثالث',
-    intgExample3: 'حوّل budget.xlsx إلى PDF وافتحه في JianjiOffice',
+    intgExample3: 'حوّل budget.xlsx إلى PDF وافتحه في JianjingOffice',
     intgStep2Note:
-      'المساعد يستدعي JianjiOffice بنفسه، عبر سطر الأوامر أو MCP؛ لن تحتاج إلى كتابة أي أمر.',
+      'المساعد يستدعي JianjingOffice بنفسه، عبر سطر الأوامر أو MCP؛ لن تحتاج إلى كتابة أي أمر.',
     intgCliPartTitle: 'CLI · سطر الأوامر + skill',
     intgCliPartDesc:
-      'للمساعدين الذين يستطيعون تنفيذ أوامر الطرفية (Claude Code وCodex وCursor وغيرها). بعد تثبيت skill، يستدعي المساعد سطر أوامر jianjioffice بنفسه لإنشاء الملفات وتحويلها وقراءتها وتحريرها؛ لن تكتب أي أمر.',
+      'للمساعدين الذين يستطيعون تنفيذ أوامر الطرفية (Claude Code وCodex وCursor وغيرها). بعد تثبيت skill، يستدعي المساعد سطر أوامر jianjingoffice بنفسه لإنشاء الملفات وتحويلها وقراءتها وتحريرها؛ لن تكتب أي أمر.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP هو البروتوكول المشترك الذي يستخدمه مساعدو الذكاء الاصطناعي لاستدعاء أدوات خارجية. استخدمه إذا كان مساعدك لا يستطيع تنفيذ الأوامر (مثل Claude Desktop) أو إذا أردت أن يتحكم في نافذة JianjiOffice مباشرة. اختر إحدى الطريقتين أدناه.',
+      'MCP هو البروتوكول المشترك الذي يستخدمه مساعدو الذكاء الاصطناعي لاستدعاء أدوات خارجية. استخدمه إذا كان مساعدك لا يستطيع تنفيذ الأوامر (مثل Claude Desktop) أو إذا أردت أن يتحكم في نافذة JianjingOffice مباشرة. اختر إحدى الطريقتين أدناه.',
     intgMcpStdioTitle: 'يشغّله المساعد (موصى به)',
     intgMcpStdioDesc:
-      'يشغّل المساعد jianjioffice mcp بنفسه: لا شيء لتفعيله هنا، ولا يلزم أن يكون JianjiOffice مفتوحًا. نفس إمكانات CLI.',
+      'يشغّل المساعد jianjingoffice mcp بنفسه: لا شيء لتفعيله هنا، ولا يلزم أن يكون JianjingOffice مفتوحًا. نفس إمكانات CLI.',
     intgMcpHttpTitle: 'خادم HTTP محلي',
     intgMcpHttpDesc:
-      'يعمل داخل JianjiOffice؛ يتصل المساعد عبر عنوان URL ويمكنك مشاهدة المستند يُبنى خطوة بخطوة في محرر Word أو PowerPoint أو Excel. يجب أن يبقى JianjiOffice مفتوحًا.',
+      'يعمل داخل JianjingOffice؛ يتصل المساعد عبر عنوان URL ويمكنك مشاهدة المستند يُبنى خطوة بخطوة في محرر Word أو PowerPoint أو Excel. يجب أن يبقى JianjingOffice مفتوحًا.',
     intgMcpHttpAdvanced: 'متقدم: عناوين أخرى والسجل',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'شغّل هذا مرة واحدة في الطرفية:',
@@ -8398,10 +8410,10 @@ export const strings = {
       'أضف هذا إلى إعدادات خوادم MCP لديه (ملف JSON، أو «إضافة خادم MCP» في إعداداته):',
     intgMcpNote:
       'يمكن إعداد المهارة و MCP معاً؛ يختار المساعد أحدهما. كلاهما يقوم بالأشياء نفسها تماماً.',
-    intgCliTitle: 'متقدم: سطر أوامر jianjioffice',
-    intgCliReady: 'jianjioffice {v} · جاهز في الطرفية ({path})',
+    intgCliTitle: 'متقدم: سطر أوامر jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · جاهز في الطرفية ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · غير موجود في PATH الطرفية. ما زال المساعدون يجدونه عبر ~/.jianjioffice/launcher، فالمهارة تعمل. لكتابة jianjioffice بنفسك، شغّل هذا مرة واحدة:',
+      'jianjingoffice {v} · غير موجود في PATH الطرفية. ما زال المساعدون يجدونه عبر ~/.jianjingoffice/launcher، فالمهارة تعمل. لكتابة jianjingoffice بنفسك، شغّل هذا مرة واحدة:',
     intgCliLauncher: 'مجلد المشغّل',
     intgStateOutdated: 'مثبّت {v}، يتوفر تحديث إلى {next}',
     intgStateModified: 'مثبّت {v} (تم تعديله)',
@@ -8425,9 +8437,9 @@ export const strings = {
     intgSaveZipTitle: 'حفظ المهارة',
     intgSavedTo: 'تم الحفظ في {path}',
     intgCopied: 'تم النسخ',
-    intgCliEphemeral: 'اسحب JianjiOffice إلى مجلد التطبيقات أولاً، ثم استخدم سطر الأوامر.',
+    intgCliEphemeral: 'اسحب JianjingOffice إلى مجلد التطبيقات أولاً، ثم استخدم سطر الأوامر.',
     intgCopyPath: 'نسخ المسار',
-    intgCliNeedsUpdate: 'تحتاج هذه المهارة إلى سطر الأوامر {v} أو أحدث؛ حدّث JianjiOffice.',
+    intgCliNeedsUpdate: 'تحتاج هذه المهارة إلى سطر الأوامر {v} أو أحدث؛ حدّث JianjingOffice.',
     intgLoading: 'جارٍ التحقق…',
     intgUpdateDue: 'يتوفر تحديث للمهارة',
     setSecCloudSync: 'مزامنة السحابة',
@@ -8448,13 +8460,13 @@ export const strings = {
     setAiEndpointAdd: 'إضافة نقطة نهاية',
     setAiEndpointRemove: 'إزالة',
     setAiEndpointName: 'الاسم',
-    setAiJianjiOfficeHint: 'يستخدم تسجيل الدخول إلى JianjiOffice؛ لا حاجة لمفتاح API.',
+    setAiJianjingOfficeHint: 'يستخدم تسجيل الدخول إلى JianjingOffice؛ لا حاجة لمفتاح API.',
     setAiCodexPath: 'ملف Codex التنفيذي',
     setAiCodexPathHint: 'حدده فقط للتثبيت المخصص؛ اتركه فارغًا للاكتشاف التلقائي.',
     setAiCodexAutoPlaceholder: 'اكتشاف تلقائي (موصى به)',
     setAiCodexHint: 'يستخدم Codex CLI المسجل محليًا؛ لا حاجة إلى مفتاح API.',
     setAiByokNote:
-      'تستخدم المحادثات مفتاحك الخاص. يتبع توليد الصور وتحليل الوسائط قسم «وسائط الذكاء الاصطناعي»؛ ولا يزال البحث في الويب يستخدم تسجيل دخول JianjiOffice أو مصادر مجانية.',
+      'تستخدم المحادثات مفتاحك الخاص. يتبع توليد الصور وتحليل الوسائط قسم «وسائط الذكاء الاصطناعي»؛ ولا يزال البحث في الويب يستخدم تسجيل دخول JianjingOffice أو مصادر مجانية.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -8468,10 +8480,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'ميزانية الإخراج في الدورة الواحدة. نماذج الاستدلال تصرفها على التفكير، فإذا نفدت جاء الرد فارغًا؛ ارفع هذه القيمة عندئذ.',
     setSecAiMedia: 'وسائط الذكاء الاصطناعي والبحث',
-    setAiMediaJianjiOfficeHint:
-      'يستخدم توليد الصور وتحليل الصور/الفيديو تسجيل دخولك إلى JianjiOffice.',
-    setAiSearchJianjiOfficeHint:
-      'يستخدم البحث في الويب والصور تسجيل دخولك إلى JianjiOffice؛ وعند الخروج أو إيقاف الأدوات السحابية يعود إلى مصادر مجانية.',
+    setAiMediaJianjingOfficeHint:
+      'يستخدم توليد الصور وتحليل الصور/الفيديو تسجيل دخولك إلى JianjingOffice.',
+    setAiSearchJianjingOfficeHint:
+      'يستخدم البحث في الويب والصور تسجيل دخولك إلى JianjingOffice؛ وعند الخروج أو إيقاف الأدوات السحابية يعود إلى مصادر مجانية.',
     setAiSearchSerperHint: 'يوفّر Serper البحث في الويب والصور بمفتاحك.',
     setAiSearchSerplyHint: 'يوفّر Serply البحث في الويب والصور بمفتاحك.',
     setAiSearchSearchApiHint: 'يوفّر SearchApi البحث في الويب والصور بمفتاحك.',
@@ -8488,18 +8500,18 @@ export const strings = {
     setAiCapFileSearch: 'البحث في الملفات المحلية',
     setAiSharedKeyHint:
       'مفتاح المزوّد وعنوان Base URL مشتركان بين جميع القدرات؛ أدخلهما مرة واحدة فقط.',
-    setAiGskTools: 'أدوات JianjiOffice السحابية',
+    setAiGskTools: 'أدوات JianjingOffice السحابية',
     setAiGskToolsDesc:
-      'عندما يكون المزوّد JianjiOffice، يمر البحث في الويب وتوليد الصور وتحليل الوسائط عبر JianjiOffice ويستهلك الرصيد؛ عند الإيقاف يستخدم البحث مصادر مجانية وتصبح أدوات صور JianjiOffice غير متاحة.',
+      'عندما يكون المزوّد JianjingOffice، يمر البحث في الويب وتوليد الصور وتحليل الوسائط عبر JianjingOffice ويستهلك الرصيد؛ عند الإيقاف يستخدم البحث مصادر مجانية وتصبح أدوات صور JianjingOffice غير متاحة.',
     setGithub: 'مفتوح المصدر',
     starOnGitHub: 'ضع نجمة على GitHub',
-    starPromptTitle: 'هل أعجبك JianjiOffice؟',
-    starPromptTitleN: 'لقد فتحت {n} من المستندات في JianjiOffice',
-    starPromptBody: 'JianjiOffice مجاني ومفتوح المصدر. نجمة على GitHub هي أفضل دعم للفريق.',
+    starPromptTitle: 'هل أعجبك JianjingOffice؟',
+    starPromptTitleN: 'لقد فتحت {n} من المستندات في JianjingOffice',
+    starPromptBody: 'JianjingOffice مجاني ومفتوح المصدر. نجمة على GitHub هي أفضل دعم للفريق.',
     starPromptGo: 'ضع نجمة',
     starPromptDone: 'وضعتها بالفعل',
     starPromptLater: 'لاحقًا',
-    onbStarHint: 'إذا أعجبك JianjiOffice، ضع لنا نجمة على GitHub.',
+    onbStarHint: 'إذا أعجبك JianjingOffice، ضع لنا نجمة على GitHub.',
     setEmail: 'البريد الإلكتروني',
     setNotLoggedIn: 'لم يتم تسجيل الدخول',
     setViewUsage: 'عرض الاستخدام',
@@ -8515,14 +8527,14 @@ export const strings = {
     appMenu: 'القائمة',
     newTab: 'علامة تبويب جديدة',
     // First-run onboarding
-    onbTitle1: 'مرحبًا بك في JianjiOffice',
+    onbTitle1: 'مرحبًا بك في JianjingOffice',
     onbSubtitle1: 'أول حزمة مكتبية مفتوحة المصدر وأصيلة في الذكاء الاصطناعي',
     onbBody1:
       'أنشئ المستندات وجداول البيانات والعروض التقديمية وراجع ملفات PDF. الذكاء الاصطناعي مدمج في كل خطوة.',
     onbTitle2: 'هذه مجرد البداية',
     onbBody2:
-      'لا يزال JianjiOffice في مرحلة ألفا. انضم إلى الدردشة الجماعية على GenTeam لمشاركة ملاحظاتك والمساهمة في تشكيل المستقبل.',
-    onbCredits: 'يحصل المساهمون النشطون على **+1,000 من أرصدة JianjiOffice**',
+      'لا يزال JianjingOffice في مرحلة ألفا. انضم إلى الدردشة الجماعية على GenTeam لمشاركة ملاحظاتك والمساهمة في تشكيل المستقبل.',
+    onbCredits: 'يحصل المساهمون النشطون على **+1,000 من أرصدة JianjingOffice**',
     onbJoinGenTeam: 'الانضمام إلى GenTeam',
     onbSkip: 'تخطي',
     onbNext: 'التالي',
@@ -8530,10 +8542,10 @@ export const strings = {
     onbStepAria: 'الصفحة {n} من {total}',
     onbTitle3: 'مجاني للجميع',
     onbBody3: 'بلا رسوم ترخيص، بلا إعلانات، بلا علامات مائية.',
-    onbNote3: 'قد تستهلك ميزات الذكاء الاصطناعي أرصدة JianjiOffice.',
+    onbNote3: 'قد تستهلك ميزات الذكاء الاصطناعي أرصدة JianjingOffice.',
     onbBack: 'رجوع',
     intgSkillsDesc:
-      'يستخدم JianjiOffice المهارات الموجودة في مجلد مهاراته فقط. استيراد مجلد أو ملف zip ينسخ المهارة كاملة؛ ولا يُشغَّل شيء عند الاستيراد.',
+      'يستخدم JianjingOffice المهارات الموجودة في مجلد مهاراته فقط. استيراد مجلد أو ملف zip ينسخ المهارة كاملة؛ ولا يُشغَّل شيء عند الاستيراد.',
     intgSkillsEmpty: 'لم تُثبَّت أي مهارات بعد.',
     intgSkillsImportFolder: 'استيراد مجلد…',
     intgSkillsImportZip: 'استيراد حزمة مهارة (zip / .md)…',
@@ -8542,7 +8554,7 @@ export const strings = {
     intgSkillsImportDone: 'تم استيراد {name}',
     intgSkillsImportFailed: 'فشل الاستيراد: {reason}',
     intgSkillsRemove: 'إزالة',
-    intgSkillsRemoveConfirm: 'هل تريد إزالة المهارة "{name}"؟ سيتم حذف مجلدها من JianjiOffice.',
+    intgSkillsRemoveConfirm: 'هل تريد إزالة المهارة "{name}"؟ سيتم حذف مجلدها من JianjingOffice.',
     intgSkillsRemoved: 'تمت إزالة {name}',
     skillDetailClose: 'إغلاق',
     skillDetailLoading: 'جارٍ تحميل التعليمات…',
@@ -8638,7 +8650,7 @@ export const strings = {
     askSaveFailed: 'Não foi possível salvar: {error}',
     askEmptyCorpus:
       'A base de conhecimento está vazia: marque arquivos primeiro e depois pergunte.',
-    askNeedsLogin: 'Entre no JianjiOffice para usar o chat de IA.',
+    askNeedsLogin: 'Entre no JianjingOffice para usar o chat de IA.',
     askPlaceholder: 'Pergunte sobre seus arquivos favoritos…',
     askMentionTitle: 'Referenciar um arquivo da base de conhecimento',
     askMentionEmpty: 'Nenhum arquivo da base corresponde',
@@ -8669,13 +8681,13 @@ export const strings = {
     askUnknownError: 'A solicitação de IA falhou. Tente novamente.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Projetos criados na web com o JianjiOffice AI. A edição continua no navegador — clique em um projeto para abri-lo.',
+      'Projetos criados na web com o JianjingOffice AI. A edição continua no navegador — clique em um projeto para abri-lo.',
     cloudSearchPlaceholder: 'Pesquisar {n} projetos…',
     cloudNoResults: 'Nenhum projeto correspondente.',
     cloudSortRecent: 'Recentes',
     cloudSortOldest: 'Mais antigos',
     cloudRefresh: 'Atualizar',
-    cloudLoginHint: 'Entre na sua conta JianjiOffice para ver os projetos criados na web.',
+    cloudLoginHint: 'Entre na sua conta JianjingOffice para ver os projetos criados na web.',
     cloudEmpty: 'Ainda não há projetos na web.',
     cloudError: 'Falha ao carregar. Tente novamente mais tarde.',
     cloudRetry: 'Tentar novamente',
@@ -8787,9 +8799,9 @@ export const strings = {
     untitled: 'Sem título',
     account: 'Conta',
     login: 'Entrar',
-    loginJianjiOffice: 'Entrar com a JianjiOffice',
+    loginJianjingOffice: 'Entrar com a JianjingOffice',
     loggedIn: 'Conectado',
-    loggedInJianjiOffice: 'Conectado à JianjiOffice',
+    loggedInJianjingOffice: 'Conectado à JianjingOffice',
     waitingLogin: 'Aguardando o login no navegador… Clique para reabrir a página de login',
     waitingShort: 'Aguardando…',
     loginTimeout: 'O login expirou — clique para tentar novamente',
@@ -8797,19 +8809,19 @@ export const strings = {
     loginOpenManually: 'O navegador não abriu? Clique para abrir manualmente',
     loginOpenShort: 'Abrir página de login manualmente',
     loginCopyUrl: 'Copiar link de login',
-    accountSignInLead: 'Entre no JianjiOffice para usar os recursos de IA e os créditos',
+    accountSignInLead: 'Entre no JianjingOffice para usar os recursos de IA e os créditos',
     accountWaitingLead: 'Aguardando o login no navegador…',
     loginReopenPage: 'Reabrir página de login',
     loginRetry: 'Entrar novamente',
     loginCopied: 'Copiado',
     loginNetworkError:
-      'Não foi possível conectar ao JianjiOffice — verifique sua rede ou as configurações de proxy',
+      'Não foi possível conectar ao JianjingOffice — verifique sua rede ou as configurações de proxy',
     loginExpired: 'A autorização expirou — clique para tentar novamente',
     loginFailed: 'Falha no login — clique para tentar novamente',
     loggingOut: 'Saindo…',
-    confirmSignOutTitle: 'Sair do JianjiOffice?',
+    confirmSignOutTitle: 'Sair do JianjingOffice?',
     confirmSignOutBody:
-      'Os recursos de IA que usam sua conta JianjiOffice param de funcionar até você entrar novamente.',
+      'Os recursos de IA que usam sua conta JianjingOffice param de funcionar até você entrar novamente.',
     logout: 'Sair',
     credits: 'Créditos',
     creditsTip: 'Ver detalhes do uso de créditos',
@@ -8821,10 +8833,10 @@ export const strings = {
     setUpdateRestart: 'Reiniciar e instalar',
     setAutoUpdateCheck: 'Verificar atualizações automaticamente',
     setAutoUpdateCheckDesc:
-      'Desligado, o JianjiOffice deixa de procurar novas versões ao iniciar e em segundo plano. Você ainda pode verificar em Ajuda › Procurar atualizações.',
+      'Desligado, o JianjingOffice deixa de procurar novas versões ao iniciar e em segundo plano. Você ainda pode verificar em Ajuda › Procurar atualizações.',
     setSilentInstall: 'Instalar atualizações silenciosamente',
     setSilentInstallDesc:
-      'Quando ativado, uma nova versão encontrada em segundo plano é baixada silenciosamente e instalada ao sair do JianjiOffice; nada interrompe seu trabalho. Quando desativado, um aviso de atualização deixa você decidir quando atualizar.',
+      'Quando ativado, uma nova versão encontrada em segundo plano é baixada silenciosamente e instalada ao sair do JianjingOffice; nada interrompe seu trabalho. Quando desativado, um aviso de atualização deixa você decidir quando atualizar.',
     updateChannel: 'Canal de atualização',
     channelStable: 'Estável',
     channelBeta: 'Beta',
@@ -8844,7 +8856,7 @@ export const strings = {
     saveLocation: 'Local de salvamento',
     setRestoreSession: 'Reabrir os documentos da última vez',
     setRestoreSessionDesc:
-      'Os documentos abertos ao fechar o JianjiOffice são reabertos automaticamente na próxima vez que ele for iniciado.',
+      'Os documentos abertos ao fechar o JianjingOffice são reabertos automaticamente na próxima vez que ele for iniciado.',
     setExcludedFolders: 'Pastas excluídas',
     setExcludedFoldersDesc:
       'Os arquivos nessas pastas ficam fora de recentes, pesquisa e restauração de sessão.',
@@ -8891,8 +8903,9 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Explica o que é preservado antes de abrir arquivos .doc, .odt, .hwp, .ods ou .odp. Desativado, Salvar como abre diretamente.',
     setDefaultApp: 'App padrão para documentos do Office',
-    setDefaultAppDesc: 'Abrir arquivos .docx, .xlsx e .pptx no JianjiOffice ao clicar duas vezes.',
-    setDefaultAppIs: 'O JianjiOffice já é o app padrão.',
+    setDefaultAppDesc:
+      'Abrir arquivos .docx, .xlsx e .pptx no JianjingOffice ao clicar duas vezes.',
+    setDefaultAppIs: 'O JianjingOffice já é o app padrão.',
     setDefaultAppOther: 'Padrão atual: {app}',
     setDefaultAppSet: 'Definir como padrão',
     setDefaultAppOpenSettings: 'Abrir configurações do sistema',
@@ -8946,11 +8959,11 @@ export const strings = {
     setGrpExperimental: 'Experimental',
     setVoiceControl: 'Controle por voz',
     setVoiceControlDesc:
-      'Diga ou digite um comando e o JianjiOffice edita o documento aberto, ou abre, lê e opera outros aplicativos por você. Quando você está conectado, sua fala e o comando são enviados ao JianjiOffice para serem reconhecidos e executados. Ao ativar, um botão de microfone é adicionado à barra de abas.',
+      'Diga ou digite um comando e o JianjingOffice edita o documento aberto, ou abre, lê e opera outros aplicativos por você. Quando você está conectado, sua fala e o comando são enviados ao JianjingOffice para serem reconhecidos e executados. Ao ativar, um botão de microfone é adicionado à barra de abas.',
     setSecAbout: 'Sobre',
     setSecIntegrations: 'Integrações',
     setSecSkills: 'Habilidades',
-    intgHeroTitle: 'Use o JianjiOffice a partir do seu assistente de IA',
+    intgHeroTitle: 'Use o JianjingOffice a partir do seu assistente de IA',
     intgHeroDesc:
       'Depois de conectados, Claude Code, Codex, Cursor, Claude Desktop e assistentes semelhantes podem criar, converter, ler e editar arquivos Word, Excel, PowerPoint, PDF e Markdown por você. Tudo roda neste computador; nada é enviado.',
     intgHeroStep1:
@@ -8961,14 +8974,14 @@ export const strings = {
     intgStep1Desc:
       'Só aparecem os assistentes encontrados neste computador. Instale no que você realmente usa; não precisa de todos.',
     intgStep1Update:
-      'Quando uma atualização do JianjiOffice trouxer um skill mais novo, um botão Atualizar aparece ao lado desse assistente.',
+      'Quando uma atualização do JianjingOffice trouxer um skill mais novo, um botão Atualizar aparece ao lado desse assistente.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'Skill não instalado',
     intgSharedReaders: 'Pasta de skills partilhada, lida por {list}',
     intgStateInstalled: 'Skill {v} instalado · pronto no seu próximo chat',
     intgLegacyTitle: 'Cópias antigas do skill',
     intgLegacyDesc:
-      'O JianjiOffice antes gravava uma cópia na pasta de cada ferramenta. Ainda há {n} lá: a ferramenta continua a lê-las, por isso nunca recebem o skill atual.',
+      'O JianjingOffice antes gravava uma cópia na pasta de cada ferramenta. Ainda há {n} lá: a ferramenta continua a lê-las, por isso nunca recebem o skill atual.',
     intgLegacyClean: 'Remover cópias antigas',
     intgLegacyCleaned: '{n} cópias antigas removidas, {k} editadas à mão foram mantidas.',
     intgLegacyFailed: 'Não foi possível remover as cópias antigas: {msg}',
@@ -8976,7 +8989,7 @@ export const strings = {
     intgOtherDesc:
       'Escolha apenas uma destas três formas. Todas instalam o mesmo skill, então não é preciso fazer mais de uma.',
     intgOtherFolderTitle: 'Qualquer assistente que leia pastas SKILL.md',
-    intgOtherFolderDesc: 'Escolha a pasta de skills dele e o JianjiOffice grava o arquivo lá.',
+    intgOtherFolderDesc: 'Escolha a pasta de skills dele e o JianjingOffice grava o arquivo lá.',
     intgOtherZipTitle: 'Entregue o arquivo ao assistente',
     intgOtherZipDesc: 'Salve o skill como zip e peça ao assistente para instalá-lo.',
     intgOtherNpxTitle: 'Com o comando skills (requer Node.js)',
@@ -8986,21 +8999,21 @@ export const strings = {
     intgStep2Desc: 'Abra um chat novo no seu assistente e peça com suas palavras, por exemplo:',
     intgExample1: 'Transforme ~/Downloads/report.md em um documento Word',
     intgExample2: 'Monte uma apresentação de 6 slides sobre nossos resultados do 3º trimestre',
-    intgExample3: 'Converta budget.xlsx para PDF e abra no JianjiOffice',
+    intgExample3: 'Converta budget.xlsx para PDF e abra no JianjingOffice',
     intgStep2Note:
-      'O assistente chama o JianjiOffice sozinho, pela linha de comando ou MCP; você nunca precisa digitar um comando.',
+      'O assistente chama o JianjingOffice sozinho, pela linha de comando ou MCP; você nunca precisa digitar um comando.',
     intgCliPartTitle: 'CLI · linha de comando + skill',
     intgCliPartDesc:
-      'Para assistentes que executam comandos de terminal (Claude Code, Codex, Cursor e outros). Com o skill instalado, o assistente chama a linha de comando jianjioffice sozinho para criar, converter, ler e editar arquivos; você nunca digita um comando.',
+      'Para assistentes que executam comandos de terminal (Claude Code, Codex, Cursor e outros). Com o skill instalado, o assistente chama a linha de comando jianjingoffice sozinho para criar, converter, ler e editar arquivos; você nunca digita um comando.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP é o protocolo comum que assistentes de IA usam para chamar ferramentas externas. Use-o quando o assistente não puder executar comandos (Claude Desktop, por exemplo) ou quando quiser que ele controle a janela do JianjiOffice diretamente. Escolha uma das duas formas abaixo.',
+      'MCP é o protocolo comum que assistentes de IA usam para chamar ferramentas externas. Use-o quando o assistente não puder executar comandos (Claude Desktop, por exemplo) ou quando quiser que ele controle a janela do JianjingOffice diretamente. Escolha uma das duas formas abaixo.',
     intgMcpStdioTitle: 'Iniciado pelo assistente (recomendado)',
     intgMcpStdioDesc:
-      'O assistente inicia o jianjioffice mcp sozinho: nada para ligar aqui, e o JianjiOffice não precisa estar aberto. Mesmos recursos da CLI.',
+      'O assistente inicia o jianjingoffice mcp sozinho: nada para ligar aqui, e o JianjingOffice não precisa estar aberto. Mesmos recursos da CLI.',
     intgMcpHttpTitle: 'Servidor HTTP local',
     intgMcpHttpDesc:
-      'Roda dentro do JianjiOffice; o assistente conecta por URL e você acompanha o documento sendo montado passo a passo no editor Word, PowerPoint ou Excel. O JianjiOffice precisa ficar aberto.',
+      'Roda dentro do JianjingOffice; o assistente conecta por URL e você acompanha o documento sendo montado passo a passo no editor Word, PowerPoint ou Excel. O JianjingOffice precisa ficar aberto.',
     intgMcpHttpAdvanced: 'Avançado: outros endereços e log',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Execute isto uma vez no terminal:',
@@ -9009,10 +9022,10 @@ export const strings = {
       'Adicione isto à configuração de servidores MCP dele (um arquivo JSON, ou "Adicionar servidor MCP" nas configurações):',
     intgMcpNote:
       'O skill e o MCP podem coexistir; o assistente escolhe um deles. Ambos fazem exatamente as mesmas coisas.',
-    intgCliTitle: 'Avançado: linha de comando jianjioffice',
-    intgCliReady: 'jianjioffice {v} · pronto no seu terminal ({path})',
+    intgCliTitle: 'Avançado: linha de comando jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · pronto no seu terminal ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · não está no PATH do seu terminal. Os assistentes ainda o encontram por ~/.jianjioffice/launcher, então o skill funciona. Para digitar jianjioffice você mesmo, execute isto uma vez:',
+      'jianjingoffice {v} · não está no PATH do seu terminal. Os assistentes ainda o encontram por ~/.jianjingoffice/launcher, então o skill funciona. Para digitar jianjingoffice você mesmo, execute isto uma vez:',
     intgCliLauncher: 'Pasta do inicializador',
     intgStateOutdated: 'Instalado {v}, atualização para {next} disponível',
     intgStateModified: 'Instalado {v} (modificado)',
@@ -9037,10 +9050,10 @@ export const strings = {
     intgSavedTo: 'Salvo em {path}',
     intgCopied: 'Copiado',
     intgCliEphemeral:
-      'Arraste o JianjiOffice para Aplicativos primeiro e depois use a linha de comando.',
+      'Arraste o JianjingOffice para Aplicativos primeiro e depois use a linha de comando.',
     intgCopyPath: 'Copiar caminho',
     intgCliNeedsUpdate:
-      'Este skill precisa da linha de comando {v} ou mais recente; atualize o JianjiOffice.',
+      'Este skill precisa da linha de comando {v} ou mais recente; atualize o JianjingOffice.',
     intgLoading: 'Verificando…',
     intgUpdateDue: 'Atualização do skill disponível',
     setSecCloudSync: 'Sincronização na nuvem',
@@ -9061,14 +9074,14 @@ export const strings = {
     setAiEndpointAdd: 'Adicionar endpoint',
     setAiEndpointRemove: 'Remover',
     setAiEndpointName: 'Nome',
-    setAiJianjiOfficeHint: 'Usa seu login JianjiOffice; nenhuma chave de API necessária.',
+    setAiJianjingOfficeHint: 'Usa seu login JianjingOffice; nenhuma chave de API necessária.',
     setAiCodexPath: 'Executável do Codex',
     setAiCodexPathHint:
       'Preencha apenas para uma instalação personalizada; deixe em branco para detectar automaticamente.',
     setAiCodexAutoPlaceholder: 'Detectar automaticamente (recomendado)',
     setAiCodexHint: 'Usa o Codex CLI conectado localmente; nenhuma chave de API é necessária.',
     setAiByokNote:
-      'Os chats usam a sua própria chave. A geração de imagens e a análise de mídia seguem a seção «Mídia de IA»; a busca na web continua usando o login do JianjiOffice ou fontes gratuitas.',
+      'Os chats usam a sua própria chave. A geração de imagens e a análise de mídia seguem a seção «Mídia de IA»; a busca na web continua usando o login do JianjingOffice ou fontes gratuitas.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -9082,10 +9095,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Orçamento de saída por turno. Modelos de raciocínio gastam-no pensando; se esgotar, a resposta vem vazia — aumente este valor.',
     setSecAiMedia: 'Mídia e busca de IA',
-    setAiMediaJianjiOfficeHint:
-      'A geração de imagens e a análise de imagens/vídeos usam o seu login do JianjiOffice.',
-    setAiSearchJianjiOfficeHint:
-      'A busca na web e de imagens usa o seu login do JianjiOffice; desconectado ou com as ferramentas na nuvem desativadas, recorre a fontes gratuitas.',
+    setAiMediaJianjingOfficeHint:
+      'A geração de imagens e a análise de imagens/vídeos usam o seu login do JianjingOffice.',
+    setAiSearchJianjingOfficeHint:
+      'A busca na web e de imagens usa o seu login do JianjingOffice; desconectado ou com as ferramentas na nuvem desativadas, recorre a fontes gratuitas.',
     setAiSearchSerperHint: 'O Serper oferece busca na web e de imagens com a sua chave.',
     setAiSearchSerplyHint: 'O Serply oferece busca na web e de imagens com a sua chave.',
     setAiSearchSearchApiHint: 'A SearchApi oferece busca na web e de imagens com a sua chave.',
@@ -9102,19 +9115,19 @@ export const strings = {
     setAiCapFileSearch: 'Pesquisa de arquivos locais',
     setAiSharedKeyHint:
       'A chave e a URL base de um provedor são compartilhadas entre as capacidades; insira-as uma só vez.',
-    setAiGskTools: 'Ferramentas na nuvem JianjiOffice',
+    setAiGskTools: 'Ferramentas na nuvem JianjingOffice',
     setAiGskToolsDesc:
-      'Quando o provedor é o JianjiOffice, a busca na web, a geração de imagens e a análise de mídia passam pelo JianjiOffice e consomem créditos; desativado, a busca usa fontes gratuitas e as ferramentas de imagem do JianjiOffice ficam indisponíveis.',
+      'Quando o provedor é o JianjingOffice, a busca na web, a geração de imagens e a análise de mídia passam pelo JianjingOffice e consomem créditos; desativado, a busca usa fontes gratuitas e as ferramentas de imagem do JianjingOffice ficam indisponíveis.',
     setGithub: 'Código aberto',
     starOnGitHub: 'Dar uma estrela no GitHub',
-    starPromptTitle: 'Gostando do JianjiOffice?',
-    starPromptTitleN: 'Você já abriu {n} documentos com o JianjiOffice',
+    starPromptTitle: 'Gostando do JianjingOffice?',
+    starPromptTitleN: 'Você já abriu {n} documentos com o JianjingOffice',
     starPromptBody:
-      'O JianjiOffice é gratuito e de código aberto. Uma estrela no GitHub é a melhor forma de apoiar a equipe.',
+      'O JianjingOffice é gratuito e de código aberto. Uma estrela no GitHub é a melhor forma de apoiar a equipe.',
     starPromptGo: 'Dar uma estrela',
     starPromptDone: 'Já dei',
     starPromptLater: 'Mais tarde',
-    onbStarHint: 'Se você gosta do JianjiOffice, deixe uma estrela no GitHub.',
+    onbStarHint: 'Se você gosta do JianjingOffice, deixe uma estrela no GitHub.',
     setEmail: 'E-mail',
     setNotLoggedIn: 'Não conectado',
     setViewUsage: 'Ver uso',
@@ -9128,14 +9141,14 @@ export const strings = {
     appMenu: 'Menu',
     newTab: 'Nova guia',
     // First-run onboarding
-    onbTitle1: 'Bem-vindo ao JianjiOffice',
+    onbTitle1: 'Bem-vindo ao JianjingOffice',
     onbSubtitle1: 'A primeira suíte de escritório open source e nativa de IA',
     onbBody1:
       'Crie documentos, planilhas e apresentações e revise PDFs. A IA está integrada em cada etapa.',
     onbTitle2: 'Isto é só o começo',
     onbBody2:
-      'O JianjiOffice ainda está em alfa. Entre no chat em grupo no GenTeam para compartilhar feedback e ajudar a moldar o que vem a seguir.',
-    onbCredits: 'Contribuidores ativos recebem **1.000+ créditos JianjiOffice**',
+      'O JianjingOffice ainda está em alfa. Entre no chat em grupo no GenTeam para compartilhar feedback e ajudar a moldar o que vem a seguir.',
+    onbCredits: 'Contribuidores ativos recebem **1.000+ créditos JianjingOffice**',
     onbJoinGenTeam: 'Entrar no GenTeam',
     onbSkip: 'Pular',
     onbNext: 'Avançar',
@@ -9143,10 +9156,10 @@ export const strings = {
     onbStepAria: 'Página {n} de {total}',
     onbTitle3: 'Gratuito para todos',
     onbBody3: "Sem licenças. Sem anúncios. Sem marcas d'água.",
-    onbNote3: 'Os recursos de IA podem consumir créditos JianjiOffice.',
+    onbNote3: 'Os recursos de IA podem consumir créditos JianjingOffice.',
     onbBack: 'Voltar',
     intgSkillsDesc:
-      'O JianjiOffice só usa habilidades da sua própria pasta. Importar uma pasta ou um zip copia a habilidade inteira; nada é executado na importação.',
+      'O JianjingOffice só usa habilidades da sua própria pasta. Importar uma pasta ou um zip copia a habilidade inteira; nada é executado na importação.',
     intgSkillsEmpty: 'Nenhuma habilidade instalada.',
     intgSkillsImportFolder: 'Importar pasta…',
     intgSkillsImportZip: 'Importar pacote de habilidade (zip / .md)…',
@@ -9156,7 +9169,7 @@ export const strings = {
     intgSkillsImportFailed: 'Falha na importação: {reason}',
     intgSkillsRemove: 'Remover',
     intgSkillsRemoveConfirm:
-      'Remover a habilidade "{name}"? A pasta dela será excluída do JianjiOffice.',
+      'Remover a habilidade "{name}"? A pasta dela será excluída do JianjingOffice.',
     intgSkillsRemoved: '{name} removida',
     skillDetailClose: 'Fechar',
     skillDetailLoading: 'Carregando instruções…',
@@ -9253,7 +9266,7 @@ export const strings = {
     askSavedAs: 'Salvato: {name}',
     askSaveFailed: 'Salvataggio non riuscito: {error}',
     askEmptyCorpus: 'La base di conoscenza è vuota: contrassegna prima alcuni file, poi chiedi.',
-    askNeedsLogin: 'Accedi a JianjiOffice per usare la chat IA.',
+    askNeedsLogin: 'Accedi a JianjingOffice per usare la chat IA.',
     askPlaceholder: 'Chiedi qualcosa sui tuoi file preferiti…',
     askMentionTitle: 'Fai riferimento a un file della base di conoscenza',
     askMentionEmpty: 'Nessun file della base di conoscenza corrisponde',
@@ -9284,13 +9297,13 @@ export const strings = {
     askUnknownError: 'La richiesta IA non è riuscita. Riprova.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Progetti creati sul web con JianjiOffice AI. La modifica continua nel browser: fai clic su un progetto per aprirlo.',
+      'Progetti creati sul web con JianjingOffice AI. La modifica continua nel browser: fai clic su un progetto per aprirlo.',
     cloudSearchPlaceholder: 'Cerca tra {n} progetti…',
     cloudNoResults: 'Nessun progetto corrispondente.',
     cloudSortRecent: 'Recenti',
     cloudSortOldest: 'Meno recenti',
     cloudRefresh: 'Aggiorna',
-    cloudLoginHint: 'Accedi al tuo account JianjiOffice per vedere i progetti creati sul web.',
+    cloudLoginHint: 'Accedi al tuo account JianjingOffice per vedere i progetti creati sul web.',
     cloudEmpty: 'Ancora nessun progetto web.',
     cloudError: 'Caricamento non riuscito. Riprova più tardi.',
     cloudRetry: 'Riprova',
@@ -9402,9 +9415,9 @@ export const strings = {
     untitled: 'Senza titolo',
     account: 'Account',
     login: 'Accedi',
-    loginJianjiOffice: 'Accedi con JianjiOffice',
+    loginJianjingOffice: 'Accedi con JianjingOffice',
     loggedIn: 'Accesso effettuato',
-    loggedInJianjiOffice: 'Accesso effettuato a JianjiOffice',
+    loggedInJianjingOffice: 'Accesso effettuato a JianjingOffice',
     waitingLogin: "In attesa dell'accesso nel browser… Fai clic per riaprire la pagina di accesso",
     waitingShort: 'In attesa…',
     loginTimeout: 'Accesso scaduto — fai clic per riprovare',
@@ -9412,19 +9425,19 @@ export const strings = {
     loginOpenManually: 'Il browser non si è aperto? Fai clic per aprirlo manualmente',
     loginOpenShort: 'Apri la pagina di accesso',
     loginCopyUrl: 'Copia il link di accesso',
-    accountSignInLead: 'Accedi a JianjiOffice per usare le funzioni IA e i crediti',
+    accountSignInLead: 'Accedi a JianjingOffice per usare le funzioni IA e i crediti',
     accountWaitingLead: 'In attesa dell’accesso nel browser…',
     loginReopenPage: 'Riapri la pagina di accesso',
     loginRetry: 'Accedi di nuovo',
     loginCopied: 'Copiato',
     loginNetworkError:
-      'Impossibile raggiungere JianjiOffice — controlla la rete o le impostazioni del proxy',
+      'Impossibile raggiungere JianjingOffice — controlla la rete o le impostazioni del proxy',
     loginExpired: 'Autorizzazione scaduta — fai clic per riprovare',
     loginFailed: 'Accesso non riuscito — fai clic per riprovare',
     loggingOut: 'Disconnessione…',
-    confirmSignOutTitle: 'Disconnettersi da JianjiOffice?',
+    confirmSignOutTitle: 'Disconnettersi da JianjingOffice?',
     confirmSignOutBody:
-      'Le funzioni IA che usano il tuo account JianjiOffice smettono di funzionare finché non accedi di nuovo.',
+      'Le funzioni IA che usano il tuo account JianjingOffice smettono di funzionare finché non accedi di nuovo.',
     logout: 'Esci',
     credits: 'Crediti',
     creditsTip: 'Vedi i dettagli sull’uso dei crediti',
@@ -9436,10 +9449,10 @@ export const strings = {
     setUpdateRestart: 'Riavvia e installa',
     setAutoUpdateCheck: 'Controlla automaticamente gli aggiornamenti',
     setAutoUpdateCheckDesc:
-      "Se disattivato, JianjiOffice non cerca più nuove versioni all'avvio o in background. Puoi comunque controllare da Aiuto › Controlla aggiornamenti.",
+      "Se disattivato, JianjingOffice non cerca più nuove versioni all'avvio o in background. Puoi comunque controllare da Aiuto › Controlla aggiornamenti.",
     setSilentInstall: 'Installa gli aggiornamenti in silenzio',
     setSilentInstallDesc:
-      'Se attivo, una nuova versione trovata in background viene scaricata in silenzio e installata alla chiusura di JianjiOffice; nulla ti interrompe mentre lavori. Se disattivato, un avviso di aggiornamento ti lascia decidere quando aggiornare.',
+      'Se attivo, una nuova versione trovata in background viene scaricata in silenzio e installata alla chiusura di JianjingOffice; nulla ti interrompe mentre lavori. Se disattivato, un avviso di aggiornamento ti lascia decidere quando aggiornare.',
     updateChannel: 'Canale di aggiornamento',
     channelStable: 'Stabile',
     channelBeta: 'Beta',
@@ -9459,7 +9472,7 @@ export const strings = {
     saveLocation: 'Posizione di salvataggio',
     setRestoreSession: "Riapri i documenti dell'ultima volta",
     setRestoreSessionDesc:
-      'I documenti aperti alla chiusura di JianjiOffice si riaprono automaticamente al successivo avvio.',
+      'I documenti aperti alla chiusura di JianjingOffice si riaprono automaticamente al successivo avvio.',
     setExcludedFolders: 'Cartelle escluse',
     setExcludedFoldersDesc:
       'I file in queste cartelle restano fuori da recenti, ricerca e ripristino della sessione.',
@@ -9507,8 +9520,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Spiega cosa viene mantenuto prima di aprire file .doc, .odt, .hwp, .ods o .odp. Se disattivato, Salva con nome si apre subito.',
     setDefaultApp: 'App predefinita per i documenti Office',
-    setDefaultAppDesc: 'Apri i file .docx, .xlsx e .pptx in JianjiOffice con un doppio clic.',
-    setDefaultAppIs: 'JianjiOffice è già l’app predefinita.',
+    setDefaultAppDesc: 'Apri i file .docx, .xlsx e .pptx in JianjingOffice con un doppio clic.',
+    setDefaultAppIs: 'JianjingOffice è già l’app predefinita.',
     setDefaultAppOther: 'Predefinita attuale: {app}',
     setDefaultAppSet: 'Imposta come predefinita',
     setDefaultAppOpenSettings: 'Apri impostazioni di sistema',
@@ -9561,11 +9574,11 @@ export const strings = {
     setGrpExperimental: 'Sperimentale',
     setVoiceControl: 'Controllo vocale',
     setVoiceControlDesc:
-      'Pronuncia o digita un comando e JianjiOffice modifica il documento aperto, oppure apre, legge e usa altre applicazioni al posto tuo. Quando hai effettuato l’accesso, la tua voce e il comando vengono inviati a JianjiOffice per essere riconosciuti ed eseguiti. L’attivazione aggiunge un pulsante del microfono alla barra delle schede.',
+      'Pronuncia o digita un comando e JianjingOffice modifica il documento aperto, oppure apre, legge e usa altre applicazioni al posto tuo. Quando hai effettuato l’accesso, la tua voce e il comando vengono inviati a JianjingOffice per essere riconosciuti ed eseguiti. L’attivazione aggiunge un pulsante del microfono alla barra delle schede.',
     setSecAbout: 'Informazioni',
     setSecIntegrations: 'Integrazioni',
     setSecSkills: 'Competenze',
-    intgHeroTitle: 'Usa JianjiOffice dal tuo assistente IA',
+    intgHeroTitle: 'Usa JianjingOffice dal tuo assistente IA',
     intgHeroDesc:
       'Una volta collegati, Claude Code, Codex, Cursor, Claude Desktop e assistenti simili possono creare, convertire, leggere e modificare file Word, Excel, PowerPoint, PDF e Markdown per te. Tutto avviene su questo computer; nulla viene caricato.',
     intgHeroStep1:
@@ -9576,14 +9589,14 @@ export const strings = {
     intgStep1Desc:
       'Sono elencati solo gli assistenti trovati su questo computer. Installalo in quello che usi davvero; non servono tutti.',
     intgStep1Update:
-      "Quando un aggiornamento di JianjiOffice porta uno skill più recente, accanto a quell'assistente compare un pulsante Aggiorna.",
+      "Quando un aggiornamento di JianjingOffice porta uno skill più recente, accanto a quell'assistente compare un pulsante Aggiorna.",
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'Skill non installato',
     intgSharedReaders: 'Cartella skill condivisa, letta da {list}',
     intgStateInstalled: 'Skill {v} installato · pronto nella prossima chat',
     intgLegacyTitle: 'Copie obsolete dello skill',
     intgLegacyDesc:
-      'Prima JianjiOffice scriveva una copia nella cartella di ogni strumento. Ne restano {n}: lo strumento continua a leggerle, quindi non ricevono mai lo skill attuale.',
+      'Prima JianjingOffice scriveva una copia nella cartella di ogni strumento. Ne restano {n}: lo strumento continua a leggerle, quindi non ricevono mai lo skill attuale.',
     intgLegacyClean: 'Rimuovi le copie obsolete',
     intgLegacyCleaned: '{n} copie obsolete rimosse, {k} modificate a mano lasciate al loro posto.',
     intgLegacyFailed: 'Impossibile rimuovere le copie obsolete: {msg}',
@@ -9591,7 +9604,7 @@ export const strings = {
     intgOtherDesc:
       'Scegli una sola di queste tre strade. Installano tutte lo stesso skill, quindi non serve farne più di una.',
     intgOtherFolderTitle: 'Qualsiasi assistente che legge cartelle SKILL.md',
-    intgOtherFolderDesc: 'Scegli la sua cartella skills e JianjiOffice vi scrive il file.',
+    intgOtherFolderDesc: 'Scegli la sua cartella skills e JianjingOffice vi scrive il file.',
     intgOtherZipTitle: "Consegna il file all'assistente",
     intgOtherZipDesc: "Salva lo skill come zip, poi chiedi all'assistente di installarlo.",
     intgOtherNpxTitle: 'Con il comando skills (richiede Node.js)',
@@ -9602,21 +9615,21 @@ export const strings = {
       'Apri una nuova chat nel tuo assistente e chiedi con parole semplici, ad esempio:',
     intgExample1: 'Trasforma ~/Downloads/report.md in un documento Word',
     intgExample2: 'Prepara una presentazione di 6 slide sui nostri risultati del terzo trimestre',
-    intgExample3: 'Converti budget.xlsx in PDF e aprilo in JianjiOffice',
+    intgExample3: 'Converti budget.xlsx in PDF e aprilo in JianjingOffice',
     intgStep2Note:
-      "L'assistente richiama JianjiOffice da solo, tramite la riga di comando o MCP; non dovrai mai digitare un comando.",
+      "L'assistente richiama JianjingOffice da solo, tramite la riga di comando o MCP; non dovrai mai digitare un comando.",
     intgCliPartTitle: 'CLI · riga di comando + skill',
     intgCliPartDesc:
-      'Per assistenti che possono eseguire comandi da terminale (Claude Code, Codex, Cursor e altri). Installato lo skill, l’assistente richiama da sé la riga di comando jianjioffice per creare, convertire, leggere e modificare file; non digiti mai un comando.',
+      'Per assistenti che possono eseguire comandi da terminale (Claude Code, Codex, Cursor e altri). Installato lo skill, l’assistente richiama da sé la riga di comando jianjingoffice per creare, convertire, leggere e modificare file; non digiti mai un comando.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP è il protocollo comune con cui gli assistenti IA richiamano strumenti esterni. Usalo quando l’assistente non può eseguire comandi (Claude Desktop, ad esempio) o quando vuoi che controlli direttamente la finestra di JianjiOffice. Scegli uno dei due modi qui sotto.',
+      'MCP è il protocollo comune con cui gli assistenti IA richiamano strumenti esterni. Usalo quando l’assistente non può eseguire comandi (Claude Desktop, ad esempio) o quando vuoi che controlli direttamente la finestra di JianjingOffice. Scegli uno dei due modi qui sotto.',
     intgMcpStdioTitle: 'Avviato dall’assistente (consigliato)',
     intgMcpStdioDesc:
-      'L’assistente avvia jianjioffice mcp da sé: niente da attivare qui, e JianjiOffice non deve essere aperto. Stesse funzioni della CLI.',
+      'L’assistente avvia jianjingoffice mcp da sé: niente da attivare qui, e JianjingOffice non deve essere aperto. Stesse funzioni della CLI.',
     intgMcpHttpTitle: 'Server HTTP locale',
     intgMcpHttpDesc:
-      'Gira dentro JianjiOffice; l’assistente si collega a un URL e puoi vedere il documento prendere forma passo dopo passo nell’editor Word, PowerPoint o Excel. JianjiOffice deve restare aperto.',
+      'Gira dentro JianjingOffice; l’assistente si collega a un URL e puoi vedere il documento prendere forma passo dopo passo nell’editor Word, PowerPoint o Excel. JianjingOffice deve restare aperto.',
     intgMcpHttpAdvanced: 'Avanzato: altri indirizzi e registro',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Esegui questo una volta nel terminale:',
@@ -9625,10 +9638,10 @@ export const strings = {
       'Aggiungi questo alla sua configurazione dei server MCP (un file JSON, oppure «Aggiungi server MCP» nelle impostazioni):',
     intgMcpNote:
       "Skill e MCP possono convivere; l'assistente ne sceglie uno. Fanno esattamente le stesse cose.",
-    intgCliTitle: 'Avanzato: riga di comando jianjioffice',
-    intgCliReady: 'jianjioffice {v} · pronto nel terminale ({path})',
+    intgCliTitle: 'Avanzato: riga di comando jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · pronto nel terminale ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · non è nel PATH del terminale. Gli assistenti lo trovano comunque tramite ~/.jianjioffice/launcher, quindi lo skill funziona. Per digitare jianjioffice tu stesso, esegui questo una volta:',
+      'jianjingoffice {v} · non è nel PATH del terminale. Gli assistenti lo trovano comunque tramite ~/.jianjingoffice/launcher, quindi lo skill funziona. Per digitare jianjingoffice tu stesso, esegui questo una volta:',
     intgCliLauncher: 'Cartella del launcher',
     intgStateOutdated: 'Installato {v}, aggiornamento a {next} disponibile',
     intgStateModified: 'Installato {v} (modificato)',
@@ -9652,10 +9665,10 @@ export const strings = {
     intgSaveZipTitle: 'Salva skill',
     intgSavedTo: 'Salvato in {path}',
     intgCopied: 'Copiato',
-    intgCliEphemeral: 'Trascina prima JianjiOffice in Applicazioni, poi usa la riga di comando.',
+    intgCliEphemeral: 'Trascina prima JianjingOffice in Applicazioni, poi usa la riga di comando.',
     intgCopyPath: 'Copia percorso',
     intgCliNeedsUpdate:
-      'Questo skill richiede la riga di comando {v} o successiva; aggiorna JianjiOffice.',
+      'Questo skill richiede la riga di comando {v} o successiva; aggiorna JianjingOffice.',
     intgLoading: 'Verifica in corso…',
     intgUpdateDue: 'Aggiornamento dello skill disponibile',
     setSecCloudSync: 'Sincronizzazione cloud',
@@ -9676,14 +9689,14 @@ export const strings = {
     setAiEndpointAdd: 'Aggiungi endpoint',
     setAiEndpointRemove: 'Rimuovi',
     setAiEndpointName: 'Nome',
-    setAiJianjiOfficeHint: 'Usa il tuo accesso JianjiOffice; nessuna chiave API richiesta.',
+    setAiJianjingOfficeHint: 'Usa il tuo accesso JianjingOffice; nessuna chiave API richiesta.',
     setAiCodexPath: 'Eseguibile Codex',
     setAiCodexPathHint:
       'Compila solo per un’installazione personalizzata; lascia vuoto per il rilevamento automatico.',
     setAiCodexAutoPlaceholder: 'Rilevamento automatico (consigliato)',
     setAiCodexHint: 'Usa Codex CLI con accesso locale; non è richiesta alcuna chiave API.',
     setAiByokNote:
-      "Le chat usano la tua chiave. La generazione di immagini e l'analisi dei media seguono la sezione «Media IA»; la ricerca web usa ancora l'accesso JianjiOffice o fonti gratuite.",
+      "Le chat usano la tua chiave. La generazione di immagini e l'analisi dei media seguono la sezione «Media IA»; la ricerca web usa ancora l'accesso JianjingOffice o fonti gratuite.",
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -9697,10 +9710,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Budget di uscita per singolo turno. I modelli di ragionamento lo consumano pensando: se si esaurisce, la risposta arriva vuota; aumentalo.',
     setSecAiMedia: 'Media e ricerca IA',
-    setAiMediaJianjiOfficeHint:
-      "La generazione di immagini e l'analisi di immagini/video usano il tuo accesso JianjiOffice.",
-    setAiSearchJianjiOfficeHint:
-      'La ricerca web e di immagini usa il tuo accesso JianjiOffice; disconnesso o con gli strumenti cloud disattivati ricorre a fonti gratuite.',
+    setAiMediaJianjingOfficeHint:
+      "La generazione di immagini e l'analisi di immagini/video usano il tuo accesso JianjingOffice.",
+    setAiSearchJianjingOfficeHint:
+      'La ricerca web e di immagini usa il tuo accesso JianjingOffice; disconnesso o con gli strumenti cloud disattivati ricorre a fonti gratuite.',
     setAiSearchSerperHint: 'Serper offre ricerca web e di immagini con la tua chiave.',
     setAiSearchSerplyHint: 'Serply offre ricerca web e di immagini con la tua chiave.',
     setAiSearchSearchApiHint: 'SearchApi offre ricerca web e di immagini con la tua chiave.',
@@ -9717,19 +9730,19 @@ export const strings = {
     setAiCapFileSearch: 'Ricerca file locali',
     setAiSharedKeyHint:
       "La chiave e l'URL base di un provider sono condivisi tra le capacità; inseriscili una volta sola.",
-    setAiGskTools: 'Strumenti cloud JianjiOffice',
+    setAiGskTools: 'Strumenti cloud JianjingOffice',
     setAiGskToolsDesc:
-      "Quando il provider è JianjiOffice, la ricerca web, la generazione di immagini e l'analisi dei media passano da JianjiOffice e consumano crediti; se disattivato, la ricerca usa fonti gratuite e gli strumenti immagine di JianjiOffice non sono disponibili.",
+      "Quando il provider è JianjingOffice, la ricerca web, la generazione di immagini e l'analisi dei media passano da JianjingOffice e consumano crediti; se disattivato, la ricerca usa fonti gratuite e gli strumenti immagine di JianjingOffice non sono disponibili.",
     setGithub: 'Open source',
     starOnGitHub: 'Metti una stella su GitHub',
-    starPromptTitle: 'Ti piace JianjiOffice?',
-    starPromptTitleN: 'Hai aperto {n} documenti con JianjiOffice',
+    starPromptTitle: 'Ti piace JianjingOffice?',
+    starPromptTitleN: 'Hai aperto {n} documenti con JianjingOffice',
     starPromptBody:
-      'JianjiOffice è gratuito e open source. Una stella su GitHub è il modo migliore per sostenere il team.',
+      'JianjingOffice è gratuito e open source. Una stella su GitHub è il modo migliore per sostenere il team.',
     starPromptGo: 'Metti una stella',
     starPromptDone: 'Già fatto',
     starPromptLater: 'Più tardi',
-    onbStarHint: 'Se ti piace JianjiOffice, lasciaci una stella su GitHub.',
+    onbStarHint: 'Se ti piace JianjingOffice, lasciaci una stella su GitHub.',
     setEmail: 'Email',
     setNotLoggedIn: 'Non connesso',
     setViewUsage: 'Vedi utilizzo',
@@ -9743,14 +9756,14 @@ export const strings = {
     appMenu: 'Menu',
     newTab: 'Nuova scheda',
     // First-run onboarding
-    onbTitle1: 'Benvenuto in JianjiOffice',
+    onbTitle1: 'Benvenuto in JianjingOffice',
     onbSubtitle1: 'La prima suite per ufficio open source e nativa per l’IA',
     onbBody1:
       'Crea documenti, fogli di calcolo e presentazioni e rivedi i PDF. L’IA è integrata in ogni passaggio.',
     onbTitle2: 'Questo è solo l’inizio',
     onbBody2:
-      'JianjiOffice è ancora in alpha. Unisciti alla chat di gruppo su GenTeam per condividere feedback e contribuire a plasmare il futuro.',
-    onbCredits: 'I collaboratori attivi ricevono **1.000+ crediti JianjiOffice**',
+      'JianjingOffice è ancora in alpha. Unisciti alla chat di gruppo su GenTeam per condividere feedback e contribuire a plasmare il futuro.',
+    onbCredits: 'I collaboratori attivi ricevono **1.000+ crediti JianjingOffice**',
     onbJoinGenTeam: 'Unisciti a GenTeam',
     onbSkip: 'Salta',
     onbNext: 'Avanti',
@@ -9758,10 +9771,10 @@ export const strings = {
     onbStepAria: 'Pagina {n} di {total}',
     onbTitle3: 'Gratuito per tutti',
     onbBody3: 'Nessuna licenza. Nessuna pubblicità. Nessuna filigrana.',
-    onbNote3: 'Le funzioni IA possono consumare crediti JianjiOffice.',
+    onbNote3: 'Le funzioni IA possono consumare crediti JianjingOffice.',
     onbBack: 'Indietro',
     intgSkillsDesc:
-      'JianjiOffice usa solo le competenze nella propria cartella. Importare una cartella o uno zip copia l’intera competenza; nulla viene eseguito all’importazione.',
+      'JianjingOffice usa solo le competenze nella propria cartella. Importare una cartella o uno zip copia l’intera competenza; nulla viene eseguito all’importazione.',
     intgSkillsEmpty: 'Nessuna competenza installata.',
     intgSkillsImportFolder: 'Importa cartella…',
     intgSkillsImportZip: 'Importa pacchetto competenza (zip / .md)…',
@@ -9771,7 +9784,7 @@ export const strings = {
     intgSkillsImportFailed: 'Importazione non riuscita: {reason}',
     intgSkillsRemove: 'Rimuovi',
     intgSkillsRemoveConfirm:
-      'Rimuovere la competenza "{name}"? La sua cartella sarà eliminata da JianjiOffice.',
+      'Rimuovere la competenza "{name}"? La sua cartella sarà eliminata da JianjingOffice.',
     intgSkillsRemoved: '{name} rimossa',
     skillDetailClose: 'Chiudi',
     skillDetailLoading: 'Caricamento istruzioni…',
@@ -9867,7 +9880,7 @@ export const strings = {
     askSavedAs: 'Zapisano: {name}',
     askSaveFailed: 'Nie udało się zapisać: {error}',
     askEmptyCorpus: 'Baza wiedzy jest pusta: najpierw oznacz pliki, potem pytaj.',
-    askNeedsLogin: 'Zaloguj się do JianjiOffice, aby korzystać z czatu AI.',
+    askNeedsLogin: 'Zaloguj się do JianjingOffice, aby korzystać z czatu AI.',
     askPlaceholder: 'Zapytaj o swoje pliki…',
     askMentionTitle: 'Odwołaj się do pliku bazy wiedzy',
     askMentionEmpty: 'Brak pasujących plików w bazie wiedzy',
@@ -9898,13 +9911,13 @@ export const strings = {
     askUnknownError: 'Żądanie AI nie powiodło się. Spróbuj ponownie.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Projekty utworzone w sieci za pomocą JianjiOffice AI. Edycja jest kontynuowana w przeglądarce — kliknij projekt, aby go otworzyć.',
+      'Projekty utworzone w sieci za pomocą JianjingOffice AI. Edycja jest kontynuowana w przeglądarce — kliknij projekt, aby go otworzyć.',
     cloudSearchPlaceholder: 'Szukaj wśród {n} projektów…',
     cloudNoResults: 'Brak pasujących projektów.',
     cloudSortRecent: 'Najnowsze',
     cloudSortOldest: 'Najstarsze',
     cloudRefresh: 'Odśwież',
-    cloudLoginHint: 'Zaloguj się na konto JianjiOffice, aby zobaczyć projekty utworzone w sieci.',
+    cloudLoginHint: 'Zaloguj się na konto JianjingOffice, aby zobaczyć projekty utworzone w sieci.',
     cloudEmpty: 'Brak projektów w sieci.',
     cloudError: 'Nie udało się wczytać. Spróbuj ponownie później.',
     cloudRetry: 'Spróbuj ponownie',
@@ -10016,9 +10029,9 @@ export const strings = {
     untitled: 'Bez tytułu',
     account: 'Konto',
     login: 'Zaloguj się',
-    loginJianjiOffice: 'Zaloguj się przez JianjiOffice',
+    loginJianjingOffice: 'Zaloguj się przez JianjingOffice',
     loggedIn: 'Zalogowano',
-    loggedInJianjiOffice: 'Zalogowano do JianjiOffice',
+    loggedInJianjingOffice: 'Zalogowano do JianjingOffice',
     waitingLogin:
       'Oczekiwanie na logowanie w przeglądarce… Kliknij, aby ponownie otworzyć stronę logowania',
     waitingShort: 'Oczekiwanie…',
@@ -10027,18 +10040,19 @@ export const strings = {
     loginOpenManually: 'Przeglądarka się nie otworzyła? Kliknij, aby otworzyć ręcznie',
     loginOpenShort: 'Otwórz stronę logowania ręcznie',
     loginCopyUrl: 'Kopiuj link logowania',
-    accountSignInLead: 'Zaloguj się do JianjiOffice, aby korzystać z funkcji AI i kredytów',
+    accountSignInLead: 'Zaloguj się do JianjingOffice, aby korzystać z funkcji AI i kredytów',
     accountWaitingLead: 'Oczekiwanie na logowanie w przeglądarce…',
     loginReopenPage: 'Otwórz ponownie stronę logowania',
     loginRetry: 'Zaloguj się ponownie',
     loginCopied: 'Skopiowano',
-    loginNetworkError: 'Nie można połączyć się z JianjiOffice — sprawdź sieć lub ustawienia proxy',
+    loginNetworkError:
+      'Nie można połączyć się z JianjingOffice — sprawdź sieć lub ustawienia proxy',
     loginExpired: 'Autoryzacja wygasła — kliknij, aby spróbować ponownie',
     loginFailed: 'Logowanie nie powiodło się — kliknij, aby spróbować ponownie',
     loggingOut: 'Wylogowywanie…',
-    confirmSignOutTitle: 'Wylogować się z JianjiOffice?',
+    confirmSignOutTitle: 'Wylogować się z JianjingOffice?',
     confirmSignOutBody:
-      'Funkcje AI korzystające z konta JianjiOffice przestaną działać do ponownego zalogowania.',
+      'Funkcje AI korzystające z konta JianjingOffice przestaną działać do ponownego zalogowania.',
     logout: 'Wyloguj się',
     credits: 'Kredyty',
     creditsTip: 'Zobacz szczegóły zużycia kredytów',
@@ -10050,10 +10064,10 @@ export const strings = {
     setUpdateRestart: 'Uruchom ponownie i zainstaluj',
     setAutoUpdateCheck: 'Automatycznie sprawdzaj aktualizacje',
     setAutoUpdateCheckDesc:
-      'Po wyłączeniu JianjiOffice nie sprawdza nowych wersji przy uruchomieniu ani w tle. Nadal możesz sprawdzić ręcznie w Pomoc › Sprawdź aktualizacje.',
+      'Po wyłączeniu JianjingOffice nie sprawdza nowych wersji przy uruchomieniu ani w tle. Nadal możesz sprawdzić ręcznie w Pomoc › Sprawdź aktualizacje.',
     setSilentInstall: 'Instaluj aktualizacje po cichu',
     setSilentInstallDesc:
-      'Gdy włączone, nowa wersja znaleziona w tle jest pobierana po cichu i instalowana przy wyjściu z JianjiOffice; nic nie przerywa pracy. Gdy wyłączone, monit o aktualizacji pozwala samodzielnie wybrać moment.',
+      'Gdy włączone, nowa wersja znaleziona w tle jest pobierana po cichu i instalowana przy wyjściu z JianjingOffice; nic nie przerywa pracy. Gdy wyłączone, monit o aktualizacji pozwala samodzielnie wybrać moment.',
     updateChannel: 'Kanał aktualizacji',
     channelStable: 'Stabilny',
     channelBeta: 'Beta',
@@ -10073,7 +10087,7 @@ export const strings = {
     saveLocation: 'Lokalizacja zapisu',
     setRestoreSession: 'Otwieraj ponownie dokumenty z ostatniej sesji',
     setRestoreSessionDesc:
-      'Dokumenty otwarte w chwili zamknięcia JianjiOffice zostaną automatycznie otwarte przy następnym uruchomieniu.',
+      'Dokumenty otwarte w chwili zamknięcia JianjingOffice zostaną automatycznie otwarte przy następnym uruchomieniu.',
     setExcludedFolders: 'Wykluczone foldery',
     setExcludedFoldersDesc:
       'Pliki w tych folderach nie trafiają do ostatnich, wyszukiwania i przywracania sesji.',
@@ -10122,8 +10136,8 @@ export const strings = {
       'Wyjaśnia, co zostanie przeniesione przed otwarciem plików .doc, .odt, .hwp, .ods lub .odp. Po wyłączeniu od razu otwiera się Zapisz jako.',
     setDefaultApp: 'Domyślna aplikacja dla dokumentów Office',
     setDefaultAppDesc:
-      'Otwieraj pliki .docx, .xlsx i .pptx w JianjiOffice po dwukrotnym kliknięciu.',
-    setDefaultAppIs: 'JianjiOffice jest już aplikacją domyślną.',
+      'Otwieraj pliki .docx, .xlsx i .pptx w JianjingOffice po dwukrotnym kliknięciu.',
+    setDefaultAppIs: 'JianjingOffice jest już aplikacją domyślną.',
     setDefaultAppOther: 'Obecnie domyślna: {app}',
     setDefaultAppSet: 'Ustaw jako domyślną',
     setDefaultAppOpenSettings: 'Otwórz ustawienia systemu',
@@ -10175,11 +10189,11 @@ export const strings = {
     setGrpExperimental: 'Eksperymentalne',
     setVoiceControl: 'Sterowanie głosem',
     setVoiceControlDesc:
-      'Wypowiedz lub wpisz polecenie, a JianjiOffice edytuje otwarty dokument albo otwiera, odczytuje i obsługuje za Ciebie inne aplikacje. Gdy jesteś zalogowany, Twoja mowa i polecenie są wysyłane do JianjiOffice w celu rozpoznania i wykonania. Włączenie dodaje przycisk mikrofonu do paska kart.',
+      'Wypowiedz lub wpisz polecenie, a JianjingOffice edytuje otwarty dokument albo otwiera, odczytuje i obsługuje za Ciebie inne aplikacje. Gdy jesteś zalogowany, Twoja mowa i polecenie są wysyłane do JianjingOffice w celu rozpoznania i wykonania. Włączenie dodaje przycisk mikrofonu do paska kart.',
     setSecAbout: 'O aplikacji',
     setSecIntegrations: 'Integracje',
     setSecSkills: 'Umiejętności',
-    intgHeroTitle: 'Używaj JianjiOffice ze swojego asystenta AI',
+    intgHeroTitle: 'Używaj JianjingOffice ze swojego asystenta AI',
     intgHeroDesc:
       'Po połączeniu Claude Code, Codex, Cursor, Claude Desktop i podobni asystenci mogą tworzyć, konwertować, czytać i edytować pliki Word, Excel, PowerPoint, PDF i Markdown za Ciebie. Wszystko działa na tym komputerze; nic nie jest przesyłane.',
     intgHeroStep1:
@@ -10190,14 +10204,14 @@ export const strings = {
     intgStep1Desc:
       'Widoczne są tylko asystenty znalezione na tym komputerze. Zainstaluj w tym, którego naprawdę używasz; nie potrzebujesz wszystkich.',
     intgStep1Update:
-      'Gdy aktualizacja JianjiOffice przyniesie nowszy skill, obok tego asystenta pojawi się przycisk Aktualizuj.',
+      'Gdy aktualizacja JianjingOffice przyniesie nowszy skill, obok tego asystenta pojawi się przycisk Aktualizuj.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'Skill niezainstalowany',
     intgSharedReaders: 'Wspólny folder skilli odczytywany przez {list}',
     intgStateInstalled: 'Skill {v} zainstalowany · gotowy w następnym czacie',
     intgLegacyTitle: 'Stare kopie wtyczki',
     intgLegacyDesc:
-      'JianjiOffice wcześniej zapisywał kopię w folderze każdego narzędzia. Wciąż jest tam {n}: narzędzie czyta je dalej, więc nigdy nie dostają aktualnej wtyczki.',
+      'JianjingOffice wcześniej zapisywał kopię w folderze każdego narzędzia. Wciąż jest tam {n}: narzędzie czyta je dalej, więc nigdy nie dostają aktualnej wtyczki.',
     intgLegacyClean: 'Usuń stare kopie',
     intgLegacyCleaned: 'Usunięto {n} starych kopii, {k} edytowanych ręcznie zostawiono.',
     intgLegacyFailed: 'Nie udało się usunąć starych kopii: {msg}',
@@ -10205,7 +10219,7 @@ export const strings = {
     intgOtherDesc:
       'Wybierz tylko jeden z tych trzech sposobów. Wszystkie instalują ten sam skill, więc nie trzeba robić więcej niż jednego.',
     intgOtherFolderTitle: 'Dowolny asystent czytający foldery SKILL.md',
-    intgOtherFolderDesc: 'Wybierz jego folder skills, a JianjiOffice zapisze tam plik.',
+    intgOtherFolderDesc: 'Wybierz jego folder skills, a JianjingOffice zapisze tam plik.',
     intgOtherZipTitle: 'Przekaż plik asystentowi',
     intgOtherZipDesc: 'Zapisz skill jako zip, a potem poproś asystenta o instalację.',
     intgOtherNpxTitle: 'Poleceniem skills (wymaga Node.js)',
@@ -10215,21 +10229,21 @@ export const strings = {
     intgStep2Desc: 'Otwórz nowy czat w asystencie i poproś zwykłymi słowami, na przykład:',
     intgExample1: 'Zamień ~/Downloads/report.md na dokument Word',
     intgExample2: 'Zrób prezentację z 6 slajdów o naszych wynikach za III kwartał',
-    intgExample3: 'Przekonwertuj budget.xlsx do PDF i otwórz w JianjiOffice',
+    intgExample3: 'Przekonwertuj budget.xlsx do PDF i otwórz w JianjingOffice',
     intgStep2Note:
-      'Asystent sam wywołuje JianjiOffice — przez wiersz poleceń lub MCP; nigdy nie musisz wpisywać polecenia.',
+      'Asystent sam wywołuje JianjingOffice — przez wiersz poleceń lub MCP; nigdy nie musisz wpisywać polecenia.',
     intgCliPartTitle: 'CLI · wiersz poleceń + skill',
     intgCliPartDesc:
-      'Dla asystentów, które potrafią uruchamiać polecenia terminala (Claude Code, Codex, Cursor i inne). Po zainstalowaniu skilla asystent sam wywołuje wiersz poleceń jianjioffice, aby tworzyć, konwertować, czytać i edytować pliki; nigdy nie wpisujesz polecenia.',
+      'Dla asystentów, które potrafią uruchamiać polecenia terminala (Claude Code, Codex, Cursor i inne). Po zainstalowaniu skilla asystent sam wywołuje wiersz poleceń jianjingoffice, aby tworzyć, konwertować, czytać i edytować pliki; nigdy nie wpisujesz polecenia.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP to wspólny protokół, którym asystenci AI wywołują zewnętrzne narzędzia. Użyj go, gdy asystent nie potrafi uruchamiać poleceń (np. Claude Desktop) lub gdy chcesz, aby bezpośrednio sterował oknem JianjiOffice. Wybierz jeden z dwóch sposobów poniżej.',
+      'MCP to wspólny protokół, którym asystenci AI wywołują zewnętrzne narzędzia. Użyj go, gdy asystent nie potrafi uruchamiać poleceń (np. Claude Desktop) lub gdy chcesz, aby bezpośrednio sterował oknem JianjingOffice. Wybierz jeden z dwóch sposobów poniżej.',
     intgMcpStdioTitle: 'Uruchamiany przez asystenta (zalecane)',
     intgMcpStdioDesc:
-      'Asystent sam uruchamia jianjioffice mcp: nic tu nie trzeba włączać, a JianjiOffice nie musi być otwarty. Te same funkcje co CLI.',
+      'Asystent sam uruchamia jianjingoffice mcp: nic tu nie trzeba włączać, a JianjingOffice nie musi być otwarty. Te same funkcje co CLI.',
     intgMcpHttpTitle: 'Lokalny serwer HTTP',
     intgMcpHttpDesc:
-      'Działa wewnątrz JianjiOffice; asystent łączy się przez URL, a Ty widzisz, jak dokument powstaje krok po kroku w edytorze Word, PowerPoint lub Excel. JianjiOffice musi pozostać otwarty.',
+      'Działa wewnątrz JianjingOffice; asystent łączy się przez URL, a Ty widzisz, jak dokument powstaje krok po kroku w edytorze Word, PowerPoint lub Excel. JianjingOffice musi pozostać otwarty.',
     intgMcpHttpAdvanced: 'Zaawansowane: inne adresy i dziennik',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Uruchom to raz w terminalu:',
@@ -10238,10 +10252,10 @@ export const strings = {
       'Dodaj to do jego konfiguracji serwerów MCP (plik JSON lub „Dodaj serwer MCP” w ustawieniach):',
     intgMcpNote:
       'Skill i MCP mogą działać obok siebie; asystent wybiera jedno z nich. Oba robią dokładnie to samo.',
-    intgCliTitle: 'Zaawansowane: wiersz poleceń jianjioffice',
-    intgCliReady: 'jianjioffice {v} · gotowy w terminalu ({path})',
+    intgCliTitle: 'Zaawansowane: wiersz poleceń jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · gotowy w terminalu ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · nie ma go w PATH terminala. Asystenty i tak znajdą go przez ~/.jianjioffice/launcher, więc skill działa. Aby samodzielnie wpisywać jianjioffice, uruchom to raz:',
+      'jianjingoffice {v} · nie ma go w PATH terminala. Asystenty i tak znajdą go przez ~/.jianjingoffice/launcher, więc skill działa. Aby samodzielnie wpisywać jianjingoffice, uruchom to raz:',
     intgCliLauncher: 'Folder programu uruchamiającego',
     intgStateOutdated: 'Zainstalowano {v}, dostępna aktualizacja do {next}',
     intgStateModified: 'Zainstalowano {v} (zmodyfikowano)',
@@ -10265,10 +10279,10 @@ export const strings = {
     intgSaveZipTitle: 'Zapisz skill',
     intgSavedTo: 'Zapisano w {path}',
     intgCopied: 'Skopiowano',
-    intgCliEphemeral: 'Najpierw przenieś JianjiOffice do Aplikacji, potem użyj wiersza poleceń.',
+    intgCliEphemeral: 'Najpierw przenieś JianjingOffice do Aplikacji, potem użyj wiersza poleceń.',
     intgCopyPath: 'Kopiuj ścieżkę',
     intgCliNeedsUpdate:
-      'Ten skill wymaga wiersza poleceń {v} lub nowszego; zaktualizuj JianjiOffice.',
+      'Ten skill wymaga wiersza poleceń {v} lub nowszego; zaktualizuj JianjingOffice.',
     intgLoading: 'Sprawdzanie…',
     intgUpdateDue: 'Dostępna aktualizacja skilla',
     setSecCloudSync: 'Synchronizacja w chmurze',
@@ -10290,14 +10304,14 @@ export const strings = {
     setAiEndpointAdd: 'Dodaj punkt końcowy',
     setAiEndpointRemove: 'Usuń',
     setAiEndpointName: 'Nazwa',
-    setAiJianjiOfficeHint: 'Korzysta z logowania JianjiOffice; klucz API nie jest potrzebny.',
+    setAiJianjingOfficeHint: 'Korzysta z logowania JianjingOffice; klucz API nie jest potrzebny.',
     setAiCodexPath: 'Plik wykonywalny Codex',
     setAiCodexPathHint:
       'Ustaw tylko dla instalacji niestandardowej; pozostaw puste, aby wykryć automatycznie.',
     setAiCodexAutoPlaceholder: 'Wykryj automatycznie (zalecane)',
     setAiCodexHint: 'Używa lokalnie zalogowanego Codex CLI; klucz API nie jest potrzebny.',
     setAiByokNote:
-      'Czaty używają Twojego klucza. Generowanie obrazów i analiza mediów zależą od sekcji „Media AI”; wyszukiwanie w sieci nadal korzysta z logowania JianjiOffice lub darmowych źródeł.',
+      'Czaty używają Twojego klucza. Generowanie obrazów i analiza mediów zależą od sekcji „Media AI”; wyszukiwanie w sieci nadal korzysta z logowania JianjingOffice lub darmowych źródeł.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -10311,10 +10325,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Budżet wyjścia na jedną turę. Modele rozumowania zużywają go na myślenie; gdy się wyczerpie, odpowiedź przychodzi pusta — zwiększ tę wartość.',
     setSecAiMedia: 'Media i wyszukiwanie AI',
-    setAiMediaJianjiOfficeHint:
-      'Generowanie obrazów i analiza obrazów/wideo korzystają z logowania JianjiOffice.',
-    setAiSearchJianjiOfficeHint:
-      'Wyszukiwanie w sieci i obrazów korzysta z logowania JianjiOffice; po wylogowaniu lub przy wyłączonych narzędziach chmurowych używa darmowych źródeł.',
+    setAiMediaJianjingOfficeHint:
+      'Generowanie obrazów i analiza obrazów/wideo korzystają z logowania JianjingOffice.',
+    setAiSearchJianjingOfficeHint:
+      'Wyszukiwanie w sieci i obrazów korzysta z logowania JianjingOffice; po wylogowaniu lub przy wyłączonych narzędziach chmurowych używa darmowych źródeł.',
     setAiSearchSerperHint: 'Serper zapewnia wyszukiwanie w sieci i obrazów z Twoim kluczem.',
     setAiSearchSerplyHint: 'Serply zapewnia wyszukiwanie w sieci i obrazów z Twoim kluczem.',
     setAiSearchSearchApiHint: 'SearchApi zapewnia wyszukiwanie w sieci i obrazów z Twoim kluczem.',
@@ -10331,19 +10345,19 @@ export const strings = {
     setAiCapFileSearch: 'Wyszukiwanie plików lokalnych',
     setAiSharedKeyHint:
       'Klucz i bazowy URL dostawcy są wspólne dla wszystkich funkcji; wpisz je raz.',
-    setAiGskTools: 'Narzędzia chmurowe JianjiOffice',
+    setAiGskTools: 'Narzędzia chmurowe JianjingOffice',
     setAiGskToolsDesc:
-      'Gdy dostawcą jest JianjiOffice, wyszukiwanie w sieci, generowanie obrazów i analiza mediów przechodzą przez JianjiOffice i zużywają kredyty; po wyłączeniu wyszukiwanie używa darmowych źródeł, a narzędzia obrazów JianjiOffice są niedostępne.',
+      'Gdy dostawcą jest JianjingOffice, wyszukiwanie w sieci, generowanie obrazów i analiza mediów przechodzą przez JianjingOffice i zużywają kredyty; po wyłączeniu wyszukiwanie używa darmowych źródeł, a narzędzia obrazów JianjingOffice są niedostępne.',
     setGithub: 'Open source',
     starOnGitHub: 'Gwiazdka na GitHubie',
-    starPromptTitle: 'Podoba Ci się JianjiOffice?',
-    starPromptTitleN: 'Otwarto już {n} dokumentów w JianjiOffice',
+    starPromptTitle: 'Podoba Ci się JianjingOffice?',
+    starPromptTitleN: 'Otwarto już {n} dokumentów w JianjingOffice',
     starPromptBody:
-      'JianjiOffice jest darmowy i open source. Gwiazdka na GitHubie to najlepsze wsparcie dla zespołu.',
+      'JianjingOffice jest darmowy i open source. Gwiazdka na GitHubie to najlepsze wsparcie dla zespołu.',
     starPromptGo: 'Daj gwiazdkę',
     starPromptDone: 'Już zrobione',
     starPromptLater: 'Później',
-    onbStarHint: 'Jeśli podoba Ci się JianjiOffice, zostaw nam gwiazdkę na GitHubie.',
+    onbStarHint: 'Jeśli podoba Ci się JianjingOffice, zostaw nam gwiazdkę na GitHubie.',
     setEmail: 'E-mail',
     setNotLoggedIn: 'Nie zalogowano',
     setViewUsage: 'Zobacz zużycie',
@@ -10357,14 +10371,14 @@ export const strings = {
     appMenu: 'Menu',
     newTab: 'Nowa karta',
     // First-run onboarding
-    onbTitle1: 'Witamy w JianjiOffice',
+    onbTitle1: 'Witamy w JianjingOffice',
     onbSubtitle1: 'Pierwszy otwartoźródłowy, natywnie oparty na AI pakiet biurowy',
     onbBody1:
       'Twórz dokumenty, arkusze i prezentacje oraz przeglądaj pliki PDF. AI jest wbudowana w każdy etap.',
     onbTitle2: 'To dopiero początek',
     onbBody2:
-      'JianjiOffice jest wciąż w fazie alfa. Dołącz do czatu grupowego na GenTeam, aby dzielić się opiniami i współtworzyć jego przyszłość.',
-    onbCredits: 'Aktywni współtwórcy otrzymują **1000+ kredytów JianjiOffice**',
+      'JianjingOffice jest wciąż w fazie alfa. Dołącz do czatu grupowego na GenTeam, aby dzielić się opiniami i współtworzyć jego przyszłość.',
+    onbCredits: 'Aktywni współtwórcy otrzymują **1000+ kredytów JianjingOffice**',
     onbJoinGenTeam: 'Dołącz do GenTeam',
     onbSkip: 'Pomiń',
     onbNext: 'Dalej',
@@ -10372,10 +10386,10 @@ export const strings = {
     onbStepAria: 'Strona {n} z {total}',
     onbTitle3: 'Za darmo dla każdego',
     onbBody3: 'Bez opłat licencyjnych. Bez reklam. Bez znaków wodnych.',
-    onbNote3: 'Funkcje AI mogą zużywać kredyty JianjiOffice.',
+    onbNote3: 'Funkcje AI mogą zużywać kredyty JianjingOffice.',
     onbBack: 'Wstecz',
     intgSkillsDesc:
-      'JianjiOffice używa tylko umiejętności z własnego folderu. Import folderu lub pliku zip kopiuje całą umiejętność; podczas importu nic nie jest uruchamiane.',
+      'JianjingOffice używa tylko umiejętności z własnego folderu. Import folderu lub pliku zip kopiuje całą umiejętność; podczas importu nic nie jest uruchamiane.',
     intgSkillsEmpty: 'Brak zainstalowanych umiejętności.',
     intgSkillsImportFolder: 'Importuj folder…',
     intgSkillsImportZip: 'Importuj pakiet umiejętności (zip / .md)…',
@@ -10385,7 +10399,7 @@ export const strings = {
     intgSkillsImportFailed: 'Import nie powiódł się: {reason}',
     intgSkillsRemove: 'Usuń',
     intgSkillsRemoveConfirm:
-      'Usunąć umiejętność „{name}”? Jej folder zostanie usunięty z JianjiOffice.',
+      'Usunąć umiejętność „{name}”? Jej folder zostanie usunięty z JianjingOffice.',
     intgSkillsRemoved: 'Usunięto {name}',
     skillDetailClose: 'Zamknij',
     skillDetailLoading: 'Wczytywanie instrukcji…',
@@ -10480,7 +10494,7 @@ export const strings = {
     askSavedAs: 'Uloženo: {name}',
     askSaveFailed: 'Uložení se nezdařilo: {error}',
     askEmptyCorpus: 'Znalostní databáze je prázdná: nejprve označte soubory a pak se ptejte.',
-    askNeedsLogin: 'Pro používí AI chatu se přihlaste do JianjiOffice.',
+    askNeedsLogin: 'Pro používí AI chatu se přihlaste do JianjingOffice.',
     askPlaceholder: 'Zeptejte se na své soubory…',
     askMentionTitle: 'Odkazovat na soubor znalostní databáze',
     askMentionEmpty: 'Žádné odpovídající soubory ve znalostní databázi',
@@ -10511,14 +10525,14 @@ export const strings = {
     askUnknownError: 'Požadavek na AI selhal. Zkuste to znovu.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Projekty vytvořené na webu pomocí JianjiOffice AI. Úpravy pokračují v prohlížeči — klikněte na projekt a otevřete ho.',
+      'Projekty vytvořené na webu pomocí JianjingOffice AI. Úpravy pokračují v prohlížeči — klikněte na projekt a otevřete ho.',
     cloudSearchPlaceholder: 'Hledat mezi {n} projekty…',
     cloudNoResults: 'Žádné odpovídající projekty.',
     cloudSortRecent: 'Nejnovější',
     cloudSortOldest: 'Nejstarší',
     cloudRefresh: 'Obnovit',
     cloudLoginHint:
-      'Přihlaste se ke svému účtu JianjiOffice a zobrazte projekty, které jste vytvořili na webu.',
+      'Přihlaste se ke svému účtu JianjingOffice a zobrazte projekty, které jste vytvořili na webu.',
     cloudEmpty: 'Zatím žádné webové projekty.',
     cloudError: 'Načtení se nezdařilo. Zkuste to později.',
     cloudRetry: 'Zkusit znovu',
@@ -10628,9 +10642,9 @@ export const strings = {
     untitled: 'Bez názvu',
     account: 'Účet',
     login: 'Přihlásit se',
-    loginJianjiOffice: 'Přihlásit se přes JianjiOffice',
+    loginJianjingOffice: 'Přihlásit se přes JianjingOffice',
     loggedIn: 'Přihlášeno',
-    loggedInJianjiOffice: 'Přihlášeno ke JianjiOffice',
+    loggedInJianjingOffice: 'Přihlášeno ke JianjingOffice',
     waitingLogin:
       'Čeká se na přihlášení v prohlížeči… Kliknutím znovu otevřete přihlašovací stránku',
     loginTimeout: 'Vypršel čas přihlášení — kliknutím to zkusíte znovu',
@@ -10638,19 +10652,19 @@ export const strings = {
     loginOpenManually: 'Prohlížeč se neotevřel? Kliknutím ho otevřete ručně',
     loginOpenShort: 'Otevřít přihlašovací stránku ručně',
     loginCopyUrl: 'Kopírovat přihlašovací odkaz',
-    accountSignInLead: 'Přihlaste se do JianjiOffice a používejte funkce AI a kredity',
+    accountSignInLead: 'Přihlaste se do JianjingOffice a používejte funkce AI a kredity',
     accountWaitingLead: 'Čekání na přihlášení v prohlížeči…',
     loginReopenPage: 'Znovu otevřít přihlašovací stránku',
     loginRetry: 'Přihlásit se znovu',
     loginCopied: 'Zkopírováno',
-    loginNetworkError: 'JianjiOffice není dostupný — zkontrolujte síť nebo nastavení proxy',
+    loginNetworkError: 'JianjingOffice není dostupný — zkontrolujte síť nebo nastavení proxy',
     loginExpired: 'Přihlášení vypršelo — kliknutím to zkusíte znovu',
     loginFailed: 'Přihlášení se nezdařilo — kliknutím to zkusíte znovu',
     waitingShort: 'Čekejte…',
     loggingOut: 'Odhlašování…',
-    confirmSignOutTitle: 'Odhlásit se z JianjiOffice?',
+    confirmSignOutTitle: 'Odhlásit se z JianjingOffice?',
     confirmSignOutBody:
-      'Funkce AI využívající účet JianjiOffice přestanou fungovat, dokud se znovu nepřihlásíte.',
+      'Funkce AI využívající účet JianjingOffice přestanou fungovat, dokud se znovu nepřihlásíte.',
     logout: 'Odhlásit se',
     credits: 'Kredity',
     creditsTip: 'Zobrazit podrobnosti o využití kreditů',
@@ -10662,10 +10676,10 @@ export const strings = {
     setUpdateRestart: 'Restartovat a nainstalovat',
     setAutoUpdateCheck: 'Automaticky kontrolovat aktualizace',
     setAutoUpdateCheckDesc:
-      'Po vypnutí JianjiOffice nekontroluje nové verze při spuštění ani na pozadí. Ručně můžete zkontrolovat v Nápověda › Zkontrolovat aktualizace.',
+      'Po vypnutí JianjingOffice nekontroluje nové verze při spuštění ani na pozadí. Ručně můžete zkontrolovat v Nápověda › Zkontrolovat aktualizace.',
     setSilentInstall: 'Instalovat aktualizace tiše',
     setSilentInstallDesc:
-      'Je-li zapnuto, nová verze nalezená na pozadí se tiše stáhne a nainstaluje při ukončení JianjiOffice; při práci vás nic nepřeruší. Je-li vypnuto, výzva k aktualizaci vám nechá rozhodnout kdy.',
+      'Je-li zapnuto, nová verze nalezená na pozadí se tiše stáhne a nainstaluje při ukončení JianjingOffice; při práci vás nic nepřeruší. Je-li vypnuto, výzva k aktualizaci vám nechá rozhodnout kdy.',
     updateChannel: 'Kanál aktualizací',
     channelStable: 'Stabilní',
     channelBeta: 'Beta',
@@ -10720,11 +10734,11 @@ export const strings = {
     setGrpExperimental: 'Experimentální',
     setVoiceControl: 'Hlasové ovládání',
     setVoiceControlDesc:
-      'Vyslovte nebo napište příkaz a JianjiOffice upraví otevřený dokument, nebo za vás otevře, přečte a ovládá jiné aplikace. Když jste přihlášeni, vaše řeč a příkaz se odesílají do služby JianjiOffice k rozpoznání a provedení. Zapnutím se na panel karet přidá tlačítko mikrofonu.',
+      'Vyslovte nebo napište příkaz a JianjingOffice upraví otevřený dokument, nebo za vás otevře, přečte a ovládá jiné aplikace. Když jste přihlášeni, vaše řeč a příkaz se odesílají do služby JianjingOffice k rozpoznání a provedení. Zapnutím se na panel karet přidá tlačítko mikrofonu.',
     setSecAbout: 'O aplikaci',
     setSecIntegrations: 'Integrace',
     setSecSkills: 'Dovednosti',
-    intgHeroTitle: 'Používejte JianjiOffice ze svého AI asistenta',
+    intgHeroTitle: 'Používejte JianjingOffice ze svého AI asistenta',
     intgHeroDesc:
       'Po připojení mohou Claude Code, Codex, Cursor, Claude Desktop a podobní asistenti za vás vytvářet, převádět, číst a upravovat soubory Word, Excel, PowerPoint, PDF a Markdown. Vše běží na tomto počítači; nic se neodesílá.',
     intgHeroStep1: 'Zvolte cestu: CLI, pokud asistent umí spouštět příkazy terminálu, jinak MCP',
@@ -10734,14 +10748,14 @@ export const strings = {
     intgStep1Desc:
       'Zobrazeni jsou jen asistenti nalezení na tomto počítači. Nainstalujte jej do toho, který skutečně používáte; všechny nepotřebujete.',
     intgStep1Update:
-      'Když aktualizace JianjiOffice přinese novější skill, u daného asistenta se objeví tlačítko Aktualizovat.',
+      'Když aktualizace JianjingOffice přinese novější skill, u daného asistenta se objeví tlačítko Aktualizovat.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'Skill není nainstalován',
     intgSharedReaders: 'Sdílená složka skillů, kterou čtou {list}',
     intgStateInstalled: 'Skill {v} nainstalován · připraven v příštím chatu',
     intgLegacyTitle: 'Staré kopie skillu',
     intgLegacyDesc:
-      'JianjiOffice dříve zapisoval kopii do složky každého nástroje. Pořád jich tam je {n}: nástroj je stále čte, takže se k nim nikdy nedostane aktuální skill.',
+      'JianjingOffice dříve zapisoval kopii do složky každého nástroje. Pořád jich tam je {n}: nástroj je stále čte, takže se k nim nikdy nedostane aktuální skill.',
     intgLegacyClean: 'Odebrat staré kopie',
     intgLegacyCleaned: 'Odebráno {n} starých kopií, {k} ručně upravených ponecháno.',
     intgLegacyFailed: 'Staré kopie se nepodařilo odebrat: {msg}',
@@ -10749,7 +10763,7 @@ export const strings = {
     intgOtherDesc:
       'Zvolte pouze jeden z těchto tří způsobů. Všechny instalují stejný skill, takže není třeba dělat více než jeden.',
     intgOtherFolderTitle: 'Jakýkoli asistent, který čte složky SKILL.md',
-    intgOtherFolderDesc: 'Vyberte jeho složku skills a JianjiOffice tam soubor zapíše.',
+    intgOtherFolderDesc: 'Vyberte jeho složku skills a JianjingOffice tam soubor zapíše.',
     intgOtherZipTitle: 'Předejte soubor asistentovi',
     intgOtherZipDesc: 'Uložte skill jako zip a požádejte asistenta, aby jej nainstaloval.',
     intgOtherNpxTitle: 'Příkazem skills (vyžaduje Node.js)',
@@ -10759,21 +10773,21 @@ export const strings = {
     intgStep2Desc: 'Otevřete v asistentovi nový chat a požádejte běžnými slovy, například:',
     intgExample1: 'Převeď ~/Downloads/report.md na dokument Word',
     intgExample2: 'Udělej prezentaci o 6 snímcích o našich výsledcích za 3. čtvrtletí',
-    intgExample3: 'Převeď budget.xlsx do PDF a otevři ho v JianjiOffice',
+    intgExample3: 'Převeď budget.xlsx do PDF a otevři ho v JianjingOffice',
     intgStep2Note:
-      'Asistent volá JianjiOffice sám – přes příkazový řádek nebo MCP; nikdy nemusíte psát žádný příkaz.',
+      'Asistent volá JianjingOffice sám – přes příkazový řádek nebo MCP; nikdy nemusíte psát žádný příkaz.',
     intgCliPartTitle: 'CLI · příkazový řádek + skill',
     intgCliPartDesc:
-      'Pro asistenty, kteří umí spouštět příkazy terminálu (Claude Code, Codex, Cursor a další). Po instalaci skillu asistent sám volá příkazový řádek jianjioffice k vytváření, převodu, čtení a úpravám souborů; žádný příkaz nepíšete.',
+      'Pro asistenty, kteří umí spouštět příkazy terminálu (Claude Code, Codex, Cursor a další). Po instalaci skillu asistent sám volá příkazový řádek jianjingoffice k vytváření, převodu, čtení a úpravám souborů; žádný příkaz nepíšete.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP je společný protokol, kterým AI asistenti volají externí nástroje. Použijte ho, když asistent neumí spouštět příkazy (např. Claude Desktop) nebo když chcete, aby přímo ovládal okno JianjiOffice. Vyberte jeden ze dvou způsobů níže.',
+      'MCP je společný protokol, kterým AI asistenti volají externí nástroje. Použijte ho, když asistent neumí spouštět příkazy (např. Claude Desktop) nebo když chcete, aby přímo ovládal okno JianjingOffice. Vyberte jeden ze dvou způsobů níže.',
     intgMcpStdioTitle: 'Spouští asistent (doporučeno)',
     intgMcpStdioDesc:
-      'Asistent spustí jianjioffice mcp sám: tady není co zapínat a JianjiOffice nemusí být otevřený. Stejné funkce jako CLI.',
+      'Asistent spustí jianjingoffice mcp sám: tady není co zapínat a JianjingOffice nemusí být otevřený. Stejné funkce jako CLI.',
     intgMcpHttpTitle: 'Místní HTTP server',
     intgMcpHttpDesc:
-      'Běží uvnitř JianjiOffice; asistent se připojí přes URL a v editoru Word, PowerPoint nebo Excel sledujete, jak dokument krok za krokem vzniká. JianjiOffice musí zůstat otevřený.',
+      'Běží uvnitř JianjingOffice; asistent se připojí přes URL a v editoru Word, PowerPoint nebo Excel sledujete, jak dokument krok za krokem vzniká. JianjingOffice musí zůstat otevřený.',
     intgMcpHttpAdvanced: 'Pokročilé: další adresy a protokol',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Spusťte jednou v terminálu:',
@@ -10782,10 +10796,10 @@ export const strings = {
       'Přidejte toto do jeho nastavení MCP serverů (soubor JSON nebo „Přidat MCP server“ v nastavení):',
     intgMcpNote:
       'Skill a MCP mohou být nastaveny současně; asistent si jeden vybere. Oba dělají přesně to samé.',
-    intgCliTitle: 'Pokročilé: příkazový řádek jianjioffice',
-    intgCliReady: 'jianjioffice {v} · připraven v terminálu ({path})',
+    intgCliTitle: 'Pokročilé: příkazový řádek jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · připraven v terminálu ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · není v PATH terminálu. Asistenti ho i tak najdou přes ~/.jianjioffice/launcher, skill tedy funguje. Chcete-li jianjioffice psát sami, spusťte jednou:',
+      'jianjingoffice {v} · není v PATH terminálu. Asistenti ho i tak najdou přes ~/.jianjingoffice/launcher, skill tedy funguje. Chcete-li jianjingoffice psát sami, spusťte jednou:',
     intgCliLauncher: 'Složka spouštěče',
     intgStateOutdated: 'Nainstalováno {v}, k dispozici aktualizace na {next}',
     intgStateModified: 'Nainstalováno {v} (upraveno)',
@@ -10810,10 +10824,10 @@ export const strings = {
     intgSavedTo: 'Uloženo do {path}',
     intgCopied: 'Zkopírováno',
     intgCliEphemeral:
-      'Nejprve přetáhněte JianjiOffice do Aplikací a poté použijte příkazový řádek.',
+      'Nejprve přetáhněte JianjingOffice do Aplikací a poté použijte příkazový řádek.',
     intgCopyPath: 'Kopírovat cestu',
     intgCliNeedsUpdate:
-      'Tento skill vyžaduje příkazový řádek {v} nebo novější; aktualizujte JianjiOffice.',
+      'Tento skill vyžaduje příkazový řádek {v} nebo novější; aktualizujte JianjingOffice.',
     intgLoading: 'Kontrola…',
     intgUpdateDue: 'K dispozici je aktualizace skillu',
     setSecCloudSync: 'Synchronizace s cloudem',
@@ -10834,7 +10848,7 @@ export const strings = {
     setAiEndpointAdd: 'Přidat koncový bod',
     setAiEndpointRemove: 'Odebrat',
     setAiEndpointName: 'Název',
-    setAiJianjiOfficeHint: 'Používá vaše přihlášení ke JianjiOffice; klíč API není potřeba.',
+    setAiJianjingOfficeHint: 'Používá vaše přihlášení ke JianjingOffice; klíč API není potřeba.',
     setAiCodexPath: 'Spustitelný soubor Codex',
     setAiCodexPathHint:
       'Vyplňte jen u vlastní instalace; prázdné pole znamená automatickou detekci.',
@@ -10842,7 +10856,7 @@ export const strings = {
     setAiCodexHint:
       'Automaticky najde a použije aktuální Codex CLI, po aktualizaci není třeba nic měnit; lze zadat i vlastní cestu. API klíč není potřeba.',
     setAiByokNote:
-      'Chaty používají váš vlastní klíč. Generování obrázků a analýza médií se řídí sekcí AI média; webové vyhledávání dál používá přihlášení ke JianjiOffice nebo bezplatné zdroje.',
+      'Chaty používají váš vlastní klíč. Generování obrázků a analýza médií se řídí sekcí AI média; webové vyhledávání dál používá přihlášení ke JianjingOffice nebo bezplatné zdroje.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -10856,10 +10870,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Rozpočet výstupu na jeden tah. Modely s uvažováním jeho část spotřebují na přemýšlení, takže po vyčerpání rozpočtu může být odpověď prázdná; v takovém případě hodnotu zvyšte.',
     setSecAiMedia: 'AI média a vyhledávání',
-    setAiMediaJianjiOfficeHint:
-      'Generování obrázků a analýza obrázků/videí používají vaše přihlášení ke JianjiOffice.',
-    setAiSearchJianjiOfficeHint:
-      'Webové a obrázkové vyhledávání používá vaše přihlášení ke JianjiOffice; při odhlášení nebo vypnutých cloudových nástrojích se použijí bezplatné zdroje.',
+    setAiMediaJianjingOfficeHint:
+      'Generování obrázků a analýza obrázků/videí používají vaše přihlášení ke JianjingOffice.',
+    setAiSearchJianjingOfficeHint:
+      'Webové a obrázkové vyhledávání používá vaše přihlášení ke JianjingOffice; při odhlášení nebo vypnutých cloudových nástrojích se použijí bezplatné zdroje.',
     setAiSearchSerperHint: 'Serper zajišťuje webové i obrázkové vyhledávání s vaším klíčem.',
     setAiSearchSerplyHint: 'Serply zajišťuje webové i obrázkové vyhledávání s vaším klíčem.',
     setAiSearchSearchApiHint: 'SearchApi zajišťuje webové i obrázkové vyhledávání s vaším klíčem.',
@@ -10876,19 +10890,19 @@ export const strings = {
     setAiCapFileSearch: 'Hledání místních souborů',
     setAiSharedKeyHint:
       'Klíč a základní URL jednoho poskytovatele se sdílejí mezi funkcemi; zadejte je jen jednou.',
-    setAiGskTools: 'Cloudové nástroje JianjiOffice',
+    setAiGskTools: 'Cloudové nástroje JianjingOffice',
     setAiGskToolsDesc:
-      'Webové vyhledávání, generování obrázků a analýza médií běží přes JianjiOffice a čerpají kredity, pokud je jejich poskytovatel nastaven na JianjiOffice; při vypnutí vyhledávání používá bezplatné zdroje a obrázkové nástroje JianjiOffice nejsou dostupné.',
+      'Webové vyhledávání, generování obrázků a analýza médií běží přes JianjingOffice a čerpají kredity, pokud je jejich poskytovatel nastaven na JianjingOffice; při vypnutí vyhledávání používá bezplatné zdroje a obrázkové nástroje JianjingOffice nejsou dostupné.',
     setGithub: 'Open source',
     starOnGitHub: 'Dát hvězdičku na GitHubu',
-    starPromptTitle: 'Líbí se vám JianjiOffice?',
-    starPromptTitleN: 'V JianjiOffice jste otevřeli už {n} dokumentů',
+    starPromptTitle: 'Líbí se vám JianjingOffice?',
+    starPromptTitleN: 'V JianjingOffice jste otevřeli už {n} dokumentů',
     starPromptBody:
-      'JianjiOffice je zdarma a open source. Hvězdička na GitHubu je nejlepší způsob, jak tým podpořit.',
+      'JianjingOffice je zdarma a open source. Hvězdička na GitHubu je nejlepší způsob, jak tým podpořit.',
     starPromptGo: 'Dát hvězdičku na GitHubu',
     starPromptDone: 'Hvězdička už udělena',
     starPromptLater: 'Možná později',
-    onbStarHint: 'Pokud se vám JianjiOffice líbí, dejte nám hvězdičku na GitHubu.',
+    onbStarHint: 'Pokud se vám JianjingOffice líbí, dejte nám hvězdičku na GitHubu.',
     setEmail: 'E-mail',
     setNotLoggedIn: 'Nepřihlášeno',
     setViewUsage: 'Zobrazit využití',
@@ -10902,14 +10916,14 @@ export const strings = {
     appMenu: 'Nabídka',
     newTab: 'Nová karta',
     // First-run onboarding
-    onbTitle1: 'Vítejte v JianjiOffice',
+    onbTitle1: 'Vítejte v JianjingOffice',
     onbSubtitle1: 'První open-source kancelářský balík s nativní AI',
     onbBody1:
       'Vytvářejte dokumenty, tabulky a prezentace a kontrolujte PDF. AI je součástí každého kroku.',
     onbTitle2: 'Toto je jen začátek',
     onbBody2:
-      'JianjiOffice je stále ve fázi alfa. Připojte se ke skupinovému chatu na GenTeam, sdílejte zpětnou vazbu a pomozte utvářet, co přijde dál.',
-    onbCredits: 'Aktivní přispěvatelé získají **1 000+ kreditů JianjiOffice**',
+      'JianjingOffice je stále ve fázi alfa. Připojte se ke skupinovému chatu na GenTeam, sdílejte zpětnou vazbu a pomozte utvářet, co přijde dál.',
+    onbCredits: 'Aktivní přispěvatelé získají **1 000+ kreditů JianjingOffice**',
     onbJoinGenTeam: 'Připojit se ke GenTeam',
     onbSkip: 'Přeskočit',
     onbNext: 'Další',
@@ -10917,11 +10931,11 @@ export const strings = {
     onbStepAria: 'Stránka {n} z {total}',
     onbTitle3: 'Zdarma pro všechny',
     onbBody3: 'Žádné licenční poplatky. Žádné reklamy. Žádné vodoznaky.',
-    onbNote3: 'Funkce AI mohou čerpat kredity JianjiOffice.',
+    onbNote3: 'Funkce AI mohou čerpat kredity JianjingOffice.',
     onbBack: 'Zpět',
     setRestoreSession: 'Znovu otevřít dokumenty z minula',
     setRestoreSessionDesc:
-      'Dokumenty otevřené při zavření JianjiOffice se při příštím spuštění automaticky znovu otevřou.',
+      'Dokumenty otevřené při zavření JianjingOffice se při příštím spuštění automaticky znovu otevřou.',
     setExcludedFolders: 'Vyloučené složky',
     setExcludedFoldersDesc:
       'Soubory v těchto složkách se nezobrazují v nedávných, hledání ani v obnově relace.',
@@ -10965,8 +10979,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'Před otevřením souborů .doc, .odt, .hwp, .ods nebo .odp vysvětlí, co se převede. Při vypnutí se rovnou otevře Uložit jako.',
     setDefaultApp: 'Výchozí aplikace pro dokumenty Office',
-    setDefaultAppDesc: 'Otevírat soubory .docx, .xlsx a .pptx v JianjiOffice poklepáním.',
-    setDefaultAppIs: 'JianjiOffice už je výchozí aplikací.',
+    setDefaultAppDesc: 'Otevírat soubory .docx, .xlsx a .pptx v JianjingOffice poklepáním.',
+    setDefaultAppIs: 'JianjingOffice už je výchozí aplikací.',
     setDefaultAppOther: 'Aktuální výchozí: {app}',
     setDefaultAppSet: 'Nastavit jako výchozí',
     setDefaultAppOpenSettings: 'Otevřít nastavení systému',
@@ -10982,7 +10996,7 @@ export const strings = {
     setAiShowAskTriggerDesc:
       'Když je vypnuto, plovoucí tlačítko „Zeptat se AI” následující výběr se již nezobrazuje. Panel AI zůstává dostupný.',
     intgSkillsDesc:
-      'JianjiOffice používá pouze dovednosti ze své vlastní složky. Import složky nebo zipu zkopíruje celou dovednost; při importu se nic nespouští.',
+      'JianjingOffice používá pouze dovednosti ze své vlastní složky. Import složky nebo zipu zkopíruje celou dovednost; při importu se nic nespouští.',
     intgSkillsEmpty: 'Zatím nejsou nainstalovány žádné dovednosti.',
     intgSkillsImportFolder: 'Importovat složku…',
     intgSkillsImportZip: 'Importovat balíček dovednosti (zip / .md)…',
@@ -10991,7 +11005,8 @@ export const strings = {
     intgSkillsImportDone: 'Importováno: {name}',
     intgSkillsImportFailed: 'Import se nezdařil: {reason}',
     intgSkillsRemove: 'Odebrat',
-    intgSkillsRemoveConfirm: 'Odebrat dovednost „{name}“? Její složka bude z JianjiOffice smazána.',
+    intgSkillsRemoveConfirm:
+      'Odebrat dovednost „{name}“? Její složka bude z JianjingOffice smazána.',
     intgSkillsRemoved: '{name} odebrána',
     skillDetailClose: 'Zavřít',
     skillDetailLoading: 'Načítání pokynů…',
@@ -11088,7 +11103,7 @@ export const strings = {
     askSavedAs: 'Opgeslagen: {name}',
     askSaveFailed: 'Opslaan mislukt: {error}',
     askEmptyCorpus: 'De kennisbank is leeg: markeer eerst bestanden en stel dan je vraag.',
-    askNeedsLogin: 'Log in bij JianjiOffice om AI-chat te gebruiken.',
+    askNeedsLogin: 'Log in bij JianjingOffice om AI-chat te gebruiken.',
     askPlaceholder: 'Vraag naar je favoriete bestanden…',
     askMentionTitle: 'Verwijzen naar een kennisbankbestand',
     askMentionEmpty: 'Geen overeenkomende bestanden in de kennisbank',
@@ -11119,14 +11134,14 @@ export const strings = {
     askUnknownError: 'De AI-aanvraag is mislukt. Probeer het opnieuw.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Projecten gemaakt op het web met JianjiOffice AI. Bewerken gaat verder in je browser — klik op een project om het te openen.',
+      'Projecten gemaakt op het web met JianjingOffice AI. Bewerken gaat verder in je browser — klik op een project om het te openen.',
     cloudSearchPlaceholder: 'Zoek in {n} projecten…',
     cloudNoResults: 'Geen overeenkomende projecten.',
     cloudSortRecent: 'Recent',
     cloudSortOldest: 'Oudste',
     cloudRefresh: 'Vernieuwen',
     cloudLoginHint:
-      'Log in op je JianjiOffice-account om projecten te zien die je op het web hebt gemaakt.',
+      'Log in op je JianjingOffice-account om projecten te zien die je op het web hebt gemaakt.',
     cloudEmpty: 'Nog geen webprojecten.',
     cloudError: 'Laden mislukt. Probeer het later opnieuw.',
     cloudRetry: 'Opnieuw proberen',
@@ -11237,9 +11252,9 @@ export const strings = {
     untitled: 'Naamloos',
     account: 'Account',
     login: 'Inloggen',
-    loginJianjiOffice: 'Inloggen met JianjiOffice',
+    loginJianjingOffice: 'Inloggen met JianjingOffice',
     loggedIn: 'Ingelogd',
-    loggedInJianjiOffice: 'Ingelogd bij JianjiOffice',
+    loggedInJianjingOffice: 'Ingelogd bij JianjingOffice',
     waitingLogin: 'Wachten op inloggen in de browser… Klik om de inlogpagina opnieuw te openen',
     waitingShort: 'Wachten…',
     loginTimeout: 'Inloggen verlopen — klik om het opnieuw te proberen',
@@ -11247,19 +11262,19 @@ export const strings = {
     loginOpenManually: 'Browser niet geopend? Klik om handmatig te openen',
     loginOpenShort: 'Inlogpagina handmatig openen',
     loginCopyUrl: 'Inloglink kopiëren',
-    accountSignInLead: 'Log in bij JianjiOffice om AI-functies en credits te gebruiken',
+    accountSignInLead: 'Log in bij JianjingOffice om AI-functies en credits te gebruiken',
     accountWaitingLead: 'Wachten op inloggen in de browser…',
     loginReopenPage: 'Inlogpagina opnieuw openen',
     loginRetry: 'Opnieuw inloggen',
     loginCopied: 'Gekopieerd',
     loginNetworkError:
-      'Kan JianjiOffice niet bereiken — controleer uw netwerk of proxyinstellingen',
+      'Kan JianjingOffice niet bereiken — controleer uw netwerk of proxyinstellingen',
     loginExpired: 'Autorisatie verlopen — klik om het opnieuw te proberen',
     loginFailed: 'Inloggen mislukt — klik om het opnieuw te proberen',
     loggingOut: 'Uitloggen…',
-    confirmSignOutTitle: 'Afmelden bij JianjiOffice?',
+    confirmSignOutTitle: 'Afmelden bij JianjingOffice?',
     confirmSignOutBody:
-      'AI-functies die je JianjiOffice-account gebruiken werken pas weer nadat je opnieuw bent aangemeld.',
+      'AI-functies die je JianjingOffice-account gebruiken werken pas weer nadat je opnieuw bent aangemeld.',
     logout: 'Uitloggen',
     credits: 'Credits',
     creditsTip: 'Bekijk het creditverbruik',
@@ -11271,10 +11286,10 @@ export const strings = {
     setUpdateRestart: 'Herstarten en installeren',
     setAutoUpdateCheck: 'Automatisch controleren op updates',
     setAutoUpdateCheckDesc:
-      'Uitgeschakeld controleert JianjiOffice niet meer op nieuwe versies bij het starten of op de achtergrond. Je kunt nog steeds controleren via Help › Controleren op updates.',
+      'Uitgeschakeld controleert JianjingOffice niet meer op nieuwe versies bij het starten of op de achtergrond. Je kunt nog steeds controleren via Help › Controleren op updates.',
     setSilentInstall: 'Updates stil installeren',
     setSilentInstallDesc:
-      'Indien aan, wordt een nieuwe versie die op de achtergrond is gevonden stil gedownload en geïnstalleerd wanneer u JianjiOffice afsluit; niets onderbreekt u tijdens het werk. Indien uit, laat een updatemelding u zelf kiezen wanneer.',
+      'Indien aan, wordt een nieuwe versie die op de achtergrond is gevonden stil gedownload en geïnstalleerd wanneer u JianjingOffice afsluit; niets onderbreekt u tijdens het werk. Indien uit, laat een updatemelding u zelf kiezen wanneer.',
     updateChannel: 'Updatekanaal',
     channelStable: 'Stabiel',
     channelBeta: 'Bèta',
@@ -11294,7 +11309,7 @@ export const strings = {
     saveLocation: 'Opslaglocatie',
     setRestoreSession: 'Documenten van de vorige keer opnieuw openen',
     setRestoreSessionDesc:
-      'Documenten die open waren toen JianjiOffice werd gesloten, worden bij de volgende start automatisch opnieuw geopend.',
+      'Documenten die open waren toen JianjingOffice werd gesloten, worden bij de volgende start automatisch opnieuw geopend.',
     setExcludedFolders: 'Uitgesloten mappen',
     setExcludedFoldersDesc:
       'Bestanden in deze mappen blijven buiten Recent, zoeken en sessieherstel.',
@@ -11342,8 +11357,8 @@ export const strings = {
       'Legt uit wat behouden blijft voordat een .doc-, .odt-, .hwp-, .ods- of .odp-bestand wordt geopend. Uitgeschakeld opent direct Opslaan als.',
     setDefaultApp: 'Standaardapp voor Office-documenten',
     setDefaultAppDesc:
-      '.docx-, .xlsx- en .pptx-bestanden in JianjiOffice openen bij dubbelklikken.',
-    setDefaultAppIs: 'JianjiOffice is al de standaardapp.',
+      '.docx-, .xlsx- en .pptx-bestanden in JianjingOffice openen bij dubbelklikken.',
+    setDefaultAppIs: 'JianjingOffice is al de standaardapp.',
     setDefaultAppOther: 'Huidige standaard: {app}',
     setDefaultAppSet: 'Als standaard instellen',
     setDefaultAppOpenSettings: 'Systeeminstellingen openen',
@@ -11396,11 +11411,11 @@ export const strings = {
     setGrpExperimental: 'Experimenteel',
     setVoiceControl: 'Spraakbesturing',
     setVoiceControlDesc:
-      'Spreek of typ een opdracht en JianjiOffice bewerkt het geopende document, of opent, leest en bedient andere apps voor u. Wanneer u bent aangemeld, gaan uw spraak en de opdracht naar JianjiOffice om te worden herkend en uitgevoerd. Als u dit inschakelt, verschijnt er een microfoonknop in de tabbladbalk.',
+      'Spreek of typ een opdracht en JianjingOffice bewerkt het geopende document, of opent, leest en bedient andere apps voor u. Wanneer u bent aangemeld, gaan uw spraak en de opdracht naar JianjingOffice om te worden herkend en uitgevoerd. Als u dit inschakelt, verschijnt er een microfoonknop in de tabbladbalk.',
     setSecAbout: 'Over',
     setSecIntegrations: 'Integraties',
     setSecSkills: 'Vaardigheden',
-    intgHeroTitle: 'JianjiOffice gebruiken vanuit uw AI-assistent',
+    intgHeroTitle: 'JianjingOffice gebruiken vanuit uw AI-assistent',
     intgHeroDesc:
       'Eenmaal verbonden kunnen Claude Code, Codex, Cursor, Claude Desktop en vergelijkbare assistenten Word-, Excel-, PowerPoint-, PDF- en Markdown-bestanden voor je maken, converteren, lezen en bewerken. Alles draait op deze computer; er wordt niets geüpload.',
     intgHeroStep1:
@@ -11411,14 +11426,14 @@ export const strings = {
     intgStep1Desc:
       'Alleen assistenten die op deze computer zijn gevonden staan hier. Installeer in die u echt gebruikt; u hebt ze niet allemaal nodig.',
     intgStep1Update:
-      'Wanneer een JianjiOffice-update een nieuwere skill meebrengt, verschijnt naast die assistent een knop Bijwerken.',
+      'Wanneer een JianjingOffice-update een nieuwere skill meebrengt, verschijnt naast die assistent een knop Bijwerken.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'Skill niet geïnstalleerd',
     intgSharedReaders: 'Gedeelde skills-map, gelezen door {list}',
     intgStateInstalled: 'Skill {v} geïnstalleerd · klaar in uw volgende chat',
     intgLegacyTitle: 'Oude skillkopieën',
     intgLegacyDesc:
-      'JianjiOffice schreef vroeger een kopie in de map van elke tool. Er staan er nog {n}: de tool leest ze nog, dus ze krijgen nooit de huidige skill.',
+      'JianjingOffice schreef vroeger een kopie in de map van elke tool. Er staan er nog {n}: de tool leest ze nog, dus ze krijgen nooit de huidige skill.',
     intgLegacyClean: 'Oude kopieën verwijderen',
     intgLegacyCleaned: '{n} oude kopieën verwijderd, {k} met de hand bewerkte laten we staan.',
     intgLegacyFailed: 'Kon de oude kopieën niet verwijderen: {msg}',
@@ -11426,7 +11441,7 @@ export const strings = {
     intgOtherDesc:
       'Kies één van deze drie manieren. Ze installeren allemaal dezelfde skill, dus meer dan één is niet nodig.',
     intgOtherFolderTitle: 'Elke assistent die SKILL.md-mappen leest',
-    intgOtherFolderDesc: 'Kies zijn skills-map en JianjiOffice schrijft het bestand daar.',
+    intgOtherFolderDesc: 'Kies zijn skills-map en JianjingOffice schrijft het bestand daar.',
     intgOtherZipTitle: 'Geef het bestand aan de assistent',
     intgOtherZipDesc: 'Sla de skill op als zip en vraag de assistent hem te installeren.',
     intgOtherNpxTitle: 'Met de skills-opdracht (vereist Node.js)',
@@ -11437,21 +11452,21 @@ export const strings = {
       'Open een nieuwe chat in uw assistent en vraag het in gewone woorden, bijvoorbeeld:',
     intgExample1: 'Maak van ~/Downloads/report.md een Word-document',
     intgExample2: 'Maak een presentatie van 6 dia’s over onze Q3-resultaten',
-    intgExample3: 'Zet budget.xlsx om naar PDF en open het in JianjiOffice',
+    intgExample3: 'Zet budget.xlsx om naar PDF en open het in JianjingOffice',
     intgStep2Note:
-      'De assistent roept JianjiOffice zelf aan, via de opdrachtregel of MCP; u hoeft nooit een opdracht te typen.',
+      'De assistent roept JianjingOffice zelf aan, via de opdrachtregel of MCP; u hoeft nooit een opdracht te typen.',
     intgCliPartTitle: 'CLI · opdrachtregel + skill',
     intgCliPartDesc:
-      'Voor assistenten die terminalopdrachten kunnen uitvoeren (Claude Code, Codex, Cursor en andere). Na installatie van de skill roept de assistent zelf de jianjioffice-opdrachtregel aan om bestanden te maken, converteren, lezen en bewerken; je typt nooit een opdracht.',
+      'Voor assistenten die terminalopdrachten kunnen uitvoeren (Claude Code, Codex, Cursor en andere). Na installatie van de skill roept de assistent zelf de jianjingoffice-opdrachtregel aan om bestanden te maken, converteren, lezen en bewerken; je typt nooit een opdracht.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP is het gemeenschappelijke protocol waarmee AI-assistenten externe tools aanroepen. Gebruik het als je assistent geen opdrachten kan uitvoeren (bijvoorbeeld Claude Desktop) of als je wilt dat hij het JianjiOffice-venster rechtstreeks bestuurt. Kies een van de twee manieren hieronder.',
+      'MCP is het gemeenschappelijke protocol waarmee AI-assistenten externe tools aanroepen. Gebruik het als je assistent geen opdrachten kan uitvoeren (bijvoorbeeld Claude Desktop) of als je wilt dat hij het JianjingOffice-venster rechtstreeks bestuurt. Kies een van de twee manieren hieronder.',
     intgMcpStdioTitle: 'Gestart door de assistent (aanbevolen)',
     intgMcpStdioDesc:
-      'De assistent start jianjioffice mcp zelf: hier hoeft niets aan, en JianjiOffice hoeft niet open te staan. Dezelfde functies als de CLI.',
+      'De assistent start jianjingoffice mcp zelf: hier hoeft niets aan, en JianjingOffice hoeft niet open te staan. Dezelfde functies als de CLI.',
     intgMcpHttpTitle: 'Lokale HTTP-server',
     intgMcpHttpDesc:
-      'Draait in JianjiOffice; de assistent verbindt via een URL en je ziet het document stap voor stap ontstaan in de Word-, PowerPoint- of Excel-editor. JianjiOffice moet open blijven.',
+      'Draait in JianjingOffice; de assistent verbindt via een URL en je ziet het document stap voor stap ontstaan in de Word-, PowerPoint- of Excel-editor. JianjingOffice moet open blijven.',
     intgMcpHttpAdvanced: 'Geavanceerd: andere adressen en logboek',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Voer dit één keer uit in een terminal:',
@@ -11460,10 +11475,10 @@ export const strings = {
       'Voeg dit toe aan de MCP-serverinstellingen (een JSON-bestand, of "MCP-server toevoegen" in de instellingen):',
     intgMcpNote:
       'De skill en MCP kunnen naast elkaar bestaan; de assistent kiest er een. Ze doen precies hetzelfde.',
-    intgCliTitle: 'Geavanceerd: jianjioffice-opdrachtregel',
-    intgCliReady: 'jianjioffice {v} · klaar in uw terminal ({path})',
+    intgCliTitle: 'Geavanceerd: jianjingoffice-opdrachtregel',
+    intgCliReady: 'jianjingoffice {v} · klaar in uw terminal ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · staat niet in het PATH van uw terminal. Assistenten vinden het toch via ~/.jianjioffice/launcher, dus de skill werkt. Om zelf jianjioffice te typen, voert u dit één keer uit:',
+      'jianjingoffice {v} · staat niet in het PATH van uw terminal. Assistenten vinden het toch via ~/.jianjingoffice/launcher, dus de skill werkt. Om zelf jianjingoffice te typen, voert u dit één keer uit:',
     intgCliLauncher: 'Launcher-map',
     intgStateOutdated: 'Geïnstalleerd {v}, update naar {next} beschikbaar',
     intgStateModified: 'Geïnstalleerd {v} (gewijzigd)',
@@ -11488,9 +11503,9 @@ export const strings = {
     intgSavedTo: 'Opgeslagen in {path}',
     intgCopied: 'Gekopieerd',
     intgCliEphemeral:
-      "Sleep JianjiOffice eerst naar Programma's en gebruik daarna de opdrachtregel.",
+      "Sleep JianjingOffice eerst naar Programma's en gebruik daarna de opdrachtregel.",
     intgCopyPath: 'Pad kopiëren',
-    intgCliNeedsUpdate: 'Deze skill vereist opdrachtregel {v} of nieuwer; werk JianjiOffice bij.',
+    intgCliNeedsUpdate: 'Deze skill vereist opdrachtregel {v} of nieuwer; werk JianjingOffice bij.',
     intgLoading: 'Controleren…',
     intgUpdateDue: 'Skill-update beschikbaar',
     setSecCloudSync: 'Cloudsynchronisatie',
@@ -11511,14 +11526,14 @@ export const strings = {
     setAiEndpointAdd: 'Eindpunt toevoegen',
     setAiEndpointRemove: 'Verwijderen',
     setAiEndpointName: 'Naam',
-    setAiJianjiOfficeHint: 'Gebruikt je JianjiOffice-login; geen API-sleutel nodig.',
+    setAiJianjingOfficeHint: 'Gebruikt je JianjingOffice-login; geen API-sleutel nodig.',
     setAiCodexPath: 'Codex-uitvoerbaar bestand',
     setAiCodexPathHint:
       'Alleen invullen voor een aangepaste installatie; laat leeg voor automatische detectie.',
     setAiCodexAutoPlaceholder: 'Automatisch detecteren (aanbevolen)',
     setAiCodexHint: 'Gebruikt de lokaal aangemelde Codex CLI; geen API-sleutel nodig.',
     setAiByokNote:
-      'Chats gebruiken je eigen sleutel. Afbeeldingen genereren en media-analyse volgen de sectie "AI-media"; zoeken op het web gebruikt nog steeds de JianjiOffice-aanmelding of gratis bronnen.',
+      'Chats gebruiken je eigen sleutel. Afbeeldingen genereren en media-analyse volgen de sectie "AI-media"; zoeken op het web gebruikt nog steeds de JianjingOffice-aanmelding of gratis bronnen.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -11532,10 +11547,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Uitvoerbudget voor één beurt. Redeneermodellen geven dit uit aan denken; is het op, dan komt een leeg antwoord terug — verhoog deze waarde.',
     setSecAiMedia: 'AI-media en zoeken',
-    setAiMediaJianjiOfficeHint:
-      'Afbeeldingen genereren en afbeelding-/video-analyse gebruiken je JianjiOffice-aanmelding.',
-    setAiSearchJianjiOfficeHint:
-      'Web- en afbeeldingszoeken gebruiken je JianjiOffice-aanmelding; afgemeld of met cloudtools uit vallen ze terug op gratis bronnen.',
+    setAiMediaJianjingOfficeHint:
+      'Afbeeldingen genereren en afbeelding-/video-analyse gebruiken je JianjingOffice-aanmelding.',
+    setAiSearchJianjingOfficeHint:
+      'Web- en afbeeldingszoeken gebruiken je JianjingOffice-aanmelding; afgemeld of met cloudtools uit vallen ze terug op gratis bronnen.',
     setAiSearchSerperHint: 'Serper levert web- en afbeeldingszoeken met je sleutel.',
     setAiSearchSerplyHint: 'Serply levert web- en afbeeldingszoeken met je sleutel.',
     setAiSearchSearchApiHint: 'SearchApi levert web- en afbeeldingszoeken met je sleutel.',
@@ -11552,19 +11567,19 @@ export const strings = {
     setAiCapFileSearch: 'Lokale bestanden zoeken',
     setAiSharedKeyHint:
       'De sleutel en basis-URL van een provider gelden voor alle functies; één keer invoeren volstaat.',
-    setAiGskTools: 'JianjiOffice-cloudtools',
+    setAiGskTools: 'JianjingOffice-cloudtools',
     setAiGskToolsDesc:
-      'Staat de provider op JianjiOffice, dan lopen zoeken op het web, afbeeldingen genereren en media-analyse via JianjiOffice en kosten ze credits; uitgeschakeld gebruikt zoeken gratis bronnen en zijn de JianjiOffice-afbeeldingstools niet beschikbaar.',
+      'Staat de provider op JianjingOffice, dan lopen zoeken op het web, afbeeldingen genereren en media-analyse via JianjingOffice en kosten ze credits; uitgeschakeld gebruikt zoeken gratis bronnen en zijn de JianjingOffice-afbeeldingstools niet beschikbaar.',
     setGithub: 'Open source',
     starOnGitHub: 'Geef een ster op GitHub',
-    starPromptTitle: 'Bevalt JianjiOffice?',
-    starPromptTitleN: 'Je hebt al {n} documenten geopend met JianjiOffice',
+    starPromptTitle: 'Bevalt JianjingOffice?',
+    starPromptTitleN: 'Je hebt al {n} documenten geopend met JianjingOffice',
     starPromptBody:
-      'JianjiOffice is gratis en open source. Een ster op GitHub is de beste steun voor het team.',
+      'JianjingOffice is gratis en open source. Een ster op GitHub is de beste steun voor het team.',
     starPromptGo: 'Geef een ster',
     starPromptDone: 'Al gedaan',
     starPromptLater: 'Later',
-    onbStarHint: 'Als JianjiOffice je bevalt, geef ons dan een ster op GitHub.',
+    onbStarHint: 'Als JianjingOffice je bevalt, geef ons dan een ster op GitHub.',
     setEmail: 'E-mail',
     setNotLoggedIn: 'Niet ingelogd',
     setViewUsage: 'Verbruik bekijken',
@@ -11578,14 +11593,14 @@ export const strings = {
     appMenu: 'Menu',
     newTab: 'Nieuw tabblad',
     // First-run onboarding
-    onbTitle1: 'Welkom bij JianjiOffice',
+    onbTitle1: 'Welkom bij JianjingOffice',
     onbSubtitle1: 'De eerste open source, AI-native officesuite',
     onbBody1:
       'Maak documenten, bouw spreadsheets, maak presentaties en beoordeel PDF-bestanden. AI zit in elke stap ingebouwd.',
     onbTitle2: 'Dit is nog maar het begin',
     onbBody2:
-      'JianjiOffice is nog in alfa. Doe mee aan de groepschat op GenTeam om feedback te delen en mee te bepalen wat er komt.',
-    onbCredits: 'Actieve bijdragers krijgen **1.000+ JianjiOffice-credits**',
+      'JianjingOffice is nog in alfa. Doe mee aan de groepschat op GenTeam om feedback te delen en mee te bepalen wat er komt.',
+    onbCredits: 'Actieve bijdragers krijgen **1.000+ JianjingOffice-credits**',
     onbJoinGenTeam: 'Word lid van GenTeam',
     onbSkip: 'Overslaan',
     onbNext: 'Volgende',
@@ -11593,10 +11608,10 @@ export const strings = {
     onbStepAria: 'Pagina {n} van {total}',
     onbTitle3: 'Gratis voor iedereen',
     onbBody3: 'Geen licentiekosten. Geen advertenties. Geen watermerken.',
-    onbNote3: 'AI-functies kunnen JianjiOffice-credits verbruiken.',
+    onbNote3: 'AI-functies kunnen JianjingOffice-credits verbruiken.',
     onbBack: 'Terug',
     intgSkillsDesc:
-      'JianjiOffice gebruikt alleen vaardigheden uit zijn eigen map. Een map of zip importeren kopieert de hele vaardigheid; bij het importeren wordt niets uitgevoerd.',
+      'JianjingOffice gebruikt alleen vaardigheden uit zijn eigen map. Een map of zip importeren kopieert de hele vaardigheid; bij het importeren wordt niets uitgevoerd.',
     intgSkillsEmpty: 'Nog geen vaardigheden geïnstalleerd.',
     intgSkillsImportFolder: 'Map importeren…',
     intgSkillsImportZip: 'Vaardigheidspakket importeren (zip / .md)…',
@@ -11606,7 +11621,7 @@ export const strings = {
     intgSkillsImportFailed: 'Importeren mislukt: {reason}',
     intgSkillsRemove: 'Verwijderen',
     intgSkillsRemoveConfirm:
-      'Vaardigheid "{name}" verwijderen? De map wordt uit JianjiOffice verwijderd.',
+      'Vaardigheid "{name}" verwijderen? De map wordt uit JianjingOffice verwijderd.',
     intgSkillsRemoved: '{name} verwijderd',
     skillDetailClose: 'Sluiten',
     skillDetailLoading: 'Instructies laden…',
@@ -11702,7 +11717,7 @@ export const strings = {
     askSavedAs: 'Disimpan: {name}',
     askSaveFailed: 'Gagal menyimpan: {error}',
     askEmptyCorpus: 'Pangkalan pengetahuan kosong: tanda beberapa fail dahulu, kemudian tanya.',
-    askNeedsLogin: 'Log masuk ke JianjiOffice untuk menggunakan sembang AI.',
+    askNeedsLogin: 'Log masuk ke JianjingOffice untuk menggunakan sembang AI.',
     askPlaceholder: 'Tanya tentang fail kegemaran anda…',
     askMentionTitle: 'Rujuk fail pangkalan pengetahuan',
     askMentionEmpty: 'Tiada fail pangkalan pengetahuan yang sepadan',
@@ -11733,13 +11748,14 @@ export const strings = {
     askUnknownError: 'Permintaan AI gagal. Cuba lagi.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'Projek yang dicipta di web dengan JianjiOffice AI. Penyuntingan diteruskan dalam pelayar — klik projek untuk membukanya.',
+      'Projek yang dicipta di web dengan JianjingOffice AI. Penyuntingan diteruskan dalam pelayar — klik projek untuk membukanya.',
     cloudSearchPlaceholder: 'Cari {n} projek…',
     cloudNoResults: 'Tiada projek sepadan.',
     cloudSortRecent: 'Terbaru',
     cloudSortOldest: 'Terlama',
     cloudRefresh: 'Muat semula',
-    cloudLoginHint: 'Log masuk ke akaun JianjiOffice untuk melihat projek yang anda cipta di web.',
+    cloudLoginHint:
+      'Log masuk ke akaun JianjingOffice untuk melihat projek yang anda cipta di web.',
     cloudEmpty: 'Belum ada projek web.',
     cloudError: 'Gagal memuatkan. Cuba lagi kemudian.',
     cloudRetry: 'Cuba lagi',
@@ -11850,9 +11866,9 @@ export const strings = {
     untitled: 'Tanpa tajuk',
     account: 'Akaun',
     login: 'Log masuk',
-    loginJianjiOffice: 'Log masuk dengan JianjiOffice',
+    loginJianjingOffice: 'Log masuk dengan JianjingOffice',
     loggedIn: 'Telah log masuk',
-    loggedInJianjiOffice: 'Telah log masuk ke JianjiOffice',
+    loggedInJianjingOffice: 'Telah log masuk ke JianjingOffice',
     waitingLogin: 'Menunggu log masuk dalam pelayar… Klik untuk membuka semula halaman log masuk',
     waitingShort: 'Menunggu…',
     loginTimeout: 'Log masuk tamat masa — klik untuk cuba lagi',
@@ -11860,19 +11876,19 @@ export const strings = {
     loginOpenManually: 'Pelayar tidak terbuka? Klik untuk membuka secara manual',
     loginOpenShort: 'Buka halaman log masuk secara manual',
     loginCopyUrl: 'Salin pautan log masuk',
-    accountSignInLead: 'Log masuk ke JianjiOffice untuk menggunakan ciri AI dan kredit',
+    accountSignInLead: 'Log masuk ke JianjingOffice untuk menggunakan ciri AI dan kredit',
     accountWaitingLead: 'Menunggu log masuk dalam pelayar…',
     loginReopenPage: 'Buka semula halaman log masuk',
     loginRetry: 'Log masuk semula',
     loginCopied: 'Disalin',
     loginNetworkError:
-      'Tidak dapat menyambung ke JianjiOffice — semak rangkaian atau tetapan proksi anda',
+      'Tidak dapat menyambung ke JianjingOffice — semak rangkaian atau tetapan proksi anda',
     loginExpired: 'Kebenaran telah tamat tempoh — klik untuk cuba lagi',
     loginFailed: 'Log masuk gagal — klik untuk cuba lagi',
     loggingOut: 'Sedang log keluar…',
-    confirmSignOutTitle: 'Log keluar daripada JianjiOffice?',
+    confirmSignOutTitle: 'Log keluar daripada JianjingOffice?',
     confirmSignOutBody:
-      'Ciri AI yang menggunakan akaun JianjiOffice anda berhenti berfungsi sehingga anda log masuk semula.',
+      'Ciri AI yang menggunakan akaun JianjingOffice anda berhenti berfungsi sehingga anda log masuk semula.',
     logout: 'Log keluar',
     credits: 'Kredit',
     creditsTip: 'Lihat butiran penggunaan kredit',
@@ -11884,10 +11900,10 @@ export const strings = {
     setUpdateRestart: 'Mulakan semula dan pasang',
     setAutoUpdateCheck: 'Semak kemas kini secara automatik',
     setAutoUpdateCheckDesc:
-      'Apabila dimatikan, JianjiOffice tidak lagi menyemak versi baharu semasa dimulakan atau di latar belakang. Anda masih boleh menyemak melalui Bantuan › Semak Kemas Kini.',
+      'Apabila dimatikan, JianjingOffice tidak lagi menyemak versi baharu semasa dimulakan atau di latar belakang. Anda masih boleh menyemak melalui Bantuan › Semak Kemas Kini.',
     setSilentInstall: 'Pasang kemas kini secara senyap',
     setSilentInstallDesc:
-      'Apabila dihidupkan, versi baharu yang ditemui di latar belakang dimuat turun secara senyap dan dipasang apabila anda keluar dari JianjiOffice; tiada gangguan semasa bekerja. Apabila dimatikan, gesaan kemas kini membiarkan anda memutuskan bila.',
+      'Apabila dihidupkan, versi baharu yang ditemui di latar belakang dimuat turun secara senyap dan dipasang apabila anda keluar dari JianjingOffice; tiada gangguan semasa bekerja. Apabila dimatikan, gesaan kemas kini membiarkan anda memutuskan bila.',
     updateChannel: 'Saluran Kemas Kini',
     channelStable: 'Stabil',
     channelBeta: 'Beta',
@@ -11907,7 +11923,7 @@ export const strings = {
     saveLocation: 'Lokasi simpanan',
     setRestoreSession: 'Buka semula dokumen dari kali terakhir',
     setRestoreSessionDesc:
-      'Dokumen yang dibuka semasa JianjiOffice ditutup akan dibuka semula secara automatik apabila ia dimulakan seterusnya.',
+      'Dokumen yang dibuka semasa JianjingOffice ditutup akan dibuka semula secara automatik apabila ia dimulakan seterusnya.',
     setExcludedFolders: 'Folder dikecualikan',
     setExcludedFoldersDesc:
       'Fail dalam folder ini tidak masuk senarai terkini, carian dan pemulihan sesi.',
@@ -11956,8 +11972,8 @@ export const strings = {
       'Terangkan apa yang dikekalkan sebelum membuka fail .doc, .odt, .hwp, .ods atau .odp. Jika dimatikan, Simpan Sebagai terus dibuka.',
     setDefaultApp: 'Apl lalai untuk dokumen Office',
     setDefaultAppDesc:
-      'Buka fail .docx, .xlsx dan .pptx dalam JianjiOffice apabila diklik dua kali.',
-    setDefaultAppIs: 'JianjiOffice sudah menjadi apl lalai.',
+      'Buka fail .docx, .xlsx dan .pptx dalam JianjingOffice apabila diklik dua kali.',
+    setDefaultAppIs: 'JianjingOffice sudah menjadi apl lalai.',
     setDefaultAppOther: 'Lalai semasa: {app}',
     setDefaultAppSet: 'Jadikan lalai',
     setDefaultAppOpenSettings: 'Buka tetapan sistem',
@@ -12010,11 +12026,11 @@ export const strings = {
     setGrpExperimental: 'Percubaan',
     setVoiceControl: 'Kawalan suara',
     setVoiceControlDesc:
-      'Sebut atau taip satu arahan dan JianjiOffice akan mengedit dokumen yang terbuka, atau membuka, membaca dan mengendalikan aplikasi lain untuk anda. Apabila anda telah log masuk, pertuturan dan arahan anda dihantar ke JianjiOffice untuk dicam dan dilaksanakan. Menghidupkannya menambah butang mikrofon pada bar tab.',
+      'Sebut atau taip satu arahan dan JianjingOffice akan mengedit dokumen yang terbuka, atau membuka, membaca dan mengendalikan aplikasi lain untuk anda. Apabila anda telah log masuk, pertuturan dan arahan anda dihantar ke JianjingOffice untuk dicam dan dilaksanakan. Menghidupkannya menambah butang mikrofon pada bar tab.',
     setSecAbout: 'Perihal',
     setSecIntegrations: 'Integrasi',
     setSecSkills: 'Kemahiran',
-    intgHeroTitle: 'Gunakan JianjiOffice daripada pembantu AI anda',
+    intgHeroTitle: 'Gunakan JianjingOffice daripada pembantu AI anda',
     intgHeroDesc:
       'Setelah disambungkan, Claude Code, Codex, Cursor, Claude Desktop dan pembantu serupa boleh mencipta, menukar, membaca dan mengedit fail Word, Excel, PowerPoint, PDF dan Markdown untuk anda. Semuanya berjalan di komputer ini; tiada apa yang dimuat naik.',
     intgHeroStep1:
@@ -12025,14 +12041,14 @@ export const strings = {
     intgStep1Desc:
       'Hanya pembantu yang ditemui pada komputer ini disenaraikan. Pasang pada yang anda benar-benar guna; tidak perlu kesemuanya.',
     intgStep1Update:
-      'Apabila kemas kini JianjiOffice membawa skill yang lebih baharu, butang Kemas kini muncul di sebelah pembantu itu.',
+      'Apabila kemas kini JianjingOffice membawa skill yang lebih baharu, butang Kemas kini muncul di sebelah pembantu itu.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'Skill belum dipasang',
     intgSharedReaders: 'Folder skill dikongsi yang dibaca oleh {list}',
     intgStateInstalled: 'Skill {v} dipasang · sedia dalam sembang seterusnya',
     intgLegacyTitle: 'Salinan skill lama',
     intgLegacyDesc:
-      'JianjiOffice dahulu menulis salinan ke dalam folder setiap alatan. Masih ada {n} di sana: alatan itu masih membacanya, jadi ia tidak pernah menerima skill semasa.',
+      'JianjingOffice dahulu menulis salinan ke dalam folder setiap alatan. Masih ada {n} di sana: alatan itu masih membacanya, jadi ia tidak pernah menerima skill semasa.',
     intgLegacyClean: 'Buang salinan lama',
     intgLegacyCleaned: '{n} salinan lama dibuang, {k} yang disunting secara manual dikekalkan.',
     intgLegacyFailed: 'Gagal membuang salinan lama: {msg}',
@@ -12040,7 +12056,8 @@ export const strings = {
     intgOtherDesc:
       'Pilih satu sahaja daripada tiga cara ini. Semuanya memasang skill yang sama, jadi tidak perlu lebih daripada satu.',
     intgOtherFolderTitle: 'Mana-mana pembantu yang membaca folder SKILL.md',
-    intgOtherFolderDesc: 'Pilih folder skills pembantu itu dan JianjiOffice menulis fail di sana.',
+    intgOtherFolderDesc:
+      'Pilih folder skills pembantu itu dan JianjingOffice menulis fail di sana.',
     intgOtherZipTitle: 'Serahkan fail kepada pembantu',
     intgOtherZipDesc: 'Simpan skill sebagai zip, kemudian minta pembantu memasangnya.',
     intgOtherNpxTitle: 'Dengan arahan skills (perlukan Node.js)',
@@ -12051,21 +12068,21 @@ export const strings = {
       'Buka sembang baharu dalam pembantu anda dan minta dengan bahasa biasa, contohnya:',
     intgExample1: 'Tukar ~/Downloads/report.md kepada dokumen Word',
     intgExample2: 'Buat pembentangan 6 slaid tentang hasil S3 kami',
-    intgExample3: 'Tukar budget.xlsx kepada PDF dan buka dalam JianjiOffice',
+    intgExample3: 'Tukar budget.xlsx kepada PDF dan buka dalam JianjingOffice',
     intgStep2Note:
-      'Pembantu memanggil JianjiOffice sendiri, melalui baris arahan atau MCP; anda tidak perlu menaip sebarang arahan.',
+      'Pembantu memanggil JianjingOffice sendiri, melalui baris arahan atau MCP; anda tidak perlu menaip sebarang arahan.',
     intgCliPartTitle: 'CLI · baris arahan + skill',
     intgCliPartDesc:
-      'Untuk pembantu yang boleh menjalankan arahan terminal (Claude Code, Codex, Cursor dan lain-lain). Setelah skill dipasang, pembantu memanggil baris arahan jianjioffice sendiri untuk mencipta, menukar, membaca dan mengedit fail; anda tidak perlu menaip sebarang arahan.',
+      'Untuk pembantu yang boleh menjalankan arahan terminal (Claude Code, Codex, Cursor dan lain-lain). Setelah skill dipasang, pembantu memanggil baris arahan jianjingoffice sendiri untuk mencipta, menukar, membaca dan mengedit fail; anda tidak perlu menaip sebarang arahan.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP ialah protokol umum yang digunakan pembantu AI untuk memanggil alat luaran. Gunakannya apabila pembantu anda tidak boleh menjalankan arahan (contohnya Claude Desktop) atau apabila anda mahu ia mengawal tetingkap JianjiOffice secara langsung. Pilih salah satu daripada dua cara di bawah.',
+      'MCP ialah protokol umum yang digunakan pembantu AI untuk memanggil alat luaran. Gunakannya apabila pembantu anda tidak boleh menjalankan arahan (contohnya Claude Desktop) atau apabila anda mahu ia mengawal tetingkap JianjingOffice secara langsung. Pilih salah satu daripada dua cara di bawah.',
     intgMcpStdioTitle: 'Dimulakan oleh pembantu (disyorkan)',
     intgMcpStdioDesc:
-      'Pembantu melancarkan jianjioffice mcp sendiri: tiada apa yang perlu dihidupkan di sini, dan JianjiOffice tidak perlu dibuka. Ciri sama seperti CLI.',
+      'Pembantu melancarkan jianjingoffice mcp sendiri: tiada apa yang perlu dihidupkan di sini, dan JianjingOffice tidak perlu dibuka. Ciri sama seperti CLI.',
     intgMcpHttpTitle: 'Pelayan HTTP tempatan',
     intgMcpHttpDesc:
-      'Berjalan di dalam JianjiOffice; pembantu menyambung melalui URL dan anda boleh melihat dokumen dibina langkah demi langkah dalam editor Word, PowerPoint atau Excel. JianjiOffice mesti kekal dibuka.',
+      'Berjalan di dalam JianjingOffice; pembantu menyambung melalui URL dan anda boleh melihat dokumen dibina langkah demi langkah dalam editor Word, PowerPoint atau Excel. JianjingOffice mesti kekal dibuka.',
     intgMcpHttpAdvanced: 'Lanjutan: alamat lain dan log',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'Jalankan ini sekali dalam terminal:',
@@ -12074,10 +12091,10 @@ export const strings = {
       'Tambahkan ini pada tetapan pelayan MCP pembantu tersebut (fail JSON, atau "Tambah pelayan MCP" dalam tetapannya):',
     intgMcpNote:
       'Skill dan MCP boleh dipasang serentak; pembantu akan memilih satu. Kedua-duanya melakukan perkara yang sama.',
-    intgCliTitle: 'Lanjutan: baris arahan jianjioffice',
-    intgCliReady: 'jianjioffice {v} · sedia dalam terminal anda ({path})',
+    intgCliTitle: 'Lanjutan: baris arahan jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · sedia dalam terminal anda ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · tiada dalam PATH terminal anda. Pembantu masih menemuinya melalui ~/.jianjioffice/launcher, jadi skill berfungsi. Untuk menaip jianjioffice sendiri, jalankan ini sekali:',
+      'jianjingoffice {v} · tiada dalam PATH terminal anda. Pembantu masih menemuinya melalui ~/.jianjingoffice/launcher, jadi skill berfungsi. Untuk menaip jianjingoffice sendiri, jalankan ini sekali:',
     intgCliLauncher: 'Folder pelancar',
     intgStateOutdated: 'Dipasang {v}, kemas kini ke {next} tersedia',
     intgStateModified: 'Dipasang {v} (diubah suai)',
@@ -12101,10 +12118,10 @@ export const strings = {
     intgSaveZipTitle: 'Simpan skill',
     intgSavedTo: 'Disimpan ke {path}',
     intgCopied: 'Disalin',
-    intgCliEphemeral: 'Seret JianjiOffice ke Applications dahulu, kemudian gunakan baris arahan.',
+    intgCliEphemeral: 'Seret JianjingOffice ke Applications dahulu, kemudian gunakan baris arahan.',
     intgCopyPath: 'Salin laluan',
     intgCliNeedsUpdate:
-      'Skill ini memerlukan baris arahan {v} atau lebih baharu; kemas kini JianjiOffice.',
+      'Skill ini memerlukan baris arahan {v} atau lebih baharu; kemas kini JianjingOffice.',
     intgLoading: 'Menyemak…',
     intgUpdateDue: 'Kemas kini skill tersedia',
     setSecCloudSync: 'Penyegerakan Awan',
@@ -12125,7 +12142,7 @@ export const strings = {
     setAiEndpointAdd: 'Tambah titik akhir',
     setAiEndpointRemove: 'Buang',
     setAiEndpointName: 'Nama',
-    setAiJianjiOfficeHint: 'Menggunakan log masuk JianjiOffice; tiada kunci API diperlukan.',
+    setAiJianjingOfficeHint: 'Menggunakan log masuk JianjingOffice; tiada kunci API diperlukan.',
     setAiCodexPath: 'Fail boleh laku Codex',
     setAiCodexPathHint:
       'Isi hanya untuk pemasangan tersuai; biarkan kosong untuk pengesanan automatik.',
@@ -12133,7 +12150,7 @@ export const strings = {
     setAiCodexHint:
       'Menggunakan Codex CLI yang telah log masuk secara setempat; tiada kunci API diperlukan.',
     setAiByokNote:
-      'Sembang menggunakan kunci anda sendiri. Penjanaan imej dan analisis media mengikut bahagian "Media AI"; carian web masih menggunakan log masuk JianjiOffice atau sumber percuma.',
+      'Sembang menggunakan kunci anda sendiri. Penjanaan imej dan analisis media mengikut bahagian "Media AI"; carian web masih menggunakan log masuk JianjingOffice atau sumber percuma.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -12147,10 +12164,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'Belanjawan output untuk satu pusingan. Model penaakulan menghabiskannya untuk berfikir; jika habis, balasan datang kosong — tingkatkan nilai ini.',
     setSecAiMedia: 'Media & Carian AI',
-    setAiMediaJianjiOfficeHint:
-      'Penjanaan imej dan analisis imej/video menggunakan log masuk JianjiOffice anda.',
-    setAiSearchJianjiOfficeHint:
-      'Carian web dan imej menggunakan log masuk JianjiOffice anda; apabila log keluar atau alat awan dimatikan, ia menggunakan sumber percuma.',
+    setAiMediaJianjingOfficeHint:
+      'Penjanaan imej dan analisis imej/video menggunakan log masuk JianjingOffice anda.',
+    setAiSearchJianjingOfficeHint:
+      'Carian web dan imej menggunakan log masuk JianjingOffice anda; apabila log keluar atau alat awan dimatikan, ia menggunakan sumber percuma.',
     setAiSearchSerperHint: 'Serper menyediakan carian web dan imej dengan kunci anda.',
     setAiSearchSerplyHint: 'Serply menyediakan carian web dan imej dengan kunci anda.',
     setAiSearchSearchApiHint: 'SearchApi menyediakan carian web dan imej dengan kunci anda.',
@@ -12167,19 +12184,19 @@ export const strings = {
     setAiCapFileSearch: 'Carian fail tempatan',
     setAiSharedKeyHint:
       'Kunci dan Base URL pembekal dikongsi oleh semua keupayaan; isi sekali sahaja.',
-    setAiGskTools: 'Alat awan JianjiOffice',
+    setAiGskTools: 'Alat awan JianjingOffice',
     setAiGskToolsDesc:
-      'Apabila pembekalnya ditetapkan kepada JianjiOffice, carian web, penjanaan imej dan analisis media melalui JianjiOffice dan menggunakan kredit; apabila dimatikan, carian menggunakan sumber percuma dan alat imej JianjiOffice tidak tersedia.',
+      'Apabila pembekalnya ditetapkan kepada JianjingOffice, carian web, penjanaan imej dan analisis media melalui JianjingOffice dan menggunakan kredit; apabila dimatikan, carian menggunakan sumber percuma dan alat imej JianjingOffice tidak tersedia.',
     setGithub: 'Sumber Terbuka',
     starOnGitHub: 'Beri Bintang di GitHub',
-    starPromptTitle: 'Suka JianjiOffice?',
-    starPromptTitleN: 'Anda telah membuka {n} dokumen dengan JianjiOffice',
+    starPromptTitle: 'Suka JianjingOffice?',
+    starPromptTitleN: 'Anda telah membuka {n} dokumen dengan JianjingOffice',
     starPromptBody:
-      'JianjiOffice percuma dan sumber terbuka. Bintang di GitHub ialah sokongan terbaik untuk pasukan kami.',
+      'JianjingOffice percuma dan sumber terbuka. Bintang di GitHub ialah sokongan terbaik untuk pasukan kami.',
     starPromptGo: 'Beri Bintang',
     starPromptDone: 'Sudah',
     starPromptLater: 'Kemudian',
-    onbStarHint: 'Jika anda suka JianjiOffice, beri kami bintang di GitHub.',
+    onbStarHint: 'Jika anda suka JianjingOffice, beri kami bintang di GitHub.',
     setEmail: 'E-mel',
     setNotLoggedIn: 'Belum log masuk',
     setViewUsage: 'Lihat penggunaan',
@@ -12193,14 +12210,14 @@ export const strings = {
     appMenu: 'Menu',
     newTab: 'Tab baharu',
     // First-run onboarding
-    onbTitle1: 'Selamat datang ke JianjiOffice',
+    onbTitle1: 'Selamat datang ke JianjingOffice',
     onbSubtitle1: 'Suite pejabat sumber terbuka natif AI yang pertama',
     onbBody1:
       'Cipta dokumen, bina hamparan, hasilkan persembahan dan semak PDF. AI tersedia pada setiap langkah.',
     onbTitle2: 'Ini baru permulaan',
     onbBody2:
-      'JianjiOffice masih dalam peringkat alfa. Sertai sembang kumpulan di GenTeam untuk berkongsi maklum balas dan membentuk masa depannya.',
-    onbCredits: 'Penyumbang aktif menerima **1,000+ kredit JianjiOffice**',
+      'JianjingOffice masih dalam peringkat alfa. Sertai sembang kumpulan di GenTeam untuk berkongsi maklum balas dan membentuk masa depannya.',
+    onbCredits: 'Penyumbang aktif menerima **1,000+ kredit JianjingOffice**',
     onbJoinGenTeam: 'Sertai GenTeam',
     onbSkip: 'Langkau',
     onbNext: 'Seterusnya',
@@ -12208,10 +12225,10 @@ export const strings = {
     onbStepAria: 'Halaman {n} daripada {total}',
     onbTitle3: 'Percuma untuk semua',
     onbBody3: 'Tiada yuran lesen. Tiada iklan. Tiada tera air.',
-    onbNote3: 'Ciri AI mungkin menggunakan kredit JianjiOffice.',
+    onbNote3: 'Ciri AI mungkin menggunakan kredit JianjingOffice.',
     onbBack: 'Kembali',
     intgSkillsDesc:
-      'JianjiOffice hanya menggunakan kemahiran dalam folder kemahirannya sendiri. Mengimport folder atau zip menyalin keseluruhan kemahiran; tiada apa yang dijalankan semasa import.',
+      'JianjingOffice hanya menggunakan kemahiran dalam folder kemahirannya sendiri. Mengimport folder atau zip menyalin keseluruhan kemahiran; tiada apa yang dijalankan semasa import.',
     intgSkillsEmpty: 'Belum ada kemahiran dipasang.',
     intgSkillsImportFolder: 'Import folder…',
     intgSkillsImportZip: 'Import pakej kemahiran (zip / .md)…',
@@ -12221,7 +12238,7 @@ export const strings = {
     intgSkillsImportFailed: 'Import gagal: {reason}',
     intgSkillsRemove: 'Buang',
     intgSkillsRemoveConfirm:
-      'Buang kemahiran "{name}"? Foldernya akan dipadam daripada JianjiOffice.',
+      'Buang kemahiran "{name}"? Foldernya akan dipadam daripada JianjingOffice.',
     intgSkillsRemoved: '{name} dibuang',
     skillDetailClose: 'Tutup',
     skillDetailLoading: 'Memuatkan arahan…',
@@ -12316,7 +12333,7 @@ export const strings = {
     askSavedAs: 'נשמר: {name}',
     askSaveFailed: 'השמירה נכשלה: {error}',
     askEmptyCorpus: 'בסיס הידע ריק: סמן קבצים תחילה ואז שאל.',
-    askNeedsLogin: 'התחבר ל-JianjiOffice כדי להשתמש בצ׳אט AI.',
+    askNeedsLogin: 'התחבר ל-JianjingOffice כדי להשתמש בצ׳אט AI.',
     askPlaceholder: 'שאל על הקבצים המסומנים שלך…',
     askMentionTitle: 'הפניה לקובץ בבסיס הידע',
     askMentionEmpty: 'אין קבצים תואמים בבסיס הידע',
@@ -12346,13 +12363,13 @@ export const strings = {
     askUnknownError: 'בקשת ה-AI נכשלה. נסה שוב.',
     navCloud: '本地项目',
     cloudSubtitle:
-      'פרויקטים שנוצרו באינטרנט עם JianjiOffice AI. העריכה נמשכת בדפדפן — לחצו על פרויקט כדי לפתוח אותו.',
+      'פרויקטים שנוצרו באינטרנט עם JianjingOffice AI. העריכה נמשכת בדפדפן — לחצו על פרויקט כדי לפתוח אותו.',
     cloudSearchPlaceholder: 'חיפוש בין {n} פרויקטים…',
     cloudNoResults: 'אין פרויקטים תואמים.',
     cloudSortRecent: 'החדשים ביותר',
     cloudSortOldest: 'הישנים ביותר',
     cloudRefresh: 'רענון',
-    cloudLoginHint: 'התחברו לחשבון JianjiOffice כדי לראות פרויקטים שיצרתם באתר.',
+    cloudLoginHint: 'התחברו לחשבון JianjingOffice כדי לראות פרויקטים שיצרתם באתר.',
     cloudEmpty: 'אין עדיין פרויקטים מהאתר.',
     cloudError: 'הטעינה נכשלה. נסו שוב מאוחר יותר.',
     cloudRetry: 'נסו שוב',
@@ -12462,9 +12479,9 @@ export const strings = {
     untitled: 'ללא שם',
     account: 'חשבון',
     login: 'התחברות',
-    loginJianjiOffice: 'התחברות עם JianjiOffice',
+    loginJianjingOffice: 'התחברות עם JianjingOffice',
     loggedIn: 'מחובר',
-    loggedInJianjiOffice: 'מחובר ל-JianjiOffice',
+    loggedInJianjingOffice: 'מחובר ל-JianjingOffice',
     waitingLogin: 'ממתין להתחברות בדפדפן… לחצו כדי לפתוח שוב את דף ההתחברות',
     waitingShort: 'ממתין…',
     loginTimeout: 'פג תוקף ההתחברות — לחצו כדי לנסות שוב',
@@ -12472,17 +12489,17 @@ export const strings = {
     loginOpenManually: 'הדפדפן לא נפתח? לחצו כאן לפתיחה ידנית',
     loginOpenShort: 'פתיחת דף ההתחברות ידנית',
     loginCopyUrl: 'העתקת קישור ההתחברות',
-    accountSignInLead: 'התחברו ל-JianjiOffice כדי להשתמש בתכונות AI ובקרדיטים',
+    accountSignInLead: 'התחברו ל-JianjingOffice כדי להשתמש בתכונות AI ובקרדיטים',
     accountWaitingLead: 'ממתין להתחברות בדפדפן…',
     loginReopenPage: 'פתיחה מחדש של דף ההתחברות',
     loginRetry: 'התחברות מחדש',
     loginCopied: 'הועתק',
-    loginNetworkError: 'לא ניתן להתחבר ל-JianjiOffice — בדקו את הרשת או את הגדרות ה-proxy',
+    loginNetworkError: 'לא ניתן להתחבר ל-JianjingOffice — בדקו את הרשת או את הגדרות ה-proxy',
     loginExpired: 'תוקף ההרשאה פג — לחצו כדי לנסות שוב',
     loginFailed: 'ההתחברות נכשלה — לחצו כדי לנסות שוב',
     loggingOut: 'מתנתק…',
-    confirmSignOutTitle: 'להתנתק מ-JianjiOffice?',
-    confirmSignOutBody: 'תכונות AI שמשתמשות בחשבון JianjiOffice יפסיקו לפעול עד שתתחבר שוב.',
+    confirmSignOutTitle: 'להתנתק מ-JianjingOffice?',
+    confirmSignOutBody: 'תכונות AI שמשתמשות בחשבון JianjingOffice יפסיקו לפעול עד שתתחבר שוב.',
     logout: 'התנתקות',
     credits: 'קרדיטים',
     creditsTip: 'הצגת פרטי השימוש בקרדיטים',
@@ -12494,10 +12511,10 @@ export const strings = {
     setUpdateRestart: 'הפעל מחדש והתקן',
     setAutoUpdateCheck: 'בדיקת עדכונים אוטומטית',
     setAutoUpdateCheckDesc:
-      'כשהאפשרות כבויה, JianjiOffice לא בודקת גרסאות חדשות בהפעלה או ברקע. עדיין אפשר לבדוק ידנית דרך עזרה › בדוק עדכונים.',
+      'כשהאפשרות כבויה, JianjingOffice לא בודקת גרסאות חדשות בהפעלה או ברקע. עדיין אפשר לבדוק ידנית דרך עזרה › בדוק עדכונים.',
     setSilentInstall: 'התקנת עדכונים בשקט',
     setSilentInstallDesc:
-      'כשמופעל, גרסה חדשה שנמצאה ברקע מורדת בשקט ומותקנת ביציאה מ‑JianjiOffice; שום דבר לא מפריע בזמן העבודה. כשכבוי, הודעת עדכון מאפשרת לכם להחליט מתי לעדכן.',
+      'כשמופעל, גרסה חדשה שנמצאה ברקע מורדת בשקט ומותקנת ביציאה מ‑JianjingOffice; שום דבר לא מפריע בזמן העבודה. כשכבוי, הודעת עדכון מאפשרת לכם להחליט מתי לעדכן.',
     updateChannel: 'ערוץ עדכונים',
     channelStable: 'יציב',
     channelBeta: 'בטא',
@@ -12517,7 +12534,7 @@ export const strings = {
     saveLocation: 'מיקום שמירה',
     setRestoreSession: 'פתיחה מחדש של המסמכים מהפעם הקודמת',
     setRestoreSessionDesc:
-      'מסמכים שהיו פתוחים כש-JianjiOffice נסגרה ייפתחו מחדש אוטומטית בהפעלה הבאה.',
+      'מסמכים שהיו פתוחים כש-JianjingOffice נסגרה ייפתחו מחדש אוטומטית בהפעלה הבאה.',
     setExcludedFolders: 'תיקיות שהוחרגו',
     setExcludedFoldersDesc: 'קבצים בתיקיות אלה לא יופיעו באחרונים, בחיפוש ובשחזור ההפעלה.',
     setExcludedFoldersAdd: 'הוסף תיקייה…',
@@ -12562,8 +12579,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       'מסביר מה יישמר לפני פתיחת קובצי ‎.doc, ‎.odt, ‎.hwp, ‎.ods או ‎.odp. כשכבוי, „שמירה בשם” נפתח מיד.',
     setDefaultApp: 'אפליקציית ברירת המחדל למסמכי Office',
-    setDefaultAppDesc: 'פתיחת קובצי .docx‏, .xlsx ו‑.pptx ב‑JianjiOffice בלחיצה כפולה.',
-    setDefaultAppIs: 'JianjiOffice היא כבר ברירת המחדל.',
+    setDefaultAppDesc: 'פתיחת קובצי .docx‏, .xlsx ו‑.pptx ב‑JianjingOffice בלחיצה כפולה.',
+    setDefaultAppIs: 'JianjingOffice היא כבר ברירת המחדל.',
     setDefaultAppOther: 'ברירת המחדל הנוכחית: {app}',
     setDefaultAppSet: 'הגדרה כברירת מחדל',
     setDefaultAppOpenSettings: 'פתיחת הגדרות המערכת',
@@ -12615,11 +12632,11 @@ export const strings = {
     setGrpExperimental: 'ניסיוני',
     setVoiceControl: 'שליטה קולית',
     setVoiceControlDesc:
-      'אמרו או הקלידו פקודה ו-JianjiOffice יערוך את המסמך הפתוח, או יפתח, יקרא ויפעיל עבורכם יישומים אחרים. כשאתם מחוברים, הדיבור והפקודה נשלחים ל-JianjiOffice לצורך זיהוי וביצוע. הפעלת האפשרות מוסיפה לחצן מיקרופון לסרגל הלשוניות.',
+      'אמרו או הקלידו פקודה ו-JianjingOffice יערוך את המסמך הפתוח, או יפתח, יקרא ויפעיל עבורכם יישומים אחרים. כשאתם מחוברים, הדיבור והפקודה נשלחים ל-JianjingOffice לצורך זיהוי וביצוע. הפעלת האפשרות מוסיפה לחצן מיקרופון לסרגל הלשוניות.',
     setSecAbout: 'אודות',
     setSecIntegrations: 'שילובים',
     setSecSkills: 'מיומנויות',
-    intgHeroTitle: 'שימוש ב-JianjiOffice מתוך עוזר ה-AI שלכם',
+    intgHeroTitle: 'שימוש ב-JianjingOffice מתוך עוזר ה-AI שלכם',
     intgHeroDesc:
       'לאחר החיבור, Claude Code‏, Codex‏, Cursor‏, Claude Desktop ועוזרים דומים יכולים ליצור, להמיר, לקרוא ולערוך עבורך קובצי Word‏, Excel‏, PowerPoint‏, PDF ו‑Markdown. הכול פועל במחשב זה; דבר אינו נשלח.',
     intgHeroStep1: 'בחרו מסלול: CLI אם העוזר יכול להריץ פקודות טרמינל, MCP אם לא',
@@ -12629,14 +12646,14 @@ export const strings = {
     intgStep1Desc:
       'מוצגים רק עוזרים שנמצאו במחשב הזה. התקינו בזה שבו אתם משתמשים באמת; אין צורך בכולם.',
     intgStep1Update:
-      'כשעדכון של JianjiOffice מביא skill חדש יותר, ליד אותו עוזר יופיע כפתור עדכון.',
+      'כשעדכון של JianjingOffice מביא skill חדש יותר, ליד אותו עוזר יופיע כפתור עדכון.',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'ה-skill לא מותקן',
     intgSharedReaders: 'תיקיית skills משותפת שנקראת על ידי {list}',
     intgStateInstalled: 'skill {v} מותקן · מוכן בשיחה הבאה',
     intgLegacyTitle: 'עותקי skill ישנים',
     intgLegacyDesc:
-      'JianjiOffice כתב בעבר עותק בתיקייה של כל כלי. עדיין נשארו שם {n}: הכלי ממשיך לקרוא אותם, ולכן הם לעולם לא מקבלים את ה-skill הנוכחי.',
+      'JianjingOffice כתב בעבר עותק בתיקייה של כל כלי. עדיין נשארו שם {n}: הכלי ממשיך לקרוא אותם, ולכן הם לעולם לא מקבלים את ה-skill הנוכחי.',
     intgLegacyClean: 'הסר עותקים ישנים',
     intgLegacyCleaned: 'הוסרו {n} עותקים ישנים, {k} שעורכו ידנית נותרו במקומם.',
     intgLegacyFailed: 'לא ניתן להסיר את העותקים הישנים: {msg}',
@@ -12644,7 +12661,7 @@ export const strings = {
     intgOtherDesc:
       'בחרו רק דרך אחת מבין השלוש. כולן מתקינות את אותו skill, ולכן אין צורך ביותר מאחת.',
     intgOtherFolderTitle: 'כל עוזר שקורא תיקיות SKILL.md',
-    intgOtherFolderDesc: 'בחרו את תיקיית ה-skills שלו ו-JianjiOffice יכתוב שם את הקובץ.',
+    intgOtherFolderDesc: 'בחרו את תיקיית ה-skills שלו ו-JianjingOffice יכתוב שם את הקובץ.',
     intgOtherZipTitle: 'מסרו את הקובץ לעוזר',
     intgOtherZipDesc: 'שמרו את ה-skill כ-zip ובקשו מהעוזר להתקין אותו.',
     intgOtherNpxTitle: 'באמצעות פקודת skills (דורש Node.js)',
@@ -12654,21 +12671,21 @@ export const strings = {
     intgStep2Desc: 'פתחו שיחה חדשה בעוזר ובקשו במילים פשוטות, למשל:',
     intgExample1: 'הפוך את ~/Downloads/report.md למסמך Word',
     intgExample2: 'הכן מצגת של 6 שקופיות על תוצאות הרבעון השלישי שלנו',
-    intgExample3: 'המר את budget.xlsx ל-PDF ופתח אותו ב-JianjiOffice',
+    intgExample3: 'המר את budget.xlsx ל-PDF ופתח אותו ב-JianjingOffice',
     intgStep2Note:
-      'העוזר קורא ל-JianjiOffice בעצמו, דרך שורת הפקודה או MCP; לעולם לא תצטרכו להקליד פקודה.',
+      'העוזר קורא ל-JianjingOffice בעצמו, דרך שורת הפקודה או MCP; לעולם לא תצטרכו להקליד פקודה.',
     intgCliPartTitle: 'CLI · שורת פקודה + skill',
     intgCliPartDesc:
-      'לעוזרים שיכולים להריץ פקודות טרמינל (Claude Code‏, Codex‏, Cursor ואחרים). לאחר התקנת ה‑skill העוזר קורא בעצמו לשורת הפקודה jianjioffice כדי ליצור, להמיר, לקרוא ולערוך קבצים; אתם לא מקלידים שום פקודה.',
+      'לעוזרים שיכולים להריץ פקודות טרמינל (Claude Code‏, Codex‏, Cursor ואחרים). לאחר התקנת ה‑skill העוזר קורא בעצמו לשורת הפקודה jianjingoffice כדי ליצור, להמיר, לקרוא ולערוך קבצים; אתם לא מקלידים שום פקודה.',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP הוא הפרוטוקול המשותף שבו עוזרי AI קוראים לכלים חיצוניים. השתמשו בו כשהעוזר אינו יכול להריץ פקודות (למשל Claude Desktop) או כשאתם רוצים שהוא ישלוט ישירות בחלון JianjiOffice. בחרו אחת משתי הדרכים למטה.',
+      'MCP הוא הפרוטוקול המשותף שבו עוזרי AI קוראים לכלים חיצוניים. השתמשו בו כשהעוזר אינו יכול להריץ פקודות (למשל Claude Desktop) או כשאתם רוצים שהוא ישלוט ישירות בחלון JianjingOffice. בחרו אחת משתי הדרכים למטה.',
     intgMcpStdioTitle: 'מופעל על ידי העוזר (מומלץ)',
     intgMcpStdioDesc:
-      'העוזר מפעיל את jianjioffice mcp בעצמו: אין מה להפעיל כאן, ו‑JianjiOffice לא חייב להיות פתוח. אותן יכולות כמו ב‑CLI.',
+      'העוזר מפעיל את jianjingoffice mcp בעצמו: אין מה להפעיל כאן, ו‑JianjingOffice לא חייב להיות פתוח. אותן יכולות כמו ב‑CLI.',
     intgMcpHttpTitle: 'שרת HTTP מקומי',
     intgMcpHttpDesc:
-      'פועל בתוך JianjiOffice; העוזר מתחבר דרך כתובת URL ואפשר לראות את המסמך נבנה צעד אחר צעד בעורך Word, PowerPoint או Excel. JianjiOffice חייב להישאר פתוח.',
+      'פועל בתוך JianjingOffice; העוזר מתחבר דרך כתובת URL ואפשר לראות את המסמך נבנה צעד אחר צעד בעורך Word, PowerPoint או Excel. JianjingOffice חייב להישאר פתוח.',
     intgMcpHttpAdvanced: 'מתקדם: כתובות נוספות ויומן',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'הריצו זאת פעם אחת בטרמינל:',
@@ -12676,10 +12693,10 @@ export const strings = {
     intgMcpOtherDesc: 'הוסיפו זאת להגדרות שרתי ה-MCP שלו (קובץ JSON, או "הוספת שרת MCP" בהגדרות):',
     intgMcpNote:
       'הסקיל ו-MCP יכולים להיות מוגדרים יחד; העוזר יבחר אחד מהם. שניהם עושים בדיוק את אותם הדברים.',
-    intgCliTitle: 'מתקדם: שורת הפקודה jianjioffice',
-    intgCliReady: 'jianjioffice {v} · מוכן בטרמינל ({path})',
+    intgCliTitle: 'מתקדם: שורת הפקודה jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · מוכן בטרמינל ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · לא נמצא ב-PATH של הטרמינל. העוזרים עדיין מוצאים אותו דרך ~/.jianjioffice/launcher, ולכן ה-skill עובד. כדי להקליד jianjioffice בעצמכם, הריצו זאת פעם אחת:',
+      'jianjingoffice {v} · לא נמצא ב-PATH של הטרמינל. העוזרים עדיין מוצאים אותו דרך ~/.jianjingoffice/launcher, ולכן ה-skill עובד. כדי להקליד jianjingoffice בעצמכם, הריצו זאת פעם אחת:',
     intgCliLauncher: 'תיקיית המשגר',
     intgStateOutdated: 'מותקן {v}, זמין עדכון ל-{next}',
     intgStateModified: 'מותקן {v} (שונה)',
@@ -12703,9 +12720,9 @@ export const strings = {
     intgSaveZipTitle: 'שמירת skill',
     intgSavedTo: 'נשמר אל {path}',
     intgCopied: 'הועתק',
-    intgCliEphemeral: 'גררו קודם את JianjiOffice לתיקיית היישומים, ואז השתמשו בשורת הפקודה.',
+    intgCliEphemeral: 'גררו קודם את JianjingOffice לתיקיית היישומים, ואז השתמשו בשורת הפקודה.',
     intgCopyPath: 'העתקת נתיב',
-    intgCliNeedsUpdate: 'skill זה דורש שורת פקודה {v} ומעלה; עדכנו את JianjiOffice.',
+    intgCliNeedsUpdate: 'skill זה דורש שורת פקודה {v} ומעלה; עדכנו את JianjingOffice.',
     intgLoading: 'בודק…',
     intgUpdateDue: 'עדכון skill זמין',
     setSecCloudSync: 'סנכרון בענן',
@@ -12726,13 +12743,13 @@ export const strings = {
     setAiEndpointAdd: 'הוספת נקודת קצה',
     setAiEndpointRemove: 'הסרה',
     setAiEndpointName: 'שם',
-    setAiJianjiOfficeHint: 'משתמש בכניסת JianjiOffice שלך; אין צורך במפתח API.',
+    setAiJianjingOfficeHint: 'משתמש בכניסת JianjingOffice שלך; אין צורך במפתח API.',
     setAiCodexPath: 'קובץ ההפעלה של Codex',
     setAiCodexPathHint: 'יש למלא רק בהתקנה מותאמת; השאר ריק לזיהוי אוטומטי.',
     setAiCodexAutoPlaceholder: 'זיהוי אוטומטי (מומלץ)',
     setAiCodexHint: 'משתמש ב-Codex CLI המחובר מקומית; אין צורך במפתח API.',
     setAiByokNote:
-      'הצ׳אטים משתמשים במפתח שלך. יצירת תמונות וניתוח מדיה נקבעים בקטע "מדיה AI"; חיפוש באינטרנט עדיין משתמש בהתחברות JianjiOffice או במקורות חינמיים.',
+      'הצ׳אטים משתמשים במפתח שלך. יצירת תמונות וניתוח מדיה נקבעים בקטע "מדיה AI"; חיפוש באינטרנט עדיין משתמש בהתחברות JianjingOffice או במקורות חינמיים.',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -12746,10 +12763,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'תקציב פלט לסיבוב אחד. מודלי היסק מנצלים חלק ממנו לחשיבה, ואם הוא נגמר התשובה עלולה לחזור ריקה — במקרה כזה העלו את הערך.',
     setSecAiMedia: 'מדיה וחיפוש AI',
-    setAiMediaJianjiOfficeHint:
-      'יצירת תמונות וניתוח תמונות/וידאו משתמשים בהתחברות JianjiOffice שלך.',
-    setAiSearchJianjiOfficeHint:
-      'חיפוש באינטרנט ובתמונות משתמש בהתחברות JianjiOffice שלך; כשלא מחוברים או כשכלי הענן כבויים הוא חוזר למקורות חינמיים.',
+    setAiMediaJianjingOfficeHint:
+      'יצירת תמונות וניתוח תמונות/וידאו משתמשים בהתחברות JianjingOffice שלך.',
+    setAiSearchJianjingOfficeHint:
+      'חיפוש באינטרנט ובתמונות משתמש בהתחברות JianjingOffice שלך; כשלא מחוברים או כשכלי הענן כבויים הוא חוזר למקורות חינמיים.',
     setAiSearchSerperHint: 'Serper מספק חיפוש באינטרנט ובתמונות עם המפתח שלך.',
     setAiSearchSerplyHint: 'Serply מספק חיפוש באינטרנט ובתמונות עם המפתח שלך.',
     setAiSearchSearchApiHint: 'SearchApi מספק חיפוש באינטרנט ובתמונות עם המפתח שלך.',
@@ -12766,18 +12783,18 @@ export const strings = {
     setAiCapFileSearch: 'חיפוש קבצים מקומיים',
     setAiSharedKeyHint:
       'המפתח וכתובת ה-Base URL של ספק משותפים לכל היכולות; יש להזין אותם פעם אחת בלבד.',
-    setAiGskTools: 'כלי הענן של JianjiOffice',
+    setAiGskTools: 'כלי הענן של JianjingOffice',
     setAiGskToolsDesc:
-      'כשהספק מוגדר ל-JianjiOffice, חיפוש באינטרנט, יצירת תמונות וניתוח מדיה עוברים דרך JianjiOffice וצורכים קרדיטים; כשהוא כבוי החיפוש משתמש במקורות חינמיים וכלי התמונות של JianjiOffice אינם זמינים.',
+      'כשהספק מוגדר ל-JianjingOffice, חיפוש באינטרנט, יצירת תמונות וניתוח מדיה עוברים דרך JianjingOffice וצורכים קרדיטים; כשהוא כבוי החיפוש משתמש במקורות חינמיים וכלי התמונות של JianjingOffice אינם זמינים.',
     setGithub: 'קוד פתוח',
     starOnGitHub: 'תנו כוכב ב-GitHub',
-    starPromptTitle: 'נהנים מ-JianjiOffice?',
-    starPromptTitleN: 'פתחת {n} מסמכים עם JianjiOffice',
-    starPromptBody: 'JianjiOffice חינמי ובקוד פתוח. כוכב ב-GitHub הוא התמיכה הטובה ביותר בצוות.',
+    starPromptTitle: 'נהנים מ-JianjingOffice?',
+    starPromptTitleN: 'פתחת {n} מסמכים עם JianjingOffice',
+    starPromptBody: 'JianjingOffice חינמי ובקוד פתוח. כוכב ב-GitHub הוא התמיכה הטובה ביותר בצוות.',
     starPromptGo: 'לתת כוכב',
     starPromptDone: 'כבר נתתי',
     starPromptLater: 'אחר כך',
-    onbStarHint: 'אם JianjiOffice מוצא חן בעיניכם, תנו לנו כוכב ב-GitHub.',
+    onbStarHint: 'אם JianjingOffice מוצא חן בעיניכם, תנו לנו כוכב ב-GitHub.',
     setEmail: 'אימייל',
     setNotLoggedIn: 'לא מחובר',
     setViewUsage: 'הצגת שימוש',
@@ -12791,13 +12808,13 @@ export const strings = {
     appMenu: 'תפריט',
     newTab: 'כרטיסייה חדשה',
     // First-run onboarding
-    onbTitle1: 'ברוכים הבאים ל-JianjiOffice',
+    onbTitle1: 'ברוכים הבאים ל-JianjingOffice',
     onbSubtitle1: 'חבילת המשרד הראשונה בקוד פתוח שהיא AI-נייטיב',
     onbBody1: 'צרו מסמכים, בנו גיליונות, הכינו מצגות ובדקו קובצי PDF. ה-AI מובנה בכל שלב.',
     onbTitle2: 'זו רק ההתחלה',
     onbBody2:
-      'JianjiOffice עדיין בגרסת אלפא. הצטרפו לצ׳אט הקבוצתי ב-GenTeam כדי לשתף משוב ולעזור לעצב את ההמשך.',
-    onbCredits: 'תורמים פעילים מקבלים **1,000+ נקודות JianjiOffice**',
+      'JianjingOffice עדיין בגרסת אלפא. הצטרפו לצ׳אט הקבוצתי ב-GenTeam כדי לשתף משוב ולעזור לעצב את ההמשך.',
+    onbCredits: 'תורמים פעילים מקבלים **1,000+ נקודות JianjingOffice**',
     onbJoinGenTeam: 'הצטרפו ל-GenTeam',
     onbSkip: 'דילוג',
     onbNext: 'הבא',
@@ -12805,10 +12822,10 @@ export const strings = {
     onbStepAria: 'עמוד {n} מתוך {total}',
     onbTitle3: 'חינם לכולם',
     onbBody3: 'ללא דמי רישיון, ללא פרסומות, ללא סימני מים.',
-    onbNote3: 'תכונות AI עשויות לצרוך קרדיטים של JianjiOffice.',
+    onbNote3: 'תכונות AI עשויות לצרוך קרדיטים של JianjingOffice.',
     onbBack: 'חזרה',
     intgSkillsDesc:
-      'JianjiOffice משתמש רק במיומנויות שבתיקיית המיומנויות שלו. ייבוא תיקייה או zip מעתיק את המיומנות כולה; שום דבר לא מופעל בייבוא.',
+      'JianjingOffice משתמש רק במיומנויות שבתיקיית המיומנויות שלו. ייבוא תיקייה או zip מעתיק את המיומנות כולה; שום דבר לא מופעל בייבוא.',
     intgSkillsEmpty: 'עדיין לא הותקנו מיומנויות.',
     intgSkillsImportFolder: 'ייבוא תיקייה…',
     intgSkillsImportZip: 'ייבוא חבילת מיומנות (zip / .md)…',
@@ -12817,7 +12834,7 @@ export const strings = {
     intgSkillsImportDone: '{name} יובאה',
     intgSkillsImportFailed: 'הייבוא נכשל: {reason}',
     intgSkillsRemove: 'הסרה',
-    intgSkillsRemoveConfirm: 'להסיר את המיומנות "{name}"? התיקייה שלה תימחק מ-JianjiOffice.',
+    intgSkillsRemoveConfirm: 'להסיר את המיומנות "{name}"? התיקייה שלה תימחק מ-JianjingOffice.',
     intgSkillsRemoved: '{name} הוסרה',
     skillDetailClose: 'סגירה',
     skillDetailLoading: 'טוען הוראות…',
@@ -12911,7 +12928,7 @@ export const strings = {
     askSavedAs: 'सहेजा गया: {name}',
     askSaveFailed: 'सहेज नहीं सका: {error}',
     askEmptyCorpus: 'नॉलेज बेस खाली है: पहले फ़ाइलें स्टार करें, फिर पूछें।',
-    askNeedsLogin: 'AI चैट के लिए JianjiOffice में साइन इन करें।',
+    askNeedsLogin: 'AI चैट के लिए JianjingOffice में साइन इन करें।',
     askPlaceholder: 'अपनी फ़ाइलों के बारे में पूछें…',
     askMentionTitle: 'नॉलेज बेस फ़ाइल का संदर्भ दें',
     askMentionEmpty: 'नॉलेज बेस में कोई मेल खाती फ़ाइल नहीं',
@@ -12942,14 +12959,14 @@ export const strings = {
     askUnknownError: 'AI अनुरोध विफल रहा। फिर से प्रयास करें।',
     navCloud: '本地项目',
     cloudSubtitle:
-      'JianjiOffice AI के साथ वेब पर बनाए गए प्रोजेक्ट। संपादन ब्राउज़र में जारी रहता है — खोलने के लिए किसी प्रोजेक्ट पर क्लिक करें।',
+      'JianjingOffice AI के साथ वेब पर बनाए गए प्रोजेक्ट। संपादन ब्राउज़र में जारी रहता है — खोलने के लिए किसी प्रोजेक्ट पर क्लिक करें।',
     cloudSearchPlaceholder: '{n} प्रोजेक्ट खोजें…',
     cloudNoResults: 'कोई मिलान वाला प्रोजेक्ट नहीं।',
     cloudSortRecent: 'हाल के',
     cloudSortOldest: 'सबसे पुराने',
     cloudRefresh: 'रीफ़्रेश',
     cloudLoginHint:
-      'वेब पर बनाए गए प्रोजेक्ट देखने के लिए अपने JianjiOffice खाते में साइन इन करें।',
+      'वेब पर बनाए गए प्रोजेक्ट देखने के लिए अपने JianjingOffice खाते में साइन इन करें।',
     cloudEmpty: 'अभी तक कोई वेब प्रोजेक्ट नहीं है।',
     cloudError: 'लोड नहीं हो सका। बाद में फिर से कोशिश करें।',
     cloudRetry: 'फिर से कोशिश करें',
@@ -13061,9 +13078,9 @@ export const strings = {
     untitled: 'बिना शीर्षक',
     account: 'खाता',
     login: 'साइन इन करें',
-    loginJianjiOffice: 'JianjiOffice से साइन इन करें',
+    loginJianjingOffice: 'JianjingOffice से साइन इन करें',
     loggedIn: 'साइन इन हो गया',
-    loggedInJianjiOffice: 'JianjiOffice में साइन इन है',
+    loggedInJianjingOffice: 'JianjingOffice में साइन इन है',
     waitingLogin:
       'ब्राउज़र में साइन इन की प्रतीक्षा है… साइन इन पेज दोबारा खोलने के लिए क्लिक करें',
     waitingShort: 'प्रतीक्षा में…',
@@ -13072,18 +13089,19 @@ export const strings = {
     loginOpenManually: 'ब्राउज़र नहीं खुला? मैन्युअल रूप से खोलने के लिए क्लिक करें',
     loginOpenShort: 'साइन इन पेज मैन्युअल रूप से खोलें',
     loginCopyUrl: 'साइन इन लिंक कॉपी करें',
-    accountSignInLead: 'AI सुविधाओं और क्रेडिट का उपयोग करने के लिए JianjiOffice में साइन इन करें',
+    accountSignInLead:
+      'AI सुविधाओं और क्रेडिट का उपयोग करने के लिए JianjingOffice में साइन इन करें',
     accountWaitingLead: 'ब्राउज़र में साइन इन की प्रतीक्षा की जा रही है…',
     loginReopenPage: 'साइन इन पेज फिर से खोलें',
     loginRetry: 'फिर से साइन इन करें',
     loginCopied: 'कॉपी हो गया',
-    loginNetworkError: 'JianjiOffice से कनेक्ट नहीं हो सका — नेटवर्क या प्रॉक्सी सेटिंग जांचें',
+    loginNetworkError: 'JianjingOffice से कनेक्ट नहीं हो सका — नेटवर्क या प्रॉक्सी सेटिंग जांचें',
     loginExpired: 'प्राधिकरण की समय सीमा समाप्त — पुनः प्रयास के लिए क्लिक करें',
     loginFailed: 'साइन इन विफल — पुनः प्रयास के लिए क्लिक करें',
     loggingOut: 'साइन आउट हो रहा है…',
-    confirmSignOutTitle: 'JianjiOffice से साइन आउट करें?',
+    confirmSignOutTitle: 'JianjingOffice से साइन आउट करें?',
     confirmSignOutBody:
-      'आपके JianjiOffice खाते का उपयोग करने वाली AI सुविधाएँ दोबारा साइन इन करने तक काम नहीं करेंगी।',
+      'आपके JianjingOffice खाते का उपयोग करने वाली AI सुविधाएँ दोबारा साइन इन करने तक काम नहीं करेंगी।',
     logout: 'साइन आउट करें',
     credits: 'क्रेडिट',
     creditsTip: 'क्रेडिट उपयोग का विवरण देखें',
@@ -13095,10 +13113,10 @@ export const strings = {
     setUpdateRestart: 'रीस्टार्ट कर इंस्टॉल करें',
     setAutoUpdateCheck: 'अपडेट अपने-आप जाँचें',
     setAutoUpdateCheckDesc:
-      'बंद होने पर JianjiOffice शुरू होते समय या बैकग्राउंड में नए संस्करण नहीं जाँचता। आप फिर भी सहायता › अपडेट जांचें से जाँच सकते हैं।',
+      'बंद होने पर JianjingOffice शुरू होते समय या बैकग्राउंड में नए संस्करण नहीं जाँचता। आप फिर भी सहायता › अपडेट जांचें से जाँच सकते हैं।',
     setSilentInstall: 'अपडेट चुपचाप इंस्टॉल करें',
     setSilentInstallDesc:
-      'चालू होने पर, पृष्ठभूमि जाँच में मिला नया संस्करण चुपचाप डाउनलोड होता है और JianjiOffice से बाहर निकलते समय इंस्टॉल होता है; काम के दौरान कोई रुकावट नहीं। बंद होने पर, अपडेट सूचना से आप तय करते हैं कि कब अपडेट करना है।',
+      'चालू होने पर, पृष्ठभूमि जाँच में मिला नया संस्करण चुपचाप डाउनलोड होता है और JianjingOffice से बाहर निकलते समय इंस्टॉल होता है; काम के दौरान कोई रुकावट नहीं। बंद होने पर, अपडेट सूचना से आप तय करते हैं कि कब अपडेट करना है।',
     updateChannel: 'अपडेट चैनल',
     channelStable: 'स्थिर',
     channelBeta: 'बीटा',
@@ -13118,7 +13136,7 @@ export const strings = {
     saveLocation: 'सहेजने का स्थान',
     setRestoreSession: 'पिछली बार के दस्तावेज़ फिर से खोलें',
     setRestoreSessionDesc:
-      'JianjiOffice बंद करते समय खुले दस्तावेज़ अगली बार शुरू होने पर अपने-आप फिर से खुल जाते हैं।',
+      'JianjingOffice बंद करते समय खुले दस्तावेज़ अगली बार शुरू होने पर अपने-आप फिर से खुल जाते हैं।',
     setExcludedFolders: 'बहिष्कृत फ़ोल्डर',
     setExcludedFoldersDesc:
       'इन फ़ोल्डर की फ़ाइलें हाल की सूची, खोज और सत्र पुनर्स्थापना में नहीं आतीं।',
@@ -13165,8 +13183,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       '.doc, .odt, .hwp, .ods या .odp फ़ाइलें खोलने से पहले बताता है कि क्या-क्या बदला जाएगा। बंद होने पर सीधे “इस रूप में सहेजें” खुलता है।',
     setDefaultApp: 'Office दस्तावेज़ों के लिए डिफ़ॉल्ट ऐप',
-    setDefaultAppDesc: '.docx, .xlsx और .pptx फ़ाइलें डबल-क्लिक करने पर JianjiOffice में खोलें।',
-    setDefaultAppIs: 'JianjiOffice पहले से डिफ़ॉल्ट ऐप है।',
+    setDefaultAppDesc: '.docx, .xlsx और .pptx फ़ाइलें डबल-क्लिक करने पर JianjingOffice में खोलें।',
+    setDefaultAppIs: 'JianjingOffice पहले से डिफ़ॉल्ट ऐप है।',
     setDefaultAppOther: 'वर्तमान डिफ़ॉल्ट: {app}',
     setDefaultAppSet: 'डिफ़ॉल्ट बनाएँ',
     setDefaultAppOpenSettings: 'सिस्टम सेटिंग खोलें',
@@ -13218,11 +13236,11 @@ export const strings = {
     setGrpExperimental: 'प्रायोगिक',
     setVoiceControl: 'वॉइस कंट्रोल',
     setVoiceControlDesc:
-      'कोई कमांड बोलें या टाइप करें और JianjiOffice खुले दस्तावेज़ को संपादित कर देगा, या आपके लिए दूसरे ऐप खोलेगा, पढ़ेगा और चलाएगा। साइन इन होने पर आपकी आवाज़ और कमांड पहचान और अमल के लिए JianjiOffice को भेजे जाते हैं। इसे चालू करने पर टैब बार में एक माइक्रोफ़ोन बटन जुड़ जाता है।',
+      'कोई कमांड बोलें या टाइप करें और JianjingOffice खुले दस्तावेज़ को संपादित कर देगा, या आपके लिए दूसरे ऐप खोलेगा, पढ़ेगा और चलाएगा। साइन इन होने पर आपकी आवाज़ और कमांड पहचान और अमल के लिए JianjingOffice को भेजे जाते हैं। इसे चालू करने पर टैब बार में एक माइक्रोफ़ोन बटन जुड़ जाता है।',
     setSecAbout: 'जानकारी',
     setSecIntegrations: 'इंटीग्रेशन',
     setSecSkills: 'कौशल',
-    intgHeroTitle: 'अपने AI असिस्टेंट से JianjiOffice इस्तेमाल करें',
+    intgHeroTitle: 'अपने AI असिस्टेंट से JianjingOffice इस्तेमाल करें',
     intgHeroDesc:
       'कनेक्ट होने के बाद Claude Code, Codex, Cursor, Claude Desktop और ऐसे ही सहायक आपके लिए Word, Excel, PowerPoint, PDF और Markdown फ़ाइलें बना, बदल, पढ़ और संपादित कर सकते हैं। सब कुछ इसी कंप्यूटर पर चलता है; कुछ भी अपलोड नहीं होता।',
     intgHeroStep1: 'रास्ता चुनें: सहायक टर्मिनल कमांड चला सकता है तो CLI, नहीं तो MCP',
@@ -13232,14 +13250,14 @@ export const strings = {
     intgStep1Desc:
       'यहाँ केवल इस कंप्यूटर पर मिले असिस्टेंट दिखते हैं। जिसे आप सच में इस्तेमाल करते हैं उसी में इंस्टॉल करें; सभी की ज़रूरत नहीं।',
     intgStep1Update:
-      'जब JianjiOffice के अपडेट में नया skill आता है, तो उस असिस्टेंट के पास अपडेट बटन दिखता है।',
+      'जब JianjingOffice के अपडेट में नया skill आता है, तो उस असिस्टेंट के पास अपडेट बटन दिखता है।',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'skill इंस्टॉल नहीं है',
     intgSharedReaders: '{list} द्वारा पढ़ा जाने वाला साझा skills फ़ोल्डर',
     intgStateInstalled: 'skill {v} इंस्टॉल हो गया · अगली चैट में तैयार',
     intgLegacyTitle: 'पुरानी skill प्रतियाँ',
     intgLegacyDesc:
-      'JianjiOffice पहले हर टूल के अपने फ़ोल्डर में एक प्रति लिखता था। अभी भी {n} वहाँ हैं: टूल उन्हें पढ़ता रहता है, इसलिए उन्हें कभी मौजूदा skill नहीं मिलती।',
+      'JianjingOffice पहले हर टूल के अपने फ़ोल्डर में एक प्रति लिखता था। अभी भी {n} वहाँ हैं: टूल उन्हें पढ़ता रहता है, इसलिए उन्हें कभी मौजूदा skill नहीं मिलती।',
     intgLegacyClean: 'पुरानी प्रतियाँ हटाएँ',
     intgLegacyCleaned: '{n} पुरानी प्रतियाँ हटा दी गईं, {k} हाथ से बदली गई प्रतियाँ बनी रखी गईं।',
     intgLegacyFailed: 'पुरानी प्रतियाँ नहीं हटाई जा सकीं: {msg}',
@@ -13247,7 +13265,7 @@ export const strings = {
     intgOtherDesc:
       'इन तीन तरीकों में से कोई एक ही चुनें। सभी एक ही skill इंस्टॉल करते हैं, इसलिए एक से ज़्यादा की ज़रूरत नहीं।',
     intgOtherFolderTitle: 'कोई भी असिस्टेंट जो SKILL.md फ़ोल्डर पढ़ता है',
-    intgOtherFolderDesc: 'उसका skills फ़ोल्डर चुनें, JianjiOffice वहाँ फ़ाइल लिख देगा।',
+    intgOtherFolderDesc: 'उसका skills फ़ोल्डर चुनें, JianjingOffice वहाँ फ़ाइल लिख देगा।',
     intgOtherZipTitle: 'फ़ाइल असिस्टेंट को दें',
     intgOtherZipDesc: 'skill को zip के रूप में सहेजें, फिर असिस्टेंट से इंस्टॉल करने को कहें।',
     intgOtherNpxTitle: 'skills कमांड से (Node.js ज़रूरी)',
@@ -13257,21 +13275,21 @@ export const strings = {
     intgStep2Desc: 'अपने असिस्टेंट में नई चैट खोलें और सादे शब्दों में कहें, जैसे:',
     intgExample1: '~/Downloads/report.md को Word दस्तावेज़ बना दो',
     intgExample2: 'हमारे Q3 नतीजों पर 6 स्लाइड का प्रेज़ेंटेशन बनाओ',
-    intgExample3: 'budget.xlsx को PDF में बदलो और JianjiOffice में खोलो',
+    intgExample3: 'budget.xlsx को PDF में बदलो और JianjingOffice में खोलो',
     intgStep2Note:
-      'असिस्टेंट JianjiOffice को कमांड लाइन या MCP के ज़रिए खुद कॉल करता है; आपको कभी कोई कमांड टाइप नहीं करनी पड़ती।',
+      'असिस्टेंट JianjingOffice को कमांड लाइन या MCP के ज़रिए खुद कॉल करता है; आपको कभी कोई कमांड टाइप नहीं करनी पड़ती।',
     intgCliPartTitle: 'CLI · कमांड लाइन + skill',
     intgCliPartDesc:
-      'उन सहायकों के लिए जो टर्मिनल कमांड चला सकते हैं (Claude Code, Codex, Cursor आदि)। skill इंस्टॉल होने के बाद सहायक फ़ाइलें बनाने, बदलने, पढ़ने और संपादित करने के लिए खुद jianjioffice कमांड लाइन चलाता है; आपको कोई कमांड टाइप नहीं करना पड़ता।',
+      'उन सहायकों के लिए जो टर्मिनल कमांड चला सकते हैं (Claude Code, Codex, Cursor आदि)। skill इंस्टॉल होने के बाद सहायक फ़ाइलें बनाने, बदलने, पढ़ने और संपादित करने के लिए खुद jianjingoffice कमांड लाइन चलाता है; आपको कोई कमांड टाइप नहीं करना पड़ता।',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP वह साझा प्रोटोकॉल है जिससे AI सहायक बाहरी टूल बुलाते हैं। इसे तब चुनें जब सहायक कमांड न चला सके (जैसे Claude Desktop) या आप चाहें कि वह JianjiOffice की विंडो को सीधे चलाए। नीचे दिए दो तरीकों में से कोई एक चुनें।',
+      'MCP वह साझा प्रोटोकॉल है जिससे AI सहायक बाहरी टूल बुलाते हैं। इसे तब चुनें जब सहायक कमांड न चला सके (जैसे Claude Desktop) या आप चाहें कि वह JianjingOffice की विंडो को सीधे चलाए। नीचे दिए दो तरीकों में से कोई एक चुनें।',
     intgMcpStdioTitle: 'सहायक द्वारा शुरू (अनुशंसित)',
     intgMcpStdioDesc:
-      'सहायक खुद jianjioffice mcp चलाता है: यहाँ कुछ चालू करने की ज़रूरत नहीं, और JianjiOffice खुला होना भी ज़रूरी नहीं। सुविधाएँ CLI जैसी ही।',
+      'सहायक खुद jianjingoffice mcp चलाता है: यहाँ कुछ चालू करने की ज़रूरत नहीं, और JianjingOffice खुला होना भी ज़रूरी नहीं। सुविधाएँ CLI जैसी ही।',
     intgMcpHttpTitle: 'स्थानीय HTTP सर्वर',
     intgMcpHttpDesc:
-      'JianjiOffice के अंदर चलता है; सहायक URL से जुड़ता है और आप Word, PowerPoint या Excel संपादक में दस्तावेज़ को चरण-दर-चरण बनते देख सकते हैं। JianjiOffice खुला रहना चाहिए।',
+      'JianjingOffice के अंदर चलता है; सहायक URL से जुड़ता है और आप Word, PowerPoint या Excel संपादक में दस्तावेज़ को चरण-दर-चरण बनते देख सकते हैं। JianjingOffice खुला रहना चाहिए।',
     intgMcpHttpAdvanced: 'उन्नत: अन्य पते और लॉग',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: 'टर्मिनल में इसे एक बार चलाएँ:',
@@ -13280,10 +13298,10 @@ export const strings = {
       'इसे उसकी MCP सर्वर सेटिंग्स में जोड़ें (एक JSON फ़ाइल, या सेटिंग्स में "MCP सर्वर जोड़ें"):',
     intgMcpNote:
       'स्किल और MCP एक साथ सेट किए जा सकते हैं; असिस्टेंट एक को चुन लेता है। दोनों बिल्कुल एक जैसे काम करते हैं।',
-    intgCliTitle: 'उन्नत: jianjioffice कमांड लाइन',
-    intgCliReady: 'jianjioffice {v} · टर्मिनल में तैयार ({path})',
+    intgCliTitle: 'उन्नत: jianjingoffice कमांड लाइन',
+    intgCliReady: 'jianjingoffice {v} · टर्मिनल में तैयार ({path})',
     intgCliNotOnPath:
-      'jianjioffice {v} · टर्मिनल के PATH में नहीं है। असिस्टेंट इसे ~/.jianjioffice/launcher से फिर भी ढूँढ लेते हैं, इसलिए skill काम करता है। खुद jianjioffice टाइप करने के लिए यह एक बार चलाएँ:',
+      'jianjingoffice {v} · टर्मिनल के PATH में नहीं है। असिस्टेंट इसे ~/.jianjingoffice/launcher से फिर भी ढूँढ लेते हैं, इसलिए skill काम करता है। खुद jianjingoffice टाइप करने के लिए यह एक बार चलाएँ:',
     intgCliLauncher: 'लॉन्चर फ़ोल्डर',
     intgStateOutdated: 'इंस्टॉल {v}, {next} पर अपडेट उपलब्ध',
     intgStateModified: 'इंस्टॉल {v} (बदला गया)',
@@ -13307,9 +13325,10 @@ export const strings = {
     intgSaveZipTitle: 'skill सहेजें',
     intgSavedTo: '{path} में सहेजा गया',
     intgCopied: 'कॉपी हो गया',
-    intgCliEphemeral: 'पहले JianjiOffice को Applications में खींचें, फिर कमांड लाइन का उपयोग करें।',
+    intgCliEphemeral:
+      'पहले JianjingOffice को Applications में खींचें, फिर कमांड लाइन का उपयोग करें।',
     intgCopyPath: 'पथ कॉपी करें',
-    intgCliNeedsUpdate: 'इस skill को कमांड लाइन {v} या नया चाहिए; JianjiOffice अपडेट करें।',
+    intgCliNeedsUpdate: 'इस skill को कमांड लाइन {v} या नया चाहिए; JianjingOffice अपडेट करें।',
     intgLoading: 'जाँच हो रही है…',
     intgUpdateDue: 'skill अपडेट उपलब्ध',
     setSecCloudSync: 'क्लाउड सिंक',
@@ -13330,15 +13349,15 @@ export const strings = {
     setAiEndpointAdd: 'एंडपॉइंट जोड़ें',
     setAiEndpointRemove: 'हटाएँ',
     setAiEndpointName: 'नाम',
-    setAiJianjiOfficeHint:
-      'आपके JianjiOffice साइन-इन का उपयोग करता है; API कुंजी की आवश्यकता नहीं।',
+    setAiJianjingOfficeHint:
+      'आपके JianjingOffice साइन-इन का उपयोग करता है; API कुंजी की आवश्यकता नहीं।',
     setAiCodexPath: 'Codex निष्पादन फ़ाइल',
     setAiCodexPathHint: 'केवल कस्टम इंस्टॉलेशन के लिए भरें; स्वतः पहचान के लिए खाली छोड़ें।',
     setAiCodexAutoPlaceholder: 'स्वतः पहचान (अनुशंसित)',
     setAiCodexHint:
       'स्थानीय रूप से साइन-इन किए गए Codex CLI का उपयोग करता है; API कुंजी की आवश्यकता नहीं।',
     setAiByokNote:
-      'चैट आपकी अपनी कुंजी का उपयोग करती हैं। इमेज जनरेशन और मीडिया विश्लेषण "AI मीडिया" अनुभाग के अनुसार होते हैं; वेब खोज अभी भी JianjiOffice साइन-इन या मुफ़्त स्रोतों का उपयोग करती है।',
+      'चैट आपकी अपनी कुंजी का उपयोग करती हैं। इमेज जनरेशन और मीडिया विश्लेषण "AI मीडिया" अनुभाग के अनुसार होते हैं; वेब खोज अभी भी JianjingOffice साइन-इन या मुफ़्त स्रोतों का उपयोग करती है।',
     setAiFreeHint:
       'Recommended: Zhipu GLM free models work directly in mainland China. ' +
       'Create a key at open.bigmodel.cn with no top-up required; glm-4.7-flash is free.',
@@ -13352,10 +13371,10 @@ export const strings = {
     setAiMaxTokensDesc:
       'एक टर्न का आउटपुट बजट। रीज़निंग मॉडल इसका कुछ हिस्सा सोचने में खर्च करते हैं; बजट खत्म होने पर उत्तर खाली आ सकता है — ऐसा हो तो इसे बढ़ाएँ।',
     setSecAiMedia: 'AI मीडिया और खोज',
-    setAiMediaJianjiOfficeHint:
-      'इमेज जनरेशन और इमेज/वीडियो विश्लेषण आपके JianjiOffice साइन-इन का उपयोग करते हैं।',
-    setAiSearchJianjiOfficeHint:
-      'वेब और इमेज खोज आपके JianjiOffice साइन-इन का उपयोग करती हैं; साइन-आउट होने पर या क्लाउड टूल बंद होने पर वे मुफ़्त स्रोतों पर लौट जाती हैं।',
+    setAiMediaJianjingOfficeHint:
+      'इमेज जनरेशन और इमेज/वीडियो विश्लेषण आपके JianjingOffice साइन-इन का उपयोग करते हैं।',
+    setAiSearchJianjingOfficeHint:
+      'वेब और इमेज खोज आपके JianjingOffice साइन-इन का उपयोग करती हैं; साइन-आउट होने पर या क्लाउड टूल बंद होने पर वे मुफ़्त स्रोतों पर लौट जाती हैं।',
     setAiSearchSerperHint: 'Serper आपकी कुंजी से वेब और इमेज खोज दोनों देता है।',
     setAiSearchSerplyHint: 'Serply आपकी कुंजी से वेब और इमेज खोज दोनों देता है।',
     setAiSearchSearchApiHint: 'SearchApi आपकी कुंजी से वेब और इमेज खोज दोनों देता है।',
@@ -13372,19 +13391,19 @@ export const strings = {
     setAiCapFileSearch: 'स्थानीय फ़ाइल खोज',
     setAiSharedKeyHint:
       'एक प्रदाता की कुंजी और Base URL सभी क्षमताओं में साझा होते हैं; एक बार ही दर्ज करें।',
-    setAiGskTools: 'JianjiOffice क्लाउड टूल',
+    setAiGskTools: 'JianjingOffice क्लाउड टूल',
     setAiGskToolsDesc:
-      'जब प्रदाता JianjiOffice हो, वेब खोज, इमेज जनरेशन और मीडिया विश्लेषण JianjiOffice से होकर चलते हैं और क्रेडिट खर्च करते हैं; बंद होने पर खोज मुफ़्त स्रोत उपयोग करती है और JianjiOffice इमेज टूल उपलब्ध नहीं रहते।',
+      'जब प्रदाता JianjingOffice हो, वेब खोज, इमेज जनरेशन और मीडिया विश्लेषण JianjingOffice से होकर चलते हैं और क्रेडिट खर्च करते हैं; बंद होने पर खोज मुफ़्त स्रोत उपयोग करती है और JianjingOffice इमेज टूल उपलब्ध नहीं रहते।',
     setGithub: 'ओपन सोर्स',
     starOnGitHub: 'GitHub पर स्टार दें',
-    starPromptTitle: 'JianjiOffice पसंद आ रहा है?',
-    starPromptTitleN: 'आपने JianjiOffice में {n} दस्तावेज़ खोले हैं',
+    starPromptTitle: 'JianjingOffice पसंद आ रहा है?',
+    starPromptTitleN: 'आपने JianjingOffice में {n} दस्तावेज़ खोले हैं',
     starPromptBody:
-      'JianjiOffice मुफ़्त और ओपन सोर्स है। GitHub पर एक स्टार टीम का सबसे अच्छा समर्थन है।',
+      'JianjingOffice मुफ़्त और ओपन सोर्स है। GitHub पर एक स्टार टीम का सबसे अच्छा समर्थन है।',
     starPromptGo: 'स्टार दें',
     starPromptDone: 'पहले ही दे दिया',
     starPromptLater: 'बाद में',
-    onbStarHint: 'अगर आपको JianjiOffice पसंद है, तो हमें GitHub पर स्टार दें।',
+    onbStarHint: 'अगर आपको JianjingOffice पसंद है, तो हमें GitHub पर स्टार दें।',
     setEmail: 'ईमेल',
     setNotLoggedIn: 'साइन इन नहीं किया गया',
     setViewUsage: 'उपयोग देखें',
@@ -13398,14 +13417,14 @@ export const strings = {
     appMenu: 'मेनू',
     newTab: 'नया टैब',
     // First-run onboarding
-    onbTitle1: 'JianjiOffice में आपका स्वागत है',
+    onbTitle1: 'JianjingOffice में आपका स्वागत है',
     onbSubtitle1: 'पहला ओपन-सोर्स, AI-नेटिव ऑफ़िस सुइट',
     onbBody1:
       'दस्तावेज़ बनाएँ, स्प्रेडशीट तैयार करें, प्रस्तुतियाँ बनाएँ और PDF की समीक्षा करें। AI हर चरण में शामिल है।',
     onbTitle2: 'यह तो बस शुरुआत है',
     onbBody2:
-      'JianjiOffice अभी अल्फ़ा में है। GenTeam पर ग्रुप चैट से जुड़ें, फ़ीडबैक साझा करें और आगे की दिशा तय करने में मदद करें।',
-    onbCredits: 'सक्रिय योगदानकर्ताओं के लिए **1,000+ JianjiOffice क्रेडिट**',
+      'JianjingOffice अभी अल्फ़ा में है। GenTeam पर ग्रुप चैट से जुड़ें, फ़ीडबैक साझा करें और आगे की दिशा तय करने में मदद करें।',
+    onbCredits: 'सक्रिय योगदानकर्ताओं के लिए **1,000+ JianjingOffice क्रेडिट**',
     onbJoinGenTeam: 'GenTeam से जुड़ें',
     onbSkip: 'छोड़ें',
     onbNext: 'आगे',
@@ -13413,10 +13432,10 @@ export const strings = {
     onbStepAria: 'कुल {total} में से पृष्ठ {n}',
     onbTitle3: 'सभी के लिए मुफ़्त',
     onbBody3: 'कोई लाइसेंस शुल्क नहीं। कोई विज्ञापन नहीं। कोई वॉटरमार्क नहीं।',
-    onbNote3: 'AI सुविधाएँ JianjiOffice क्रेडिट खर्च कर सकती हैं।',
+    onbNote3: 'AI सुविधाएँ JianjingOffice क्रेडिट खर्च कर सकती हैं।',
     onbBack: 'वापस',
     intgSkillsDesc:
-      'JianjiOffice केवल अपने कौशल फ़ोल्डर के कौशल उपयोग करता है। फ़ोल्डर या zip से आयात पूरा कौशल कॉपी करता है; आयात पर कुछ नहीं चलता।',
+      'JianjingOffice केवल अपने कौशल फ़ोल्डर के कौशल उपयोग करता है। फ़ोल्डर या zip से आयात पूरा कौशल कॉपी करता है; आयात पर कुछ नहीं चलता।',
     intgSkillsEmpty: 'अभी कोई कौशल इंस्टॉल नहीं है।',
     intgSkillsImportFolder: 'फ़ोल्डर आयात करें…',
     intgSkillsImportZip: 'कौशल पैकेज आयात करें (zip / .md)…',
@@ -13425,7 +13444,7 @@ export const strings = {
     intgSkillsImportDone: '{name} आयात हुआ',
     intgSkillsImportFailed: 'आयात विफल: {reason}',
     intgSkillsRemove: 'हटाएँ',
-    intgSkillsRemoveConfirm: 'कौशल "{name}" हटाएँ? इसका फ़ोल्डर JianjiOffice से हटा दिया जाएगा।',
+    intgSkillsRemoveConfirm: 'कौशल "{name}" हटाएँ? इसका फ़ोल्डर JianjingOffice से हटा दिया जाएगा।',
     intgSkillsRemoved: '{name} हटाया गया',
     skillDetailClose: 'बंद करें',
     skillDetailLoading: 'निर्देश लोड हो रहे हैं…',
@@ -13518,7 +13537,7 @@ export const strings = {
     askSavedAs: '已儲存:{name}',
     askSaveFailed: '儲存失敗：{error}',
     askEmptyCorpus: '知識庫還是空的:先收藏一些檔案,再回來提問。',
-    askNeedsLogin: '登入简极Office後即可使用 AI 問答。',
+    askNeedsLogin: '登入简境Office後即可使用 AI 問答。',
     askPlaceholder: '問一個關於收藏檔案的問題…',
     askMentionTitle: '引用知識庫檔案',
     askMentionEmpty: '知識庫中沒有符合的檔案',
@@ -13546,13 +13565,13 @@ export const strings = {
     askExportNone: '目前沒有可匯出的對話',
     askUnknownError: 'AI 請求失敗,請重試。',
     navCloud: '本地项目',
-    cloudSubtitle: '在網頁端用简极OfficeAI 建立的專案。編輯在瀏覽器中繼續——點擊任意專案即可開啟。',
+    cloudSubtitle: '在網頁端用简境OfficeAI 建立的專案。編輯在瀏覽器中繼續——點擊任意專案即可開啟。',
     cloudSearchPlaceholder: '搜尋 {n} 個專案…',
     cloudNoResults: '沒有符合的專案。',
     cloudSortRecent: '最近',
     cloudSortOldest: '最早',
     cloudRefresh: '重新整理',
-    cloudLoginHint: '登入简极Office帳號，查看你在網頁端建立的專案。',
+    cloudLoginHint: '登入简境Office帳號，查看你在網頁端建立的專案。',
     cloudEmpty: '還沒有網頁端專案。',
     cloudError: '載入失敗，請稍後再試。',
     cloudRetry: '重試',
@@ -13662,9 +13681,9 @@ export const strings = {
     untitled: '未命名',
     account: '帳號',
     login: '登入',
-    loginJianjiOffice: '登入简极Office帳號',
+    loginJianjingOffice: '登入简境Office帳號',
     loggedIn: '已登入',
-    loggedInJianjiOffice: '已登入简极Office',
+    loggedInJianjingOffice: '已登入简境Office',
     waitingLogin: '正在等待瀏覽器登入…點按可重新開啟登入頁面',
     waitingShort: '等待登入…',
     loginTimeout: '登入逾時，點按重試',
@@ -13672,17 +13691,17 @@ export const strings = {
     loginOpenManually: '瀏覽器沒有開啟？點此手動開啟',
     loginOpenShort: '手動開啟登入頁',
     loginCopyUrl: '複製登入連結',
-    accountSignInLead: '登入简极Office帳號，使用 AI 功能和點數',
+    accountSignInLead: '登入简境Office帳號，使用 AI 功能和點數',
     accountWaitingLead: '正在等待瀏覽器登入…',
     loginReopenPage: '重新開啟登入頁',
     loginRetry: '重新登入',
     loginCopied: '已複製',
-    loginNetworkError: '無法連線至简极Office，請檢查網路或代理設定',
+    loginNetworkError: '無法連線至简境Office，請檢查網路或代理設定',
     loginExpired: '登入已過期，點按重試',
     loginFailed: '登入失敗，點按重試',
     loggingOut: '正在登出…',
-    confirmSignOutTitle: '登出简极Office帳戶?',
-    confirmSignOutBody: '使用简极Office帳戶的 AI 功能將停止運作,直到你重新登入。',
+    confirmSignOutTitle: '登出简境Office帳戶?',
+    confirmSignOutBody: '使用简境Office帳戶的 AI 功能將停止運作,直到你重新登入。',
     logout: '登出',
     credits: '點數',
     creditsTip: '查看點數用量詳情',
@@ -13716,7 +13735,7 @@ export const strings = {
     docThemeFollowApp: '跟隨應用程式主題',
     saveLocation: '預設儲存位置',
     setRestoreSession: '啟動時重新開啟上次的文件',
-    setRestoreSessionDesc: '關閉简极Office時開啟的文件會在下次啟動時自動重新開啟。',
+    setRestoreSessionDesc: '關閉简境Office時開啟的文件會在下次啟動時自動重新開啟。',
     setExcludedFolders: '排除的資料夾',
     setExcludedFoldersDesc: '這些資料夾下的檔案不會進入最近清單、搜尋與工作階段還原。',
     setExcludedFoldersAdd: '新增資料夾…',
@@ -13760,8 +13779,8 @@ export const strings = {
     setLegacyImportPromptDesc:
       '開啟 .doc、.odt、.hwp、.ods、.odp 等舊格式檔案時，先說明哪些內容會轉換過來。關閉後直接進入另存新檔。',
     setDefaultApp: '設為 Office 文件預設程式',
-    setDefaultAppDesc: '雙擊 .docx、.xlsx、.pptx 檔案時用简极Office開啟。',
-    setDefaultAppIs: '简极Office已是預設程式。',
+    setDefaultAppDesc: '雙擊 .docx、.xlsx、.pptx 檔案時用简境Office開啟。',
+    setDefaultAppIs: '简境Office已是預設程式。',
     setDefaultAppOther: '目前預設程式：{app}',
     setDefaultAppSet: '設為預設',
     setDefaultAppOpenSettings: '開啟系統設定',
@@ -13811,11 +13830,11 @@ export const strings = {
     setGrpExperimental: '實驗性功能',
     setVoiceControl: '語音控制',
     setVoiceControlDesc:
-      '說出或輸入指令，简极Office就會編輯目前開啟的文件，也可以替你開啟、讀取和操作其他應用程式。登入後，你的語音和指令會傳送到简极Office進行辨識和執行。開啟後，分頁列會出現一個麥克風按鈕。',
+      '說出或輸入指令，简境Office就會編輯目前開啟的文件，也可以替你開啟、讀取和操作其他應用程式。登入後，你的語音和指令會傳送到简境Office進行辨識和執行。開啟後，分頁列會出現一個麥克風按鈕。',
     setSecAbout: '關於',
     setSecIntegrations: '整合',
     setSecSkills: '技能',
-    intgHeroTitle: '在 AI 助理中使用简极Office',
+    intgHeroTitle: '在 AI 助理中使用简境Office',
     intgHeroDesc:
       '接好後，Claude Code、Codex、Cursor、Claude Desktop 等助理就能替你建立、轉換、讀取和編輯 Word、Excel、PowerPoint、PDF 和 Markdown 檔案。全部在本機完成，不會上傳任何內容。',
     intgHeroStep1: '選接法：助理能執行終端機指令就用 CLI，不能就用 MCP',
@@ -13823,21 +13842,21 @@ export const strings = {
     intgHeroStep3: '開一個新對話，直接提需求',
     intgStep1Title: '將 skill 安裝到你的助理',
     intgStep1Desc: '這裡只列出本機偵測到的助理。安裝到你實際使用的那一個即可，不必全部安裝。',
-    intgStep1Update: '简极Office升級帶來新版 skill 時，對應助理旁會出現「更新」按鈕。',
+    intgStep1Update: '简境Office升級帶來新版 skill 時，對應助理旁會出現「更新」按鈕。',
     intgSkillVersion: 'skill {v}',
     intgStateMissing: 'skill 未安裝',
     intgSharedReaders: '{list} 共用的 skills 資料夾',
     intgStateInstalled: '已安裝 skill {v} · 下次對話即可使用',
     intgLegacyTitle: '舊版 skill 副本',
     intgLegacyDesc:
-      '简极Office以前會把副本寫進每個工具自己的目錄。現在還有 {n} 份留在那裡:工具仍在讀取它們,所以永遠拿不到目前版本。',
+      '简境Office以前會把副本寫進每個工具自己的目錄。現在還有 {n} 份留在那裡:工具仍在讀取它們,所以永遠拿不到目前版本。',
     intgLegacyClean: '刪除舊副本',
     intgLegacyCleaned: '已刪除 {n} 份舊副本,{k} 份被手動改過的保留不動。',
     intgLegacyFailed: '刪除舊副本失敗:{msg}',
     intgOtherToggle: '沒有列出我的助理',
     intgOtherDesc: '以下三種方式任選一種即可。安裝的是同一份 skill，不需要重複操作。',
     intgOtherFolderTitle: '任何能讀取 SKILL.md 資料夾的助理',
-    intgOtherFolderDesc: '選擇它的 skills 資料夾，简极Office會把檔案寫進去。',
+    intgOtherFolderDesc: '選擇它的 skills 資料夾，简境Office會把檔案寫進去。',
     intgOtherZipTitle: '把檔案交給助理',
     intgOtherZipDesc: '把 skill 儲存為 zip，然後讓助理自行安裝。',
     intgOtherNpxTitle: '用 skills 指令安裝（需要 Node.js）',
@@ -13847,20 +13866,20 @@ export const strings = {
     intgStep2Desc: '在助理中開一個新對話，用平常說話的方式提出需求，例如：',
     intgExample1: '把 ~/Downloads/report.md 轉成 Word 文件',
     intgExample2: '做一份 6 頁的簡報，介紹我們第三季的業績',
-    intgExample3: '把 budget.xlsx 轉成 PDF，並在简极Office中開啟',
-    intgStep2Note: '助理會透過命令列或 MCP 自行呼叫简极Office，你不需要輸入任何指令。',
+    intgExample3: '把 budget.xlsx 轉成 PDF，並在简境Office中開啟',
+    intgStep2Note: '助理會透過命令列或 MCP 自行呼叫简境Office，你不需要輸入任何指令。',
     intgCliPartTitle: 'CLI · 命令列 + skill',
     intgCliPartDesc:
-      '適合能執行終端機指令的助理（Claude Code、Codex、Cursor 等）。安裝 skill 後，助理會自己呼叫 jianjioffice 命令列建立、轉換、讀取和編輯檔案，你不需要輸入任何指令。',
+      '適合能執行終端機指令的助理（Claude Code、Codex、Cursor 等）。安裝 skill 後，助理會自己呼叫 jianjingoffice 命令列建立、轉換、讀取和編輯檔案，你不需要輸入任何指令。',
     intgMcpPartTitle: 'MCP',
     intgMcpPartDesc:
-      'MCP 是 AI 助理呼叫外部工具的通用協定。助理不能執行指令（如 Claude Desktop），或你想讓它直接操作简极Office視窗時用這條路。下面兩種接法任選一種。',
+      'MCP 是 AI 助理呼叫外部工具的通用協定。助理不能執行指令（如 Claude Desktop），或你想讓它直接操作简境Office視窗時用這條路。下面兩種接法任選一種。',
     intgMcpStdioTitle: '由助理啟動（建議）',
     intgMcpStdioDesc:
-      '助理自己啟動 jianjioffice mcp，不需要在這裡開任何開關，简极Office也不用開著。功能與 CLI 完全相同。',
+      '助理自己啟動 jianjingoffice mcp，不需要在這裡開任何開關，简境Office也不用開著。功能與 CLI 完全相同。',
     intgMcpHttpTitle: '本機 HTTP 服務',
     intgMcpHttpDesc:
-      '在简极Office內執行，助理透過網址連線，可以看著它在 Word、PowerPoint 或 Excel 編輯器裡逐步產生。需要简极Office保持開啟。',
+      '在简境Office內執行，助理透過網址連線，可以看著它在 Word、PowerPoint 或 Excel 編輯器裡逐步產生。需要简境Office保持開啟。',
     intgMcpHttpAdvanced: '進階：其他位址與記錄',
     intgMcpClaudeTitle: 'Claude Code',
     intgMcpClaudeDesc: '在終端機執行一次：',
@@ -13868,10 +13887,10 @@ export const strings = {
     intgMcpOtherDesc:
       '把這段加進它的 MCP 伺服器設定（一個 JSON 檔，或設定裡的「新增 MCP 伺服器」）：',
     intgMcpNote: 'skill 和 MCP 可以同時存在，助理會自行選用；兩者做的事完全相同。',
-    intgCliTitle: '進階：命令列 jianjioffice',
-    intgCliReady: 'jianjioffice {v} · 已可在終端機直接使用（{path}）',
+    intgCliTitle: '進階：命令列 jianjingoffice',
+    intgCliReady: 'jianjingoffice {v} · 已可在終端機直接使用（{path}）',
     intgCliNotOnPath:
-      'jianjioffice {v} · 尚未加入終端機 PATH。助理仍能透過 ~/.jianjioffice/launcher 找到它，skill 不受影響。若想自己在終端機輸入 jianjioffice，執行一次：',
+      'jianjingoffice {v} · 尚未加入終端機 PATH。助理仍能透過 ~/.jianjingoffice/launcher 找到它，skill 不受影響。若想自己在終端機輸入 jianjingoffice，執行一次：',
     intgCliLauncher: '啟動器資料夾',
     intgStateOutdated: '已安裝 {v}，可更新至 {next}',
     intgStateModified: '已安裝 {v}（已被修改）',
@@ -13895,9 +13914,9 @@ export const strings = {
     intgSaveZipTitle: '儲存 skill',
     intgSavedTo: '已儲存至 {path}',
     intgCopied: '已複製',
-    intgCliEphemeral: '請先把简极Office拖到「應用程式」，再使用命令列。',
+    intgCliEphemeral: '請先把简境Office拖到「應用程式」，再使用命令列。',
     intgCopyPath: '複製路徑',
-    intgCliNeedsUpdate: '此 skill 需要命令列 {v} 或更新版本，請更新简极Office。',
+    intgCliNeedsUpdate: '此 skill 需要命令列 {v} 或更新版本，請更新简境Office。',
     intgLoading: '正在檢查…',
     intgUpdateDue: 'skill 有新版本可更新',
     setSecCloudSync: '雲端同步',
@@ -13918,14 +13937,14 @@ export const strings = {
     setAiEndpointAdd: '新增端點',
     setAiEndpointRemove: '刪除',
     setAiEndpointName: '名稱',
-    setAiJianjiOfficeHint: '使用简极Office帳號登入，無需 API key。',
+    setAiJianjingOfficeHint: '使用简境Office帳號登入，無需 API key。',
     setAiCodexPath: 'Codex 可執行檔',
     setAiCodexPathHint: '僅自訂安裝時填寫；留空會自動偵測。',
     setAiCodexAutoPlaceholder: '留空自動偵測（建議）',
     setAiCodexHint:
       '自動尋找目前的 Codex CLI，更新後無需重新選擇；也可填寫自訂路徑。無需 API Key。',
     setAiByokNote:
-      '對話使用你自己的 key；生圖與媒體解析依「生圖與媒體」設定；網頁搜尋仍走简极Office登入或免費來源。',
+      '對話使用你自己的 key；生圖與媒體解析依「生圖與媒體」設定；網頁搜尋仍走简境Office登入或免費來源。',
     setAiFreeHint:
       '建議預設：智譜 GLM 免費模型中國大陸直連，手機號註冊即可取得 Key，無需儲值；' +
       'glm-4.7-flash 等免費模型可長期 0 元呼叫。',
@@ -13939,9 +13958,9 @@ export const strings = {
     setAiMaxTokensDesc:
       '一次回合的輸出預算。推理模型會先消耗預算用於思考，預算用畢時回覆可能變成空白，遇到此情況請調高本項。',
     setSecAiMedia: '生圖、媒體與搜尋',
-    setAiMediaJianjiOfficeHint: '生圖與圖片/影片解析使用简极Office帳號登入。',
-    setAiSearchJianjiOfficeHint:
-      '網頁與圖片搜尋使用简极Office帳號登入；未登入或關閉雲端工具時改用免費來源。',
+    setAiMediaJianjingOfficeHint: '生圖與圖片/影片解析使用简境Office帳號登入。',
+    setAiSearchJianjingOfficeHint:
+      '網頁與圖片搜尋使用简境Office帳號登入；未登入或關閉雲端工具時改用免費來源。',
     setAiSearchSerperHint: 'Serper 用你的 key 同時提供網頁與圖片搜尋。',
     setAiSearchSerplyHint: 'Serply 用你的 key 同時提供網頁與圖片搜尋。',
     setAiSearchSearchApiHint: 'SearchApi 用你的 key 同時提供網頁與圖片搜尋。',
@@ -13956,18 +13975,18 @@ export const strings = {
     setAiCapSearch: '網路搜尋',
     setAiCapFileSearch: '本機檔案搜尋',
     setAiSharedKeyHint: '同一服務商的 key 與 Base URL 在各項能力間共用，只需填一次。',
-    setAiGskTools: '简极Office雲端工具',
+    setAiGskTools: '简境Office雲端工具',
     setAiGskToolsDesc:
-      '服務商選擇简极Office時，網頁搜尋、生圖與媒體解析經简极Office雲端並消耗點數；關閉後搜尋改用免費來源，简极Office生圖工具不可用。',
+      '服務商選擇简境Office時，網頁搜尋、生圖與媒體解析經简境Office雲端並消耗點數；關閉後搜尋改用免費來源，简境Office生圖工具不可用。',
     setGithub: '開源專案',
     starOnGitHub: '到 GitHub 給我們一顆星',
-    starPromptTitle: '喜歡简极Office嗎？',
-    starPromptTitleN: '你已經用简极Office開啟了 {n} 個文件',
-    starPromptBody: '简极Office是免費的開源軟體。到 GitHub 給我們一顆星，是對團隊最好的支持。',
+    starPromptTitle: '喜歡简境Office嗎？',
+    starPromptTitleN: '你已經用简境Office開啟了 {n} 個文件',
+    starPromptBody: '简境Office是免費的開源軟體。到 GitHub 給我們一顆星，是對團隊最好的支持。',
     starPromptGo: '去給星星',
     starPromptDone: '已經給過了',
     starPromptLater: '以後再說',
-    onbStarHint: '如果你喜歡简极Office，歡迎到 GitHub 給我們一顆星。',
+    onbStarHint: '如果你喜歡简境Office，歡迎到 GitHub 給我們一顆星。',
     setEmail: '電子郵件',
     setNotLoggedIn: '未登入',
     setViewUsage: '查看用量',
@@ -13981,12 +14000,12 @@ export const strings = {
     appMenu: '選單',
     newTab: '新分頁',
     // First-run onboarding
-    onbTitle1: '歡迎使用简极Office',
+    onbTitle1: '歡迎使用简境Office',
     onbSubtitle1: '第一個開源的 AI 原生 Office 套件',
     onbBody1: '建立文件、製作試算表、產生簡報、審閱 PDF。AI 深度融入每個環節。',
     onbTitle2: '這只是一個開始',
-    onbBody2: '简极Office目前仍在 alpha 階段。歡迎加入 GenTeam 群聊，分享回饋，一起打造它的未來。',
-    onbCredits: '活躍貢獻者可獲得 **1,000+简极Office點數**',
+    onbBody2: '简境Office目前仍在 alpha 階段。歡迎加入 GenTeam 群聊，分享回饋，一起打造它的未來。',
+    onbCredits: '活躍貢獻者可獲得 **1,000+简境Office點數**',
     onbJoinGenTeam: '加入 GenTeam',
     onbSkip: '略過',
     onbNext: '下一步',
@@ -13994,10 +14013,10 @@ export const strings = {
     onbStepAria: '第 {n} 頁，共 {total} 頁',
     onbTitle3: '人人免費',
     onbBody3: '無授權費用，無廣告，無浮水印。',
-    onbNote3: 'AI 功能可能消耗简极Office點數。',
+    onbNote3: 'AI 功能可能消耗简境Office點數。',
     onbBack: '上一步',
     intgSkillsDesc:
-      '简极Office只使用自己技能資料夾裡的技能。從資料夾或 zip 匯入會把整個技能複製進來；匯入不會自動執行任何東西。',
+      '简境Office只使用自己技能資料夾裡的技能。從資料夾或 zip 匯入會把整個技能複製進來；匯入不會自動執行任何東西。',
     intgSkillsEmpty: '尚未安裝技能。',
     intgSkillsImportFolder: '匯入資料夾…',
     intgSkillsImportZip: '匯入技能包（zip / .md）…',
@@ -14006,7 +14025,7 @@ export const strings = {
     intgSkillsImportDone: '已匯入 {name}',
     intgSkillsImportFailed: '匯入失敗：{reason}',
     intgSkillsRemove: '移除',
-    intgSkillsRemoveConfirm: '移除技能「{name}」？其資料夾會從简极Office中刪除。',
+    intgSkillsRemoveConfirm: '移除技能「{name}」？其資料夾會從简境Office中刪除。',
     intgSkillsRemoved: '已移除 {name}',
     skillDetailClose: '關閉',
     skillDetailLoading: '正在載入說明…',

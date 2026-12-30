@@ -1,5 +1,5 @@
 /** What the Compare Documents / Combine Documents dialog asks for. */
-import type { CompareGranularity, ParsedDocFull } from '@jianjioffice/docx-engine'
+import type { CompareGranularity, ParsedDocFull } from '@jianjingoffice/docx-engine'
 
 /** one side of a comparison: the document open in this tab, or a picked file */
 export type CompareSide =

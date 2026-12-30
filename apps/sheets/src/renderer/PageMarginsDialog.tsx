@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
-import { MAX_PAGE_MARGIN_INCHES } from '@jianjioffice/xlsx-gateway/shared/edit-schemas'
-import { DECIMALS, fromUnit, toUnit, type MeasurementUnit } from '@jianjioffice/ui/measurement'
-import { NumberSpin, dialogTitle, fieldLabel } from '@jianjioffice/ui'
-import { useMeasurementUnit } from '@jianjioffice/ui/use-measurement-unit'
+import { MAX_PAGE_MARGIN_INCHES } from '@jianjingoffice/xlsx-gateway/shared/edit-schemas'
+import { DECIMALS, fromUnit, toUnit, type MeasurementUnit } from '@jianjingoffice/ui/measurement'
+import { NumberSpin, dialogTitle, fieldLabel } from '@jianjingoffice/ui'
+import { useMeasurementUnit } from '@jianjingoffice/ui/use-measurement-unit'
 
 import { useI18n, type StringKey } from './i18n/locale'
 import { useErrorSlot } from './error-slot'

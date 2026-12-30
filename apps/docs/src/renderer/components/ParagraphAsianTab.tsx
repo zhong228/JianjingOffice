@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Dropdown, fieldLabel } from '@jianjioffice/ui'
-import type { KinsokuCustom } from '@jianjioffice/docx-engine'
+import { Dropdown, fieldLabel } from '@jianjingoffice/ui'
+import type { KinsokuCustom } from '@jianjingoffice/docx-engine'
 import type { SpacingControl } from '../editor/cjk-punct-shrink'
 import {
   KINSOKU_LANGS,

@@ -1,4 +1,4 @@
-import type { AgentMessage, AgentToolDef } from '@jianjioffice/agent-core'
+import type { AgentMessage, AgentToolDef } from '@jianjingoffice/agent-core'
 import { withOutputCapFallback } from './output-cap'
 import { streamAnthropic } from './protocols/anthropic'
 import { streamGemini } from './protocols/gemini'

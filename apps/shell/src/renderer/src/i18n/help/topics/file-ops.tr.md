@@ -4,7 +4,6 @@ Bu bölüm her düzenleyicinin paylaştığı dosya işlemlerini kapsar; her dü
 
 Satırın **⋯ menüsü** (bir dosya satırının üzerine gelin) bu eylemleri toplar:
 
-
 ## Yeniden adlandırma
 
 İki giriş noktası, tek denetim kümesi:
@@ -16,7 +15,7 @@ Kurallar: uzantı otomatik olarak korunur; geçersiz karakterler, sondaki noktal
 
 ## Silme
 
-- Giriş **⋯ ▸ Sil**: hangi dosyaların silineceğini sorar, ardından onları işletim sisteminin geri yükleyebileceği **sistem çöp kutusuna** taşır. JianjiOffice bunun için kendi geri alma mekanizmasını tutmaz — kurtarma çöp kutusunun işidir, bir bildirimin değil.
+- Giriş **⋯ ▸ Sil**: hangi dosyaların silineceğini sorar, ardından onları işletim sisteminin geri yükleyebileceği **sistem çöp kutusuna** taşır. JianjingOffice bunun için kendi geri alma mekanizmasını tutmaz — kurtarma çöp kutusunun işidir, bir bildirimin değil.
 
 ## Çoğaltma
 

@@ -1,4 +1,4 @@
-import type { TabStop } from '@jianjioffice/docx-engine'
+import type { TabStop } from '@jianjingoffice/docx-engine'
 import { parseTwips } from './lengths'
 
 export interface TabSpec {

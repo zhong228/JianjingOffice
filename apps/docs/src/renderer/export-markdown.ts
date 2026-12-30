@@ -1,5 +1,5 @@
 import type { Editor } from '@tiptap/core'
-import type { NoteInfo } from '@jianjioffice/docx-engine'
+import type { NoteInfo } from '@jianjingoffice/docx-engine'
 import { isTrackedDeleted } from './ai/doc-utils'
 import type { NoteKind } from './ai/note-ops'
 import { serializeRangeToHtml } from './ai/protocol'
@@ -23,7 +23,7 @@ const IMAGE_EXT: Record<string, string> = {
 function imageExt(src: string): string | null {
   const data = /^data:(image\/[\w.+-]+);base64,/.exec(src)
   if (data) return IMAGE_EXT[data[1]] ?? null
-  if (src.startsWith('jianjioffice-docx-media://')) {
+  if (src.startsWith('jianjingoffice-docx-media://')) {
     const ext = /\.(\w+)$/.exec(src)?.[1]?.toLowerCase()
     if (!ext) return null
     return Object.values(IMAGE_EXT).includes(ext === 'jpeg' ? 'jpg' : ext) ? ext : null

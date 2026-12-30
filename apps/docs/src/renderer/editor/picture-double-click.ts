@@ -1,4 +1,4 @@
-import type { TextboxDisplay } from '@jianjioffice/docx-engine'
+import type { TextboxDisplay } from '@jianjingoffice/docx-engine'
 import type { Editor } from '@tiptap/core'
 import { NodeSelection } from '@tiptap/pm/state'
 import { arrangeEditor } from './arrange-target'

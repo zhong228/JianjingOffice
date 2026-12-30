@@ -4,7 +4,7 @@
  * color alone made them vanish from the canvas while PowerPoint shows them.
  */
 import { describe, expect, it } from 'vitest'
-import type { RenderStroke } from '@jianjioffice/pptx-render'
+import type { RenderStroke } from '@jianjingoffice/pptx-render'
 import {
   connectorHeadColor,
   connectorStrokeProps,

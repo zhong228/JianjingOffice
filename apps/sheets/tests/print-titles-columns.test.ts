@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { applyPrintAreas, PageSetupError } from '@jianjioffice/xlsx-gateway/gateway/xlsx-page-setup'
+import {
+  applyPrintAreas,
+  PageSetupError,
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-page-setup'
 
 const WORKBOOK =
   '<workbook><sheets><sheet name="Sheet1" sheetId="1" r:id="rId1"/></sheets></workbook>'

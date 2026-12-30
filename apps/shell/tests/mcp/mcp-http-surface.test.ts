@@ -6,8 +6,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
-import { parseDocx } from '@jianjioffice/docx-engine'
-import { openPptx } from '@jianjioffice/pptx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
+import { openPptx } from '@jianjingoffice/pptx-engine'
 import JSZip from 'jszip'
 import { PDFDocument, StandardFonts } from 'pdf-lib'
 import {
@@ -43,7 +43,7 @@ const DEFAULT_NAMES = [
   'insert_content',
   'insert_picture',
   'open_documents',
-  'open_in_jianjioffice',
+  'open_in_jianjingoffice',
   'read_blocks',
   'read_deck',
   'read_document',
@@ -186,7 +186,7 @@ async function waitForHealth(p: number, timeoutMs = 10_000): Promise<void> {
 
 async function connect(): Promise<Client> {
   await waitForHealth(port)
-  const client = new Client({ name: 'jianjioffice-acceptance', version: '1.0.0' })
+  const client = new Client({ name: 'jianjingoffice-acceptance', version: '1.0.0' })
   // exactly the shape in the mcpServers entry under test
   await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${port}/mcp`)))
   return client
@@ -213,7 +213,7 @@ async function call(
 
 beforeAll(async () => {
   port = await freePort()
-  workDir = await mkdtemp(join(tmpdir(), 'jianjioffice-acceptance-'))
+  workDir = await mkdtemp(join(tmpdir(), 'jianjingoffice-acceptance-'))
   logPath = join(workDir, 'mcp-log.txt')
   configureMcpRuntime({
     version: '0.9.0-acceptance',
@@ -256,7 +256,7 @@ describe('MCP surface over Streamable HTTP (/mcp)', () => {
         formats: string[]
         families: Array<{ family: string; editor: { open: string[] }; mcp?: unknown }>
       }
-      expect(infoJson.name).toBe('JianjiOffice')
+      expect(infoJson.name).toBe('JianjingOffice')
       expect(infoJson.version).toBe('0.9.0-acceptance')
       expect(infoJson.defaultSaveDir).toBe(workDir)
       // background generation is off here, so create_docx/create_pptx/create_xlsx
@@ -411,16 +411,16 @@ describe('MCP surface over Streamable HTTP (/mcp)', () => {
       expect(savedSheet.isError).toBe(false)
       expect(sheets.saved).toEqual([join(workDir, 'book.xlsx')])
 
-      // ── 8. open_in_jianjioffice routes .docx, refuses others ────────────────
+      // ── 8. open_in_jianjingoffice routes .docx, refuses others ────────────────
       const openableDocx = join(workDir, 'open-me.docx')
       await writeFile(openableDocx, 'placeholder')
-      const opened = await call(client, 'open_in_jianjioffice', { path: openableDocx })
+      const opened = await call(client, 'open_in_jianjingoffice', { path: openableDocx })
       expect(opened.isError).toBe(false)
       expect(openedPaths).toContain(openableDocx)
 
       const notOpenable = join(workDir, 'note.txt')
       await writeFile(notOpenable, 'x')
-      const refusedOpen = await call(client, 'open_in_jianjioffice', { path: notOpenable })
+      const refusedOpen = await call(client, 'open_in_jianjingoffice', { path: notOpenable })
       expect(refusedOpen.isError).toBe(true)
       expect(refusedOpen.text).toMatch(/could not open/)
 
@@ -582,7 +582,7 @@ describe('MCP surface over Streamable HTTP (/mcp)', () => {
       result?: { content?: Array<{ text?: string }> }
     }
     const infoText = (callBody.result?.content ?? []).map((c) => c.text ?? '').join('')
-    expect(infoText).toContain('JianjiOffice')
+    expect(infoText).toContain('JianjingOffice')
     console.log('[tools/call get_app_info] ok,', infoText.length, 'chars')
 
     // a bad session id is refused, not silently accepted

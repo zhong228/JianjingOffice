@@ -1,11 +1,11 @@
-import type { AgentSkill, ToolDisplay } from '@jianjioffice/agent-core'
+import type { AgentSkill, ToolDisplay } from '@jianjingoffice/agent-core'
 import type {
   GroupRenderNode,
   PictureRenderNode,
   RenderNode,
   RenderSlide,
   ShapeRenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import type { AgentToolCall, AgentToolDef } from '../../shared/ipc'
 import {
   CREATE_DOCUMENT_TYPES,
@@ -14,11 +14,16 @@ import {
   type CreateDocumentResult,
 } from '../../shared/create-document'
 import { pictureAlternates, type PictureAlternates } from '../../shared/picture-alternates'
-import { OP_GROUPS, opGuide, opGuideCatalog, opSignatureIndex } from '@jianjioffice/pptx-ops/op-docs'
-import { auditSlideLayout, formatAudit } from '@jianjioffice/pipelines/slides/layout-audit'
-import { generatedPicturePrompts } from '@jianjioffice/pipelines/slides/outline'
-import { pictureLook } from '@jianjioffice/pipelines/slides/deck-style'
-import type { NeighborPage, PageImage } from '@jianjioffice/pipelines/slides/prompts'
+import {
+  OP_GROUPS,
+  opGuide,
+  opGuideCatalog,
+  opSignatureIndex,
+} from '@jianjingoffice/pptx-ops/op-docs'
+import { auditSlideLayout, formatAudit } from '@jianjingoffice/pipelines/slides/layout-audit'
+import { generatedPicturePrompts } from '@jianjingoffice/pipelines/slides/outline'
+import { pictureLook } from '@jianjingoffice/pipelines/slides/deck-style'
+import type { NeighborPage, PageImage } from '@jianjingoffice/pipelines/slides/prompts'
 import { runLayoutScript, type LayoutScriptElement } from './layout-script'
 import {
   extractLayoutSkeleton,
@@ -453,7 +458,7 @@ const TOOLS: AgentToolDef[] = [
         model: {
           type: 'string',
           description:
-            'Optional, defaults to the configured model. JianjiOffice only — specify for special purposes: fal-bria-rmbg=background removal, fal-ai/recraft-clarity-upscale=upscale, flux-pro/outpaint=outpaint, fal-ai/image-editing/text-removal=remove text watermark',
+            'Optional, defaults to the configured model. JianjingOffice only — specify for special purposes: fal-bria-rmbg=background removal, fal-ai/recraft-clarity-upscale=upscale, flux-pro/outpaint=outpaint, fal-ai/image-editing/text-removal=remove text watermark',
         },
         referenceImageUrls: {
           type: 'array',
@@ -476,7 +481,7 @@ const TOOLS: AgentToolDef[] = [
   {
     name: 'analyze_media',
     description:
-      'Analyze media content: understand images/audio/video (video and audio need JianjiOffice or Gemini as the media provider). Pass media URLs (or local file paths) and analysis requirements; returns analysis text. Video supports extracting key points, structure, and time ranges — good for turning user material into usable deck content.',
+      'Analyze media content: understand images/audio/video (video and audio need JianjingOffice or Gemini as the media provider). Pass media URLs (or local file paths) and analysis requirements; returns analysis text. Video supports extracting key points, structure, and time ranges — good for turning user material into usable deck content.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1193,7 +1198,7 @@ export function formatSlideDump(slide: RenderSlide): string {
   return `Canvas ${slide.widthPx}×${slide.heightPx}px (1 px = ${pxToEmu} EMU)\n${parts.join('\n---\n') || '(no elements on this page)'}${colorNote}`
 }
 
-/** tools that need a media provider: JianjiOffice login + cloud tools, or a BYOK media key in Settings */
+/** tools that need a media provider: JianjingOffice login + cloud tools, or a BYOK media key in Settings */
 function hiddenMediaTools(access: DeckAccess): Set<string> {
   const hidden = new Set<string>()
   if (access.imageGenAvailable?.() === false) hidden.add('generate_image')
@@ -1204,7 +1209,7 @@ function hiddenMediaTools(access: DeckAccess): Set<string> {
 function mediaToolsOffNote(hidden: Set<string>): string {
   if (hidden.size === 0) return ''
   const plural = hidden.size > 1
-  return `\n\nNote: ${[...hidden].join(' and ')} ${plural ? 'are' : 'is'} currently unavailable (no image/media provider: signed out of JianjiOffice or cloud tools off, and no media API key in Settings). Do not call or promise ${plural ? 'them' : 'it'}; for imagery use image_search + insert_web_image instead.`
+  return `\n\nNote: ${[...hidden].join(' and ')} ${plural ? 'are' : 'is'} currently unavailable (no image/media provider: signed out of JianjingOffice or cloud tools off, and no media API key in Settings). Do not call or promise ${plural ? 'them' : 'it'}; for imagery use image_search + insert_web_image instead.`
 }
 
 export function createSlidesSkill(access: DeckAccess): AgentSkill {

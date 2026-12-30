@@ -1,9 +1,9 @@
-import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjioffice/agent-core'
+import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjingoffice/agent-core'
 import { aiFetch } from '../fetch'
 import { httpBodyDetail } from '../http-error'
 import {
-  JIANJIOFFICE_LLM_BASE_URLS,
-  jianjiofficeAttributionHeaders,
+  JIANJINGOFFICE_LLM_BASE_URLS,
+  jianjingofficeAttributionHeaders,
   opencodeSessionHeaders,
 } from '../providers'
 import type { AiChatResponse, AiProviderConfig, AiTokenUsage } from '../types'
@@ -31,13 +31,13 @@ const EPHEMERAL_CACHE = { type: 'ephemeral' }
  * markers every turn of a long tool loop re-bills the whole conversation at
  * the uncached input price (measured on a multi-day editing session: a ~0
  * cache-hit rate). Markers go only to endpoints known to implement them — the
- * official API and the JianjiOffice proxy in front of it; a user-hosted Messages
+ * official API and the JianjingOffice proxy in front of it; a user-hosted Messages
  * endpoint may reject fields it does not know.
  */
 function supportsPromptCache(baseUrl: string): boolean {
   // a stored official URL arrives normalized with a trailing slash
   const base = baseUrl.replace(/\/+$/, '')
-  return base === ANTHROPIC_BASE_URL || base === JIANJIOFFICE_LLM_BASE_URLS.anthropic
+  return base === ANTHROPIC_BASE_URL || base === JIANJINGOFFICE_LLM_BASE_URLS.anthropic
 }
 
 /** The provider-wire message shape produced by anthropicMessages */
@@ -274,7 +274,7 @@ async function anthropicTurn(
         // which adds browser-semantics headers; Anthropic rejects those with 403 "Request not
         // allowed". This header is the official opt-in for browser/Electron environments.
         'anthropic-dangerous-direct-browser-access': 'true',
-        ...jianjiofficeAttributionHeaders(baseUrl),
+        ...jianjingofficeAttributionHeaders(baseUrl),
         ...opencodeSessionHeaders(baseUrl, cb.sessionId),
         // a user-hosted endpoint may route or authenticate on static headers
         ...options.headers,
@@ -292,7 +292,7 @@ async function anthropicTurn(
         messages: anthropicMessages(
           messages,
           cache,
-          baseUrl.replace(/\/+$/, '') === JIANJIOFFICE_LLM_BASE_URLS.anthropic,
+          baseUrl.replace(/\/+$/, '') === JIANJINGOFFICE_LLM_BASE_URLS.anthropic,
         ),
         ...(tools.length > 0
           ? {
@@ -455,7 +455,7 @@ export async function chatAnthropic(
       'anthropic-version': '2023-06-01',
       // Fetch in the Electron main process goes through Chromium's network stack; this header avoids 403.
       'anthropic-dangerous-direct-browser-access': 'true',
-      ...jianjiofficeAttributionHeaders(baseUrl),
+      ...jianjingofficeAttributionHeaders(baseUrl),
       ...opencodeSessionHeaders(baseUrl),
       ...options.headers,
     },

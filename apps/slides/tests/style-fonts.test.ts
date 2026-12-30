@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fontMenuBlock } from '@jianjioffice/pipelines/slides/prompts'
+import { fontMenuBlock } from '@jianjingoffice/pipelines/slides/prompts'
 import {
   buildFontMenu,
   withNamedFamilies,

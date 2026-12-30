@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../i18n/locale'
 import { useMeasurement } from '../use-measurement'
 import { useModalKeys } from './modal-keys'
-import { dialogTitle } from '@jianjioffice/ui'
+import { dialogTitle } from '@jianjingoffice/ui'
 
 /** Word's Format > Asian Layout > Fit Text: the width the selected text is spread across */
 export function FitTextDialog({

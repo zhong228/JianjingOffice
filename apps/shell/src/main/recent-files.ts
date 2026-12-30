@@ -1,4 +1,4 @@
-import { OPENABLE_FAMILIES } from '@jianjioffice/electron-utils/openable-files'
+import { OPENABLE_FAMILIES } from '@jianjingoffice/electron-utils/openable-files'
 import { statSync } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { basename, extname } from 'node:path'

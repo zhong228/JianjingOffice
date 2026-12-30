@@ -1,6 +1,6 @@
 /** Insert › Audio › Record Audio…: record from the microphone, listen, insert as an audio object */
 import { useEffect, useId, useRef, useState } from 'react'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 import { takeAsWav } from '../narration/encode'
 import { NarrationRecorder } from '../narration/recorder'

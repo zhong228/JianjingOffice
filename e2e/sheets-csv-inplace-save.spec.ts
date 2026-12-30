@@ -8,7 +8,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { pressCell } from './sheets-grid'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 async function waitForWorkbook(page: Page): Promise<void> {
   await page.waitForFunction(() => document.body.textContent?.includes('Sheet1'), null, {
@@ -19,7 +19,7 @@ async function waitForWorkbook(page: Page): Promise<void> {
 
 test.describe('sheets: a CSV keeps its identity through Save', () => {
   test('blank-line CSV opens with one friendly notice and an open action', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-empty-csv-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-empty-csv-e2e-'))
     const csvSource = join(scratch, 'empty.csv')
     await writeFile(csvSource, '\r\n'.repeat(5_927))
 
@@ -45,7 +45,7 @@ test.describe('sheets: a CSV keeps its identity through Save', () => {
   })
 
   test('Cmd+S writes the edit back to the original .csv', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-csv-save-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-csv-save-e2e-'))
     const csvSource = join(scratch, 'data.csv')
     await writeFile(csvSource, 'name,amount\r\nalpha,10\r\n')
 

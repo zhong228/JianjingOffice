@@ -7,7 +7,7 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Editor } from '@tiptap/core'
-import type { HeaderFooter, ParsedDocFull, StyleInfo } from '@jianjioffice/docx-engine'
+import type { HeaderFooter, ParsedDocFull, StyleInfo } from '@jianjingoffice/docx-engine'
 import { docStyleCss } from '../src/renderer/doc-style-css'
 import {
   HF_LIVE_COMMIT_MS,

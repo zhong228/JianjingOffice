@@ -25,16 +25,16 @@ describe('cellContextMenuLayout', () => {
     expect(new Set(ids).size).toBe(ids.length)
     const others = nodes.filter((node) => node.group === ContextMenuGroup.OTHERS)
     expect(others.map((node) => node.id)).toEqual([
-      'jianjioffice.ctx.new-comment',
-      'jianjioffice.ctx.reply-comment',
-      'jianjioffice.ctx.delete-comment',
-      'jianjioffice.ctx.resolve-comment',
+      'jianjingoffice.ctx.new-comment',
+      'jianjingoffice.ctx.reply-comment',
+      'jianjingoffice.ctx.delete-comment',
+      'jianjingoffice.ctx.resolve-comment',
       NUMBER_FORMAT_MENU_ID,
-      'jianjioffice.ctx.format-cells',
+      'jianjingoffice.ctx.format-cells',
       PICK_FROM_LIST_COMMAND_ID,
-      'jianjioffice.ctx.define-name',
-      'jianjioffice.ctx.link',
-      'jianjioffice.ctx.insert-function',
+      'jianjingoffice.ctx.define-name',
+      'jianjingoffice.ctx.link',
+      'jianjingoffice.ctx.insert-function',
     ])
     expect(others.map((node) => node.order)).toEqual(
       [...others.map((n) => n.order)].sort((a, b) => a - b),
@@ -96,7 +96,7 @@ describe('cellContextMenuLayout', () => {
 describe('Convert to Floating Image entry', () => {
   it('shows only while the active cell holds a picture', () => {
     const node = cellContextMenuLayout().find(
-      (entry) => entry.id === 'jianjioffice.ctx.float-cell-picture',
+      (entry) => entry.id === 'jianjingoffice.ctx.float-cell-picture',
     )
     const hidden: boolean[] = []
     let holdsPicture = false

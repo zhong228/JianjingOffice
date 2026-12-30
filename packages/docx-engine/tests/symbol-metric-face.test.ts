@@ -10,7 +10,7 @@ async function firstBlock(bodyXml: string) {
   return doc.blocks[0]!
 }
 
-describe('text decoded from the Symbol font (jianjioffice#3319)', () => {
+describe('text decoded from the Symbol font (jianjingoffice#3319)', () => {
   it('gives decoded Symbol text a display face and no authored one', async () => {
     const block = await firstBlock(
       '<w:p><w:r><w:rPr><w:rFonts w:ascii="Symbol" w:hAnsi="Symbol"/><w:sz w:val="28"/></w:rPr><w:t>&#xF028;</w:t></w:r>' +

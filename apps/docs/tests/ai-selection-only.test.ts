@@ -1,5 +1,5 @@
 /**
- * "Selection only" AI requests (zhong228/Jianjioffice#3161): the request
+ * "Selection only" AI requests (zhong228/JianjingOffice#3161): the request
  * carries the selection and its position, never the document outline or
  * earlier chat turns, and every edit stays inside the selected blocks, so the
  * rest of the document is unchanged byte for byte.
@@ -13,7 +13,7 @@ import {
   type AgentStreamCallbacks,
   type AgentToolCall,
   type AgentTransport,
-} from '@jianjioffice/agent-core'
+} from '@jianjingoffice/agent-core'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import { createDocsSkill } from '../src/renderer/ai/docs-skill'
 import { buildSelectionOnlyContext, getSelectionScope } from '../src/renderer/ai/protocol'

@@ -10,7 +10,7 @@ import {
   MCP_SERVER_NAME,
 } from '../src/agent-mcp'
 
-const LAUNCH = { command: '/usr/local/bin/jianjioffice', args: ['mcp'], env: undefined }
+const LAUNCH = { command: '/usr/local/bin/jianjingoffice', args: ['mcp'], env: undefined }
 
 const dir = mkdtempSync(join(tmpdir(), 'mcp-dsh-'))
 
@@ -18,9 +18,9 @@ describe('the dsh Cordis patch shape', () => {
   it('the snippet shows the insert block DSH reads', () => {
     const snippet = mcpSnippet('dsh', LAUNCH)
     expect(snippet).toContain('- insert:')
-    expect(snippet).toContain('id: mcp-jianjioffice')
+    expect(snippet).toContain('id: mcp-jianjingoffice')
     expect(snippet).toContain("name: '@deepseek-ai/dsh-mcp-client'")
-    expect(snippet).toContain('serverName: jianjioffice')
+    expect(snippet).toContain('serverName: jianjingoffice')
     expect(snippet).toContain(`command: ${LAUNCH.command}`)
     expect(snippet).toContain("args: ['mcp']")
     expect(snippet).toContain('transport: stdio')
@@ -43,12 +43,12 @@ describe('the dsh Cordis patch shape', () => {
     )
     writeMcpEntry('dsh', file, LAUNCH)
     const text = readFileSync(file, 'utf-8')
-    expect(text).toContain('mcp-jianjioffice')
+    expect(text).toContain('mcp-jianjingoffice')
     expect(text).toContain('mcp-other') // the other server stays
     expect(readMcpEntry('dsh', file, LAUNCH).status).toBe('registered')
     expect(removeMcpEntry('dsh', file)).toBe(true)
     const after = readFileSync(file, 'utf-8')
-    expect(after).not.toContain('mcp-jianjioffice')
+    expect(after).not.toContain('mcp-jianjingoffice')
     expect(after).toContain('mcp-other') // the other server survives the remove
     expect(readMcpEntry('dsh', file, LAUNCH).status).toBe('absent')
     expect(removeMcpEntry('dsh', file)).toBe(false)
@@ -75,36 +75,36 @@ describe('the dsh Cordis patch shape', () => {
     expect(readMcpEntry('dsh', file, LAUNCH).status).toBe('absent')
   })
 
-  it('a jianjioffice launcher at another path is stale, a foreign command is occupied', () => {
+  it('a jianjingoffice launcher at another path is stale, a foreign command is occupied', () => {
     const file = join(dir, 'cordis-stale.yml')
     writeFileSync(
       file,
       [
         '- insert:',
-        '  - id: mcp-jianjioffice',
+        '  - id: mcp-jianjingoffice',
         "    name: '@deepseek-ai/dsh-mcp-client'",
         '    config:',
-        '      serverName: jianjioffice',
+        '      serverName: jianjingoffice',
         '      transport: stdio',
-        '      command: /old/path/jianjioffice',
+        '      command: /old/path/jianjingoffice',
         "      args: ['mcp']",
       ].join('\n') + '\n',
     )
     const stale = readMcpEntry('dsh', file, LAUNCH)
     expect(stale.status).toBe('stale')
-    expect(stale.command).toBe('/old/path/jianjioffice')
+    expect(stale.command).toBe('/old/path/jianjingoffice')
 
     const occupiedFile = join(dir, 'cordis-occupied.yml')
     writeFileSync(
       occupiedFile,
       [
         '- insert:',
-        '  - id: mcp-jianjioffice',
+        '  - id: mcp-jianjingoffice',
         "    name: '@other/mcp-client'",
         '    config:',
-        '      serverName: not-jianjioffice',
+        '      serverName: not-jianjingoffice',
         '      transport: stdio',
-        '      command: /usr/bin/not-jianjioffice',
+        '      command: /usr/bin/not-jianjingoffice',
         '      args: []',
       ].join('\n') + '\n',
     )
@@ -121,12 +121,14 @@ describe('the dsh Cordis patch shape', () => {
 
   it('doubles a single quote in a scalar and rewrites Windows paths in the args too', () => {
     const snippet = mcpSnippet('dsh', {
-      command: 'C:\\Program Files\\JianjiOffice\\jianjioffice.exe',
-      args: ['C:\\Program Files\\JianjiOffice\\jianjioffice.cjs', "it's"],
+      command: 'C:\\Program Files\\JianjingOffice\\jianjingoffice.exe',
+      args: ['C:\\Program Files\\JianjingOffice\\jianjingoffice.cjs', "it's"],
       env: undefined,
     })
-    expect(snippet).toContain('command: C:/Program Files/JianjiOffice/jianjioffice.exe')
-    expect(snippet).toContain("args: ['C:/Program Files/JianjiOffice/jianjioffice.cjs', 'it''s']")
+    expect(snippet).toContain('command: C:/Program Files/JianjingOffice/jianjingoffice.exe')
+    expect(snippet).toContain(
+      "args: ['C:/Program Files/JianjingOffice/jianjingoffice.cjs', 'it''s']",
+    )
   })
 
   it('leaves the rest of the patch byte for byte', () => {
@@ -148,7 +150,7 @@ describe('the dsh Cordis patch shape', () => {
     writeMcpEntry('dsh', file, LAUNCH)
     const written = readFileSync(file, 'utf-8')
     expect(written.startsWith(original)).toBe(true)
-    expect(written).toContain('mcp-jianjioffice')
+    expect(written).toContain('mcp-jianjingoffice')
     removeMcpEntry('dsh', file)
     expect(readFileSync(file, 'utf-8')).toBe(original)
   })
@@ -167,12 +169,12 @@ describe('the dsh Cordis patch shape', () => {
     writeMcpEntry('dsh', file, LAUNCH)
     writeMcpEntry('dsh', file, LAUNCH) // idempotent rewrite
     const text = readFileSync(file, 'utf-8')
-    expect(text.match(/mcp-jianjioffice/g)?.length).toBe(1)
+    expect(text.match(/mcp-jianjingoffice/g)?.length).toBe(1)
   })
 })
 
 describe('MCP_SERVER_NAME consistency', () => {
-  it('the server name is jianjioffice across the shapes', () => {
-    expect(MCP_SERVER_NAME).toBe('jianjioffice')
+  it('the server name is jianjingoffice across the shapes', () => {
+    expect(MCP_SERVER_NAME).toBe('jianjingoffice')
   })
 })

@@ -1,4 +1,4 @@
-import type { TextOutline } from '@jianjioffice/docx-engine'
+import type { TextOutline } from '@jianjingoffice/docx-engine'
 
 /** CSS value for a w14:textOutline stroke (`-webkit-text-stroke`) */
 export function textOutlineCssValue(o: TextOutline): string {

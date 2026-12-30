@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { imageSearchTool, webSearchTool } from '@jianjioffice/ai-search'
+import { imageSearchTool, webSearchTool } from '@jianjingoffice/ai-search'
 import { flagBool, flagString } from '../args'
 import { aiSettingsPath, prepareCloud } from '../cloud'
 import { readImageSource } from '../formats/image-source'
@@ -11,7 +11,7 @@ import { CliError, EXIT } from '../result'
 export const searchCommand: CommandDef = {
   name: 'search',
   summary:
-    'Web or image search through the provider configured in JianjiOffice (JianjiOffice, Serper, Serply, SearchApi, Tavily, Parallel).',
+    'Web or image search through the provider configured in JianjingOffice (JianjingOffice, Serper, Serply, SearchApi, Tavily, Parallel).',
   usage: 'search <query> [--images [--out <dir>]] [--max <n>]',
   options: [
     { name: 'images', description: 'search images instead of web pages' },

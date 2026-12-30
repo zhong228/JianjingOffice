@@ -9,7 +9,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } fr
 import { pressCell } from './sheets-grid'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-macro.xlsm')
 
@@ -38,7 +38,7 @@ async function copyActiveCell(page: Page): Promise<string> {
 
 test.describe('sheets: macro-enabled workbook (.xlsm)', () => {
   test('opens, edits, and saves with the VBA project preserved verbatim', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-xlsm-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-xlsm-e2e-'))
     const workbook = join(scratch, 'macro.xlsm')
     await copyFile(FIXTURE, workbook)
     const vbaBefore = await zipEntry(workbook, 'xl/vbaProject.bin')

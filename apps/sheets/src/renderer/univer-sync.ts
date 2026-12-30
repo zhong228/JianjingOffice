@@ -56,24 +56,27 @@ import type {
   StyleColorInput,
   SetDataValidationOperation,
   SetHyperlinkOperation,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
 import {
   columnIndex,
   columnLabel,
   parseAddress,
   parseRange,
   rangeCellCount,
-} from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import { splitSheetRef, type CellBounds } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
-import { InMemoryWorkbookAdapter } from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
-import { normalizeStyleColor, resolveStyleColor } from '@jianjioffice/xlsx-gateway/domain/style-color'
-import { WORST_FIRST_ICON_SETS } from '@jianjioffice/xlsx-gateway/gateway/xlsx-cf'
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import { splitSheetRef, type CellBounds } from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
+import { InMemoryWorkbookAdapter } from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
+import {
+  normalizeStyleColor,
+  resolveStyleColor,
+} from '@jianjingoffice/xlsx-gateway/domain/style-color'
+import { WORST_FIRST_ICON_SETS } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-cf'
 import type {
   CellFormatState,
   CellScalar,
   CellState,
   WorkbookSnapshot,
-} from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import type {
   WorkbookCellStyle,
   WorkbookCfState,
@@ -129,8 +132,11 @@ import {
 import { isPlainArithmeticFormula } from './formula-cached-fallback'
 import { degradeQuadraticFormulaCells } from './formula-cost'
 import { extractFunctionNames } from './formula-functions'
-import { areasOnGrid } from '@jianjioffice/xlsx-gateway/shared/grid-bounds'
-import { DEFAULT_SHORT_DATE, setSystemShortDate } from '@jianjioffice/xlsx-gateway/shared/short-date'
+import { areasOnGrid } from '@jianjingoffice/xlsx-gateway/shared/grid-bounds'
+import {
+  DEFAULT_SHORT_DATE,
+  setSystemShortDate,
+} from '@jianjingoffice/xlsx-gateway/shared/short-date'
 import { getWorkbookMdw, REORDER_JOURNAL_MAX_CELLS, setWorkbookMdw } from './app-constants'
 import { excelRowPitchPx } from './autofit-line-pitch'
 import { batchWrapRowHeights, createUniverWrapMeasurer } from './wrap-row-height-batch'
@@ -4064,7 +4070,7 @@ async function loadRange(
       }
     } else if (isActiveSheet(runtime, sheetId)) {
       // every row is available: the streaming notice clears instead of
-      // lingering after the load with the session's internal file name (jianjioffice#2841)
+      // lingering after the load with the session's internal file name (jianjingoffice#2841)
       setMessage('')
     }
   } catch (error: unknown) {
@@ -5035,7 +5041,7 @@ export function usesLocaleDependentFunction(formula: string): boolean {
 /// Whether a formula's cached <v> must be kept instead of recalculated:
 /// Google-only, locale-dependent or unsupported functions, defined names and
 /// table references. The verdict only applies when the cell has a cache — with
-/// nothing to keep, the engine's attempt beats a blank cell (jianjioffice#2125).
+/// nothing to keep, the engine's attempt beats a blank cell (jianjingoffice#2125).
 const keepsCacheMemo = new Map<string, boolean>()
 
 /// Window onto the running formula engine's function registry. Installed
@@ -5660,7 +5666,7 @@ function evictWorksheetCells(
     // SELECTION — conditional formatting strips the selected cells from
     // every rule, a rule-range rectangle decomposition that costs seconds
     // per eviction on wide rules and permanently fragments the rule
-    // (jianjioffice#158). Eviction is internal bookkeeping; only cells move.
+    // (jianjingoffice#158). Eviction is internal bookkeeping; only cells move.
     // Engine-owned closure cells must survive the eviction ({} is a merge
     // no-op, so pinned cells stay untouched — clearing and re-installing a
     // formula re-dirties its whole dependency web).
@@ -6102,7 +6108,7 @@ interface PivotBand {
 
 /// Excel keeps pivot styling out of cell xfs entirely; paint the style bands
 /// resolved sidecar-side from pivotTableStyleInfo (calibrated against Excel
-/// for Mac: jianjioffice-sample/sheets/calib/pivot-style-truths.json).
+/// for Mac: jianjingoffice-sample/sheets/calib/pivot-style-truths.json).
 ///
 /// Precedence, lowest first: wholeTable, row stripe, column stripe,
 /// firstColumn (row-label columns), subheading / subtotal, header (+ the
@@ -9147,7 +9153,7 @@ export function lazyCellEditable(
 }
 
 /**
- * Applies an external-links update (jianjioffice#2109): installs the freshly
+ * Applies an external-links update (jianjingoffice#2109): installs the freshly
  * computed values into the recalc overlay so the grid shows them and the
  * next save writes them as the formulas' cached `<v>` — the stored `[n]`
  * formula text is untouched. Each cell's `kind` keeps its type: a boolean
@@ -9218,7 +9224,7 @@ export interface ExternalLinkLiteralJournal {
 type CellMatrix = { [row: number]: { [column: number]: ICellData | null } }
 
 /**
- * Breaks one link's cells in the model (jianjioffice#2109): every formula cell
+ * Breaks one link's cells in the model (jianjingoffice#2109): every formula cell
  * the usage scan reported becomes the literal its cached `<v>` holds, through
  * the set-range-values command so the edit journal records a literal
  * overwrite. A cell whose cache is an error or empty stays on the formula —

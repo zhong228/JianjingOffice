@@ -47,9 +47,9 @@ from fontTools.ttLib.woff2 import WOFF2FlavorData
 # Faces the docs renderer loads whose upstream Reserved Font Name ("Source"
 # for Noto CJK) is not the family name they ship under.
 DEFAULT_FONTS = [
-    "apps/docs/src/renderer/fonts/JianjiOfficeSansKR-Regular-subset.woff2",
-    "apps/docs/src/renderer/fonts/JianjiOfficeSerifKR-Regular-subset.woff2",
-    "apps/docs/src/renderer/fonts/JianjiOfficeCheLatinKR.woff2",
+    "apps/docs/src/renderer/fonts/JianjingOfficeSansKR-Regular-subset.woff2",
+    "apps/docs/src/renderer/fonts/JianjingOfficeSerifKR-Regular-subset.woff2",
+    "apps/docs/src/renderer/fonts/JianjingOfficeCheLatinKR.woff2",
     "apps/docs/src/renderer/fonts/NotoSansCJKsc-Regular-subset.woff2",
     "apps/docs/src/renderer/fonts/NotoSerifCJKsc-Regular-subset.woff2",
 ]

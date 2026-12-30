@@ -1,4 +1,4 @@
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import { useI18n } from '../i18n/locale'
 import { RbCommand } from './ribbon-command'
 import { WordIcon } from './word-icons'

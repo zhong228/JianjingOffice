@@ -1,7 +1,7 @@
 {
-  "name": "@jianjioffice/markdown",
-  "productName": "简极Office Markdown",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/markdown",
+  "productName": "简境Office Markdown",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "description": "Markdown editor module: TipTap block editor over plain .md files, hosted by shell tabs",
@@ -22,14 +22,14 @@
     "@codemirror/state": "^6.7.4",
     "@codemirror/view": "^6.43.11",
     "@fluentui/svg-icons": "1.1.346",
-    "@jianjioffice/agent-core": "*",
-    "@jianjioffice/ai-provider": "*",
-    "@jianjioffice/ai-search": "*",
-    "@jianjioffice/docx-engine": "*",
-    "@jianjioffice/electron-utils": "*",
-    "@jianjioffice/i18n": "*",
-    "@jianjioffice/project-store": "*",
-    "@jianjioffice/ui": "*",
+    "@jianjingoffice/agent-core": "*",
+    "@jianjingoffice/ai-provider": "*",
+    "@jianjingoffice/ai-search": "*",
+    "@jianjingoffice/docx-engine": "*",
+    "@jianjingoffice/electron-utils": "*",
+    "@jianjingoffice/i18n": "*",
+    "@jianjingoffice/project-store": "*",
+    "@jianjingoffice/ui": "*",
     "@lezer/highlight": "^1.2.3",
     "@tiptap/core": "3.31.0",
     "@tiptap/extension-bold": "3.31.0",
@@ -61,7 +61,7 @@
     "vite": "^7.3.8",
     "vitest": "^4.1.12"
   },
-  "author": "JianjiOffice",
+  "author": "JianjingOffice",
   "dependencies": {
     "@tiptap/extension-mathematics": "3.31.0",
     "katex": "^0.18.2",
@@ -69,6 +69,6 @@
     "mermaid": "^11.17.2",
     "wavedrom": "^3.7.0",
     "pdfjs-dist": "^6.2.108",
-    "@jianjioffice/agent-core": "*"
+    "@jianjingoffice/agent-core": "*"
   }
 }

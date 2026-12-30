@@ -18,7 +18,7 @@ describe('isInstallableSkillDir', () => {
     expect(isInstallableSkillDir('/etc/cron.d', vouched)).toBe(false)
     expect(isInstallableSkillDir('/Users/me/.ssh', vouched)).toBe(false)
     expect(isInstallableSkillDir('/home/me/.claude/skills-extra', vouched)).toBe(false)
-    expect(isInstallableSkillDir('/home/me/.claude/skills/jianjioffice', vouched)).toBe(false)
+    expect(isInstallableSkillDir('/home/me/.claude/skills/jianjingoffice', vouched)).toBe(false)
   })
 
   it('tolerates malformed input defensively', () => {

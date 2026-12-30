@@ -10,7 +10,7 @@
  * All geometry units = px (absolute target-canvas coordinates), with viewport
  * scale and nested group offsets already applied.
  */
-import type { Fill, Stroke } from '@jianjioffice/pptx-engine'
+import type { Fill, Stroke } from '@jianjingoffice/pptx-engine'
 import type { PlacedBox } from './coords'
 import type { PictureProjection } from './picture-3d'
 import type { ExtrusionRender, Scene3DProps } from './scene3d'

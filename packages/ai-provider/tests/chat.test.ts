@@ -38,7 +38,7 @@ describe('chatForProvider', () => {
 
   it('anthropic: replaces an HTML error body with a readable note', async () => {
     const html =
-      '<!doctype html>\n<html>\n<head><title>JianjiOffice</title></head><body>app shell</body></html>'
+      '<!doctype html>\n<html>\n<head><title>JianjingOffice</title></head><body>app shell</body></html>'
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(errorResponse(403, html)))
     const result = await chatForProvider('anthropic', { apiKey: 'k', model: 'm' }, 'sys', 'hi')
     expect(result.ok).toBe(false)
@@ -138,32 +138,42 @@ describe('chatForProvider', () => {
     )
   })
 
-  it('jianjioffice: routes by model prefix to the proxy endpoints', async () => {
+  it('jianjingoffice: routes by model prefix to the proxy endpoints', async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValue(jsonResponse({ content: [{ type: 'text', text: 'ok' }] }))
     vi.stubGlobal('fetch', fetchMock)
-    await chatForProvider('jianjioffice', { apiKey: 'gsk-k', model: 'claude-opus-4-7' }, 'sys', 'hi')
+    await chatForProvider(
+      'jianjingoffice',
+      { apiKey: 'gsk-k', model: 'claude-opus-4-7' },
+      'sys',
+      'hi',
+    )
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://api.jianjioffice.invalid/anthropic/v1/messages',
+      'https://api.jianjingoffice.invalid/anthropic/v1/messages',
       expect.anything(),
     )
     fetchMock.mockResolvedValue(jsonResponse({ choices: [{ message: { content: 'ok' } }] }))
-    await chatForProvider('jianjioffice', { apiKey: 'gsk-k', model: 'gpt-5.2' }, 'sys', 'hi')
+    await chatForProvider('jianjingoffice', { apiKey: 'gsk-k', model: 'gpt-5.2' }, 'sys', 'hi')
     expect(fetchMock).toHaveBeenLastCalledWith(
-      'https://api.jianjioffice.invalid/v1/chat/completions',
+      'https://api.jianjingoffice.invalid/v1/chat/completions',
       expect.anything(),
     )
   })
 
-  it('jianjioffice: stamps X-Agent-Type; direct vendors do not get it', async () => {
+  it('jianjingoffice: stamps X-Agent-Type; direct vendors do not get it', async () => {
     const fetchMock = vi
       .fn()
       .mockImplementation(async () => jsonResponse({ content: [{ type: 'text', text: 'ok' }] }))
     vi.stubGlobal('fetch', fetchMock)
-    await chatForProvider('jianjioffice', { apiKey: 'gsk-k', model: 'claude-opus-4-7' }, 'sys', 'hi')
+    await chatForProvider(
+      'jianjingoffice',
+      { apiKey: 'gsk-k', model: 'claude-opus-4-7' },
+      'sys',
+      'hi',
+    )
     expect((fetchMock.mock.calls[0]![1].headers as Record<string, string>)['X-Agent-Type']).toBe(
-      'jianjioffice',
+      'jianjingoffice',
     )
     fetchMock.mockClear()
     await chatForProvider('anthropic', { apiKey: 'k', model: 'claude-opus-4-7' }, 'sys', 'hi')

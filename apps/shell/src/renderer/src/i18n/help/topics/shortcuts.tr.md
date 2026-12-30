@@ -18,7 +18,6 @@ Her düzenleyicinin kendi tuş atamaları vardır ve bunlardan yalnızca birkaç
 - **Şerit anahtarı `Ctrl+F1`, macOS'te `⌥⌘R`.** Yalnız `F1`'e basmak hiçbir şey yapmaz — F1 kılavuzdur ve şerit tuşu bilerek onu paylaşmaz. `Ctrl+F1` macOS'te de kabul edilir, ancak `⌥⌘R` Office for Mac'in kullandığı tuştur.
 - **Klavye Kısayolları sayfası yalnızca Word'e aittir** (`⌘/`). Tam olarak aşağıdaki Word tablosunu listeler. Başka hiçbir düzenleyicide yoktur.
 
-
 - **`⌘O`, `⌘S` ve `⌘P` her düzenleyicinin arkasında ayrı ayrı uygulanmıştır** ve tam olarak aynı davranmazlar. Word'ün `⌘P`'si önce bir baskı önizlemesi yerleştirir, böylece basılan bir yaprak ekrandaki bir sayfaya eşit olur; PDF'ninki PDF yazdırma iletişim kutusunu açar; Sheets ve Slides'ın yine kendilerininki vardır.
 - **Geri kalanı uygulama başınadır.** Word sekmesi etkinken `⌘B` Word'ün Kalın'ıdır. Slides etkinken `⌘B` Slides'ın Kalın'ıdır ve ait olduğu menü alışık olduğunuz menü değildir. Bir atama yalnızca bir şey seçiliyken ya da belirli bir bölmede tetikleniyorsa Eylem sütunu bunu belirtir.
 
@@ -26,7 +25,7 @@ Her düzenleyicinin kendi tuş atamaları vardır ve bunlardan yalnızca birkaç
 
 - macOS sütunu tanıdık simgeleri kullanır: `⌘` Command, `⌥` Option, `⇧` Shift, `⌃` Control.
 - Windows / Linux sütunu bunları açık yazar: `Ctrl`, `Alt`, `Shift`.
-- JianjiOffice'in iki platformda gerçekten farklı tuşlara ihtiyaç duyduğu yerlerde tablo bunu gösterir. Yaygın durumlar Bul ve Değiştir için `⌃H` (macOS'te `⌘H` Gizle'ye aittir) ve Git için `⌥⌘G` tuşlarıdır.
+- JianjingOffice'in iki platformda gerçekten farklı tuşlara ihtiyaç duyduğu yerlerde tablo bunu gösterir. Yaygın durumlar Bul ve Değiştir için `⌃H` (macOS'te `⌘H` Gizle'ye aittir) ve Git için `⌥⌘G` tuşlarıdır.
 - Yalnızca bir seçimle çalışan bir tuş bileşimi, ayrı bir sütun yerine Eylem sütununda yazılır; böylece tablo üç sütun genişliğinde kalır.
 
 ## Word
@@ -271,7 +270,7 @@ F1 **Kullanıcı Kılavuzu**'nu açar, bu listeyi değil. Kısayol sayfası ⌘/
 
 ## Sheets
 
-JianjiOffice Sheets, Excel uyumlu bir kılavuzdur. Aşağıdaki kısayolların çoğu zaten bildiğiniz Excel kısayollarıdır.
+JianjingOffice Sheets, Excel uyumlu bir kılavuzdur. Aşağıdaki kısayolların çoğu zaten bildiğiniz Excel kısayollarıdır.
 
 > **Düzenleme kazanır.** Sheets'teki neredeyse her kısayol, bir hücreyi düzenlerken ya da **formül çubuğuna** yazarken yok sayılır; böylece yazma, imleci taşıma ve Backspace normal metin düzenleme anlamlarını korur. Bir tuş hiçbir şey yapmıyor gibi görünüyorsa düzenlemenin ortasında olup olmadığınıza bakın: önce Esc veya Enter'a basın, sonra yeniden deneyin. Seçim üzerinde çalışan komutlar da bir iletişim kutusu açıkken hiçbir şey yapmaz. Bir bileşim bu kuralın istisnasıysa tablo bunu belirtir.
 
@@ -399,7 +398,7 @@ Excel'in filtre kısayolu Ctrl+Shift+L, Windows ve Linux'ta hiçbir şey yapmaz.
 
 ## Slides
 
-JianjiOffice Slides, PowerPoint tarzı bir sunu düzenleyicisidir. Çoğu tuş nerede olursanız olun aynı şeyi yapar, ancak birkaçı odağa göre anlam değiştirir — bir metin kutusunun içinde ya da **küçük resim bölmesi**, **ana hat bölmesi** veya **slayt sıralayıcısı** klavye odağındayken. Bu durumlar Eylem sütununda belirtilmiştir.
+JianjingOffice Slides, PowerPoint tarzı bir sunu düzenleyicisidir. Çoğu tuş nerede olursanız olun aynı şeyi yapar, ancak birkaçı odağa göre anlam değiştirir — bir metin kutusunun içinde ya da **küçük resim bölmesi**, **ana hat bölmesi** veya **slayt sıralayıcısı** klavye odağındayken. Bu durumlar Eylem sütununda belirtilmiştir.
 
 ### Dosya ve uygulama
 
@@ -594,7 +593,7 @@ Escape katmanları teker teker çözer — önce açık iletişim kutusu, sonra 
 
 ## Markdown
 
-JianjiOffice Markdown, yanında canlı önizlemeyle Markdown düzenler.
+JianjingOffice Markdown, yanında canlı önizlemeyle Markdown düzenler.
 
 ### Dosya ve görünüm
 
@@ -635,7 +634,7 @@ Boş bir formül uygulamak bunun yerine bloğu siler. Düzenleyici, belgedeki he
 
 ## HTML
 
-JianjiOffice HTML, canlı önizlemenin yanında bir kod düzenleyicisi gösterir. Bir sayfa öğesi üzerinde çalışan tuşlar yalnızca önizlemenin kendisi klavye odağındayken uygulanır.
+JianjingOffice HTML, canlı önizlemenin yanında bir kod düzenleyicisi gösterir. Bir sayfa öğesi üzerinde çalışan tuşlar yalnızca önizlemenin kendisi klavye odağındayken uygulanır.
 
 ### Dosya ve kaynak görünümü
 

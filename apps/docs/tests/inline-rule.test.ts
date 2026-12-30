@@ -11,14 +11,14 @@ import {
   inlineRuleStyle,
   parseInlineRuleEl,
 } from '../src/renderer/editor/inline-rule'
-import { parseDocx, saveDocx, type HeaderFooter } from '@jianjioffice/docx-engine'
+import { parseDocx, saveDocx, type HeaderFooter } from '@jianjingoffice/docx-engine'
 import JSZip from 'jszip'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { blocksToPmDoc, pmDocToSavePlan } from '../src/renderer/editor/convert'
 import { executeOps } from '../src/renderer/ai/ops'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { ParsedDocFull, StyleInfo } from '@jianjioffice/docx-engine'
+import type { ParsedDocFull, StyleInfo } from '@jianjingoffice/docx-engine'
 
 ;(globalThis as { CSS?: unknown }).CSS ??= { escape: (s: string) => s }
 

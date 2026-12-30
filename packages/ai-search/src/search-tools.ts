@@ -1,7 +1,7 @@
 /**
  * ai:web-search / ai:image-search for the editors' main processes: reads
  * ai-settings.json live and turns the search provider choice into
- * SearchOptions — JianjiOffice keeps the historic chain (gsk when signed in and
+ * SearchOptions — JianjingOffice keeps the historic chain (gsk when signed in and
  * cloud tools are on, then env keys, then free Parallel MCP, then DuckDuckGo); a
  * selected custom provider runs first and skips gsk. Keenable's free endpoint
  * only runs when Keenable is the selected provider.
@@ -12,13 +12,13 @@ import {
   cloudToolsEnabled,
   type AiSearchProviderId,
   type AiSettings,
-} from '@jianjioffice/ai-provider'
+} from '@jianjingoffice/ai-provider'
 import { imageSearch, webSearch, type SearchOptions } from './index'
 import { readAiSettingsFile } from './media-tools'
 
 export function searchOptionsFromSettings(settings: AiSettings): SearchOptions {
   const provider = activeSearchProvider(settings)
-  if (provider === 'jianjioffice') return { useGsk: cloudToolsEnabled(settings) }
+  if (provider === 'jianjingoffice') return { useGsk: cloudToolsEnabled(settings) }
   const key = settings.search!.providers?.[provider]?.apiKey?.trim() ?? ''
   if (provider === 'parallel') return { useGsk: false, parallelKey: key, prefer: 'parallel' }
   if (provider === 'serply') return { useGsk: false, serplyKey: key, prefer: 'serply' }
@@ -44,7 +44,7 @@ export async function testSearchProvider(
   provider: AiSearchProviderId,
   apiKey: string,
 ): Promise<{ ok: boolean; error?: string }> {
-  if (provider === 'jianjioffice') return { ok: true }
+  if (provider === 'jianjingoffice') return { ok: true }
   apiKey = apiKey.trim()
   if (!apiKey && provider !== 'parallel' && provider !== 'keenable')
     return { ok: false, error: 'API key is empty' }
@@ -60,7 +60,7 @@ export async function testSearchProvider(
     keenableKey: provider === 'keenable' ? apiKey : '',
     prefer: provider,
   }
-  const r = await webSearch('JianjiOffice', 1, options)
+  const r = await webSearch('JianjingOffice', 1, options)
   if (r.method === provider) return { ok: true }
   return {
     ok: false,

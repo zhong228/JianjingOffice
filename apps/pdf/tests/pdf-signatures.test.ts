@@ -30,7 +30,7 @@ function makeP12(commonName: string): Uint8Array {
       value: forge.util.encodeUtf8(commonName),
       valueTagClass: forge.asn1.Type.UTF8,
     },
-    { name: 'organizationName', value: 'JianjiOffice' },
+    { name: 'organizationName', value: 'JianjingOffice' },
   ]
   cert.setSubject(attrs)
   cert.setIssuer(attrs)

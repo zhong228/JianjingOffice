@@ -1,4 +1,4 @@
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 
 /**
  * Docs' own Review / View / Draw glyphs (see word-icons.tsx for the grid
@@ -94,7 +94,7 @@ function Magnifier() {
 }
 
 /**
- * JianjiOffice's pencil, built upright round (0,0) and turned 45° so it lies
+ * JianjingOffice's pencil, built upright round (0,0) and turned 45° so it lies
  * tip down-left like Word's: a square end with one band, a straight body,
  * a short straight cone and a small solid lead. `end` / `body` / `tip` are
  * lengths along its axis.

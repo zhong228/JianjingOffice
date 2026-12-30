@@ -13,7 +13,7 @@ import {
   type HfParagraph,
   type HfPartInfo,
   type SectionInfo,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { hfDocJson, hfEditablePara, hfValueFromDoc } from '../src/renderer/editor/hf-editor'
 import { applyHfText, hfDetached, hfEditText } from '../src/renderer/editor/hf-text'

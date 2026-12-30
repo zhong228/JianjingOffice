@@ -7,7 +7,7 @@ export async function drawMetafiles(
   pictures: MetafilePicture[],
 ): Promise<{ key: string; dataUrl: string }[]> {
   // a converter of 200 KB that only a drawing with such pictures needs
-  const { metafileToDataUrl } = await import('@jianjioffice/docx-engine/metafile')
+  const { metafileToDataUrl } = await import('@jianjingoffice/docx-engine/metafile')
   const drawn: { key: string; dataUrl: string }[] = []
   for (const { key, mime, bytes, width, height } of pictures) {
     // twice the size it is shown at stays sharp when the board is zoomed in

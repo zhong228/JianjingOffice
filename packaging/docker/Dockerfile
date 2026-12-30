@@ -1,21 +1,21 @@
-# JianjiOffice headless batch conversion image (the batch-conversion slice of
-# the Docker ask, jianjioffice#1808; sibling of packaging/flatpak and
+# JianjingOffice headless batch conversion image (the batch-conversion slice of
+# the Docker ask, jianjingoffice#1808; sibling of packaging/flatpak and
 # packaging/nix): wraps the official release deb and drives the app's own
-# --headless-export entry point per file under Xvfb. No JianjiOffice source is
+# --headless-export entry point per file under Xvfb. No JianjingOffice source is
 # rebuilt here, so the conversion behavior is bit-for-bit the release's.
 #
 # Build:
-#   docker build -t jianjioffice-batch packaging/docker
+#   docker build -t jianjingoffice-batch packaging/docker
 # Convert every convertible document under ./docs into ./pdf:
-#   docker run --rm -v "$PWD/docs:/data:ro" -v "$PWD/pdf:/output" jianjioffice-batch
+#   docker run --rm -v "$PWD/docs:/data:ro" -v "$PWD/pdf:/output" jianjingoffice-batch
 # See packaging/docker/README.md for the knobs.
 #
-# On a new release bump JIANJIOFFICE_VERSION and JIANJIOFFICE_DEB_SHA256.
+# On a new release bump JIANJINGOFFICE_VERSION and JIANJINGOFFICE_DEB_SHA256.
 
 FROM debian:bookworm-slim
 
-ARG JIANJIOFFICE_VERSION=0.11.0
-ARG JIANJIOFFICE_DEB_SHA256=a59241bd30dcee12314990f7d438ec2bc4a5e93c5c1c242b203361529dc44c29
+ARG JIANJINGOFFICE_VERSION=0.11.0
+ARG JIANJINGOFFICE_DEB_SHA256=a59241bd30dcee12314990f7d438ec2bc4a5e93c5c1c242b203361529dc44c29
 
 # The deb's own Depends line pulls in the Electron runtime libraries (nss,
 # gtk, alsa, ...); curl is build-time only. fonts-noto-cjm/-core/-emoji so
@@ -23,11 +23,11 @@ ARG JIANJIOFFICE_DEB_SHA256=a59241bd30dcee12314990f7d438ec2bc4a5e93c5c1c242b2033
 # fonts into /usr/local/share/fonts for anything exotic.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends curl ca-certificates \
-  && curl -fsSL -o /tmp/jianjioffice.deb \
-       "https://github.com/zhong228/Jianjioffice/releases/download/v${JIANJIOFFICE_VERSION}/jianjioffice_${JIANJIOFFICE_VERSION}_amd64.deb" \
-  && echo "${JIANJIOFFICE_DEB_SHA256}  /tmp/jianjioffice.deb" | sha256sum -c - \
-  && apt-get install -y --no-install-recommends /tmp/jianjioffice.deb \
-  && rm -f /tmp/jianjioffice.deb \
+  && curl -fsSL -o /tmp/jianjingoffice.deb \
+       "https://github.com/zhong228/JianjingOffice/releases/download/v${JIANJINGOFFICE_VERSION}/jianjingoffice_${JIANJINGOFFICE_VERSION}_amd64.deb" \
+  && echo "${JIANJINGOFFICE_DEB_SHA256}  /tmp/jianjingoffice.deb" | sha256sum -c - \
+  && apt-get install -y --no-install-recommends /tmp/jianjingoffice.deb \
+  && rm -f /tmp/jianjingoffice.deb \
   && apt-get purge -y curl \
   && apt-get autoremove -y \
   && rm -rf /var/lib/apt/lists/*
@@ -53,16 +53,16 @@ RUN apt-get update \
 # app-update.yml is exactly how fork/PR builds disable the updater
 # (see apps/shell/electron-builder.cjs — no file, no auto-update), instead of
 # letting the app download and swap binaries under the package manager's feet.
-RUN rm -f /opt/JianjiOffice/resources/app-update.yml
+RUN rm -f /opt/JianjingOffice/resources/app-update.yml
 
 # chromium's setuid sandbox cannot work here (no setuid inside image layers),
 # so the entrypoint passes --no-sandbox; running as a non-root user keeps the
 # blast radius of that small. uid 1000 matches the first host user, which is
 # who usually owns the mounted volumes.
-RUN useradd -u 1000 -m jianjioffice \
+RUN useradd -u 1000 -m jianjingoffice \
   && mkdir -p /data /output \
-  && chown jianjioffice:jianjioffice /data /output
-USER jianjioffice
+  && chown jianjingoffice:jianjingoffice /data /output
+USER jianjingoffice
 
 COPY --chmod=755 batch-convert /usr/local/bin/batch-convert
 

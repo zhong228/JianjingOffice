@@ -4,7 +4,6 @@ Her düzenleyici AI panelini çağırabilir: bir şey seçin, bir yönerge verin
 
 ## Açma ve kullanma
 
-
 - Girişler: her düzenleyicinin şeridindeki **AI düğmesi**, bağlam menülerindeki **AI'ya Sor** veya işaretleme çubuğundaki AI'ya Sor.
 - Görevi düz bir dille tarif edin (bunu yeniden yaz / bu sütunu yüzdeye çevir / bu sayfayı yeniden düzenle...) ve Enter'a basın.
 - Yanıtlar **akış halinde** gösterilir; AI'nın araçlara ihtiyacı olduğunda (belgeyi okuma, düzenleme) bunları çalıştırır ve iş bitene kadar devam eder.
@@ -37,5 +36,5 @@ Her düzenleyici AI panelini çağırabilir: bir şey seçin, bir yönerge verin
 
 ## Gizlilik
 
-- Yönergeler ve ilgili belge içeriği **yapılandırdığınız model hizmetine** gider (JianjiOffice barındırmalı veya özel bir uç nokta, sonraki bölüm); yapılandırma yoksa gönderim de yoktur.
+- Yönergeler ve ilgili belge içeriği **yapılandırdığınız model hizmetine** gider (JianjingOffice barındırmalı veya özel bir uç nokta, sonraki bölüm); yapılandırma yoksa gönderim de yoktur.
 - Yerel dosyalar başka hiçbir yere yüklenmez; BYOK anahtarları bu makinedeki uygulama ayar dosyasında saklanır ve yalnızca istek başlıklarında gönderilir.

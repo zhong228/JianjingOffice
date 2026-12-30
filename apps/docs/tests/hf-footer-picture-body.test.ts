@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import type { HeaderFooter, HfImage, SectionInfo, SectionSettings } from '@jianjioffice/docx-engine'
+import type {
+  HeaderFooter,
+  HfImage,
+  SectionInfo,
+  SectionSettings,
+} from '@jianjingoffice/docx-engine'
 import { hfFloatPagePos, hfFooterBodyObstacles, hfStripGeom } from '../src/renderer/editor/hf-dom'
 import { seededHfObstacle } from '../src/renderer/editor/wrap-obstacles'
 import { hfPageBodyObstacles, sectionHfHeights } from '../src/renderer/hf-heights'

@@ -1,8 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-import { applyPlanToXlsx } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { CellState, ChangePlan } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+import { applyPlanToXlsx } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { CellState, ChangePlan } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 
 interface CorpusCase {
   fixture: string

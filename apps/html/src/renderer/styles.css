@@ -177,7 +177,7 @@ body,
   -webkit-app-region: drag;
 }
 
-html.jianjioffice-popover-open .ribbon-tabs {
+html.jianjingoffice-popover-open .ribbon-tabs {
   -webkit-app-region: no-drag;
 }
 
@@ -416,7 +416,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
   margin-left: 4px;
 }
 
-/* ---- the JianjiOffice AI entry ----
+/* ---- the JianjingOffice AI entry ----
  * The brand badge leads the band at 24px on the 32px plate, in full text ink.
  * It opens and closes the pane, which shows for itself whether it is open:
  * no pressed plate while it is, only the hover plate. */
@@ -431,7 +431,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
   background: transparent;
 }
 
-/* ---- split buttons (JianjiOffice AI, Pictures): as in Docs ----
+/* ---- split buttons (JianjingOffice AI, Pictures): as in Docs ----
  * Glyph + caption run the command; the ⌄ is its own 14px target flush
  * against the glyph plate and exactly as tall. Only the half under the pointer
  * lights up, on its own round plate; the ⌄ stays pressed while its menu is
@@ -481,7 +481,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
   background: var(--toolbar-pressed);
 }
 
-/* JianjiOffice AI: its caption is wider than its glyph, so glyph and ⌄ sit side
+/* JianjingOffice AI: its caption is wider than its glyph, so glyph and ⌄ sit side
    by side and the caption centres under both (Docs' rb-ai-split);
    the glyph button stays one target (display: contents keeps its glyph and
    caption inside it for clicks and :hover) and the grid takes the 3px drop */
@@ -529,7 +529,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
 
 /* ---- a band short of room (components/ribbon-fit.ts) ----
  * Spacing gives first; then the groups take the shared Office steps
- * (@jianjioffice/ui ribbon-group.css). */
+ * (@jianjingoffice/ui ribbon-group.css). */
 .ribbon-body.ribbon-tight {
   padding-inline: 6px;
 }
@@ -619,7 +619,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
 }
 
 /* ---- no scrollbar under the band: edge arrows instead ----
- * (@jianjioffice/ui ribbon-edge-scroll). The collapse chevron owns the band's
+ * (@jianjingoffice/ui ribbon-edge-scroll). The collapse chevron owns the band's
  * bottom corner on the side the band ends, so the arrow's plate stands just
  * inside it instead of under it. */
 .ribbon > .ribbon-edge-end:dir(ltr),
@@ -1046,15 +1046,15 @@ html.jianjioffice-popover-open .ribbon-tabs {
   white-space: nowrap;
 }
 
-/* JianjiOffice brand logo (shared by the collapsed entry and the AI panel title) */
-.jianjioffice-badge {
+/* JianjingOffice brand logo (shared by the collapsed entry and the AI panel title) */
+.jianjingoffice-badge {
   display: block;
   width: 22px;
   height: 22px;
   border-radius: 50%;
 }
 
-.ai-panel-title .jianjioffice-badge {
+.ai-panel-title .jianjingoffice-badge {
   width: 18px;
   height: 18px;
 }
@@ -3786,7 +3786,7 @@ textarea.brief-section-desc {
 }
 
 /* ---- ribbon menus: Docs' fly-out row ----
- * JianjiOffice AI ▸ Theme is a menu row of "16px glyph + name + ▶" whose
+ * JianjingOffice AI ▸ Theme is a menu row of "16px glyph + name + ▶" whose
  * directions fly out beside it on hover or keyboard focus, as Docs' Chart
  * family menu does. */
 .rb-menu .rb-menu-family {
@@ -3904,7 +3904,7 @@ textarea.brief-section-desc {
   border-bottom-color: var(--toolbar-hairline);
 }
 
-/* ---- the JianjiOffice entry holds still across editors ----
+/* ---- the JianjingOffice entry holds still across editors ----
  * It leads the band in every editor, so switching tabs must not move it: a
  * tight band keeps the entry's own inset, and compact density draws the mark
  * at 20px on the same spot everywhere. Change these numbers in all six. */

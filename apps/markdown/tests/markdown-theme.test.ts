@@ -20,7 +20,7 @@ describe('normalizeMarkdownTheme', () => {
   })
 })
 
-// zhong228/Jianjioffice#3170: themes the user adds as CSS files
+// zhong228/JianjingOffice#3170: themes the user adds as CSS files
 describe('user theme ids', () => {
   it('passes a user theme file through', () => {
     expect(normalizeMarkdownTheme('user:legal-brief.css')).toBe('user:legal-brief.css')

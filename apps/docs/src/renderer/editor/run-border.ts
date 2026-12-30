@@ -1,4 +1,4 @@
-import type { Run } from '@jianjioffice/docx-engine'
+import type { Run } from '@jianjingoffice/docx-engine'
 import { dkBorder } from './dark-page'
 
 type RunBorder = NonNullable<Run['bdr']>

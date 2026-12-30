@@ -76,8 +76,8 @@ const NOTE = {
     'Copyright (c) Microsoft Corporation. Licensed under the MIT License.\nhttps://github.com/microsoft/fluentui-system-icons',
   '@fluentui/svg-icons':
     'Copyright (c) 2020 Microsoft Corporation. Licensed under the MIT License.\nhttps://github.com/microsoft/fluentui-system-icons',
-  '@jianjioffice/cli':
-    'Copyright (c) JianjiOffice. Licensed under the MIT License.\nhttps://www.npmjs.com/package/@jianjioffice/cli',
+  '@jianjingoffice/cli':
+    'Copyright (c) JianjingOffice. Licensed under the MIT License.\nhttps://www.npmjs.com/package/@jianjingoffice/cli',
 }
 
 /**
@@ -121,7 +121,7 @@ function bareName(spec) {
   if (spec.startsWith('.') || spec.startsWith('/')) return null
   const parts = spec.split('/')
   const name = spec.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0]
-  if (BUILTIN.has(name) || name.startsWith('@jianjioffice/')) return null
+  if (BUILTIN.has(name) || name.startsWith('@jianjingoffice/')) return null
   // the specifier regex also fires on prose inside string concatenations
   return NPM_NAME.test(name) ? name : null
 }
@@ -256,7 +256,7 @@ const seed = importedNames()
 const { resolved, missing } = closure(seed)
 resolved.sort(([a], [b]) => a.localeCompare(b))
 
-let out = `JianjiOffice — Third-Party Software Notices
+let out = `JianjingOffice — Third-Party Software Notices
 
 This application includes third-party software components under the licenses
 reproduced below.
@@ -332,27 +332,27 @@ const FONTS = [
     '© Adobe / Google. This bundle ships a subset of the original fonts (reduced glyph coverage for size);\nno other modifications were made.',
   ],
   [
-    'JianjiOffice UI Kana JP (Noto Sans JP derivative)',
+    'JianjingOffice UI Kana JP (Noto Sans JP derivative)',
     'SIL OFL 1.1',
-    'Source: Noto Sans JP from https://github.com/notofonts/noto-cjk. Copyright 2014-2021 Adobe\n(http://www.adobe.com/), with Reserved Font Name "Source". This bundle ships Regular and Bold\ninstances subset to U+3000-30FF, with modified advances and horizontally condensed outlines to\nmatch Meiryo UI metrics and vertical metrics set to the Hiragino class. Renamed to JianjiOffice UI\nKana JP per OFL 1.1; the upstream Reserved Font Name is not used.',
+    'Source: Noto Sans JP from https://github.com/notofonts/noto-cjk. Copyright 2014-2021 Adobe\n(http://www.adobe.com/), with Reserved Font Name "Source". This bundle ships Regular and Bold\ninstances subset to U+3000-30FF, with modified advances and horizontally condensed outlines to\nmatch Meiryo UI metrics and vertical metrics set to the Hiragino class. Renamed to JianjingOffice UI\nKana JP per OFL 1.1; the upstream Reserved Font Name is not used.',
   ],
   [
-    'JianjiOffice PMincho Kana JP (Noto Serif JP derivative)',
+    'JianjingOffice PMincho Kana JP (Noto Serif JP derivative)',
     'SIL OFL 1.1',
-    'Source: Noto Serif JP from https://github.com/notofonts/noto-cjk. Copyright 2017-2022 Adobe\n(http://www.adobe.com/), with Reserved Font Name "Source". This bundle ships a Regular instance\nsubset to kana and Japanese punctuation, with modified advances and re-centred (where needed\nhorizontally narrowed) outlines to match MS PMincho metrics and vertical metrics set to the\nHiragino class. Renamed to JianjiOffice PMincho Kana JP per OFL 1.1; the upstream Reserved Font\nName is not used.',
+    'Source: Noto Serif JP from https://github.com/notofonts/noto-cjk. Copyright 2017-2022 Adobe\n(http://www.adobe.com/), with Reserved Font Name "Source". This bundle ships a Regular instance\nsubset to kana and Japanese punctuation, with modified advances and re-centred (where needed\nhorizontally narrowed) outlines to match MS PMincho metrics and vertical metrics set to the\nHiragino class. Renamed to JianjingOffice PMincho Kana JP per OFL 1.1; the upstream Reserved Font\nName is not used.',
   ],
   [
-    'JianjiOffice Sans KR (Noto Sans CJK KR derivative)',
+    'JianjingOffice Sans KR (Noto Sans CJK KR derivative)',
     'SIL OFL 1.1',
     'Copyright 2014-2021 Adobe (http://www.adobe.com/), Google LLC, Reserved Font Name "Source".\nSubset with modified advance widths and horizontally transformed Noto CJK outlines to match measured\nKorean Office-family metrics; renamed per OFL 1.1. No Microsoft font outlines are included.',
   ],
   [
-    'JianjiOffice Serif KR (Noto Serif CJK KR derivative)',
+    'JianjingOffice Serif KR (Noto Serif CJK KR derivative)',
     'SIL OFL 1.1',
     'Copyright 2017-2024 Adobe (http://www.adobe.com/), Reserved Font Name "Source".\nSubset with modified advance widths and horizontally transformed Noto CJK outlines to match measured\nKorean Office-family metrics; renamed per OFL 1.1. No Microsoft font outlines are included.',
   ],
   [
-    'JianjiOffice Che Latin KR (Noto Sans CJK KR derivative)',
+    'JianjingOffice Che Latin KR (Noto Sans CJK KR derivative)',
     'SIL OFL 1.1',
     'Copyright 2014-2021 Adobe (http://www.adobe.com/), Google LLC, Reserved Font Name "Source".\nASCII subset with fixed 0.5em advances and horizontally transformed Noto CJK outlines; Microsoft\nDotumChe is used only as a metric reference. Renamed per OFL 1.1. No Microsoft outlines are included.',
   ],
@@ -372,32 +372,32 @@ const FONTS = [
     'Copyright 2017 IBM Corp., with Reserved Font Name "Plex". The bundle ships the upstream\nRegular and Bold static TTFs unmodified under their own name, so the Reserved Font Name\nclause does not apply.',
   ],
   [
-    'JianjiOffice Gothic KR (NanumGothic derivative)',
+    'JianjingOffice Gothic KR (NanumGothic derivative)',
     'SIL OFL 1.1',
     `${GOTHIC_KR_COPYRIGHT}\nSubset with unmodified metrics; renamed per OFL 1.1.`,
   ],
   [
-    'JianjiOffice Poppins (Poppins derivative)',
+    'JianjingOffice Poppins (Poppins derivative)',
     'SIL OFL 1.1',
     'Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins).\nLatin subset with unmodified metrics and advances; renamed.',
   ],
   [
-    'JianjiOffice DM Sans (DM Sans derivative)',
+    'JianjingOffice DM Sans (DM Sans derivative)',
     'SIL OFL 1.1',
     'Copyright 2014-2017 Indian Type Foundry (info@indiantypefoundry.com). Copyright 2019 Google LLC.\nLatin subset with unmodified metrics and advances; renamed.',
   ],
   [
-    'JianjiOffice Barlow (Barlow derivative)',
+    'JianjingOffice Barlow (Barlow derivative)',
     'SIL OFL 1.1',
     'Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow).\nLatin subset with unmodified metrics and advances; renamed.',
   ],
   [
-    'JianjiOffice Tamil (Noto Sans Tamil derivative)',
+    'JianjingOffice Tamil (Noto Sans Tamil derivative)',
     'SIL OFL 1.1',
     '© The Noto Project Authors, original Reserved Font Name "Noto". Modified advance widths;\nrenamed per OFL 1.1.',
   ],
   [
-    'JianjiOffice Bengali (Noto Sans Bengali derivative)',
+    'JianjingOffice Bengali (Noto Sans Bengali derivative)',
     'SIL OFL 1.1',
     '© The Noto Project Authors, original Reserved Font Name "Noto". Modified advance widths;\nrenamed per OFL 1.1.',
   ],

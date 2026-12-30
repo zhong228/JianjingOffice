@@ -12,22 +12,26 @@ const pdfjsRoot = dirname(dirname(require.resolve('pdfjs-dist/package.json')))
 const pdfjsDir = (sub: string) => normalizePath(join(pdfjsRoot, 'pdfjs-dist', sub))
 
 export default defineConfig({
-  // @jianjioffice/i18n ships as TS source; pdf-lib's package only includes out/** — both must be bundled
+  // @jianjingoffice/i18n ships as TS source; pdf-lib's package only includes out/** — both must be bundled
   main: {
     plugins: [
       externalizeDepsPlugin({
         exclude: [
-          '@jianjioffice/i18n',
+          '@jianjingoffice/i18n',
           'pdf-lib',
-          '@jianjioffice/electron-utils',
-          '@jianjioffice/font-metrics',
+          '@jianjingoffice/electron-utils',
+          '@jianjingoffice/font-metrics',
         ],
       }),
     ],
   },
   preload: {
     // i18n and electron-utils ship as TS source — must be bundled, not left external
-    plugins: [externalizeDepsPlugin({ exclude: ['@jianjioffice/i18n', '@jianjioffice/electron-utils'] })],
+    plugins: [
+      externalizeDepsPlugin({
+        exclude: ['@jianjingoffice/i18n', '@jianjingoffice/electron-utils'],
+      }),
+    ],
   },
   renderer: {
     plugins: [

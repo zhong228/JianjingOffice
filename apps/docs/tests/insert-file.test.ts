@@ -6,7 +6,7 @@ import {
   docxRootNamespaces,
   parseDocx,
   type NoteInfo,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   buildDocx,
   IMAGE_PARAGRAPH_XML,

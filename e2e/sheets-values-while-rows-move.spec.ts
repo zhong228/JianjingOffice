@@ -51,21 +51,21 @@ interface Facade {
 }
 
 test('sheets: the formulas of a sheet keep their values while a row is inserted', async () => {
-  const path = join(await mkdtemp(join(tmpdir(), 'jianjioffice-moved-values-')), 'moved.xlsx')
+  const path = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-moved-values-')), 'moved.xlsx')
   await writeFile(path, await workbook())
   const launched = await launchShell({
     onboardingSeen: true,
     videoDir: 'sheets-values-while-rows-move',
     openFile: path,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
   })
   try {
     const page = await waitForPageWithUrl(launched.app, '://sheets/')
     /** The different contents of B1 and C1 in the next two seconds. */
     const seen = (insert: boolean): Promise<string[]> =>
       page.evaluate(async (insert) => {
-        const debug = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+          .__jianjingofficeDebug
         const sheet = debug?.univerAPI.getActiveWorkbook()?.getActiveSheet()
         if (insert) sheet?.insertRowsBefore(1, 1)
         const contents = new Set<string>()

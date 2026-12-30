@@ -10,9 +10,9 @@ import {
   RibbonExpandButton,
   useDismissablePopover,
   useRibbonCollapse,
-} from '@jianjioffice/ui'
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
-import { RIBBON_GROUP_LABELS } from '@jianjioffice/ui/ribbon-group-labels'
+} from '@jianjingoffice/ui'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
+import { RIBBON_GROUP_LABELS } from '@jianjingoffice/ui/ribbon-group-labels'
 import { useI18n } from '../i18n/locale'
 import {
   MARKDOWN_THEME_IDS,
@@ -22,7 +22,7 @@ import {
 } from '../../shared/markdown-theme'
 import type { MarkdownPageSize } from '../../shared/markdown-page'
 import type { StringKey } from '../i18n/locale'
-import { JianjiOfficeMark } from '../ai/AiPanel'
+import { JianjingOfficeMark } from '../ai/AiPanel'
 import { uiOp, type BlockType, type ListKind, type StylableMark } from '../editor/ops'
 import { installRibbonFit } from './ribbon-fit'
 import { IconCaret, IconCheck, IconRedo, IconSave, IconUndo } from './icons'
@@ -39,7 +39,7 @@ interface Props {
   onToggleAutoSave: (on: boolean) => void
   imageEnabled: boolean
   onInsertImage: () => void
-  /** open the image host configuration (jianjioffice#388) */
+  /** open the image host configuration (jianjingoffice#388) */
   onImageHost: () => void
   frontmatterOpen: boolean
   onToggleFrontmatter: () => void
@@ -60,7 +60,7 @@ interface Props {
   onToggleSpellcheck: () => void
   mdTheme: MarkdownTheme
   onMarkdownTheme: (theme: MarkdownTheme) => void
-  /** themes from CSS files in the themes folder (jianjioffice#3170) */
+  /** themes from CSS files in the themes folder (jianjingoffice#3170) */
   userThemes?: UserMarkdownThemeInfo[]
   onOpenThemesFolder?: () => void
   mdPageSize: MarkdownPageSize
@@ -289,7 +289,7 @@ function ThemePicker({
   )
 }
 
-/** Page geometry (jianjioffice#2950): the reading width follows the picked sheet and the
+/** Page geometry (jianjingoffice#2950): the reading width follows the picked sheet and the
     PDF export prints on it. 'auto' keeps the stock reading width. */
 function PageSizePicker({
   mdPageSize,
@@ -477,7 +477,7 @@ function SmallBtn({
 }
 
 /**
- * JianjiOffice AI as one split button, as on the Docs ribbon (Home ▸ JianjiOffice AI):
+ * JianjingOffice AI as one split button, as on the Docs ribbon (Home ▸ JianjingOffice AI):
  * the glyph half opens and closes the panel, the ⌄ lists the one-click AI
  * actions. Those need text to work on, so they stay greyed out on an empty
  * document and wherever the block editor is not the one being edited.
@@ -521,14 +521,14 @@ function AiSplit({
         }}
       >
         <span className="rb-big-icon">
-          <JianjiOfficeMark size={26} />
+          <JianjingOfficeMark size={26} />
         </span>
-        <span>JianjiOffice</span>
+        <span>JianjingOffice</span>
       </button>
       <button
         type="button"
         className={`rb-big-split-caret${open ? ' active' : ''}`}
-        aria-label="JianjiOffice"
+        aria-label="JianjingOffice"
         aria-haspopup="menu"
         aria-expanded={open}
         disabled={disabled}
@@ -538,7 +538,7 @@ function AiSplit({
         <IconCaret />
       </button>
       {open && (
-        <div className="rb-drop-menu md-ai-menu" role="menu" aria-label="JianjiOffice">
+        <div className="rb-drop-menu md-ai-menu" role="menu" aria-label="JianjingOffice">
           {presets.map((p) => (
             <button
               key={p.kind}
@@ -776,7 +776,7 @@ export function Ribbon({
         <RibbonExpandButton state={collapse} label={t('ribbonExpand')} />
       </div>
 
-      {/* JianjiOffice AI: one split, as Home ▸ JianjiOffice AI on the Docs ribbon */}
+      {/* JianjingOffice AI: one split, as Home ▸ JianjingOffice AI on the Docs ribbon */}
       <div className="ribbon-body ribbon-ai-card">
         <div className="ribbon-group rb-ai-group">
           <div className="ribbon-group-items">

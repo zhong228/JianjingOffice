@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import type { ParaBorderLine, SectionSettings } from '@jianjioffice/docx-engine'
+import type { ParaBorderLine, SectionSettings } from '@jianjingoffice/docx-engine'
 import { NONE } from '../../shared/commands'
 import {
   BORDER_SIDES,
@@ -20,7 +20,7 @@ import { useI18n, type StringKey } from '../i18n/locale'
 import { useSystemFontFamilies } from '../system-fonts'
 import { ColorDropdown } from './ColorDropdown'
 import { useModalKeys } from './modal-keys'
-import { NumberSpin } from '@jianjioffice/ui'
+import { NumberSpin } from '@jianjingoffice/ui'
 import {
   BorderOptionsSheet,
   PageBorderDialog,

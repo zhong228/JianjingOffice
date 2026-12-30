@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { ColorDropdown as SharedColorDropdown } from '@jianjioffice/ui'
+import { ColorDropdown as SharedColorDropdown } from '@jianjingoffice/ui'
 import { usePaletteStrings } from './ribbon-color-palette'
 
 /** The shared colour list with Docs' palette strings */

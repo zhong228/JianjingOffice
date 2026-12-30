@@ -1,6 +1,6 @@
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react'
-import { mergeFieldInstruction } from '@jianjioffice/docx-engine'
+import { mergeFieldInstruction } from '@jianjingoffice/docx-engine'
 import type { MergeDataSource } from '../../shared/ipc'
 import { useI18n } from '../i18n/locale'
 import { IconCaret } from './icons'
@@ -14,7 +14,7 @@ import type { MergeRange } from '../mail-merge/range'
  * of a record and the merge.
  *
  * The app holds what the user picked (the data source), which record the
- * preview shows and the merge panel; the tab runs the commands. jianjioffice#2097.
+ * preview shows and the merge panel; the tab runs the commands. jianjingoffice#2097.
  */
 
 export interface MailingsTabProps {

@@ -85,7 +85,9 @@ interface Scene {
 }
 
 async function openScene(name: string): Promise<Scene> {
-  const dir = realpathSync(mkdtempSync(join(process.env.TMPDIR ?? tmpdir(), 'jianjioffice-e2e-ctx-')))
+  const dir = realpathSync(
+    mkdtempSync(join(process.env.TMPDIR ?? tmpdir(), 'jianjingoffice-e2e-ctx-')),
+  )
   const userDataDir = join(dir, 'user-data')
   mkdirSync(userDataDir)
   const docPath = join(dir, 'scenes.docx')

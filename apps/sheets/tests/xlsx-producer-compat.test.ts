@@ -1,4 +1,4 @@
-/// Regression tests for jianjioffice#10: workbook.xml serialization styles that
+/// Regression tests for jianjingoffice#10: workbook.xml serialization styles that
 /// differ from Excel's (attribute order, numeric character references,
 /// relationship namespace prefix) are valid OOXML and must not break saves.
 import JSZip from 'jszip'
@@ -7,8 +7,8 @@ import { describe, expect, it } from 'vitest'
 import {
   applyCellEditsToXlsx,
   readBasicWorkbook,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import { parseSheetElements } from '@jianjioffice/xlsx-gateway/gateway/xlsx-sheets'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import { parseSheetElements } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-sheets'
 
 const CONTENT_TYPES =
   '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +

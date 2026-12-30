@@ -150,7 +150,12 @@ async function launch(
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en', ...more },
+    env: {
+      ...env,
+      JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'),
+      JIANJINGOFFICE_LANG: 'en',
+      ...more,
+    },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()
@@ -209,7 +214,7 @@ const mod = process.platform === 'darwin' ? 'Meta' : 'Control'
 
 test('a show started while text is being typed commits the text first: it is on the slide shown, and one undo takes it back', async () => {
   test.setTimeout(180_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-show-commit-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-show-commit-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx, [box('Plain', 'abcd'), box('Second', 'two')])
   const { app, page } = await launch(dir, pptx)
@@ -274,7 +279,7 @@ test('a show started while text is being typed commits the text first: it is on 
 
 test('a link to a slide of another presentation plays that presentation in the show, comes back after its end screen or on Esc, and keeps its ink in that file', async () => {
   test.setTimeout(180_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-show-linked-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-show-linked-'))
   const pptx = join(dir, 'deck.pptx')
   const other = join(dir, 'other.pptx')
   await buildPptx(
@@ -499,7 +504,7 @@ test('a link to a slide of another presentation plays that presentation in the s
 
 test('a kiosk show plays a presentation it links to as a kiosk too, and its end screen stays until a click goes back to the link', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-show-kiosk-linked-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-show-kiosk-linked-'))
   const pptx = join(dir, 'deck.pptx')
   const other = join(dir, 'other.pptx')
   await buildPptx(
@@ -582,11 +587,11 @@ test('a kiosk show plays a presentation it links to as a kiosk too, and its end 
 
 test('the audience window of Presenter View has the show menu on right-click, and the presenter carries out what is picked', async () => {
   test.setTimeout(180_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-show-audience-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-show-audience-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx, [box('A', 'one'), box('B', 'two'), box('C', 'three')])
   // Presenter View opens its audience window on a second display; here it shares the only one
-  const { app, page } = await launch(dir, pptx, { JIANJIOFFICE_E2E_AUDIENCE: '1' })
+  const { app, page } = await launch(dir, pptx, { JIANJINGOFFICE_E2E_AUDIENCE: '1' })
   try {
     const opened = app.waitForEvent('window')
     expect(await clickMenu(app, ['Slide Show', 'Presenter View'])).toBe('clicked')
@@ -713,7 +718,7 @@ test('the audience window of Presenter View has the show menu on right-click, an
 
 test("Presenter View plays a presentation a link leads to in both of its windows, with that presentation's notes and counter, and comes back to the link's slide", async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-presenter-linked-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-presenter-linked-'))
   const pptx = join(dir, 'deck.pptx')
   const other = join(dir, 'other.pptx')
   const [BLUE, RED, GREEN, PURPLE] = ['4472c4', 'c00000', '00b050', '7030a0'] as const
@@ -735,7 +740,7 @@ test("Presenter View plays a presentation a link leads to in both of its windows
     '',
     ['', 'notes of two', ''],
   )
-  const { app, page } = await launch(dir, pptx, { JIANJIOFFICE_E2E_AUDIENCE: '1' })
+  const { app, page } = await launch(dir, pptx, { JIANJINGOFFICE_E2E_AUDIENCE: '1' })
   try {
     await app.evaluate(({ dialog, shell }) => {
       const scope = globalThis as { __answer?: number; __asked?: string[]; __opened?: string[] }

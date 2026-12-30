@@ -5,7 +5,7 @@
  */
 import type { ActionCtx } from './action-context'
 import { flushActiveEdit } from './active-edit'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import type { PasteSlideMode, PasteSlideResult, PastedElements } from '../shared/ipc'
 import { groupsMatrix, inFlippedGroup, memberSlideBox } from './group-members'
 import { rangeSelection } from '../shared/slide-selection'

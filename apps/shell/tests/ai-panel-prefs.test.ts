@@ -5,7 +5,7 @@ import {
   aiPanelZoom,
   normalizeAiPanelPrefs,
   sameAiPanelPrefs,
-} from '@jianjioffice/ui/ai-panel-prefs'
+} from '@jianjingoffice/ui/ai-panel-prefs'
 
 describe('normalizeAiPanelPrefs', () => {
   it('falls back to defaults for missing or malformed input', () => {

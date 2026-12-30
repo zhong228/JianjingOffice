@@ -17,7 +17,7 @@ import * as arrangeActions from '../src/renderer/arrange-actions'
 import type { ActionCtx } from '../src/renderer/action-context'
 import { FIT_ORDERS, SPACING } from '../src/renderer/components/ribbon-fit'
 
-vi.mock('@jianjioffice/ui', () => ({ WORDART_PRESETS: [] }))
+vi.mock('@jianjingoffice/ui', () => ({ WORDART_PRESETS: [] }))
 vi.mock('../src/renderer/insert-presets', () => ({
   CHART_GALLERY: [],
   SMARTART_GALLERY: [],
@@ -81,7 +81,7 @@ describe('slides Home tab layout', () => {
 
   it('orders the groups as PowerPoint does, after the AI group', () => {
     const marks = [
-      'label="JianjiOffice"',
+      'label="JianjingOffice"',
       "label={t('ribbonGroupClipboard')}",
       "label={t('ribbonGroupSlides')}",
       "label={t('ribbonGroupFont')}",
@@ -116,7 +116,7 @@ describe('slides Home tab layout', () => {
   it('keeps the four AI controls in the AI group: one split button, its three actions in the ⌄ menu', () => {
     const start = homeSrc.indexOf('groupId="ai"')
     const group = homeSrc.slice(start, homeSrc.indexOf('</Group>', start))
-    // Docs' JianjiOffice AI split: the glyph half toggles the assistant
+    // Docs' JianjingOffice AI split: the glyph half toggles the assistant
     expect(group).toContain('rb-big rb-split ai-entry')
     expect(group).toContain("setInsertDrop((v) => (v === 'aiActions' ? null : 'aiActions'))")
     const at = [

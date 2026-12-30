@@ -1,18 +1,17 @@
 # Parancssor és ügynökök
 
-Minden telepítés tartalmaz egy `jianjioffice` parancsot, amely ugyanazokat a motorokat használja, mint az ablak — ugyanazokat az elemzőket, ugyanazt az írót, ugyanazt a renderelőt. Az alkalmazás által mentett fájl és a parancs által írt fájl ugyanolyan, és ami az alkalmazás AI-paneljének ellenőrzésén átmegy, az a parancson is átmegy.
+Minden telepítés tartalmaz egy `jianjingoffice` parancsot, amely ugyanazokat a motorokat használja, mint az ablak — ugyanazokat az elemzőket, ugyanazt az írót, ugyanazt a renderelőt. Az alkalmazás által mentett fájl és a parancs által írt fájl ugyanolyan, és ami az alkalmazás AI-paneljének ellenőrzésén átmegy, az a parancson is átmegy.
 
 ```sh
-jianjioffice --help          # every command
-jianjioffice guide slides    # the op reference, for writing your own
+jianjingoffice --help          # every command
+jianjingoffice guide slides    # the op reference, for writing your own
 ```
 
 Ez a teljes felület egyetlen képernyőn — minden parancs egy-egy soros leírással, majd a globális kapcsolók és a kilépési kódok:
 
-
 ## A parancs elérhetővé tétele
 
-macOS-en és Windowson az alkalmazáscsomagban található. Ha névvel szeretnéd használni, futtasd egyszer a `jianjioffice install-cli` parancsot: ez a becsomagolt binárist belinkeli a `PATH`-on szereplő egyik könyvtárba — macOS-en a `/usr/local/bin` könyvtárba, ha az nem Homebrew-előtag (a Homebrew saját könyvtárait soha nem érinti), egyébként a felhasználói bin könyvtárba —, Windowson pedig a felhasználói `PATH`-ba.
+macOS-en és Windowson az alkalmazáscsomagban található. Ha névvel szeretnéd használni, futtasd egyszer a `jianjingoffice install-cli` parancsot: ez a becsomagolt binárist belinkeli a `PATH`-on szereplő egyik könyvtárba — macOS-en a `/usr/local/bin` könyvtárba, ha az nem Homebrew-előtag (a Homebrew saját könyvtárait soha nem érinti), egyébként a felhasználói bin könyvtárba —, Windowson pedig a felhasználói `PATH`-ba.
 
 ## A fontosabb parancsok
 
@@ -30,26 +29,26 @@ macOS-en és Windowson az alkalmazáscsomagban található. Ha névvel szeretné
 | `merge`           | `{{key}}` helyőrzők kitöltése egy `.docx`, `.pptx` vagy `.xlsx` sablonban.                                                                                                                                                                                                 |
 | `capabilities`    | Megmutatja, mely felhőfunkciók vannak beállítva ezen a gépen.                                                                                                                                                                                                              |
 | `guide`           | Az op-referencia és a tervezési útmutatók, ugyanazokból a definíciókból generálva, amelyek alapján a végrehajtó ellenőriz — így nem térhet el attól, amit az `apply` elfogad. A `--json` az egyes opok sémájával együtt adja vissza.                                       |
-| `install-cli`     | A `jianjioffice` felvétele a `PATH`-ra.                                                                                                                                                                                                                                       |
-| `skill`           | Felsorolja a gépen megtalált kódoló ügynököket, és telepíti vagy frissíti bennük a JianjiOffice képességet.                                                                                                                                                                   |
+| `install-cli`     | A `jianjingoffice` felvétele a `PATH`-ra.                                                                                                                                                                                                                                  |
+| `skill`           | Felsorolja a gépen megtalált kódoló ügynököket, és telepíti vagy frissíti bennük a JianjingOffice képességet.                                                                                                                                                              |
 | `mcp`             | Minden parancs kiszolgálása Model Context Protocol-eszközként. Lásd: **Kódoló ügynök csatlakoztatása**.                                                                                                                                                                    |
 
 ## Szerkesztés: docs, sheets, slides
 
-A `jianjioffice docs`, a `jianjioffice sheet` és a `jianjioffice slides` mindegyike először egy alparancsot vár — `read`, `apply`, `check`, slides esetén pedig `audit`, `render`, `replace` —, és ugyanazt az írási útvonalat használja, mint az alkalmazás. Közös a szókincsük: az **op** egyetlen szerkesztés, a **spec** pedig sorrendben alkalmazott op-ok listája.
+A `jianjingoffice docs`, a `jianjingoffice sheet` és a `jianjingoffice slides` mindegyike először egy alparancsot vár — `read`, `apply`, `check`, slides esetén pedig `audit`, `render`, `replace` —, és ugyanazt az írási útvonalat használja, mint az alkalmazás. Közös a szókincsük: az **op** egyetlen szerkesztés, a **spec** pedig sorrendben alkalmazott op-ok listája.
 
 ```sh
-jianjioffice sheet read report.xlsx
-jianjioffice slides apply deck.pptx --ops ops.json --dry-run
-jianjioffice docs apply brief.docx --ops ops.json
+jianjingoffice sheet read report.xlsx
+jianjingoffice slides apply deck.pptx --ops ops.json --dry-run
+jianjingoffice docs apply brief.docx --ops ops.json
 ```
 
 A `--dry-run` megmondja, mit tenne egy köteg, de semmit sem ír ki — ez a legolcsóbb módja annak, hogy ellenőrizd a specet, mielőtt élesben lefut. Az alkalmazás AI-panelje pontosan ezekkel az opokkal dolgozik, így bármit, amit tőle kérhetsz, szkriptből is elvégezhetsz.
 
 ## Model Context Protocol
 
-A `jianjioffice mcp` minden parancsot MCP-eszközként szolgál ki, a `jianjioffice mcp install <agent|all>` pedig egy kódoló ügynök saját konfigurációjába regisztrálja. Erről bővebben lásd: **Kódoló ügynök csatlakoztatása**.
+A `jianjingoffice mcp` minden parancsot MCP-eszközként szolgál ki, a `jianjingoffice mcp install <agent|all>` pedig egy kódoló ügynök saját konfigurációjába regisztrálja. Erről bővebben lásd: **Kódoló ügynök csatlakoztatása**.
 
 ## Amit a parancs nem tesz
 
-A parancs olvassa és írja a fájlt. Nem az alkalmazás: nincs ablak, és az alkalmazáson belüli frissítési ablak sem vonatkozik rá. Ami az ablakot igényli — az AI-panel, a megjelenített dia minőségellenőrzése —, ahhoz meg kell várni, amíg megnyitod a fájlt. A `jianjioffice render` a pixeleket enélkül is megadja, a `jianjioffice slides` pedig önállóan ellenőrzi a bemutató elrendezését.
+A parancs olvassa és írja a fájlt. Nem az alkalmazás: nincs ablak, és az alkalmazáson belüli frissítési ablak sem vonatkozik rá. Ami az ablakot igényli — az AI-panel, a megjelenített dia minőségellenőrzése —, ahhoz meg kell várni, amíg megnyitod a fájlt. A `jianjingoffice render` a pixeleket enélkül is megadja, a `jianjingoffice slides` pedig önállóan ellenőrzi a bemutató elrendezését.

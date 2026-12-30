@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import {
   createBufferEntrySource,
   planCellEditsToXlsx,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetTableEdit } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetTableEdit } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 import { buildKitchenSinkFixture } from './fixture-builder'
 
 // The kitchen-sink fixture carries Table1 (A1:B2, columns A / hdr) on sheet Data.

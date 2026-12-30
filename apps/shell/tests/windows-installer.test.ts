@@ -9,24 +9,26 @@ describe('Windows NSIS installer script', () => {
     // NSIS SendMessage /TIMEOUT uses SMTO_NORMAL, stalling for the full timeout on every hung top-level window.
     expect(INSTALLER_NSH).not.toMatch(/SendMessage\s+\$\{HWND_BROADCAST\}/)
     expect(INSTALLER_NSH).toContain('!define SMTO_ABORTIFHUNG 0x0002')
-    expect(INSTALLER_NSH).toContain('!macro JianjiOfficeBroadcastEnvironmentChange')
+    expect(INSTALLER_NSH).toContain('!macro JianjingOfficeBroadcastEnvironmentChange')
     expect(INSTALLER_NSH).toContain(
       `System::Call 'user32::SendMessageTimeoutW(p \${HWND_BROADCAST}, i \${WM_WININICHANGE}, p 0, w "Environment", i \${SMTO_ABORTIFHUNG}, i 5000, p 0)'`,
     )
   })
 
   it('uses the SMTO_ABORTIFHUNG broadcast macro in both PATH install and uninstall functions', () => {
-    const addFn = INSTALLER_NSH.match(/Function JianjiOfficeAddToUserPath[\s\S]*?FunctionEnd/)?.[0]
+    const addFn = INSTALLER_NSH.match(
+      /Function JianjingOfficeAddToUserPath[\s\S]*?FunctionEnd/,
+    )?.[0]
     const removeFn = INSTALLER_NSH.match(
-      /Function un\.JianjiOfficeRemoveFromUserPath[\s\S]*?FunctionEnd/,
+      /Function un\.JianjingOfficeRemoveFromUserPath[\s\S]*?FunctionEnd/,
     )?.[0]
     expect(addFn).toBeDefined()
     expect(removeFn).toBeDefined()
-    expect(addFn).toContain('!insertmacro JianjiOfficeBroadcastEnvironmentChange')
-    expect(removeFn).toContain('!insertmacro JianjiOfficeBroadcastEnvironmentChange')
+    expect(addFn).toContain('!insertmacro JianjingOfficeBroadcastEnvironmentChange')
+    expect(removeFn).toContain('!insertmacro JianjingOfficeBroadcastEnvironmentChange')
   })
 
-  // jianjioffice#3324: the old version must outlive a failed or interrupted update
+  // jianjingoffice#3324: the old version must outlive a failed or interrupted update
   describe('silent update keeps the old version until the new one is complete', () => {
     const macro = (name: string): string => {
       const body = INSTALLER_NSH.match(new RegExp(`!macro ${name}\\b[\\s\\S]*?!macroend`))?.[0]
@@ -35,21 +37,23 @@ describe('Windows NSIS installer script', () => {
     }
 
     it('redirects only a silent update of an existing install, from the app-running hook', () => {
-      expect(macro('customCheckAppRunning')).toContain('!insertmacro JianjiOfficeBeginStagedUpdate')
-      const begin = macro('JianjiOfficeBeginStagedUpdate')
+      expect(macro('customCheckAppRunning')).toContain(
+        '!insertmacro JianjingOfficeBeginStagedUpdate',
+      )
+      const begin = macro('JianjingOfficeBeginStagedUpdate')
       expect(begin).toContain('${andIf} ${isUpdated}')
       expect(begin).toContain('${andIf} ${Silent}')
       expect(begin).toContain('${andIf} ${FileExists} "$INSTDIR\\${APP_EXECUTABLE_FILENAME}"')
-      expect(begin).toContain('StrCpy $INSTDIR "$INSTDIR${JIANJIOFFICE_STAGING_SUFFIX}"')
+      expect(begin).toContain('StrCpy $INSTDIR "$INSTDIR${JIANJINGOFFICE_STAGING_SUFFIX}"')
     })
 
     it('hides the old uninstaller from the template and puts it back straight after', () => {
-      expect(macro('JianjiOfficeBeginStagedUpdate')).toContain(
+      expect(macro('JianjingOfficeBeginStagedUpdate')).toContain(
         'DeleteRegValue SHELL_CONTEXT "${UNINSTALL_REGISTRY_KEY}" UninstallString',
       )
       const check = macro('customUnInstallCheck')
       expect(check).toContain(
-        'WriteRegStr SHELL_CONTEXT "${UNINSTALL_REGISTRY_KEY}" UninstallString "$jianjiofficeOldUninstall"',
+        'WriteRegStr SHELL_CONTEXT "${UNINSTALL_REGISTRY_KEY}" UninstallString "$jianjingofficeOldUninstall"',
       )
       // defining the macro replaces the template's own failure check
       expect(check).toContain('$(uninstallFailed)')
@@ -57,15 +61,15 @@ describe('Windows NSIS installer script', () => {
     })
 
     it('swaps with two renames, the old version first, and undoes the first when the second fails', () => {
-      const finish = macro('JianjiOfficeFinishStagedUpdate')
+      const finish = macro('JianjingOfficeFinishStagedUpdate')
       const retire = finish.indexOf(
-        'Rename "$jianjiofficeStagedFrom" "$jianjiofficeStagedFrom${JIANJIOFFICE_RETIRED_SUFFIX}"',
+        'Rename "$jianjingofficeStagedFrom" "$jianjingofficeStagedFrom${JIANJINGOFFICE_RETIRED_SUFFIX}"',
       )
       const promote = finish.indexOf(
-        'Rename "$jianjiofficeStagedFrom${JIANJIOFFICE_STAGING_SUFFIX}" "$jianjiofficeStagedFrom"',
+        'Rename "$jianjingofficeStagedFrom${JIANJINGOFFICE_STAGING_SUFFIX}" "$jianjingofficeStagedFrom"',
       )
       const undo = finish.indexOf(
-        'Rename "$jianjiofficeStagedFrom${JIANJIOFFICE_RETIRED_SUFFIX}" "$jianjiofficeStagedFrom"',
+        'Rename "$jianjingofficeStagedFrom${JIANJINGOFFICE_RETIRED_SUFFIX}" "$jianjingofficeStagedFrom"',
       )
       expect(retire).toBeGreaterThan(-1)
       expect(promote).toBeGreaterThan(retire)
@@ -76,46 +80,46 @@ describe('Windows NSIS installer script', () => {
 
     it('finishes the swap before the rest of customInstall uses $INSTDIR', () => {
       const install = macro('customInstall')
-      expect(install.indexOf('JianjiOfficeFinishStagedUpdate')).toBeLessThan(
+      expect(install.indexOf('JianjingOfficeFinishStagedUpdate')).toBeLessThan(
         install.indexOf('$INSTDIR\\resources\\cli'),
       )
     })
 
     it('puts back an app left under the retired name by an interrupted swap', () => {
       expect(macro('customInit')).toContain(
-        'Rename "$INSTDIR${JIANJIOFFICE_RETIRED_SUFFIX}" "$INSTDIR"',
+        'Rename "$INSTDIR${JIANJINGOFFICE_RETIRED_SUFFIX}" "$INSTDIR"',
       )
     })
   })
 
-  // jianjioffice#3199: a choice stored as Applications\<exe> shows the app icon for every file type
+  // jianjingoffice#3199: a choice stored as Applications\<exe> shows the app icon for every file type
   describe('file types chosen by browsing to the exe keep their own icon', () => {
     const macro = (name: string): string =>
       INSTALLER_NSH.match(new RegExp(`!macro ${name}\\b[\\s\\S]*?!macroend`))?.[0] ?? ''
 
     it('registers under Default apps every extension whose default class opens this install', () => {
-      const register = macro('JianjiOfficeRegisterDefaultApp')
+      const register = macro('JianjingOfficeRegisterDefaultApp')
       expect(register).toContain(
-        'WriteRegStr SHELL_CONTEXT "Software\\RegisteredApplications" "${PRODUCT_NAME}" "${JIANJIOFFICE_CAPABILITIES}"',
+        'WriteRegStr SHELL_CONTEXT "Software\\RegisteredApplications" "${PRODUCT_NAME}" "${JIANJINGOFFICE_CAPABILITIES}"',
       )
       // electron-builder writes the path unquoted; a quoted one is ours as well
       expect(register).toContain(
-        `StrCmp $R4 '$INSTDIR\\\${APP_EXECUTABLE_FILENAME} "%1"' jianjiofficeClassOurs`,
+        `StrCmp $R4 '$INSTDIR\\\${APP_EXECUTABLE_FILENAME} "%1"' jianjingofficeClassOurs`,
       )
       expect(register).toContain(
-        `StrCmp $R4 '"$INSTDIR\\\${APP_EXECUTABLE_FILENAME}" "%1"' 0 jianjiofficeClassLoop`,
+        `StrCmp $R4 '"$INSTDIR\\\${APP_EXECUTABLE_FILENAME}" "%1"' 0 jianjingofficeClassLoop`,
       )
       expect(register).toContain(
-        'WriteRegStr SHELL_CONTEXT "${JIANJIOFFICE_CAPABILITIES}\\FileAssociations" "$R1" "$R3"',
+        'WriteRegStr SHELL_CONTEXT "${JIANJINGOFFICE_CAPABILITIES}\\FileAssociations" "$R1" "$R3"',
       )
       // entries of a type dropped by a newer version do not linger
       expect(
-        register.indexOf('DeleteRegKey SHELL_CONTEXT "${JIANJIOFFICE_CAPABILITIES}"'),
+        register.indexOf('DeleteRegKey SHELL_CONTEXT "${JIANJINGOFFICE_CAPABILITIES}"'),
       ).toBeLessThan(register.indexOf('WriteRegStr'))
     })
 
     it('drops only a choice that names the type-less class of our own exe', () => {
-      const drop = macro('JianjiOfficeDropGenericChoice')
+      const drop = macro('JianjingOfficeDropGenericChoice')
       const deletes = drop.match(/DeleteRegKey[^\n]*/g) ?? []
       expect(deletes).toHaveLength(3)
       expect(drop.match(/== "Applications\\\$\{APP_EXECUTABLE_FILENAME\}"/g)).toHaveLength(2)
@@ -129,24 +133,24 @@ describe('Windows NSIS installer script', () => {
 
     it('repairs after the document types are registered, on install and on update', () => {
       const install = macro('customInstall')
-      expect(install.indexOf('JianjiOfficeFinishStagedUpdate')).toBeLessThan(
-        install.indexOf('JianjiOfficeRegisterDefaultApp'),
+      expect(install.indexOf('JianjingOfficeFinishStagedUpdate')).toBeLessThan(
+        install.indexOf('JianjingOfficeRegisterDefaultApp'),
       )
-      expect(install.indexOf('JianjiOfficeRegisterDefaultApp')).toBeLessThan(
+      expect(install.indexOf('JianjingOfficeRegisterDefaultApp')).toBeLessThan(
         install.indexOf('UPDATEFILEASSOC'),
       )
-      expect(macro('JianjiOfficeRegisterDefaultApp')).toContain(
-        '!insertmacro JianjiOfficeDropGenericChoice "$R9" "$R1" "$R3"',
+      expect(macro('JianjingOfficeRegisterDefaultApp')).toContain(
+        '!insertmacro JianjingOfficeDropGenericChoice "$R9" "$R1" "$R3"',
       )
       // an elevated all-users install runs as another account than the signed-in user
-      expect(macro('JianjiOfficeRegisterDefaultApp')).toContain('EnumRegKey $R9 HKU "" $R8')
+      expect(macro('JianjingOfficeRegisterDefaultApp')).toContain('EnumRegKey $R9 HKU "" $R8')
     })
 
     it('uninstall takes the Default apps entry away and leaves user choices alone', () => {
-      const unregister = macro('JianjiOfficeUnregisterDefaultApp')
+      const unregister = macro('JianjingOfficeUnregisterDefaultApp')
       // the uninstaller an update runs must not strip what the still-installed app relies on
       expect(macro('customUnInstall')).toMatch(
-        /\$\{IfNot\} \$\{isUpdated\}\s+!insertmacro JianjiOfficeUnregisterDefaultApp\s+\$\{EndIf\}/,
+        /\$\{IfNot\} \$\{isUpdated\}\s+!insertmacro JianjingOfficeUnregisterDefaultApp\s+\$\{EndIf\}/,
       )
       expect(unregister).toContain(
         'DeleteRegValue SHELL_CONTEXT "Software\\RegisteredApplications" "${PRODUCT_NAME}"',
@@ -154,10 +158,10 @@ describe('Windows NSIS installer script', () => {
       expect(unregister).not.toContain('UserChoice')
       // an extension default left naming a deleted class hides the machine's own default
       const release = unregister.indexOf('DeleteRegValue SHELL_CONTEXT "Software\\Classes\\$R1" ""')
-      expect(unregister).toContain('StrCmp $R3 $R2 0 jianjiofficeReleaseLoop')
+      expect(unregister).toContain('StrCmp $R3 $R2 0 jianjingofficeReleaseLoop')
       expect(release).toBeGreaterThan(-1)
       expect(release).toBeLessThan(
-        unregister.indexOf('DeleteRegKey SHELL_CONTEXT "${JIANJIOFFICE_CAPABILITIES}"'),
+        unregister.indexOf('DeleteRegKey SHELL_CONTEXT "${JIANJINGOFFICE_CAPABILITIES}"'),
       )
     })
   })

@@ -15,7 +15,7 @@ import {
   type Paragraph,
   type ParagraphFormatPatch,
   type TextRun,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import { equationRun, pastedEquation } from './equation-run'
 import type { EditParagraph } from './types'
 

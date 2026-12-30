@@ -14,14 +14,14 @@ import {
   parseRange,
   rangeCellCount,
   type RangeBounds,
-} from '@jianjioffice/xlsx-gateway/domain/cell-address'
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import {
   CHART_EDIT_TYPES,
   chartCellLimitError,
   chartDataFromColumns,
   chartDataFromValues,
-} from '@jianjioffice/xlsx-gateway/domain/chart-visual'
-import type { InMemoryWorkbookAdapter } from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
+} from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
+import type { InMemoryWorkbookAdapter } from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
 import {
   convertToValuesBatchError,
   copyTargetBounds,
@@ -32,15 +32,15 @@ import {
   workbookCommandBatchSchema,
   type PrimitiveOperation,
   type WorkbookOperation,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
-import type { ApplyOutcome, ChangePlan } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
-import { offsetFormulaRefs } from '@jianjioffice/xlsx-gateway/domain/formula-shift'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
+import type { ApplyOutcome, ChangePlan } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
+import { offsetFormulaRefs } from '@jianjingoffice/xlsx-gateway/domain/formula-shift'
 import {
   qualifierMatches,
   shiftCellArea,
   shiftFormulaText,
   StructuralShiftError,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-structure'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-structure'
 import { MAX_PATCH_ENTRY_BYTES } from '../shared/desktop-api'
 import { isSheetRemoved } from './edit-journal'
 import { cellKey, parseFormulaReferences } from './formula-closure'

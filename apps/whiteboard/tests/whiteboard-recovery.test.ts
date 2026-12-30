@@ -75,8 +75,8 @@ const electron = vi.hoisted(() => {
   }
 })
 vi.mock('electron', () => electron.module)
-vi.mock('@jianjioffice/electron-utils', async () => {
-  const { atomicWriteFile } = await import('@jianjioffice/electron-utils/atomic-write')
+vi.mock('@jianjingoffice/electron-utils', async () => {
+  const { atomicWriteFile } = await import('@jianjingoffice/electron-utils/atomic-write')
   return {
     atomicWriteFile,
     recoveryCopyDiskNewer: (copy: number, original: number) => original >= copy,

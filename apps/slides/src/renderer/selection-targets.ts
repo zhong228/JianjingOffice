@@ -1,4 +1,4 @@
-import type { RenderNode } from '@jianjioffice/pptx-render'
+import type { RenderNode } from '@jianjingoffice/pptx-render'
 import type { ElementTarget } from '../shared/ipc'
 import type { ActionCtx } from './action-context'
 import { isInkNode } from './ink'

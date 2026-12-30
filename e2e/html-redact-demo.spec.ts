@@ -82,7 +82,7 @@ async function hideSelection(page: import('@playwright/test').Page, label?: stri
 
 test('a reader can withhold a value in the source view without changing the page', async () => {
   test.setTimeout(180_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-redact-html-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-redact-html-'))
   const htmlPath = join(dir, 'page.html')
   await writeFile(htmlPath, SOURCE)
 

@@ -8,12 +8,15 @@
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
 
-import { applyCellEditsToXlsx } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+import { applyCellEditsToXlsx } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 import {
   ensureRelationshipNamespace,
   normalizeOoxmlPartPrefix,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-namespace'
-import { maxRelationshipId, parseSheetElements } from '@jianjioffice/xlsx-gateway/gateway/xlsx-sheets'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-namespace'
+import {
+  maxRelationshipId,
+  parseSheetElements,
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-sheets'
 
 const MAIN_NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
 const REL_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'

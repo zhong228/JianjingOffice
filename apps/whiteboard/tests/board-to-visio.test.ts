@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readVsdx, writeVsdx } from '@jianjioffice/vsdx-reader'
+import { readVsdx, writeVsdx } from '@jianjingoffice/vsdx-reader'
 import { boardToVisio } from '../src/main/board-to-visio'
 import { svgPath } from '../src/main/svg-path'
 import { visioToBoard } from '../src/main/visio-to-board'
@@ -451,7 +451,7 @@ describe('a board with pages', () => {
   const SIZE = { width: 800, height: 600 }
   const pages = (...held: Partial<Page>[]): Board =>
     boardSchema.parse({
-      format: 'jianjioffice-whiteboard',
+      format: 'jianjingoffice-whiteboard',
       version: 2,
       title: 'Flow',
       pages: held.map((page, index) => ({ id: `p${index + 1}`, shapes: [], ...page })),

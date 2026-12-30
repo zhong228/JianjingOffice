@@ -31,16 +31,16 @@ import {
   installRendererProtocol,
   registerRendererScheme,
   rendererUrl,
-} from '@jianjioffice/electron-utils'
-import { createI18n, getUiLang } from '@jianjioffice/i18n'
-import { generateImageTool, documentMediaRoots } from '@jianjioffice/ai-search'
+} from '@jianjingoffice/electron-utils'
+import { createI18n, getUiLang } from '@jianjingoffice/i18n'
+import { generateImageTool, documentMediaRoots } from '@jianjingoffice/ai-search'
 import { ImageExportSessions } from './image-export'
 import { printMarkdownPdf } from './print-pdf'
 import { atomicWriteFile } from './atomic-write'
 import {
   createDocumentDiskWatcher,
   type DocumentDiskWatcher,
-} from '@jianjioffice/electron-utils/disk-watch'
+} from '@jianjingoffice/electron-utils/disk-watch'
 import {
   copyImageIntoOwnedAssets,
   discardPendingOwnedAssets,
@@ -431,7 +431,7 @@ interface RuntimePaths {
   preloadPath: string
   rendererUrl?: string
   rendererFile?: string
-  /** Shell router used to open exported PDFs in a new JianjiOffice tab. */
+  /** Shell router used to open exported PDFs in a new JianjingOffice tab. */
   openGeneratedPath?: (path: string) => boolean
 }
 
@@ -1115,7 +1115,7 @@ function registerMarkdownIpc(): void {
       ),
   )
 
-  // ---- image host (jianjioffice#388): bring-your-own storage for pasted images,
+  // ---- image host (jianjingoffice#388): bring-your-own storage for pasted images,
   // with the local assets/ copy kept as the renderer's fallback ----
   const imageHostConfigPath = (): string => join(app.getPath('userData'), 'markdown-settings.json')
   const userThemesDir = (): string => join(app.getPath('userData'), USER_THEMES_DIR_NAME)
@@ -1159,7 +1159,7 @@ function registerMarkdownIpc(): void {
     createSafeStorageCipher(() => safeStorage),
     // Unpackaged runs only (development, tests, screenshots): behave like a
     // computer whose system cannot encrypt, to see what the dialog says there.
-    () => !app.isPackaged && process.env.JIANJIOFFICE_NO_SAFE_STORAGE === '1',
+    () => !app.isPackaged && process.env.JIANJINGOFFICE_NO_SAFE_STORAGE === '1',
   )
   // The installed app keeps the host in the settings file. An unpackaged run
   // keeps its own in a file beside it and leaves that entry alone, so that its
@@ -1219,7 +1219,7 @@ function registerMarkdownIpc(): void {
     }
   })
 
-  // ---- user themes: CSS files in <userData>/markdown-themes (jianjioffice#3170) ----
+  // ---- user themes: CSS files in <userData>/markdown-themes (jianjingoffice#3170) ----
   ipcMain.handle(MARKDOWN_CHANNELS.listUserThemes, () => listUserThemes(userThemesDir()))
   ipcMain.handle(MARKDOWN_CHANNELS.readUserTheme, (_e, id: unknown) =>
     readUserTheme(userThemesDir(), id),
@@ -1241,7 +1241,7 @@ function registerMarkdownIpc(): void {
     },
   )
 
-  // ---- page geometry (view width + PDF export sheet, jianjioffice#2950) ----
+  // ---- page geometry (view width + PDF export sheet, jianjingoffice#2950) ----
   ipcMain.handle(MARKDOWN_CHANNELS.getMarkdownPageSize, async (): Promise<MarkdownPageSize> => {
     try {
       const raw = JSON.parse(await readFile(imageHostConfigPath(), 'utf8'))
@@ -1591,7 +1591,7 @@ export function createMarkdownView(openPath?: string | null): WebContentsView {
   return view
 }
 
-/** Standalone window mode: `npm run dev -w @jianjioffice/markdown`, md path passed via argv */
+/** Standalone window mode: `npm run dev -w @jianjingoffice/markdown`, md path passed via argv */
 export function startMarkdownStandalone(): void {
   // A development entry: like the shell's unpackaged runs it keeps to Chromium's
   // mock keychain on macOS, so that the image host key (safeStorage) never

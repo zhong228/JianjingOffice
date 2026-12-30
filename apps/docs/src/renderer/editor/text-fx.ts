@@ -11,7 +11,7 @@ import {
   type TextReflection,
   type TextShadow,
   type ThemeColors,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   glowAndShadowDecl,
   liveTextFill,

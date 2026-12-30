@@ -18,7 +18,7 @@ Whiteboard est le septième éditeur, pour le brainstorming et les diagrammes su
 
 ## L’IA sur le tableau
 
-Whiteboard partage le panneau de discussion JianjiOffice avec Docs : décrivez un système, un processus ou une équipe et l’assistant dessine des logigrammes, des diagrammes en couloirs, des organigrammes, des cartes heuristiques, des architectures en couches ou des diagrammes de séquence sous forme d’objets que vous pouvez déplacer et restyler.
+Whiteboard partage le panneau de discussion JianjingOffice avec Docs : décrivez un système, un processus ou une équipe et l’assistant dessine des logigrammes, des diagrammes en couloirs, des organigrammes, des cartes heuristiques, des architectures en couches ou des diagrammes de séquence sous forme d’objets que vous pouvez déplacer et restyler.
 
 - Demandez à nouveau de recolorier, déplacer, relier ou annoter ce qui existe déjà — le panneau liste les modifications qu’il va effectuer, et rien ne change tant que vous ne les appliquez pas.
 - Des préréglages comme **Regrouper les notes adhésives par thème** partent des notes déjà présentes sur le tableau.

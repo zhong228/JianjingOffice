@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonHi } from '@jianjioffice/i18n'
+import { ribbonCommonHi } from '@jianjingoffice/i18n'
 
 export const hi = {
   ...ribbonCommonHi,
@@ -1441,7 +1441,7 @@ export const hi = {
   ribbonPasteFormatHtml: 'HTML प्रारूप',
   ribbonPasteFormatText: 'बिना स्वरूपित Unicode पाठ',
   ribbonPasteFormatPicture: 'चित्र (PNG)',
-  ribbonPasteFormatObject: 'JianjiOffice Slides ऑब्जेक्ट',
+  ribbonPasteFormatObject: 'JianjingOffice Slides ऑब्जेक्ट',
   ribbonAnimPainter: 'एनिमेशन पेंटर',
   ribbonAnimTrigger: 'ट्रिगर',
   ribbonAnimTriggerOnClickOf: 'इस पर क्लिक करने पर',

@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
-import { RUBY_ALIGNS, type RubyAlign } from '@jianjioffice/docx-engine'
+import { RUBY_ALIGNS, type RubyAlign } from '@jianjingoffice/docx-engine'
 import { RUBY_BASE_MAX, type RubyEdit, type RubyReading } from '../editor/phonetic-guide'
 import { fontFamiliesFor } from '../font-list'
 import { cssFontFamily } from '../text-layout/font-rules/css-chains'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { useModalKeys } from './modal-keys'
-import { SpinField, stepOnGrid } from '@jianjioffice/ui'
+import { SpinField, stepOnGrid } from '@jianjingoffice/ui'
 import { defaultReading, offersDefaultReading } from './phonetic-default-reading'
 
 /** Word names the two distributed placements by their spacing pattern, in every language */

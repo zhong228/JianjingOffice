@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PAGE_MARK, type HfParagraph } from '@jianjioffice/docx-engine'
+import { PAGE_MARK, type HfParagraph } from '@jianjingoffice/docx-engine'
 import {
   hfTabSegments,
   hfWithoutPageMarks,

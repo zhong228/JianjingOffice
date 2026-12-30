@@ -232,7 +232,7 @@ describe('whiteboard files of several pages, and of the version before pages', (
     color: '#fef08a',
     text,
   })
-  const base = { format: 'jianjioffice-whiteboard', title: 'Plan' }
+  const base = { format: 'jianjingoffice-whiteboard', title: 'Plan' }
 
   it('reads and changes the first page and writes the others back as they were', async () => {
     const dir = tempDir()

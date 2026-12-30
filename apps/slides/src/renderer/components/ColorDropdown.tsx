@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { ColorDropdown as SharedColorDropdown } from '@jianjioffice/ui'
+import { ColorDropdown as SharedColorDropdown } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 
 /** The shared colour list with Slides' palette strings */

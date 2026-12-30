@@ -11,7 +11,7 @@ import {
   type ThemeColors,
   type ThemeFonts,
   type ThemeFormat,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { TRACK_IGNORE } from './revisions'
 
 /**

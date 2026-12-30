@@ -1,5 +1,5 @@
 /* The spreadsheet engine's own boxes (sheet name error, input rejected, its Custom Sort, …) in the
-   look of @jianjioffice/ui/dialog.css. All of them, its confirms too, are drawn by one part of the
+   look of @jianjingoffice/ui/dialog.css. All of them, its confirms too, are drawn by one part of the
    engine, whose card has no name of its own: it is the only dialog with .univer-max-w-lg. The
    !important ones answer the engine's utility classes that carry it themselves. */
 

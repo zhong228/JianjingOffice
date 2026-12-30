@@ -15,11 +15,11 @@ export const he = {
   micOffState: 'המיקרופון כבוי — לחצו כדי להתחיל',
   noDocument: 'אין מסמך פתוח',
   fastNotReady:
-    'המודל המהיר לא הוגדר. התחברו ל-JianjiOffice, או מלאו את הפרטים תחת הגדרות \u203a כללי \u203a מודלים לשליטה קולית.',
+    'המודל המהיר לא הוגדר. התחברו ל-JianjingOffice, או מלאו את הפרטים תחת הגדרות \u203a כללי \u203a מודלים לשליטה קולית.',
   asrNotReady:
-    'זיהוי הדיבור לא הוגדר, ולכן פועלות רק פקודות מוקלדות. התחברו ל-JianjiOffice, או מלאו את הפרטים תחת הגדרות \u203a כללי \u203a מודלים לשליטה קולית.',
+    'זיהוי הדיבור לא הוגדר, ולכן פועלות רק פקודות מוקלדות. התחברו ל-JianjingOffice, או מלאו את הפרטים תחת הגדרות \u203a כללי \u203a מודלים לשליטה קולית.',
   ttsNotReady:
-    'התשובות הקוליות לא הוגדרו, ולכן התשובות מוצגות כטקסט בלבד. התחברו ל-JianjiOffice, או מלאו את הפרטים תחת הגדרות \u203a כללי \u203a מודלים לשליטה קולית.',
+    'התשובות הקוליות לא הוגדרו, ולכן התשובות מוצגות כטקסט בלבד. התחברו ל-JianjingOffice, או מלאו את הפרטים תחת הגדרות \u203a כללי \u203a מודלים לשליטה קולית.',
   micDenied: 'הגישה למיקרופון נדחתה.',
   micMissing: 'לא נמצא מיקרופון. חברו מיקרופון ונסו שוב.',
   micBusy: 'לא ניתן לפתוח את המיקרופון. ייתכן שאפליקציה אחרת משתמשת בו.',
@@ -53,26 +53,26 @@ export const he = {
   asr: 'זיהוי דיבור',
   tts: 'תשובות קוליות',
   fast: 'מודל מהיר',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'מודל ראשי',
   custom: 'מותאם אישית (תואם OpenAI)',
   voice: 'קול',
-  asrJianjiOffice: 'מזהה תוך כדי דיבור, דרך חשבון JianjiOffice שלכם.',
-  ttsJianjiOffice: 'קולות דרך חשבון JianjiOffice שלכם.',
-  fastJianjiOffice:
-    'DeepSeek V4.1 Flash Ultra-fast דרך חשבון JianjiOffice שלכם. מבין כל פקודה ובוחר את הפעולה.',
+  asrJianjingOffice: 'מזהה תוך כדי דיבור, דרך חשבון JianjingOffice שלכם.',
+  ttsJianjingOffice: 'קולות דרך חשבון JianjingOffice שלכם.',
+  fastJianjingOffice:
+    'DeepSeek V4.1 Flash Ultra-fast דרך חשבון JianjingOffice שלכם. מבין כל פקודה ובוחר את הפעולה.',
   fastMain:
     'משתמש במודל שנבחר תחת מודל AI (כעת: {model}). עליו לתמוך בקריאות לכלים ובקלט תמונות; מודל איטי יותר מאט כל פקודה.',
   fastMainNone: 'עדיין לא הוגדר מודל תחת מודל AI.',
   fastMainSignIn:
-    'המודל שנבחר תחת מודל AI הוא של JianjiOffice. התחברו ל-JianjiOffice, או בחרו שם מודל אחר.',
+    'המודל שנבחר תחת מודל AI הוא של JianjingOffice. התחברו ל-JianjingOffice, או בחרו שם מודל אחר.',
   asrUrlHint: 'חייב לספק את /audio/transcriptions',
   ttsUrlHint: 'חייב לספק את /audio/speech',
   fastUrlHint: 'חייב לספק את /chat/completions עם קריאות לכלים וקלט תמונות',
   signedOut:
-    'אינכם מחוברים ל-JianjiOffice. התחברו כדי להשתמש ב-JianjiOffice לשלושתם, או מלאו למטה ספקים משלכם.',
+    'אינכם מחוברים ל-JianjingOffice. התחברו כדי להשתמש ב-JianjingOffice לשלושתם, או מלאו למטה ספקים משלכם.',
   notSetUp: 'לא הוגדר',
-  needsSignIn: 'התחברו ל-JianjiOffice',
+  needsSignIn: 'התחברו ל-JianjingOffice',
   needs: 'לא הוגדרו: {blocks}',
   prefsTitle: 'העדפות שליטה קולית',
   shortcut: 'קיצור מקשים',

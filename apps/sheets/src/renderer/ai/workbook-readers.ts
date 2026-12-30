@@ -5,10 +5,13 @@
  * WorkbookReadContext closing over its refs.
  */
 import type { IRange } from '@univerjs/core'
-import { columnLabel, parseAddress } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import { columnLabel, parseAddress } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import { MAX_PATCH_ENTRY_BYTES } from '../../shared/desktop-api'
-import type { InMemoryWorkbookAdapter } from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
-import type { CellFormatState, CellScalar } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+import type { InMemoryWorkbookAdapter } from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
+import type {
+  CellFormatState,
+  CellScalar,
+} from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { planFileTableRegistrations } from '../file-tables'
 import { withCanonicalNumbers } from '../number-separators'
 import { toSelectionFormat } from '../selection-format'

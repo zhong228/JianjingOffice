@@ -27,7 +27,7 @@ import {
   type RuleOp,
 } from '../mail-merge/rules'
 import { validBookmarkName } from '../editor/cross-reference'
-import { dialogTitle } from '@jianjioffice/ui'
+import { dialogTitle } from '@jianjingoffice/ui'
 import { useModalKeys } from './modal-keys'
 
 const RULE_OP_LABELS: Record<RuleOp, StringKey> = {

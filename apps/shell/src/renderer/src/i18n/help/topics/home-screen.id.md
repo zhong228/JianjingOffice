@@ -1,14 +1,13 @@
 # Layar Beranda: tempat file Anda berada
 
-Beranda adalah halaman awal JianjiOffice: bilah navigasi di sebelah kiri, daftar file dan kartu pembuatan cepat di sebelah kanan.
-
+Beranda adalah halaman awal JianjingOffice: bilah navigasi di sebelah kiri, daftar file dan kartu pembuatan cepat di sebelah kanan.
 
 ## Navigasi bilah sisi
 
 - **Terbaru**: file yang baru saja Anda buka. Setiap baris diberi cap waktu — hari ini, kemarin, atau tanggalnya.
 - **Berbintang**: file yang Anda beri bintang. Arahkan kursor ke baris file lalu klik bintang untuk menambah atau menghapusnya. **Pindahkan ke grup** di menu ⋯ menyortir berkas berbintang ke grup bernama; tampilan Berbintang menyaring menurutnya.
 - **Ask AI**: panel basis pengetahuan — ajukan pertanyaan dan dapatkan jawaban yang mengutip berkas berbintang Anda (lihat di bawah).
-- **JianjiOffice Projects**: setelah masuk ke akun JianjiOffice, menampilkan proyek yang Anda buat dengan JianjiOffice AI di web; klik salah satunya untuk melanjutkan pengeditan di browser. Pencarian, pengurutan menurut waktu, penyegaran, dan muat lebih banyak tersedia.
+- **JianjingOffice Projects**: setelah masuk ke akun JianjingOffice, menampilkan proyek yang Anda buat dengan JianjingOffice AI di web; klik salah satunya untuk melanjutkan pengeditan di browser. Pencarian, pengurutan menurut waktu, penyegaran, dan muat lebih banyak tersedia.
 - **Folder**: direktori yang Anda tambahkan ke bilah sisi dengan **Tambah folder…**, atau Anda seret ke sana dari aplikasi file. Masing-masing menjadi akar yang bisa Anda buka, buat subfolder di dalamnya, ganti namanya, dan hapus; akar yang jadi luring ditampilkan sebagai tidak tersedia dan bisa dilepas dari daftar. **Folder baru** membuat folder lagi.
 
 Tidak ada entri Sampah di sini. File yang dihapus masuk ke tempat sampah sistem, dan memulihkannya adalah urusan sistem operasi.
@@ -35,7 +34,7 @@ Centang kotak pada sebuah baris, atau ⌘/ctrl-klik, untuk menyusun sebuah pilih
 Kotak pencarian di atas mencocokkan dua hal sekaligus:
 
 - **Nama file**: penyaringan cepat berdasarkan nama.
-- **Isi file**: JianjiOffice mengindeks file Anda di latar belakang (teks di dalam docx/xlsx/pptx/pdf/md/html), sehingga mencari teks isi pun menemukan file. Cakupan dan sakelarnya ada di pengaturan pencarian.
+- **Isi file**: JianjingOffice mengindeks file Anda di latar belakang (teks di dalam docx/xlsx/pptx/pdf/md/html), sehingga mencari teks isi pun menemukan file. Cakupan dan sakelarnya ada di pengaturan pencarian.
 
 ## Kartu Mulai cepat
 
@@ -60,12 +59,12 @@ Apa yang dilakukan tiap kartu:
 
 - Bintangi berkas dulu (jenis apa pun yang aplikasi baca); kepala panel menghitung korpus, dan basis kosong mengajak Anda membintangi sesuatu.
 - Jawaban mengutip berkas sumbernya; klik kutipan untuk membuka berkas di editornya.
-- Perlu masuk ke JianjiOffice. Percakapan disimpan secara lokal dan tetap ada setelah aplikasi dimulai ulang: bilah **Percakapan** di atas mencantumkan utas Anda berdasarkan pertanyaan pertama, dengan tombol **Percakapan baru** dan tombol hapus pada setiap chip. Setiap jawaban dapat disimpan sendiri-sendiri sebagai Markdown atau Word; setiap chip mengekspor percakapannya sebagai JSON, dan tombol ekspor pada bilah mengemas semua percakapan ke dalam berkas ZIP.
+- Perlu masuk ke JianjingOffice. Percakapan disimpan secara lokal dan tetap ada setelah aplikasi dimulai ulang: bilah **Percakapan** di atas mencantumkan utas Anda berdasarkan pertanyaan pertama, dengan tombol **Percakapan baru** dan tombol hapus pada setiap chip. Setiap jawaban dapat disimpan sendiri-sendiri sebagai Markdown atau Word; setiap chip mengekspor percakapannya sebagai JSON, dan tombol ekspor pada bilah mengemas semua percakapan ke dalam berkas ZIP.
 - Pencarian berjalan di indeks berkas lokal, seperti pencarian Beranda; berkas yang hilang diam-diam keluar dari korpus.
 - Grup hanya merapikan daftar Berbintang — basis pengetahuan selalu mencakup semua berkas berbintang.
 
-## Proyek cloud (JianjiOffice Projects)
+## Proyek cloud (JianjingOffice Projects)
 
-- Penggunaan pertama memerlukan masuk ke akun JianjiOffice Anda (alur device-code: JianjiOffice menampilkan kode, Anda menyelesaikan login di browser).
+- Penggunaan pertama memerlukan masuk ke akun JianjingOffice Anda (alur device-code: JianjingOffice menampilkan kode, Anda menyelesaikan login di browser).
 - Daftar proyek tersinkron dengan versi web; Buka di browser melompat ke sana untuk melanjutkan.
 - Tidak masuk tidak memengaruhi satu pun fitur lokal.

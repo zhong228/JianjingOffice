@@ -1,4 +1,4 @@
-import { printHtmlDocument, type PrintDialogWindow } from '@jianjioffice/electron-utils'
+import { printHtmlDocument, type PrintDialogWindow } from '@jianjingoffice/electron-utils'
 
 export type PrintWindow = PrintDialogWindow
 
@@ -13,7 +13,7 @@ export async function printSlidesHtml(
     html,
     window: win,
     fileName: 'slides.html',
-    dirPrefix: 'jianjioffice-slides-print-',
+    dirPrefix: 'jianjingoffice-slides-print-',
     platform,
     ...(printOptions ? { printOptions } : {}),
   })

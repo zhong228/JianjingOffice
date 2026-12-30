@@ -7,11 +7,11 @@
 import type {
   PivotAggregation,
   PivotShowDataAs,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-value-modes'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-value-modes'
 import {
   showDataAsNeedsBaseField,
   showDataAsNeedsBaseItem,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-value-modes'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-value-modes'
 
 export interface PivotField {
   readonly label: string

@@ -8,13 +8,17 @@ import { join } from 'node:path'
 
 import { BrowserWindow, dialog } from 'electron'
 
-import { isHeadlessMode, isHiddenExport, showSaveDialogWithMemory } from '@jianjioffice/electron-utils'
+import {
+  isHeadlessMode,
+  isHiddenExport,
+  showSaveDialogWithMemory,
+} from '@jianjingoffice/electron-utils'
 
 import { atomicWriteFile } from './atomic-write'
 import { joinPdfs } from './pdf-join'
 import { evenPageRanges, stitchPlan, type PageVariant } from './pdf-page-variants'
 import { printOptionsFor } from './print-options'
-import { printPdfViaCups, printToPdfOptionsFor } from '@jianjioffice/electron-utils/print-cups'
+import { printPdfViaCups, printToPdfOptionsFor } from '@jianjingoffice/electron-utils/print-cups'
 
 import type { IpcMainInvokeEvent, WebContents } from 'electron'
 import type { PDFDocument } from 'pdf-lib'
@@ -160,7 +164,7 @@ export async function printWorkbook(
     const printOpts = printOptionsFor(request)
     // A named printer prints silently, and Chromium's silent print on macOS
     // can drop the job outright — no queue entry, no callback error
-    // (jianjioffice#2347). Route through CUPS instead: printToPDF bakes the
+    // (jianjingoffice#2347). Route through CUPS instead: printToPDF bakes the
     // pages at the request's paper size and margins (print() takes CSS
     // pixels and microns, printToPDF inches), and lp spools a real,
     // diagnosable job.

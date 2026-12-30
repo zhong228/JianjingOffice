@@ -6,13 +6,13 @@ import {
   type RelSize,
   type RelSizeFrom,
   type SectionSettings,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type { ShapeSide, ShapeSizeGeometry } from '../editor/shape-size'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { pxToTwips, twipsToPx } from '../units'
 import { LengthInput } from './LengthInput'
 import { FormDialog } from './MenuDialogs'
-import { SpinField } from '@jianjioffice/ui'
+import { SpinField } from '@jianjingoffice/ui'
 
 const SIDE_TWIPS_MIN = 14
 const SIDE_TWIPS_MAX = 31680

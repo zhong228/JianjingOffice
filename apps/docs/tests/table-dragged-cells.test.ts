@@ -3,7 +3,7 @@ import { Editor } from '@tiptap/core'
 import type { Node as PmNode } from '@tiptap/pm/model'
 import { TextSelection, type EditorState } from '@tiptap/pm/state'
 import { CellSelection, mergeCells } from '@tiptap/pm/tables'
-import { buildBlankDocx, parseDocx } from '@jianjioffice/docx-engine'
+import { buildBlankDocx, parseDocx } from '@jianjingoffice/docx-engine'
 import { insertTableAt } from '../src/renderer/components/ribbon-tabs'
 import {
   blocksToPmDoc,

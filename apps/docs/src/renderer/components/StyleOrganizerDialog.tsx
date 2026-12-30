@@ -7,10 +7,10 @@ import {
   writeDocxStyles,
   type OrganizerStyle,
   type StyleUpsert,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { fetchDocBytes } from '../doc-bytes'
 import { useI18n } from '../i18n/locale'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { isSubmitEnter, useModalKeys } from './modal-keys'
 
 type Side = 'doc' | 'other'

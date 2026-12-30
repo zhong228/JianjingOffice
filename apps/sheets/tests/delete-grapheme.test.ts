@@ -1,4 +1,4 @@
-// jianjioffice#3166: Backspace/Delete remove one character in connected scripts
+// jianjingoffice#3166: Backspace/Delete remove one character in connected scripts
 import { describe, expect, it } from 'vitest'
 
 import {

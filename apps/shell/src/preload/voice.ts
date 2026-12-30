@@ -50,4 +50,4 @@ const api: VoiceWindowApi = {
   },
 }
 
-contextBridge.exposeInMainWorld('jianjiofficeVoice', api)
+contextBridge.exposeInMainWorld('jianjingofficeVoice', api)

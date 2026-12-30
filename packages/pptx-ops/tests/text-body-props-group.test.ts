@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { addElement, createBlankPptx, groupElements, openPptx } from '@jianjioffice/pptx-engine'
-import type { GroupElement, TextElement } from '@jianjioffice/pptx-engine'
+import { addElement, createBlankPptx, groupElements, openPptx } from '@jianjingoffice/pptx-engine'
+import type { GroupElement, TextElement } from '@jianjingoffice/pptx-engine'
 import { runTxn } from '../src/ops/executor'
 import '../src/ops/index'
 

@@ -1,4 +1,4 @@
-import type { ChartModel } from '@jianjioffice/pptx-engine/chart-part'
+import type { ChartModel } from '@jianjingoffice/pptx-engine/chart-part'
 import type { BlockLinkField, LinkFieldEdits } from './link-fields'
 import type { RevisionResolution, RevisionXmlMode, TrackedChangeRecord } from './revision-xml'
 import type { DocumentProperties } from './doc-properties'
@@ -584,7 +584,7 @@ export interface Run {
 }
 
 /** One comment from word/comments.xml (read-only display model). */
-/** a picture inside a comment: shown under the comment's text and saved back into it (jianjioffice#2040) */
+/** a picture inside a comment: shown under the comment's text and saved back into it (jianjingoffice#2040) */
 export interface CommentImage {
   mime: NewImage['mime']
   /** the picture bytes, base64 */
@@ -2722,7 +2722,7 @@ export interface TextboxParaDisplay extends ParaFormat {
    * record's summary for the review list, and the pre-change formatting
    * (modeled subset) a reject restores in the editor. The save-side revert
    * swaps the whole pPr for the record's old one read from the original
-   * bytes, so unmodeled properties revert faithfully too (jianjioffice#2892).
+   * bytes, so unmodeled properties revert faithfully too (jianjingoffice#2892).
    */
   pPrChangeInfo?: { id?: string; author?: string; date?: string }
   /** the formatting the record's old w:pPr carries (undefined when it has none) */

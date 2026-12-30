@@ -1,4 +1,4 @@
-import type { SectionSettings } from '@jianjioffice/docx-engine'
+import type { SectionSettings } from '@jianjingoffice/docx-engine'
 
 export type SideMargins = Pick<SectionSettings, 'marginLeft' | 'marginRight'>
 

@@ -6,10 +6,10 @@ import {
   viewOk,
   viewTimes,
   type ViewRequest,
-} from '@jianjioffice/ui/view-control'
+} from '@jianjingoffice/ui/view-control'
 import { clampZoomPercent, stepZoomPercent } from './zoom-range'
 
-/** Request/reply the shell relays from `jianjioffice open --range`, `jianjioffice selection` and voice control. */
+/** Request/reply the shell relays from `jianjingoffice open --range`, `jianjingoffice selection` and voice control. */
 export type ControlRequest =
   | { cmd: 'goto'; target: { kind: string; sheet?: string; range?: string } }
   | { cmd: 'selection' }

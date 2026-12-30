@@ -9,27 +9,27 @@ import {
   KOREAN_FAMILIES,
   SIMPLIFIED_CJK_FAMILIES,
   TRADITIONAL_CJK_FAMILIES,
-} from '@jianjioffice/i18n'
-import { BUILTIN_FONT_FAMILIES, partitionFontFamilies } from '@jianjioffice/ui'
-import type { FontScript } from '@jianjioffice/pipelines/slides/prompts'
+} from '@jianjingoffice/i18n'
+import { BUILTIN_FONT_FAMILIES, partitionFontFamilies } from '@jianjingoffice/ui'
+import type { FontScript } from '@jianjingoffice/pipelines/slides/prompts'
 import {
   familyKey as key,
   resolveFamily,
   scriptOfText,
-} from '@jianjioffice/pipelines/slides/font-resolve'
+} from '@jianjingoffice/pipelines/slides/font-resolve'
 import {
   deckStyleFamilies,
   formatDeckStyle,
   mapDeckStyleFamilies,
   parseDeckStyle,
-} from '@jianjioffice/pipelines/slides/deck-style'
+} from '@jianjingoffice/pipelines/slides/deck-style'
 
 export type { FontScript }
 export {
   resolveFamily,
   rewriteSpecFonts,
   scriptOfText,
-} from '@jianjioffice/pipelines/slides/font-resolve'
+} from '@jianjingoffice/pipelines/slides/font-resolve'
 
 export interface FontOption {
   family: string

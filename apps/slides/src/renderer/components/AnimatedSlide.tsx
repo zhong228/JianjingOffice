@@ -17,7 +17,7 @@ import type {
   RenderNode,
   RenderSlide,
   ShapeRenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import type { AnimationItem } from '../../shared/ipc'
 import {
   advanceSteps,

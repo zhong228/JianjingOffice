@@ -8,7 +8,7 @@
  */
 import { Editor } from '@tiptap/core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ParsedDocFull } from '@jianjioffice/docx-engine'
+import type { ParsedDocFull } from '@jianjingoffice/docx-engine'
 import { docStyleCss } from '../src/renderer/doc-style-css'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import { declaredStrutFace, resetStrutFaces } from '../src/renderer/text-layout/strut-face'
@@ -186,7 +186,7 @@ function stubMetricsCanvas(ascent: number, descent: number) {
 function mountBlankFace() {
   const style = document.createElement('style')
   style.textContent =
-    "@font-face { font-family: 'JianjiOffice PUA Blank'; src: url('./JianjiOfficePUABlank.woff2') format('woff2'); }"
+    "@font-face { font-family: 'JianjingOffice PUA Blank'; src: url('./JianjingOfficePUABlank.woff2') format('woff2'); }"
   document.head.appendChild(style)
 }
 
@@ -197,15 +197,15 @@ describe('docStyleCss grid strut face', () => {
     stubMetricsCanvas(1143, 286)
     mountBlankFace()
     const css = docStyleCss(parsedWith(GRID_SECT, 'ＭＳ 明朝'))
-    expect(css).toContain("@font-face { font-family:'JianjiOffice Grid Strut'")
+    expect(css).toContain("@font-face { font-family:'JianjingOffice Grid Strut'")
     expect(css).toContain('ascent-override:100.94%')
     expect(css).toContain('descent-override:29.06%')
-    expect(css).toContain('JianjiOfficePUABlank.woff2')
+    expect(css).toContain('JianjingOfficePUABlank.woff2')
     // the Office-private MS Mincho renders through a stand-in, so the
     // inheriting .doc-ea-strut paragraphs share the strut too
     expect(css).toContain(
       // !important: all-declared CJK paragraphs carry their chain inline and get the class too
-      ".doc-page :is(.doc-grid-strut,.doc-ea-strut) { font-family:var(--doc-strut-face,'JianjiOffice Grid Strut'),var(--doc-grid-strut-tail,serif) !important }",
+      ".doc-page :is(.doc-grid-strut,.doc-ea-strut) { font-family:var(--doc-strut-face,'JianjingOffice Grid Strut'),var(--doc-grid-strut-tail,serif) !important }",
     )
     expect(css).toContain('--doc-grid-strut-tail:')
     // a typed grid paces the line: runs keep the paragraph's box
@@ -221,10 +221,10 @@ describe('docStyleCss grid strut face', () => {
       docStyleCss(parsedWith(GRID_SECT)),
       docStyleCss(parsedWith(null, 'Century')),
     ]) {
-      expect(css).not.toContain("@font-face { font-family:'JianjiOffice Grid Strut'")
+      expect(css).not.toContain("@font-face { font-family:'JianjingOffice Grid Strut'")
       expect(css).not.toContain('.doc-ea-strut')
       expect(css).toContain(
-        ".doc-page :is(.doc-grid-strut) { font-family:var(--doc-strut-face,'JianjiOffice Grid Strut'),var(--doc-grid-strut-tail,serif) !important }",
+        ".doc-page :is(.doc-grid-strut) { font-family:var(--doc-strut-face,'JianjingOffice Grid Strut'),var(--doc-grid-strut-tail,serif) !important }",
       )
       expect(css).toContain('--doc-grid-strut-tail:')
     }
@@ -236,18 +236,18 @@ describe('docStyleCss grid strut face', () => {
     stubMetricsCanvas(880, 120)
     mountBlankFace()
     const css = docStyleCss(parsedWith(null, '\u6e38\u660e\u671d'))
-    expect(css).toContain("@font-face { font-family:'JianjiOffice Grid Strut'")
+    expect(css).toContain("@font-face { font-family:'JianjingOffice Grid Strut'")
     expect(css).toContain('ascent-override:104.52%')
     expect(css).toContain('.doc-page :is(.doc-grid-strut,.doc-ea-strut) {')
     // the CJK spans lead with the strut face too: their loaded range alias is
     // not the face the strut measured, and offset boxes union past the grid
     expect(css).toContain(
-      ".doc-page :is(.doc-grid-strut,.doc-ea-strut) .doc-east-asian-font { font-family:var(--doc-strut-face,'JianjiOffice Grid Strut'),",
+      ".doc-page :is(.doc-grid-strut,.doc-ea-strut) .doc-east-asian-font { font-family:var(--doc-strut-face,'JianjingOffice Grid Strut'),",
     )
     // declared runs too, each on its own face's line: Calibri 10.5 beside SimSun
     // 10.5 unioned to 14.3pt for Word's 13.6, a 14pt Symbol brace to 18.2 for 17.2
     expect(css).toContain(
-      ".doc-page :is(.doc-grid-strut,.doc-ea-strut) span[style*='--doc-run-ff'] { font-family:var(--doc-strut-face,'JianjiOffice Grid Strut'),var(--doc-run-ff) !important }",
+      ".doc-page :is(.doc-grid-strut,.doc-ea-strut) span[style*='--doc-run-ff'] { font-family:var(--doc-strut-face,'JianjingOffice Grid Strut'),var(--doc-run-ff) !important }",
     )
     expect(css).toContain(
       ".doc-page :where(.doc-ea-strut:not(.doc-lh-fixed)) span[style*='--doc-run-lh']:where(:not([style*='vertical-align:su'], [style*='vertical-align: su'])) { line-height:calc(var(--doc-run-lh) * 1em * var(--doc-line-mult,1)) }",
@@ -255,7 +255,7 @@ describe('docStyleCss grid strut face', () => {
     // balanced spaces too: their 0.8/0.2 one-glyph face unions a Gulim 12pt line
     // under a Malgun strut to 17.1pt for Word's 15.6
     expect(css).toContain(
-      ".doc-page :is(.doc-grid-strut,.doc-ea-strut) .doc-balanced-space { font-family:var(--doc-strut-face,'JianjiOffice Grid Strut'),'JianjiOffice Balanced Space' !important }",
+      ".doc-page :is(.doc-grid-strut,.doc-ea-strut) .doc-balanced-space { font-family:var(--doc-strut-face,'JianjingOffice Grid Strut'),'JianjingOffice Balanced Space' !important }",
     )
     expect(docStyleCss(parsedWith(null, '\uff2d\uff33 \u660e\u671d'))).toContain('.doc-ea-strut')
   })
@@ -266,14 +266,16 @@ describe('docStyleCss grid strut face', () => {
     const resolved = parsedWith(GRID_SECT, 'PMingLiU', { eaSlotEmpty: true, eaFromLang: true })
     expect(docStyleCss(resolved)).toContain('ascent-override:95.08%')
     const unresolved = parsedWith(GRID_SECT, 'Yu Gothic', { eaSlotEmpty: true })
-    expect(docStyleCss(unresolved)).not.toContain("@font-face { font-family:'JianjiOffice Grid Strut'")
+    expect(docStyleCss(unresolved)).not.toContain(
+      "@font-face { font-family:'JianjingOffice Grid Strut'",
+    )
   })
 
   it('Office-private faces under a metric alias get the strut without a grid', () => {
     stubMetricsCanvas(969, 391)
     mountBlankFace()
     const css = docStyleCss(parsedWith(null, 'DengXian'))
-    expect(css).toContain("@font-face { font-family:'JianjiOffice Grid Strut'")
+    expect(css).toContain("@font-face { font-family:'JianjingOffice Grid Strut'")
     expect(css).toContain('ascent-override:96.64%')
     expect(css).toContain('descent-override:38.82%')
     expect(css).toContain('.doc-page :is(.doc-grid-strut,.doc-ea-strut) {')
@@ -295,7 +297,7 @@ describe('docStyleCss grid strut face', () => {
         },
       ),
     )
-    expect(css).toContain("@font-face { font-family:'JianjiOffice Grid Strut'")
+    expect(css).toContain("@font-face { font-family:'JianjingOffice Grid Strut'")
     expect(css).toContain('.doc-ea-strut')
   })
 
@@ -347,17 +349,17 @@ describe('per-paragraph strut face (strut-face.ts)', () => {
     const added = stubFontFaces()
     // MS Gothic and MS Mincho share Word's hhea (0.8594 / 0.1406) and line factor: one face
     const gothic = declaredStrutFace('ＭＳ ゴシック')
-    expect(gothic).toBe('JianjiOffice Grid Strut 1')
+    expect(gothic).toBe('JianjingOffice Grid Strut 1')
     expect(declaredStrutFace('MS Mincho')).toBe(gothic)
     expect(added).toHaveLength(1)
-    expect(added[0].src).toContain('JianjiOfficePUABlank.woff2')
+    expect(added[0].src).toContain('JianjingOfficePUABlank.woff2')
     expect(added[0].descriptors).toEqual({
       ascentOverride: '100.94%',
       descentOverride: '29.06%',
       lineGapOverride: '0%',
     })
-    expect(declaredStrutFace('Yu Mincho')).toBe('JianjiOffice Grid Strut 2')
-    expect(declaredStrutFace('Calibri')).toBe('JianjiOffice Grid Strut 3')
+    expect(declaredStrutFace('Yu Mincho')).toBe('JianjingOffice Grid Strut 2')
+    expect(declaredStrutFace('Calibri')).toBe('JianjingOffice Grid Strut 3')
     expect(document.fonts.add).toHaveBeenCalledTimes(3)
 
     // a Cambria + MS Gothic paragraph under a Latin-only document: the runs'
@@ -369,7 +371,7 @@ describe('per-paragraph strut face (strut-face.ts)', () => {
     })
     const p = pOf(editor)
     expect(p.classList.contains('doc-grid-strut')).toBe(true)
-    expect(p.style.getPropertyValue('--doc-strut-face')).toBe("'JianjiOffice Grid Strut 1'")
+    expect(p.style.getPropertyValue('--doc-strut-face')).toBe("'JianjingOffice Grid Strut 1'")
     editor.destroy()
   })
 

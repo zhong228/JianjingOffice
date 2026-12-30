@@ -16,7 +16,7 @@ import {
   type TableRange,
   tabRange,
 } from './table-range'
-import type { TableRenderNode } from '@jianjioffice/pptx-render'
+import type { TableRenderNode } from '@jianjingoffice/pptx-render'
 
 /** The cells a table command acts on: the cell being edited, else the selected cells. */
 export function tableTarget(ctx: ActionCtx): TableRange | null {

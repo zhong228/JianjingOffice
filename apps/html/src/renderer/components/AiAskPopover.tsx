@@ -5,7 +5,7 @@
  */
 import { useLayoutEffect, useState } from 'react'
 import type { ReactElement } from 'react'
-import { AiAskBox, aiAskStartsRtl, type AiAskIconName } from '@jianjioffice/ui'
+import { AiAskBox, aiAskStartsRtl, type AiAskIconName } from '@jianjingoffice/ui'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { EDIT_INSTRUCTION_MAX, EDIT_QUEUE_MAX } from '../ai/edit-queue'
 

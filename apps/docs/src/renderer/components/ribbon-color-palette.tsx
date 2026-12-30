@@ -1,4 +1,4 @@
-import { ColorPicker, type ColorPickerProps, type ColorPickerStrings } from '@jianjioffice/ui'
+import { ColorPicker, type ColorPickerProps, type ColorPickerStrings } from '@jianjingoffice/ui'
 import { useI18n, type StringKey } from '../i18n/locale'
 
 export const THEME_COLORS: Array<{ nameKey: StringKey; hex: string }> = [

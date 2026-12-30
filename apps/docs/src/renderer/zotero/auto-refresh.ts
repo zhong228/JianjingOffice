@@ -4,7 +4,7 @@
  * title, a merged duplicate) reach the citations and the bibliography. It is a
  * per-machine setting in the Zotero tab, on until turned off.
  */
-const KEY = 'jianjioffice.docs.zoteroAutoRefresh'
+const KEY = 'jianjingoffice.docs.zoteroAutoRefresh'
 
 export function loadZoteroAutoRefresh(): boolean {
   try {

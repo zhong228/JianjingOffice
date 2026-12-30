@@ -4,7 +4,7 @@ import {
   docxAutoTextEntries,
   docxRootNamespaces,
   parseDocx,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { insertFileBody, type InsertFileNotes } from './insert-file'
 import { pastePayload } from './paste-actions'
 

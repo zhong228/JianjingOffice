@@ -6,7 +6,7 @@
  */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useEscOverlay } from '../esc-overlay'
-import { platformShortcuts } from '@jianjioffice/i18n'
+import { platformShortcuts } from '@jianjingoffice/i18n'
 
 export interface CtxItem {
   label: string

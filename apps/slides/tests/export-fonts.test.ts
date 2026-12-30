@@ -71,14 +71,16 @@ describe('export fonts', () => {
   it('resolves a relative font url against the stylesheet, not the page', async () => {
     installSheet(
       [{ 'font-family': "'Carlito'", src: "url('./Carlito-Regular.ttf')" }],
-      'jianjioffice-app://slides/assets/index.css',
+      'jianjingoffice-app://slides/assets/index.css',
     )
     const fetchMock = vi.fn(async (_url: string) => ({ ok: true, arrayBuffer: async () => BYTES }))
     vi.stubGlobal('fetch', fetchMock)
     ;(window as { slidesApi?: unknown }).slidesApi = { privateFontFaces: async () => [] }
 
     await collectExportFontCss(['Carlito'])
-    expect(fetchMock.mock.calls[0]![0]).toBe('jianjioffice-app://slides/assets/Carlito-Regular.ttf')
+    expect(fetchMock.mock.calls[0]![0]).toBe(
+      'jianjingoffice-app://slides/assets/Carlito-Regular.ttf',
+    )
   })
 
   it('inlines Office-private faces by family with their weight and style', async () => {

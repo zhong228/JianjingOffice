@@ -1,61 +1,61 @@
 /* Bundled metric substitutes for fonts most decks assume but macOS/Linux lack:
  * Carlito ↔ Calibri (document content rendering — the canvas font chains in
  * konva-adapter.ts list Carlito right after Calibri). The files are the suite's
- * shared copy (@jianjioffice/ui/fonts); their internal family name is "Carlito GO"
+ * shared copy (@jianjingoffice/ui/fonts); their internal family name is "Carlito GO"
  * (docs' Vietnamese-diacritics rebuild), which is what the main-process metrics
  * report as the draw family — declare both names. */
 @font-face {
   font-family: 'Carlito';
-  src: url('@jianjioffice/ui/fonts/Carlito-Regular.ttf');
+  src: url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf');
   font-weight: normal;
   font-style: normal;
   font-display: block;
 }
 @font-face {
   font-family: 'Carlito';
-  src: url('@jianjioffice/ui/fonts/Carlito-Bold.ttf');
+  src: url('@jianjingoffice/ui/fonts/Carlito-Bold.ttf');
   font-weight: bold;
   font-style: normal;
   font-display: block;
 }
 @font-face {
   font-family: 'Carlito';
-  src: url('@jianjioffice/ui/fonts/Carlito-Italic.ttf');
+  src: url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf');
   font-weight: normal;
   font-style: italic;
   font-display: block;
 }
 @font-face {
   font-family: 'Carlito';
-  src: url('@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf');
+  src: url('@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf');
   font-weight: bold;
   font-style: italic;
   font-display: block;
 }
 @font-face {
   font-family: 'Carlito GO';
-  src: url('@jianjioffice/ui/fonts/Carlito-Regular.ttf');
+  src: url('@jianjingoffice/ui/fonts/Carlito-Regular.ttf');
   font-weight: normal;
   font-style: normal;
   font-display: block;
 }
 @font-face {
   font-family: 'Carlito GO';
-  src: url('@jianjioffice/ui/fonts/Carlito-Bold.ttf');
+  src: url('@jianjingoffice/ui/fonts/Carlito-Bold.ttf');
   font-weight: bold;
   font-style: normal;
   font-display: block;
 }
 @font-face {
   font-family: 'Carlito GO';
-  src: url('@jianjioffice/ui/fonts/Carlito-Italic.ttf');
+  src: url('@jianjingoffice/ui/fonts/Carlito-Italic.ttf');
   font-weight: normal;
   font-style: italic;
   font-display: block;
 }
 @font-face {
   font-family: 'Carlito GO';
-  src: url('@jianjioffice/ui/fonts/Carlito-BoldItalic.ttf');
+  src: url('@jianjingoffice/ui/fonts/Carlito-BoldItalic.ttf');
   font-weight: bold;
   font-style: italic;
   font-display: block;
@@ -63,7 +63,7 @@
 
 /* Per-app accent (powerpoint-orange family) + slides-only tokens.
  * Chrome tokens (surface/text/border/…, AI panel --color-*) come from
- * @jianjioffice/ui/tokens.css; nothing here may shadow those names. */
+ * @jianjingoffice/ui/tokens.css; nothing here may shadow those names. */
 :root {
   /* the Slides app icon's red (shell tab / file-pptx badge), so the selected
      tab and toggled controls wear the same red as the icon */
@@ -654,15 +654,15 @@ button {
   box-shadow: var(--slides-shadow-badge-soft);
 }
 
-/* JianjiOffice brand logo (Ribbon AI button / AI panel title / collapsed entry) */
-.jianjioffice-badge {
+/* JianjingOffice brand logo (Ribbon AI button / AI panel title / collapsed entry) */
+.jianjingoffice-badge {
   display: block;
   width: 22px;
   height: 22px;
   border-radius: 50%;
 }
 
-.ai-panel-title .jianjioffice-badge {
+.ai-panel-title .jianjingoffice-badge {
   width: 18px;
   height: 18px;
 }
@@ -692,7 +692,7 @@ button {
   overflow-x: scroll;
   overflow-y: hidden;
   /* Slim visible scrollbar so mouse users can reach overflowed groups
-     (zhong228/Jianjioffice#55). Its 5px lane is carved out of the bottom
+     (zhong228/JianjingOffice#55). Its 5px lane is carved out of the bottom
      padding, keeping the 80px band and the content area unchanged; Chromium
      paints a thumb only while the row actually overflows. */
   padding-bottom: 1px;
@@ -801,7 +801,7 @@ button {
   color: var(--text-primary);
 }
 
-/* Home-tab JianjiOffice AI entry: black circular "+" badge with a dropdown caret,
+/* Home-tab JianjingOffice AI entry: black circular "+" badge with a dropdown caret,
    brand label below (mirrors the sheets Home ribbon). */
 /* AI feature buttons next to the entry: purple glyphs, label below */
 .ai-feature-icon {
@@ -847,7 +847,7 @@ button {
   background: var(--active-bg);
 }
 
-/* The JianjiOffice AI entry keeps a black label even while the panel is open. */
+/* The JianjingOffice AI entry keeps a black label even while the panel is open. */
 .rb-big.ai-entry.active {
   color: var(--text);
 }
@@ -864,7 +864,7 @@ button {
 }
 
 .rb-big.ai-entry.active {
-  /* neutral gray, shared with the docs/sheets JianjiOffice entries */
+  /* neutral gray, shared with the docs/sheets JianjingOffice entries */
   background: var(--active-bg);
 }
 
@@ -2374,7 +2374,7 @@ body.vib .slide-list {
 .ai-attachments {
   display: flex;
   gap: 8px;
-  /* single row inside the prompt box, above the textarea (JianjiOffice composer style):
+  /* single row inside the prompt box, above the textarea (JianjingOffice composer style):
      extra images run past the box edge and scroll horizontally.
      scroll (not auto) + zero bottom padding: the always-present 4px scrollbar lane
      doubles as the bottom padding, so overflowing never grows the strip and
@@ -2482,7 +2482,7 @@ body.vib .slide-list {
   background: var(--slides-att-bg);
 }
 
-/* the type icon sits in its own bordered white tile, like the JianjiOffice card */
+/* the type icon sits in its own bordered white tile, like the JianjingOffice card */
 .ai-attachment-card-icon {
   display: flex;
   flex-shrink: 0;
@@ -3128,7 +3128,7 @@ body.vib .slide-list {
   margin-top: 5.6px;
 }
 
-/* 形状选项 / 文本选项 primary tabs under the pane header (JianjiOffice style:
+/* 形状选项 / 文本选项 primary tabs under the pane header (JianjingOffice style:
    left-aligned text tabs, active = bold + text-colored underline) */
 .fp-tabs {
   display: flex;
@@ -3162,7 +3162,7 @@ body.vib .slide-list {
   border-bottom-color: var(--accent);
 }
 
-/* Second-level tabs (填充与线条 / 效果 / 大小与属性 …): JianjiOffice segmented pill track —
+/* Second-level tabs (填充与线条 / 效果 / 大小与属性 …): JianjingOffice segmented pill track —
    pills sit in one rounded gray track; active = accent-filled pill. Long locales
    (fr/de/es labels exceed the 260px pane) wrap onto a second row instead of
    clipping at the pane edge; 16px ≈ the stadium radius at single-row height. */
@@ -3410,7 +3410,7 @@ body.vib .slide-list {
   min-width: 44px;
 }
 
-/* Shared dropdown (@jianjioffice/ui gs-dd) app sizing: format-pane rows, the
+/* Shared dropdown (@jianjingoffice/ui gs-dd) app sizing: format-pane rows, the
  * ribbon animation-timing group, and modal dialogs */
 .fp-prow .gs-dd {
   width: 120px;
@@ -4034,7 +4034,7 @@ body.vib .slide-list {
   border-radius: 1px;
 }
 
-/* Anchor positioning for the shared Word-style color panel (@jianjioffice/ui
+/* Anchor positioning for the shared Word-style color panel (@jianjingoffice/ui
    .gcp-palette draws the chrome; this wrapper only places it under the trigger). */
 .rb-color-pop {
   position: fixed;
@@ -8805,7 +8805,7 @@ body.show-curtain::after {
   color: var(--toolbar-label);
 }
 
-/* The JianjiOffice mark is a solid brand badge, not a line glyph: in the grey
+/* The JianjingOffice mark is a solid brand badge, not a line glyph: in the grey
    glyph ink it read as a disabled control. It keeps full-strength text ink. */
 .ribbon-body .rb-big.ai-entry .rb-big-icon > svg {
   color: var(--text);
@@ -8910,9 +8910,9 @@ body.show-curtain::after {
   stroke-width: 1.45;
 }
 
-/* the JianjiOffice mark is a solid square: at the line glyphs' size it outweighs
+/* the JianjingOffice mark is a solid square: at the line glyphs' size it outweighs
    their ~14px of ink, so it is drawn a size down (box width unchanged) */
-.ribbon-body .rb-big-icon > svg.jianjioffice-mark {
+.ribbon-body .rb-big-icon > svg.jianjingoffice-mark {
   width: 18px;
   height: 18px;
   margin: 0 4px;
@@ -9147,7 +9147,7 @@ body.show-curtain::after {
 
 /* ---- no scrollbar under the band ----
  * An overflowing band is reached through the edge arrows
- * (@jianjioffice/ui ribbon-edge-scroll), the trackpad or the wheel. The 5px lane
+ * (@jianjingoffice/ui ribbon-edge-scroll), the trackpad or the wheel. The 5px lane
  * the scrollbar kept reserved goes back into the bottom padding, so the
  * content box, and with it every row line, stays where it was. */
 .ribbon-body::-webkit-scrollbar {

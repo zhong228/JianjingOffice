@@ -9,10 +9,10 @@ import { describe, expect, it } from 'vitest'
 import { advanceEm, readWoff2 } from './helpers/woff2-metrics'
 
 const FONTS = join(__dirname, '../src/renderer/fonts')
-const regular = readWoff2(join(FONTS, 'JianjiOfficeBarlow-Regular-subset.woff2'))
-const bold = readWoff2(join(FONTS, 'JianjiOfficeBarlow-Bold-subset.woff2'))
+const regular = readWoff2(join(FONTS, 'JianjingOfficeBarlow-Regular-subset.woff2'))
+const bold = readWoff2(join(FONTS, 'JianjingOfficeBarlow-Bold-subset.woff2'))
 
-describe('JianjiOffice Barlow (real-metric face)', () => {
+describe('JianjingOffice Barlow (real-metric face)', () => {
   it('keeps the upstream 1.2em hhea line box', () => {
     for (const font of [regular, bold]) {
       const hhea = font.tables.get('hhea')!

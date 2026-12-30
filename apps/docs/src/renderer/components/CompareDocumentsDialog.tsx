@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CompareGranularity } from '@jianjioffice/docx-engine'
+import type { CompareGranularity } from '@jianjingoffice/docx-engine'
 import {
   ALL_COMPARE_SETTINGS,
   effectiveSettings,

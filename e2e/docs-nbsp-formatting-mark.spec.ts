@@ -1,6 +1,6 @@
 /**
  * Formatting marks show Word's ° over every non-breaking space
- * (zhong228/Jianjioffice#2809), drawn over the character so nothing moves.
+ * (zhong228/JianjingOffice#2809), drawn over the character so nothing moves.
  */
 import { test, expect, type Page } from '@playwright/test'
 import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
@@ -26,7 +26,7 @@ const layout = (page: Page) =>
 
 test('formatting marks draw ° over non-breaking spaces without moving the text', async () => {
   test.setTimeout(180_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-nbsp-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-nbsp-')))
   const docPath = join(dir, 'nbsp.docx')
   writeFileSync(
     docPath,

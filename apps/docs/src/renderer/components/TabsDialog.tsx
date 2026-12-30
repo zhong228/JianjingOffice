@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import type { TabStop } from '@jianjioffice/docx-engine'
+import type { TabStop } from '@jianjingoffice/docx-engine'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { useMeasurement } from '../use-measurement'
 import { LengthInput } from './LengthInput'
 import { useModalKeys } from './modal-keys'
-import { SpinField } from '@jianjioffice/ui'
+import { SpinField } from '@jianjingoffice/ui'
 import { withTabStop } from './tab-stops'
 
 type Align = Exclude<TabStop['val'], 'clear'>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactElement } from 'react'
-import { Dropdown, NumberSpin, dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { Dropdown, NumberSpin, dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 import type {
   CertificateInfo,
   SignWithCertificateResult,

@@ -62,8 +62,8 @@ import {
   type GroupElement,
   type PictureElement,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
-import { runTxn } from '@jianjioffice/pptx-ops'
+} from '@jianjingoffice/pptx-engine'
+import { runTxn } from '@jianjingoffice/pptx-ops'
 import { registerSlidesIpc } from '../src/main/slides-main'
 import {
   buildAllRenderSlides,
@@ -77,7 +77,7 @@ import {
 } from '../src/main/session-state'
 import { mergeSlideUpdate } from '../src/shared/slide-update'
 import type { PasteSlideResult } from '../src/shared/ipc'
-import type { PictureRenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import type { PictureRenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 
 const FIT = 1280
 const WC = 1
@@ -135,7 +135,7 @@ describe('slide media IPC payload', () => {
     expect(payloadBytes).toBeLessThan(32 * 1024)
     expect(r.slides).toHaveLength(1)
     const url = (r.slides[0].nodes[0] as PictureRenderNode).dataUrl!
-    expect(url.startsWith('jianjioffice-slide-media://')).toBe(true)
+    expect(url.startsWith('jianjingoffice-slide-media://')).toBe(true)
     expect(readSlideMedia(url)?.body.byteLength).toBe(size)
   })
 
@@ -510,7 +510,7 @@ describe('slide media IPC payload', () => {
       (el) => el.type === 'picture',
     ) as PictureElement
     expect(makeMediaResolver(session.opened, slide.path)(restored.mediaRef!)).toBe(original)
-    expect(readSlideMedia('jianjioffice-slide-media://archive/unknown')).toBeNull()
+    expect(readSlideMedia('jianjingoffice-slide-media://archive/unknown')).toBeNull()
   })
 
   it('reads the bytes of a video that is a member of a group inside a group', () => {

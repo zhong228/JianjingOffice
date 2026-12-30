@@ -1,18 +1,17 @@
 # שורת פקודה וסוכנים
 
-כל התקנה כוללת פקודת `jianjioffice` שמנהלת את אותם מנועים שהחלון משתמש בהם — אותם מנתחים, אותו כותב, אותו מרונדר. קובץ שהאפליקציה שומרת וקובץ שהפקודה כותבת הם אותו קובץ, ובדיקה שחלונית ה-AI של האפליקציה עוברת היא בדיקה שגם הפקודה עוברת.
+כל התקנה כוללת פקודת `jianjingoffice` שמנהלת את אותם מנועים שהחלון משתמש בהם — אותם מנתחים, אותו כותב, אותו מרונדר. קובץ שהאפליקציה שומרת וקובץ שהפקודה כותבת הם אותו קובץ, ובדיקה שחלונית ה-AI של האפליקציה עוברת היא בדיקה שגם הפקודה עוברת.
 
 ```sh
-jianjioffice --help          # every command
-jianjioffice guide slides    # the op reference, for writing your own
+jianjingoffice --help          # every command
+jianjingoffice guide slides    # the op reference, for writing your own
 ```
 
 זה כל הממשק במסך אחד — כל פקודה עם שורה שמסבירה מה היא עושה, ואז האפשרויות הגלובליות וקודי היציאה:
 
-
 ## קבלת הפקודה
 
-ב-macOS וב-Windows הפקודה מגיעה בתוך חבילת האפליקציה. כדי לקרוא לה בשם, הריצו פעם אחת `jianjioffice install-cli`: היא מקשרת את הבינארי מהחבילה לספרייה ב-PATH שלכם — ב-macOS אל ‎/usr/local/bin‎ כשזו לא קידומת Homebrew ‏(ספריות Homebrew עצמן לא נוגעות לעולם), אחרת אל ספריית ה-bin של המשתמש — או ב-Windows אל `PATH` המשתמש.
+ב-macOS וב-Windows הפקודה מגיעה בתוך חבילת האפליקציה. כדי לקרוא לה בשם, הריצו פעם אחת `jianjingoffice install-cli`: היא מקשרת את הבינארי מהחבילה לספרייה ב-PATH שלכם — ב-macOS אל ‎/usr/local/bin‎ כשזו לא קידומת Homebrew ‏(ספריות Homebrew עצמן לא נוגעות לעולם), אחרת אל ספריית ה-bin של המשתמש — או ב-Windows אל `PATH` המשתמש.
 
 ## הפקודות שכדאי להכיר
 
@@ -30,26 +29,26 @@ jianjioffice guide slides    # the op reference, for writing your own
 | `merge`           | ממלאת מציידי מקום `{{key}}` בתבנית `.docx`, `.pptx` או `.xlsx`.                                                                                                         |
 | `capabilities`    | מדווחת אילו יכולות ענן מוגדרות במחשב הזה.                                                                                                                               |
 | `guide`           | מפניית הפעולות ומדריכי העיצוב, נוצרות מאותם הגדרות שמולן המבצע מאמת — ולכן היא לא יכולה לסטות ממה ש-`apply` מקבל. `--json` מחזיר אותה עם הסכמה של כל פעולה.             |
-| `install-cli`     | מציבה את `jianjioffice` ב-`PATH`.                                                                                                                                          |
-| `skill`           | מפרטת את סוכני התכנון שנמצאו במחשב הזה ומתקינה בהם או מעדכנת את המיומנות של JianjiOffice.                                                                                  |
+| `install-cli`     | מציבה את `jianjingoffice` ב-`PATH`.                                                                                                                                     |
+| `skill`           | מפרטת את סוכני התכנון שנמצאו במחשב הזה ומתקינה בהם או מעדכנת את המיומנות של JianjingOffice.                                                                             |
 | `mcp`             | מגישה כל פקודה ככלי ב- Model Context Protocol. ראו **חיבור סוכן תכנון**.                                                                                                |
 
 ## עריכה: מסמכים, גיליונות, מצגות
 
-‏`jianjioffice docs`, ‏`jianjioffice sheet` ו-`jianjioffice slides` קוראות ועורכות דרך אותו נתיב כתיבה שהאפליקציה עצמה משתמשת בו, והן חולקות מילון אחד: **פעולה** (op) היא עריכה בודדת, ו**מפרט** (spec) הוא רשימת פעולות המיושמות לפי הסדר.
+‏`jianjingoffice docs`, ‏`jianjingoffice sheet` ו-`jianjingoffice slides` קוראות ועורכות דרך אותו נתיב כתיבה שהאפליקציה עצמה משתמשת בו, והן חולקות מילון אחד: **פעולה** (op) היא עריכה בודדת, ו**מפרט** (spec) הוא רשימת פעולות המיושמות לפי הסדר.
 
 ```sh
-jianjioffice sheet read report.xlsx
-jianjioffice slides apply deck.pptx --ops ops.json --dry-run
-jianjioffice docs apply brief.docx --ops ops.json
+jianjingoffice sheet read report.xlsx
+jianjingoffice slides apply deck.pptx --ops ops.json --dry-run
+jianjingoffice docs apply brief.docx --ops ops.json
 ```
 
 ‏`--dry-run` מדווח מה אצווה הייתה עושה ולא כותב דבר, וזו הדרך הזולה לבדוק מפרט לפני שהוא נופל. חלונית ה-AI של האפליקציה רצה בדיוק על אותן פעולות, ולכן כל מה שאתם יכולים לבקש ממנה אפשר גם לתסריט.
 
 ## Model Context Protocol
 
-‏`jianjioffice mcp` מגישה כל פקודה ככלי MCP, ו-`jianjioffice mcp install <agent|all>` רושמת אותה בהגדרות של סוכן התכנון עצמו. ראו **חיבור סוכן תכנון** לצד הזה.
+‏`jianjingoffice mcp` מגישה כל פקודה ככלי MCP, ו-`jianjingoffice mcp install <agent|all>` רושמת אותה בהגדרות של סוכן התכנון עצמו. ראו **חיבור סוכן תכנון** לצד הזה.
 
 ## מה שהפקודה אינה עושה
 
-היא קוראת את הקובץ וכותבת אותו. היא אינה האפליקציה: אין חלון, וחלונית העדכון שבאפליקציה אינה חלה. כל מה שדורש את החלון — חלונית ה-AI, ביקורת האיכות על שקופית מרונדרת — חייב לחכות שתפתחו את הקובץ. ‏`jianjioffice render` נותן לכם את הפיקסלים בלי זה, ו-`jianjioffice slides` בודקת את הפריסה של מצגת בעצמה.
+היא קוראת את הקובץ וכותבת אותו. היא אינה האפליקציה: אין חלון, וחלונית העדכון שבאפליקציה אינה חלה. כל מה שדורש את החלון — חלונית ה-AI, ביקורת האיכות על שקופית מרונדרת — חייב לחכות שתפתחו את הקובץ. ‏`jianjingoffice render` נותן לכם את הפיקסלים בלי זה, ו-`jianjingoffice slides` בודקת את הפריסה של מצגת בעצמה.

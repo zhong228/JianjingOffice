@@ -55,7 +55,7 @@ beforeEach(() => {
     .mockResolvedValue({ ok: true, code: 0, json: undefined, stdout: 'o', stderr: '' })
   registerUserSkillsIpc({
     cliRunner: () => ({ run: runnerRun }) as never,
-    folderRoots: () => ['/home/u/JianjiOffice', '/home/u/JianjiOffice'],
+    folderRoots: () => ['/home/u/JianjingOffice', '/home/u/JianjingOffice'],
     senderFile: (id) => (id === 7 ? '/docs/open/report.docx' : undefined),
   })
 })
@@ -143,13 +143,15 @@ describe('the ai: channels', () => {
       ok: true,
       code: 0,
       cwd: '/docs/open',
-      allowedRoots: ['/home/u/JianjiOffice', '/docs/open'],
+      allowedRoots: ['/home/u/JianjingOffice', '/docs/open'],
     })
     // relative paths in the argv resolve in the open document's folder
     expect(runnerRun).toHaveBeenCalledWith(['convert', 'a.docx', '--to', 'pdf'], {
       timeoutMs: 120_000,
       cwd: '/docs/open',
-      env: { JIANJIOFFICE_ALLOWED_ROOTS: ['/home/u/JianjiOffice', '/docs/open'].join(delimiter) },
+      env: {
+        JIANJINGOFFICE_ALLOWED_ROOTS: ['/home/u/JianjingOffice', '/docs/open'].join(delimiter),
+      },
     })
     await expect(invoke('ai:run-cli', ['--version'])).rejects.toThrow('not available here')
   })

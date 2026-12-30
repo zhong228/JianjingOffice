@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { applyThemeState, ThemeStateError } from '@jianjioffice/xlsx-gateway/gateway/xlsx-theme'
+import { applyThemeState, ThemeStateError } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-theme'
 
 const THEME =
   '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office">' +

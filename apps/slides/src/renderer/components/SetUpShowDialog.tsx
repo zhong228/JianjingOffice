@@ -3,7 +3,7 @@
  * show follows.
  */
 import { useId, useState } from 'react'
-import { Dropdown, fieldLabel, NumberSpin } from '@jianjioffice/ui'
+import { Dropdown, fieldLabel, NumberSpin } from '@jianjingoffice/ui'
 import { FieldError } from './FieldError'
 import { useModalDialog } from './modal-dialog'
 import { onEnter } from './PickList'

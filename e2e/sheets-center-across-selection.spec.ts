@@ -6,8 +6,8 @@ import JSZip from 'jszip'
 import type { ElectronApplication, Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+// the preload exposes window.__jianjingofficeDebug only under this env var
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const MOD = process.platform === 'darwin' ? 'Meta' : 'Control'
 /// the grid's own value for Center Across Selection in a cell style's `ht`
@@ -20,7 +20,7 @@ const DOC_RELS = 'http://schemas.openxmlformats.org/officeDocument/2006/relation
 
 /**
  * A title centered across A1:E1 and a number across A3:C3, as Excel stores
- * them (jianjioffice#3356); column G and row 12 are centered as a whole.
+ * them (jianjingoffice#3356); column G and row 12 are centered as a whole.
  */
 async function writeFixture(path: string): Promise<void> {
   const zip = new JSZip()
@@ -122,7 +122,7 @@ interface Facade {
 async function select(page: Page, row: number, column: number, columns = 1): Promise<void> {
   await page.evaluate(
     ([r, c, n]) => {
-      const debug = (window as unknown as { __jianjiofficeDebug: Facade }).__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug: Facade }).__jianjingofficeDebug
       debug.univerAPI.getActiveWorkbook().getActiveSheet().getRange(r, c, 1, n).activate()
     },
     [row, column, columns] as const,
@@ -134,7 +134,7 @@ async function select(page: Page, row: number, column: number, columns = 1): Pro
 function alignments(page: Page, row: number, columns: number): Promise<number[]> {
   return page.evaluate(
     ([r, n]) => {
-      const debug = (window as unknown as { __jianjiofficeDebug: Facade }).__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug: Facade }).__jianjingofficeDebug
       const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet()
       return Array.from({ length: n }, (_, c) => sheet.getRange(r, c).getCellStyleData()?.ht ?? 0)
     },
@@ -151,7 +151,7 @@ async function inkOffCenter(page: Page, row: number, from: number, to: number): 
   await select(page, 30, 0)
   return page.evaluate(
     ([r, a, b]) => {
-      const debug = (window as unknown as { __jianjiofficeDebug: Facade }).__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug: Facade }).__jianjingofficeDebug
       const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet()
       const zoom = sheet.getZoom()
       const first = sheet.getRange(r, a).getCellRect()
@@ -193,7 +193,7 @@ async function cellPoint(
 ): Promise<{ x: number; y: number }> {
   return page.evaluate(
     ([r, c]) => {
-      const debug = (window as unknown as { __jianjiofficeDebug: Facade }).__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug: Facade }).__jianjingofficeDebug
       const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet()
       const zoom = sheet.getZoom()
       const rect = sheet.getRange(r, c).getCellRect()
@@ -249,7 +249,7 @@ async function openWorkbook(app: ElectronApplication): Promise<Page> {
 test.describe('sheets: Center Across Selection', () => {
   test('is applied from Format Cells, follows edits, and round-trips through the file', async () => {
     test.setTimeout(240_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-center-across-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-center-across-'))
     const workbook = join(scratch, 'center-across.xlsx')
     await writeFixture(workbook)
 
@@ -288,7 +288,7 @@ test.describe('sheets: Center Across Selection', () => {
       expect(await alignments(sheets, 6, 5)).toEqual([ACROSS, ACROSS, ACROSS, ACROSS, 0])
       expect(Math.abs(await inkOffCenter(sheets, 6, 0, 3))).toBeLessThan(2)
       const merges = await sheets.evaluate(() => {
-        const debug = (window as unknown as { __jianjiofficeDebug: Facade }).__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: Facade }).__jianjingofficeDebug
         return debug.univerAPI.getActiveWorkbook().getActiveSheet().getMergeData().length
       })
       expect(merges).toBe(0)
@@ -401,13 +401,13 @@ test.describe('sheets: Center Across Selection', () => {
 
       // a hidden column inside the run takes no room in it
       await sheets.evaluate(() => {
-        const debug = (window as unknown as { __jianjiofficeDebug: Facade }).__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: Facade }).__jianjingofficeDebug
         debug.univerAPI.getActiveWorkbook().getActiveSheet().hideColumns(1, 1)
       })
       await sheets.waitForTimeout(600)
       expect(Math.abs(await inkOffCenter(sheets, 0, 0, 4))).toBeLessThan(2)
       await sheets.evaluate(() => {
-        const debug = (window as unknown as { __jianjiofficeDebug: Facade }).__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: Facade }).__jianjingofficeDebug
         debug.univerAPI.getActiveWorkbook().getActiveSheet().showColumns(1, 1)
       })
       await sheets.waitForTimeout(600)
@@ -415,7 +415,7 @@ test.describe('sheets: Center Across Selection', () => {
       // a column inserted inside a run joins it
       // what Home > Insert > Insert column runs; the button folds away in a narrow ribbon
       await sheets.evaluate(() => {
-        const debug = (window as unknown as { __jianjiofficeDebug: Facade }).__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: Facade }).__jianjingofficeDebug
         debug.univerAPI.getActiveWorkbook().getActiveSheet().insertColumnsBefore(2, 1)
       })
       await sheets.waitForTimeout(1_500)

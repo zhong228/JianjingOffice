@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useModalDialog } from './modal-dialog'
 import { useI18n } from '../i18n/locale'
 import { PASTE_FORMAT_HINT, PASTE_FORMAT_LABEL, type PasteFormat } from '../paste-special'

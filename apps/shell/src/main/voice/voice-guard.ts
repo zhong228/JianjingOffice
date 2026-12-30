@@ -264,8 +264,8 @@ export function isTerminal(app: { app: string; plain?: string }): boolean {
 }
 
 /**
- * The other application whose window lies on top of JianjiOffice's, by the order of the
- * windows on screen; null when JianjiOffice is on top. A terminal is never worked, so it
+ * The other application whose window lies on top of JianjingOffice's, by the order of the
+ * windows on screen; null when JianjingOffice is on top. A terminal is never worked, so it
  * does not count, and neither does the voice window, which floats above everything.
  */
 export function windowOnTop<W extends { app: string; pid: number }>(
@@ -377,7 +377,7 @@ export function missingPermissions(may: { screen: boolean; control: boolean }): 
   if (!missing.length) return ''
   const first = [...(may.control ? [] : ['read_window']), ...(may.screen ? [] : ['look_screen'])]
   return (
-    `\nmacOS does not allow JianjiOffice to ${missing.join(', nor to ')} yet. ` +
+    `\nmacOS does not allow JianjingOffice to ${missing.join(', nor to ')} yet. ` +
     `When the command cannot be done without that, call ${first.join(' or ')} before any other step: it asks for the permission. Then tell the user what to turn on, and leave the rest undone. ` +
     'Everything else works as usual.'
   )

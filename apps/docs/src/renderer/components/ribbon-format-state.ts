@@ -3,7 +3,13 @@ import type { Editor } from '@tiptap/core'
 import type { Node as PmNode } from '@tiptap/pm/model'
 import { NodeSelection } from '@tiptap/pm/state'
 import { isInTable, mergeCells, selectedRect, splitCell } from '@tiptap/pm/tables'
-import type { Block, DocDefaults, Run, StyleInfo, TextboxDisplay } from '@jianjioffice/docx-engine'
+import type {
+  Block,
+  DocDefaults,
+  Run,
+  StyleInfo,
+  TextboxDisplay,
+} from '@jianjingoffice/docx-engine'
 import { fieldTablesOf } from '../commands/reference-commands'
 import { canCommentAt } from '../editor/comments'
 import { getActiveSubEditor } from '../editor/active-editor'

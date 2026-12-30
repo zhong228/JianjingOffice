@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Editor } from '@tiptap/core'
-import type { TableAutoFitMode } from '@jianjioffice/docx-engine'
+import type { TableAutoFitMode } from '@jianjingoffice/docx-engine'
 import {
   MAX_CONVERT_COLS,
   convertTableToText,
@@ -25,7 +25,7 @@ import { collectBookmarks, sortBookmarks } from '../editor/cross-reference'
 import { editableOrToast } from '../editor/table-ops'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { FormDialog } from './MenuDialogs'
-import { NumberSpin } from '@jianjioffice/ui'
+import { NumberSpin } from '@jianjingoffice/ui'
 
 /** Word's Table > Convert dialogs and its Formula dialog */
 

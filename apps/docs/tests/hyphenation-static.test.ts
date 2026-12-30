@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
-import type { HfParagraph } from '@jianjioffice/docx-engine'
+import type { HfParagraph } from '@jianjingoffice/docx-engine'
 import { makeGapHfEl } from '../src/renderer/editor/hf-dom'
 import {
   docHyphenationSig,

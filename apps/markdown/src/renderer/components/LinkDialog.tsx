@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { useModalKeys } from '@jianjioffice/ui'
+import { useModalKeys } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 
 /** `localhost:3000` reads as a scheme of its own, so a host with a port gets the one it lacks */

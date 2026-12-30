@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { addPicture, groupElements, openPptx, type GroupElement } from '@jianjioffice/pptx-engine'
-import type { PictureElement } from '@jianjioffice/pptx-engine'
+import { addPicture, groupElements, openPptx, type GroupElement } from '@jianjingoffice/pptx-engine'
+import type { PictureElement } from '@jianjingoffice/pptx-engine'
 import { runTxn } from '../src/index'
 
 const here = dirname(fileURLToPath(import.meta.url))

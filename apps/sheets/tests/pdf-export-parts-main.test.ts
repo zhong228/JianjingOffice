@@ -12,7 +12,7 @@ vi.mock('electron', () => ({
   },
   dialog: {},
 }))
-vi.mock('@jianjioffice/electron-utils', () => ({
+vi.mock('@jianjingoffice/electron-utils', () => ({
   isHeadlessMode: () => true,
   isHiddenExport: () => false,
   showSaveDialogWithMemory: async () => ({ canceled: true }),

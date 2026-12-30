@@ -21,7 +21,7 @@ import {
   type SchemeFillPatch,
   type StrokePatch,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   GuidedError,
   register,

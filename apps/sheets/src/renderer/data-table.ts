@@ -20,7 +20,7 @@ import {
   parseRange,
   type CellCoordinates,
   type RangeBounds,
-} from '@jianjioffice/xlsx-gateway/domain/cell-address'
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 
 import { calculateNow, isManualCalculation } from './calc-options'
 import { FieldError } from './error-text'

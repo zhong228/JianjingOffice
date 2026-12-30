@@ -116,12 +116,12 @@ describe('listing and exporting with a stubbed platform', () => {
         const script = args[args.length - 1]!
         scripts.push(script)
         expect(script).not.toContain('Export-PfxCertificate')
-        expect(options?.env?.JIANJIOFFICE_THUMBPRINT).toBe(thumbprint)
+        expect(options?.env?.JIANJINGOFFICE_THUMBPRINT).toBe(thumbprint)
         if (script.includes('X509Chain')) {
           return ok(JSON.stringify([Buffer.from(der, 'binary').toString('base64')]))
         }
         // Stand-in for CNG: sign the SHA-256 digest with PKCS#1 v1.5
-        const digest = Buffer.from(options!.env!.JIANJIOFFICE_DIGEST!, 'hex')
+        const digest = Buffer.from(options!.env!.JIANJINGOFFICE_DIGEST!, 'hex')
         const fakeMd = {
           algorithm: 'sha256',
           digest: () => forge.util.createBuffer(digest.toString('binary')),
@@ -244,13 +244,13 @@ describe.skipIf(!hasNss || process.platform !== 'linux')('against a real NSS dat
     const before = new Set(
       (await import('node:fs'))
         .readdirSync(tmpdir())
-        .filter((n) => n.startsWith('jianjioffice-cert-')),
+        .filter((n) => n.startsWith('jianjingoffice-cert-')),
     )
     const listing = await listSystemCertificates(undefined, env())
     await openSystemSigner(listing.certs[0]!.ref, undefined, env())
     const after = (await import('node:fs'))
       .readdirSync(tmpdir())
-      .filter((n) => n.startsWith('jianjioffice-cert-') && !before.has(n))
+      .filter((n) => n.startsWith('jianjingoffice-cert-') && !before.has(n))
     expect(after).toEqual([])
   }, 60_000)
 })

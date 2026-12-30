@@ -5,8 +5,8 @@ import { act, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { defaultAiSettings, resolveCustomEndpoints } from '@jianjioffice/ai-provider'
-import type { AiSettings, CodexModelCatalog } from '@jianjioffice/ai-provider'
+import { defaultAiSettings, resolveCustomEndpoints } from '@jianjingoffice/ai-provider'
+import type { AiSettings, CodexModelCatalog } from '@jianjingoffice/ai-provider'
 import type { HomeApi } from '../src/shared/home-api'
 import { LocaleProvider } from '../src/renderer/src/locale'
 import { SettingsModal } from '../src/renderer/src/SettingsModal'
@@ -85,8 +85,8 @@ function installApi(settings: AiSettings): void {
     githubStars: async () => null,
     getAiProviders: () => [
       {
-        id: 'jianjioffice',
-        label: 'JianjiOffice',
+        id: 'jianjingoffice',
+        label: 'JianjingOffice',
         models: [],
         defaultModel: '',
         keyPlaceholder: 'k',
@@ -408,8 +408,8 @@ describe('the fold', () => {
     await answer(0, ['alpha', 'beta'])
     expect(modelBox()).toBeNull()
 
-    await pickProvider('JianjiOffice')
-    expect(modelBox()).not.toBeNull() // jianjioffice still has no model list
+    await pickProvider('JianjingOffice')
+    expect(modelBox()).not.toBeNull() // jianjingoffice still has no model list
   })
 })
 
@@ -417,14 +417,14 @@ describe('the fold', () => {
 
 describe('scope', () => {
   it('does not probe a saved endpoint while another provider is selected', async () => {
-    installApi(storedSettings({ provider: 'jianjioffice' }))
+    installApi(storedSettings({ provider: 'jianjingoffice' }))
     await openAiPane()
     await tick()
     expect(calls).toEqual([])
   })
 
   it('probes as soon as the provider dropdown switches to the endpoint', async () => {
-    installApi(storedSettings({ provider: 'jianjioffice' }))
+    installApi(storedSettings({ provider: 'jianjingoffice' }))
     await openAiPane()
     await tick()
     expect(calls).toEqual([])
@@ -547,7 +547,7 @@ describe('request discipline', () => {
     await tick()
     expect(calls).toHaveLength(1) // out, and holding
 
-    await pickProvider('JianjiOffice')
+    await pickProvider('JianjingOffice')
     await answer(0, ['alpha', 'beta']) // the endpoint answers too late to matter
 
     await pickProvider('Custom')
@@ -555,7 +555,7 @@ describe('request discipline', () => {
   })
 })
 
-// ── OpenAI: its own /models adds to the shipped list (zhong228/Jianjioffice#3038) ──
+// ── OpenAI: its own /models adds to the shipped list (zhong228/JianjingOffice#3038) ──
 
 describe('the OpenAI picker', () => {
   function openAiSettings(): AiSettings {

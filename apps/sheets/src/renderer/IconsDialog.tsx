@@ -2,7 +2,7 @@ import { createElement, useState } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import type { FluentIcon } from '@fluentui/react-icons'
-import { dialogTitle } from '@jianjioffice/ui'
+import { dialogTitle } from '@jianjingoffice/ui'
 
 import { ICON_CATALOG } from './icon-catalog'
 import { useI18n } from './i18n/locale'

@@ -21,7 +21,7 @@ import {
   type DeckPageIssue,
   type OutlineIssue,
   type PageSpec,
-} from '@jianjioffice/pipelines/slides'
+} from '@jianjingoffice/pipelines/slides'
 import {
   autofitGeneratedTextBoxes,
   deleteSlide,
@@ -29,8 +29,8 @@ import {
   moveSlide,
   promoteSlideBackground,
   type OpenedPptx,
-} from '@jianjioffice/pptx-engine'
-import { extract } from '@jianjioffice/pdf2docx'
+} from '@jianjingoffice/pptx-engine'
+import { extract } from '@jianjingoffice/pdf2docx'
 import { assertAllowed, type PathContext } from '../fs'
 import { CliError, EXIT, type ErrorHints } from '../result'
 
@@ -247,7 +247,7 @@ export function stageContext(
   if (outlineFile) out.outline = { file: outlineFile, outline: readOutline(outlineFile) }
   else {
     out.notes.push(
-      'no outline.json beside the page files or one folder up: the staged flow writes deck/outline.json first and checks every page against it (jianjioffice guide slides design)',
+      'no outline.json beside the page files or one folder up: the staged flow writes deck/outline.json first and checks every page against it (jianjingoffice guide slides design)',
     )
   }
   if (found.style) {
@@ -259,7 +259,7 @@ export function stageContext(
     }
   } else {
     out.notes.push(
-      'no style.json beside the page files or one folder up: write the deck style (jianjioffice guide slides design) before the pages',
+      'no style.json beside the page files or one folder up: write the deck style (jianjingoffice guide slides design) before the pages',
     )
   }
   return out
@@ -568,7 +568,7 @@ export interface RasterizedPage {
 
 /**
  * Each page of a PDF as PNG at `scale` × 72 dpi (2 = 144 dpi), handed to
- * `onPage` as soon as it is rendered and not kept (jianjioffice#2788): a caller
+ * `onPage` as soon as it is rendered and not kept (jianjingoffice#2788): a caller
  * that writes the page out holds one page at a time, not the whole document.
  */
 export async function forEachRasterizedPage(

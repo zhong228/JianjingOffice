@@ -1,6 +1,6 @@
 {
-  "name": "@jianjioffice/docx-engine",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/docx-engine",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -20,12 +20,12 @@
     "fixtures": "tsx scripts/generate-fixtures.ts"
   },
   "dependencies": {
-    "@jianjioffice/pptx-engine": "*",
-    "@jianjioffice/zip-gate": "*",
+    "@jianjingoffice/pptx-engine": "*",
+    "@jianjingoffice/zip-gate": "*",
     "fast-xml-parser": "^5.12.1",
     "jszip": "^3.10.1",
     "utif2": "^4.1.0",
-    "@jianjioffice/agent-core": "*"
+    "@jianjingoffice/agent-core": "*"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

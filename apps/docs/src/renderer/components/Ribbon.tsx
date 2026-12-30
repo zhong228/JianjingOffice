@@ -1,6 +1,6 @@
-import { RIBBON_GROUP_LABELS } from '@jianjioffice/ui/ribbon-group-labels'
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
-import { WordGlyph } from '@jianjioffice/ui/word-glyph'
+import { RIBBON_GROUP_LABELS } from '@jianjingoffice/ui/ribbon-group-labels'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
+import { WordGlyph } from '@jianjingoffice/ui/word-glyph'
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { wrapBigCaptions } from './ribbon-caption-wrap'
 import { fitRibbon, styleCardRoom } from './ribbon-fit'
@@ -10,7 +10,7 @@ import type { SavedTheme } from '../saved-themes'
 import { ArrangeGroup } from './ribbon-arrange-group'
 import { FormatPaneGroup } from './ribbon-format-pane-group'
 import { AiRibbonGroup, AiTabRowButton } from './ribbon-ai-group'
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 
 import type {
   ChangeEvent,
@@ -40,7 +40,7 @@ import type {
   ThemeColors,
   ThemeFonts,
   PictureWatermarkSpec,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   PAINTER_BLOCK_EXTRA,
   PAINTER_MARK_TYPES,
@@ -59,7 +59,7 @@ import {
   useScrollWindow,
   withRibbonMotion,
   type RibbonMotionSpec,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { HIGHLIGHT_CSS } from '../editor/extensions'
 import type { CaseMode } from '../editor/case-transform'
 import { isRtlUiLang, setSelectionAlign } from '../editor/direction'
@@ -636,7 +636,7 @@ function RibbonInner({
   const collapse = useRibbonCollapse('aidocs.ribbonCollapsed', {
     collapse: t('ribbonCollapse'),
     expand: t('ribbonExpand'),
-    // ⌥⌘K / Ctrl+Alt+K: the icon-only middle density (see jianjioffice#362)
+    // ⌥⌘K / Ctrl+Alt+K: the icon-only middle density (see jianjingoffice#362)
     compact: t('ribbonCompact'),
     expandFull: t('ribbonExpand'),
   })
@@ -2132,7 +2132,7 @@ function RibbonInner({
         {trailingActions}
       </div>
 
-      {/* JianjiOffice: a card of its own beside the band on every tab, so it neither scrolls nor
+      {/* JianjingOffice: a card of its own beside the band on every tab, so it neither scrolls nor
           gives up its caption when the band runs short of room */}
       <div className="ribbon-body ribbon-ai-card">
         <AiRibbonGroup hasDoc={hasDoc} fs={fs} dropdown={dropdown} setDropdown={setDropdown} />

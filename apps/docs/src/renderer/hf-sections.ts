@@ -29,7 +29,7 @@ import {
   type PictureHyperlink,
   type Run,
   type SectionInfo,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { hfFromPart, type HfVariantKey, type HfVariantsState, type HfView } from './doc-state'
 import type { PageFacts } from './editor/field-results'
 import { hfDetached } from './editor/hf-text'

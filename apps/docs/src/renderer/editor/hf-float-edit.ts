@@ -10,7 +10,7 @@
  * paragraphs paint over it), so presses are hit-tested against the pictures'
  * boxes.
  */
-import type { HfPictureEdit } from '@jianjioffice/docx-engine'
+import type { HfPictureEdit } from '@jianjingoffice/docx-engine'
 import type { HfView } from '../doc-state'
 import { sizesAboutCentre } from './drawing-grid'
 import { pointerDragRunning, trackPointerDrag } from './pointer-drag'

@@ -1,8 +1,8 @@
 /** Insert › Action Settings…: what a click on the object, or the pointer over it, does in the show */
 import { useEffect, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Dropdown, dialogTitle, fieldLabel } from '@jianjioffice/ui'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import { Dropdown, dialogTitle, fieldLabel } from '@jianjingoffice/ui'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import type {
   ActionFilePick,
   ActionInfo,

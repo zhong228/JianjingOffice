@@ -5,7 +5,7 @@
 
 import type { createUniver } from './create-univer'
 
-import { qualifierMatches } from '@jianjioffice/xlsx-gateway/gateway/xlsx-structure'
+import { qualifierMatches } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-structure'
 import { parseFormulaReferences } from './formula-closure'
 
 type UniverRuntime = ReturnType<typeof createUniver>

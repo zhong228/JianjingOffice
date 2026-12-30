@@ -26,7 +26,7 @@ export const RIBBON_SCALING: Readonly<
     ['appGroupAlignment', 'fold'],
     ['appGroupFont', 'fold'],
     ['appGroupClipboard', 'fold'],
-    // JianjiOffice's own lead group stays whole the longest
+    // JianjingOffice's own lead group stays whole the longest
   ],
   Insert: [
     ['appGroupIllustrations', 'rows'],

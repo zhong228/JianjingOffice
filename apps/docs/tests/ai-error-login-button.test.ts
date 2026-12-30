@@ -1,6 +1,6 @@
-// A failed run marks the error bubble with a "Sign in to JianjiOffice" button only
-// when JianjiOffice is the active provider — a BYOK user's failure (their own
-// provider's rate limit, say) must not advertise a JianjiOffice sign-in (jianjioffice#1948).
+// A failed run marks the error bubble with a "Sign in to JianjingOffice" button only
+// when JianjingOffice is the active provider — a BYOK user's failure (their own
+// provider's rate limit, say) must not advertise a JianjingOffice sign-in (jianjingoffice#1948).
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
@@ -141,7 +141,7 @@ describe('AI error bubble sign-in button', () => {
     }
   })
 
-  it('offers the sign-in button when JianjiOffice is the provider', async () => {
+  it('offers the sign-in button when JianjingOffice is the provider', async () => {
     const editor = createEditor()
     try {
       let listener: ChunkListener | null = null
@@ -162,7 +162,7 @@ describe('AI error bubble sign-in button', () => {
         createElement(AiPanel, {
           editor,
           blocks: [],
-          settings: settingsWith('jianjioffice'),
+          settings: settingsWith('jianjingoffice'),
           open: true,
           onExpand: () => {},
           onCollapse: () => {},
@@ -219,7 +219,7 @@ describe('AI error bubble sign-in button', () => {
         createElement(AiPanel, {
           editor,
           blocks: [],
-          settings: settingsWith('jianjioffice'),
+          settings: settingsWith('jianjingoffice'),
           open: true,
           onExpand: () => {},
           onCollapse: () => {},

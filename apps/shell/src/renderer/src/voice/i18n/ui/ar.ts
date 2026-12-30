@@ -15,11 +15,11 @@ export const ar = {
   micOffState: 'الميكروفون متوقف — انقر للبدء',
   noDocument: 'لا يوجد مستند مفتوح',
   fastNotReady:
-    'النموذج السريع غير مُعَدّ. سجّل الدخول إلى JianjiOffice، أو أدخل بياناته في الإعدادات \u203a عام \u203a نماذج التحكم الصوتي.',
+    'النموذج السريع غير مُعَدّ. سجّل الدخول إلى JianjingOffice، أو أدخل بياناته في الإعدادات \u203a عام \u203a نماذج التحكم الصوتي.',
   asrNotReady:
-    'التعرّف على الكلام غير مُعَدّ، لذا تعمل الأوامر المكتوبة فقط. سجّل الدخول إلى JianjiOffice، أو أدخل بياناته في الإعدادات \u203a عام \u203a نماذج التحكم الصوتي.',
+    'التعرّف على الكلام غير مُعَدّ، لذا تعمل الأوامر المكتوبة فقط. سجّل الدخول إلى JianjingOffice، أو أدخل بياناته في الإعدادات \u203a عام \u203a نماذج التحكم الصوتي.',
   ttsNotReady:
-    'الردود الصوتية غير مُعَدّة، لذا تظهر الردود نصًّا فقط. سجّل الدخول إلى JianjiOffice، أو أدخل بياناتها في الإعدادات \u203a عام \u203a نماذج التحكم الصوتي.',
+    'الردود الصوتية غير مُعَدّة، لذا تظهر الردود نصًّا فقط. سجّل الدخول إلى JianjingOffice، أو أدخل بياناتها في الإعدادات \u203a عام \u203a نماذج التحكم الصوتي.',
   micDenied: 'تم رفض الوصول إلى الميكروفون.',
   micMissing: 'لم يُعثر على ميكروفون. وصِّل ميكروفونًا ثم حاول مرة أخرى.',
   micBusy: 'تعذّر فتح الميكروفون. ربما يستخدمه تطبيق آخر.',
@@ -54,25 +54,26 @@ export const ar = {
   asr: 'التعرّف على الكلام',
   tts: 'الردود الصوتية',
   fast: 'النموذج السريع',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'النموذج الرئيسي',
   custom: 'مخصّص (متوافق مع OpenAI)',
   voice: 'الصوت',
-  asrJianjiOffice: 'يتعرّف على كلامك أثناء حديثك، عبر حسابك في JianjiOffice.',
-  ttsJianjiOffice: 'أصوات عبر حسابك في JianjiOffice.',
-  fastJianjiOffice: 'DeepSeek V4.1 Flash Ultra-fast عبر حسابك في JianjiOffice. يفهم كل أمر ويختار الإجراء.',
+  asrJianjingOffice: 'يتعرّف على كلامك أثناء حديثك، عبر حسابك في JianjingOffice.',
+  ttsJianjingOffice: 'أصوات عبر حسابك في JianjingOffice.',
+  fastJianjingOffice:
+    'DeepSeek V4.1 Flash Ultra-fast عبر حسابك في JianjingOffice. يفهم كل أمر ويختار الإجراء.',
   fastMain:
     'يستخدم النموذج المحدّد في «نموذج الذكاء الاصطناعي» (حاليًا: {model}). يجب أن يدعم استدعاء الأدوات وإدخال الصور؛ والنموذج الأبطأ يجعل كل أمر أبطأ.',
   fastMainNone: 'لم يُعَدّ أي نموذج في «نموذج الذكاء الاصطناعي» بعد.',
   fastMainSignIn:
-    'النموذج المحدّد في «نموذج الذكاء الاصطناعي» تابع لـ JianjiOffice. سجّل الدخول إلى JianjiOffice، أو اختر نموذجًا آخر هناك.',
+    'النموذج المحدّد في «نموذج الذكاء الاصطناعي» تابع لـ JianjingOffice. سجّل الدخول إلى JianjingOffice، أو اختر نموذجًا آخر هناك.',
   asrUrlHint: 'يجب أن يوفّر /audio/transcriptions',
   ttsUrlHint: 'يجب أن يوفّر /audio/speech',
   fastUrlHint: 'يجب أن يوفّر /chat/completions مع استدعاء الأدوات وإدخال الصور',
   signedOut:
-    'لم تسجّل الدخول إلى JianjiOffice. سجّل الدخول لاستخدام JianjiOffice في الثلاثة كلها، أو أدخل مزوّديك أدناه.',
+    'لم تسجّل الدخول إلى JianjingOffice. سجّل الدخول لاستخدام JianjingOffice في الثلاثة كلها، أو أدخل مزوّديك أدناه.',
   notSetUp: 'غير مُعَدّ',
-  needsSignIn: 'سجّل الدخول إلى JianjiOffice',
+  needsSignIn: 'سجّل الدخول إلى JianjingOffice',
   needs: 'غير مُعَدّ: {blocks}',
   prefsTitle: 'تفضيلات التحكم الصوتي',
   shortcut: 'الاختصار',

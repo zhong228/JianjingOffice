@@ -1,7 +1,7 @@
-import { fieldLabel, SpinField } from '@jianjioffice/ui'
+import { fieldLabel, SpinField } from '@jianjingoffice/ui'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
-import { DEFAULT_MATH_BREAKS, type LineNumbering, type MathPr } from '@jianjioffice/docx-engine'
+import { DEFAULT_MATH_BREAKS, type LineNumbering, type MathPr } from '@jianjingoffice/docx-engine'
 import type { DocMoveResult, TemplateEntry } from '../../shared/ipc'
 import { originalPictureSizeOf } from '../editor/picture-bytes'
 import {

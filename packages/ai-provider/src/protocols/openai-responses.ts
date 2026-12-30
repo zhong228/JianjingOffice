@@ -1,4 +1,4 @@
-import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjioffice/agent-core'
+import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjingoffice/agent-core'
 import { aiFetch } from '../fetch'
 import { httpBodyDetail } from '../http-error'
 import type { AiChatResponse, AiProviderConfig, AiTokenUsage } from '../types'

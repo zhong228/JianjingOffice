@@ -1,6 +1,6 @@
 {
-  "name": "@jianjioffice/hwp2docx",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/hwp2docx",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@jianjioffice/docx-engine": "*",
+    "@jianjingoffice/docx-engine": "*",
     "@rhwp/core": "0.8.7",
     "fast-xml-parser": "^5.12.1",
     "jszip": "^3.10.1"

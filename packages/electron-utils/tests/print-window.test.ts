@@ -76,7 +76,7 @@ const run = (win: TestPrintWindow, platform?: string) =>
     html: '<html><body>doc</body></html>',
     window: win,
     fileName: 'print.html',
-    dirPrefix: 'jianjioffice-html-print-',
+    dirPrefix: 'jianjingoffice-html-print-',
     platform: platform as NodeJS.Platform,
   })
 
@@ -162,7 +162,7 @@ describe('HTML print window', () => {
     await run(ok)
     expect(ok.destroyed).toBe(true)
     expect(ok.dirExistedAtDestroy).toBe(true)
-    expect(ok.loadedPath).toMatch(/jianjioffice-html-print-.*print\.html$/)
+    expect(ok.loadedPath).toMatch(/jianjingoffice-html-print-.*print\.html$/)
     expect(ok.loadedHtml).toBe('<html><body>doc</body></html>')
     expect(existsSync(dirname(ok.loadedPath!))).toBe(false)
 
@@ -190,7 +190,7 @@ describe('loadPrintHtml', () => {
       win,
       '<html><body>doc</body></html>',
       'x.html',
-      'jianjioffice-test-print-',
+      'jianjingoffice-test-print-',
     )
     expect(win.calls).toEqual(['loadFile', 'executeJavaScript'])
     expect(win.loadedHtml).toContain('doc')

@@ -254,7 +254,7 @@ describe('firstWord', () => {
   })
 })
 
-describe('pageBoxObstacles (jianjioffice#3029, frames placed on the page)', () => {
+describe('pageBoxObstacles (jianjingoffice#3029, frames placed on the page)', () => {
   const rectOf = (left: number, width: number) => () =>
     ({ left, width, top: 0, height: 0, right: left + width, bottom: 0 }) as DOMRect
   const pm = document.createElement('div')
@@ -377,7 +377,7 @@ describe('blockedRows (frames that leave a line no place beside them)', () => {
   })
 })
 
-describe('columnSpanRect (jianjioffice#3320, two tables side by side in one wrapped group)', () => {
+describe('columnSpanRect (jianjingoffice#3320, two tables side by side in one wrapped group)', () => {
   // the left table is 1 px taller than the right one
   const own: ObstacleRect[] = [
     { left: -14, right: 300, top: 150, bottom: 291.6 },
@@ -418,7 +418,7 @@ describe('columnSpanRect (jianjioffice#3320, two tables side by side in one wrap
   })
 })
 
-describe('strayPlacement (jianjioffice#3320, the anchor paragraph wraps around its own drawing)', () => {
+describe('strayPlacement (jianjingoffice#3320, the anchor paragraph wraps around its own drawing)', () => {
   // a picture at the column right, starting one line below the paragraph top
   const pic = box(424, 200, LINE, 80)
 

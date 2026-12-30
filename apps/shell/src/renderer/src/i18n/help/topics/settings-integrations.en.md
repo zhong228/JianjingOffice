@@ -4,7 +4,6 @@
 
 The account row at the bottom left of Home opens the settings panel (it reads Sign in when you are logged out). It has six sections: Account, AI Model, AI Media & Search, General, Integrations and About.
 
-
 AI model configuration has its own article; **AI Media & Search** is where you turn image generation, image analysis, video analysis, web search and local file search on per provider.
 
 ## Language
@@ -24,7 +23,7 @@ Light / Dark / System. System follows the OS appearance, and the editors re-skin
 - **Auto-save all documents** turns AutoSave on by default in every editor; you can still switch it off for one window.
 - **Excluded folders** — files under them stay out of recents, search and session restore.
 - **Measurement unit** is set once for the whole app and followed by every editor; the floating AI-edit chip on selection can be hidden, and the last session's documents and window position are restored at launch.
-- **Save Location** with a **Change** button, and **Default app for Office documents** to claim .docx / .xlsx / .pptx for JianjiOffice.
+- **Save Location** with a **Change** button, and **Default app for Office documents** to claim .docx / .xlsx / .pptx for JianjingOffice.
 
 ## AI Media & Search
 
@@ -40,7 +39,7 @@ Not switches — each capability picks the vendor that serves it, and a vendor's
 
 ## Default app bindings
 
-Settings can register JianjiOffice as the handler for .docx / .xlsx / .pptx / .pdf and friends (platform-level default-app registration; confirm when prompted).
+Settings can register JianjingOffice as the handler for .docx / .xlsx / .pptx / .pdf and friends (platform-level default-app registration; confirm when prompted).
 
 ## Third-party notices and updates
 
@@ -48,23 +47,22 @@ Settings can register JianjiOffice as the handler for .docx / .xlsx / .pptx / .p
 - Help ▸ Check for updates: triggers a manual check; a newer version prompts to install.
 - **Quiet updates**: updates can download in the background and install on quit, or automatic update checks can be turned off entirely.
 
-## JianjiOffice sign-in
+## JianjingOffice sign-in
 
-- The sign-in entry (settings or the cloud project list) uses a **device-code** flow: JianjiOffice shows a code and opens the browser login; it continues automatically once done.
-- Sign-in is used only for: the cloud project list and JianjiOffice's hosted models. Without it, every local feature and custom models keep working.
-- Signing out asks for confirmation first, then signs out every JianjiOffice-backed AI feature (cloud projects and hosted models); local features keep working.
+- The sign-in entry (settings or the cloud project list) uses a **device-code** flow: JianjingOffice shows a code and opens the browser login; it continues automatically once done.
+- Sign-in is used only for: the cloud project list and JianjingOffice's hosted models. Without it, every local feature and custom models keep working.
+- Signing out asks for confirmation first, then signs out every JianjingOffice-backed AI feature (cloud projects and hosted models); local features keep working.
 
 ## MCP integration (for advanced users / AI clients)
 
-**Integrations** is the pane that connects JianjiOffice to a coding agent, and it has its own article: Connecting a coding agent. The short version — pick a route (the command line, or MCP), follow that section, then start a new chat and ask.
-
+**Integrations** is the pane that connects JianjingOffice to a coding agent, and it has its own article: Connecting a coding agent. The short version — pick a route (the command line, or MCP), follow that section, then start a new chat and ask.
 
 Under **Local HTTP server** the app can run the server itself — an enable switch, a port — and **Advanced** adds the health-check URL and the log file. It listens on localhost only.
 
 ## Command-line cheat sheet
 
-| Command            | What it does               |
-| ------------------ | -------------------------- |
-| `jianjioffice <file>` | open a file                |
-| `jianjioffice mcp`    | start the local MCP server |
-| `jianjioffice --help` | every command and flag     |
+| Command                 | What it does               |
+| ----------------------- | -------------------------- |
+| `jianjingoffice <file>` | open a file                |
+| `jianjingoffice mcp`    | start the local MCP server |
+| `jianjingoffice --help` | every command and flag     |

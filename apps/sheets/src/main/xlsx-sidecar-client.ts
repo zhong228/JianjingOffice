@@ -14,7 +14,7 @@ const REQUEST_TIMEOUT_MS = 30_000
 // Archive commands stream whole workbooks; large files need more headroom.
 const ARCHIVE_TIMEOUT_MS = 180_000
 // Open indexes sheet metadata and (for non-progressive files) the whole sheet;
-// a 30 s cutoff cancels the work mid-flight and strands the user (jianjioffice#3472).
+// a 30 s cutoff cancels the work mid-flight and strands the user (jianjingoffice#3472).
 const OPEN_TIMEOUT_MS = 180_000
 const MAX_STDERR_LENGTH = 8_192
 
@@ -213,7 +213,7 @@ export class XlsxSidecarClient {
     return this.request({ command: 'recalc_cells', ...input }, ARCHIVE_TIMEOUT_MS)
   }
 
-  /** External links (jianjioffice#2109): list the workbook's `[n]` links with
+  /** External links (jianjingoffice#2109): list the workbook's `[n]` links with
    * their resolved sources and, for each external-formula cell, the freshly
    * computed value when the source is reachable — the stored formula keeps
    * its indexed spelling, so the caller updates only the cached `<v>`. Cell
@@ -352,7 +352,7 @@ export class XlsxSidecarClient {
         // for TODAY and NOW
         env: {
           ...process.env,
-          JIANJIOFFICE_TIME_ZONE: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          JIANJINGOFFICE_TIME_ZONE: Intl.DateTimeFormat().resolvedOptions().timeZone,
         },
       })
     } catch (error) {

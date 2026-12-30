@@ -51,7 +51,7 @@ const ANSWERS = ['Save', "Don't Save", 'Cancel'] as const
 
 test('sheets: File > Open asks about unsaved edits before it replaces the workbook', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-open-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-open-'))
   const file = (name: string): string => join(dir, `${name}.xlsx`)
   for (const name of ['first', 'second']) await writeFile(file(name), await workbook(name))
   const first = await readFile(file('first'))
@@ -60,14 +60,14 @@ test('sheets: File > Open asks about unsaved edits before it replaces the workbo
     onboardingSeen: true,
     videoDir: 'sheets-open-asks-first',
     openFile: file('first'),
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
   })
   try {
     const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
     const cells = (): Promise<unknown[]> =>
       sheets.evaluate(() => {
-        const debug = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+          .__jianjingofficeDebug
         const sheet = debug?.univerAPI.getActiveWorkbook()?.getActiveSheet()
         return ['A1', 'B1'].map((a1) => sheet?.getRange(a1).getValue() ?? null)
       })
@@ -83,8 +83,8 @@ test('sheets: File > Open asks about unsaved edits before it replaces the workbo
       // the click gives the grid the keyboard
       await sheets.mouse.click(grid.x + 300, grid.y + 200)
       await sheets.evaluate(() => {
-        const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: Facade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: Facade } })
+          .__jianjingofficeDebug
         debug.univerAPI.getActiveWorkbook()?.getActiveSheet()?.getRange('B1').activate()
       })
       await sheets.keyboard.type(text, { delay: 40 })

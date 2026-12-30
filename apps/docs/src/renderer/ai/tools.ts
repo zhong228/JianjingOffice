@@ -1,10 +1,14 @@
 import type { Editor } from '@tiptap/core'
 import type { Mark, Node as ProseMirrorNode } from '@tiptap/pm/model'
-import type { ChartDisplay, CommentInfo, NewChart, NoteInfo } from '@jianjioffice/docx-engine'
-import type { ToolDisplay } from '@jianjioffice/agent-core'
+import type { ChartDisplay, CommentInfo, NewChart, NoteInfo } from '@jianjingoffice/docx-engine'
+import type { ToolDisplay } from '@jianjingoffice/agent-core'
 import type { AgentToolCall, AgentToolDef, CreateDocumentType } from '../../shared/ipc'
 import { t } from '../i18n/locale'
-import { MIND_MAP_LIMITS, MIND_MAP_TOOL, parseMindMapTree } from '@jianjioffice/agent-core/mind-map'
+import {
+  MIND_MAP_LIMITS,
+  MIND_MAP_TOOL,
+  parseMindMapTree,
+} from '@jianjingoffice/agent-core/mind-map'
 import { executeOps, opNames } from './ops'
 import { shownPictures } from './doc-utils'
 import { clipExcerpt, repliesOf, resolveCommentAnchor } from './comment-ops'
@@ -1099,8 +1103,7 @@ export async function embeddablePicture(
 ): Promise<{ base64: string; mime: StoredPictureMime } | null> {
   const mime = sniffImageMime(base64)
   if (!mime) return null
-  if (mime === 'image/png' || mime === 'image/jpeg' || mime === 'image/gif')
-    return { base64, mime }
+  if (mime === 'image/png' || mime === 'image/jpeg' || mime === 'image/gif') return { base64, mime }
   const url = await storablePictureUrl(`data:${mime};base64,${base64}`)
   if (!url) return null
   return { base64: url.slice(url.indexOf(',') + 1), mime: 'image/png' }

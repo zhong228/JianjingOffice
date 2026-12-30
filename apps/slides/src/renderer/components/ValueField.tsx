@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { SpinField, type StepDirection } from '@jianjioffice/ui'
+import { SpinField, type StepDirection } from '@jianjingoffice/ui'
 
 type Next = (from: number, direction: StepDirection) => number
 

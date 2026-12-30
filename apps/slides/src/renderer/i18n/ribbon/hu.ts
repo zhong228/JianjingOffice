@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonHu } from '@jianjioffice/i18n'
+import { ribbonCommonHu } from '@jianjingoffice/i18n'
 
 export const hu = {
   ...ribbonCommonHu,
@@ -1445,7 +1445,7 @@ export const hu = {
   ribbonPasteFormatHtml: 'HTML-formátum',
   ribbonPasteFormatText: 'Formázatlan Unicode-szöveg',
   ribbonPasteFormatPicture: 'Kép (PNG)',
-  ribbonPasteFormatObject: 'JianjiOffice Slides-objektum',
+  ribbonPasteFormatObject: 'JianjingOffice Slides-objektum',
   ribbonAnimPainter: 'Animációmásoló',
   ribbonAnimTrigger: 'Eseményindító',
   ribbonAnimTriggerOnClickOf: 'Kattintáskor',

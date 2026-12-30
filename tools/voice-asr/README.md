@@ -1,7 +1,7 @@
 # voice-asr
 
 A local Whisper service (Apple Silicon only, through MLX), kept for experiments.
-JianjiOffice does not call it: voice control recognizes speech through JianjiOffice or
+JianjingOffice does not call it: voice control recognizes speech through JianjingOffice or
 an OpenAI-compatible endpoint set under Settings > General > Voice control
 models, and this service does not speak that protocol.
 

@@ -1,4 +1,4 @@
-import { convertPptToPptx, LegacyPptError } from '@jianjioffice/ppt2pptx'
+import { convertPptToPptx, LegacyPptError } from '@jianjingoffice/ppt2pptx'
 import { CliError, EXIT } from '../result'
 
 /**

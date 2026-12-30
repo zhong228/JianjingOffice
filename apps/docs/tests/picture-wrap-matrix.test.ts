@@ -1,5 +1,5 @@
-/** every anchor the reader tells apart x every wrap, saved and opened again (jianjioffice#3193) */
-import { parseDocx, saveDocx, type ImageWrap, type Run } from '@jianjioffice/docx-engine'
+/** every anchor the reader tells apart x every wrap, saved and opened again (jianjingoffice#3193) */
+import { parseDocx, saveDocx, type ImageWrap, type Run } from '@jianjingoffice/docx-engine'
 import { beforeAll, describe, expect, it } from 'vitest'
 import {
   anchorShapes,

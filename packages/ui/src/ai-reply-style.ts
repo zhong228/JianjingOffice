@@ -1,4 +1,4 @@
-import type { Lang } from '@jianjioffice/i18n'
+import type { Lang } from '@jianjingoffice/i18n'
 
 export const AI_REPLY_STYLES = ['default', 'humorous', 'professional'] as const
 export type AiReplyStyle = (typeof AI_REPLY_STYLES)[number]

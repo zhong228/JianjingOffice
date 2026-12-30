@@ -132,7 +132,7 @@ interface Deck {
 }
 
 async function openDeck(withConeChart = false, chartXml = CONE_CHART): Promise<Deck> {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-chart3d-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-chart3d-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx, withConeChart, chartXml)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -144,7 +144,7 @@ async function openDeck(withConeChart = false, chartXml = CONE_CHART): Promise<D
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()

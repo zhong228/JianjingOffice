@@ -1,4 +1,4 @@
-import { formatAutoNum } from '@jianjioffice/pptx-render'
+import { formatAutoNum } from '@jianjingoffice/pptx-render'
 
 /**
  * PowerPoint's Bullets gallery (WPS ships the same seven). Each preset is the font + code

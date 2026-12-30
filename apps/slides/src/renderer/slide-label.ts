@@ -1,4 +1,4 @@
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import type { TFunc } from './i18n/locale'
 import { slideTitleText } from './zoom-actions'
 

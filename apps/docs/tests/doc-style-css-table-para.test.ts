@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ParsedDocFull, StyleInfo } from '@jianjioffice/docx-engine'
+import type { ParsedDocFull, StyleInfo } from '@jianjingoffice/docx-engine'
 import { docStyleCss } from '../src/renderer/doc-style-css'
 
 ;(globalThis as { CSS?: unknown }).CSS ??= { escape: (s: string) => s }

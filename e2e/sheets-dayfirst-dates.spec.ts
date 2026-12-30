@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } fr
 import { pressCell } from './sheets-grid'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
  * Day-first regions (Brazil, most of Europe): a typed 10/12/2026 is
@@ -16,11 +16,11 @@ process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
  */
 test.describe('sheets: day-first date entry', () => {
   test('a dd/mm/yyyy region types dates day-first and saves correct serials', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-dayfirst-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-dayfirst-'))
     const launched = await launchShell({
       onboardingSeen: true,
       videoDir: 'sheets-dayfirst-dates',
-      env: { JIANJIOFFICE_NUMBER_LOCALE: 'pt-BR' },
+      env: { JIANJINGOFFICE_NUMBER_LOCALE: 'pt-BR' },
     })
     try {
       const { app, page } = launched

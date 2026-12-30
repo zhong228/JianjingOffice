@@ -92,12 +92,12 @@ const note = (id: string, text: string) => ({
 test('MCP reads and changes a whiteboard page by page, and adds a page', async () => {
   test.setTimeout(120_000)
   const port = await freeMcpPort()
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-mcp-whiteboard-pages-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-mcp-whiteboard-pages-'))
   const source = join(dir, 'plan.board')
   await writeFile(
     source,
     JSON.stringify({
-      format: 'jianjioffice-whiteboard',
+      format: 'jianjingoffice-whiteboard',
       version: 2,
       title: 'plan',
       pages: [
@@ -106,7 +106,7 @@ test('MCP reads and changes a whiteboard page by page, and adds a page', async (
       ],
     }),
   )
-  const userDataDir = await mkdtemp(join(tmpdir(), 'jianjioffice-mcp-whiteboard-userdata-'))
+  const userDataDir = await mkdtemp(join(tmpdir(), 'jianjingoffice-mcp-whiteboard-userdata-'))
   await writeFile(
     join(userDataDir, 'app-settings.json'),
     JSON.stringify({ onboardingSeen: true, mcpEnabled: true, mcpPort: port }),

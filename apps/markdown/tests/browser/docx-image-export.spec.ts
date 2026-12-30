@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { parseDocx } from '@jianjioffice/docx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
 import { openSource } from './helpers'
 
 const SVG =

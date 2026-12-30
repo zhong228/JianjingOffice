@@ -1,14 +1,14 @@
-import type { AiPanelPrefs } from '@jianjioffice/ui'
-import { MEASUREMENT_UNIT_CHANNELS } from '@jianjioffice/ui/measurement'
+import type { AiPanelPrefs } from '@jianjingoffice/ui'
+import { MEASUREMENT_UNIT_CHANNELS } from '@jianjingoffice/ui/measurement'
 import { contextBridge, ipcRenderer, webFrame, webUtils } from 'electron'
 
 import type {
   AiChatResponse,
   AiSettings,
   AiStreamChunk,
-  JianjiOfficeAccountStatus,
-} from '@jianjioffice/ai-provider'
-import type { ProjectApi } from '@jianjioffice/project-store'
+  JianjingOfficeAccountStatus,
+} from '@jianjingoffice/ai-provider'
+import type { ProjectApi } from '@jianjingoffice/project-store'
 import { ENCRYPTED_OPEN_FAILURES } from '../shared/encrypted-open'
 import type {
   AttachmentAddResult,
@@ -87,7 +87,7 @@ import {
   MAX_SAVE_STRUCTURAL_OPS,
   SAVE_EDITS_CHUNK_JSON_MAX,
 } from '../shared/ipc-channels'
-import { installDropOpenBridge } from '@jianjioffice/electron-utils/drop-open'
+import { installDropOpenBridge } from '@jianjingoffice/electron-utils/drop-open'
 
 const desktopApi: DesktopApi = {
   getLanguage: () => ipcRenderer.invoke('app:get-language'),
@@ -797,9 +797,9 @@ const desktopApi: DesktopApi = {
   async aiGskStatus(withEmail) {
     const result: unknown = await ipcRenderer.invoke(IPC_CHANNELS.aiGskStatus, withEmail)
     if (!isRecord(result) || typeof result.loggedIn !== 'boolean') {
-      throw new Error('Invalid JianjiOffice account status response.')
+      throw new Error('Invalid JianjingOffice account status response.')
     }
-    return result as unknown as JianjiOfficeAccountStatus
+    return result as unknown as JianjingOfficeAccountStatus
   },
   async aiGskLogin() {
     await ipcRenderer.invoke(IPC_CHANNELS.aiGskLogin)
@@ -1126,11 +1126,11 @@ const projectApi: ProjectApi = {
 }
 contextBridge.exposeInMainWorld('projectApi', projectApi)
 
-// Off by default. e2e drivers launch the BUILT app with JIANJIOFFICE_DEBUG_HOOKS=1
-// so the renderer exposes window.__jianjiofficeDebug (see App.tsx) — the dev-only
+// Off by default. e2e drivers launch the BUILT app with JIANJINGOFFICE_DEBUG_HOOKS=1
+// so the renderer exposes window.__jianjingofficeDebug (see App.tsx) — the dev-only
 // __univerAPI hook does not exist in production bundles.
-if (process.env.JIANJIOFFICE_DEBUG_HOOKS === '1') {
-  contextBridge.exposeInMainWorld('__jianjiofficeDebugHooks', true)
+if (process.env.JIANJINGOFFICE_DEBUG_HOOKS === '1') {
+  contextBridge.exposeInMainWorld('__jianjingofficeDebugHooks', true)
 }
 
 // open documents dragged from the OS onto this tab as a new shell tab
@@ -2556,7 +2556,7 @@ function parseRichRuns(input: unknown): WorkbookRichRun[] {
     ) {
       throw new Error('Invalid workbook rich text response.')
     }
-    // The variant beyond single rides along (jianjioffice#2912); a foreign token outside
+    // The variant beyond single rides along (jianjingoffice#2912); a foreign token outside
     // the OOXML enum degrades to plain single instead of failing the load.
     const underlineStyle =
       run.underlineStyle === 'double' ||
@@ -4186,7 +4186,7 @@ function parseCellStyle(input: unknown): WorkbookCellStyle {
   }
   // Only the OOXML variants beyond single survive; an unexpected <u val>
   // (a foreign writer's token) degrades to plain single instead of failing
-  // the whole load (jianjioffice#2912).
+  // the whole load (jianjingoffice#2912).
   const underlineStyle =
     input.underlineStyle === 'double' ||
     input.underlineStyle === 'singleAccounting' ||

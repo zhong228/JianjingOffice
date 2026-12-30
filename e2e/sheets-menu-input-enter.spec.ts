@@ -6,8 +6,8 @@ import type { Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl, type LaunchedApp } from './helpers'
 import { columnHeaderRect, pressCell } from './sheets-grid'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+// the preload exposes window.__jianjingofficeDebug only under this env var
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 interface DebugRange {
   setValues(v: unknown[][]): Promise<unknown>
@@ -15,7 +15,7 @@ interface DebugRange {
 }
 
 type DebugWindow = Window & {
-  __jianjiofficeDebug: {
+  __jianjingofficeDebug: {
     univerAPI: {
       getActiveWorkbook(): {
         getActiveSheet(): {
@@ -51,7 +51,7 @@ async function openBlankSheet(launched: LaunchedApp, scratch: string): Promise<P
 function setValues(sheets: Page, row: number, column: number, values: unknown[][]): Promise<void> {
   return sheets.evaluate(
     async ({ row, column, values }) => {
-      await (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+      await (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
         .getActiveWorkbook()
         .getActiveSheet()
         .getRange(row, column, values.length, values[0]?.length ?? 1)
@@ -70,7 +70,7 @@ function getValues(
 ): Promise<unknown[][]> {
   return sheets.evaluate(
     ({ row, column, rows, columns }) =>
-      (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+      (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
         .getActiveWorkbook()
         .getActiveSheet()
         .getRange(row, column, rows, columns)
@@ -87,7 +87,7 @@ function getValues(
  */
 test.describe('sheets: Enter runs the context-menu insert-N action', () => {
   test('insert 3 columns left of B via the count box and Enter', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-menu-enter-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-menu-enter-'))
     const launched = await launchShell({
       onboardingSeen: true,
       videoDir: 'sheets-menu-input-enter',
@@ -124,7 +124,7 @@ test.describe('sheets: Enter runs the context-menu insert-N action', () => {
 
 test.describe('sheets: cell context menu Excel entries', () => {
   test('Pick From Drop-down List writes the pick and Filter by value hides the rest', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-menu-pick-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-menu-pick-'))
     const launched = await launchShell({
       onboardingSeen: true,
       videoDir: 'sheets-menu-pick-from-list',
@@ -156,7 +156,7 @@ test.describe('sheets: cell context menu Excel entries', () => {
       await sheets.getByText("Filter by Selected Cell's Value", { exact: true }).click()
       await expect(async () => {
         const filter = await sheets.evaluate(() => {
-          const sheet = (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+          const sheet = (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
             .getActiveWorkbook()
             .getActiveSheet()
           const active = sheet.getFilter()

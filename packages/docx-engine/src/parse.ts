@@ -5,7 +5,7 @@ import { isEastAsianLangTag } from './char-class'
 import type { JSZipObject } from 'jszip'
 import { LAZY_MEDIA_PLACEHOLDER_BYTES, lazyMediaHashOf, lazyMediaUrl } from './lazy-media'
 import { hasPermRanges, permRangeMap } from './perm-ranges'
-import { parseCustGeom } from '@jianjioffice/pptx-engine/custgeom'
+import { parseCustGeom } from '@jianjingoffice/pptx-engine/custgeom'
 import { chartStageOf, parseChartPartXml } from './chart'
 import { isRebuildableChart } from './chart-rebuild'
 import { findInkRuns, stripInkRuns } from './ink'
@@ -3346,7 +3346,7 @@ function collectTxbxParas(
       // tracked paragraph-property change: the record summary rides the display
       // model so the review list can show it, and the old formatting (modeled
       // subset) is what a reject restores in the editor — the save-side revert
-      // swaps the whole pPr from the record in the original bytes (jianjioffice#2892)
+      // swaps the whole pPr from the record in the original bytes (jianjingoffice#2892)
       const pPrChange = pPr ? findChild(pPr, 'w:pPrChange') : undefined
       if (pPrChange) {
         const attrs = attrsOf(pPrChange)
@@ -3359,7 +3359,7 @@ function collectTxbxParas(
         if (oldPpr)
           // an old pPr with no modeled keys still counts ({}): Word writes an
           // empty <w:pPr/> for "no direct formatting before the change", and a
-          // reject must restore that state, not fall back to accept (jianjioffice#2892)
+          // reject must restore that state, not fall back to accept (jianjingoffice#2892)
           para.pPrChangeOld =
             extractParaFormat(
               oldPpr,
@@ -5696,7 +5696,7 @@ function extractRuns(
             const eq = eqField(fieldInstr)!
             pushRun({ ...resultFormat(), text: eq.text, math: { omml: eq.omml } }, rev)
           } else if (fieldInstr.trim() === '') {
-            // an instruction-less field (jianjioffice#2099 left citations this way)
+            // an instruction-less field (jianjingoffice#2099 left citations this way)
             // keeps its result as an empty-instruction run, not a passthrough
             pushRun(
               {
@@ -8396,7 +8396,7 @@ const FIELD_TOKEN_RE =
 /**
  * The complex fields of a part, as a tree. A field's span runs from its begin
  * to the end that closes it — counting the nested fields, so a child's end
- * does not close the parent (jianjioffice#2458). Each field carries only its own
+ * does not close the parent (jianjingoffice#2458). Each field carries only its own
  * instruction text: a nested child's instruction belongs to the child.
  */
 function parseFieldTree(xml: string): FieldFrame[] {
@@ -8499,7 +8499,7 @@ function renderField(xml: string, field: FieldFrame, page: { hasPageNumber: bool
     return span.replace(/<(\/?)w:fldChar\b/g, `<$1${KEPT_FLD_CHAR}`)
   // classify by the leading keyword: a nested child field's PAGE inside a
   // DOCPROPERTY instruction must not make the parent a PAGE field
-  // (jianjioffice#2458 — the span is matched by nesting depth, so the parent's
+  // (jianjingoffice#2458 — the span is matched by nesting depth, so the parent's
   // instruction is its own and the child's instruction stays the child's)
   if (/^\s*SECTIONPAGES\b/i.test(field.instr)) {
     return emit(`<w:r>${rPr}<w:t>${SECTION_PAGES_MARK}</w:t></w:r>`)
@@ -8556,7 +8556,7 @@ function hfContentFromXml(
   // page numbers), so only the Choice branch feeds text/paragraph extraction
   let cleaned = xml.replace(/<mc:Fallback[^>]*>[\s\S]*?<\/mc:Fallback>/g, '')
   // rewrite the complex fields by nesting depth: a child's end must not close
-  // its parent (jianjioffice#2458 — the lazy begin-to-end span stopped at the
+  // its parent (jianjingoffice#2458 — the lazy begin-to-end span stopped at the
   // nested end and took the child's separate/cache for the parent's)
   if (cleaned.includes('<w:fldChar')) {
     const page = { hasPageNumber: false }
@@ -8986,7 +8986,7 @@ function hfParagraphs(
     }
     const boxed = hasDeepChild(pNode, TXBX_CONTENT) ? textboxParagraphs(pNode, ctx) : []
     for (const p of boxed) p.source = { ...source, box: true }
-    // runs carrying only w:rPr are a blank line like a bare w:p (jianjioffice#2116)
+    // runs carrying only w:rPr are a blank line like a bare w:p (jianjingoffice#2116)
     if (
       runs.length === 0 &&
       !hfOnlyEmptyRuns(pNode) &&

@@ -25,15 +25,15 @@ const account = (signedIn: boolean, mainModel = '', extra = {}) => ({
 describe('voice model settings', () => {
   it('follows the sign-in until a provider is picked', () => {
     expect(chosenVoiceModels(blank, true)).toEqual({
-      asr: 'jianjioffice',
-      tts: 'jianjioffice',
-      fast: 'jianjioffice',
+      asr: 'jianjingoffice',
+      tts: 'jianjingoffice',
+      fast: 'jianjingoffice',
     })
     expect(chosenVoiceModels(blank, false)).toEqual({ asr: 'custom', tts: 'custom', fast: 'main' })
     const picked = sanitizeVoiceModels({ fast: { provider: 'main' }, asr: { provider: 'custom' } })
     expect(chosenVoiceModels(picked, true)).toEqual({
       asr: 'custom',
-      tts: 'jianjioffice',
+      tts: 'jianjingoffice',
       fast: 'main',
     })
   })
@@ -67,12 +67,12 @@ describe('voice model settings', () => {
     expect(voiceModelGaps(local, account(true, ''))).toEqual({ tts: 'fields' })
   })
 
-  it('JianjiOffice picked while signed out asks for the sign-in', () => {
-    const picked = sanitizeVoiceModels({ asr: { provider: 'jianjioffice' } })
+  it('JianjingOffice picked while signed out asks for the sign-in', () => {
+    const picked = sanitizeVoiceModels({ asr: { provider: 'jianjingoffice' } })
     expect(voiceModelGaps(picked, account(false, 'm')).asr).toBe('sign-in')
   })
 
-  it('a lapsed speech sign-in and a signed-out JianjiOffice main model both ask for the sign-in', () => {
+  it('a lapsed speech sign-in and a signed-out JianjingOffice main model both ask for the sign-in', () => {
     expect(voiceModelGaps(blank, account(true, 'm', { speechSignedIn: false }))).toEqual({
       asr: 'sign-in',
     })
@@ -296,7 +296,7 @@ describe('voice endpoints', () => {
       {
         ...endpoint,
         extra: { reasoning_effort: 'none' },
-        headers: { 'X-Agent-Type': 'jianjioffice' },
+        headers: { 'X-Agent-Type': 'jianjingoffice' },
       },
       { messages: [{ role: 'user', content: 'hi' }], tools: [] },
       AbortSignal.timeout(1000),
@@ -304,7 +304,7 @@ describe('voice endpoints', () => {
     expect(message.content).toBe('OK')
     const [url, init] = fetchMock.mock.calls[0]!
     expect(url).toBe('https://speech.example/v1/chat/completions')
-    expect((init.headers as Record<string, string>)['X-Agent-Type']).toBe('jianjioffice')
+    expect((init.headers as Record<string, string>)['X-Agent-Type']).toBe('jianjingoffice')
     const body = JSON.parse(init.body as string)
     expect(body.reasoning_effort).toBe('none')
     expect(body.model).toBe('m')

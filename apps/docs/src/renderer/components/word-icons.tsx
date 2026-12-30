@@ -1,5 +1,5 @@
-import { OFFICE_GLYPHS } from '@jianjioffice/ui/office-glyphs'
-import { WordGlyph, type Glyph } from '@jianjioffice/ui/word-glyph'
+import { OFFICE_GLYPHS } from '@jianjingoffice/ui/office-glyphs'
+import { WordGlyph, type Glyph } from '@jianjingoffice/ui/word-glyph'
 import { CONTEXTUAL_GLYPHS } from './word-icons-contextual'
 import { DESIGN_GLYPHS } from './word-icons-design'
 import { LAYOUT_GLYPHS } from './word-icons-layout'
@@ -16,8 +16,8 @@ import { TABLE_GLYPHS } from './word-icons-table'
  * Highlight, Font Color, the East Asian character tools, Shading, Borders,
  * Styles Pane). Original line art on one grid: 16 units drawn at 16px, 32 units
  * at 32px, one 1px line. The colours are chrome tokens (--wd-ico-*), defined
- * for light and dark in @jianjioffice/ui/tokens.css; the format and its drawing
- * (badge + knock) are @jianjioffice/ui/word-glyph. `accent` is the colour bar of the colour
+ * for light and dark in @jianjingoffice/ui/tokens.css; the format and its drawing
+ * (badge + knock) are @jianjingoffice/ui/word-glyph. `accent` is the colour bar of the colour
  * buttons: a document colour the user picked, so it is painted as given.
  */
 // the other tabs keep their glyphs in word-icons-<tab>.tsx

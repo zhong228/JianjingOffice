@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { dialogTitle } from '@jianjioffice/ui'
-import { IconClose } from '@jianjioffice/ui/chrome-icons'
+import { dialogTitle } from '@jianjingoffice/ui'
+import { IconClose } from '@jianjingoffice/ui/chrome-icons'
 import type { ChangeEvent, PointerEvent as ReactPointerEvent, ReactElement } from 'react'
 import { cssRgb } from './DrawLayer'
 import type { TFunc } from './i18n/locale'

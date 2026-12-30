@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 // The index worker is a worker thread, and a worker thread cannot load the
 // `electron` module: one import that reaches it kills the worker as it loads,
-// and search then stays empty with nothing to show for it (jianjioffice#3278).
+// and search then stays empty with nothing to show for it (jianjingoffice#3278).
 const REPO = resolve(__dirname, '../../..')
 const ENTRY = join(REPO, 'apps/shell/src/main/file-index/extract-worker.ts')
 
@@ -17,7 +17,7 @@ function fileAt(base: string): string | null {
 
 function resolveImport(from: string, spec: string): string | null {
   if (spec.startsWith('.')) return fileAt(resolve(dirname(from), spec.replace(/\?.*$/, '')))
-  const scoped = /^@jianjioffice\/([^/]+)(?:\/(.+))?$/.exec(spec)
+  const scoped = /^@jianjingoffice\/([^/]+)(?:\/(.+))?$/.exec(spec)
   if (!scoped) return null
   const dir = join(REPO, 'packages', scoped[1]!)
   if (!existsSync(join(dir, 'package.json'))) return null

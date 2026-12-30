@@ -1,4 +1,4 @@
-# Community NixOS packaging (jianjioffice#1858): wrap the upstream AppImage with
+# Community NixOS packaging (jianjingoffice#1858): wrap the upstream AppImage with
 # appimageTools instead of rebuilding the Electron/Rust source tree under nix.
 # The AppImage is self-contained, so this runs the same bits the README ships.
 # The desktop entry and icons come from this repo (apps/shell/build/icons, the
@@ -7,7 +7,7 @@
 # Known caveat: the nix store is mounted nosuid, so Chromium aborts when its
 # setuid sandbox helper (chrome-sandbox, shipped inside the AppImage) is found
 # but not setuid. If the app fails to start with that message, launch it once
-# with `jianjioffice --no-sandbox` (the flag passes straight through the wrapper).
+# with `jianjingoffice --no-sandbox` (the flag passes straight through the wrapper).
 # The Flatpak packaging keeps the real sandbox via Zypak instead.
 {
   lib,
@@ -18,12 +18,12 @@
 let
   version = "0.11.0";
   src = fetchurl {
-    url = "https://github.com/zhong228/Jianjioffice/releases/download/v${version}/JianjiOffice-${version}.AppImage";
+    url = "https://github.com/zhong228/JianjingOffice/releases/download/v${version}/JianjingOffice-${version}.AppImage";
     hash = "sha256-iYKCjYfFFe4YzfezxahhCbwMl+FvkBkogZGSnhxOQWw=";
   };
 in
 appimageTools.wrapType2 {
-  pname = "jianjioffice";
+  pname = "jianjingoffice";
   inherit version src;
 
   # the AppImage bundles most Electron deps; these two are the ones Electron
@@ -35,24 +35,24 @@ appimageTools.wrapType2 {
     ];
 
   extraInstallCommands = ''
-    install -Dm644 ${../../apps/shell/build/icons/16x16.png} $out/share/icons/hicolor/16x16/apps/jianjioffice.png
-    install -Dm644 ${../../apps/shell/build/icons/32x32.png} $out/share/icons/hicolor/32x32/apps/jianjioffice.png
-    install -Dm644 ${../../apps/shell/build/icons/48x48.png} $out/share/icons/hicolor/48x48/apps/jianjioffice.png
-    install -Dm644 ${../../apps/shell/build/icons/64x64.png} $out/share/icons/hicolor/64x64/apps/jianjioffice.png
-    install -Dm644 ${../../apps/shell/build/icons/128x128.png} $out/share/icons/hicolor/128x128/apps/jianjioffice.png
-    install -Dm644 ${../../apps/shell/build/icons/256x256.png} $out/share/icons/hicolor/256x256/apps/jianjioffice.png
-    install -Dm644 ${../../apps/shell/build/icons/512x512.png} $out/share/icons/hicolor/512x512/apps/jianjioffice.png
-    install -Dm644 ${../../apps/shell/build/icons/1024x1024.png} $out/share/icons/hicolor/1024x1024/apps/jianjioffice.png
+    install -Dm644 ${../../apps/shell/build/icons/16x16.png} $out/share/icons/hicolor/16x16/apps/jianjingoffice.png
+    install -Dm644 ${../../apps/shell/build/icons/32x32.png} $out/share/icons/hicolor/32x32/apps/jianjingoffice.png
+    install -Dm644 ${../../apps/shell/build/icons/48x48.png} $out/share/icons/hicolor/48x48/apps/jianjingoffice.png
+    install -Dm644 ${../../apps/shell/build/icons/64x64.png} $out/share/icons/hicolor/64x64/apps/jianjingoffice.png
+    install -Dm644 ${../../apps/shell/build/icons/128x128.png} $out/share/icons/hicolor/128x128/apps/jianjingoffice.png
+    install -Dm644 ${../../apps/shell/build/icons/256x256.png} $out/share/icons/hicolor/256x256/apps/jianjingoffice.png
+    install -Dm644 ${../../apps/shell/build/icons/512x512.png} $out/share/icons/hicolor/512x512/apps/jianjingoffice.png
+    install -Dm644 ${../../apps/shell/build/icons/1024x1024.png} $out/share/icons/hicolor/1024x1024/apps/jianjingoffice.png
     mkdir -p $out/share/applications
-    cat > $out/share/applications/jianjioffice.desktop <<EOF
+    cat > $out/share/applications/jianjingoffice.desktop <<EOF
     [Desktop Entry]
-    Name=JianjiOffice
-    Exec=jianjioffice %U
+    Name=JianjingOffice
+    Exec=jianjingoffice %U
     Terminal=false
     Type=Application
-    Icon=jianjioffice
-    StartupWMClass=jianjioffice
-    Comment=Unified JianjiOffice shell: one app hosting the docs and sheets modules behind a home/launcher window
+    Icon=jianjingoffice
+    StartupWMClass=jianjingoffice
+    Comment=Unified JianjingOffice shell: one app hosting the docs and sheets modules behind a home/launcher window
     MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-excel;text/csv;text/tab-separated-values;application/pdf;text/markdown;text/html;
     Categories=Office;
     EOF
@@ -60,9 +60,9 @@ appimageTools.wrapType2 {
 
   meta = with lib; {
     description = "AI-native office suite: Word, Excel, PowerPoint, PDF and Markdown in one local app";
-    homepage = "https://github.com/zhong228/Jianjioffice";
+    homepage = "https://github.com/zhong228/JianjingOffice";
     license = licenses.asl20;
-    mainProgram = "jianjioffice";
+    mainProgram = "jianjingoffice";
     platforms = [ "x86_64-linux" ];
     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
   };

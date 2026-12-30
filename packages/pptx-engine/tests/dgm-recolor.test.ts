@@ -157,7 +157,7 @@ describe('Recolor Pictures in SmartArt Graphic', () => {
         Buffer.from(
           made.opened.archive
             .readText(part)!
-            .split('urn:jianjioffice/officeart/layout/verticalPictureAccentList')
+            .split('urn:jianjingoffice/officeart/layout/verticalPictureAccentList')
             .join(`${OFFICE_LAYOUT}vList3`),
         ),
       )

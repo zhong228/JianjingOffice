@@ -4,7 +4,6 @@
 
 A Kezdőképernyő bal alsó sarkában lévő fióksor megnyitja a Beállítások panelt (kijelentkezve „Bejelentkezés” felirat áll rajta). Hat szakasza van: Fiók, AI-modell, AI média és keresés, Általános, Integrációk és Névjegy.
 
-
 Az AI-modell beállításairól külön cikk szól; az **AI média és keresés** szakaszban kapcsolhatod be szolgáltatónként a képgenerálást, a képelemzést, a videoelemzést, a webes keresést és a helyi fájlok keresését.
 
 ## Nyelv
@@ -24,7 +23,7 @@ Világos / sötét / rendszer szerinti. A „rendszer szerinti” az operációs
 - Az **Összes dokumentum automatikus mentése** minden szerkesztőben alapértelmezetten bekapcsolja az automatikus mentést; egy-egy ablakban továbbra is kikapcsolhatod.
 - **Kizárt mappák** — e mappák fájljai nem kerülnek a legutóbbiakba, a keresésbe és a munkamenet-helyreállításba.
 - **Mértékegység**: az egész alkalmazásra egyszer állítható be, és minden szerkesztő követi; a kijelölésnél megjelenő lebegő AI-szerkesztő chip elrejthető, az utolsó munkamenet dokumentumai és ablakhelyzete pedig indításkor visszaállnak.
-- **Mentési hely** egy **Módosítás** gombbal, valamint az **Alapértelmezett alkalmazás Office-dokumentumokhoz**, amellyel a .docx / .xlsx / .pptx fájlokat a JianjiOffice-hoz rendelheted.
+- **Mentési hely** egy **Módosítás** gombbal, valamint az **Alapértelmezett alkalmazás Office-dokumentumokhoz**, amellyel a .docx / .xlsx / .pptx fájlokat a JianjingOffice-hoz rendelheted.
 
 ## AI média és keresés
 
@@ -40,7 +39,7 @@ Ezek nem egyszerű kapcsolók — minden képességnél kiválasztod a kiszolgá
 
 ## Alapértelmezett alkalmazástársítások
 
-A Beállításokban a JianjiOffice beállítható alapértelmezett kezelőként a .docx / .xlsx / .pptx / .pdf és hasonló fájltípusokhoz (ez rendszerszintű beállítás; ha a rendszer kéri, hagyd jóvá).
+A Beállításokban a JianjingOffice beállítható alapértelmezett kezelőként a .docx / .xlsx / .pptx / .pdf és hasonló fájltípusokhoz (ez rendszerszintű beállítás; ha a rendszer kéri, hagyd jóvá).
 
 ## Harmadik felek közleményei és frissítések
 
@@ -48,23 +47,22 @@ A Beállításokban a JianjiOffice beállítható alapértelmezett kezelőként 
 - Súgó ▸ Frissítések keresése: kézi ellenőrzést indít; ha van újabb verzió, felajánlja a telepítést.
 - **Csendes frissítések**: a frissítések a háttérben letölthetők és kilépéskor telepíthetők, illetve az automatikus frissítés-ellenőrzés teljesen kikapcsolható.
 
-## Bejelentkezés a JianjiOfficeba
+## Bejelentkezés a JianjingOfficeba
 
-- A bejelentkezési pont (a Beállításokban vagy a felhőbeli projektlistában) **eszközkódos** folyamatot használ: a JianjiOffice megjelenít egy kódot, és megnyitja a bejelentkezési oldalt a böngészőben; ha végeztél, a folyamat automatikusan folytatódik.
-- A bejelentkezésre kizárólag ezekhez van szükség: a felhőbeli projektlistához és a JianjiOffice által üzemeltetett modellekhez. Enélkül is működik minden helyi funkció és az egyéni modellek.
-- A kijelentkezés előbb megerősítést kér, majd kijelentkeztet minden JianjiOffice-fiókhoz kötött AI-funkcióból (felhőprojektek és tárolt modellek); a helyi funkciók tovább működnek.
+- A bejelentkezési pont (a Beállításokban vagy a felhőbeli projektlistában) **eszközkódos** folyamatot használ: a JianjingOffice megjelenít egy kódot, és megnyitja a bejelentkezési oldalt a böngészőben; ha végeztél, a folyamat automatikusan folytatódik.
+- A bejelentkezésre kizárólag ezekhez van szükség: a felhőbeli projektlistához és a JianjingOffice által üzemeltetett modellekhez. Enélkül is működik minden helyi funkció és az egyéni modellek.
+- A kijelentkezés előbb megerősítést kér, majd kijelentkeztet minden JianjingOffice-fiókhoz kötött AI-funkcióból (felhőprojektek és tárolt modellek); a helyi funkciók tovább működnek.
 
 ## MCP-integráció (haladó felhasználóknak / AI-klienseknek)
 
-Az **Integrációk** az a panel, amely összeköti a JianjiOffice-ot egy kódoló ügynökkel, és külön cikk is szól róla: Kódoló ügynök csatlakoztatása. Röviden: válassz egy módot (parancssor vagy MCP), kövesd az adott szakaszt, majd indíts új csevegést, és kérdezz.
-
+Az **Integrációk** az a panel, amely összeköti a JianjingOffice-ot egy kódoló ügynökkel, és külön cikk is szól róla: Kódoló ügynök csatlakoztatása. Röviden: válassz egy módot (parancssor vagy MCP), kövesd az adott szakaszt, majd indíts új csevegést, és kérdezz.
 
 A **Helyi HTTP-kiszolgáló** alatt az alkalmazás maga is futtathatja a kiszolgálót — van hozzá egy engedélyezési kapcsoló és egy port —, a **Speciális** rész pedig az állapotellenőrző URL-t és a naplófájlt is megjeleníti. Csak a localhoston figyel.
 
 ## Parancssori gyorsreferencia
 
-| Parancs            | Mit csinál                        |
-| ------------------ | --------------------------------- |
-| `jianjioffice <file>` | fájl megnyitása                   |
-| `jianjioffice mcp`    | a helyi MCP-kiszolgáló elindítása |
-| `jianjioffice --help` | az összes parancs és kapcsoló     |
+| Parancs                 | Mit csinál                        |
+| ----------------------- | --------------------------------- |
+| `jianjingoffice <file>` | fájl megnyitása                   |
+| `jianjingoffice mcp`    | a helyi MCP-kiszolgáló elindítása |
+| `jianjingoffice --help` | az összes parancs és kapcsoló     |

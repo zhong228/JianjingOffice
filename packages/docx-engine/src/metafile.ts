@@ -1,4 +1,4 @@
-import { decompressionStream, streamBytes } from '@jianjioffice/zip-gate'
+import { decompressionStream, streamBytes } from '@jianjingoffice/zip-gate'
 import { convertEmfToDataUrl, convertWmfToDataUrl } from './vendor/emf-converter/index.mjs'
 import { decodeSymbolText } from './symbol-fonts'
 

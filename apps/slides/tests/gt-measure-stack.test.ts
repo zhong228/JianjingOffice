@@ -18,7 +18,9 @@ async function refineOn(page: { displayFontFamily?: (name: string) => string }) 
   }
   const window = {
     slidesApi: { privateFontFaces: async () => [] },
-    ...(page.displayFontFamily ? { __jianjiofficeDisplayFontFamily: page.displayFontFamily } : {}),
+    ...(page.displayFontFamily
+      ? { __jianjingofficeDisplayFontFamily: page.displayFontFamily }
+      : {}),
   }
   const document = {
     fonts: { forEach: () => {} },

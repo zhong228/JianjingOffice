@@ -1,14 +1,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import * as aiSearch from '@jianjioffice/ai-search'
+import * as aiSearch from '@jianjingoffice/ai-search'
 import { run, tempDir } from './helpers'
 
 // hasGskAuth reads process.env, not the command context: isolate the login state per test
 const saved: Record<string, string | undefined> = {}
 beforeEach(() => {
-  for (const k of ['JIANJIOFFICE_AUTH_DIR', 'AI_SEARCH_DISABLE_GSK']) saved[k] = process.env[k]
-  process.env.JIANJIOFFICE_AUTH_DIR = join(tempDir(), 'no-auth')
+  for (const k of ['JIANJINGOFFICE_AUTH_DIR', 'AI_SEARCH_DISABLE_GSK']) saved[k] = process.env[k]
+  process.env.JIANJINGOFFICE_AUTH_DIR = join(tempDir(), 'no-auth')
   process.env.AI_SEARCH_DISABLE_GSK = '1'
 })
 afterEach(() => {
@@ -26,14 +26,14 @@ function settingsFile(dir: string, settings: Record<string, unknown>): string {
   return path
 }
 
-describe('jianjioffice capabilities', () => {
+describe('jianjingoffice capabilities', () => {
   it('reports nothing configured when signed out with default settings', async () => {
     const dir = tempDir()
     const r = await run(['capabilities', '--json'], {
       env: {
         ...process.env,
-        JIANJIOFFICE_AI_SETTINGS: join(dir, 'missing.json'),
-        JIANJIOFFICE_APP_BIN: '',
+        JIANJINGOFFICE_AI_SETTINGS: join(dir, 'missing.json'),
+        JIANJINGOFFICE_APP_BIN: '',
       },
     })
     expect(r.code).toBe(0)
@@ -64,8 +64,8 @@ describe('jianjioffice capabilities', () => {
     const r = await run(['capabilities', '--json'], {
       env: {
         ...process.env,
-        JIANJIOFFICE_AI_SETTINGS: settings,
-        JIANJIOFFICE_APP_BIN: join(dir, 'bin', 'app'),
+        JIANJINGOFFICE_AI_SETTINGS: settings,
+        JIANJINGOFFICE_APP_BIN: join(dir, 'bin', 'app'),
       },
     })
     expect(r.code).toBe(0)
@@ -83,7 +83,7 @@ describe('jianjioffice capabilities', () => {
       search: { provider: 'serply', providers: { serply: { apiKey: 'k' } } },
     })
     const r = await run(['capabilities', '--json'], {
-      env: { ...process.env, JIANJIOFFICE_AI_SETTINGS: settings },
+      env: { ...process.env, JIANJINGOFFICE_AI_SETTINGS: settings },
     })
     const d = r.json().detail
     expect(d.search).toEqual({ available: true, via: 'serply' })
@@ -95,7 +95,7 @@ describe('jianjioffice capabilities', () => {
       search: { provider: 'searchapi', providers: { searchapi: { apiKey: 'k' } } },
     })
     const r = await run(['capabilities', '--json'], {
-      env: { ...process.env, JIANJIOFFICE_AI_SETTINGS: settings },
+      env: { ...process.env, JIANJINGOFFICE_AI_SETTINGS: settings },
     })
     const d = r.json().detail
     expect(d.search).toEqual({ available: true, via: 'searchapi' })
@@ -111,7 +111,7 @@ describe('jianjioffice capabilities', () => {
       },
     })
     const r = await run(['capabilities', '--json'], {
-      env: { ...process.env, JIANJIOFFICE_AI_SETTINGS: settings },
+      env: { ...process.env, JIANJINGOFFICE_AI_SETTINGS: settings },
     })
     const d = r.json().detail
     expect(d.search).toEqual({ available: true, via: provider })
@@ -119,20 +119,20 @@ describe('jianjioffice capabilities', () => {
   })
 
   it.each(['tavily', 'parallel'])(
-    '%s does not advertise JianjiOffice image search when signed in',
+    '%s does not advertise JianjingOffice image search when signed in',
     async (provider) => {
       vi.spyOn(aiSearch, 'hasGskAuth').mockReturnValue(true)
       const settings = settingsFile(tempDir(), {
         search: { provider, providers: { [provider]: { apiKey: 'test-key' } } },
       })
       const r = await run(['capabilities', '--json'], {
-        env: { ...process.env, JIANJIOFFICE_AI_SETTINGS: settings },
+        env: { ...process.env, JIANJINGOFFICE_AI_SETTINGS: settings },
       })
       const d = r.json().detail
       expect(d.search).toEqual({ available: true, via: provider })
       expect(d.image_search).toEqual({ available: false, via: null, fallback: 'keyless' })
-      expect(d.image_generation).toEqual({ available: true, via: 'jianjioffice' })
-      expect(d.media_analysis).toEqual({ available: true, via: 'jianjioffice' })
+      expect(d.image_generation).toEqual({ available: true, via: 'jianjingoffice' })
+      expect(d.media_analysis).toEqual({ available: true, via: 'jianjingoffice' })
     },
   )
 
@@ -141,7 +141,7 @@ describe('jianjioffice capabilities', () => {
       search: { provider: 'parallel', providers: { parallel: { apiKey: '' } } },
     })
     const r = await run(['capabilities', '--json'], {
-      env: { ...process.env, JIANJIOFFICE_AI_SETTINGS: settings },
+      env: { ...process.env, JIANJINGOFFICE_AI_SETTINGS: settings },
     })
     expect(r.json().detail.search).toEqual({ available: true, via: 'parallel' })
     expect(r.json().detail.image_search).toEqual({

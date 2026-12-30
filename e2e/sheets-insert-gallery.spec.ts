@@ -8,7 +8,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } fr
 import { cellCentre } from './sheets-grid'
 
 // the cell positions are read through Univer's Facade
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-basic.xlsx')
 
@@ -21,7 +21,7 @@ async function waitForWorkbook(page: Page): Promise<void> {
 
 test.describe('sheets: Insert → Recommended Charts and Icons', () => {
   test('recommends charts for a time series and inserts an icon', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-gallery-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-gallery-e2e-'))
     const workbook = join(scratch, 'gallery.xlsx')
     await copyFile(FIXTURE, workbook)
 

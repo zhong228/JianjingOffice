@@ -17,7 +17,7 @@ import { drawPageOnce } from './render-turns'
 import type { PageEntry } from './search'
 import type { SearchIndexCache } from './search'
 import { measurePt } from './text-wrap'
-import { foldCase } from '@jianjioffice/ui'
+import { foldCase } from '@jianjingoffice/ui'
 import { isNoSpaceScript, scriptOf } from '../../../../packages/pdf2docx/src/script'
 
 export interface OcrWord {

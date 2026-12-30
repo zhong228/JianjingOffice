@@ -62,7 +62,7 @@ test.describe('docs table operations', () => {
   let docPath: string
 
   test.beforeEach(async () => {
-    dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-table-')))
+    dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-table-')))
     docPath = join(dir, 'grid.docx')
     writeFileSync(docPath, await minimalDocx())
   })
@@ -96,7 +96,7 @@ test.describe('docs table operations', () => {
           .nth(col)
 
       // ---- Split Cells… on a merged A1:B1 → 2 rows × 3 columns
-      // a plain drag between cells is a text selection now (zhong228/Jianjioffice#2329,
+      // a plain drag between cells is a text selection now (zhong228/JianjingOffice#2329,
       // Word's behaviour); whole cells select with click + shift-click
       await cell(0, 0).click()
       await cell(0, 1).click({ modifiers: ['Shift'] })

@@ -16,9 +16,10 @@ const agentHarness = vi.hoisted(() => ({
   restore: vi.fn(),
 }))
 
-vi.mock('@jianjioffice/agent-core', async () => {
-  const actual =
-    await vi.importActual<typeof import('@jianjioffice/agent-core')>('@jianjioffice/agent-core')
+vi.mock('@jianjingoffice/agent-core', async () => {
+  const actual = await vi.importActual<typeof import('@jianjingoffice/agent-core')>(
+    '@jianjingoffice/agent-core',
+  )
   return {
     ...actual,
     AgentLoop: class MockAgentLoop {

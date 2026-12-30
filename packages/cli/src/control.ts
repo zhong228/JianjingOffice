@@ -9,12 +9,12 @@ import {
   type ControlReply,
   type ControlRequest,
 } from './control-protocol'
-import { jianjiofficeUserDataDirs } from './gui'
+import { jianjingofficeUserDataDirs } from './gui'
 import { CliError, EXIT, type ErrorReason } from './result'
 
 /** The running shell's control endpoint, or null when no live shell published one. */
 export function controlEndpoint(env: NodeJS.ProcessEnv): ControlEndpoint | null {
-  for (const dir of jianjiofficeUserDataDirs(env)) {
+  for (const dir of jianjingofficeUserDataDirs(env)) {
     const file = join(dir, CONTROL_FILE)
     if (!existsSync(file)) continue
     try {
@@ -74,9 +74,9 @@ export function controlRequest(
     const unavailable = (why: string) =>
       settle(() =>
         reject(
-          new CliError(EXIT.app, `JianjiOffice did not answer: ${why}`, undefined, {
+          new CliError(EXIT.app, `JianjingOffice did not answer: ${why}`, undefined, {
             reason: 'app_unavailable',
-            suggestion: 'start JianjiOffice (or `jianjioffice open <file>`) and retry',
+            suggestion: 'start JianjingOffice (or `jianjingoffice open <file>`) and retry',
           }),
         ),
       )
@@ -132,7 +132,7 @@ function defaultSuggestion(reason: ErrorReason, detail: Record<string, unknown>)
     case 'sheet_not_found':
       return 'use one of `detail.sheets` verbatim'
     case 'file_not_open_in_gui':
-      return 'run `jianjioffice open <file>` first'
+      return 'run `jianjingoffice open <file>` first'
     default:
       return 'check the target and retry'
   }

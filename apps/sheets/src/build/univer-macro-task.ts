@@ -50,7 +50,7 @@ export function closeMacroTaskChannel(code: string): string | null {
 
 export function univerMacroTaskPlugin(): Plugin {
   return univerSourcePatchPlugin({
-    name: 'jianjioffice:univer-macro-task',
+    name: 'jianjingoffice:univer-macro-task',
     entry: /[\\/]@univerjs[\\/]core[\\/]lib[\\/]es[\\/]index\.js$/,
     module: '@univerjs/core',
     patch: closeMacroTaskChannel,

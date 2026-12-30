@@ -1,4 +1,4 @@
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import { useRef, useState, type CSSProperties } from 'react'
 import { imageSizeOf } from '../editor/picture-bytes'
 import type { Editor, JSONContent } from '@tiptap/core'
@@ -14,7 +14,7 @@ import {
   InkPenMenuIcon,
   InkPenProperties,
   InkPenRule,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   buildLineParagraphXml,
   buildShapeParagraphXml,
@@ -26,7 +26,7 @@ import {
   type StyleInfo,
   type TextboxDisplay,
   type TextboxVert,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type { DocsTabInfo } from '../../shared/ipc'
 import { runUiOps } from '../ai/ops'
 import { defaultParagraphStyleId, headingStyleId, type StyleMap } from '../style-gallery'
@@ -1761,7 +1761,7 @@ export function ViewTab({
                     }}
                   >
                     {w.focused ? '✓ ' : ''}
-                    {w.title || 'JianjiOffice Docs'}
+                    {w.title || 'JianjingOffice Docs'}
                   </button>
                 ))}
               </div>

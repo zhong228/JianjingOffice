@@ -8,7 +8,7 @@ import {
   AiSkillsMenu,
   AiWorkSession,
   boundRollbackPoints,
-  JianjiOfficeRetryIcon,
+  JianjingOfficeRetryIcon,
   markRolledBack,
   planWorkSessions,
   settleRolledBack,
@@ -16,13 +16,13 @@ import {
   IconNewChat,
   IconSidebarCollapse,
   aiReplyStyleSuffix,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   AI_PANEL_WIDTH_DEFAULT,
   clampAiPanelWidth,
   loadAiPanelWidth,
   saveAiPanelWidth,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react'
 import {
@@ -31,8 +31,8 @@ import {
   streamText,
   withAttachedSkills,
   type MindMapTreeNode,
-} from '@jianjioffice/agent-core'
-import { imageGenerationAvailable, type AiSettings } from '@jianjioffice/ai-provider/browser'
+} from '@jianjingoffice/agent-core'
+import { imageGenerationAvailable, type AiSettings } from '@jianjingoffice/ai-provider/browser'
 import {
   AiComposer,
   AiQueueStrip,
@@ -47,7 +47,7 @@ import {
   useChatRunQueue,
   type AiScopeQuoteData,
   type AiTokenUsageView,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import type { Editor } from '@tiptap/core'
 import { aiLangDirective, t as tGlobal, useI18n } from '../i18n/locale'
 import { clearAiHighlights } from '../editor/aiHighlight'
@@ -55,7 +55,7 @@ import { setInactiveSelectionShown } from '../editor/inactiveSelection'
 import { uiOp } from '../editor/ops'
 import { createMarkdownSkill, MARKDOWN_RULES } from './markdown-skill'
 import { MindMapCard } from './MindMapCard'
-import { mindMapToMermaid } from '@jianjioffice/agent-core/mind-map'
+import { mindMapToMermaid } from '@jianjingoffice/agent-core/mind-map'
 import {
   buildDocWriterRequest,
   countMarkdownBlocks,
@@ -933,8 +933,8 @@ export function AiPanel({
       />
       <header className="ai-panel-header">
         <span className="ai-panel-title">
-          <JianjiOfficeMark size={22} />
-          JianjiOffice
+          <JianjingOfficeMark size={22} />
+          JianjingOffice
         </span>
         <div className="ai-panel-header-actions">
           {chat.length > 0 && (
@@ -1162,7 +1162,7 @@ export function AiPanel({
                       aria-label={t('aiRegenerateTitle')}
                       data-tip={t('aiRegenerateTitle')}
                     >
-                      <JianjiOfficeRetryIcon />
+                      <JianjingOfficeRetryIcon />
                     </button>
                   )}
                   {showRollback && (
@@ -1329,8 +1329,8 @@ export function AiPanel({
   )
 }
 
-/** JianjiOffice brand mark, inline for crisp device-resolution rendering */
-export function JianjiOfficeMark({ size = 18 }: { size?: number }): React.JSX.Element {
+/** JianjingOffice brand mark, inline for crisp device-resolution rendering */
+export function JianjingOfficeMark({ size = 18 }: { size?: number }): React.JSX.Element {
   return (
     <svg
       width={size}

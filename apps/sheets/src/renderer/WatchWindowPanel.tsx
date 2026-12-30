@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { formatAddress } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import { formatAddress } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import { useI18n } from './i18n/locale'
 import { PanelGlyph } from './panel-glyphs'
 

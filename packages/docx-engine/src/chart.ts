@@ -1,6 +1,6 @@
 import JSZip from 'jszip'
-import { parseChartPart, type ChartModel } from '@jianjioffice/pptx-engine/chart-part'
-import { chartWorkbookParts, colLetter } from '@jianjioffice/pptx-engine/chart-workbook'
+import { parseChartPart, type ChartModel } from '@jianjingoffice/pptx-engine/chart-part'
+import { chartWorkbookParts, colLetter } from '@jianjingoffice/pptx-engine/chart-workbook'
 import type {
   ChartAxis,
   ChartDisplay,
@@ -21,7 +21,7 @@ import {
   type XNode,
 } from './xml-utils'
 
-export { CHART_WORKBOOK_REL_TYPE, colLetter } from '@jianjioffice/pptx-engine/chart-workbook'
+export { CHART_WORKBOOK_REL_TYPE, colLetter } from '@jianjingoffice/pptx-engine/chart-workbook'
 
 const CHART_KINDS: Record<string, ChartDisplay['kind']> = {
   'c:barChart': 'bar',

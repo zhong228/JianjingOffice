@@ -4,8 +4,8 @@ import {
   STRIP_GAP,
   STYLE_CARD,
   STYLE_FRAME,
-} from '@jianjioffice/ui/ribbon-metrics'
-import { canTake, FIT_ATTR } from '@jianjioffice/ui/ribbon-group-fit'
+} from '@jianjingoffice/ui/ribbon-metrics'
+import { canTake, FIT_ATTR } from '@jianjingoffice/ui/ribbon-group-fit'
 import { wrapBigCaptions } from './ribbon-caption-wrap'
 
 /**
@@ -23,12 +23,12 @@ import { wrapBigCaptions } from './ribbon-caption-wrap'
  * 3. The cells between groups squeeze to their narrowest (BAND_SNUG): the last
  *    room spacing can give before any big caption has to go.
  * 4. Groups fold into one button each, named after the group, from the right
- *    (@jianjioffice/ui RibbonGroup), as Word's do. A big glyph never loses its
+ *    (@jianjingoffice/ui RibbonGroup), as Word's do. A big glyph never loses its
  *    caption.
  *
  * The style cards on Home come and go before all of this (styleCardRoom). A
  * band that still does not fit scrolls sideways, with an arrow at the edge
- * that hides commands (@jianjioffice/ui RibbonEdgeScroll).
+ * that hides commands (@jianjingoffice/ui RibbonEdgeScroll).
  */
 
 const WIDE = 'rb-col-wide'

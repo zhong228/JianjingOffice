@@ -15,11 +15,11 @@ export const ja = {
   micOffState: 'マイクはオフです。クリックで開始',
   noDocument: '開いているドキュメントがありません',
   fastNotReady:
-    '高速モデルが設定されていません。简极Office にサインインするか、設定 \u203a 一般 \u203a 音声コントロールのモデル で設定してください。',
+    '高速モデルが設定されていません。简境Office にサインインするか、設定 \u203a 一般 \u203a 音声コントロールのモデル で設定してください。',
   asrNotReady:
-    '音声認識が設定されていないため、入力したコマンドのみ使えます。简极Office にサインインするか、設定 \u203a 一般 \u203a 音声コントロールのモデル で設定してください。',
+    '音声認識が設定されていないため、入力したコマンドのみ使えます。简境Office にサインインするか、設定 \u203a 一般 \u203a 音声コントロールのモデル で設定してください。',
   ttsNotReady:
-    '返答の読み上げが設定されていないため、返答はテキストのみで表示されます。简极Office にサインインするか、設定 \u203a 一般 \u203a 音声コントロールのモデル で設定してください。',
+    '返答の読み上げが設定されていないため、返答はテキストのみで表示されます。简境Office にサインインするか、設定 \u203a 一般 \u203a 音声コントロールのモデル で設定してください。',
   micDenied: 'マイクへのアクセスが拒否されました。',
   micMissing: 'マイクが見つかりません。接続してからもう一度お試しください。',
   micBusy: 'マイクを開けませんでした。ほかのアプリが使用している可能性があります。',
@@ -55,26 +55,26 @@ export const ja = {
   asr: '音声認識',
   tts: '返答の読み上げ',
   fast: '高速モデル',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'メインモデル',
   custom: 'カスタム（OpenAI 互換）',
   voice: 'ボイス',
-  asrJianjiOffice: '简极Office アカウント経由で、話している間に認識します。',
-  ttsJianjiOffice: '简极Office アカウント経由のボイスで読み上げます。',
-  fastJianjiOffice:
-    '简极Office アカウント経由で DeepSeek V4.1 Flash Ultra-fast を使用します。各コマンドを理解し、操作を選びます。',
+  asrJianjingOffice: '简境Office アカウント経由で、話している間に認識します。',
+  ttsJianjingOffice: '简境Office アカウント経由のボイスで読み上げます。',
+  fastJianjingOffice:
+    '简境Office アカウント経由で DeepSeek V4.1 Flash Ultra-fast を使用します。各コマンドを理解し、操作を選びます。',
   fastMain:
     '「AIモデル」で選択したモデル（現在: {model}）を使用します。ツール呼び出しと画像入力に対応している必要があります。モデルが遅いと、すべてのコマンドが遅くなります。',
   fastMainNone: '「AIモデル」でまだモデルが設定されていません。',
   fastMainSignIn:
-    '「AIモデル」で選択されているのは 简极Office のモデルです。简极Office にサインインするか、そこで別のモデルを選んでください。',
+    '「AIモデル」で選択されているのは 简境Office のモデルです。简境Office にサインインするか、そこで別のモデルを選んでください。',
   asrUrlHint: '/audio/transcriptions を提供している必要があります',
   ttsUrlHint: '/audio/speech を提供している必要があります',
   fastUrlHint: 'ツール呼び出しと画像入力に対応した /chat/completions を提供している必要があります',
   signedOut:
-    '简极Office にサインインしていません。サインインして 3 つすべてに 简极Office を使うか、下に独自のプロバイダーを入力してください。',
+    '简境Office にサインインしていません。サインインして 3 つすべてに 简境Office を使うか、下に独自のプロバイダーを入力してください。',
   notSetUp: '未設定',
-  needsSignIn: 'JianjiOffice にサインイン',
+  needsSignIn: 'JianjingOffice にサインイン',
   needs: '未設定: {blocks}',
   prefsTitle: '音声コントロールの設定',
   shortcut: 'ショートカット',

@@ -1,9 +1,8 @@
 # Snel starten: de interface en de basis
 
-JianjiOffice is een kantoorsuite die volledig op je eigen computer draait: één venster, één rij tabbladen, met zeven editors — Docs (tekstverwerking), Sheets (spreadsheets), Slides (presentaties), PDF, Markdown, HTML en Whiteboard (diagrammen). De bestanden zijn echte .docx / .xlsx / .pptx / .pdf-bestanden, volledig uitwisselbaar met Word, Excel en PowerPoint. Er is geen netwerk nodig.
+JianjingOffice is een kantoorsuite die volledig op je eigen computer draait: één venster, één rij tabbladen, met zeven editors — Docs (tekstverwerking), Sheets (spreadsheets), Slides (presentaties), PDF, Markdown, HTML en Whiteboard (diagrammen). De bestanden zijn echte .docx / .xlsx / .pptx / .pdf-bestanden, volledig uitwisselbaar met Word, Excel en PowerPoint. Er is geen netwerk nodig.
 
 ## Overzicht van de interface
-
 
 Het venster bestaat uit drie delen:
 
@@ -18,7 +17,7 @@ Een van de volgende:
 
 - Klik op een snelmakenkaart in het onderdeel [Snel starten](help://getting-started) van **Start** (AI Docs, AI Sheets, AI Slides, ...).
 - Menu **Bestand ▸ Nieuw**: Docs (⌘N/ctrl+N), Sheets, Slides, Markdown, HTML of PDF.
-- Sleep een bestand naar het venster, of dubbelklik erop in je bestandsverkenner (als JianjiOffice de standaardapp is).
+- Sleep een bestand naar het venster, of dubbelklik erop in je bestandsverkenner (als JianjingOffice de standaardapp is).
 
 Een nieuw document opent zonder titel; het bestand op schijf wordt pas aangemaakt bij de eerste keer opslaan.
 
@@ -26,7 +25,7 @@ Een nieuw document opent zonder titel; het bestand op schijf wordt pas aangemaak
 
 - Menu **Bestand ▸ Openen…** (⌘O/ctrl+O) opent de systeemkiezer: .docx / .doc / .xlsx / .xls / .csv / .tsv / .pptx / .ppt / .pdf / .md / .html.
 - Klik op een willekeurig item in de lijst **Recent** op Start.
-- Ook `jianjioffice <bestand>` in een terminal opent bestanden.
+- Ook `jianjingoffice <bestand>` in een terminal opent bestanden.
 
 ## Het opslagmodel
 
@@ -52,7 +51,7 @@ Sneltoetsen binnen elke editor (opmaakpenseel, zoeken en vervangen, tabelbewerki
 
 ## De Option+Command-sneltoetsen
 
-Option+Command is de laag die Word reserveert voor gestructureerde sprongen, en JianjiOffice vult die op dezelfde manier. Docs neemt daar het grootste deel van in, Sheets neemt er twee van zichzelf om met Excel gelijk te lopen; één sneltoets werkt overal.
+Option+Command is de laag die Word reserveert voor gestructureerde sprongen, en JianjingOffice vult die op dezelfde manier. Docs neemt daar het grootste deel van in, Sheets neemt er twee van zichzelf om met Excel gelijk te lopen; één sneltoets werkt overal.
 
 **Docs**
 
@@ -81,7 +80,7 @@ Let op: **⌥⌘0 betekent Standaard in Docs en Buitenranden in Sheets**. Ze kom
 
 **Elke editor**: **⌥⌘R / Ctrl+F1** vouwt het lint samen, zoals hierboven beschreven.
 
-Daarmee blijft ⌥⌘D vrij voor JianjiOffice om op macOS te gebruiken, als een toekomstige opdracht hem nodig heeft.
+Daarmee blijft ⌥⌘D vrij voor JianjingOffice om op macOS te gebruiken, als een toekomstige opdracht hem nodig heeft.
 
 ## Waar nu heen
 

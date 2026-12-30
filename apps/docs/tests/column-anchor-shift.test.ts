@@ -6,7 +6,7 @@ import { syncFloatShifts } from '../src/renderer/editor/pagination-gaps'
 const rect = (top: number, height: number): DOMRect =>
   ({ top, height, bottom: top + height, left: 0, right: 100, width: 100 }) as DOMRect
 
-describe('anchor paragraphs in column sections (jianjioffice#3319)', () => {
+describe('anchor paragraphs in column sections (jianjingoffice#3319)', () => {
   it('leaves a floating box with the column block that carries it', () => {
     const pm = document.createElement('div')
     const block = document.createElement('div')

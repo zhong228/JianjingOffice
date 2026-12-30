@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { expandDeckLayout, parseDeckStyle } from '@jianjioffice/pipelines/slides'
+import { expandDeckLayout, parseDeckStyle } from '@jianjingoffice/pipelines/slides'
 import { FontSettler } from '../src/formats/font-menu'
 
 const MENU = [

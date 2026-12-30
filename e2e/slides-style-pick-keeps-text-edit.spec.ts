@@ -81,7 +81,7 @@ async function openDeck(
   /** a `navigator.platform` to lay the ribbon out for, e.g. the one with the menu bar hidden */
   platform?: string,
 ): Promise<{ app: ElectronApplication; page: Page; dir: string }> {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-style-pick-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-style-pick-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -93,7 +93,7 @@ async function openDeck(
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()
@@ -761,13 +761,13 @@ for (const layout of LAYOUTS) {
       const editor = page.locator('.slide-text-editor')
       await expect(editor).toBeFocused()
 
-      // JianjiOffice AI is one split button on the band; its ⌄ lists the one-click AI actions
+      // JianjingOffice AI is one split button on the band; its ⌄ lists the one-click AI actions
       const entry = aiGroup.locator('button.rb-big.rb-split.ai-entry')
       await expect(entry).toHaveCount(1)
-      await expect(entry).toContainText('JianjiOffice')
+      await expect(entry).toContainText('JianjingOffice')
       await entry.scrollIntoViewIfNeeded()
       await expect(entry).toBeInViewport()
-      const caret = aiGroup.locator('.rb-caret-hit[aria-label="JianjiOffice"]')
+      const caret = aiGroup.locator('.rb-caret-hit[aria-label="JianjingOffice"]')
       await caret.click()
       const menu = aiGroup.locator('.rb-drop.rb-menu.rb-ai-menu')
       await expect(menu).toBeVisible()

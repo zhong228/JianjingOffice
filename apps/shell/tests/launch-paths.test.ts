@@ -8,7 +8,7 @@ describe('collectLaunchPaths', () => {
   it('collects supported argv files in order and removes duplicates', () => {
     expect(
       collectLaunchPaths(
-        ['JianjiOffice.exe', 'first.docx', 'notes.rtf', 'second.xlsx', 'first.docx'],
+        ['JianjingOffice.exe', 'first.docx', 'notes.rtf', 'second.xlsx', 'first.docx'],
         undefined,
         () => true,
       ),
@@ -17,20 +17,20 @@ describe('collectLaunchPaths', () => {
 
   it('accepts a .tsv from argv or the second-instance payload', () => {
     expect(
-      collectLaunchPaths(['JianjiOffice.app', '/data/variants.tsv'], undefined, () => true),
+      collectLaunchPaths(['JianjingOffice.app', '/data/variants.tsv'], undefined, () => true),
     ).toEqual(['/data/variants.tsv'])
   })
 
   it('accepts the legacy Word .doc/.dot documents in either case', () => {
     expect(
       collectLaunchPaths(
-        ['JianjiOffice.app', '/tmp/legacy.doc', '/tmp/TEMPLATE.DOT'],
+        ['JianjingOffice.app', '/tmp/legacy.doc', '/tmp/TEMPLATE.DOT'],
         undefined,
         () => true,
       ),
     ).toEqual(['/tmp/legacy.doc', '/tmp/TEMPLATE.DOT'])
     expect(
-      collectLaunchPaths(['JianjiOffice.exe'], { launchPaths: ['/tmp/letter.Doc'] }, () => true),
+      collectLaunchPaths(['JianjingOffice.exe'], { launchPaths: ['/tmp/letter.Doc'] }, () => true),
     ).toEqual(['/tmp/letter.Doc'])
   })
 
@@ -41,37 +41,37 @@ describe('collectLaunchPaths', () => {
    * a path and then thrown away before it ever reached the open route.
    */
   it('accepts the text app extensions from argv', () => {
-    expect(collectLaunchPaths(['JianjiOffice.app', '/notes.txt'], undefined, () => true)).toEqual([
-      '/notes.txt',
-    ])
-    expect(collectLaunchPaths(['JianjiOffice.app', '/data.json'], undefined, () => true)).toEqual([
-      '/data.json',
-    ])
-    expect(collectLaunchPaths(['JianjiOffice.app', '/NOTES.TXT'], undefined, () => true)).toEqual([
-      '/NOTES.TXT',
-    ])
-    expect(collectLaunchPaths(['JianjiOffice.app', '/data.json.md'], undefined, () => true)).toEqual([
-      '/data.json.md',
-    ])
+    expect(collectLaunchPaths(['JianjingOffice.app', '/notes.txt'], undefined, () => true)).toEqual(
+      ['/notes.txt'],
+    )
+    expect(collectLaunchPaths(['JianjingOffice.app', '/data.json'], undefined, () => true)).toEqual(
+      ['/data.json'],
+    )
+    expect(collectLaunchPaths(['JianjingOffice.app', '/NOTES.TXT'], undefined, () => true)).toEqual(
+      ['/NOTES.TXT'],
+    )
+    expect(
+      collectLaunchPaths(['JianjingOffice.app', '/data.json.md'], undefined, () => true),
+    ).toEqual(['/data.json.md'])
   })
 
   it('accepts the text app extensions from the second-instance payload', () => {
     expect(
-      collectLaunchPaths(['JianjiOffice.exe'], { launchPaths: ['/notes.txt'] }, () => true),
+      collectLaunchPaths(['JianjingOffice.exe'], { launchPaths: ['/notes.txt'] }, () => true),
     ).toEqual(['/notes.txt'])
   })
 
   it('accepts Visio drawings and passes a legacy .vsd on to be explained', () => {
     expect(
       collectLaunchPaths(
-        ['JianjiOffice.app', '/tmp/flow.vsdx', '/tmp/MACROS.VSDM'],
+        ['JianjingOffice.app', '/tmp/flow.vsdx', '/tmp/MACROS.VSDM'],
         undefined,
         () => true,
       ),
     ).toEqual(['/tmp/flow.vsdx', '/tmp/MACROS.VSDM'])
-    expect(collectLaunchPaths(['JianjiOffice.app', '/tmp/old.vsd'], undefined, () => true)).toEqual([
-      '/tmp/old.vsd',
-    ])
+    expect(
+      collectLaunchPaths(['JianjingOffice.app', '/tmp/old.vsd'], undefined, () => true),
+    ).toEqual(['/tmp/old.vsd'])
   })
 
   it('reads the file:// URLs a Linux desktop entry passes for %U', () => {
@@ -79,17 +79,17 @@ describe('collectLaunchPaths', () => {
     const legacy = resolve('/tmp/old.rtf')
     const exists = (path: string) => path === report || path === legacy
     expect(
-      collectLaunchPaths(['jianjioffice', pathToFileURL(report).href], undefined, exists),
+      collectLaunchPaths(['jianjingoffice', pathToFileURL(report).href], undefined, exists),
     ).toEqual([report])
     expect(
-      collectLaunchPaths(['jianjioffice', pathToFileURL(legacy).href], undefined, exists),
+      collectLaunchPaths(['jianjingoffice', pathToFileURL(legacy).href], undefined, exists),
     ).toEqual([legacy])
   })
 
   it('skips a malformed file:// URL without losing the other files', () => {
     expect(
       collectLaunchPaths(
-        ['jianjioffice', 'file:///tmp/%zz.docx', 'file:///tmp/a%2Fb.docx', 'first.docx'],
+        ['jianjingoffice', 'file:///tmp/%zz.docx', 'file:///tmp/a%2Fb.docx', 'first.docx'],
         undefined,
         (path) => path === 'first.docx',
       ),
@@ -98,14 +98,18 @@ describe('collectLaunchPaths', () => {
 
   it('still drops a path nothing opens', () => {
     // a file that exists but is not a document the shell can route
-    expect(collectLaunchPaths(['JianjiOffice.app', '/photo.png'], undefined, () => true)).toEqual([])
-    expect(collectLaunchPaths(['JianjiOffice.app', '/notes.txt'], undefined, () => false)).toEqual([])
+    expect(collectLaunchPaths(['JianjingOffice.app', '/photo.png'], undefined, () => true)).toEqual(
+      [],
+    )
+    expect(
+      collectLaunchPaths(['JianjingOffice.app', '/notes.txt'], undefined, () => false),
+    ).toEqual([])
   })
 
   it('collects argv and second-instance payload files without duplicates', () => {
     expect(
       collectLaunchPaths(
-        ['JianjiOffice.exe', 'first.docx', 'second.pptx'],
+        ['JianjingOffice.exe', 'first.docx', 'second.pptx'],
         {
           launchPaths: ['first.docx', 'third.pdf', 42, ''],
           launchPath: 'legacy.md',
@@ -117,14 +121,14 @@ describe('collectLaunchPaths', () => {
 
   it('accepts a legacy launchPath payload', () => {
     expect(
-      collectLaunchPaths(['JianjiOffice.exe'], { launchPath: 'legacy.docx' }, () => true),
+      collectLaunchPaths(['JianjingOffice.exe'], { launchPath: 'legacy.docx' }, () => true),
     ).toEqual(['legacy.docx'])
   })
 
   it('falls back to the first existing unsupported argv file', () => {
     expect(
       collectLaunchPaths(
-        ['JianjiOffice.exe', 'missing.doc', 'legacy.rtf'],
+        ['JianjingOffice.exe', 'missing.doc', 'legacy.rtf'],
         undefined,
         (path) => path === 'legacy.rtf',
       ),
@@ -133,7 +137,7 @@ describe('collectLaunchPaths', () => {
     // docs route instead of the fallback
     expect(
       collectLaunchPaths(
-        ['JianjiOffice.exe', 'legacy.doc', 'unsupported.rtf'],
+        ['JianjingOffice.exe', 'legacy.doc', 'unsupported.rtf'],
         undefined,
         (path) => path === 'legacy.doc' || path === 'unsupported.rtf',
       ),
@@ -141,7 +145,7 @@ describe('collectLaunchPaths', () => {
     // .ppt converts through the slides route since the legacy importer landed
     expect(
       collectLaunchPaths(
-        ['JianjiOffice.exe', 'legacy.ppt', 'unsupported.rtf'],
+        ['JianjingOffice.exe', 'legacy.ppt', 'unsupported.rtf'],
         undefined,
         (path) => path === 'legacy.ppt' || path === 'unsupported.rtf',
       ),

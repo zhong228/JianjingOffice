@@ -1,6 +1,11 @@
 // Reserved header/footer heights per section and variant: one probe path for
 // the canvas slicer (single and multi-section) and the preview.
-import type { HeaderFooter, HfImage, SectionInfo, SectionSettings } from '@jianjioffice/docx-engine'
+import type {
+  HeaderFooter,
+  HfImage,
+  SectionInfo,
+  SectionSettings,
+} from '@jianjingoffice/docx-engine'
 
 import {
   hfBodyObstacles,

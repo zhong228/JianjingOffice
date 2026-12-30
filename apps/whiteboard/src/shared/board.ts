@@ -266,7 +266,7 @@ const page = z.object({
 })
 
 export const boardSchema = z.object({
-  format: z.literal('jianjioffice-whiteboard'),
+  format: z.literal('jianjingoffice-whiteboard'),
   version: z.literal(2),
   title: z.string().max(200),
   // each a canvas of its own, without edges
@@ -280,7 +280,7 @@ export const boardSchema = z.object({
 
 /** A board as it was saved before it had pages: one canvas, a Visio drawing's pages as frames on it. */
 export const boardV1Schema = z.object({
-  format: z.literal('jianjioffice-whiteboard'),
+  format: z.literal('jianjingoffice-whiteboard'),
   version: z.literal(1),
   title: z.string().max(200),
   lineJumps: lineJumps.optional(),
@@ -387,7 +387,12 @@ export function withColor(shape: Shape, color: string): Shape {
 }
 
 export function blankBoard(title: string, id: () => string): Board {
-  return { format: 'jianjioffice-whiteboard', version: 2, title, pages: [{ id: id(), shapes: [] }] }
+  return {
+    format: 'jianjingoffice-whiteboard',
+    version: 2,
+    title,
+    pages: [{ id: id(), shapes: [] }],
+  }
 }
 
 /** The page with that id, or the first one where the board has no such page. */

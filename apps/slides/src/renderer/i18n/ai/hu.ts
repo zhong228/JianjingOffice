@@ -16,9 +16,9 @@ export const hu = {
   aiQcPageFailed: '{n}. oldal: ellenőrzés sikertelen ({error})',
   aiQcPageSkipped: '{n}. oldal: az automatikus elrendezés-ellenőrzés kihagyva',
   aiQcStopped: 'Elrendezés-ellenőrzés leállítva',
-  aiGskLoginBtn: 'Bejelentkezés a JianjiOfficeba',
-  aiGskLoginOk: 'Bejelentkezve a JianjiOfficeba',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Bejelentkezés a JianjingOfficeba',
+  aiGskLoginOk: 'Bejelentkezve a JianjingOfficeba',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'AI-asszisztens megnyitása',
   aiFactCheckBtn: 'AI-tényellenőrzés',
   aiFactCheckPrompt:
@@ -118,8 +118,7 @@ export const hu = {
   aiErrOverloaded: 'Az AI-szolgáltatás most túlterhelt — próbáld újra egy pillanat múlva',
   aiErrNetwork:
     'Hálózati probléma: nem sikerült elérni az AI-szolgáltatást. Ellenőrizd a kapcsolatot, és próbáld újra',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'Nem sikerült elküldeni a kérést: {msg}',
   aiErrGenerateFailed: 'A generálás sikertelen',
   aiErrRegenFailed: 'A dia újragenerálása sikertelen',

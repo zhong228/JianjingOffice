@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 
-import { latexToOmml, ommlToMathML } from '@jianjioffice/docx-engine/math'
-import { dialogTitle } from '@jianjioffice/ui'
+import { latexToOmml, ommlToMathML } from '@jianjingoffice/docx-engine/math'
+import { dialogTitle } from '@jianjingoffice/ui'
 import { useI18n } from './i18n/locale'
 import { useErrorSlot } from './error-slot'
 import { onEnter, useModalDialog } from './modal-dialog'

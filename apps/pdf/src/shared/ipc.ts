@@ -1,13 +1,17 @@
-import type { AiPanelPrefs } from '@jianjioffice/ui'
-import type { Lang } from '@jianjioffice/i18n'
-import type { AiSettings, AiStreamChunk, AiStreamRequest } from '@jianjioffice/ai-provider'
-import type { PrintDuplex, PrintJobOptions, PrinterInfo } from '@jianjioffice/electron-utils/print-job'
-import type { PrinterOption } from '@jianjioffice/electron-utils/printer-options'
+import type { AiPanelPrefs } from '@jianjingoffice/ui'
+import type { Lang } from '@jianjingoffice/i18n'
+import type { AiSettings, AiStreamChunk, AiStreamRequest } from '@jianjingoffice/ai-provider'
+import type {
+  PrintDuplex,
+  PrintJobOptions,
+  PrinterInfo,
+} from '@jianjingoffice/electron-utils/print-job'
+import type { PrinterOption } from '@jianjingoffice/electron-utils/printer-options'
 import type { PrintLayout } from './print-layout'
 export type { PrintDuplex, PrintJobOptions, PrinterInfo }
 export type { PrinterOption }
-export type { PaperSize } from '@jianjioffice/electron-utils/paper-sizes'
-import type { PaperSize } from '@jianjioffice/electron-utils/paper-sizes'
+export type { PaperSize } from '@jianjingoffice/electron-utils/paper-sizes'
+import type { PaperSize } from '@jianjingoffice/electron-utils/paper-sizes'
 
 /** largest slice readFileChunk hands over IPC; the renderer loops over them */
 export const PDF_READ_CHUNK_BYTES = 8 * 1024 * 1024
@@ -97,7 +101,7 @@ export const PDF_CHANNELS = {
   authorNameChanged: 'app:author-name-changed',
 } as const
 
-export const VISUAL_SIGNATURE_CONTENT_PREFIX = 'JianjiOffice visual signature field: '
+export const VISUAL_SIGNATURE_CONTENT_PREFIX = 'JianjingOffice visual signature field: '
 
 /** Signature strokes: pad pixel coords, scaled proportionally and y-flipped when placed on the page */
 export interface SignatureStrokes {
@@ -675,7 +679,7 @@ export interface PageImageRef {
   aboveText: boolean
 }
 
-/** Editable metadata for a JianjiOffice static form fill embedded as a page image. */
+/** Editable metadata for a JianjingOffice static form fill embedded as a page image. */
 export interface StaticFormFillRecord {
   id: string
   kind: 'text' | 'check' | 'cross'
@@ -873,7 +877,7 @@ export interface SavePdfRequest {
   decryption?: { userPassword: string }
   markups: MarkupInput[]
   /** Author (/T) of the markups and drawings this save adds; a note keeps its own
-      author when it has one. Omitted → 'JianjiOffice' */
+      author when it has one. Omitted → 'JianjingOffice' */
   annotationAuthor?: string
   /** Saved markup annotations to remove (applied before every other stage) */
   annotDeletes?: AnnotDeleteInput[]
@@ -964,7 +968,7 @@ export interface ValidateTextEditsRequest {
   probe?: boolean
 }
 
-/** Extract pages into a new PDF written to the JianjiOffice save dir and opened in a new tab */
+/** Extract pages into a new PDF written to the JianjingOffice save dir and opened in a new tab */
 export interface ExtractPagesRequest {
   path: string
   /** Page indices in the file as saved (the renderer flushes first, so visible positions) */
@@ -1073,7 +1077,7 @@ export interface SetPageSizeRequest {
 export type SetPageSizeResult = { ok: true } | { ok: false; error: string }
 
 /** Split every page into a grid of pages (inverse of merge pages), written to the
- * JianjiOffice save dir and opened in a new tab */
+ * JianjingOffice save dir and opened in a new tab */
 export interface SplitPagesRequest {
   path: string
   perPage: 2 | 4 | 9
@@ -1156,7 +1160,7 @@ export interface PdfApi {
   readFile(path: string): Promise<ArrayBuffer>
   /** one slice of a granted file, with the file's size so the reader loop
    *  needs no separate stat: a 42 MB one-shot ArrayBuffer over IPC has
-   *  killed renderers before first paint on Windows (jianjioffice#2366) */
+   *  killed renderers before first paint on Windows (jianjingoffice#2366) */
   readFileChunk(
     path: string,
     start: number,
@@ -1262,7 +1266,7 @@ export interface PdfApi {
   canDrawText(text: string, font?: string, bold?: boolean, italic?: boolean): Promise<boolean>
   /** Enumerate the content-stream images of every page (for image edit mode) */
   listPageImages(path: string): Promise<PageImageRef[]>
-  /** Read JianjiOffice static-fill metadata stored inside the PDF. */
+  /** Read JianjingOffice static-fill metadata stored inside the PDF. */
   listStaticFormFills(path: string): Promise<StaticFormFillRecord[]>
   /** What the file's structure says about its pages (0-based): the ones that can
       hold next to no text and the ones with a form widget; null when the
@@ -1310,7 +1314,7 @@ export interface PdfApi {
   imageSearch(query: string, maxResults?: number): Promise<ImageSearchResponse>
   /** Download an image URL in the main process (SSRF-guarded, avoids CORS); null on failure */
   fetchImage(url: string): Promise<{ base64: string; mime: string } | null>
-  /** AI image generation via JianjiOffice (gsk); returns a downloadable URL or an error message */
+  /** AI image generation via JianjingOffice (gsk); returns a downloadable URL or an error message */
   generateImage(op: { prompt: string; aspectRatio?: string }): Promise<{
     url?: string
     error?: string
@@ -1411,11 +1415,11 @@ export interface PdfApi {
   openAiModelSettings(): Promise<void>
   /** shell only: switch to Home and open Settings › Integrations (the skills list) */
   openSkillsSettings(): Promise<void>
-  /** the skills the user installed into JianjiOffice */
+  /** the skills the user installed into JianjingOffice */
   skillsList(): Promise<UserSkillEntry[]>
   /** one installed skill's body, by name */
   skillText(name: string): Promise<string>
-  /** JianjiOffice login state (gsk); gates the cloud-only generate_image tool */
+  /** JianjingOffice login state (gsk); gates the cloud-only generate_image tool */
   gskStatus(): Promise<{ loggedIn: boolean }>
   aiStream(request: AiStreamRequest): Promise<void>
   aiStreamCancel(requestId: string): Promise<void>

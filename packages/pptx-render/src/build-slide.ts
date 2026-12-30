@@ -14,18 +14,18 @@ import type {
   ChartElement,
   PassthroughElement,
   ArrowEnd,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 // Subpath import: the renderer bundles this package, so pulling the engine's index
 // (Node-only imports like node:crypto) would break the browser build
-import { tableRowGridCols } from '@jianjioffice/pptx-engine/table-grid'
+import { tableRowGridCols } from '@jianjingoffice/pptx-engine/table-grid'
 import {
   elementDurableId,
   elementAspectLocked,
   canGroupElement,
   elementLocked,
   groupChildDurableId,
-} from '@jianjioffice/pptx-engine/identity'
-import { isBackgroundLikeElement } from '@jianjioffice/pptx-engine/background-promote'
+} from '@jianjingoffice/pptx-engine/identity'
+import { isBackgroundLikeElement } from '@jianjingoffice/pptx-engine/background-promote'
 import {
   chartHasLabels,
   chartLabelSpec,
@@ -33,7 +33,7 @@ import {
   isAreaColumnCombo,
   lineSubKind,
   scatterSubKind,
-} from '@jianjioffice/pptx-engine/chart-subkind'
+} from '@jianjingoffice/pptx-engine/chart-subkind'
 import { buildChartNode, dressChartNode } from './build-chart'
 import type {
   RenderSlide,
@@ -831,7 +831,7 @@ function buildPicture(
   const isMetafile =
     typeof dataUrl === 'string' &&
     (/^data:image\/(x-)?(emf|emz)[;,]/.test(dataUrl) ||
-      /^jianjioffice-slide-media:.*[?&]mime=image%2F(?:x-)?emf(?:&|$)/i.test(dataUrl))
+      /^jianjingoffice-slide-media:.*[?&]mime=image%2F(?:x-)?emf(?:&|$)/i.test(dataUrl))
   const node: PictureRenderNode = {
     id: `r_${el.id}`,
     type: 'picture',

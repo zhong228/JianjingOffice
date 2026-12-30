@@ -20,8 +20,8 @@ export type PdfViewState = {
 
 type StoredEntry = PdfViewState & { at: number }
 
-export const VIEW_STATE_KEY = 'jianjioffice-pdf-view-state'
-export const LAST_ZOOM_KEY = 'jianjioffice-pdf-last-zoom'
+export const VIEW_STATE_KEY = 'jianjingoffice-pdf-view-state'
+export const LAST_ZOOM_KEY = 'jianjingoffice-pdf-last-zoom'
 export const MAX_VIEW_ENTRIES = 100
 
 export type PdfZoom = Pick<PdfViewState, 'scale' | 'fitMode'>

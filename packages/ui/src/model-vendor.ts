@@ -1,4 +1,4 @@
-import type { AiProviderId } from '@jianjioffice/ai-provider/browser'
+import type { AiProviderId } from '@jianjingoffice/ai-provider/browser'
 
 /** Model-name families and the vendor whose mark stands for them. Display
  *  only: it picks the logo beside a model name and takes no part in choosing

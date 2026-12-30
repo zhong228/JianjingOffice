@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, type ReactElement } from 'react'
-import { isCommandKey } from '@jianjioffice/ui/command-key'
+import { isCommandKey } from '@jianjingoffice/ui/command-key'
 import { useI18n } from '../i18n/locale'
 
 /** The app's Find key: the command key with F, and neither Shift nor Alt. */

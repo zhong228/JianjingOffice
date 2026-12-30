@@ -11,13 +11,13 @@ import {
   type ChartElement,
   type GroupElement,
   type OpenedPptx,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   buildRenderSlide,
   type ChartRenderNode,
   type GroupRenderNode,
   type PictureRenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import { runTxn } from '../src/ops/index'
 
 const M = 914400

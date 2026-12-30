@@ -8,9 +8,9 @@ export const fr = {
   aiStarterPolishAll: 'Adopter un ton plus professionnel',
   aiStarterContinue: 'Continuer la rédaction à la fin',
   aiStarterFillTemplate: 'Remplir les espaces réservés',
-  aiGskLoginBtn: 'Se connecter à JianjiOffice',
-  aiGskLoginOk: 'Connecté à JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Se connecter à JianjingOffice',
+  aiGskLoginOk: 'Connecté à JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: "Ouvrir l'assistant IA",
   aiSummarizeBtn: 'Résumé IA',
   aiSummarizePrompt: 'Résumez le contenu principal et les points clés de ce document',
@@ -136,8 +136,7 @@ export const fr = {
   aiOverloadedError: "Le service d'IA est actuellement surchargé — réessayez dans un instant",
   aiNetworkError:
     'Problème réseau : impossible de joindre le service IA. Vérifiez votre connexion et réessayez',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiSumReadAttachment: 'Lire la pièce jointe',
   aiSumImageAttachment: 'Pièce jointe image {name}',
   aiSumRead: 'Lire {name}',

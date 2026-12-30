@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { HfImage, HfParagraph, SectionSettings } from '@jianjioffice/docx-engine'
+import type { HfImage, HfParagraph, SectionSettings } from '@jianjingoffice/docx-engine'
 import {
   hfAnchoredImgStyle,
   hfBodyObstacles,

@@ -1,14 +1,14 @@
-import { FluentIcon } from '@jianjioffice/ui/fluent-icon'
-import { FL_SMALL, FL_STACK } from '@jianjioffice/ui/ribbon-metrics'
-import { SHARED_GLYPHS, SMALL_GLYPHS, type SharedGlyphName } from '@jianjioffice/ui/shared-glyphs'
-import { WordGlyph, type Glyph } from '@jianjioffice/ui/word-glyph'
-import { IconClose, IconRedo, IconSave, IconUndo } from '@jianjioffice/ui/chrome-icons'
+import { FluentIcon } from '@jianjingoffice/ui/fluent-icon'
+import { FL_SMALL, FL_STACK } from '@jianjingoffice/ui/ribbon-metrics'
+import { SHARED_GLYPHS, SMALL_GLYPHS, type SharedGlyphName } from '@jianjingoffice/ui/shared-glyphs'
+import { WordGlyph, type Glyph } from '@jianjingoffice/ui/word-glyph'
+import { IconClose, IconRedo, IconSave, IconUndo } from '@jianjingoffice/ui/chrome-icons'
 import { BOARD_GLYPHS, type BoardGlyphName } from './board-glyphs'
 import { FLUENT_BOARD_ICONS, type FluentBoardIconName } from './fluent-board-icons'
 
 /**
  * Save, Undo, Redo and Close: Docs' current drawings, from the suite's one
- * copy (@jianjioffice/ui/chrome-icons), at the 16px Docs gives them
+ * copy (@jianjingoffice/ui/chrome-icons), at the 16px Docs gives them
  */
 const DOCS_QUICK_GLYPHS = {
   save: IconSave,
@@ -24,7 +24,7 @@ const DOCS_QUICK_GLYPH_SIZE = 16
  * a meaning Fluent UI System Icons carries uses the Fluent glyph (the suite's
  * dictionary for meanings other apps share, so Cut or Bold is the glyph Docs shows);
  * a meaning Docs already draws by hand takes that drawing from
- * @jianjioffice/ui/shared-glyphs; the rest are the board's own drawings on the same grid
+ * @jianjingoffice/ui/shared-glyphs; the rest are the board's own drawings on the same grid
  * (board-glyphs.tsx). One meaning, one glyph: Duplicate in the menu and on the
  * selection bar, or Fit to Screen in the menu and on the zoom bar, are the same.
  */

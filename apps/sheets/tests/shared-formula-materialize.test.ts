@@ -1,8 +1,11 @@
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
 
-import { applyCellEditsToXlsx, type CellEdit } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import { translateSharedFormula } from '@jianjioffice/xlsx-gateway/gateway/xlsx-structure'
+import {
+  applyCellEditsToXlsx,
+  type CellEdit,
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import { translateSharedFormula } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-structure'
 
 describe('translateSharedFormula', () => {
   it('shifts relative references by the follower offset', () => {

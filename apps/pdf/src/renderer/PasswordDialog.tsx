@@ -5,7 +5,7 @@
  * Value / wrong state live in App's retry loop (status === 'password').
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { FluentIcon } from './ribbon/fluent-icon'
 import { useI18n } from './i18n/locale'
 import { useModalDialog } from './modal-dialog'

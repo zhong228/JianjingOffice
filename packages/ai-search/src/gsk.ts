@@ -1,5 +1,5 @@
 /**
- * Wrapper around gsk (JianjiOffice CLI, @jianjioffice/cli) — search / image generation /
+ * Wrapper around gsk (JianjingOffice CLI, @jianjingoffice/cli) — search / image generation /
  * media analysis / upload / transcription.
  *
  * Execution: the main process spawns the CLI's JS entry with
@@ -26,13 +26,13 @@ import {
   type WebSearchResult,
 } from './shared'
 import {
-  jianjiofficeApiKey,
-  jianjiofficeAuthPath,
+  jianjingofficeApiKey,
+  jianjingofficeAuthPath,
   recoverFromRejectedGskKey,
-  reloadJianjiOfficeAuth,
+  reloadJianjingOfficeAuth,
   type GskRecoveryOutcome,
-} from './jianjioffice-auth'
-// deep import: the package root re-exports Electron-bound modules, and this file also runs in the jianjioffice CLI
+} from './jianjingoffice-auth'
+// deep import: the package root re-exports Electron-bound modules, and this file also runs in the jianjingoffice CLI
 
 const SEARCH_TIMEOUT_MS = 60_000
 const GENERATE_TIMEOUT_MS = 600_000
@@ -42,19 +42,19 @@ const MAX_BUFFER = 32 * 1024 * 1024
 
 let cachedEntry: string | null | undefined
 
-/** JS entry of @jianjioffice/cli (null if not found). Can be overridden via GSK_CLI_PATH. */
+/** JS entry of @jianjingoffice/cli (null if not found). Can be overridden via GSK_CLI_PATH. */
 export function resolveGskEntry(): string | null {
   if (process.env.GSK_CLI_PATH) return process.env.GSK_CLI_PATH
   if (cachedEntry !== undefined) return cachedEntry
   try {
     const require = createRequire(import.meta.url)
-    cachedEntry = require.resolve('@jianjioffice/cli/dist/index.js')
+    cachedEntry = require.resolve('@jianjingoffice/cli/dist/index.js')
   } catch {
     // The packaged app has no node_modules; electron-builder extraResources
     // copies the CLI into Resources/gsk/
     const resourcesPath = (process as { resourcesPath?: string }).resourcesPath
     const packed = resourcesPath
-      ? join(resourcesPath, 'gsk', 'node_modules', '@jianjioffice', 'cli', 'dist', 'index.js')
+      ? join(resourcesPath, 'gsk', 'node_modules', '@jianjingoffice', 'cli', 'dist', 'index.js')
       : null
     cachedEntry = packed && existsSync(packed) ? packed : null
   }
@@ -74,7 +74,7 @@ function electronCompatArgs(): string[] {
   if (!process.versions.electron) return []
   if (compatPath === undefined) {
     try {
-      const dir = join(homedir(), '.jianjioffice', 'bin')
+      const dir = join(homedir(), '.jianjingoffice', 'bin')
       mkdirSync(dir, { recursive: true })
       compatPath = join(dir, 'electron-compat.js')
       writeFileSync(compatPath, 'delete process.versions.electron;\n')
@@ -86,24 +86,24 @@ function electronCompatArgs(): string[] {
 }
 
 /**
- * API key for JianjiOffice LLM proxy / tool_cli auth; '' when not logged in.
- * Priority: explicit GSK_API_KEY env → JianjiOffice's own login.
+ * API key for JianjingOffice LLM proxy / tool_cli auth; '' when not logged in.
+ * Priority: explicit GSK_API_KEY env → JianjingOffice's own login.
  * Never borrow the shared CLI login: it can belong to another app or account,
- * and must not silently undo JianjiOffice sign-out.
+ * and must not silently undo JianjingOffice sign-out.
  */
 export function gskApiKey(): string {
   const env = process.env.GSK_API_KEY
   if (env && !rejectedKeys.has(env)) return env
-  const own = jianjiofficeApiKey()
+  const own = jianjingofficeApiKey()
   return own && !rejectedKeys.has(own) ? own : ''
 }
 
 // ── Rejected keys (401) ─────────────────────────────────────────────
 
 /**
- * Keys the server answered 401 for (expired / revoked). JianjiOffice's own key
+ * Keys the server answered 401 for (expired / revoked). JianjingOffice's own key
  * is also deleted from disk; env keys are only skipped for the rest of this
- * process because JianjiOffice does not own their source.
+ * process because JianjingOffice does not own their source.
  */
 const rejectedKeys = new Set<string>()
 
@@ -136,7 +136,7 @@ export function noteGskKeyRejected(
 }
 
 /**
- * For callers that used the gsk key outside this module (the JianjiOffice LLM
+ * For callers that used the gsk key outside this module (the JianjingOffice LLM
  * proxy chat/stream): when `error` reports a 401, drop the key and start the
  * recovery in the background. Returns whether it was an auth failure.
  */
@@ -174,7 +174,7 @@ export function resetGskRejectedKeys(): void {
 }
 
 /**
- * Fires when the effective gsk key changes on disk — another JianjiOffice-family
+ * Fires when the effective gsk key changes on disk — another JianjingOffice-family
  * app re-logging in mints a new key and revokes the one this process holds.
  * Polls by path (watchFile): auth.json is replaced whole, and fs.watch misses
  * events for a moment after it is armed.
@@ -182,13 +182,13 @@ export function resetGskRejectedKeys(): void {
 export function watchGskApiKey(onChange: (key: string) => void, intervalMs = 2000): () => void {
   let last = gskApiKey()
   const check = (): void => {
-    reloadJianjiOfficeAuth()
+    reloadJianjingOfficeAuth()
     const key = gskApiKey()
     if (key === last) return
     last = key
     onChange(key)
   }
-  const files = [jianjiofficeAuthPath()]
+  const files = [jianjingofficeAuthPath()]
   for (const f of files) watchFile(f, { persistent: false, interval: intervalMs }, check)
   return () => {
     for (const f of files) unwatchFile(f, check)
@@ -207,7 +207,7 @@ export function hasGskAuth(): boolean {
 // ── Child-process proxy plumbing ────────────────────────────────────
 
 // The main process's undici dispatcher (see the apps' proxy bootstraps) never
-// reaches child processes: without forwarding they dial jianjioffice.invalid directly.
+// reaches child processes: without forwarding they dial jianjingoffice.invalid directly.
 export { setGskProxyUrl, gskProxyUrl } from './shared'
 
 /**
@@ -369,7 +369,7 @@ function runGsk(
   passive = false,
 ): Promise<unknown> {
   const entry = resolveGskEntry()
-  if (!entry) return Promise.reject(new Error('@jianjioffice/cli is not installed'))
+  if (!entry) return Promise.reject(new Error('@jianjingoffice/cli is not installed'))
   return withKeyRecovery((key) => runGskOnce(entry, key, args, timeoutMs, signal), {
     allowLogin: !passive,
   })
@@ -383,7 +383,8 @@ function runGskOnce(
   signal?: AbortSignal,
 ): Promise<unknown> {
   // With no injected key the CLI would independently load its shared login.
-  if (!key) return Promise.reject(new GskAuthError('Sign in to JianjiOffice to use JianjiOffice'))
+  if (!key)
+    return Promise.reject(new GskAuthError('Sign in to JianjingOffice to use JianjingOffice'))
   // inject the resolved key so the CLI bills the same identity as our direct HTTP calls
   return new Promise((resolve, reject) => {
     execFile(
@@ -558,15 +559,15 @@ export async function gskGenerateImage(
   if (options.imageSize) args.push('--image_size', options.imageSize)
   const raw = await runGsk(args, GENERATE_TIMEOUT_MS, signal)
   const result = parseGskGeneratedImage(raw)
-  // Bare jianjioffice file URLs (/api/files/) return 403; swap for a signed direct link with a token
+  // Bare jianjingoffice file URLs (/api/files/) return 403; swap for a signed direct link with a token
   // so later plain fetch downloads (e.g. insert_web_image) need no auth
   result.url = await gskResolveDownloadUrl(result.url)
   return result
 }
 
 /**
- * Swaps a jianjioffice file wrapper URL for an anonymously downloadable signed direct link (`gsk download`).
- * Non-jianjioffice file URLs are returned as-is; on swap failure the URL is also returned as-is
+ * Swaps a jianjingoffice file wrapper URL for an anonymously downloadable signed direct link (`gsk download`).
+ * Non-jianjingoffice file URLs are returned as-is; on swap failure the URL is also returned as-is
  * (callers handle download failures themselves).
  */
 export async function gskResolveDownloadUrl(url: string): Promise<string> {
@@ -645,7 +646,7 @@ export async function gskTranscribe(
   return extractGskText(raw)
 }
 
-// ── Past projects (JianjiOffice web) ────────────────────────────────────
+// ── Past projects (JianjingOffice web) ────────────────────────────────────
 
 export interface GskPastProject {
   projectId: string
@@ -654,7 +655,7 @@ export interface GskPastProject {
   title: string
   /** creation time, ISO-like string from the API */
   ctime: string
-  /** relative web URL, e.g. '/agents?id=...' — join with https://jianjioffice.invalid */
+  /** relative web URL, e.g. '/agents?id=...' — join with https://jianjingoffice.invalid */
   projectUrl: string
 }
 
@@ -713,7 +714,7 @@ export interface GskListPastProjectsOptions {
   signal?: AbortSignal
 }
 
-/** Lists the user's own past JianjiOffice web projects, newest first (`gsk projects`). */
+/** Lists the user's own past JianjingOffice web projects, newest first (`gsk projects`). */
 export async function gskListPastProjects(
   options: GskListPastProjectsOptions = {},
 ): Promise<GskPastProjectsPage> {

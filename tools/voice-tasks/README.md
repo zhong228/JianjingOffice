@@ -1,17 +1,17 @@
 # Voice control on a real desktop
 
 Twelve spoken-style commands carried out by the built app with the live model, in
-real applications (TextEdit, Calculator, Finder, Safari, JianjiOffice), each checked
+real applications (TextEdit, Calculator, Finder, Safari, JianjingOffice), each checked
 from what it left behind: a file, a form a local page received, the document.
 
 It takes over the mouse and the keyboard, so it only starts when asked to:
 
 ```
-npm run build -w @jianjioffice/shell
+npm run build -w @jianjingoffice/shell
 VOICE_TASKS_GO=1 npx playwright test --config tools/voice-tasks/playwright.config.ts
 ```
 
-macOS only. The terminal needs Accessibility and Screen Recording, and JianjiOffice
+macOS only. The terminal needs Accessibility and Screen Recording, and JianjingOffice
 has to be signed in. Files live in a scratch folder. `VOICE_TASKS_OUT` names the
 file the results are appended to, one JSON line per task: whether it was done,
 what was replied, the steps, the rounds and the time. A reply that claims more

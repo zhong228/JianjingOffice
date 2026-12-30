@@ -1,5 +1,5 @@
 /**
- * Undo reaches back past a save (jianjioffice#3322). Formatting applied to a
+ * Undo reaches back past a save (jianjingoffice#3322). Formatting applied to a
  * stretch of text, then Save, then Undo: the formatting comes off again. The
  * saved file reads back with run properties the editor's own text did not
  * carry yet, which used to count as another document and empty the history.
@@ -46,7 +46,7 @@ for (const [docName, body] of Object.entries(DOCS)) {
   for (const [format, keys] of Object.entries(FORMATS)) {
     test(`Undo after Save takes ${format} back off ${docName}`, async () => {
       test.setTimeout(120_000)
-      const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-undo-after-save-')))
+      const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-undo-after-save-')))
       const docPath = join(dir, 'doc.docx')
       writeFileSync(docPath, await docxWith(body))
       const launched = await launchShell({

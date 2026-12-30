@@ -1,7 +1,7 @@
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import { ExportVideoDialog } from '../src/renderer/components/ExportVideoDialog'
 import { FindReplaceDialog } from '../src/renderer/components/FindReplaceDialog'
 import { KeepInkDialog } from '../src/renderer/components/KeepInkDialog'

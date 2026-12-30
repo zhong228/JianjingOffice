@@ -23,10 +23,10 @@ export const DEEPSEEK_MEDIA_BASE_URL = 'https://api.deepseek.com/v1'
 // models in step with the chat catalog in providers.ts.
 export const AI_MEDIA_PROVIDERS: AiMediaProviderMeta[] = [
   {
-    id: 'jianjioffice',
-    label: 'JianjiOffice',
-    description: 'Image generation, media analysis and search through your JianjiOffice sign-in',
-    keyPlaceholder: 'Not required - sign in to JianjiOffice',
+    id: 'jianjingoffice',
+    label: 'JianjingOffice',
+    description: 'Image generation, media analysis and search through your JianjingOffice sign-in',
+    keyPlaceholder: 'Not required - sign in to JianjingOffice',
     defaultBaseUrl: '',
     imageProtocol: 'openai-images',
     imageModels: [],
@@ -316,9 +316,9 @@ export function defaultAiMediaSettings(): AiMediaSettings {
     }
   }
   return {
-    imageProvider: 'jianjioffice',
-    analysisProvider: 'jianjioffice',
-    videoAnalysisProvider: 'jianjioffice',
+    imageProvider: 'jianjingoffice',
+    analysisProvider: 'jianjingoffice',
+    videoAnalysisProvider: 'jianjingoffice',
     providers,
   }
 }
@@ -400,7 +400,7 @@ export function mediaConfigUsable(
 
 /**
  * The stored provider for one capability, honored only when it exists, has
- * that capability and is usable; anything else falls back to jianjioffice so a
+ * that capability and is usable; anything else falls back to jianjingoffice so a
  * half-filled setup degrades to the signed-in default.
  */
 export function activeMediaProvider(
@@ -408,27 +408,30 @@ export function activeMediaProvider(
   capability: MediaCapability,
 ): AiMediaProviderId {
   const media = settings.media
-  if (!media) return 'jianjioffice'
+  if (!media) return 'jianjingoffice'
   const id =
     capability === 'image'
       ? media.imageProvider
       : capability === 'video'
         ? media.videoAnalysisProvider
         : media.analysisProvider
-  if (!id || id === 'jianjioffice') return 'jianjioffice'
+  if (!id || id === 'jianjingoffice') return 'jianjingoffice'
   const meta = getMediaProviderMeta(id)
-  if (!meta || !providerHasCapability(meta, capability)) return 'jianjioffice'
-  if (!mediaConfigUsable(meta, media.providers?.[id])) return 'jianjioffice'
+  if (!meta || !providerHasCapability(meta, capability)) return 'jianjingoffice'
+  if (!mediaConfigUsable(meta, media.providers?.[id])) return 'jianjingoffice'
   return id
 }
 
-/** the active BYOK config for one capability, or null when it runs through JianjiOffice */
+/** the active BYOK config for one capability, or null when it runs through JianjingOffice */
 export function activeMediaConfig(
   settings: Pick<AiSettings, 'media'>,
   capability: MediaCapability,
-): { provider: Exclude<AiMediaProviderId, 'jianjioffice'>; config: AiMediaProviderConfig } | null {
+): {
+  provider: Exclude<AiMediaProviderId, 'jianjingoffice'>
+  config: AiMediaProviderConfig
+} | null {
   const provider = activeMediaProvider(settings, capability)
-  if (provider === 'jianjioffice') return null
+  if (provider === 'jianjingoffice') return null
   return { provider, config: settings.media!.providers[provider] }
 }
 

@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import JSZip from 'jszip'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 // Above the cell count that keeps formulas live, so the workbook opens
 // streamed and loads the rest without the formula engine.
@@ -65,7 +65,7 @@ const UNIQUE_KEYS = Math.floor(ROWS / 2)
 test.describe('sheets: Remove Duplicates on a workbook too large for live formulas', () => {
   test('runs once the workbook is loaded, and the result is saved', async () => {
     test.setTimeout(240_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-dedupe-large-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-dedupe-large-'))
     const fixture = join(scratch, 'dedupe-large.xlsx')
     await writeFixture(fixture)
     const launched = await launchShell({
@@ -76,13 +76,13 @@ test.describe('sheets: Remove Duplicates on a workbook too large for live formul
     try {
       const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
       await sheets.waitForFunction(
-        () => Boolean((window as unknown as Record<string, unknown>).__jianjiofficeDebug),
+        () => Boolean((window as unknown as Record<string, unknown>).__jianjingofficeDebug),
         null,
         { timeout: 60_000 },
       )
       const cellValue = (row: number): Promise<string | null> =>
         sheets.evaluate((index) => {
-          const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+          const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
             univerAPI: {
               getActiveWorkbook(): {
                 getActiveSheet(): {
@@ -104,7 +104,7 @@ test.describe('sheets: Remove Duplicates on a workbook too large for live formul
 
       const selectData = (): Promise<void> =>
         sheets.evaluate((rows) => {
-          const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+          const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
             univerAPI: {
               getActiveWorkbook(): {
                 setActiveRange(range: unknown): void

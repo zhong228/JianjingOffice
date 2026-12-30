@@ -5,7 +5,7 @@ import {
   mergeFieldText,
   splitInstruction,
   type MergeRecord,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type { PmNode } from '../editor/convert'
 
 /**
@@ -19,7 +19,7 @@ import type { PmNode } from '../editor/convert'
  * behave here exactly as they do in a merge.
  *
  * Nothing here knows about the UI: the panel asks for a preview and asks for
- * a merge, and this is what answers. jianjioffice#2097.
+ * a merge, and this is what answers. jianjingoffice#2097.
  */
 
 /** the mark a field carries */

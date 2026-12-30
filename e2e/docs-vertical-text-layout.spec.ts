@@ -121,7 +121,7 @@ async function withDoc(
   body: string,
   check: (ctx: { launched: LaunchedApp; page: Page; dir: string }) => Promise<void>,
 ) {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-vertical-layout-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-vertical-layout-')))
   const docPath = join(dir, `${name}.docx`)
   writeFileSync(docPath, await docxWith(body))
   const { launched, page } = await open(docPath)

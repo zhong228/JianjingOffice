@@ -1,6 +1,6 @@
 /**
  * Insert > Chart's type list must read as a list: no two types share a label in
- * any language (jianjioffice#2910: fr showed "Histogramme" for both the Column
+ * any language (jianjingoffice#2910: fr showed "Histogramme" for both the Column
  * chart and the frequency histogram).
  */
 import { describe, expect, it } from 'vitest'

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { InkPenBarrel, InkPenMenuIcon, InkPenProperties, InkPenRule } from '@jianjioffice/ui'
+import { InkPenBarrel, InkPenMenuIcon, InkPenProperties, InkPenRule } from '@jianjingoffice/ui'
 import { HIGHLIGHTER_ALPHA, isPenKind, type InkPenKind, type InkTool } from '../ink'
 import { ERASER_KINDS, type EraserKind } from '../ink-erase'
 import type { CommandId } from '../../shared/commands'

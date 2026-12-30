@@ -2,24 +2,24 @@ import { describe, expect, it } from 'vitest'
 import { classifySkill, parseSkillFrontmatter, SKILL_FORMAT_TOKENS } from '../src'
 
 const SKILL = `---
-name: jianjioffice
-description: Create, convert, read and edit Office documents locally with JianjiOffice's command line.
+name: jianjingoffice
+description: Create, convert, read and edit Office documents locally with JianjingOffice's command line.
 metadata:
   version: 2.67.1
   cli: '>=0.9.0'
 ---
 
-# jianjioffice
+# jianjingoffice
 
-Run \`jianjioffice --version\` first.
+Run \`jianjingoffice --version\` first.
 `
 
 describe('parseSkillFrontmatter', () => {
   it('reads name, description and body, and keeps unknown keys', () => {
     const out = parseSkillFrontmatter(SKILL)!
-    expect(out.name).toBe('jianjioffice')
+    expect(out.name).toBe('jianjingoffice')
     expect(out.description).toContain('Office documents')
-    expect(out.body.startsWith('# jianjioffice')).toBe(true)
+    expect(out.body.startsWith('# jianjingoffice')).toBe(true)
     expect(out.body).not.toContain('---')
     // nested YAML is not modelled: `metadata:`'s children are kept as its text
     expect(out.extra.metadata).toContain('version: 2.67.1')
@@ -66,13 +66,13 @@ describe('parseSkillFrontmatter', () => {
   })
 
   it('survives a byte-order mark, which a hand-edited file can carry', () => {
-    expect(parseSkillFrontmatter('﻿' + SKILL)!.name).toBe('jianjioffice')
+    expect(parseSkillFrontmatter('﻿' + SKILL)!.name).toBe('jianjingoffice')
   })
 })
 
 describe('classifySkill', () => {
-  it('keeps a skill that names a format JianjiOffice opens', () => {
-    const out = classifySkill('jianjioffice', 'Create and convert docx, xlsx, pptx and pdf files')
+  it('keeps a skill that names a format JianjingOffice opens', () => {
+    const out = classifySkill('jianjingoffice', 'Create and convert docx, xlsx, pptx and pdf files')
     expect(out.relevant).toBe(true)
     expect(out.matched).toEqual(['docx', 'pdf', 'pptx', 'xlsx'])
   })
@@ -96,7 +96,7 @@ describe('classifySkill', () => {
     expect(classifySkill('s', 'Edit a \ubb38\uc11c').relevant).toBe(true)
   })
 
-  it('drops a skill about work JianjiOffice does not do', () => {
+  it('drops a skill about work JianjingOffice does not do', () => {
     const out = classifySkill('k8s-deploy', 'Deploy to Kubernetes, roll back releases, read logs')
     expect(out.relevant).toBe(false)
     expect(out.matched).toEqual([])

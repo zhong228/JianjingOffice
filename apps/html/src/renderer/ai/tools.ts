@@ -1,4 +1,9 @@
-import type { AgentSkill, AgentToolCall, AgentToolDef, ToolExecution } from '@jianjioffice/agent-core'
+import type {
+  AgentSkill,
+  AgentToolCall,
+  AgentToolDef,
+  ToolExecution,
+} from '@jianjingoffice/agent-core'
 import { t } from '../i18n/locale'
 import type { ElementEntry, ParseMap } from '../document/parse-map'
 import type { HtmlOp, OpError } from '../document/ops'
@@ -670,7 +675,7 @@ async function executeImageSearch(call: AgentToolCall): Promise<ToolExecution> {
 
 /** hidden from the tool list while no image provider is reachable (see createHtmlSkill) */
 export const IMAGE_GEN_OFF_NOTE =
-  '\n\nNote: generate_image is currently unavailable (no image provider: signed out of JianjiOffice or cloud tools off, and no media API key in Settings). Do not call or promise it; use search_images for imagery.'
+  '\n\nNote: generate_image is currently unavailable (no image provider: signed out of JianjingOffice or cloud tools off, and no media API key in Settings). Do not call or promise it; use search_images for imagery.'
 
 export function createHtmlSkillCore(access: HtmlDocAccess): {
   buildContext(): string
@@ -822,7 +827,7 @@ export function createHtmlSkillCore(access: HtmlDocAccess): {
       }
       const brief = parseBrief(text)
       const briefBlock = brief
-        ? `\n\n## Brief (pinned in <meta name="jianjioffice:brief">)\n${briefSummary(brief)}\nNew content follows this core hook and style; a restyle starts by updating the --brief-* variables and this meta via plan_page.`
+        ? `\n\n## Brief (pinned in <meta name="jianjingoffice:brief">)\n${briefSummary(brief)}\nNew content follows this core hook and style; a restyle starts by updating the --brief-* variables and this meta via plan_page.`
         : ''
       const budget =
         CONTEXT_MAX_CHARS - head.join('\n').length - selection.length - briefBlock.length - 40
@@ -1097,7 +1102,7 @@ export function createHtmlSkillCore(access: HtmlDocAccess): {
             return {
               output: `Brief confirmed (${mode}).${edited}\n${briefSummary(decision.brief)}\n${
                 pinned
-                  ? 'The brief is now pinned in <head> (meta name="jianjioffice:brief"). '
+                  ? 'The brief is now pinned in <head> (meta name="jianjingoffice:brief"). '
                   : 'The pinned brief was already current. '
               }${
                 mode === 'restyle'

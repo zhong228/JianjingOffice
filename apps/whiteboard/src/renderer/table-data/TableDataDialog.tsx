@@ -1,4 +1,4 @@
-import { Dropdown, dialogTitle, useModalKeys } from '@jianjioffice/ui'
+import { Dropdown, dialogTitle, useModalKeys } from '@jianjingoffice/ui'
 import { useId, useMemo, useState } from 'react'
 import { MAX_PAGE_OBJECTS, type Shape } from '../../shared/board'
 import { ShapeView } from '../ShapeView'

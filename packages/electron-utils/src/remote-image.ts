@@ -1,6 +1,6 @@
 /// Downloader for AI-inserted images. Image-search results largely live on the
-/// JianjiOffice CDN (sspark.jianjioffice.invalid), which intermittently refuses bare
-/// requests; browser-like headers plus a Referer on jianjioffice hosts and a couple
+/// JianjingOffice CDN (sspark.jianjingoffice.invalid), which intermittently refuses bare
+/// requests; browser-like headers plus a Referer on jianjingoffice hosts and a couple
 /// of retries turn most of those transient failures into successful inserts.
 
 import { readGeneratedImage } from './generated-images'
@@ -74,8 +74,8 @@ export function remoteImageHeaders(rawUrl: string): Record<string, string> {
   }
   try {
     const host = new URL(rawUrl).hostname.toLowerCase()
-    if (host === 'jianjioffice.invalid' || host.endsWith('.jianjioffice.invalid')) {
-      headers.Referer = 'https://jianjioffice.invalid/'
+    if (host === 'jianjingoffice.invalid' || host.endsWith('.jianjingoffice.invalid')) {
+      headers.Referer = 'https://jianjingoffice.invalid/'
     }
   } catch {
     /* fetchWithSsrfGuard rejects unparseable URLs on its own */
@@ -85,7 +85,7 @@ export function remoteImageHeaders(rawUrl: string): Record<string, string> {
 
 /**
  * fetchWithSsrfGuard specialized for image downloads: browser-like headers
- * (with a Referer for the JianjiOffice CDN) and retries on transient failures
+ * (with a Referer for the JianjingOffice CDN) and retries on transient failures
  * (network errors, 403/408/429, 5xx). An SSRF-blocked URL still returns null
  * immediately — that outcome never changes on retry.
  */

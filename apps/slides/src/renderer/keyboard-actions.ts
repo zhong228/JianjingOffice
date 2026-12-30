@@ -4,13 +4,13 @@
  * The handler reads the latest App state through ActionCtx, so App attaches it
  * once with an empty dependency list.
  */
-import { isCommandKey } from '@jianjioffice/ui/command-key'
+import { isCommandKey } from '@jianjingoffice/ui/command-key'
 import { nextTabStop, tabStops } from './tab-walk'
 import { cellAt, stepRange, type RangeStep } from './table-range'
 import { deleteSelectedVertex } from './edit-points-actions'
 import { moveBack, type Matrix } from './crop-frame'
 import { groupsMatrix, inFlippedGroup, memberSlideBox } from './group-members'
-import type { FontSizeStep } from '@jianjioffice/pptx-ops/font-size'
+import type { FontSizeStep } from '@jianjingoffice/pptx-ops/font-size'
 import type { ActionCtx, EditingState } from './action-context'
 import type { EditTransformMultiOp } from '../shared/ipc'
 import { FIT_WIDTH } from './app-constants'

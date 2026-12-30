@@ -42,7 +42,7 @@ const arrow = (id: string, from: string, to: string, x: number, y: number, dx: n
   route: 'straight',
 })
 const v1 = (shapes: unknown[], extra: object = {}) => ({
-  format: 'jianjioffice-whiteboard',
+  format: 'jianjingoffice-whiteboard',
   version: 1,
   title: 'Pages',
   ...extra,
@@ -83,7 +83,9 @@ describe('readBoard', () => {
   it('throws on a version it does not know, and on a board that is not sound', () => {
     expect(() => readBoard({ ...onePage(), version: 3 })).toThrow()
     expect(() => readBoard({ ...v1([]), version: 0 })).toThrow()
-    expect(() => readBoard({ format: 'jianjioffice-whiteboard', title: 'None', shapes: [] })).toThrow()
+    expect(() =>
+      readBoard({ format: 'jianjingoffice-whiteboard', title: 'None', shapes: [] }),
+    ).toThrow()
     expect(() => readBoard(null)).toThrow()
     // one version's fields under the other's number
     expect(() => readBoard({ ...onePage(), version: 1 })).toThrow()
@@ -99,7 +101,7 @@ describe('a board saved before boards had pages', () => {
     })
     const board = readBoard(old)
     expect(board).toEqual({
-      format: 'jianjioffice-whiteboard',
+      format: 'jianjingoffice-whiteboard',
       version: 2,
       title: 'Pages',
       pages: [

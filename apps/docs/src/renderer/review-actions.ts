@@ -18,7 +18,7 @@ import {
   type CommentInfo,
   type NoteInfo,
   type ParsedDocFull,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type { Dispatch, SetStateAction } from 'react'
 import { authorName } from './author-name'
 import type { CompareRequest, CompareSide } from './compare-request'

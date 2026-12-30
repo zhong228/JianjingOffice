@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { Dropdown, NumberSpin } from '@jianjioffice/ui'
+import { Dropdown, NumberSpin } from '@jianjingoffice/ui'
 import type {
   PivotAggregation,
   PivotShowDataAs,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-value-modes'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-value-modes'
 
 import { useI18n, type StringKey, type TFunc } from './i18n/locale'
 import { useModalDialog } from './modal-dialog'

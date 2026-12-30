@@ -1,24 +1,24 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { isAllowedAuthUrl, startJianjiOfficeLogin } from '../src/jianjioffice-auth'
+import { isAllowedAuthUrl, startJianjingOfficeLogin } from '../src/jianjingoffice-auth'
 
 describe('isAllowedAuthUrl', () => {
-  const BASE = 'https://jianjioffice.invalid'
+  const BASE = 'https://jianjingoffice.invalid'
 
   it('accepts https on the endpoint host', () => {
-    expect(isAllowedAuthUrl('https://jianjioffice.invalid/login?x=1', BASE)).toBeTruthy()
+    expect(isAllowedAuthUrl('https://jianjingoffice.invalid/login?x=1', BASE)).toBeTruthy()
   })
 
   it('accepts sibling hosts on the endpoint registrable domain (review point 1)', () => {
     // the verify page may move between the auth service's own hosts
-    expect(isAllowedAuthUrl('https://auth.jianjioffice.invalid/device', BASE)).toBeTruthy()
-    expect(isAllowedAuthUrl('https://github.com/zhong228/Jianjioffice/device', BASE)).toBeTruthy()
+    expect(isAllowedAuthUrl('https://auth.jianjingoffice.invalid/device', BASE)).toBeTruthy()
+    expect(isAllowedAuthUrl('https://github.com/zhong228/JianjingOffice/device', BASE)).toBeTruthy()
   })
 
   it('accepts siblings of a non-www staging base', () => {
     expect(
       isAllowedAuthUrl(
-        'https://auth.staging.jianjioffice.invalid/device',
-        'https://www.staging.jianjioffice.invalid',
+        'https://auth.staging.jianjingoffice.invalid/device',
+        'https://www.staging.jianjingoffice.invalid',
       ),
     ).toBeTruthy()
   })
@@ -27,10 +27,15 @@ describe('isAllowedAuthUrl', () => {
     // a staging endpoint must not be able to send the browser to production,
     // and no host outside the endpoint's registrable domain passes
     expect(
-      isAllowedAuthUrl('https://jianjioffice.invalid/device', 'https://staging.jianjioffice.invalid'),
+      isAllowedAuthUrl(
+        'https://jianjingoffice.invalid/device',
+        'https://staging.jianjingoffice.invalid',
+      ),
     ).toBeFalsy()
-    expect(isAllowedAuthUrl('https://github.com/zhong228/Jianjioffice.evil.example/x', BASE)).toBeFalsy()
-    expect(isAllowedAuthUrl('https://notjianjioffice.invalid/x', BASE)).toBeFalsy()
+    expect(
+      isAllowedAuthUrl('https://github.com/zhong228/JianjingOffice.evil.example/x', BASE),
+    ).toBeFalsy()
+    expect(isAllowedAuthUrl('https://notjianjingoffice.invalid/x', BASE)).toBeFalsy()
   })
 
   it('refuses other protocols and unparseable input', () => {
@@ -38,7 +43,7 @@ describe('isAllowedAuthUrl', () => {
       'file:///etc/passwd',
       'smb://share/x',
       'ms-msdt:-foo',
-      'http://www.jianjioffice.invalid/login',
+      'http://www.jianjingoffice.invalid/login',
       'javascript:alert(1)',
       'not a url',
     ]) {
@@ -57,7 +62,7 @@ describe('isAllowedAuthUrl', () => {
   })
 })
 
-describe('startJianjiOfficeLogin auth_url allowlist', () => {
+describe('startJianjingOfficeLogin auth_url allowlist', () => {
   let savedBase: string | undefined
   let savedFetch: typeof fetch | undefined
 
@@ -82,7 +87,7 @@ describe('startJianjiOfficeLogin auth_url allowlist', () => {
         headers: { 'content-type': 'application/json' },
       })
     }) as typeof fetch
-    process.env.GSK_BASE_URL = 'https://jianjioffice.invalid'
+    process.env.GSK_BASE_URL = 'https://jianjingoffice.invalid'
   }
 
   afterEach(() => {
@@ -95,19 +100,19 @@ describe('startJianjiOfficeLogin auth_url allowlist', () => {
   it('emits error "auth_url_rejected" and never a url event for a file:// auth_url', async () => {
     stubDeviceCode('file:///etc/passwd')
     const events: { phase: string; error?: string }[] = []
-    startJianjiOfficeLogin((p) => events.push(p))
+    startJianjingOfficeLogin((p) => events.push(p))
     await vi.waitFor(() => expect(events.at(-1)?.phase).toBe('error'))
     expect(events).toEqual([{ phase: 'error', error: 'auth_url_rejected' }])
   })
 
-  it('opens a sibling-host auth_url (auth.jianjioffice.invalid) end-to-end', async () => {
-    stubDeviceCode('https://auth.jianjioffice.invalid/device?code=abc')
+  it('opens a sibling-host auth_url (auth.jianjingoffice.invalid) end-to-end', async () => {
+    stubDeviceCode('https://auth.jianjingoffice.invalid/device?code=abc')
     const events: { phase: string; url?: string }[] = []
-    startJianjiOfficeLogin((p) => events.push(p))
+    startJianjingOfficeLogin((p) => events.push(p))
     await vi.waitFor(() => expect(events.at(-1)?.phase).toBe('error')) // poll stub answers 'expired'
     expect(events[0]).toEqual({
       phase: 'url',
-      url: 'https://auth.jianjioffice.invalid/device?code=abc',
+      url: 'https://auth.jianjingoffice.invalid/device?code=abc',
       expiresInSec: 1,
     })
   })

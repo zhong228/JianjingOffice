@@ -4,7 +4,7 @@ import {
   TRANSITION_KINDS,
   defaultTransitionVariant,
   transitionVariantsOf,
-} from '@jianjioffice/pptx-engine/transition-kinds'
+} from '@jianjingoffice/pptx-engine/transition-kinds'
 import type {
   AnimDirection,
   AnimEffectKind,

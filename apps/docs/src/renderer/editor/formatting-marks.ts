@@ -1,5 +1,5 @@
 import { Extension } from '@tiptap/core'
-import type { SectionInfo } from '@jianjioffice/docx-engine'
+import type { SectionInfo } from '@jianjingoffice/docx-engine'
 import type { Node as PmNode } from '@tiptap/pm/model'
 import { Plugin, PluginKey } from '@tiptap/pm/state'
 import { Decoration, DecorationSet } from '@tiptap/pm/view'
@@ -113,7 +113,7 @@ function build(doc: PmNode, meta: FormattingMarksMeta): DecorationSet {
   if (!meta.on) return DecorationSet.empty
   const decos: Decoration[] = []
   doc.descendants((node, pos) => {
-    // non-breaking spaces (jianjioffice#2809): the character itself carries the
+    // non-breaking spaces (jianjingoffice#2809): the character itself carries the
     // mark, drawn over it (CSS), so the text keeps its advance
     if (node.isText) {
       const text = node.text ?? ''

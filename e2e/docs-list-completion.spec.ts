@@ -44,7 +44,7 @@ test.describe('docs list completion', () => {
   let docPath: string
 
   test.beforeEach(async () => {
-    dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-lists-')))
+    dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-lists-')))
     docPath = join(dir, 'lists.docx')
     writeFileSync(docPath, await minimalDocx('start'))
   })

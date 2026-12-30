@@ -1,6 +1,6 @@
 {
-  "name": "@jianjioffice/ui",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/ui",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -44,7 +44,7 @@
     "./image-dialogs.css": "./src/image-dialogs.css",
     "./image-viewer.css": "./src/image-viewer.css",
     "./fonts/*": "./src/fonts/*",
-    "./jianjioffice-panel.css": "./src/jianjioffice-panel.css",
+    "./jianjingoffice-panel.css": "./src/jianjingoffice-panel.css",
     "./ai-ask-popover.css": "./src/ai-ask-popover.css",
     "./ai-composer.css": "./src/ai-composer.css",
     "./ai-model-picker.css": "./src/ai-model-picker.css",
@@ -63,10 +63,10 @@
     "vitest": "^4.1.12"
   },
   "dependencies": {
-    "@jianjioffice/i18n": "*",
-    "@jianjioffice/pptx-render": "*",
-    "@jianjioffice/agent-core": "*",
-    "@jianjioffice/ai-provider": "*",
+    "@jianjingoffice/i18n": "*",
+    "@jianjingoffice/pptx-render": "*",
+    "@jianjingoffice/agent-core": "*",
+    "@jianjingoffice/ai-provider": "*",
     "katex": "^0.18.2"
   }
 }

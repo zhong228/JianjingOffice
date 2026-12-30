@@ -11,7 +11,7 @@ import {
   headlessModuleFor,
   setHiddenExportPath,
   type HeadlessExportModule,
-} from '@jianjioffice/electron-utils'
+} from '@jianjingoffice/electron-utils'
 
 export interface ObjectPreview {
   png: Uint8Array
@@ -82,7 +82,7 @@ export async function renderObjectPreview(
 ): Promise<ObjectPreview | null> {
   const module = headlessModuleFor(`object.${ext}`)
   if (module !== 'docs' && module !== 'sheets' && module !== 'slides') return null
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-object-preview-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-object-preview-'))
   const input = join(dir, `object.${ext}`)
   const pdf = join(dir, 'object.pdf')
   try {

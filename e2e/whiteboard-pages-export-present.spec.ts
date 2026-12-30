@@ -16,7 +16,7 @@ const box = (id: string, type: string, text: string, width = 160) => ({
 })
 
 async function closeAi(board: Page) {
-  const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+  const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
   if (await ai.count()) await ai.click()
 }
 
@@ -58,12 +58,12 @@ const sheets = (pdf: Buffer) => {
 
 test('a PDF of a board has a sheet for each page, and a presentation turns its pages', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-pages-export-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-pages-export-'))
   const source = join(dir, 'export.board')
   await writeFile(
     source,
     JSON.stringify({
-      format: 'jianjioffice-whiteboard',
+      format: 'jianjingoffice-whiteboard',
       version: 2,
       title: 'export',
       pages: [

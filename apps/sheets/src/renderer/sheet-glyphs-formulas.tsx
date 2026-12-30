@@ -1,4 +1,4 @@
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 import { Book, Clear, Grid, MARK, Page, Sheet16, Sheet32 } from './sheet-glyph-parts'
 
 /**

@@ -70,7 +70,10 @@ import {
 } from '../../../whiteboard/src/main/whiteboard-main'
 import type { BoardPicture } from '../../../whiteboard/src/main/board-picture'
 import { LEGACY_VISIO_RE, VISIO_EXTENSIONS } from '../../../whiteboard/src/shared/visio'
-import { OPENABLE_EXTENSIONS, OPENABLE_FAMILIES } from '@jianjioffice/electron-utils/openable-files'
+import {
+  OPENABLE_EXTENSIONS,
+  OPENABLE_FAMILIES,
+} from '@jianjingoffice/electron-utils/openable-files'
 import { insertPictureInTab } from '../../../slides/src/main/external-picture'
 import { insertIntoLatestTab, type InsertHost } from './whiteboard-insert'
 import menuHtmlIcon1x from './assets/menu-html.png?asset'
@@ -86,7 +89,7 @@ import {
   normalizeLang,
   setUiLang,
   type Lang,
-} from '@jianjioffice/i18n'
+} from '@jianjingoffice/i18n'
 import {
   EXCLUDED_FOLDERS_KEY,
   isUnderExcludedFolder,
@@ -132,8 +135,8 @@ import {
   sanitizePdfDefaultZoom,
   writePdfDefaultZoom,
   tileWindows,
-} from '@jianjioffice/electron-utils'
-import { createMainProcessProxyDispatcher } from '@jianjioffice/electron-utils/main-proxy'
+} from '@jianjingoffice/electron-utils'
+import { createMainProcessProxyDispatcher } from '@jianjingoffice/electron-utils/main-proxy'
 import {
   readAppSettings,
   writeAppSetting,
@@ -170,7 +173,7 @@ import {
 } from './analytics'
 import type { Analytics, AnalyticsKeys } from './analytics'
 import { resolveGskAppId } from './gsk-app-id'
-import { setGskAppId } from '@jianjioffice/ai-provider'
+import { setGskAppId } from '@jianjingoffice/ai-provider'
 import {
   LAST_RUN_VERSION_KEY,
   STAR_PROMPT_KEY,
@@ -191,18 +194,18 @@ import {
 } from './cloud-projects'
 import { handleDroppedFiles, unsupportedDropMessage } from './dropped-files'
 import { collectLaunchPaths } from './launch-paths'
-import { MAX_GENERATED_IMAGE_BYTES } from '@jianjioffice/electron-utils/generated-images'
-import { fetchRemoteImage, readBodyCapped } from '@jianjioffice/electron-utils/remote-image'
+import { MAX_GENERATED_IMAGE_BYTES } from '@jianjingoffice/electron-utils/generated-images'
+import { fetchRemoteImage, readBodyCapped } from '@jianjingoffice/electron-utils/remote-image'
 import {
   generateImageTool,
-  jianjiofficeLogout,
+  jianjingofficeLogout,
   gskLoginInfo,
-  loadJianjiOfficeAuth,
-  setJianjiOfficeLoginSuccessListener,
+  loadJianjingOfficeAuth,
+  setJianjingOfficeLoginSuccessListener,
   setGskProxyUrl,
-  startJianjiOfficeLogin,
+  startJianjingOfficeLogin,
   watchGskApiKey,
-} from '@jianjioffice/ai-search'
+} from '@jianjingoffice/ai-search'
 
 import {
   buildDocsMenu,
@@ -239,14 +242,14 @@ import {
   uniquePathIn,
   authorizeMcpDocWrite,
 } from '../../../docs/src/main/docs-main'
-import { ProjectStore } from '@jianjioffice/project-store'
+import { ProjectStore } from '@jianjingoffice/project-store'
 import {
   buildConversationExport,
   buildConversationsZip,
   safeExportBase,
   timestampStamp,
 } from './kb-export'
-import { blankXlsxBuffer } from '@jianjioffice/xlsx-gateway/gateway/csv-import-xlsx'
+import { blankXlsxBuffer } from '@jianjingoffice/xlsx-gateway/gateway/csv-import-xlsx'
 import { blankPdfBuffer } from '../../../pdf/src/main/blank-pdf'
 import {
   applyMcpSettings,
@@ -395,13 +398,13 @@ import {
   normalizeAiPanelPrefs,
   sameAiPanelPrefs,
   type AiPanelPrefs,
-} from '@jianjioffice/ui/ai-panel-prefs'
+} from '@jianjingoffice/ui/ai-panel-prefs'
 import {
   MEASUREMENT_UNIT_CHANNELS,
   defaultMeasurementUnit,
   isMeasurementUnit,
   type MeasurementUnitState,
-} from '@jianjioffice/ui/measurement'
+} from '@jianjingoffice/ui/measurement'
 import type { TabKind } from '../shared/tabs-api'
 import { TABS_CHANNELS } from '../shared/tabs-api'
 import { parseHoverCardRequest } from '../shared/tab-hover-card'
@@ -520,7 +523,7 @@ import { holdUpdateWindow } from './update-window'
 import { isUpdateChannel, type UpdateChannel } from '../shared/update-api'
 
 /**
- * JianjiOffice unified shell: ONE Electron app, ONE BrowserWindow, hosting the
+ * JianjingOffice unified shell: ONE Electron app, ONE BrowserWindow, hosting the
  * docs and sheets modules as WebContentsView tabs behind a WPS-style tab
  * strip. The shell owns the lifecycle — single-instance lock, file-
  * association routing by extension, and per-active-tab menu switching.
@@ -541,8 +544,8 @@ for (const stream of [process.stdout, process.stderr]) {
 
 // ANY unpacked run (`npm run shell`, `npm run dev`, `npx electron .`) must not
 // share the installed app's userData or single-instance lock — otherwise a dev
-// run silently quits and forwards its argv to the running installed JianjiOffice.
-// JIANJIOFFICE_USER_DATA: test drivers point this at a scratch dir so an
+// run silently quits and forwards its argv to the running installed JianjingOffice.
+// JIANJINGOFFICE_USER_DATA: test drivers point this at a scratch dir so an
 // automated instance can run alongside the dev instance (separate lock).
 if (!app.isPackaged) {
   // A development build is a differently signed binary that carries the same
@@ -554,20 +557,20 @@ if (!app.isPackaged) {
   // What such a run encrypts, the installed app cannot decrypt, and the other
   // way round: a secret kept with safeStorage must have a file of its own for
   // unpackaged runs (Markdown's image host: DEV_IMAGE_HOST_FILE), because
-  // JIANJIOFFICE_USER_DATA below can be any folder, the installed profile included.
+  // JIANJINGOFFICE_USER_DATA below can be any folder, the installed profile included.
   if (process.platform === 'darwin') app.commandLine.appendSwitch('use-mock-keychain')
-  if (process.env.JIANJIOFFICE_USER_DATA) {
-    app.setPath('userData', process.env.JIANJIOFFICE_USER_DATA)
+  if (process.env.JIANJINGOFFICE_USER_DATA) {
+    app.setPath('userData', process.env.JIANJINGOFFICE_USER_DATA)
   } else {
-    // The dev profile used to live in "JianjiOffice Dev"; the space breaks
+    // The dev profile used to live in "JianjingOffice Dev"; the space breaks
     // unquoted shell expansions, rsync targets and .desktop Exec= lines, and
-    // XDG config entries are single tokens (jianjioffice#1817). "JianjiOffice-Dev" keeps the
-    // family naming of the packaged profile ("JianjiOffice"). The old directory
+    // XDG config entries are single tokens (jianjingoffice#1817). "JianjingOffice-Dev" keeps the
+    // family naming of the packaged profile ("JianjingOffice"). The old directory
     // moves once — it sits on the same volume as appData, so the rename is
     // atomic, and a concurrent dev instance keeps its open file handles.
     const appData = app.getPath('appData')
-    const devDir = join(appData, 'JianjiOffice-Dev')
-    const oldDevDir = join(appData, 'JianjiOffice Dev')
+    const devDir = join(appData, 'JianjingOffice-Dev')
+    const oldDevDir = join(appData, 'JianjingOffice Dev')
     let userData = devDir
     if (existsSync(oldDevDir) && !existsSync(devDir)) {
       try {
@@ -594,7 +597,7 @@ if (headlessArgv.kind !== 'none') {
   app.dock?.hide()
 }
 
-// The product rename from "AI Office" to JianjiOffice changed the userData path; migrate old user data once
+// The product rename from "AI Office" to JianjingOffice changed the userData path; migrate old user data once
 if (app.isPackaged) {
   const oldDir = join(app.getPath('appData'), 'AI Office')
   const newDir = app.getPath('userData')
@@ -620,13 +623,13 @@ const PDF_OUT = app.isPackaged
   ? join(process.resourcesPath, 'modules', 'pdf')
   : join(APPS_ROOT, 'pdf', 'out')
 let cliRunner: ReturnType<typeof createCliRunner> | null = null
-/** the bundled jianjioffice CLI on the app's own Node runtime (MCP headless tools, Ask AI create_document) */
+/** the bundled jianjingoffice CLI on the app's own Node runtime (MCP headless tools, Ask AI create_document) */
 function bundledCliRunner(): ReturnType<typeof createCliRunner> {
   cliRunner ??= createCliRunner({
     executable: process.execPath,
     entry: app.isPackaged
-      ? join(process.resourcesPath, 'cli', 'jianjioffice.cjs')
-      : join(APPS_ROOT, '..', 'packages', 'cli', 'dist', 'jianjioffice.cjs'),
+      ? join(process.resourcesPath, 'cli', 'jianjingoffice.cjs')
+      : join(APPS_ROOT, '..', 'packages', 'cli', 'dist', 'jianjingoffice.cjs'),
     // the sheets engine the app itself runs; the CLI's own lookup only knows the packaged layout and a checkout
     env: existsSync(SIDECAR_BIN) ? { XLSX_SIDECAR_PATH: SIDECAR_BIN } : {},
   })
@@ -722,7 +725,7 @@ registerPrivilegedSchemes()
 
 // ---- UI language ----
 // Persisted in userData/app-settings.json so the editor modules can read the
-// same file when they pick up i18n later. JIANJIOFFICE_LANG overrides for tests.
+// same file when they pick up i18n later. JIANJINGOFFICE_LANG overrides for tests.
 
 const APP_SETTINGS_PATH = () => join(app.getPath('userData'), 'app-settings.json')
 const OPEN_DOCUMENTS_PATH = () => join(app.getPath('userData'), OPEN_DOCUMENTS_FILE)
@@ -749,8 +752,8 @@ let uiLang: Lang | null = null
 
 function currentLang(): Lang {
   if (uiLang) return uiLang
-  if (process.env.JIANJIOFFICE_LANG) {
-    uiLang = normalizeLang(process.env.JIANJIOFFICE_LANG)
+  if (process.env.JIANJINGOFFICE_LANG) {
+    uiLang = normalizeLang(process.env.JIANJINGOFFICE_LANG)
     setUiLang(uiLang)
     return uiLang
   }
@@ -850,7 +853,7 @@ function currentMcpSettings(): McpSettings {
 
 let cachedTabSleepEnabled: boolean | null = null
 
-/** "Stay on Home when opening a document" (jianjioffice#2990); off unless turned on */
+/** "Stay on Home when opening a document" (jianjingoffice#2990); off unless turned on */
 let cachedStayOnHome: boolean | null = null
 function stayOnHomeEnabled(): boolean {
   cachedStayOnHome ??= readAppSettings(APP_SETTINGS_PATH()).stayOnHomeWhenOpening === true
@@ -952,13 +955,13 @@ function voiceControlEnabled(): boolean {
 
 // ---- first-run onboarding ----
 // The GenTeam community page opened from the onboarding's second slide.
-// Stable short link served by the github.com/zhong228/Jianjioffice site; it 302s to the tokened
+// Stable short link served by the github.com/zhong228/JianjingOffice site; it 302s to the tokened
 // invite link, which stays out of this repo and rotates server-side.
-const GENTEAM_URL = 'https://github.com/zhong228/Jianjioffice/discussions'
+const GENTEAM_URL = 'https://github.com/zhong228/JianjingOffice/discussions'
 
-// JianjiOffice credit-usage page opened from the account menu's credits row.
+// JianjingOffice credit-usage page opened from the account menu's credits row.
 // Kept main-side so the renderer never supplies the URL.
-const CREDIT_USAGE_URL = 'https://jianjioffice.invalid/credit-usage'
+const CREDIT_USAGE_URL = 'https://jianjingoffice.invalid/credit-usage'
 
 // ---- "star us on GitHub" prompt (see star-prompt.ts for the rules) ----
 
@@ -995,7 +998,7 @@ let cachedGithubStars: number | null = null
 async function fetchGithubStars(): Promise<number | null> {
   if (cachedGithubStars !== null) return cachedGithubStars
   try {
-    const response = await fetch('https://api.github.com/repos/zhong228/Jianjioffice', {
+    const response = await fetch('https://api.github.com/repos/zhong228/JianjingOffice', {
       headers: { Accept: 'application/vnd.github+json' },
       signal: AbortSignal.timeout(5000),
     })
@@ -1046,7 +1049,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '“{title}” 意外关闭（{reason}）。很大的文档可能需要比这台电脑剩余更多的内存。可以重新打开再试，或关闭它。诊断信息已记录。', // public-hygiene: allow
     rendererGoneTaskLimit:
-      '“{title}” 意外关闭（{reason}）。系统拒绝为 简极Office 启动新线程，因为已达到任务数上限 {limit}。这个上限由系统或启动 简极Office 的程序设置（cgroup pids.max / systemd TasksMax），并不是内存不足。在调高上限或关闭其他文档之前，重新打开还会失败。诊断信息已记录。', // public-hygiene: allow
+      '“{title}” 意外关闭（{reason}）。系统拒绝为 简境Office 启动新线程，因为已达到任务数上限 {limit}。这个上限由系统或启动 简境Office 的程序设置（cgroup pids.max / systemd TasksMax），并不是内存不足。在调高上限或关闭其他文档之前，重新打开还会失败。诊断信息已记录。', // public-hygiene: allow
     rendererGoneReopen: '重新打开',
     errFolderRootUnusable: '无法读取所选文件夹',
     menuFile: '文件',
@@ -1068,7 +1071,7 @@ const tMain = createI18n({
     menuExportPdf: '导出为 PDF…',
     menuExportImages: '导出为图片…',
     menuExportHtml: '导出为单文件 HTML…',
-    menuOpenInDocs: '转换为简极文档并打开',
+    menuOpenInDocs: '转换为简境文档并打开',
     menuPrint: '打印…',
     menuOpen: '打开…',
     menuSave: '保存',
@@ -1181,7 +1184,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '“{title}” closed unexpectedly ({reason}). A very large document can need more memory than this computer has free. Reopen it to try again, or close it. Diagnostics have been recorded.',
     rendererGoneTaskLimit:
-      '“{title}” closed unexpectedly ({reason}). The system refused to start new threads for JianjiOffice because a task limit of {limit} was reached. This limit is set on the system or by the program that launched JianjiOffice (cgroup pids.max / systemd TasksMax); the computer is not short of memory. Reopening will fail again until the limit is raised or other documents are closed. Diagnostics have been recorded.',
+      '“{title}” closed unexpectedly ({reason}). The system refused to start new threads for JianjingOffice because a task limit of {limit} was reached. This limit is set on the system or by the program that launched JianjingOffice (cgroup pids.max / systemd TasksMax); the computer is not short of memory. Reopening will fail again until the limit is raised or other documents are closed. Diagnostics have been recorded.',
     rendererGoneReopen: 'Reopen',
     errFolderRootUnusable: 'The selected folder cannot be read',
     menuFile: 'File',
@@ -1326,7 +1329,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '“{title}” đã đóng đột ngột ({reason}). Một tài liệu rất lớn có thể cần nhiều bộ nhớ hơn mức máy tính này còn trống. Hãy mở lại để thử lần nữa hoặc đóng nó. Thông tin chẩn đoán đã được ghi lại.',
     rendererGoneTaskLimit:
-      '“{title}” đã đóng đột ngột ({reason}). Hệ thống từ chối khởi tạo luồng mới cho JianjiOffice vì đã chạm giới hạn {limit} tác vụ. Giới hạn này do hệ thống hoặc chương trình khởi chạy JianjiOffice đặt ra (cgroup pids.max / systemd TasksMax); máy tính không thiếu bộ nhớ. Mở lại sẽ tiếp tục thất bại cho đến khi nâng giới hạn hoặc đóng các tài liệu khác. Thông tin chẩn đoán đã được ghi lại.',
+      '“{title}” đã đóng đột ngột ({reason}). Hệ thống từ chối khởi tạo luồng mới cho JianjingOffice vì đã chạm giới hạn {limit} tác vụ. Giới hạn này do hệ thống hoặc chương trình khởi chạy JianjingOffice đặt ra (cgroup pids.max / systemd TasksMax); máy tính không thiếu bộ nhớ. Mở lại sẽ tiếp tục thất bại cho đến khi nâng giới hạn hoặc đóng các tài liệu khác. Thông tin chẩn đoán đã được ghi lại.',
     rendererGoneReopen: 'Mở lại',
     errFolderRootUnusable: 'Không thể đọc thư mục đã chọn',
     menuFile: 'Tệp',
@@ -1471,7 +1474,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '“{title}” beklenmedik şekilde kapandı ({reason}). Çok büyük bir belge, bu bilgisayarın boş belleğinden fazlasına ihtiyaç duyabilir. Yeniden denemek için tekrar açın veya kapatın. Tanılama bilgileri kaydedildi.',
     rendererGoneTaskLimit:
-      '“{title}” beklenmedik şekilde kapandı ({reason}). {limit} görevlik sınıra ulaşıldığı için sistem JianjiOffice için yeni iş parçacığı başlatmayı reddetti. Bu sınırı sistem veya JianjiOffice’i başlatan program belirler (cgroup pids.max / systemd TasksMax); bilgisayarın belleği yetersiz değil. Sınır yükseltilene veya başka belgeler kapatılana kadar yeniden açmak yine başarısız olur. Tanılama bilgileri kaydedildi.',
+      '“{title}” beklenmedik şekilde kapandı ({reason}). {limit} görevlik sınıra ulaşıldığı için sistem JianjingOffice için yeni iş parçacığı başlatmayı reddetti. Bu sınırı sistem veya JianjingOffice’i başlatan program belirler (cgroup pids.max / systemd TasksMax); bilgisayarın belleği yetersiz değil. Sınır yükseltilene veya başka belgeler kapatılana kadar yeniden açmak yine başarısız olur. Tanılama bilgileri kaydedildi.',
     rendererGoneReopen: 'Yeniden Aç',
     errFolderRootUnusable: 'Seçilen klasör okunamıyor',
     menuFile: 'Dosya',
@@ -1615,7 +1618,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '„{title}” váratlanul bezárult ({reason}). Egy nagyon nagy dokumentumnak több memória kellhet, mint amennyi ezen a gépen szabad. Nyissa meg újra, vagy zárja be. A diagnosztikai adatok rögzítve.',
     rendererGoneTaskLimit:
-      '„{title}” váratlanul bezárult ({reason}). A rendszer nem engedett új szálakat indítani a JianjiOffice számára, mert elérte a {limit} feladatos korlátot. Ezt a korlátot a rendszer vagy a JianjiOffice-t indító program állítja be (cgroup pids.max / systemd TasksMax); a gépen nem a memória fogyott el. Az újranyitás mindaddig sikertelen lesz, amíg a korlátot meg nem emelik, vagy más dokumentumokat be nem zárnak. A diagnosztikai adatok rögzítve.',
+      '„{title}” váratlanul bezárult ({reason}). A rendszer nem engedett új szálakat indítani a JianjingOffice számára, mert elérte a {limit} feladatos korlátot. Ezt a korlátot a rendszer vagy a JianjingOffice-t indító program állítja be (cgroup pids.max / systemd TasksMax); a gépen nem a memória fogyott el. Az újranyitás mindaddig sikertelen lesz, amíg a korlátot meg nem emelik, vagy más dokumentumokat be nem zárnak. A diagnosztikai adatok rögzítve.',
     rendererGoneReopen: 'Újranyitás',
     errFolderRootUnusable: 'A kijelölt mappa nem olvasható',
     menuFile: 'Fájl',
@@ -1760,7 +1763,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '「{title}」が予期せず閉じました（{reason}）。非常に大きなドキュメントは、このコンピューターの空きメモリより多くを必要とする場合があります。もう一度開くか、閉じてください。診断情報を記録しました。',
     rendererGoneTaskLimit:
-      '「{title}」が予期せず閉じました（{reason}）。タスク数の上限 {limit} に達したため、システムが 简极Office の新しいスレッドの開始を拒否しました。この上限はシステムまたは 简极Office を起動したプログラムが設定したもので（cgroup pids.max / systemd TasksMax）、メモリ不足ではありません。上限を引き上げるか他のドキュメントを閉じるまで、開き直しても再び失敗します。診断情報を記録しました。',
+      '「{title}」が予期せず閉じました（{reason}）。タスク数の上限 {limit} に達したため、システムが 简境Office の新しいスレッドの開始を拒否しました。この上限はシステムまたは 简境Office を起動したプログラムが設定したもので（cgroup pids.max / systemd TasksMax）、メモリ不足ではありません。上限を引き上げるか他のドキュメントを閉じるまで、開き直しても再び失敗します。診断情報を記録しました。',
     rendererGoneReopen: 'もう一度開く',
     errFolderRootUnusable: '選択したフォルダーを読み取れません',
     menuFile: 'ファイル',
@@ -1905,7 +1908,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '“{title}” 문서가 예기치 않게 닫혔습니다({reason}). 매우 큰 문서는 이 컴퓨터의 여유 메모리보다 많은 메모리가 필요할 수 있습니다. 다시 열어 시도하거나 닫으세요. 진단 정보가 기록되었습니다.',
     rendererGoneTaskLimit:
-      '“{title}” 문서가 예기치 않게 닫혔습니다({reason}). 작업 수 제한 {limit}에 도달하여 시스템이 JianjiOffice의 새 스레드 시작을 거부했습니다. 이 제한은 시스템 또는 JianjiOffice를 실행한 프로그램이 설정한 것이며(cgroup pids.max / systemd TasksMax), 메모리가 부족한 것이 아닙니다. 제한을 높이거나 다른 문서를 닫기 전에는 다시 열어도 또 실패합니다. 진단 정보가 기록되었습니다.',
+      '“{title}” 문서가 예기치 않게 닫혔습니다({reason}). 작업 수 제한 {limit}에 도달하여 시스템이 JianjingOffice의 새 스레드 시작을 거부했습니다. 이 제한은 시스템 또는 JianjingOffice를 실행한 프로그램이 설정한 것이며(cgroup pids.max / systemd TasksMax), 메모리가 부족한 것이 아닙니다. 제한을 높이거나 다른 문서를 닫기 전에는 다시 열어도 또 실패합니다. 진단 정보가 기록되었습니다.',
     rendererGoneReopen: '다시 열기',
     errFolderRootUnusable: '선택한 폴더를 읽을 수 없습니다',
     menuFile: '파일',
@@ -2049,7 +2052,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '« {title} » s’est fermé de façon inattendue ({reason}). Un très gros document peut demander plus de mémoire que cet ordinateur n’en a de libre. Rouvrez-le pour réessayer, ou fermez-le. Les diagnostics ont été enregistrés.',
     rendererGoneTaskLimit:
-      '« {title} » s’est fermé de façon inattendue ({reason}). Le système a refusé de démarrer de nouveaux threads pour JianjiOffice, car la limite de {limit} tâches a été atteinte. Cette limite est fixée par le système ou par le programme qui a lancé JianjiOffice (cgroup pids.max / systemd TasksMax) ; l’ordinateur ne manque pas de mémoire. La réouverture échouera de nouveau tant que la limite n’aura pas été relevée ou que d’autres documents n’auront pas été fermés. Les diagnostics ont été enregistrés.',
+      '« {title} » s’est fermé de façon inattendue ({reason}). Le système a refusé de démarrer de nouveaux threads pour JianjingOffice, car la limite de {limit} tâches a été atteinte. Cette limite est fixée par le système ou par le programme qui a lancé JianjingOffice (cgroup pids.max / systemd TasksMax) ; l’ordinateur ne manque pas de mémoire. La réouverture échouera de nouveau tant que la limite n’aura pas été relevée ou que d’autres documents n’auront pas été fermés. Les diagnostics ont été enregistrés.',
     rendererGoneReopen: 'Rouvrir',
     errFolderRootUnusable: 'Le dossier sélectionné ne peut pas être lu',
     menuFile: 'Fichier',
@@ -2195,7 +2198,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '„{title}“ wurde unerwartet geschlossen ({reason}). Ein sehr großes Dokument kann mehr Speicher brauchen, als dieser Computer frei hat. Öffnen Sie es erneut oder schließen Sie es. Diagnosedaten wurden gespeichert.',
     rendererGoneTaskLimit:
-      '„{title}“ wurde unerwartet geschlossen ({reason}). Das System hat JianjiOffice keine neuen Threads mehr starten lassen, weil das Limit von {limit} Tasks erreicht war. Dieses Limit wird vom System oder von dem Programm gesetzt, das JianjiOffice gestartet hat (cgroup pids.max / systemd TasksMax); dem Computer fehlt kein Speicher. Erneutes Öffnen schlägt wieder fehl, bis das Limit angehoben wird oder andere Dokumente geschlossen werden. Diagnosedaten wurden gespeichert.',
+      '„{title}“ wurde unerwartet geschlossen ({reason}). Das System hat JianjingOffice keine neuen Threads mehr starten lassen, weil das Limit von {limit} Tasks erreicht war. Dieses Limit wird vom System oder von dem Programm gesetzt, das JianjingOffice gestartet hat (cgroup pids.max / systemd TasksMax); dem Computer fehlt kein Speicher. Erneutes Öffnen schlägt wieder fehl, bis das Limit angehoben wird oder andere Dokumente geschlossen werden. Diagnosedaten wurden gespeichert.',
     rendererGoneReopen: 'Erneut öffnen',
     errFolderRootUnusable: 'Der ausgewählte Ordner kann nicht gelesen werden',
     menuFile: 'Datei',
@@ -2342,7 +2345,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '«{title}» se cerró inesperadamente ({reason}). Un documento muy grande puede necesitar más memoria de la que este equipo tiene libre. Vuelve a abrirlo para intentarlo de nuevo o ciérralo. Se registraron los diagnósticos.',
     rendererGoneTaskLimit:
-      '«{title}» se cerró inesperadamente ({reason}). El sistema se negó a iniciar nuevos hilos para JianjiOffice porque se alcanzó el límite de {limit} tareas. Este límite lo fija el sistema o el programa que inició JianjiOffice (cgroup pids.max / systemd TasksMax); al equipo no le falta memoria. Volver a abrirlo fallará de nuevo hasta que se suba el límite o se cierren otros documentos. Se registraron los diagnósticos.',
+      '«{title}» se cerró inesperadamente ({reason}). El sistema se negó a iniciar nuevos hilos para JianjingOffice porque se alcanzó el límite de {limit} tareas. Este límite lo fija el sistema o el programa que inició JianjingOffice (cgroup pids.max / systemd TasksMax); al equipo no le falta memoria. Volver a abrirlo fallará de nuevo hasta que se suba el límite o se cierren otros documentos. Se registraron los diagnósticos.',
     rendererGoneReopen: 'Volver a abrir',
     errFolderRootUnusable: 'No se puede leer la carpeta seleccionada',
     menuFile: 'Archivo',
@@ -2488,7 +2491,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '“{title}” ปิดลงโดยไม่คาดคิด ({reason}) เอกสารที่ใหญ่มากอาจต้องใช้หน่วยความจำมากกว่าที่คอมพิวเตอร์เครื่องนี้มีว่าง เปิดใหม่เพื่อลองอีกครั้ง หรือปิดเอกสาร บันทึกข้อมูลวินิจฉัยไว้แล้ว',
     rendererGoneTaskLimit:
-      '“{title}” ปิดลงโดยไม่คาดคิด ({reason}) ระบบปฏิเสธการเริ่มเธรดใหม่ให้ JianjiOffice เพราะถึงขีดจำกัดจำนวนงาน {limit} แล้ว ขีดจำกัดนี้กำหนดโดยระบบหรือโปรแกรมที่เปิด JianjiOffice (cgroup pids.max / systemd TasksMax) ไม่ใช่เพราะหน่วยความจำไม่พอ การเปิดใหม่จะล้มเหลวอีกจนกว่าจะเพิ่มขีดจำกัดหรือปิดเอกสารอื่น บันทึกข้อมูลวินิจฉัยไว้แล้ว',
+      '“{title}” ปิดลงโดยไม่คาดคิด ({reason}) ระบบปฏิเสธการเริ่มเธรดใหม่ให้ JianjingOffice เพราะถึงขีดจำกัดจำนวนงาน {limit} แล้ว ขีดจำกัดนี้กำหนดโดยระบบหรือโปรแกรมที่เปิด JianjingOffice (cgroup pids.max / systemd TasksMax) ไม่ใช่เพราะหน่วยความจำไม่พอ การเปิดใหม่จะล้มเหลวอีกจนกว่าจะเพิ่มขีดจำกัดหรือปิดเอกสารอื่น บันทึกข้อมูลวินิจฉัยไว้แล้ว',
     rendererGoneReopen: 'เปิดใหม่',
     errFolderRootUnusable: 'ไม่สามารถอ่านโฟลเดอร์ที่เลือกได้',
     menuFile: 'ไฟล์',
@@ -2630,7 +2633,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '“{title}” tertutup tiba-tiba ({reason}). Dokumen yang sangat besar bisa membutuhkan memori lebih banyak daripada yang masih kosong di komputer ini. Buka ulang untuk mencoba lagi, atau tutup. Diagnostik sudah dicatat.',
     rendererGoneTaskLimit:
-      '“{title}” tertutup tiba-tiba ({reason}). Sistem menolak memulai thread baru untuk JianjiOffice karena batas {limit} tugas sudah tercapai. Batas ini ditetapkan oleh sistem atau oleh program yang menjalankan JianjiOffice (cgroup pids.max / systemd TasksMax); komputer tidak kekurangan memori. Membuka ulang akan gagal lagi sampai batas dinaikkan atau dokumen lain ditutup. Diagnostik sudah dicatat.',
+      '“{title}” tertutup tiba-tiba ({reason}). Sistem menolak memulai thread baru untuk JianjingOffice karena batas {limit} tugas sudah tercapai. Batas ini ditetapkan oleh sistem atau oleh program yang menjalankan JianjingOffice (cgroup pids.max / systemd TasksMax); komputer tidak kekurangan memori. Membuka ulang akan gagal lagi sampai batas dinaikkan atau dokumen lain ditutup. Diagnostik sudah dicatat.',
     rendererGoneReopen: 'Buka Ulang',
     errFolderRootUnusable: 'Folder yang dipilih tidak dapat dibaca',
     menuFile: 'File',
@@ -2776,7 +2779,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '«{title}» неожиданно закрылся ({reason}). Очень большому документу может требоваться больше памяти, чем свободно на этом компьютере. Откройте его снова или закройте. Диагностика записана.',
     rendererGoneTaskLimit:
-      '«{title}» неожиданно закрылся ({reason}). Система отказалась запускать новые потоки для JianjiOffice, потому что достигнут лимит в {limit} задач. Этот лимит задан системой или программой, запустившей JianjiOffice (cgroup pids.max / systemd TasksMax); памяти на компьютере достаточно. Повторное открытие снова завершится ошибкой, пока лимит не будет увеличен или не будут закрыты другие документы. Диагностика записана.',
+      '«{title}» неожиданно закрылся ({reason}). Система отказалась запускать новые потоки для JianjingOffice, потому что достигнут лимит в {limit} задач. Этот лимит задан системой или программой, запустившей JianjingOffice (cgroup pids.max / systemd TasksMax); памяти на компьютере достаточно. Повторное открытие снова завершится ошибкой, пока лимит не будет увеличен или не будут закрыты другие документы. Диагностика записана.',
     rendererGoneReopen: 'Открыть снова',
     errFolderRootUnusable: 'Не удалось прочитать выбранную папку',
     menuFile: 'Файл',
@@ -2922,7 +2925,7 @@ const tMain = createI18n({
     rendererGoneBody:
       'أُغلق «{title}» بشكل غير متوقع ({reason}). قد يحتاج المستند الكبير جدًا إلى ذاكرة أكثر مما هو متاح على هذا الكمبيوتر. أعد فتحه للمحاولة مجددًا أو أغلقه. تم تسجيل معلومات التشخيص.',
     rendererGoneTaskLimit:
-      'أُغلق «{title}» بشكل غير متوقع ({reason}). رفض النظام بدء خيوط جديدة لـ JianjiOffice لأن حد المهام البالغ {limit} قد بُلغ. هذا الحد يضبطه النظام أو البرنامج الذي شغّل JianjiOffice (cgroup pids.max / systemd TasksMax)، وليس السبب نقصًا في الذاكرة. ستفشل إعادة الفتح مجددًا إلى أن يُرفع الحد أو تُغلق مستندات أخرى. تم تسجيل معلومات التشخيص.',
+      'أُغلق «{title}» بشكل غير متوقع ({reason}). رفض النظام بدء خيوط جديدة لـ JianjingOffice لأن حد المهام البالغ {limit} قد بُلغ. هذا الحد يضبطه النظام أو البرنامج الذي شغّل JianjingOffice (cgroup pids.max / systemd TasksMax)، وليس السبب نقصًا في الذاكرة. ستفشل إعادة الفتح مجددًا إلى أن يُرفع الحد أو تُغلق مستندات أخرى. تم تسجيل معلومات التشخيص.',
     rendererGoneReopen: 'إعادة الفتح',
     errFolderRootUnusable: 'لا يمكن قراءة المجلد المحدد',
     menuFile: 'ملف',
@@ -3064,7 +3067,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '“{title}” fechou inesperadamente ({reason}). Um documento muito grande pode precisar de mais memória do que este computador tem livre. Reabra-o para tentar de novo ou feche-o. Os diagnósticos foram registrados.',
     rendererGoneTaskLimit:
-      '“{title}” fechou inesperadamente ({reason}). O sistema se recusou a iniciar novas threads para o JianjiOffice porque o limite de {limit} tarefas foi atingido. Esse limite é definido pelo sistema ou pelo programa que iniciou o JianjiOffice (cgroup pids.max / systemd TasksMax); não falta memória no computador. Reabrir vai falhar de novo até que o limite seja aumentado ou outros documentos sejam fechados. Os diagnósticos foram registrados.',
+      '“{title}” fechou inesperadamente ({reason}). O sistema se recusou a iniciar novas threads para o JianjingOffice porque o limite de {limit} tarefas foi atingido. Esse limite é definido pelo sistema ou pelo programa que iniciou o JianjingOffice (cgroup pids.max / systemd TasksMax); não falta memória no computador. Reabrir vai falhar de novo até que o limite seja aumentado ou outros documentos sejam fechados. Os diagnósticos foram registrados.',
     rendererGoneReopen: 'Reabrir',
     errFolderRootUnusable: 'Não é possível ler a pasta selecionada',
     menuFile: 'Arquivo',
@@ -3210,7 +3213,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '«{title}» si è chiuso inaspettatamente ({reason}). Un documento molto grande può richiedere più memoria di quella libera su questo computer. Riaprilo per riprovare oppure chiudilo. La diagnostica è stata registrata.',
     rendererGoneTaskLimit:
-      '«{title}» si è chiuso inaspettatamente ({reason}). Il sistema ha rifiutato di avviare nuovi thread per JianjiOffice perché è stato raggiunto il limite di {limit} attività. Questo limite è impostato dal sistema o dal programma che ha avviato JianjiOffice (cgroup pids.max / systemd TasksMax); al computer non manca memoria. La riapertura fallirà di nuovo finché il limite non viene alzato o non vengono chiusi altri documenti. La diagnostica è stata registrata.',
+      '«{title}» si è chiuso inaspettatamente ({reason}). Il sistema ha rifiutato di avviare nuovi thread per JianjingOffice perché è stato raggiunto il limite di {limit} attività. Questo limite è impostato dal sistema o dal programma che ha avviato JianjingOffice (cgroup pids.max / systemd TasksMax); al computer non manca memoria. La riapertura fallirà di nuovo finché il limite non viene alzato o non vengono chiusi altri documenti. La diagnostica è stata registrata.',
     rendererGoneReopen: 'Riapri',
     errFolderRootUnusable: 'Impossibile leggere la cartella selezionata',
     menuFile: 'File',
@@ -3356,7 +3359,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '„{title}” zamknął się nieoczekiwanie ({reason}). Bardzo duży dokument może potrzebować więcej pamięci, niż ten komputer ma wolnej. Otwórz go ponownie albo zamknij. Diagnostyka została zapisana.',
     rendererGoneTaskLimit:
-      '„{title}” zamknął się nieoczekiwanie ({reason}). System odmówił uruchomienia nowych wątków dla JianjiOffice, ponieważ osiągnięto limit {limit} zadań. Ten limit ustawia system albo program, który uruchomił JianjiOffice (cgroup pids.max / systemd TasksMax); komputerowi nie brakuje pamięci. Ponowne otwarcie znów się nie powiedzie, dopóki limit nie zostanie podniesiony lub inne dokumenty nie zostaną zamknięte. Diagnostyka została zapisana.',
+      '„{title}” zamknął się nieoczekiwanie ({reason}). System odmówił uruchomienia nowych wątków dla JianjingOffice, ponieważ osiągnięto limit {limit} zadań. Ten limit ustawia system albo program, który uruchomił JianjingOffice (cgroup pids.max / systemd TasksMax); komputerowi nie brakuje pamięci. Ponowne otwarcie znów się nie powiedzie, dopóki limit nie zostanie podniesiony lub inne dokumenty nie zostaną zamknięte. Diagnostyka została zapisana.',
     rendererGoneReopen: 'Otwórz ponownie',
     errFolderRootUnusable: 'Nie można odczytać wybranego folderu',
     menuFile: 'Plik',
@@ -3502,7 +3505,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '„{title}“ se neočekávaně zavřel ({reason}). Velmi velký dokument může potřebovat víc paměti, než má tento počítač volné. Otevřete ho znovu, nebo ho zavřete. Diagnostika byla zaznamenána.',
     rendererGoneTaskLimit:
-      '„{title}“ se neočekávaně zavřel ({reason}). Systém odmítl spustit nová vlákna pro JianjiOffice, protože byl dosažen limit {limit} úloh. Tento limit nastavuje systém nebo program, který JianjiOffice spustil (cgroup pids.max / systemd TasksMax); počítači nechybí paměť. Opětovné otevření znovu selže, dokud se limit nezvýší nebo se nezavřou jiné dokumenty. Diagnostika byla zaznamenána.',
+      '„{title}“ se neočekávaně zavřel ({reason}). Systém odmítl spustit nová vlákna pro JianjingOffice, protože byl dosažen limit {limit} úloh. Tento limit nastavuje systém nebo program, který JianjingOffice spustil (cgroup pids.max / systemd TasksMax); počítači nechybí paměť. Opětovné otevření znovu selže, dokud se limit nezvýší nebo se nezavřou jiné dokumenty. Diagnostika byla zaznamenána.',
     rendererGoneReopen: 'Otevřít znovu',
     errFolderRootUnusable: 'Vybranou složku nelze načíst',
     menuFile: 'Soubor',
@@ -3646,7 +3649,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '‘{title}’ is onverwacht gesloten ({reason}). Een heel groot document kan meer geheugen nodig hebben dan deze computer vrij heeft. Open het opnieuw of sluit het. De diagnose is vastgelegd.',
     rendererGoneTaskLimit:
-      '‘{title}’ is onverwacht gesloten ({reason}). Het systeem weigerde nieuwe threads voor JianjiOffice te starten omdat de limiet van {limit} taken was bereikt. Deze limiet is ingesteld door het systeem of door het programma dat JianjiOffice heeft gestart (cgroup pids.max / systemd TasksMax); de computer heeft geen geheugentekort. Opnieuw openen mislukt weer totdat de limiet is verhoogd of andere documenten zijn gesloten. De diagnose is vastgelegd.',
+      '‘{title}’ is onverwacht gesloten ({reason}). Het systeem weigerde nieuwe threads voor JianjingOffice te starten omdat de limiet van {limit} taken was bereikt. Deze limiet is ingesteld door het systeem of door het programma dat JianjingOffice heeft gestart (cgroup pids.max / systemd TasksMax); de computer heeft geen geheugentekort. Opnieuw openen mislukt weer totdat de limiet is verhoogd of andere documenten zijn gesloten. De diagnose is vastgelegd.',
     rendererGoneReopen: 'Opnieuw openen',
     errFolderRootUnusable: 'De geselecteerde map kan niet worden gelezen',
     menuFile: 'Bestand',
@@ -3792,7 +3795,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '“{title}” tertutup tanpa diduga ({reason}). Dokumen yang sangat besar mungkin memerlukan lebih banyak memori daripada yang kosong pada komputer ini. Buka semula untuk mencuba lagi, atau tutupnya. Diagnostik telah direkodkan.',
     rendererGoneTaskLimit:
-      '“{title}” tertutup tanpa diduga ({reason}). Sistem enggan memulakan bebenang baharu untuk JianjiOffice kerana had {limit} tugas telah dicapai. Had ini ditetapkan oleh sistem atau oleh atur cara yang melancarkan JianjiOffice (cgroup pids.max / systemd TasksMax); komputer tidak kekurangan memori. Membuka semula akan gagal lagi sehingga had dinaikkan atau dokumen lain ditutup. Diagnostik telah direkodkan.',
+      '“{title}” tertutup tanpa diduga ({reason}). Sistem enggan memulakan bebenang baharu untuk JianjingOffice kerana had {limit} tugas telah dicapai. Had ini ditetapkan oleh sistem atau oleh atur cara yang melancarkan JianjingOffice (cgroup pids.max / systemd TasksMax); komputer tidak kekurangan memori. Membuka semula akan gagal lagi sehingga had dinaikkan atau dokumen lain ditutup. Diagnostik telah direkodkan.',
     rendererGoneReopen: 'Buka Semula',
     errFolderRootUnusable: 'Folder yang dipilih tidak dapat dibaca',
     menuFile: 'Fail',
@@ -3937,7 +3940,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '‏„{title}” נסגר באופן בלתי צפוי ({reason}). מסמך גדול מאוד עשוי לדרוש יותר זיכרון ממה שפנוי במחשב זה. פתחו אותו מחדש כדי לנסות שוב, או סגרו אותו. פרטי האבחון נרשמו.',
     rendererGoneTaskLimit:
-      '‏„{title}” נסגר באופן בלתי צפוי ({reason}). המערכת סירבה להפעיל תהליכונים חדשים עבור JianjiOffice מפני שהושגה מגבלת המשימות של {limit}. את המגבלה הזו קובעת המערכת או התוכנית שהפעילה את JianjiOffice (cgroup pids.max / systemd TasksMax); לא חסר זיכרון במחשב. פתיחה מחדש תיכשל שוב עד שהמגבלה תועלה או שמסמכים אחרים ייסגרו. פרטי האבחון נרשמו.',
+      '‏„{title}” נסגר באופן בלתי צפוי ({reason}). המערכת סירבה להפעיל תהליכונים חדשים עבור JianjingOffice מפני שהושגה מגבלת המשימות של {limit}. את המגבלה הזו קובעת המערכת או התוכנית שהפעילה את JianjingOffice (cgroup pids.max / systemd TasksMax); לא חסר זיכרון במחשב. פתיחה מחדש תיכשל שוב עד שהמגבלה תועלה או שמסמכים אחרים ייסגרו. פרטי האבחון נרשמו.',
     rendererGoneReopen: 'פתיחה מחדש',
     errFolderRootUnusable: 'לא ניתן לקרוא את התיקייה שנבחרה',
     menuFile: 'קובץ',
@@ -4079,7 +4082,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '“{title}” अचानक बंद हो गया ({reason})। बहुत बड़े दस्तावेज़ को इस कंप्यूटर में खाली मेमोरी से अधिक मेमोरी चाहिए हो सकती है। फिर से कोशिश करने के लिए इसे दोबारा खोलें, या बंद करें। निदान जानकारी दर्ज कर ली गई है।',
     rendererGoneTaskLimit:
-      '“{title}” अचानक बंद हो गया ({reason})। सिस्टम ने JianjiOffice के लिए नए थ्रेड शुरू करने से मना कर दिया, क्योंकि {limit} कार्यों की सीमा पूरी हो गई थी। यह सीमा सिस्टम या JianjiOffice को शुरू करने वाले प्रोग्राम ने तय की है (cgroup pids.max / systemd TasksMax); कंप्यूटर में मेमोरी की कमी नहीं है। जब तक सीमा बढ़ाई नहीं जाती या दूसरे दस्तावेज़ बंद नहीं किए जाते, दोबारा खोलना फिर विफल होगा। निदान जानकारी दर्ज कर ली गई है।',
+      '“{title}” अचानक बंद हो गया ({reason})। सिस्टम ने JianjingOffice के लिए नए थ्रेड शुरू करने से मना कर दिया, क्योंकि {limit} कार्यों की सीमा पूरी हो गई थी। यह सीमा सिस्टम या JianjingOffice को शुरू करने वाले प्रोग्राम ने तय की है (cgroup pids.max / systemd TasksMax); कंप्यूटर में मेमोरी की कमी नहीं है। जब तक सीमा बढ़ाई नहीं जाती या दूसरे दस्तावेज़ बंद नहीं किए जाते, दोबारा खोलना फिर विफल होगा। निदान जानकारी दर्ज कर ली गई है।',
     rendererGoneReopen: 'फिर से खोलें',
     errFolderRootUnusable: 'चयनित फ़ोल्डर पढ़ा नहीं जा सका',
     menuFile: 'फ़ाइल',
@@ -4225,7 +4228,7 @@ const tMain = createI18n({
     rendererGoneBody:
       '「{title}」意外關閉（{reason}）。非常大的文件可能需要比這台電腦剩餘更多的記憶體。可以重新開啟再試，或關閉它。診斷資訊已記錄。', // public-hygiene: allow
     rendererGoneTaskLimit:
-      '「{title}」意外關閉（{reason}）。系統拒絕為 简极Office 啟動新的執行緒，因為已達到工作數上限 {limit}。這個上限由系統或啟動 简极Office 的程式設定（cgroup pids.max / systemd TasksMax），並不是記憶體不足。在調高上限或關閉其他文件之前，重新開啟仍會失敗。診斷資訊已記錄。', // public-hygiene: allow
+      '「{title}」意外關閉（{reason}）。系統拒絕為 简境Office 啟動新的執行緒，因為已達到工作數上限 {limit}。這個上限由系統或啟動 简境Office 的程式設定（cgroup pids.max / systemd TasksMax），並不是記憶體不足。在調高上限或關閉其他文件之前，重新開啟仍會失敗。診斷資訊已記錄。', // public-hygiene: allow
     rendererGoneReopen: '重新開啟',
     errFolderRootUnusable: '無法讀取所選資料夾',
     menuFile: '檔案',
@@ -4348,7 +4351,7 @@ let boardInsertHost: InsertHost<BoardPicture> | undefined
  * created, and the tab's first save moves the fresh file there.
  * key: 'doc' | 'sheet' | 'slide' | 'markdown' | 'html' | 'pdf'
  */
-/** folders the user excluded from recents, search and session restore (jianjioffice#2844) */
+/** folders the user excluded from recents, search and session restore (jianjingoffice#2844) */
 function excludedFolderPaths(): string[] {
   return readExcludedFolders(readAppSettings(APP_SETTINGS_PATH()))
 }
@@ -4737,7 +4740,7 @@ function withViewMenu(): void {
   Menu.setApplicationMenu(menu)
 }
 
-/// Interface scale (jianjioffice#1913). Read once at boot, then replaced by the View menu.
+/// Interface scale (jianjingoffice#1913). Read once at boot, then replaced by the View menu.
 let currentUiScale = 1
 
 /**
@@ -4821,7 +4824,7 @@ function createShellWindow(): void {
     ...(restored ? { x: restored.x, y: restored.y } : {}),
     minWidth: SHELL_WINDOW_MIN_WIDTH,
     minHeight: SHELL_WINDOW_MIN_HEIGHT,
-    title: '简极Office',
+    title: '简境Office',
     // Paint the theme's surface before the renderer's first frame so the window
     // does not flash white in dark mode. nativeTheme.themeSource is already set
     // from the saved theme in app.whenReady, before this window is created.
@@ -5117,7 +5120,7 @@ function createShellWindow(): void {
       if (restoreLastSessionEnabled(readAppSettings(APP_SETTINGS_PATH()))) {
         // A new spreadsheet is in the import root until its first save. That file goes
         // with the tab, and the next launch offers the recovery copy instead.
-        const importRoot = join(app.getPath('temp'), 'jianjioffice-imports')
+        const importRoot = join(app.getPath('temp'), 'jianjingoffice-imports')
         const leftOut = [...excludedFolderPaths(), importRoot]
         try {
           writeAppSettings(APP_SETTINGS_PATH(), {
@@ -5246,7 +5249,7 @@ interface DocsDropPlacement {
 function routeDocumentPath(
   filePath: string,
   placement?: DocsDropPlacement,
-  /** add the tab without showing it; an already open one stays where it is (jianjioffice#2990) */
+  /** add the tab without showing it; an already open one stays where it is (jianjingoffice#2990) */
   background = false,
   /** defer revealing a new Docs view until its renderer paints (OS drops, #3457) */
   deferReveal = false,
@@ -5362,7 +5365,7 @@ async function newSheetTab(recoverAs?: string): Promise<void> {
     suggestedPath = uniquePathIn(dir, `${tm('untitledSheet')} ${i}.xlsx`)
   try {
     // under the import root so the session-close cleanup removes it like an import copy
-    const tempDir = join(app.getPath('temp'), 'jianjioffice-imports', randomUUID())
+    const tempDir = join(app.getPath('temp'), 'jianjingoffice-imports', randomUUID())
     mkdirSync(tempDir, { recursive: true })
     const backingPath = join(tempDir, basename(suggestedPath))
     // reserve the name before the first await so a second new tab picks another;
@@ -5428,7 +5431,7 @@ function newDocTab(): void {
 
 /** MCP: open a blank docs tab and return its webContents id, for the visible-editor bridge */
 function openBlankDocsTabForMcp(): number {
-  if (!tabManager) throw new Error('JianjiOffice is not ready')
+  if (!tabManager) throw new Error('JianjingOffice is not ready')
   const tabId = tabManager.openDocsTab(undefined, { newBlank: true })
   const view = tabManager.docsTabs().find((t) => t.id === tabId)
   if (!view) throw new Error('the new document tab could not be opened')
@@ -5445,7 +5448,7 @@ function openBlankDocsTabForMcp(): number {
  * marking is skipped, the file name is the agent's business.
  */
 async function openBlankSheetsTabForMcp(): Promise<number> {
-  if (!tabManager) throw new Error('JianjiOffice is not ready')
+  if (!tabManager) throw new Error('JianjingOffice is not ready')
   const filePath = uniquePathIn(defaultSaveDir(), `${tm('untitledSheet')}.xlsx`)
   await atomicWriteFile(filePath, await blankXlsxBuffer())
   const tabId = tabManager.openSheetsTab(filePath)
@@ -5516,7 +5519,7 @@ function abandonBlankTabForMcp(
 
 /** MCP: open a blank slides tab and return its webContents id, for the visible-deck bridge */
 function openBlankSlidesTabForMcp(): number {
-  if (!tabManager) throw new Error('JianjiOffice is not ready')
+  if (!tabManager) throw new Error('JianjingOffice is not ready')
   const tabId = tabManager.openSlidesTab()
   const view = tabManager.slidesTabs().find((t) => t.id === tabId)
   if (!view) throw new Error('the new presentation tab could not be opened')
@@ -5620,15 +5623,15 @@ function statEntries(paths: string[]): Promise<RecentEntry[]> {
 }
 
 function registerHomeIpc(): void {
-  // signed-in means JianjiOffice's own device-code login; the shared gsk CLI key
+  // signed-in means JianjingOffice's own device-code login; the shared gsk CLI key
   // is only a silent fallback, deliberately not shown here to nudge users onto our key
   ipcMain.handle(HOME_CHANNELS.accountStatus, async () => {
-    if (!loadJianjiOfficeAuth()) return { loggedIn: false }
+    if (!loadJianjingOfficeAuth()) return { loggedIn: false }
     await proxyBootstrap
     const info = await gskLoginInfo()
     if (info) return { loggedIn: true, email: info.email, creditBalance: info.creditBalance }
     // login-info answering 401 drops an expired key: report signed-out right away
-    return { loggedIn: !!loadJianjiOfficeAuth() }
+    return { loggedIn: !!loadJianjingOfficeAuth() }
   })
 
   // login progress is streamed to the requesting renderer; the auth URL is
@@ -5644,7 +5647,7 @@ function registerHomeIpc(): void {
     }
     // open the browser on the first url event only; later events refresh the rescue URL
     let opened = false
-    const launched = startJianjiOfficeLogin((progress) => {
+    const launched = startJianjingOfficeLogin((progress) => {
       if (progress.url) {
         pendingLoginUrl = progress.url
         if (!opened) {
@@ -5664,7 +5667,7 @@ function registerHomeIpc(): void {
   })
 
   ipcMain.handle(HOME_CHANNELS.accountLogout, async () => {
-    await jianjiofficeLogout()
+    await jianjingofficeLogout()
     // the cloud projects cache belongs to the account that just signed out
     clearCloudProjectsStore(cloudProjectsStorePath())
   })
@@ -5807,7 +5810,7 @@ function registerHomeIpc(): void {
           {
             defaultPath: join(
               defaultSaveDir(),
-              `jianjioffice-kb-conversations-${timestampStamp(exportedAt)}.zip`,
+              `jianjingoffice-kb-conversations-${timestampStamp(exportedAt)}.zip`,
             ),
             filters: [{ name: 'ZIP', extensions: ['zip'] }],
           },
@@ -5965,7 +5968,7 @@ function registerHomeIpc(): void {
     // compromised renderer; e2e drives it with fixture paths and skips
     // the check.
     if (
-      process.env.JIANJIOFFICE_E2E !== '1' &&
+      process.env.JIANJINGOFFICE_E2E !== '1' &&
       !isRevealablePath(path) &&
       !isBesideOpenDocument(path) &&
       !sharedPathGrants().has(event.sender.id, path)
@@ -5975,7 +5978,7 @@ function registerHomeIpc(): void {
     // no grant here: opening is its own authority, and a grant to the calling
     // view would let any view read anything beside a folder root or a recent
     // through files:read without ever opening it
-    // "Stay on Home when opening a document" (jianjioffice#2990): a document opened from the
+    // "Stay on Home when opening a document" (jianjingoffice#2990): a document opened from the
     // Home page while Home is on screen is added as a tab without switching to it; an
     // explicit deep-link page target overrides background mode so the PDF opens at that page.
     const background =
@@ -6071,7 +6074,7 @@ function registerHomeIpc(): void {
   // selection action is "unstar", not "remove from recents" — removeRecent
   // keeps existing files' stars on purpose, which made the Starred view's
   // bulk removal a no-op for anything still on disk
-  // "Star all files in this folder" (jianjioffice#3167): the documents the folder's table
+  // "Star all files in this folder" (jianjingoffice#3167): the documents the folder's table
   // lists (its own files, not its subfolders'), so Ask AI can answer from them
   ipcMain.handle(HOME_CHANNELS.starFolderFiles, (_event, dir: unknown): number => {
     if (!insideRoot(dir)) return 0
@@ -6595,7 +6598,7 @@ function registerHomeIpc(): void {
         replaceExisting: (path) => {
           const parked = join(
             dirname(path),
-            `.jianjioffice-replaced-${Date.now()}-${basename(path)}`,
+            `.jianjingoffice-replaced-${Date.now()}-${basename(path)}`,
           )
           const files = isDir(path) ? trackedFilesUnder(path) : [path]
           renameSync(path, parked)
@@ -6695,8 +6698,8 @@ function registerHomeIpc(): void {
     const state = readStarPrompt()
     const docOpens = state.docOpens ?? 0
     // dev preview of the card without waiting out the value thresholds
-    // (same pattern as JIANJIOFFICE_FAKE_UPDATE); nothing is recorded
-    if (!app.isPackaged && process.env.JIANJIOFFICE_FORCE_STAR_PROMPT)
+    // (same pattern as JIANJINGOFFICE_FAKE_UPDATE); nothing is recorded
+    if (!app.isPackaged && process.env.JIANJINGOFFICE_FORCE_STAR_PROMPT)
       return { show: true, docOpens }
     const grant = (): StarPromptShow => {
       writeStarPrompt(withShown(state, now))
@@ -7816,7 +7819,7 @@ async function exportDocxBytesHeadless(
   format: 'md' | 'html',
   sourceName: string,
 ): Promise<void> {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-pdf-convert-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-pdf-convert-'))
   try {
     const docxPath = join(dir, sourceName.replace(/\.pdf$/i, '') + '.docx')
     await atomicWriteFile(docxPath, docx)
@@ -8123,8 +8126,8 @@ function installDockMenu(): void {
 function trayLabels(): TrayLabels {
   const zh = currentLang() === 'zh'
   return {
-    title: '简极Office',
-    showWindow: zh ? '打开主窗口' : 'Show JianjiOffice',
+    title: '简境Office',
+    showWindow: zh ? '打开主窗口' : 'Show JianjingOffice',
     newDoc: tm('menuNewDoc'),
     newSheet: tm('menuNewSheet'),
     newSlide: tm('menuNewSlide'),
@@ -8133,7 +8136,7 @@ function trayLabels(): TrayLabels {
     openFile: tm('menuOpen'),
     aiAsk: zh ? 'AI 问答' : 'AI Ask',
     settings: zh ? '设置…' : 'Settings…',
-    quit: zh ? '退出简极Office' : 'Quit JianjiOffice',
+    quit: zh ? '退出简境Office' : 'Quit JianjingOffice',
   }
 }
 
@@ -8212,8 +8215,8 @@ async function installMainProcessProxy(): Promise<void> {
   if (!proxyUrl) {
     try {
       // PAC/rule proxies answer per-host: probe the host the login flow, the
-      // JianjiOffice LLM proxy and the gsk CLI actually target
-      const resolved = await session.defaultSession.resolveProxy('https://jianjioffice.invalid/')
+      // JianjingOffice LLM proxy and the gsk CLI actually target
+      const resolved = await session.defaultSession.resolveProxy('https://jianjingoffice.invalid/')
       const m = /PROXY\s+([^;\s]+)/.exec(resolved)
       if (m) proxyUrl = `http://${m[1]}`
     } catch {
@@ -8227,7 +8230,7 @@ async function installMainProcessProxy(): Promise<void> {
   try {
     const { setGlobalDispatcher } = await import('undici')
     // loopback stays direct: a Custom provider on 127.0.0.1 must not ride
-    // the proxy as an absolute-form request (jianjioffice#2084)
+    // the proxy as an absolute-form request (jianjingoffice#2084)
     setGlobalDispatcher(await createMainProcessProxyDispatcher(proxyUrl))
     // strip user:pass credentials before logging
     console.log('[proxy] main-process fetch via', proxyUrl.replace(/\/\/[^@/]*@/, '//***@'))
@@ -8305,8 +8308,8 @@ registerIntegrationsIpc({
     ? join(process.resourcesPath, 'cli')
     : join(APPS_ROOT, '..', 'packages', 'cli', 'bin'),
   skillPath: app.isPackaged
-    ? join(process.resourcesPath, 'cli', 'skills', 'jianjioffice', 'SKILL.md')
-    : join(APPS_ROOT, '..', 'skills', 'jianjioffice', 'SKILL.md'),
+    ? join(process.resourcesPath, 'cli', 'skills', 'jianjingoffice', 'SKILL.md')
+    : join(APPS_ROOT, '..', 'skills', 'jianjingoffice', 'SKILL.md'),
   cliPackageJson: app.isPackaged
     ? join(process.resourcesPath, 'cli', 'package.json')
     : join(APPS_ROOT, '..', 'packages', 'cli', 'package.json'),
@@ -8341,7 +8344,7 @@ const headlessExporters: HeadlessExporters = {
 /**
  * The whole `--headless-export` run: no shell window, no menus, no updater,
  * no single-instance lock (a GUI instance may well be running). Prints
- * exactly one line and exits with the jianjioffice convention (0/1/2/3).
+ * exactly one line and exits with the jianjingoffice convention (0/1/2/3).
  */
 async function runHeadlessExportEntry(
   parsed: Exclude<HeadlessArgvParse, { kind: 'none' }>,
@@ -8363,7 +8366,7 @@ async function runHeadlessExportEntry(
       resolve()
     })
   })
-  // app.quit() always exits 0; the jianjioffice envelope needs the real code, and
+  // app.quit() always exits 0; the jianjingoffice envelope needs the real code, and
   // every teardown this run owns has already happened.
   app.exit(headlessExitCode(outcome))
 }
@@ -8386,7 +8389,7 @@ app.whenReady().then(async () => {
       return readBodyCapped(image, MAX_GENERATED_IMAGE_BYTES)
     },
     insertPicture: async (wc, target, picture) => {
-      if (!boardInsertHost) throw new Error('JianjiOffice is not ready')
+      if (!boardInsertHost) throw new Error('JianjingOffice is not ready')
       await insertIntoLatestTab(boardInsertHost, target, picture)
       if (detachedWindowForWebContents(wc.id)) revealShellWindow()
     },
@@ -8453,11 +8456,11 @@ app.whenReady().then(async () => {
     app.quit()
     return
   }
-  // another JianjiOffice-family app re-logging in rotates the shared key; the
+  // another JianjingOffice-family app re-logging in rotates the shared key; the
   // home page re-reads its account status. A logout that leaves only the
   // gsk CLI fallback key is not a login
   stopAuthWatch = watchGskApiKey(() => {
-    if (!loadJianjiOfficeAuth()) return
+    if (!loadJianjingOfficeAuth()) return
     for (const w of BrowserWindow.getAllWindows())
       w.webContents.send(HOME_CHANNELS.accountLoginEvent, { phase: 'success' })
   })
@@ -8465,7 +8468,7 @@ app.whenReady().then(async () => {
   // happens in the system browser and nothing navigates back. Pull the window
   // the user left back to the front and tell every view, so the surface they
   // logged in from — an editor AI panel included — confirms the login at once.
-  setJianjiOfficeLoginSuccessListener(() => {
+  setJianjingOfficeLoginSuccessListener(() => {
     if (shellWindow && !shellWindow.isDestroyed()) {
       if (shellWindow.isMinimized()) shellWindow.restore()
       shellWindow.show()
@@ -8476,7 +8479,7 @@ app.whenReady().then(async () => {
     for (const wc of webContents.getAllWebContents())
       if (!wc.isDestroyed()) wc.send('ai:gsk-login-landed')
   })
-  // a registry left by a crashed instance must not block jianjioffice writes
+  // a registry left by a crashed instance must not block jianjingoffice writes
   ownsOpenDocumentsRegistry = true
   publishOpenDocuments(OPEN_DOCUMENTS_PATH(), [])
   if (!app.isPackaged) {
@@ -8635,7 +8638,7 @@ app.whenReady().then(async () => {
         discard: discardWhiteboardRecovery,
       },
     }),
-    // the headless create_*/read_* tools delegate to the bundled jianjioffice CLI
+    // the headless create_*/read_* tools delegate to the bundled jianjingoffice CLI
     // (the same engines, no second implementation); it runs on the app's own
     // Node runtime via ELECTRON_RUN_AS_NODE
     cliRunner: bundledCliRunner(),
@@ -8659,8 +8662,8 @@ app.whenReady().then(async () => {
     cli: {
       executable: process.execPath,
       entry: app.isPackaged
-        ? join(process.resourcesPath, 'cli', 'jianjioffice.cjs')
-        : join(APPS_ROOT, '..', 'packages', 'cli', 'dist', 'jianjioffice.cjs'),
+        ? join(process.resourcesPath, 'cli', 'jianjingoffice.cjs')
+        : join(APPS_ROOT, '..', 'packages', 'cli', 'dist', 'jianjingoffice.cjs'),
     },
     parentWindow: () => shellWindow,
     tabContents: (id) => tabManager?.webContentsForTab(id),
@@ -8832,12 +8835,12 @@ app.whenReady().then(async () => {
 /**
  * The last session's documents ahead of the launch paths. The restore is
  * armed while it runs and disarmed once the documents have finished loading
- * — or once a grace period has passed, whichever comes first (jianjioffice#2891, review
- * of jianjioffice#2905): one crashed launch no longer costs the whole list, but a
+ * — or once a grace period has passed, whichever comes first (jianjingoffice#2891, review
+ * of jianjingoffice#2905): one crashed launch no longer costs the whole list, but a
  * document that crashes the app at launch twice in a row still drops it —
  * the crash-loop guard. The writes straddle the open on purpose: a crash
  * between them is what the arm records. Excluded folders never reopen
- * (jianjioffice#2906).
+ * (jianjingoffice#2906).
  */
 function openWithLastSession(launchPaths: readonly string[]): void {
   const settings = readAppSettings(APP_SETTINGS_PATH())
@@ -8867,7 +8870,7 @@ let pendingRestoreRelease: RestoreRelease | null = null
 /**
  * Disarm the restore only once the restored documents have actually finished
  * loading — or once the app has survived the grace period, whichever comes
- * first (review of jianjioffice#2905). `openLaunchPaths` merely creates the tabs; the
+ * first (review of jianjingoffice#2905). `openLaunchPaths` merely creates the tabs; the
  * documents load asynchronously afterwards, so disarming in the same tick
  * would let a document that crashes the app mid-load be restored again on
  * every launch, forever. Each tab this launch created carries the
@@ -8925,7 +8928,7 @@ app.on('before-quit', () => {
   cloudSyncService()?.stop()
   // a quit path that skips the window 'closed' event must not leave a
   // still-armed restore behind: it would count as a crashed attempt at the
-  // next launch (review of jianjioffice#2905). Idempotent with the closed-handler flush.
+  // next launch (review of jianjingoffice#2905). Idempotent with the closed-handler flush.
   pendingRestoreRelease?.flush()
 })
 

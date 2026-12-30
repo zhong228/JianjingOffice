@@ -3,7 +3,7 @@ import { connect } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ControlReply, ControlRequest } from '@jianjioffice/cli/control-protocol'
+import type { ControlReply, ControlRequest } from '@jianjingoffice/cli/control-protocol'
 import {
   controlHandler,
   gotoTabTarget,
@@ -31,7 +31,7 @@ function roundTrip(endpoint: string, line: string): Promise<{ reply: string; clo
 
 describe('control server', () => {
   it('publishes a token-protected endpoint and answers one request per connection', async () => {
-    const userData = mkdtempSync(join(tmpdir(), 'jianjioffice-control-'))
+    const userData = mkdtempSync(join(tmpdir(), 'jianjingoffice-control-'))
     const seen: ControlRequest[] = []
     const server = await startControlServer(userData, async (req) => {
       seen.push(req)

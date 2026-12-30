@@ -1,6 +1,6 @@
 /**
  * Routes an entry typed with a leading `+` or `-` through the path Univer keeps for `=`
- * (jianjioffice#3065): the commit hands the editor's text over with `=` in front,
+ * (jianjingoffice#3065): the commit hands the editor's text over with `=` in front,
  * and picking a cell puts the `=` into the editor first, since Univer's
  * reference picking only works on text that starts with it.
  */

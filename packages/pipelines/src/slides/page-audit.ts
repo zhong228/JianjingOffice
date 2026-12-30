@@ -1,10 +1,10 @@
-import { openPptx } from '@jianjioffice/pptx-engine'
+import { openPptx } from '@jianjingoffice/pptx-engine'
 import {
   buildRenderSlide,
   EMU_PER_PX_96,
   type FontMetricsProvider,
   type RenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import { auditSlideFindings } from './layout-audit'
 import type { PageSpec, SpecElement } from './page-spec'
 

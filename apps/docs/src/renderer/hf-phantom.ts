@@ -17,7 +17,7 @@ import {
   type HfParagraph,
   type StyleDisplay,
   type StyleInfo,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { hfParasOf } from './editor/hf-text'
 import type { HfKind, HfResolved } from './hf-sections'
 

@@ -4,7 +4,6 @@
 
 La ligne de compte en bas à gauche de l’accueil ouvre le panneau des paramètres (elle affiche Se connecter lorsque vous êtes déconnecté). Il comporte six sections : Compte, Modèle IA, Médias IA et recherche, Général, Intégrations et À propos.
 
-
 La configuration des modèles a son propre article ; dans **Médias IA et recherche**, vous activez, par fournisseur, la génération d’images, l’analyse d’images, l’analyse vidéo, la recherche web et la recherche de fichiers locaux.
 
 ## Langue
@@ -24,7 +23,7 @@ Clair / Sombre / Suivre le système. Suivre le système suit l’apparence de l�
 - **Enregistrer automatiquement tous les documents** active l'enregistrement automatique par défaut dans tous les éditeurs ; vous pouvez toujours le désactiver pour une fenêtre.
 - **Dossiers exclus** — les fichiers de ces dossiers sont exclus des récents, de la recherche et de la restauration de session.
 - **Unité de mesure** est définie une seule fois pour toute l’application et suivie par chaque éditeur ; la pastille flottante d’édition IA sur une sélection peut être masquée, et les documents ainsi que la position de la fenêtre de la dernière session sont restaurés au lancement.
-- **Emplacement d'enregistrement** avec un bouton **Modifier** et **Application par défaut pour les documents Office** pour attribuer .docx / .xlsx / .pptx à JianjiOffice.
+- **Emplacement d'enregistrement** avec un bouton **Modifier** et **Application par défaut pour les documents Office** pour attribuer .docx / .xlsx / .pptx à JianjingOffice.
 
 ## Médias IA et recherche
 
@@ -40,7 +39,7 @@ Ce ne sont pas des interrupteurs : chaque capacité choisit le fournisseur qui l
 
 ## Associations d’applications par défaut
 
-Les paramètres peuvent enregistrer JianjiOffice comme gestionnaire de .docx / .xlsx / .pptx / .pdf et formats similaires (enregistrement d’application par défaut au niveau de la plateforme ; confirmez lorsque l’on vous le demande).
+Les paramètres peuvent enregistrer JianjingOffice comme gestionnaire de .docx / .xlsx / .pptx / .pdf et formats similaires (enregistrement d’application par défaut au niveau de la plateforme ; confirmez lorsque l’on vous le demande).
 
 ## Mentions relatives aux logiciels tiers et mises à jour
 
@@ -49,23 +48,22 @@ Les paramètres peuvent enregistrer JianjiOffice comme gestionnaire de .docx / .
 
 - **Mises à jour discrètes** : les mises à jour peuvent être téléchargées en arrière-plan et installées à la fermeture, ou les vérifications automatiques peuvent être complètement désactivées.
 
-## Connexion à JianjiOffice
+## Connexion à JianjingOffice
 
-- Le point de connexion (paramètres ou liste des projets cloud) utilise un flux par **code d’appareil** : JianjiOffice affiche un code et ouvre la connexion dans le navigateur ; la suite est automatique une fois terminée.
-- La connexion sert uniquement à : la liste des projets cloud et aux modèles hébergés de JianjiOffice. Sans elle, toutes les fonctions locales et les modèles personnalisés continuent de fonctionner.
-- La déconnexion demande d'abord une confirmation, puis déconnecte toutes les fonctions IA liées au compte JianjiOffice (projets cloud et modèles hébergés) ; les fonctions locales continuent de fonctionner.
+- Le point de connexion (paramètres ou liste des projets cloud) utilise un flux par **code d’appareil** : JianjingOffice affiche un code et ouvre la connexion dans le navigateur ; la suite est automatique une fois terminée.
+- La connexion sert uniquement à : la liste des projets cloud et aux modèles hébergés de JianjingOffice. Sans elle, toutes les fonctions locales et les modèles personnalisés continuent de fonctionner.
+- La déconnexion demande d'abord une confirmation, puis déconnecte toutes les fonctions IA liées au compte JianjingOffice (projets cloud et modèles hébergés) ; les fonctions locales continuent de fonctionner.
 
 ## Intégration MCP (pour les utilisateurs avancés / clients IA)
 
-**Intégrations** est le panneau qui relie JianjiOffice à un agent de codage, et il a son propre article : Connecter un agent de codage. La version courte — choisissez une voie (la ligne de commande, ou MCP), suivez la section correspondante, puis ouvrez une nouvelle conversation et posez votre question.
-
+**Intégrations** est le panneau qui relie JianjingOffice à un agent de codage, et il a son propre article : Connecter un agent de codage. La version courte — choisissez une voie (la ligne de commande, ou MCP), suivez la section correspondante, puis ouvrez une nouvelle conversation et posez votre question.
 
 Sous **Serveur HTTP local**, l’application peut aussi lancer le serveur elle-même — un interrupteur d’activation et un port —, et **Avancé** ajoute l’URL du test de santé et le fichier journal, au lieu de le laisser à l’assistant. Elle n’écoute que sur localhost.
 
 ## Aide-mémoire de la ligne de commande
 
-| Commande           | Ce qu’elle fait                 |
-| ------------------ | ------------------------------- |
-| `jianjioffice <file>` | ouvrir un fichier               |
-| `jianjioffice mcp`    | démarrer le serveur MCP local   |
-| `jianjioffice --help` | toutes les commandes et options |
+| Commande                | Ce qu’elle fait                 |
+| ----------------------- | ------------------------------- |
+| `jianjingoffice <file>` | ouvrir un fichier               |
+| `jianjingoffice mcp`    | démarrer le serveur MCP local   |
+| `jianjingoffice --help` | toutes les commandes et options |

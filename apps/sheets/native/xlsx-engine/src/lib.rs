@@ -224,7 +224,7 @@ fn create_cache_directory(
     session_id: &str,
     cancelled: &AtomicBool,
 ) -> Result<CacheDirectory, SidecarError> {
-    let path = temp_dir().join(format!("jianjioffice-ai-excel-{session_id}"));
+    let path = temp_dir().join(format!("jianjingoffice-ai-excel-{session_id}"));
     let directory = CacheDirectory::create(path)?;
     if cancelled.load(Ordering::Acquire) {
         return Err(SidecarError::cancelled());
@@ -239,7 +239,7 @@ pub struct WorkbookSessions {
 /// Excel wraps password-encrypted workbooks in an OLE2 compound container
 /// rather than a ZIP package. Detect that signature before the zip reader
 /// runs so the open fails with an explanation instead of "invalid Zip
-/// archive: Could not find EOCD" (jianjioffice#2076). The file cursor is rewound so the
+/// archive: Could not find EOCD" (jianjingoffice#2076). The file cursor is rewound so the
 /// caller can keep reading from the start.
 fn is_ole2_container(file: &mut File) -> std::io::Result<bool> {
     const OLE2_MAGIC: [u8; 8] = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];

@@ -10,7 +10,7 @@ import {
   cellMarginsOf,
 } from '../src/renderer/table-actions'
 import { CellMarginsDialog } from '../src/renderer/components/TextDialogs'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 
 const IN = 914400
 const px = (emu: number, scale = 1) => (emu / IN) * 96 * scale

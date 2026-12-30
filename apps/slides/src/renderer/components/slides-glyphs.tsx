@@ -1,12 +1,12 @@
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 
 /**
  * PowerPoint for Mac's ribbon glyphs that the Fluent set has no icon of the
  * same meaning for (slide show, transitions / animations, views, masters...).
- * Drawn in the visual language of @jianjioffice/ui's office glyphs: 16 units at
+ * Drawn in the visual language of @jianjingoffice/ui's office glyphs: 16 units at
  * 16px or 32 units at 32px, one 1px round-capped line in currentColor, paper
  * fills, blue accent marks, corner marks as `badge` + `knock`. Colours come
- * only from the `wd-f-*` / `wd-s-*` classes (@jianjioffice/ui/word-glyph.css).
+ * only from the `wd-f-*` / `wd-s-*` classes (@jianjingoffice/ui/word-glyph.css).
  */
 
 /** the slide: a landscape sheet, 27 x 19, centred on the 32 grid */
@@ -812,7 +812,7 @@ export const SLIDES_GLYPHS = {
       </>
     ),
   },
-  // (Header & Footer is the suite's `headerFooter`, @jianjioffice/ui/office-glyphs,
+  // (Header & Footer is the suite's `headerFooter`, @jianjingoffice/ui/office-glyphs,
   // shared with Sheets)
 
   // ---- 16-unit rows ----

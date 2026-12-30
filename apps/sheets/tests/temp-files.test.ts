@@ -20,7 +20,7 @@ afterEach(async () => {
 })
 
 async function tempRoot(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-temp-test-'))
+  const root = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-temp-test-'))
   roots.push(root)
   return root
 }
@@ -28,8 +28,8 @@ async function tempRoot(): Promise<string> {
 describe('session temporary resources', () => {
   it('closes the sidecar before removing the snapshot and converted import directory', async () => {
     const root = await tempRoot()
-    const snapshotDir = join(root, 'jianjioffice-sheets-sessions')
-    const importDir = join(root, 'jianjioffice-imports', randomUUID())
+    const snapshotDir = join(root, 'jianjingoffice-sheets-sessions')
+    const importDir = join(root, 'jianjingoffice-imports', randomUUID())
     const snapshotPath = join(snapshotDir, `${randomUUID()}.xlsx`)
     await mkdir(importDir, { recursive: true })
     await mkdir(snapshotDir, { recursive: true })
@@ -65,7 +65,7 @@ describe('session temporary resources', () => {
 
   it('removes the copy of a protected workbook, which lies among the snapshots', async () => {
     const root = await tempRoot()
-    const processDir = join(root, 'jianjioffice-sheets-sessions', `4711-${randomUUID()}`)
+    const processDir = join(root, 'jianjingoffice-sheets-sessions', `4711-${randomUUID()}`)
     const copy = join(processDir, randomUUID())
     const snapshot = join(processDir, `${randomUUID()}.xlsx`)
     await mkdir(copy, { recursive: true })
@@ -84,7 +84,7 @@ describe('session temporary resources', () => {
 describe('pasted-image TTL cleanup', () => {
   it('removes only expired app-owned files from the direct pasted temp directory', async () => {
     const root = await tempRoot()
-    const pastedDir = join(root, 'jianjioffice-pasted')
+    const pastedDir = join(root, 'jianjingoffice-pasted')
     const oldOwned = join(pastedDir, 'pasted-20260101-010203-1.png')
     const recentOwned = join(pastedDir, 'pasted-20260101-010203-2.jpeg')
     const arbitrary = join(pastedDir, 'vacation.png')

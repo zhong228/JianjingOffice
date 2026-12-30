@@ -4,7 +4,7 @@ import JSZip from 'jszip'
 import { TextSelection } from '@tiptap/pm/state'
 import { TableMap } from '@tiptap/pm/tables'
 import type { Node as PmNode } from '@tiptap/pm/model'
-import { parseDocx, saveDocx, type TableModel } from '@jianjioffice/docx-engine'
+import { parseDocx, saveDocx, type TableModel } from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import {
@@ -125,7 +125,7 @@ async function savedDocument(editor: Editor, parsed: Awaited<ReturnType<typeof p
   return { xml, reparsed: await parseDocx(bytes) }
 }
 
-describe('deleting the paragraph between two tables joins them (jianjioffice#3312)', () => {
+describe('deleting the paragraph between two tables joins them (jianjingoffice#3312)', () => {
   for (const keyName of ['Delete', 'Backspace']) {
     it(`${keyName} in the empty paragraph: one table, one undo step back to two`, async () => {
       const { editor } = await open(twoTables())

@@ -6,7 +6,7 @@ import {
   type FieldDisplay,
   type FieldInstruction,
   type FieldTableLeader,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 
 export type IndexTablesKind = 'index' | 'toc' | 'figures' | 'authorities'
 

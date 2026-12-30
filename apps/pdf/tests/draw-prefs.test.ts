@@ -28,11 +28,11 @@ describe('pen color and thickness kept across sessions', () => {
   })
 
   it('ignores a malformed or out-of-range entry', () => {
-    localStorage.setItem('jianjioffice-pdf-draw-color', '[2,0,0]')
-    localStorage.setItem('jianjioffice-pdf-draw-width', '400')
+    localStorage.setItem('jianjingoffice-pdf-draw-color', '[2,0,0]')
+    localStorage.setItem('jianjingoffice-pdf-draw-width', '400')
     expect(loadDrawColor(RED)).toEqual(RED)
     expect(loadDrawWidth()).toBe(STROKE_WIDTH)
-    localStorage.setItem('jianjioffice-pdf-draw-color', '{oops')
+    localStorage.setItem('jianjingoffice-pdf-draw-color', '{oops')
     expect(loadDrawColor(RED)).toEqual(RED)
   })
 })

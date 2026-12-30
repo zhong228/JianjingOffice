@@ -8,12 +8,12 @@ import {
   motionPathFamilyOf,
   motionPathPresetFor,
   motionPathTokenRe,
-} from '@jianjioffice/pptx-engine/anim-presets'
+} from '@jianjingoffice/pptx-engine/anim-presets'
 import type {
   AnimPresetKind,
   MotionPathFamily,
   MotionPathFamilyId,
-} from '@jianjioffice/pptx-engine/anim-presets'
+} from '@jianjingoffice/pptx-engine/anim-presets'
 import type { AnimEffectKind, AnimationItem } from '../shared/ipc'
 import type { StringKey } from './i18n/locale'
 import type { PathDrawKind } from './motion-path-edit'

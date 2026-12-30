@@ -18,7 +18,7 @@ Whiteboard ialah editor ketujuh untuk sesi sumbang saran dan diagram pada kanvas
 
 ## AI pada papan
 
-Whiteboard berkongsi panel sembang JianjiOffice dengan Docs: terangkan sistem, proses atau pasukan, dan pembantu itu melukis carta alir, lorong renang, carta organisasi, peta minda, seni bina berlapis atau carta jujukan sebagai objek yang boleh dialih dan diubah gaya.
+Whiteboard berkongsi panel sembang JianjingOffice dengan Docs: terangkan sistem, proses atau pasukan, dan pembantu itu melukis carta alir, lorong renang, carta organisasi, peta minda, seni bina berlapis atau carta jujukan sebagai objek yang boleh dialih dan diubah gaya.
 
 - Minta semula untuk mewarnakan semula, mengalih, menyambung atau memberi anotasi pada apa yang sedia ada — panel menyenaraikan suntingan yang akan dibuat, dan tiada apa berubah sehingga anda menggunakannya.
 - Tetapan pratentu seperti **Kumpulkan nota lekat mengikut tema** bermula daripada nota yang sudah ada pada papan.

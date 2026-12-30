@@ -449,7 +449,7 @@ export class GuangyaCloudClient {
       throw new CloudSyncError(friendlyApiError(created, 400))
     }
     const after = await this.findFolder('', name)
-    if (!after?.fileId) throw new CloudSyncError('创建「简极Office」文件夹失败，请重试')
+    if (!after?.fileId) throw new CloudSyncError('创建「简境Office」文件夹失败，请重试')
     return after.fileId
   }
 

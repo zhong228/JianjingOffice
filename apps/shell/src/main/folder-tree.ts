@@ -17,7 +17,7 @@ import {
   type FSWatcher,
 } from 'node:fs'
 import { basename, dirname, extname, join, resolve, sep } from 'node:path'
-import { copyFileExclusiveSync } from '@jianjioffice/electron-utils/copy-file'
+import { copyFileExclusiveSync } from '@jianjingoffice/electron-utils/copy-file'
 import type {
   FolderEntry,
   FolderListing,
@@ -30,8 +30,8 @@ import type {
 import { isValidRenameName } from './rename-validation'
 import { PerFolderWatch } from './per-folder-watch'
 import { statPathEntries } from './recent-files'
-import { mkdirDirs } from '@jianjioffice/electron-utils/default-save-dir'
-import { OPENABLE_EXTENSIONS } from '@jianjioffice/electron-utils/openable-files'
+import { mkdirDirs } from '@jianjingoffice/electron-utils/default-save-dir'
+import { OPENABLE_EXTENSIONS } from '@jianjingoffice/electron-utils/openable-files'
 
 /** files the home tree shows; mirrors the shell's open-dialog filter */
 export const TREE_FILE_EXTENSIONS: ReadonlySet<string> = new Set(OPENABLE_EXTENSIONS)
@@ -39,7 +39,7 @@ export const TREE_FILE_EXTENSIONS: ReadonlySet<string> = new Set(OPENABLE_EXTENS
 const HIDDEN_DIR_NAMES = new Set(['node_modules', '__macosx'])
 const HIDDEN_FILE_NAMES = new Set(['thumbs.db', 'desktop.ini'])
 /** the Markdown / HTML apps' image folder is app-owned when it holds this manifest */
-const MD_ASSET_MANIFEST = '.jianjioffice-assets.json'
+const MD_ASSET_MANIFEST = '.jianjingoffice-assets.json'
 
 export function isSupportedTreeFile(name: string): boolean {
   return TREE_FILE_EXTENSIONS.has(extname(name).slice(1).toLowerCase())

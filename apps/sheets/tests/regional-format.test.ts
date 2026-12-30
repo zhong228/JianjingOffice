@@ -1,5 +1,5 @@
 /**
- * jianjioffice#3221: dates and the default currency follow the UI language's
+ * jianjingoffice#3221: dates and the default currency follow the UI language's
  * region the way Excel follows the system region. Display only: the format
  * code in the cell and in the file is the same under every language.
  */
@@ -13,7 +13,7 @@ import {
   UniverInstanceType,
 } from '@univerjs/core'
 import { FUniver } from '@univerjs/core/facade'
-import { LANGS } from '@jianjioffice/i18n'
+import { LANGS } from '@jianjingoffice/i18n'
 import { UniverSheetsPlugin } from '@univerjs/sheets'
 import '@univerjs/sheets/facade'
 import {

@@ -21,8 +21,8 @@ interface Facade {
 function cell(sheets: Page, a1: string, value?: string): Promise<unknown> {
   return sheets.evaluate(
     ([address, text]) => {
-      const debug = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-        .__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+        .__jianjingofficeDebug
       const range = debug?.univerAPI
         .getActiveWorkbook()
         ?.getActiveSheet()
@@ -36,7 +36,7 @@ function cell(sheets: Page, a1: string, value?: string): Promise<unknown> {
 
 test('sheets: an .xls with a password to open asks for it and is saved encrypted', async () => {
   test.setTimeout(120_000)
-  const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-xls-password-e2e-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-xls-password-e2e-'))
   const source = join(scratch, 'prices.xls')
   const target = join(scratch, 'prices.xlsx')
   await copyFile(FIXTURE, source)
@@ -44,7 +44,7 @@ test('sheets: an .xls with a password to open asks for it and is saved encrypted
     onboardingSeen: true,
     videoDir: 'sheets-xls-password',
     openFile: source,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
   })
   try {
     const sheets = await waitForPageWithUrl(launched.app, '://sheets/')

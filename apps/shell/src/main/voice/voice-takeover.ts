@@ -1,7 +1,7 @@
 import { release } from 'node:os'
 import { join } from 'node:path'
 import { BrowserWindow, globalShortcut, screen } from 'electron'
-import { getUiLang } from '@jianjioffice/i18n'
+import { getUiLang } from '@jianjingoffice/i18n'
 
 /**
  * While a spoken command operates another application, a click-through border

@@ -57,7 +57,7 @@ pub struct ConvertResult {
 /// and opens plenty of those happily, so the reader's `Invalid OLE (signature
 /// ...)` tells the person holding the file nothing they can act on.
 ///
-/// An XML spreadsheet is not one of these: jianjioffice#2044 reads it directly,
+/// An XML spreadsheet is not one of these: jianjingoffice#2044 reads it directly,
 /// and this only has to speak about files no reader should open at all.
 fn unreadable_container_hint(source: &Path) -> Option<String> {
     let mut head = [0u8; 1024];
@@ -1238,7 +1238,7 @@ mod tests {
 
     #[test]
     fn an_xml_spreadsheet_is_the_converter_s_business_not_a_dead_end() {
-        // jianjioffice#2044 opens this shape instead of refusing it: the XML
+        // jianjingoffice#2044 opens this shape instead of refusing it: the XML
         // spreadsheet converts, and the container hint keeps speaking only
         // for text a reader cannot open at all.
         let dir = tempfile::tempdir().unwrap();
@@ -1257,7 +1257,7 @@ mod tests {
         )
         .unwrap();
         let result = convert_to_xlsx(&source, &dir.path().join("out.xlsx"))
-            .expect("an XML spreadsheet under a legacy name converts (jianjioffice#2044)");
+            .expect("an XML spreadsheet under a legacy name converts (jianjingoffice#2044)");
         assert_eq!(result.sheets, 1, "sheets: {}", result.sheets);
         assert_eq!(result.cells, 1, "cells: {}", result.cells);
     }
@@ -1347,7 +1347,7 @@ mod tests {
     // The fixture is saved by LibreOffice from the `.fods` beside it
     // (`soffice --headless --convert-to "xls:MS Excel 97"`): only its
     // structure is protected, and for that alone the stream is RC4-encrypted
-    // under the default password (jianjioffice#3327).
+    // under the default password (jianjingoffice#3327).
     #[test]
     fn opens_a_protected_workbook_encrypted_with_the_default_password() {
         let dir = tempfile::tempdir().unwrap();

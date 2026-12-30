@@ -24,7 +24,7 @@ const DRAWING = `<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>
 
 test('a draw.io pool comes in as lanes, and a box of boxes carries them when it is dragged', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-drawio-pool-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-drawio-pool-'))
   const empty = join(dir, 'empty.whiteboard')
   const drawing = join(dir, 'pool.drawio')
   await writeFile(empty, JSON.stringify(onePage([], 'empty')))
@@ -36,7 +36,7 @@ test('a draw.io pool comes in as lanes, and a box of boxes carries them when it 
   })
   try {
     const board = await waitForPageWithUrl(launched.app, '://whiteboard/')
-    const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
     if (await ai.count()) await ai.click()
     await board.getByRole('button', { name: 'More', exact: true }).click()
     const chooser = board.waitForEvent('filechooser')

@@ -1,18 +1,17 @@
 # Opdrachtregel en agents
 
-Elke installatie bevat een `jianjioffice`-commando dat dezelfde engines aanstuurt als het venster — dezelfde parsers, dezelfde writer, dezelfde renderer. Een bestand dat de app opslaat en een bestand dat de opdracht schrijft zijn hetzelfde bestand, en een controle die het AI-paneel van de app doorstaat, doorstaat de opdracht ook.
+Elke installatie bevat een `jianjingoffice`-commando dat dezelfde engines aanstuurt als het venster — dezelfde parsers, dezelfde writer, dezelfde renderer. Een bestand dat de app opslaat en een bestand dat de opdracht schrijft zijn hetzelfde bestand, en een controle die het AI-paneel van de app doorstaat, doorstaat de opdracht ook.
 
 ```sh
-jianjioffice --help          # every command
-jianjioffice guide slides    # the op reference, for writing your own
+jianjingoffice --help          # every command
+jianjingoffice guide slides    # the op reference, for writing your own
 ```
 
 Dat is het hele oppervlak op één scherm — elke opdracht met een regel die zegt wat hij doet, en daarna de globale opties en de exitcodes:
 
-
 ## De opdracht bemachtigen
 
-macOS en Windows leveren het mee in de app-bundel. Om het bij naam aan te roepen, voer eenmaal `jianjioffice install-cli` uit: het koppelt de gebundelde binary in een map op uw PATH — op macOS `/usr/local/bin` zolang dat geen Homebrew-prefix is (Homebrews eigen mappen worden nooit aangeraakt), anders uw gebruikers-bin — of in uw gebruikers-`PATH` op Windows.
+macOS en Windows leveren het mee in de app-bundel. Om het bij naam aan te roepen, voer eenmaal `jianjingoffice install-cli` uit: het koppelt de gebundelde binary in een map op uw PATH — op macOS `/usr/local/bin` zolang dat geen Homebrew-prefix is (Homebrews eigen mappen worden nooit aangeraakt), anders uw gebruikers-bin — of in uw gebruikers-`PATH` op Windows.
 
 ## De opdrachten die je moet kennen
 
@@ -30,26 +29,26 @@ macOS en Windows leveren het mee in de app-bundel. Om het bij naam aan te roepen
 | `merge`           | Vult `{{key}}`-placeholders in een `.docx`-, `.pptx`- of `.xlsx`-sjabloon.                                                                                                                                                                                                    |
 | `capabilities`    | Meldt welke cloudfuncties op deze computer zijn ingesteld.                                                                                                                                                                                                                    |
 | `guide`           | De op-referentie en de ontwerphoogedelen, gegenereerd uit dezelfde definities waarop de executor valideert — dus kan niet afwijken van wat `apply` accepteert. `--json` geeft ze met het schema van elke op.                                                                  |
-| `install-cli`     | Zet `jianjioffice` in de `PATH`.                                                                                                                                                                                                                                                 |
-| `skill`           | Toont de coding agents op deze computer en installeert of werkt de JianjiOffice-skill daarin bij.                                                                                                                                                                                |
+| `install-cli`     | Zet `jianjingoffice` in de `PATH`.                                                                                                                                                                                                                                            |
+| `skill`           | Toont de coding agents op deze computer en installeert of werkt de JianjingOffice-skill daarin bij.                                                                                                                                                                           |
 | `mcp`             | Biedt elke opdracht aan als Model Context Protocol-tool. Zie **Verbinden met een coding agent**.                                                                                                                                                                              |
 
 ## Bewerken: docs, sheets, slides
 
-`jianjioffice docs`, `jianjioffice sheet` en `jianjioffice slides` lezen en bewerken via hetzelfde schrijfpad als de app, en ze delen één woordenlijst: een **op** is één bewerking, en een **spec** is een lijst van ops die in volgorde worden toegepast.
+`jianjingoffice docs`, `jianjingoffice sheet` en `jianjingoffice slides` lezen en bewerken via hetzelfde schrijfpad als de app, en ze delen één woordenlijst: een **op** is één bewerking, en een **spec** is een lijst van ops die in volgorde worden toegepast.
 
 ```sh
-jianjioffice sheet read report.xlsx
-jianjioffice slides apply deck.pptx --ops ops.json --dry-run
-jianjioffice docs apply brief.docx --ops ops.json
+jianjingoffice sheet read report.xlsx
+jianjingoffice slides apply deck.pptx --ops ops.json --dry-run
+jianjingoffice docs apply brief.docx --ops ops.json
 ```
 
 `--dry-run` meldt wat een batch zou doen en schrijft niets, wat de goedkoopste manier is om een spec te controleren voordat die landt. Het AI-paneel in de app draait op precies deze ops, dus alles wat je het kunt vragen kun je ook scripten.
 
 ## Model Context Protocol
 
-`jianjioffice mcp` biedt elke opdracht aan als MCP-tool, en `jianjioffice mcp install <agent|all>` registreert die in de eigen configuratie van een coding agent. Die kant staat in **Verbinden met een coding agent**.
+`jianjingoffice mcp` biedt elke opdracht aan als MCP-tool, en `jianjingoffice mcp install <agent|all>` registreert die in de eigen configuratie van een coding agent. Die kant staat in **Verbinden met een coding agent**.
 
 ## Wat de opdracht niet doet
 
-Het leest en schrijft het bestand. Het is niet de app: er is geen venster, en het updatevenster in de app geldt hier niet. Alles wat het venster nodig heeft — het AI-paneel, de kwaliteitscontrole over een gerenderde slide — moet wachten tot je het bestand opent. `jianjioffice render` levert je de pixels zonder venster, en `jianjioffice slides` controleert de opmaak van een deck zelf.
+Het leest en schrijft het bestand. Het is niet de app: er is geen venster, en het updatevenster in de app geldt hier niet. Alles wat het venster nodig heeft — het AI-paneel, de kwaliteitscontrole over een gerenderde slide — moet wachten tot je het bestand opent. `jianjingoffice render` levert je de pixels zonder venster, en `jianjingoffice slides` controleert de opmaak van een deck zelf.

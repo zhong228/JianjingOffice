@@ -1,4 +1,4 @@
-import { getSystemShortDate } from '@jianjioffice/xlsx-gateway/shared/short-date'
+import { getSystemShortDate } from '@jianjingoffice/xlsx-gateway/shared/short-date'
 import { defaultNumfmtOptions, numfmtPattern, type NumfmtOptions } from './numfmt-dialog'
 import { regionalCurrency, SYSTEM_LONG_DATE } from './regional-format'
 import { numberFormatLabel } from './selection-format'

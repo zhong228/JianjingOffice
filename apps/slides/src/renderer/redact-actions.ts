@@ -20,7 +20,7 @@
  * for it. A failure reports the op layer's own guided message.
  */
 import type { ActionCtx } from './action-context'
-import type { PictureRenderNode } from '@jianjioffice/pptx-render'
+import type { PictureRenderNode } from '@jianjingoffice/pptx-render'
 import { mediaLabelOf, sanitizeLabel } from './ai/redact'
 import { redactLabelsOf } from './ai/redact-view'
 import {

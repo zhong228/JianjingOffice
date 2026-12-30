@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { dialogTitle, NumberSpin } from '@jianjioffice/ui'
+import { dialogTitle, NumberSpin } from '@jianjingoffice/ui'
 
 import { useI18n } from './i18n/locale'
 import { useErrorSlot } from './error-slot'

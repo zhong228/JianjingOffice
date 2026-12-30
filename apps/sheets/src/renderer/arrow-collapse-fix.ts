@@ -28,8 +28,8 @@ import {
 import { MOVE_SELECTION_COMMAND } from './selection-wrap-fix'
 import type { UniverRuntime } from './univer-state'
 
-/** jianjioffice's Ctrl+Arrow data-edge jump (excel-jump-nav.ts) — same rule */
-const JUMP_MOVE_COMMAND = 'jianjioffice.command.move-selection-excel-jump'
+/** jianjingoffice's Ctrl+Arrow data-edge jump (excel-jump-nav.ts) — same rule */
+const JUMP_MOVE_COMMAND = 'jianjingoffice.command.move-selection-excel-jump'
 
 export interface PrimaryBlock {
   startRow: number

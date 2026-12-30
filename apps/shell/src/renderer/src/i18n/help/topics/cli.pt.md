@@ -1,18 +1,17 @@
 # Linha de comandos e agentes
 
-Todas as instalações incluem um comando `jianjioffice` que conduz os mesmos motores que a janela usa — os mesmos analisadores, o mesmo escritor, o mesmo renderizador. Um arquivo que o aplicativo salva e um arquivo que o comando escreve são o mesmo arquivo, e uma verificação que o painel de IA do aplicativo ultrapassa é uma verificação que o comando também ultrapassa.
+Todas as instalações incluem um comando `jianjingoffice` que conduz os mesmos motores que a janela usa — os mesmos analisadores, o mesmo escritor, o mesmo renderizador. Um arquivo que o aplicativo salva e um arquivo que o comando escreve são o mesmo arquivo, e uma verificação que o painel de IA do aplicativo ultrapassa é uma verificação que o comando também ultrapassa.
 
 ```sh
-jianjioffice --help          # every command
-jianjioffice guide slides    # the op reference, for writing your own
+jianjingoffice --help          # every command
+jianjingoffice guide slides    # the op reference, for writing your own
 ```
 
 É essa a superfície completa em uma única tela — cada comando com uma linha a dizer o que faz, depois as opções globais e os códigos de saída:
 
-
 ## Obter o comando
 
-macOS e Windows o trazem dentro do pacote do app. Para chamá-lo pelo nome, rode uma vez `jianjioffice install-cli`: ele liga o binário do pacote em um diretório do seu PATH — no macOS `/usr/local/bin` quando não for um prefixo do Homebrew (os diretórios do Homebrew nunca são tocados), senão o seu bin de usuário — ou no seu `PATH` de usuário no Windows.
+macOS e Windows o trazem dentro do pacote do app. Para chamá-lo pelo nome, rode uma vez `jianjingoffice install-cli`: ele liga o binário do pacote em um diretório do seu PATH — no macOS `/usr/local/bin` quando não for um prefixo do Homebrew (os diretórios do Homebrew nunca são tocados), senão o seu bin de usuário — ou no seu `PATH` de usuário no Windows.
 
 ## Os comandos que vale a pena conhecer
 
@@ -30,26 +29,26 @@ macOS e Windows o trazem dentro do pacote do app. Para chamá-lo pelo nome, rode
 | `merge`           | Preenche os marcadores `{{key}}` em um modelo `.docx`, `.pptx` ou `.xlsx`.                                                                                                                                                                                                                       |
 | `capabilities`    | Indica que funcionalidades na nuvem estão configuradas nesta máquina.                                                                                                                                                                                                                            |
 | `guide`           | A referência de operações e os guias de design, gerados a partir das mesmas definições contra as quais o executor valida — por isso não pode divergir do que `apply` aceita. `--json` devolve-a com o esquema de cada operação.                                                                  |
-| `install-cli`     | Coloca o `jianjioffice` no `PATH`.                                                                                                                                                                                                                                                                  |
-| `skill`           | Lista os agentes de programação encontrados nesta máquina e instala ou atualiza neles a competência do JianjiOffice.                                                                                                                                                                                |
+| `install-cli`     | Coloca o `jianjingoffice` no `PATH`.                                                                                                                                                                                                                                                             |
+| `skill`           | Lista os agentes de programação encontrados nesta máquina e instala ou atualiza neles a competência do JianjingOffice.                                                                                                                                                                           |
 | `mcp`             | Serve cada comando como uma ferramenta do Model Context Protocol. Consulte **Ligar um agente de programação**.                                                                                                                                                                                   |
 
 ## Edição: documentos, planilhas, apresentações
 
-`jianjioffice docs`, `jianjioffice sheet` e `jianjioffice slides` leem e editam pelo mesmo caminho de escrita que o aplicativo usa, e compartilham um vocabulário: uma **operação** (op) é uma única edição, e uma **especificação** (spec) é uma lista de operações aplicadas por ordem.
+`jianjingoffice docs`, `jianjingoffice sheet` e `jianjingoffice slides` leem e editam pelo mesmo caminho de escrita que o aplicativo usa, e compartilham um vocabulário: uma **operação** (op) é uma única edição, e uma **especificação** (spec) é uma lista de operações aplicadas por ordem.
 
 ```sh
-jianjioffice sheet read report.xlsx
-jianjioffice slides apply deck.pptx --ops ops.json --dry-run
-jianjioffice docs apply brief.docx --ops ops.json
+jianjingoffice sheet read report.xlsx
+jianjingoffice slides apply deck.pptx --ops ops.json --dry-run
+jianjingoffice docs apply brief.docx --ops ops.json
 ```
 
 `--dry-run` relata o que um lote faria e não escreve nada, que é a forma barata de verificar uma especificação antes de a aplicar. O painel de IA do aplicativo funciona exatamente com estas operações, por isso tudo o que lhe pedir também pode ser escrito em script.
 
 ## Model Context Protocol
 
-`jianjioffice mcp` serve cada comando como uma ferramenta MCP, e `jianjioffice mcp install <agent|all>` registra-a na configuração do próprio agente de programação. Consulte **Ligar um agente de programação** para esse lado.
+`jianjingoffice mcp` serve cada comando como uma ferramenta MCP, e `jianjingoffice mcp install <agent|all>` registra-a na configuração do próprio agente de programação. Consulte **Ligar um agente de programação** para esse lado.
 
 ## O que o comando não faz
 
-Ele lê e escreve o arquivo. Não é o aplicativo: não há janela, e a janela de atualização do aplicativo não se aplica. Tudo o que precisa da janela — o painel de IA, a verificação de qualidade de uma apresentação renderizada — tem de esperar que abra o arquivo. `jianjioffice render` dá-lhe os pixels sem ela, e `jianjioffice slides` audita a disposição de uma apresentação por si só.
+Ele lê e escreve o arquivo. Não é o aplicativo: não há janela, e a janela de atualização do aplicativo não se aplica. Tudo o que precisa da janela — o painel de IA, a verificação de qualidade de uma apresentação renderizada — tem de esperar que abra o arquivo. `jianjingoffice render` dá-lhe os pixels sem ela, e `jianjingoffice slides` audita a disposição de uma apresentação por si só.

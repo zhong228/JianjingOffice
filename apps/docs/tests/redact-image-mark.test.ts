@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Editor } from '@tiptap/core'
 import { NodeSelection } from '@tiptap/pm/state'
-import { parseDocx, saveDocx } from '@jianjioffice/docx-engine'
+import { parseDocx, saveDocx } from '@jianjingoffice/docx-engine'
 import {
   buildDocx,
   IMAGE_PARAGRAPH_XML,

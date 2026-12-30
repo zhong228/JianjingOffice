@@ -137,7 +137,7 @@ test.describe('docs quick style gallery', () => {
   })
 
   // Word's Quick Style gallery cards open the same Modify / Update / New Style
-  // menu on right-click as the Styles pane (jianjioffice#3435).
+  // menu on right-click as the Styles pane (jianjingoffice#3435).
   test('opens Modify… from a right-clicked Quick Style card', async () => {
     test.setTimeout(120_000)
     const launched = await launchShell({ onboardingSeen: true, videoDir: 'docs-style-gallery' })

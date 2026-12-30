@@ -6,7 +6,7 @@
 //! targets: a leading `/` means "from the package root". openpyxl writes the
 //! comments and VML drawing relationships that way, so the importer asks the
 //! archive for a bogus part name and the whole load fails with the opaque
-//! `Zip Error: specified file not found in archive` (jianjioffice#2306).
+//! `Zip Error: specified file not found in archive` (jianjingoffice#2306).
 //!
 //! IronCalc is an external crate, so the repair stays on our side of the
 //! import boundary: a package that uses absolute targets is copied in memory
@@ -40,7 +40,7 @@ const RELATIONSHIPS_NAMESPACE: &str =
 /// Rust's standard library can't tell.
 fn time_zone() -> &'static str {
     static ZONE: OnceLock<String> = OnceLock::new();
-    ZONE.get_or_init(|| known_time_zone(std::env::var("JIANJIOFFICE_TIME_ZONE").ok()))
+    ZONE.get_or_init(|| known_time_zone(std::env::var("JIANJINGOFFICE_TIME_ZONE").ok()))
 }
 
 /// With a name that IronCalc doesn't know, no workbook could be imported.

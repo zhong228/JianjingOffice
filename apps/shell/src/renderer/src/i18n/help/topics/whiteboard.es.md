@@ -18,7 +18,7 @@ Whiteboard es el séptimo editor, para lluvias de ideas y diagramas sobre un lie
 
 ## IA en la pizarra
 
-Whiteboard comparte el panel de chat de JianjiOffice con Docs: describa un sistema, un proceso o un equipo y el asistente dibuja diagramas de flujo, carriles de actividad, organigramas, mapas mentales, arquitecturas por capas o diagramas de secuencia como objetos que puede mover y rediseñar.
+Whiteboard comparte el panel de chat de JianjingOffice con Docs: describa un sistema, un proceso o un equipo y el asistente dibuja diagramas de flujo, carriles de actividad, organigramas, mapas mentales, arquitecturas por capas o diagramas de secuencia como objetos que puede mover y rediseñar.
 
 - Pida de nuevo que recoloree, mueva, conecte o anote lo que ya existe: el panel enumera los cambios que hará y nada se modifica hasta que los aplique.
 - Los ajustes preestablecidos como **Agrupar notas adhesivas por tema** parten de las notas ya presentes en la pizarra.

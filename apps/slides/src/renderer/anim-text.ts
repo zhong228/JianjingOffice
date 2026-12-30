@@ -8,7 +8,7 @@ import type {
   RenderTextLayout,
   ShapeRenderNode,
   TextLine,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import type { AnimTextVariant } from '../shared/ipc'
 import type { NodeAnimState } from './animation-play'
 import {

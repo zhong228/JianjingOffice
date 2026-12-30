@@ -18,7 +18,7 @@ import {
   type MergedPieceEdit,
   type Slide,
   type SlideElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   isConnectorPreset,
   MERGE_MODES,
@@ -28,7 +28,7 @@ import {
   type MergedShape,
   type MergeMode,
   type ShapeOutline,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import {
   GuidedError,
   register,

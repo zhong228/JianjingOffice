@@ -15,11 +15,11 @@ export const fr = {
   micOffState: 'Microphone désactivé — cliquez pour démarrer',
   noDocument: 'Aucun document ouvert',
   fastNotReady:
-    'Le modèle rapide n\u2019est pas configuré. Connectez-vous à JianjiOffice ou renseignez-le dans Paramètres \u203a Général \u203a Modèles de commande vocale.',
+    'Le modèle rapide n\u2019est pas configuré. Connectez-vous à JianjingOffice ou renseignez-le dans Paramètres \u203a Général \u203a Modèles de commande vocale.',
   asrNotReady:
-    'La reconnaissance vocale n\u2019est pas configurée : seules les commandes saisies fonctionnent. Connectez-vous à JianjiOffice ou renseignez-la dans Paramètres \u203a Général \u203a Modèles de commande vocale.',
+    'La reconnaissance vocale n\u2019est pas configurée : seules les commandes saisies fonctionnent. Connectez-vous à JianjingOffice ou renseignez-la dans Paramètres \u203a Général \u203a Modèles de commande vocale.',
   ttsNotReady:
-    'Les réponses vocales ne sont pas configurées : les réponses s\u2019affichent uniquement en texte. Connectez-vous à JianjiOffice ou renseignez-les dans Paramètres \u203a Général \u203a Modèles de commande vocale.',
+    'Les réponses vocales ne sont pas configurées : les réponses s\u2019affichent uniquement en texte. Connectez-vous à JianjingOffice ou renseignez-les dans Paramètres \u203a Général \u203a Modèles de commande vocale.',
   micDenied: 'L\u2019accès au microphone a été refusé.',
   micMissing: 'Aucun microphone trouvé. Branchez-en un, puis réessayez.',
   micBusy: 'Impossible d’ouvrir le microphone. Une autre application l’utilise peut-être.',
@@ -56,26 +56,26 @@ export const fr = {
   asr: 'Reconnaissance vocale',
   tts: 'Réponses vocales',
   fast: 'Modèle rapide',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'Modèle principal',
   custom: 'Personnalisé (compatible OpenAI)',
   voice: 'Voix',
-  asrJianjiOffice: 'Reconnaît pendant que vous parlez, via votre compte JianjiOffice.',
-  ttsJianjiOffice: 'Voix fournies via votre compte JianjiOffice.',
-  fastJianjiOffice:
-    'DeepSeek V4.1 Flash Ultra-fast via votre compte JianjiOffice. Comprend chaque commande et choisit l\u2019action.',
+  asrJianjingOffice: 'Reconnaît pendant que vous parlez, via votre compte JianjingOffice.',
+  ttsJianjingOffice: 'Voix fournies via votre compte JianjingOffice.',
+  fastJianjingOffice:
+    'DeepSeek V4.1 Flash Ultra-fast via votre compte JianjingOffice. Comprend chaque commande et choisit l\u2019action.',
   fastMain:
     'Utilise le modèle choisi dans Modèle IA (actuellement : {model}). Il doit prendre en charge les appels d\u2019outils et l\u2019entrée image ; un modèle plus lent ralentit chaque commande.',
   fastMainNone: 'Aucun modèle n\u2019est encore configuré dans Modèle IA.',
   fastMainSignIn:
-    'Le modèle choisi dans Modèle IA est celui de JianjiOffice. Connectez-vous à JianjiOffice ou choisissez-y un autre modèle.',
+    'Le modèle choisi dans Modèle IA est celui de JianjingOffice. Connectez-vous à JianjingOffice ou choisissez-y un autre modèle.',
   asrUrlHint: 'Doit exposer /audio/transcriptions',
   ttsUrlHint: 'Doit exposer /audio/speech',
   fastUrlHint: 'Doit exposer /chat/completions avec appels d\u2019outils et entrée image',
   signedOut:
-    'Vous n\u2019êtes pas connecté à JianjiOffice. Connectez-vous pour utiliser JianjiOffice pour les trois, ou renseignez vos propres fournisseurs ci-dessous.',
+    'Vous n\u2019êtes pas connecté à JianjingOffice. Connectez-vous pour utiliser JianjingOffice pour les trois, ou renseignez vos propres fournisseurs ci-dessous.',
   notSetUp: 'Non configuré',
-  needsSignIn: 'Se connecter à JianjiOffice',
+  needsSignIn: 'Se connecter à JianjingOffice',
   needs: 'Non configuré : {blocks}',
   prefsTitle: 'Préférences du contrôle vocal',
   shortcut: 'Raccourci',

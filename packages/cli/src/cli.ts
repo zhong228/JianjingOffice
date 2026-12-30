@@ -36,11 +36,11 @@ import {
 } from './result'
 import { didYouMean } from './suggest'
 
-declare const __JIANJIOFFICE_VERSION__: string | undefined
+declare const __JIANJINGOFFICE_VERSION__: string | undefined
 
-/** The @jianjioffice/cli package version: inlined by build.mjs, read from disk when running from source. */
+/** The @jianjingoffice/cli package version: inlined by build.mjs, read from disk when running from source. */
 export const VERSION: string =
-  typeof __JIANJIOFFICE_VERSION__ === 'string' ? __JIANJIOFFICE_VERSION__ : devVersion()
+  typeof __JIANJINGOFFICE_VERSION__ === 'string' ? __JIANJINGOFFICE_VERSION__ : devVersion()
 
 function devVersion(): string {
   try {
@@ -106,7 +106,9 @@ export async function runCli(argv: readonly string[], opts: RunOptions = {}): Pr
   }
 
   if (flagBool(args, 'version')) {
-    io.stdout(json ? JSON.stringify({ status: 'ok', version: VERSION }) : `jianjioffice ${VERSION}`)
+    io.stdout(
+      json ? JSON.stringify({ status: 'ok', version: VERSION }) : `jianjingoffice ${VERSION}`,
+    )
     return EXIT.ok
   }
   if (name === null || (name === 'help' && args.positionals.length === 0)) {
@@ -127,7 +129,7 @@ export async function runCli(argv: readonly string[], opts: RunOptions = {}): Pr
               name,
               registry.list().map((d) => d.name),
             ),
-            'run `jianjioffice help` for the command list',
+            'run `jianjingoffice help` for the command list',
           ),
         },
       ),
@@ -148,7 +150,7 @@ export async function runCli(argv: readonly string[], opts: RunOptions = {}): Pr
           reason: 'unknown_option',
           suggestion: withGuess(
             didYouMean(unknown[0]!, known),
-            `run \`jianjioffice help ${def.name}\` for its options`,
+            `run \`jianjingoffice help ${def.name}\` for its options`,
             '--',
           ),
         },
@@ -233,9 +235,9 @@ function globalHelp(registry: CommandRegistry): string {
   const defs = registry.list()
   const width = Math.max(...defs.map((d) => d.name.length))
   return [
-    `jianjioffice ${VERSION} — JianjiOffice command line`,
+    `jianjingoffice ${VERSION} — JianjingOffice command line`,
     '',
-    'Usage: jianjioffice <command> [options]',
+    'Usage: jianjingoffice <command> [options]',
     '',
     'Commands:',
     ...defs.map((d) => `  ${d.name.padEnd(width)}  ${d.summary}`),
@@ -259,7 +261,7 @@ if (isMain) {
   const exit = (code: number) => process.stdout.write('', () => process.exit(code))
   runCli(process.argv.slice(2)).then(exit, (err) => {
     process.stderr.write(
-      `jianjioffice: ${err instanceof Error ? (err.stack ?? err.message) : String(err)}\n`,
+      `jianjingoffice: ${err instanceof Error ? (err.stack ?? err.message) : String(err)}\n`,
     )
     exit(EXIT.conversion)
   })

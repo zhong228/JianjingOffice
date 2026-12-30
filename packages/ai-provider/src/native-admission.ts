@@ -1,28 +1,28 @@
 /**
- * Optional signed edge admission (native-tok-v1) for JianjiOffice LLM proxy requests whose final
- * credential is a gsk key. On by default in Node host processes; JIANJIOFFICE_NATIVE_WAF=0 turns it off.
+ * Optional signed edge admission (native-tok-v1) for JianjingOffice LLM proxy requests whose final
+ * credential is a gsk key. On by default in Node host processes; JIANJINGOFFICE_NATIVE_WAF=0 turns it off.
  * Browsers and Electron renderers never take part.
  *
- * Eligible: HTTPS to an admitted host (default proxy host, GSK_BASE_URL, JIANJIOFFICE_NATIVE_WAF_HOSTS), path /api/llm_proxy/ or /api/anthropic (family
+ * Eligible: HTTPS to an admitted host (default proxy host, GSK_BASE_URL, JIANJINGOFFICE_NATIVE_WAF_HOSTS), path /api/llm_proxy/ or /api/anthropic (family
  * "llm"), and exactly one credential header carrying a gsk key — `Authorization: Bearer gsk-…`
  * (OpenAI-compatible) or `x-api-key: gsk-…` (Anthropic). BYOK keys, custom endpoints and every
  * other host are never sent to the issuer. Issuer failure leaves the request unchanged.
  */
 
-const PASS_HEADER = 'X-JianjiOffice-Token-Pass'
+const PASS_HEADER = 'X-JianjingOffice-Token-Pass'
 
 /**
  * The default proxy host (providers.ts always targets it), the configured service host and any
  * extra deployment hosts; no hostlist lives in source.
  */
 export function nativeAdmissionHosts(env: NodeJS.ProcessEnv = process.env): Set<string> {
-  const hosts = new Set(['www.jianjioffice.invalid'])
+  const hosts = new Set(['www.jianjingoffice.invalid'])
   try {
     if (env.GSK_BASE_URL) hosts.add(new URL(env.GSK_BASE_URL).hostname)
   } catch {
     // Malformed configuration only narrows the allowlist to the default host.
   }
-  for (const host of (env.JIANJIOFFICE_NATIVE_WAF_HOSTS ?? '').split(',')) {
+  for (const host of (env.JIANJINGOFFICE_NATIVE_WAF_HOSTS ?? '').split(',')) {
     const trimmed = host.trim().toLowerCase()
     if (trimmed) hosts.add(trimmed)
   }
@@ -41,7 +41,7 @@ type Pending = { controller: AbortController; promise: Promise<string>; waiters:
 export function nativeAdmissionEnabled(): boolean {
   if (typeof process === 'undefined' || typeof process.versions?.node !== 'string') return false
   if ((process as { type?: string }).type === 'renderer') return false
-  return process.env?.JIANJIOFFICE_NATIVE_WAF !== '0'
+  return process.env?.JIANJINGOFFICE_NATIVE_WAF !== '0'
 }
 
 function subjectOf(raw: string, headers: Headers): Subject | undefined {
@@ -78,7 +78,7 @@ function subjectOf(raw: string, headers: Headers): Subject | undefined {
   return { origin: url.origin, name, value }
 }
 
-/** A JianjiOffice LLM proxy request whose credential is a gsk key (not BYOK, not a custom endpoint). */
+/** A JianjingOffice LLM proxy request whose credential is a gsk key (not BYOK, not a custom endpoint). */
 export function isGskProxyRequest(url: string, headers: Headers): boolean {
   return subjectOf(url, headers) !== undefined
 }

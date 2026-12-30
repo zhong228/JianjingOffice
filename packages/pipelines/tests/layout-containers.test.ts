@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HeuristicMetrics } from '@jianjioffice/pptx-render'
+import { HeuristicMetrics } from '@jianjingoffice/pptx-render'
 import { buildDeckPptx, expandDeckLayout, parseDeckSpec } from '../src/slides/deck-spec'
 import { parseDeckStyle } from '../src/slides/deck-style'
 import { expandPageLayout } from '../src/slides/layout-containers'

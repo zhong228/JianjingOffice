@@ -5,7 +5,7 @@ import {
   monthKeyParts,
   timelineDomainOf,
   timelineSelection,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-timeline'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-timeline'
 
 const item = (x: number | null, hidden = false) => ({ x, hidden })
 

@@ -38,7 +38,7 @@ import {
 } from '../src/renderer/pagination'
 import { Editor } from '@tiptap/core'
 import { NodeSelection } from '@tiptap/pm/state'
-import { buildShapeParagraphXml, parseDocx } from '@jianjioffice/docx-engine'
+import { buildShapeParagraphXml, parseDocx } from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { blocksToPmDoc } from '../src/renderer/editor/convert'
 import { editorExtensions } from '../src/renderer/editor/extensions'
@@ -218,7 +218,7 @@ describe('in-row table cut decorations', () => {
     expect(singleCutCell(tr, anchor)).toBe(tr.children[0])
   })
 
-  // jianjioffice#2114's "long chin" without a rowspan: Word's most common table
+  // jianjingoffice#2114's "long chin" without a rowspan: Word's most common table
   // shape is a narrow, vertically centred LABEL column (with text) next to a
   // long text cell. The band grows the host, and the centred label (positioned
   // against the whole row height) lands in the new blank. A sliver sibiling has
@@ -864,7 +864,7 @@ describe('alignTableGapFills', () => {
   })
 })
 
-describe('page frames and sheets (differing-width documents, jianjioffice#246)', () => {
+describe('page frames and sheets (differing-width documents, jianjingoffice#246)', () => {
   const rect = (top: number, height: number, left = 0, width = 1056) =>
     ({ top, height, left, width, bottom: top + height, right: left + width }) as DOMRect
   /** wrap holding a paper and two gaps: page 0 (portrait) → page 1 (landscape) → page 2 (portrait) */

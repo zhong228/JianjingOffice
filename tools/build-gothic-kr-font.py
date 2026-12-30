@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build JianjiOffice Gothic KR from upstream NanumGothic, with metrics untouched.
+"""Build JianjingOffice Gothic KR from upstream NanumGothic, with metrics untouched.
 
 Documents declaring NanumGothic hit Word's macOS *downloadable* source face
 (a FontServices subset Chromium cannot see), so Word lays out with its real
@@ -25,10 +25,10 @@ from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.woff2 import WOFF2FlavorData
 
-DEFAULT_OUT = "apps/docs/src/renderer/fonts/JianjiOfficeGothicKR-Regular-subset.woff2"
-FAMILY = "JianjiOffice Gothic KR"
-PS_NAME = "JianjiOfficeGothicKR-Regular"
-PS_PREFIX = "JianjiOfficeGothicKR"
+DEFAULT_OUT = "apps/docs/src/renderer/fonts/JianjingOfficeGothicKR-Regular-subset.woff2"
+FAMILY = "JianjingOffice Gothic KR"
+PS_NAME = "JianjingOfficeGothicKR-Regular"
+PS_PREFIX = "JianjingOfficeGothicKR"
 PRIMARY_NAME_IDS = {1, 2, 3, 4, 6, 16, 17, 18, 20, 21, 22, 25}
 
 

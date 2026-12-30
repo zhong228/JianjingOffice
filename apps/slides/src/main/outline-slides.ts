@@ -1,5 +1,5 @@
-import { listSlideLayouts, type OpenedPptx } from '@jianjioffice/pptx-engine'
-import type { TxnRequest } from '@jianjioffice/pptx-ops'
+import { listSlideLayouts, type OpenedPptx } from '@jianjingoffice/pptx-engine'
+import type { TxnRequest } from '@jianjingoffice/pptx-ops'
 import { outlineLayoutPath, outlinePlaceholders, type OutlineSlide } from '../shared/outline-import'
 
 /**

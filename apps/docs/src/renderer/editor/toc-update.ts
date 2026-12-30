@@ -11,7 +11,7 @@ import {
   type FieldTableLine,
   type StyleInfo,
   type TocEntry,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { collectHeadings } from './headings'
 import { documentStyleId } from './table-formats'
 import { tableLeaderOf, tocEntryField, tocPlan, type TableSpec, type TocPlan } from './index-tables'

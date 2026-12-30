@@ -78,7 +78,7 @@ const areas = (page: Page, area: string, row: string) =>
 
 test('two marks on one line: only the last note goes on on the next page', async () => {
   test.setTimeout(120_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-footnote-divided-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-footnote-divided-')))
   const docPath = join(dir, 'divided.docx')
   const fill = (word: string, count: number) =>
     Array.from({ length: count }, (_, i) => line(`${word} ${i + 1}`)).join('')

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HeuristicMetrics } from '@jianjioffice/pptx-render'
+import { HeuristicMetrics } from '@jianjingoffice/pptx-render'
 import { pagePatchFirst, pageRepairIssues, reviewBuiltPage } from '../src/slides/page-audit'
 import { buildPagePptx, parsePageSpec } from '../src/slides/page-spec'
 

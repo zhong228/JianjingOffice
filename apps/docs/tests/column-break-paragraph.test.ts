@@ -1,5 +1,5 @@
 /**
- * A paragraph that starts with a column break (jianjioffice#3319: each answer
+ * A paragraph that starts with a column break (jianjingoffice#3319: each answer
  * option of a PDF-converted exam sheet opens its own column). Word export of
  * the sample: a paragraph holding only the break is one line in the next
  * column, and a paragraph the break moved keeps its space before there.

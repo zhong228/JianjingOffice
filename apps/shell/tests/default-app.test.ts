@@ -8,7 +8,7 @@ import {
 } from '../src/main/default-app'
 import type { RunCommand } from '../src/main/default-app'
 
-const ME = 'com.jianjioffice.app'
+const ME = 'com.jianjingoffice.app'
 const WPS = 'com.kingsoft.wpsoffice.mac'
 
 function macStatusJson(
@@ -19,15 +19,15 @@ function macStatusJson(
     me: ME,
     types: OFFICE_TYPES.map((t) => {
       const id = owner(t.uti)
-      return { uti: t.uti, id, name: id === ME ? 'JianjiOffice' : id ? name : null }
+      return { uti: t.uti, id, name: id === ME ? 'JianjingOffice' : id ? name : null }
     }),
   })
 }
 
 describe('macAppBundlePath', () => {
   it('walks up from the executable to the .app bundle', () => {
-    expect(macAppBundlePath('/Applications/JianjiOffice.app/Contents/MacOS/JianjiOffice')).toBe(
-      '/Applications/JianjiOffice.app',
+    expect(macAppBundlePath('/Applications/JianjingOffice.app/Contents/MacOS/JianjingOffice')).toBe(
+      '/Applications/JianjingOffice.app',
     )
     expect(macAppBundlePath('/usr/local/bin/electron')).toBeNull()
   })
@@ -90,7 +90,7 @@ describe('parseRegValue', () => {
 describe('createDefaultAppService', () => {
   const base = {
     packaged: true,
-    exePath: '/Applications/JianjiOffice.app/Contents/MacOS/JianjiOffice',
+    exePath: '/Applications/JianjingOffice.app/Contents/MacOS/JianjingOffice',
     openExternal: vi.fn(async () => {}),
   }
 
@@ -107,7 +107,7 @@ describe('createDefaultAppService', () => {
     const run = vi.fn<RunCommand>(async (cmd, args) => {
       expect(cmd).toBe('osascript')
       expect(args.slice(0, 3)).toEqual(['-l', 'JavaScript', '-e'])
-      expect(args[4]).toBe('/Applications/JianjiOffice.app')
+      expect(args[4]).toBe('/Applications/JianjingOffice.app')
       expect(args.slice(5)).toEqual(OFFICE_TYPES.map((t) => t.uti))
       if (args[3].includes('LSSetDefaultRoleHandlerForContentType')) {
         owner = ME
@@ -126,7 +126,9 @@ describe('createDefaultAppService', () => {
     const run = vi.fn<RunCommand>(async (cmd, args) => {
       calls.push([cmd, ...args])
       if (args[0] === 'query')
-        return args[2].includes('spreadsheetml') ? 'wps-office-et.desktop\n' : 'jianjioffice.desktop\n'
+        return args[2].includes('spreadsheetml')
+          ? 'wps-office-et.desktop\n'
+          : 'jianjingoffice.desktop\n'
       return ''
     })
     const svc = createDefaultAppService({
@@ -148,7 +150,7 @@ describe('createDefaultAppService', () => {
     expect(calls.find((c) => c[1] === 'default')).toEqual([
       'xdg-mime',
       'default',
-      'jianjioffice.desktop',
+      'jianjingoffice.desktop',
       ...OFFICE_TYPES.map((t) => t.mime),
     ])
   })

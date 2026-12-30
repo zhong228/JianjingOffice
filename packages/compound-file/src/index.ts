@@ -2,7 +2,7 @@ import * as CFB from 'cfb'
 
 /**
  * The OLE2/CFB container opener shared by the legacy Office importers (the
- * .doc reader in @jianjioffice/doc2docx, the .ppt reader in @jianjioffice/ppt2pptx,
+ * .doc reader in @jianjingoffice/doc2docx, the .ppt reader in @jianjingoffice/ppt2pptx,
  * and any .xls reader that comes along).
  *
  * It validates the compound-file signature and the 512-byte header before

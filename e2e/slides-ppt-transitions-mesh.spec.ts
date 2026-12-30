@@ -197,7 +197,7 @@ const shownSlide = (page: Page): Promise<Pick<Seen, 'black' | 'blue' | 'orange'>
 
 test('Page Curl, Honeycomb, Fracture and Glitter each play as their own effect and end on the slide entered', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-transitions-mesh-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-transitions-mesh-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -209,7 +209,7 @@ test('Page Curl, Honeycomb, Fracture and Glitter each play as their own effect a
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   try {
     holdEvaluations(app)

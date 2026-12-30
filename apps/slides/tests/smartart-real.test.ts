@@ -6,10 +6,10 @@ import {
   openPptx,
   savePptx,
   type PassthroughElement,
-} from '@jianjioffice/pptx-engine'
-import { buildRenderSlide } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide } from '@jianjingoffice/pptx-render'
 import { renderSlideToSvg } from '../src/renderer/export-svg'
-import type { GroupRenderNode, RenderNode } from '@jianjioffice/pptx-render'
+import type { GroupRenderNode, RenderNode } from '@jianjingoffice/pptx-render'
 import type { ActionCtx } from '../src/renderer/action-context'
 import { smartArtPreviewShapes } from '../src/renderer/components/gallery-previews'
 import { dblClickActionFor } from '../src/renderer/dblclick-action'

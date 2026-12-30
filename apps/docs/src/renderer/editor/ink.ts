@@ -1,5 +1,5 @@
-import { PENCIL_GRAIN_ALPHA, pencilGrain } from '@jianjioffice/ui'
-import type { InkInfo, NewInkImage } from '@jianjioffice/docx-engine'
+import { PENCIL_GRAIN_ALPHA, pencilGrain } from '@jianjingoffice/ui'
+import type { InkInfo, NewInkImage } from '@jianjingoffice/docx-engine'
 
 /**
  * Ink annotations (freehand drawing strokes) — editor-side model.

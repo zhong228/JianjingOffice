@@ -5,7 +5,7 @@
  * reverse, and the saved file holds the kept picture with no change markers.
  */
 import { Editor } from '@tiptap/core'
-import { parseDocx, saveDocx } from '@jianjioffice/docx-engine'
+import { parseDocx, saveDocx } from '@jianjingoffice/docx-engine'
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
 import {

@@ -1,6 +1,6 @@
 import { Editor } from '@tiptap/core'
-import { parseDocx } from '@jianjioffice/docx-engine'
-import type { TableModel } from '@jianjioffice/docx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
+import type { TableModel } from '@jianjingoffice/docx-engine'
 import { describe, expect, it } from 'vitest'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { cellPadPx, collapsedEdgePx } from '../src/renderer/editor/border-metrics'

@@ -1,4 +1,4 @@
-import { mcpLaunch, type McpLaunch } from '@jianjioffice/cli/mcp-launch'
+import { mcpLaunch, type McpLaunch } from '@jianjingoffice/cli/mcp-launch'
 import { useCallback, useEffect, useState } from 'react'
 import type { TFunc } from './locale'
 import { McpServerSection } from './McpServerSection'
@@ -11,7 +11,7 @@ import type {
 import { skillUpdateDue } from './skill-update'
 
 // ── Settings → Integrations ─────────────────────────────────
-// Installs the bundled `jianjioffice` skill into the coding agents found on this
+// Installs the bundled `jianjingoffice` skill into the coding agents found on this
 // machine. Every write starts with a click and shows the absolute path first,
 // because the app does not see the shell's CODEX_HOME-style overrides and the
 // user has to be able to spot a wrong target.
@@ -29,7 +29,7 @@ interface Pending {
   agentId?: AgentId
 }
 
-export const NPX_INSTALL_COMMAND = 'npx skills add zhong228/Jianjioffice'
+export const NPX_INSTALL_COMMAND = 'npx skills add zhong228/JianjingOffice'
 
 export { skillUpdateDue }
 
@@ -43,11 +43,11 @@ const shellWord = (w: string) => (/\s/.test(w) ? `"${w}"` : w)
 export function mcpClaudeCommand(launch: McpLaunch): string {
   const env = Object.entries(launch.env ?? {}).map(([k, v]) => `-e ${k}=${v} `)
   const words = [launch.command, ...launch.args].map(shellWord).join(' ')
-  return `claude mcp add ${env.join('')}--transport stdio jianjioffice -- ${words}`
+  return `claude mcp add ${env.join('')}--transport stdio jianjingoffice -- ${words}`
 }
 
 export function mcpConfigJson(launch: McpLaunch): string {
-  const json = JSON.stringify({ mcpServers: { jianjioffice: launch } }, null, 2)
+  const json = JSON.stringify({ mcpServers: { jianjingoffice: launch } }, null, 2)
   return json.replace(/"args": \[[^\]]*\]/, `"args": ${JSON.stringify(launch.args)}`)
 }
 
@@ -132,7 +132,7 @@ export function IntegrationsPane({
     const sep = dir.includes('\\') && !dir.includes('/') ? '\\' : '/'
     setPending({
       kind: 'install',
-      path: `${dir}${sep}jianjioffice${sep}SKILL.md`,
+      path: `${dir}${sep}jianjingoffice${sep}SKILL.md`,
       target: { dir },
     })
   }

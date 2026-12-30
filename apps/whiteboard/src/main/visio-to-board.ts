@@ -11,7 +11,7 @@ import type {
   VisioShapeKind,
   VisioTextStyle,
   VisioJump,
-} from '@jianjioffice/vsdx-reader'
+} from '@jianjingoffice/vsdx-reader'
 import {
   MAX_PAGES,
   MAX_PAGE_OBJECTS,
@@ -1938,7 +1938,7 @@ export function visioToBoard(
     })
   }
   const board = boardSchema.parse({
-    format: 'jianjioffice-whiteboard',
+    format: 'jianjingoffice-whiteboard',
     version: 2,
     title: options.title.slice(0, 200),
     pages: pages.length ? pages : [{ id: ctx.nextId(), shapes: [] }],

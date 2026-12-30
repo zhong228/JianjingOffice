@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { NoteInfo } from '@jianjioffice/docx-engine'
+import type { NoteInfo } from '@jianjingoffice/docx-engine'
 import { NoteMeasures } from '../src/renderer/editor/note-measures'
 
 const note = (id: number): NoteInfo => ({ id: String(id), text: `note ${id}` })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDiagram, createBlankPptx, openPptx, savePptx } from '@jianjioffice/pptx-engine'
+import { addDiagram, createBlankPptx, openPptx, savePptx } from '@jianjingoffice/pptx-engine'
 import { buildRenderSlide, type GroupRenderNode, type ShapeRenderNode } from '../src/index'
 
 describe('a real diagram in the render tree', () => {

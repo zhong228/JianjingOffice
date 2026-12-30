@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { DiagramDisplay, DiagramShape } from '@jianjioffice/docx-engine'
+import type { DiagramDisplay, DiagramShape } from '@jianjingoffice/docx-engine'
 import { diagramSpecOf, type DomSpec } from '../src/renderer/editor/extensions'
 
 function specOf(shapes: DiagramShape[]): DomSpec[] {
@@ -25,7 +25,7 @@ const WEDGE: DiagramShape = {
   textInsetsPx: { l: 9, t: 9, r: 9, b: 9 },
 }
 
-describe('diagramSpecOf (jianjioffice#2994)', () => {
+describe('diagramSpecOf (jianjingoffice#2994)', () => {
   it('draws a non-box preset as its outline, filled, and turns only the shape', () => {
     const [shape, text] = specOf([WEDGE])
     expect(shape[1].style).toContain('background-image:url("data:image/svg+xml,')

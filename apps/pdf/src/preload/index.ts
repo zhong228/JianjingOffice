@@ -1,8 +1,8 @@
-import type { AiPanelPrefs } from '@jianjioffice/ui'
+import type { AiPanelPrefs } from '@jianjingoffice/ui'
 import { contextBridge, ipcRenderer } from 'electron'
-import type { Lang } from '@jianjioffice/i18n'
-import type { AiStreamChunk } from '@jianjioffice/ai-provider'
-import { installDropOpenBridge } from '@jianjioffice/electron-utils/drop-open'
+import type { Lang } from '@jianjingoffice/i18n'
+import type { AiStreamChunk } from '@jianjingoffice/ai-provider'
+import { installDropOpenBridge } from '@jianjingoffice/electron-utils/drop-open'
 import { AI_CHANNELS, PDF_CHANNELS } from '../shared/ipc'
 import type { PdfApi, UiTheme } from '../shared/ipc'
 

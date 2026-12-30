@@ -1,4 +1,4 @@
-import { fieldNumberText, isFieldNumberFormat } from '@jianjioffice/docx-engine'
+import { fieldNumberText, isFieldNumberFormat } from '@jianjingoffice/docx-engine'
 import { datePictureOf, formatDatePicture, parseDateText, toFullWidth } from './date-picture'
 
 /** what a field's result is, which decides the switches that can shape it */

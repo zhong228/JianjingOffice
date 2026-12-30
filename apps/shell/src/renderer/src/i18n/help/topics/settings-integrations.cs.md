@@ -4,7 +4,6 @@
 
 Řádek účtu vlevo dole na domovské stránce otevře panel nastavení (při nepřihlášení ukazuje Přihlásit se). Má šest částí: Účet, Model AI, AI média a vyhledávání, Obecné, Integrace a O aplikaci.
 
-
 Konfigurace modelů má vlastní kapitolu; v části **AI média a vyhledávání** zapínáte pro každého poskytovatele generování obrázků, analýzu obrázků, analýzu videí, webové vyhledávání a hledání místních souborů.
 
 ## Jazyk
@@ -24,7 +23,7 @@ Světlý / Tmavý / Podle systému. Volba Podle systému sleduje vzhled operačn
 - **Automaticky ukládat všechny dokumenty** zapne ve výchozím stavu automatické ukládání v každém editoru; pro jedno okno ho můžete i nadále vypnout.
 - **Vyloučené složky** — soubory v těchto složkách se nezobrazují v nedávných, hledání ani v obnově relace.
 - **Jednotka měření** se nastavuje jednou pro celou aplikaci a řídí se podle ní každý editor; plovoucí čip pro úpravy AI při výběru lze skrýt a dokumenty i poloha okna z poslední relace se při spuštění obnoví.
-- **Umístění pro ukládání** s tlačítkem **Změnit** a **Výchozí aplikace pro dokumenty Office**, aby JianjiOffice přebíral .docx / .xlsx / .pptx.
+- **Umístění pro ukládání** s tlačítkem **Změnit** a **Výchozí aplikace pro dokumenty Office**, aby JianjingOffice přebíral .docx / .xlsx / .pptx.
 
 ## AI média a vyhledávání
 
@@ -40,7 +39,7 @@ Nejsou to přepínače — každá schopnost si vybere dodavatele, který ji pos
 
 ## Přiřazení jako výchozí aplikace
 
-Nastavení může zaregistrovat JianjiOffice jako aplikaci pro soubory .docx / .xlsx / .pptx / .pdf a podobné (registrace výchozí aplikace na úrovni systému; potvrzení, když o něj systém požádá).
+Nastavení může zaregistrovat JianjingOffice jako aplikaci pro soubory .docx / .xlsx / .pptx / .pdf a podobné (registrace výchozí aplikace na úrovni systému; potvrzení, když o něj systém požádá).
 
 ## Informace o softwaru třetích stran a aktualizace
 
@@ -48,23 +47,22 @@ Nastavení může zaregistrovat JianjiOffice jako aplikaci pro soubory .docx / .
 - Nápověda ▸ Zkontrolovat aktualizace…: spustí ruční kontrolu; novější verze vyzve k instalaci.
 - **Tiché aktualizace**: aktualizace se mohou stahovat na pozadí a instalovat při ukončení, nebo lze automatickou kontrolu aktualizací zcela vypnout.
 
-## Přihlášení ke JianjiOffice
+## Přihlášení ke JianjingOffice
 
-- Místo přihlášení (v nastavení nebo v seznamu cloudových projektů) používá postup s **kódem zařízení**: JianjiOffice zobrazí kód a otevře přihlašovací stránku v prohlížeči; po dokončení postup pokračuje automaticky.
-- Přihlášení slouží pouze k: seznamu cloudových projektů a modelům hostovaným JianjiOfficeem. Bez něj fungují dál všechny místní funkce i vlastní modely.
-- Odhlášení nejprve požádá o potvrzení a poté odhlásí všechny funkce AI navázané na účet JianjiOffice (cloudové projekty a hostované modely); místní funkce fungují dál.
+- Místo přihlášení (v nastavení nebo v seznamu cloudových projektů) používá postup s **kódem zařízení**: JianjingOffice zobrazí kód a otevře přihlašovací stránku v prohlížeči; po dokončení postup pokračuje automaticky.
+- Přihlášení slouží pouze k: seznamu cloudových projektů a modelům hostovaným JianjingOfficeem. Bez něj fungují dál všechny místní funkce i vlastní modely.
+- Odhlášení nejprve požádá o potvrzení a poté odhlásí všechny funkce AI navázané na účet JianjingOffice (cloudové projekty a hostované modely); místní funkce fungují dál.
 
 ## Integrace MCP (pro pokročilé uživatele a klienty AI)
 
-**Integrace** je panel, který propojí JianjiOffice s programovým agentem, a má o tom vlastní kapitolu: Připojení programového agenta. Zkrátka — vyberte cestu (příkazová řádka, nebo MCP), řiďte se danou částí a pak začněte nový chat a zeptejte se.
-
+**Integrace** je panel, který propojí JianjingOffice s programovým agentem, a má o tom vlastní kapitolu: Připojení programového agenta. Zkrátka — vyberte cestu (příkazová řádka, nebo MCP), řiďte se danou částí a pak začněte nový chat a zeptejte se.
 
 Pod **Místní HTTP server** umí aplikace server spustit sama — přepínač zapnutí a port — a část **Pokročilé** přidá adresu pro kontrolu stavu a soubor protokolu, místo aby ho nechala na pomocníkovi. Naslouchá pouze na localhostu.
 
 ## Přehled příkazů
 
-| Příkaz               | Co dělá                     |
-| -------------------- | --------------------------- |
-| `jianjioffice <soubor>` | otevře soubor               |
-| `jianjioffice mcp`      | spustí místní server MCP    |
-| `jianjioffice --help`   | všechny příkazy a přepínače |
+| Příkaz                    | Co dělá                     |
+| ------------------------- | --------------------------- |
+| `jianjingoffice <soubor>` | otevře soubor               |
+| `jianjingoffice mcp`      | spustí místní server MCP    |
+| `jianjingoffice --help`   | všechny příkazy a přepínače |

@@ -18,7 +18,7 @@ import type {
   RenderTextLayout,
   ShapeRenderNode,
   TextLine,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import type { ShapeKey } from '../../shared/ipc'
 import { fillToKonva } from '../konva-adapter'
 import { StaticNode } from '../NodeBody'

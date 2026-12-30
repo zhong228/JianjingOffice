@@ -24,7 +24,7 @@ freely redistributable with the app. Licenses: Carlito and Liberation are
 (circumflex/breve) was dropped (Ậ/Ệ/Ộ in Regular/Bold); advance widths are unchanged.
 Renamed per OFL 1.1 §2 — "Carlito" is a Reserved Font Name. The files live in
 `packages/ui/src/fonts/` (shared with sheets and slides, which alias Calibri/Aptos
-to the same faces) and are referenced here as `@jianjioffice/ui/fonts/Carlito-*.ttf`.
+to the same faces) and are referenced here as `@jianjingoffice/ui/fonts/Carlito-*.ttf`.
 
 Purpose: when a Word font declared by the document is missing on this machine, the
 browser's silent fallback (Helvetica etc.) changes glyph widths, so line-break points
@@ -72,7 +72,7 @@ forms + basic Latin
 Rare characters outside the subset still fall through to system fonts (shown as
 missing glyphs in minimal environments); bold is synthesized by the browser.
 
-The serif subset also backs the `JianjiOffice Fullwidth TC` face (`fonts.css`), a
+The serif subset also backs the `JianjingOffice Fullwidth TC` face (`fonts.css`), a
 unicode-range shim (U+FF0D/FF0F/FF3C/FF3F/FF5E) slotted before Songti TC in the
 Traditional Chinese serif chain: Songti TC draws those fullwidth glyphs at
 ~0.2-0.5em of ink inside the 1em advance, so a PMingLiU document's U+FF0F
@@ -81,11 +81,11 @@ chain order; advances are 1.0em everywhere, so line breaking is unchanged.
 
 ## Korean fallback
 
-| Font                                 | Role                                                        |
-| ------------------------------------ | ----------------------------------------------------------- |
-| JianjiOffice Serif KR (subset woff2)    | Batang-metric stand-in for Korean serif families            |
-| JianjiOffice Sans KR (subset woff2)     | fallback for Korean sans families (Malgun etc.)             |
-| JianjiOffice Che Latin KR (ASCII woff2) | half-width Latin for BatangChe/GulimChe/DotumChe/GungsuhChe |
+| Font                                      | Role                                                        |
+| ----------------------------------------- | ----------------------------------------------------------- |
+| JianjingOffice Serif KR (subset woff2)    | Batang-metric stand-in for Korean serif families            |
+| JianjingOffice Sans KR (subset woff2)     | fallback for Korean sans families (Malgun etc.)             |
+| JianjingOffice Che Latin KR (ASCII woff2) | half-width Latin for BatangChe/GulimChe/DotumChe/GungsuhChe |
 
 Source: Noto Serif/Sans CJK KR Regular from [notofonts/noto-cjk](https://github.com/notofonts/noto-cjk)
 (SIL OFL 1.1), subset with fonttools to the 2,350 KS X 1001 syllables + jamo
@@ -108,7 +108,7 @@ ink widths and side bearings of Batang/Malgun
 (`tools/normalize-kr-latin-metrics.py`,
 `tools/scale-kr-sans-latin-ink.py`).
 
-`JianjiOfficeCheLatinKR.woff2` is an ASCII-only derivative of JianjiOffice Sans KR.
+`JianjingOfficeCheLatinKR.woff2` is an ASCII-only derivative of JianjingOffice Sans KR.
 `tools/build-kr-che-latin-font.py` gives its Noto-derived outlines fixed 0.5em
 advances and transforms them to measured DotumChe ink boxes. Microsoft Office
 fonts are build-time measurement references only; no Microsoft outlines are
@@ -119,11 +119,11 @@ counterpart line factors live in `lineHeightFactor()` of `line-metrics.ts`.
 The Sans/Che source copyright (Adobe 2014–2021 and Google LLC), Serif source
 copyright (Adobe 2017–2024), and full OFL 1.1 text are in `LICENSE-OFL.txt`.
 
-### JianjiOffice Gothic KR
+### JianjingOffice Gothic KR
 
-| Font                               | Role                                            |
-| ---------------------------------- | ----------------------------------------------- |
-| JianjiOffice Gothic KR (subset woff2) | real-metric face for NanumGothic-declaring docs |
+| Font                                    | Role                                            |
+| --------------------------------------- | ----------------------------------------------- |
+| JianjingOffice Gothic KR (subset woff2) | real-metric face for NanumGothic-declaring docs |
 
 Source: NanumGothic Regular from [google/fonts](https://github.com/google/fonts/tree/main/ofl/nanumgothic)
 (SIL OFL 1.1). Word for Mac renders NanumGothic documents with the OS
@@ -133,16 +133,16 @@ Batang-normalized subset above ships 1.0/0.333/0.596 — +6.4% per hangul line.
 Subset to the same ranges as the KR fallbacks (KS X 1001 syllables + jamo +
 Basic Latin/punctuation/fullwidth forms), advances **unmodified**
 (`tools/build-gothic-kr-font.py`) and checked in as
-`JianjiOfficeGothicKR-Regular-subset.woff2`. Renamed per OFL (the upstream
+`JianjingOfficeGothicKR-Regular-subset.woff2`. Renamed per OFL (the upstream
 Reserved Font Names include "Nanum" and "NanumGothic"; subsetting is a
 modification). The exact NHN copyright/Reserved Font Name notice and the full
 OFL 1.1 text are in `LICENSE-OFL.txt`.
 
-### JianjiOffice UI Kana JP
+### JianjingOffice UI Kana JP
 
-| Font                                      | Role                                                |
-| ----------------------------------------- | --------------------------------------------------- |
-| JianjiOffice UI Kana JP (Regular/Bold woff2) | Meiryo UI-advance kana/JP punctuation for the alias |
+| Font                                           | Role                                                |
+| ---------------------------------------------- | --------------------------------------------------- |
+| JianjingOffice UI Kana JP (Regular/Bold woff2) | Meiryo UI-advance kana/JP punctuation for the alias |
 
 Source: Noto Sans JP variable font from [notofonts/noto-cjk](https://github.com/notofonts/noto-cjk)
 (SIL OFL 1.1), instanced at wght 400/700. Word for Mac renders Meiryo UI with
@@ -157,11 +157,11 @@ class (0.88/-0.12) the glyphs sit next to (`tools/build-meiryo-ui-kana-font.py`)
 Renamed per OFL ("Source" is a Reserved Font Name of the upstream and the
 outlines are modified).
 
-### JianjiOffice PMincho Kana JP
+### JianjingOffice PMincho Kana JP
 
-| Font                                      | Role                                                 |
-| ----------------------------------------- | ---------------------------------------------------- |
-| JianjiOffice PMincho Kana JP (Regular woff2) | MS PMincho-advance kana/JP punctuation for the alias |
+| Font                                           | Role                                                 |
+| ---------------------------------------------- | ---------------------------------------------------- |
+| JianjingOffice PMincho Kana JP (Regular woff2) | MS PMincho-advance kana/JP punctuation for the alias |
 
 Source: Noto Serif JP variable font from [notofonts/noto-cjk](https://github.com/notofonts/noto-cjk)
 (SIL OFL 1.1), instanced at wght 400. Word for Mac renders MS PMincho with its
@@ -178,9 +178,9 @@ Reserved Font Name of the upstream and the outlines are modified).
 
 ## Poppins (M365 cloud font)
 
-| Font                             | Role                                 |
-| -------------------------------- | ------------------------------------ |
-| JianjiOffice Poppins (subset woff2) | real face for Poppins-declaring docs |
+| Font                                  | Role                                 |
+| ------------------------------------- | ------------------------------------ |
+| JianjingOffice Poppins (subset woff2) | real face for Poppins-declaring docs |
 
 Source: Poppins Regular/Bold from [google/fonts](https://github.com/google/fonts/tree/main/ofl/poppins)
 (SIL OFL 1.1). Poppins is an M365 cloud font: Word downloads the real face and
@@ -190,15 +190,15 @@ with the PDF embedding Poppins-Regular/Bold), while the Helvetica-class
 fallback runs ~12.6% narrower per line and 1.172-spaced — a 13-page document
 paginated as 11. Subset to Latin + Latin Extended + punctuation/currency,
 advances and vertical metrics **unmodified** (`tools/build-poppins-font.py`),
-checked in as `JianjiOfficePoppins-{Regular,Bold}-subset.woff2`. Renamed (no
+checked in as `JianjingOfficePoppins-{Regular,Bold}-subset.woff2`. Renamed (no
 Reserved Font Name upstream) so a locally installed Poppins wins by chain
 order. Italic synthesizes oblique from these faces.
 
 ## DM Sans (Google Fonts)
 
-| Font                             | Role                                 |
-| -------------------------------- | ------------------------------------ |
-| JianjiOffice DM Sans (subset woff2) | real face for DM Sans-declaring docs |
+| Font                                  | Role                                 |
+| ------------------------------------- | ------------------------------------ |
+| JianjingOffice DM Sans (subset woff2) | real face for DM Sans-declaring docs |
 
 Source: DM Sans 1.200 Regular/Bold statics from [google/fonts](https://github.com/google/fonts/tree/af0704e25dfad3e8999a2955cbbdfa2b28099617/ofl/dmsans)
 (SIL OFL 1.1; the current upstream is a variable font whose instances no
@@ -209,15 +209,15 @@ whose hmtx equals the 1.200 statics glyph for glyph (hhea = typo = win =
 fallback runs ~7% narrower per line and 1.15-spaced. Subset to Latin + Latin
 Extended + punctuation/currency, advances and vertical metrics **unmodified**
 (`tools/build-dm-sans-font.py`), checked in as
-`JianjiOfficeDMSans-{Regular,Bold}-subset.woff2`. Renamed (no Reserved Font Name
+`JianjingOfficeDMSans-{Regular,Bold}-subset.woff2`. Renamed (no Reserved Font Name
 of its own upstream) so a locally installed DM Sans wins by chain order.
 Italic synthesizes oblique from these faces.
 
 ## Barlow (M365 cloud font)
 
-| Font                            | Role                                |
-| ------------------------------- | ----------------------------------- |
-| JianjiOffice Barlow (subset woff2) | real face for Barlow-declaring docs |
+| Font                                 | Role                                |
+| ------------------------------------ | ----------------------------------- |
+| JianjingOffice Barlow (subset woff2) | real face for Barlow-declaring docs |
 
 Source: Barlow 1.408 Regular/Bold statics from [google/fonts](https://github.com/google/fonts/tree/main/ofl/barlow)
 (SIL OFL 1.1). Barlow is an M365 cloud font: Word downloads the real face
@@ -227,15 +227,15 @@ glyph), while Helvetica Bold runs ~10% wider. Subset to Latin + Latin Extended
 
 - punctuation/currency, advances and vertical metrics **unmodified**
   (`tools/build-barlow-font.py`), checked in as
-  `JianjiOfficeBarlow-{Regular,Bold}-subset.woff2`. Renamed (no Reserved Font Name
+  `JianjingOfficeBarlow-{Regular,Bold}-subset.woff2`. Renamed (no Reserved Font Name
   upstream) so a locally installed Barlow wins by chain order. Barlow Condensed
   keeps its size-adjusted alias.
 
 ## Tamil fallback
 
-| Font                    | Role                                     |
-| ----------------------- | ---------------------------------------- |
-| JianjiOffice Tamil (woff2) | Latha-metric stand-in for Tamil families |
+| Font                         | Role                                     |
+| ---------------------------- | ---------------------------------------- |
+| JianjingOffice Tamil (woff2) | Latha-metric stand-in for Tamil families |
 
 Source: Noto Sans Tamil Regular from [notofonts](https://github.com/notofonts/notofonts.github.io)
 (SIL OFL 1.1). Word substitutes missing Tamil families with Latha; Chromium's
@@ -250,10 +250,10 @@ per OFL ("Noto" is a Reserved Font Name; advances are modified).
 
 ## Thai fallback
 
-| Font                                   | Role                                                    |
-| -------------------------------------- | ------------------------------------------------------- |
-| JianjiOffice Cordia (Regular/Bold woff2)  | Cordia New-metric stand-in for Thai families Word lacks |
-| JianjiOffice Sarabun (Regular/Bold woff2) | TH SarabunPSK-metric stand-in (Word ships that face)    |
+| Font                                        | Role                                                    |
+| ------------------------------------------- | ------------------------------------------------------- |
+| JianjingOffice Cordia (Regular/Bold woff2)  | Cordia New-metric stand-in for Thai families Word lacks |
+| JianjingOffice Sarabun (Regular/Bold woff2) | TH SarabunPSK-metric stand-in (Word ships that face)    |
 
 Word for Mac ships Cordia New and TH SarabunPSK in its DFonts and substitutes
 Cordia New for every other Thai family (TH SarabunIT9, Angsana New, the UPC
@@ -268,7 +268,7 @@ in their glyph names, marks the median letter factor), one vertical factor
 mark/mkmk anchors moved with their glyph, `kern` and hinting dropped, advances
 and vertical metrics from the Word face. The Latin repertoire is Liberation Sans
 size-adjusted to the Word face's Latin advances (family manifests
-`jianjioffice-cordia.json` / `jianjioffice-sarabun.json`). Renamed per OFL 1.1 ("Noto"
+`jianjingoffice-cordia.json` / `jianjingoffice-sarabun.json`). Renamed per OFL 1.1 ("Noto"
 is a Reserved Font Name). `tests/thai-font-metrics.test.ts` holds the advance
 and ink contract; the line factors (1.147 / 1.31) live in `line-factors.json`.
 
@@ -281,9 +281,9 @@ Thai face; before, they fell to Liberation Sans' .notdef box.
 
 ## Bengali fallback
 
-| Font                      | Role                                         |
-| ------------------------- | -------------------------------------------- |
-| JianjiOffice Bengali (woff2) | Nirmala UI-metric stand-in, Regular and Bold |
+| Font                           | Role                                         |
+| ------------------------------ | -------------------------------------------- |
+| JianjingOffice Bengali (woff2) | Nirmala UI-metric stand-in, Regular and Bold |
 
 Source: Noto Sans Bengali Regular/Bold from [notofonts](https://github.com/notofonts/notofonts.github.io)
 (SIL OFL 1.1). Word for Mac renders Nirmala UI for real (M365 cloud font);
@@ -346,9 +346,9 @@ file carries the Latin repertoire; CJK and other scripts fall through the
 
 ## PUA blanker
 
-| Font                              | Role                                             |
-| --------------------------------- | ------------------------------------------------ |
-| JianjiOffice PUA Blank (woff2, 312B) | blank 1em glyph for all of U+E000-F8FF (BMP PUA) |
+| Font                                   | Role                                             |
+| -------------------------------------- | ------------------------------------------------ |
+| JianjingOffice PUA Blank (woff2, 312B) | blank 1em glyph for all of U+E000-F8FF (BMP PUA) |
 
 Generated from scratch by `tools/build-pua-blank-font.py` (no upstream font;
 two glyphs, both empty). Chromium never system-falls-back for Private Use
@@ -365,8 +365,8 @@ Every bundled face carries TrueType (glyf) outlines. Chromium's PDF backend
 (Skia, `printToPDF`) cannot embed CFF-flavoured faces: each glyph drawn with
 one lands in the exported PDF as a Type3 path procedure instead of an embedded
 font (no font name in the viewer, unreliable text selection and search).
-Noto Sans/Serif CJK SC and the three Noto-derived KR faces (JianjiOffice Sans KR,
-JianjiOffice Serif KR, JianjiOffice Che Latin KR) come from CFF sources, so the last
+Noto Sans/Serif CJK SC and the three Noto-derived KR faces (JianjingOffice Sans KR,
+JianjingOffice Serif KR, JianjingOffice Che Latin KR) come from CFF sources, so the last
 build step for them is `tools/convert-cff-to-glyf.py`: cu2qu at 1 font unit,
 glyph order, cmap, advances, OS/2, hhea/vhea, name and layout tables carried
 over byte for byte (the script asserts it), VORG dropped with each vertical
@@ -376,6 +376,6 @@ origin kept in vmtx. Only outlines change, so the OFL Reserved Font Name
 `tools/scale-kr-sans-latin-ink.py` and `tools/build-kr-che-latin-font.py`
 edit CFF charstrings: run them on a CFF build, then convert. Those charstrings
 also carried their own widths, which no longer matched the normalized hmtx
-(hangul 0.92em, `A` 1.275em in JianjiOffice Sans KR). Chromium on Windows
+(hangul 0.92em, `A` 1.275em in JianjingOffice Sans KR). Chromium on Windows
 measured the CFF faces with those widths (probe 2026-10-31) while macOS used
 hmtx; glyf has no widths of its own, so hmtx now holds on every platform.

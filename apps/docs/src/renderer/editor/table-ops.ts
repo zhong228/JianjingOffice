@@ -1207,7 +1207,7 @@ export function cellsBetween($anchor: ResolvedPos, $head: ResolvedPos): CellSele
 
 /**
  * A text selection running from one cell to another of the same table, as the block of cells
- * between them: Word's table commands act on those cells (zhong228/Jianjioffice#3312).
+ * between them: Word's table commands act on those cells (zhong228/JianjingOffice#3312).
  */
 export function draggedCellsSelection(state: EditorState): CellSelection | null {
   const sel = state.selection

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { dialogTitle } from '@jianjioffice/ui'
+import { dialogTitle } from '@jianjingoffice/ui'
 
 import { useI18n, type StringKey } from './i18n/locale'
 import { useErrorSlot, useInputError } from './error-slot'

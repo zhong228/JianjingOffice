@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { NumberSpin, dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { NumberSpin, dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 import type { TFunc } from './i18n/locale'
 import { FieldError, errorSlot } from './field-error'
 import { useModalDialog } from './modal-dialog'

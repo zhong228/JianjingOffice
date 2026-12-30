@@ -16,9 +16,9 @@ export const hi = {
   aiQcPageFailed: 'पेज {n}: जाँच विफल ({error})',
   aiQcPageSkipped: 'पेज {n}: स्वचालित लेआउट जाँच छोड़ दी गई',
   aiQcStopped: 'लेआउट जाँच रोक दी गई',
-  aiGskLoginBtn: 'JianjiOffice में साइन इन करें',
-  aiGskLoginOk: 'JianjiOffice में साइन इन हो गए',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'JianjingOffice में साइन इन करें',
+  aiGskLoginOk: 'JianjingOffice में साइन इन हो गए',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'AI सहायक खोलें',
   aiFactCheckBtn: 'AI तथ्य जाँच',
   aiFactCheckPrompt:
@@ -119,8 +119,7 @@ export const hi = {
   aiErrOverloaded: 'AI सेवा अभी व्यस्त है — कृपया थोड़ी देर बाद फिर से प्रयास करें',
   aiErrNetwork:
     'नेटवर्क समस्या: AI सेवा से कनेक्ट नहीं हो सका। कनेक्शन जांचें और फिर से प्रयास करें',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'अनुरोध भेजने में विफल: {msg}',
   aiErrGenerateFailed: 'जनरेशन विफल',
   aiErrRegenFailed: 'स्लाइड फिर से बनाने में विफल',

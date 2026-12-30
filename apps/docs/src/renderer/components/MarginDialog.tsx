@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { useModalKeys } from './modal-keys'
 import { LengthInput } from './LengthInput'
-import { SpinField } from '@jianjioffice/ui'
+import { SpinField } from '@jianjingoffice/ui'
 
 export interface PageMargins {
   top: number

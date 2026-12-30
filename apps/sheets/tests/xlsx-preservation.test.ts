@@ -4,8 +4,8 @@ import {
   applyPlanToXlsx,
   inventoryXlsx,
   readBasicWorkbook,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { ChangePlan } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { ChangePlan } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { buildCompatibilityFixture } from './fixture-builder'
 
 describe('XLSX preservation gateway', () => {

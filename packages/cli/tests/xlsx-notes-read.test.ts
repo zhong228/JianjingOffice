@@ -118,7 +118,7 @@ describe('sheet read: notes', () => {
       const r = await run(['sheet', 'read', bookPath, '--notes', '--json'])
       expect(r.code).toBe(0)
       expect(r.json().detail.notes).toEqual([
-        { sheet: 'Data', address: 'B2', author: 'JianjiOffice', text: 'Provisional figure' },
+        { sheet: 'Data', address: 'B2', author: 'JianjingOffice', text: 'Provisional figure' },
       ])
 
       const empty = await book(tempDir())

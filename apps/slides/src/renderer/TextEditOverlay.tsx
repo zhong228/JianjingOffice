@@ -17,10 +17,10 @@ import {
   isWideChar,
   SCRIPT_SIZE_RATIO,
   SMALL_CAP_SCALE,
-} from '@jianjioffice/pptx-render'
-import type { GlyphRun, ShapeRenderNode, TextLine } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
+import type { GlyphRun, ShapeRenderNode, TextLine } from '@jianjingoffice/pptx-render'
 import type { EditParagraph, EditRun, LinkTargetOp } from '../shared/ipc'
-import type { ThemeColorPick } from '@jianjioffice/ui'
+import type { ThemeColorPick } from '@jianjingoffice/ui'
 import { decodeLinkTarget, encodeLinkTarget } from '../shared/run-link'
 import { displayFontFamily, konvaBaselineDrop } from './konva-adapter'
 import { ZOOM_PREVIEW_EVENT } from './zoom-preview'
@@ -28,7 +28,7 @@ import {
   applyFontSizeStep,
   DEFAULT_FONT_SIZE_PT,
   type FontSizeStep,
-} from '@jianjioffice/pptx-ops/font-size'
+} from '@jianjingoffice/pptx-ops/font-size'
 import { bulletRunText } from './bullet-presets'
 import { CANVAS_COLORS } from './canvas-colors'
 import {

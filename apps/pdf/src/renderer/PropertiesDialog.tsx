@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactElement } from 'react'
 import type { PDFDocumentProxy } from 'pdfjs-dist'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import type { MetadataInput } from '../shared/ipc'
 import type { TFunc } from './i18n/locale'
 import { useModalDialog } from './modal-dialog'

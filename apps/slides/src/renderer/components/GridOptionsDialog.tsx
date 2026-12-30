@@ -1,7 +1,7 @@
 /** View › Grid and Guides › Grid Options…: snap to grid, the grid spacing, what shows on screen, and Set as Default */
 import { useId, useState } from 'react'
-import { Dropdown, fieldLabel, SpinField, stepOnGrid } from '@jianjioffice/ui'
-import { UNIT_STEP, type MeasurementUnit } from '@jianjioffice/ui/measurement'
+import { Dropdown, fieldLabel, SpinField, stepOnGrid } from '@jianjingoffice/ui'
+import { UNIT_STEP, type MeasurementUnit } from '@jianjingoffice/ui/measurement'
 import { FieldError } from './FieldError'
 import { useModalDialog } from './modal-dialog'
 import { onEnter } from './PickList'

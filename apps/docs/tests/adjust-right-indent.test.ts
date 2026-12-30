@@ -7,8 +7,13 @@
  */
 import { afterEach, describe, expect, it } from 'vitest'
 import { Editor } from '@tiptap/core'
-import type { ParsedDocFull, SectionInfo, StyleDisplay, StyleInfo } from '@jianjioffice/docx-engine'
-import { generateParagraphXml, mergePPrFormat, parseDocx } from '@jianjioffice/docx-engine'
+import type {
+  ParsedDocFull,
+  SectionInfo,
+  StyleDisplay,
+  StyleInfo,
+} from '@jianjingoffice/docx-engine'
+import { generateParagraphXml, mergePPrFormat, parseDocx } from '@jianjingoffice/docx-engine'
 import { upsertStyleXml } from '../../../packages/docx-engine/src/style-upsert'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { gridRightIndentPt } from '../src/renderer/char-grid'

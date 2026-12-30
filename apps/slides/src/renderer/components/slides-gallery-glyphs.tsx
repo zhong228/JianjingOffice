@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
-import { motionPathTokenRe } from '@jianjioffice/pptx-engine/anim-presets'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
+import { motionPathTokenRe } from '@jianjingoffice/pptx-engine/anim-presets'
 import type { AnimEffectKind, TransitionKind } from '../../shared/ipc'
 import { motionPathBox } from '../anim-gallery'
 

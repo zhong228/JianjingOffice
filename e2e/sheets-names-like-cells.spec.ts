@@ -80,20 +80,20 @@ interface Facade {
 }
 
 test('sheets: names like YTD2024 and sums over sheets survive an inserted row', async () => {
-  const path = join(await mkdtemp(join(tmpdir(), 'jianjioffice-names-')), 'budget.xlsx')
+  const path = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-names-')), 'budget.xlsx')
   await writeFile(path, await workbook())
   const launched = await launchShell({
     onboardingSeen: true,
     videoDir: 'sheets-names-like-cells',
     openFile: path,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
   })
   try {
     const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
     const values = (insertAt?: number): Promise<unknown> =>
       sheets.evaluate((insertAt) => {
-        const debug = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+          .__jianjingofficeDebug
         const sheet = debug?.univerAPI.getActiveWorkbook()?.getActiveSheet()
         if (insertAt !== undefined) sheet!.insertRowsBefore(insertAt, 1)
         return sheet?.getRange('C2:D6').getValues()

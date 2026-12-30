@@ -265,9 +265,9 @@ function blankAppPropertiesXml(): string {
   )
 }
 
-/** Application a new JianjiOffice document records in docProps/app.xml */
-export const NEW_DOCUMENT_APPLICATION = 'JianjiOffice'
-/** Template a new JianjiOffice document records (Word's own default) */
+/** Application a new JianjingOffice document records in docProps/app.xml */
+export const NEW_DOCUMENT_APPLICATION = 'JianjingOffice'
+/** Template a new JianjingOffice document records (Word's own default) */
 export const NEW_DOCUMENT_TEMPLATE = 'Normal.dotm'
 /**
  * OOXML AppVersion uses a two-component XX.YYYY value, not semver
@@ -286,7 +286,7 @@ export function w3cdtfStamp(date: Date): string {
  * Word-like core part of a freshly created document: no creator or other
  * people data, just the creation/modification stamp and revision 0 — the
  * template has not been saved anywhere yet, and the first save bumps the
- * revision to 1 the way Word's first Ctrl+S does (jianjioffice#2554).
+ * revision to 1 the way Word's first Ctrl+S does (jianjingoffice#2554).
  */
 export function newDocumentCorePropertiesXml(created: Date = new Date()): string {
   const stamp = w3cdtfStamp(created)
@@ -305,7 +305,7 @@ export function newDocumentCorePropertiesXml(created: Date = new Date()): string
 /** Word-like extended part of a freshly created document (no company/manager).
  *  `omitGeneratorFields` drops Application and AppVersion — the fields that name
  *  the generating tool — while the harmless Word-default Template stays
- *  (jianjioffice#2554: consumers that must not look machine-generated then skip a
+ *  (jianjingoffice#2554: consumers that must not look machine-generated then skip a
  *  set_properties pass). */
 export function newDocumentAppPropertiesXml(
   opts: {

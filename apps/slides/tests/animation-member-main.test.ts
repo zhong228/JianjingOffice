@@ -5,8 +5,8 @@ import {
   type GroupElement,
   type OpenedPptx,
   type Slide,
-} from '@jianjioffice/pptx-engine'
-import { buildRenderSlide } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide } from '@jianjingoffice/pptx-render'
 import { describe, expect, it } from 'vitest'
 import { animBuildOf } from '../src/main/anim-text'
 import { animRefs } from '../src/main/anim-targets'

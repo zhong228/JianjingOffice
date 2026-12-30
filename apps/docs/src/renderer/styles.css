@@ -1,6 +1,6 @@
 /* Per-app accent (word-blue family) + docs-only tokens.
  * Chrome tokens (surface/text/border/…, AI panel --color-*) come from
- * @jianjioffice/ui/tokens.css; nothing here may shadow those names. */
+ * @jianjingoffice/ui/tokens.css; nothing here may shadow those names. */
 :root {
   /* the Docs app icon's blue (shell tab / file-docx badge), so the selected
    * tab, toggled controls and the icon read as one blue */
@@ -523,7 +523,7 @@ button {
 
 /* While a popover is open the row must deliver presses (drag regions swallow
    them), so outside-press dismissal can see presses on the blank band */
-html.jianjioffice-popover-open .ribbon-tabs {
+html.jianjingoffice-popover-open .ribbon-tabs {
   -webkit-app-region: no-drag;
 }
 
@@ -781,15 +781,15 @@ html.jianjioffice-popover-open .ribbon-tabs {
   box-shadow: var(--docs-shadow-badge);
 }
 
-/* JianjiOffice brand logo (Ribbon AI button and AI panel title) */
-.jianjioffice-badge {
+/* JianjingOffice brand logo (Ribbon AI button and AI panel title) */
+.jianjingoffice-badge {
   display: block;
   width: 22px;
   height: 22px;
   border-radius: 50%;
 }
 
-.ai-panel-title .jianjioffice-badge {
+.ai-panel-title .jianjingoffice-badge {
   width: 18px;
   height: 18px;
 }
@@ -824,7 +824,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
 }
 
 /* Slim visible scrollbar so mouse users can reach overflowed groups
-   (zhong228/Jianjioffice#55 precedent from the sheets ribbon). */
+   (zhong228/JianjingOffice#55 precedent from the sheets ribbon). */
 .ribbon-body::-webkit-scrollbar {
   height: 5px;
 }
@@ -1173,7 +1173,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
   background: var(--active-bg);
 }
 
-/* The JianjiOffice AI entry keeps a black label even while the panel is open. */
+/* The JianjingOffice AI entry keeps a black label even while the panel is open. */
 .rb-big.ai-entry.active {
   color: var(--text);
 }
@@ -1659,7 +1659,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
   background: var(--hover);
 }
 
-/* Anchor positioning for the shared Word-style color panel (@jianjioffice/ui
+/* Anchor positioning for the shared Word-style color panel (@jianjingoffice/ui
    .gcp-palette draws the chrome; this only places it under its trigger). */
 .docs-color-pop {
   position: fixed;
@@ -1694,7 +1694,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
 }
 
 /* line spacing dropdown */
-/* Home-tab JianjiOffice AI entry: black circular "+" badge with a dropdown caret,
+/* Home-tab JianjingOffice AI entry: black circular "+" badge with a dropdown caret,
    brand label below (mirrors the sheets Home ribbon). */
 /* AI feature buttons next to the entry: purple glyphs, label below */
 .ai-feature-icon {
@@ -1712,7 +1712,7 @@ html.jianjioffice-popover-open .ribbon-tabs {
   height: 24px;
 }
 
-/* Home ▸ JianjiOffice AI ⌄ menu: the one-click AI actions, in their brand glyphs */
+/* Home ▸ JianjingOffice AI ⌄ menu: the one-click AI actions, in their brand glyphs */
 .spacing-menu.ai-menu button > svg {
   width: 16px;
   height: 16px;
@@ -3626,7 +3626,7 @@ th[data-rev-fmt] {
   user-select: none;
 }
 
-/* jianjioffice#2809: a paragraph ending in a line break (an empty one too) has
+/* jianjingoffice#2809: a paragraph ending in a line break (an empty one too) has
    its last line closed by the break. In flow the mark would open one more
    line, so it is lifted out of flow onto that line */
 .show-marks .doc-page :is(p, h1, h2, h3, h4):has(> br.ProseMirror-trailingBreak:last-child)::after {
@@ -3669,7 +3669,7 @@ th[data-rev-fmt] {
   content: '\2193';
 }
 
-/* non-breaking space mark (zhong228/Jianjioffice#2809): Word's ° over the
+/* non-breaking space mark (zhong228/JianjingOffice#2809): Word's ° over the
    character (formatting-marks.ts decorates it only while marks are on), out of
    flow so the space keeps its width */
 .show-marks .doc-page .doc-fmt-nbsp {
@@ -3693,7 +3693,7 @@ th[data-rev-fmt] {
   user-select: none;
 }
 
-/* space mark (jianjioffice#2809): Word's dot in every ordinary space, one path
+/* space mark (jianjingoffice#2809): Word's dot in every ordinary space, one path
    for the spaces near the viewport (space-marks.ts), laid over the text */
 .doc-fmt-spaces {
   display: none;
@@ -3721,7 +3721,7 @@ th[data-rev-fmt] {
   content: none;
 }
 
-/* header and footer marks (jianjioffice#2809): drawn over the strips from the
+/* header and footer marks (jianjingoffice#2809): drawn over the strips from the
    rendered text (hf-marks.ts), above a strip that is open for editing */
 .doc-fmt-hf {
   display: none;
@@ -3743,7 +3743,7 @@ th[data-rev-fmt] {
   user-select: none;
 }
 
-/* tab mark (zhong228/Jianjioffice#2809): Word's arrow at the start of each tab's
+/* tab mark (zhong228/JianjingOffice#2809): Word's arrow at the start of each tab's
    gap. Drawn over the gap, out of flow, so the tab keeps its advance and the
    line its height; ::before belongs to the tab's leader and wrap break. */
 .show-marks .doc-page .doc-tab {
@@ -6804,7 +6804,7 @@ th[data-rev-fmt] {
    on this span made the table-row cut measuring split a two-line row across
    pages. */
 .doc-balanced-space {
-  font-family: 'JianjiOffice Balanced Space';
+  font-family: 'JianjingOffice Balanced Space';
 }
 
 /* dark page in the light theme: Word's gray band around the dark paper — one
@@ -9892,7 +9892,7 @@ body.docs-pic-turning * {
 
 /* an exact line is the rule's height whatever sits on it (Word): a capped run
    box still sits on the run's own baseline-relative centre, so a larger run's
-   box rose above the strut and grew the line (jianjioffice issue 2798). A zero box
+   box rose above the strut and grew the line (jianjingoffice issue 2798). A zero box
    keeps the run's glyphs where they were and leaves the line to the strut.
    Text runs only (doc-style-css EXACT_RUN): a run laid out as a box of its own
    (horizontal in vertical, two lines in one, fitted text) and the stacked rows
@@ -11805,7 +11805,7 @@ body.docs-crop-active
   cursor: pointer;
 }
 
-/* a non-contiguous range added with ctrl/cmd+click (jianjioffice#2013): painted
+/* a non-contiguous range added with ctrl/cmd+click (jianjingoffice#2013): painted
    as a decoration, never as document data. The live selection is the
    browser's native highlight, so the system Highlight color makes the added
    ranges read as the same selection in both themes. */
@@ -12266,7 +12266,7 @@ body.docs-crop-active
   color: var(--color-brand-secondary);
 }
 
-/* in the composer footer the pill is one of the 36px controls (JianjiOffice's
+/* in the composer footer the pill is one of the 36px controls (JianjingOffice's
    toggle pill: a mark, then the label); the one in the selection row above
    keeps the small size */
 .ai-input-footer .ai-track-btn {
@@ -12283,7 +12283,7 @@ body.docs-crop-active
   flex-shrink: 0;
 }
 
-/* switched off it is still a live control: the secondary ink of JianjiOffice's
+/* switched off it is still a live control: the secondary ink of JianjingOffice's
    Auto Prompt toggle, a step darker than the grey kept for hints and disabled things */
 .ai-input-footer .ai-track-btn:not(.on) {
   border-color: var(--ai-chip-border);
@@ -12296,7 +12296,7 @@ body.docs-crop-active
   color: var(--color-text-secondary);
 }
 
-/* switched on: JianjiOffice's active toggle — a tenth of the blue behind, the blue itself on the outline and ink */
+/* switched on: JianjingOffice's active toggle — a tenth of the blue behind, the blue itself on the outline and ink */
 .ai-input-footer .ai-track-btn.on {
   border-color: var(--color-brand-secondary);
   background: color-mix(in srgb, var(--color-brand-secondary) 10%, transparent);
@@ -12591,7 +12591,7 @@ body.docs-crop-active
 .ai-attachments {
   display: flex;
   gap: 8px;
-  /* single row inside the prompt box, above the textarea (JianjiOffice composer style):
+  /* single row inside the prompt box, above the textarea (JianjingOffice composer style):
      extra images run past the box edge and scroll horizontally.
      scroll (not auto) + zero bottom padding: the always-present 4px scrollbar lane
      doubles as the bottom padding, so overflowing never grows the strip and
@@ -12699,7 +12699,7 @@ body.docs-crop-active
   background: var(--bg-content);
 }
 
-/* the type icon sits in its own bordered white tile, like the JianjiOffice card */
+/* the type icon sits in its own bordered white tile, like the JianjingOffice card */
 .ai-attachment-card-icon {
   display: flex;
   flex-shrink: 0;
@@ -13056,7 +13056,7 @@ body.docs-crop-active
   color: var(--text-dim);
 }
 
-/* Shared dropdown (@jianjioffice/ui gs-dd) app sizing: ribbon/table/page-number rows
+/* Shared dropdown (@jianjingoffice/ui gs-dd) app sizing: ribbon/table/page-number rows
    scope their own width/height; dialogs get theirs from dialog-base.css */
 .pgnum-row .gs-dd {
   width: 180px;
@@ -13267,7 +13267,7 @@ body.docs-crop-active
 }
 
 /* checkbox / radio rows: the native input is visually replaced by the .ctl
-   box (18px, black checked state per the JianjiOffice DS palette) */
+   box (18px, black checked state per the JianjingOffice DS palette) */
 .protect-dialog label.protect-check {
   position: relative;
   display: flex;
@@ -21213,7 +21213,7 @@ span[data-ea-brackets='curly']::after {
   color: var(--docs-pg-label);
 }
 
-/* The JianjiOffice mark is a solid brand badge (fill: currentColor), not a line
+/* The JianjingOffice mark is a solid brand badge (fill: currentColor), not a line
    glyph: in the grey glyph ink above it read as a disabled control, worst on
    the pressed plate. Keep it full-strength text ink. Only the bare mark — the
    AI feature icons beside it sit in .ai-feature-icon and keep their colours. */
@@ -21227,7 +21227,7 @@ span[data-ea-brackets='curly']::after {
 }
 
 /* AI pane: a white reading surface, as the assistant panes of Word, Google
-   Docs and JianjiOffice are; the hairlines are the chrome's */
+   Docs and JianjingOffice are; the hairlines are the chrome's */
 .ai-panel {
   border-left-color: var(--docs-pg-hairline);
   border-right-color: var(--docs-pg-hairline);
@@ -21421,7 +21421,7 @@ span[data-ea-brackets='curly']::after {
 }
 
 /* fixed glyph row (22px glyph + 3px plate padding each side), so a smaller
-   glyph (JianjiOffice, Styles) centres on the same line and never lifts its
+   glyph (JianjingOffice, Styles) centres on the same line and never lifts its
    caption */
 .ribbon-body .rb-big-icon {
   min-height: 28px;
@@ -21686,7 +21686,7 @@ span[data-ea-brackets='curly']::after {
   stroke: currentColor;
 }
 
-/* JianjiOffice's mark is a solid square: at 22px it outweighs the ~14px line
+/* JianjingOffice's mark is a solid square: at 22px it outweighs the ~14px line
    glyphs around it. 18px reads at the same weight (width unchanged). */
 .ribbon-body .rb-big-icon > svg[width='26'] {
   width: 18px;
@@ -21694,7 +21694,7 @@ span[data-ea-brackets='curly']::after {
   margin: 0 4px;
 }
 
-/* …except on the JianjiOffice AI entry itself: the brand badge leads the band
+/* …except on the JianjingOffice AI entry itself: the brand badge leads the band
    at 24px, on a 32px plate like its Fluent neighbours (Convert, Paste) */
 .ribbon-body .rb-big.ai-entry .rb-big-icon > svg[width='26'] {
   width: 24px;
@@ -22171,7 +22171,7 @@ span[data-ea-brackets='curly']::after {
 
 /* ---- no scrollbar under the band ----
  * An overflowing band is reached through the edge arrows
- * (@jianjioffice/ui ribbon-edge-scroll), the trackpad or the wheel. The 5px lane
+ * (@jianjingoffice/ui ribbon-edge-scroll), the trackpad or the wheel. The 5px lane
  * the scrollbar kept reserved goes back into the bottom padding, so the
  * content box, and with it every row line, stays where it was. */
 .ribbon-body::-webkit-scrollbar {
@@ -22573,7 +22573,7 @@ span[data-ea-brackets='curly']::after {
 }
 
 /* the glyphs' fill and stroke classes (.wd-f-* / .wd-s-*) live in
-   @jianjioffice/ui/word-glyph.css with the --wd-ico-* tokens */
+   @jianjingoffice/ui/word-glyph.css with the --wd-ico-* tokens */
 
 /* Insert > Pages / Links: the wide stacks carry Word's 32px glyph like the big
    buttons beside them; collapsed to a plain stack they draw it at 16px on the
@@ -22931,7 +22931,7 @@ span[data-ea-brackets='curly']::after {
   background: var(--docs-pg-hover);
 }
 
-/* ---- Home ▸ JianjiOffice AI split ----
+/* ---- Home ▸ JianjingOffice AI split ----
  * Its caption is wider than its glyph, so as a Paste-style split the glyph
  * button took the caption's width and the ⌄ landed a caption-width away from
  * the badge. Here glyph and ⌄ sit side by side and the caption
@@ -23456,7 +23456,7 @@ span[data-ea-brackets='curly']::after {
   padding-bottom: 2px;
 }
 
-/* ---- the JianjiOffice entry holds still across editors ----
+/* ---- the JianjingOffice entry holds still across editors ----
  * It leads the band in every editor, so switching tabs must not move it: a
  * tight band keeps the entry's own inset, and compact density draws the mark
  * at 20px on the same spot everywhere. Change these numbers in all six. */

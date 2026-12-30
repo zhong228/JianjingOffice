@@ -3,22 +3,22 @@ import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { run, tempDir } from './helpers'
 
-const LAUNCHER = resolve(__dirname, '..', 'bin', 'jianjioffice')
+const LAUNCHER = resolve(__dirname, '..', 'bin', 'jianjingoffice')
 
 function fakeMachine(agents: string[]) {
   const home = tempDir()
   for (const dot of agents) mkdirSync(join(home, dot), { recursive: true })
-  return { home, env: { JIANJIOFFICE_HOME: home } as NodeJS.ProcessEnv }
+  return { home, env: { JIANJINGOFFICE_HOME: home } as NodeJS.ProcessEnv }
 }
 
 const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf-8'))
 
-describe('jianjioffice mcp list', () => {
-  it('shows every agent, detected or not, and whether jianjioffice is registered', async () => {
+describe('jianjingoffice mcp list', () => {
+  it('shows every agent, detected or not, and whether jianjingoffice is registered', async () => {
     const m = fakeMachine(['.cursor', '.gemini'])
     writeFileSync(
       join(m.home, '.gemini', 'settings.json'),
-      JSON.stringify({ mcpServers: { jianjioffice: { command: LAUNCHER, args: ['mcp'] } } }),
+      JSON.stringify({ mcpServers: { jianjingoffice: { command: LAUNCHER, args: ['mcp'] } } }),
     )
     const r = await run(['mcp', 'list', '--json'], { env: m.env })
     expect(r.code).toBe(0)
@@ -54,7 +54,7 @@ describe('jianjioffice mcp list', () => {
   })
 })
 
-describe('jianjioffice mcp install', () => {
+describe('jianjingoffice mcp install', () => {
   it('merges into an existing JSON config, keeping other servers, and is idempotent', async () => {
     const m = fakeMachine(['.cursor'])
     const file = join(m.home, '.cursor', 'mcp.json')
@@ -76,7 +76,7 @@ describe('jianjioffice mcp install', () => {
     expect(JSON.parse(text)).toEqual({
       mcpServers: {
         other: { url: 'https://x.test/mcp' },
-        jianjioffice: { type: 'stdio', command: LAUNCHER, args: ['mcp'] },
+        jianjingoffice: { type: 'stdio', command: LAUNCHER, args: ['mcp'] },
       },
       theme: 'dark',
     })
@@ -99,8 +99,8 @@ describe('jianjioffice mcp install', () => {
       registered: true,
       compactSchemas: true,
     })
-    expect(readJson(file).mcpServers.jianjioffice.env).toMatchObject({
-      JIANJIOFFICE_MCP_COMPACT_SCHEMAS: '1',
+    expect(readJson(file).mcpServers.jianjingoffice.env).toMatchObject({
+      JIANJINGOFFICE_MCP_COMPACT_SCHEMAS: '1',
     })
 
     const listed = await run(['mcp', 'list', '--json'], { env: m.env })
@@ -124,7 +124,9 @@ describe('jianjioffice mcp install', () => {
       status: 'updated',
       compactSchemas: false,
     })
-    expect(readJson(file).mcpServers.jianjioffice.env?.JIANJIOFFICE_MCP_COMPACT_SCHEMAS).toBeUndefined()
+    expect(
+      readJson(file).mcpServers.jianjingoffice.env?.JIANJINGOFFICE_MCP_COMPACT_SCHEMAS,
+    ).toBeUndefined()
   })
 
   it('lists a Cordis entry that asks for compact schemas as registered', async () => {
@@ -140,7 +142,7 @@ describe('jianjioffice mcp install', () => {
       status: 'updated',
       compactSchemas: true,
     })
-    expect(readFileSync(file, 'utf-8')).toContain("JIANJIOFFICE_MCP_COMPACT_SCHEMAS: '1'")
+    expect(readFileSync(file, 'utf-8')).toContain("JIANJINGOFFICE_MCP_COMPACT_SCHEMAS: '1'")
     const listed = await run(['mcp', 'list', '--json'], { env: m.env })
     expect(listed.json().detail.agents.find((a: any) => a.agent === 'dsh')).toMatchObject({
       status: 'registered',
@@ -159,7 +161,7 @@ describe('jianjioffice mcp install', () => {
     const r = await run(['mcp', 'install', 'windsurf', '--json'], { env: m.env })
     expect(r.code).toBe(0)
     expect(readJson(join(m.home, '.codeium', 'windsurf', 'mcp_config.json'))).toEqual({
-      mcpServers: { jianjioffice: { command: LAUNCHER, args: ['mcp'] } },
+      mcpServers: { jianjingoffice: { command: LAUNCHER, args: ['mcp'] } },
     })
   })
 
@@ -175,7 +177,7 @@ describe('jianjioffice mcp install', () => {
     expect(first.json().detail.agents[0].status).toBe('installed')
     expect(readFileSync(file, 'utf-8')).toBe(
       'model = "gpt-5"\n\n[mcp_servers.other]\ncommand = "npx"\nargs = ["-y", "x"]\n\n' +
-        `[mcp_servers.jianjioffice]\ncommand = ${JSON.stringify(LAUNCHER)}\nargs = ["mcp"]\n`,
+        `[mcp_servers.jianjingoffice]\ncommand = ${JSON.stringify(LAUNCHER)}\nargs = ["mcp"]\n`,
     )
     expect(
       (await run(['mcp', 'install', 'codex', '--json'], { env: m.env })).json().detail.agents[0]
@@ -184,21 +186,21 @@ describe('jianjioffice mcp install', () => {
 
     writeFileSync(
       file,
-      '[mcp_servers.jianjioffice]\ncommand = "/old/JianjiOffice.app/Contents/Resources/cli/jianjioffice"\nargs = ["mcp"]\n\n' +
-        '[mcp_servers.jianjioffice.env]\nFOO = "1"\n\n[mcp_servers.other]\ncommand = "npx"\n\n[projects."/tmp/x"]\ntrust_level = "trusted"\n',
+      '[mcp_servers.jianjingoffice]\ncommand = "/old/JianjingOffice.app/Contents/Resources/cli/jianjingoffice"\nargs = ["mcp"]\n\n' +
+        '[mcp_servers.jianjingoffice.env]\nFOO = "1"\n\n[mcp_servers.other]\ncommand = "npx"\n\n[projects."/tmp/x"]\ntrust_level = "trusted"\n',
     )
     const listed = await run(['mcp', 'list', '--json'], { env: m.env })
     expect(listed.json().detail.agents.find((a: any) => a.agent === 'codex')).toMatchObject({
       status: 'stale',
       registered: true,
-      command: '/old/JianjiOffice.app/Contents/Resources/cli/jianjioffice',
+      command: '/old/JianjingOffice.app/Contents/Resources/cli/jianjingoffice',
     })
     const replaced = await run(['mcp', 'install', 'codex', '--json'], { env: m.env })
     expect(replaced.code).toBe(0)
     expect(replaced.json().detail.agents[0].status).toBe('updated')
     expect(readFileSync(file, 'utf-8')).toBe(
       '[mcp_servers.other]\ncommand = "npx"\n\n[projects."/tmp/x"]\ntrust_level = "trusted"\n\n' +
-        `[mcp_servers.jianjioffice]\ncommand = ${JSON.stringify(LAUNCHER)}\nargs = ["mcp"]\n`,
+        `[mcp_servers.jianjingoffice]\ncommand = ${JSON.stringify(LAUNCHER)}\nargs = ["mcp"]\n`,
     )
   })
 
@@ -206,12 +208,12 @@ describe('jianjioffice mcp install', () => {
     const m = fakeMachine(['.cursor', '.codex'])
     const file = join(m.home, '.cursor', 'mcp.json')
     const before = JSON.stringify({
-      mcpServers: { jianjioffice: { command: 'npx', args: ['other'] } },
+      mcpServers: { jianjingoffice: { command: 'npx', args: ['other'] } },
     })
     writeFileSync(file, before)
     writeFileSync(
       join(m.home, '.codex', 'config.toml'),
-      '[mcp_servers.jianjioffice]\nurl = "https://x.test"\n',
+      '[mcp_servers.jianjingoffice]\nurl = "https://x.test"\n',
     )
 
     const r = await run(['mcp', 'install', 'cursor', '--json'], { env: m.env })
@@ -237,7 +239,7 @@ describe('jianjioffice mcp install', () => {
     const forced = await run(['mcp', 'install', 'cursor', '--force', '--json'], { env: m.env })
     expect(forced.code).toBe(0)
     expect(forced.json().detail.agents[0].status).toBe('updated')
-    expect(readJson(file).mcpServers.jianjioffice.command).toBe(LAUNCHER)
+    expect(readJson(file).mcpServers.jianjingoffice.command).toBe(LAUNCHER)
   })
 
   it('install all writes only detected agents; an undetected agent needs --force', async () => {
@@ -252,13 +254,17 @@ describe('jianjioffice mcp install', () => {
         .sort(),
     ).toEqual(['copilot', 'gemini', 'opencode'])
     expect(rows.filter((a: any) => a.status === 'not_detected').length).toBe(6)
-    expect(readJson(join(m.home, '.copilot', 'mcp-config.json')).mcpServers.jianjioffice).toEqual({
-      type: 'local',
-      command: LAUNCHER,
-      args: ['mcp'],
-      tools: ['*'],
-    })
-    expect(readJson(join(m.home, '.config', 'opencode', 'opencode.json')).mcp.jianjioffice).toEqual({
+    expect(readJson(join(m.home, '.copilot', 'mcp-config.json')).mcpServers.jianjingoffice).toEqual(
+      {
+        type: 'local',
+        command: LAUNCHER,
+        args: ['mcp'],
+        tools: ['*'],
+      },
+    )
+    expect(
+      readJson(join(m.home, '.config', 'opencode', 'opencode.json')).mcp.jianjingoffice,
+    ).toEqual({
       type: 'local',
       command: [LAUNCHER, 'mcp'],
       enabled: true,
@@ -286,7 +292,7 @@ describe('jianjioffice mcp install', () => {
     expect(r.code).toBe(0)
     expect(r.json().detail.agents[0].status).toBe('installed')
     const patch = readFileSync(join(m.home, '.dsh', 'cordis.patch.yml'), 'utf-8')
-    expect(patch).toContain('id: mcp-jianjioffice')
+    expect(patch).toContain('id: mcp-jianjingoffice')
     expect(patch).toContain("name: '@deepseek-ai/dsh-mcp-client'")
     expect(patch).toContain(`command: ${LAUNCHER}`)
   })
@@ -304,7 +310,7 @@ describe('jianjioffice mcp install', () => {
     expect(readJson(file)).toEqual({
       mcpServers: {
         other,
-        jianjioffice: { command: LAUNCHER, args: ['mcp'], timeout_ms: 180_000 },
+        jianjingoffice: { command: LAUNCHER, args: ['mcp'], timeout_ms: 180_000 },
       },
     })
     const again = await run(['mcp', 'install', 'atomcode', '--json'], { env })
@@ -322,7 +328,7 @@ describe('jianjioffice mcp install', () => {
     const r = await run(['mcp', 'install', 'atomcode', '--json'], { env: m.env })
     expect(r.code).toBe(0)
     expect(Object.keys(readJson(file))).toEqual(['servers'])
-    expect(readJson(file).servers).toMatchObject({ other, jianjioffice: { command: LAUNCHER } })
+    expect(readJson(file).servers).toMatchObject({ other, jianjingoffice: { command: LAUNCHER } })
     const listed = await run(['mcp', 'list', '--json'], { env: m.env })
     expect(listed.json().detail.agents.find((a: any) => a.agent === 'atomcode').status).toBe(
       'registered',
@@ -341,7 +347,7 @@ describe('jianjioffice mcp install', () => {
     expect(readJson(file)).toEqual({
       numStartups: 3,
       projects: { '/p': { mcpServers: {} } },
-      mcpServers: { jianjioffice: { type: 'stdio', command: LAUNCHER, args: ['mcp'] } },
+      mcpServers: { jianjingoffice: { type: 'stdio', command: LAUNCHER, args: ['mcp'] } },
     })
 
     const custom = join(m.home, 'cc-config')
@@ -349,7 +355,7 @@ describe('jianjioffice mcp install', () => {
     const env = { ...m.env, CLAUDE_CONFIG_DIR: custom }
     const r2 = await run(['mcp', 'install', 'claude-code', '--json'], { env })
     expect(r2.code).toBe(0)
-    expect(readJson(join(custom, '.claude.json')).mcpServers.jianjioffice.command).toBe(LAUNCHER)
+    expect(readJson(join(custom, '.claude.json')).mcpServers.jianjingoffice.command).toBe(LAUNCHER)
   })
 
   it('--dir points one agent at a custom config folder, resolved against the working directory', async () => {
@@ -364,7 +370,7 @@ describe('jianjioffice mcp install', () => {
       status: 'installed',
       config: join(m.home, 'cfg', 'settings.json'),
     })
-    expect(readJson(join(m.home, 'cfg', 'settings.json')).mcpServers.jianjioffice.args).toEqual([
+    expect(readJson(join(m.home, 'cfg', 'settings.json')).mcpServers.jianjingoffice.args).toEqual([
       'mcp',
     ])
     const all = await run(['mcp', 'install', 'all', '--dir', 'cfg', '--json'], { env: m.env })
@@ -378,7 +384,7 @@ describe('jianjioffice mcp install', () => {
     const r = await run(['mcp', 'install', 'cursor', '--json'], { env: m.env })
     expect(r.code).toBe(2)
     expect(r.json().detail.status).toBe('manual')
-    expect(JSON.parse(r.json().detail.snippet).mcpServers.jianjioffice.command).toBe(LAUNCHER)
+    expect(JSON.parse(r.json().detail.snippet).mcpServers.jianjingoffice.command).toBe(LAUNCHER)
     expect(readFileSync(join(m.home, '.cursor', 'mcp.json'), 'utf-8')).toBe(
       '{ "mcpServers": { broken ',
     )
@@ -392,12 +398,12 @@ describe('jianjioffice mcp install', () => {
   })
 })
 
-describe('jianjioffice mcp install summaries', () => {
+describe('jianjingoffice mcp install summaries', () => {
   it('says what blocked the batch instead of claiming no agent was detected', async () => {
     const m = fakeMachine(['.cursor', '.gemini'])
     writeFileSync(
       join(m.home, '.cursor', 'mcp.json'),
-      JSON.stringify({ mcpServers: { jianjioffice: { command: 'npx' } } }),
+      JSON.stringify({ mcpServers: { jianjingoffice: { command: 'npx' } } }),
     )
     writeFileSync(join(m.home, '.gemini', 'settings.json'), '{ not json')
     const r = await run(['mcp', 'install', 'all', '--json'], { env: m.env })
@@ -425,11 +431,11 @@ describe('jianjioffice mcp install summaries', () => {
     const r = await run(['mcp', 'install', 'cursor', '--json'], { env: m.env })
     expect(r.code).toBe(0)
     expect(r.json().detail.agents[0].status).toBe('installed')
-    expect(readJson(file).mcpServers.jianjioffice.command).toBe(LAUNCHER)
+    expect(readJson(file).mcpServers.jianjingoffice.command).toBe(LAUNCHER)
   })
 })
 
-describe('jianjioffice mcp with a symlinked config', () => {
+describe('jianjingoffice mcp with a symlinked config', () => {
   it('writes through the link to its target and keeps the link', async () => {
     const m = fakeMachine(['.cursor', '.claude'])
     const store = join(m.home, 'dotfiles')
@@ -446,10 +452,10 @@ describe('jianjioffice mcp with a symlinked config', () => {
     expect(lstatSync(link).isSymbolicLink()).toBe(true)
     expect(readJson(target).mcpServers).toEqual({
       other: { command: 'x' },
-      jianjioffice: { type: 'stdio', command: LAUNCHER, args: ['mcp'] },
+      jianjingoffice: { type: 'stdio', command: LAUNCHER, args: ['mcp'] },
     })
     expect(lstatSync(join(m.home, '.claude.json')).isSymbolicLink()).toBe(true)
-    expect(readJson(claudeTarget).mcpServers.jianjioffice.command).toBe(LAUNCHER)
+    expect(readJson(claudeTarget).mcpServers.jianjingoffice.command).toBe(LAUNCHER)
 
     const u = await run(['mcp', 'uninstall', 'cursor', '--json'], { env: m.env })
     expect(u.json().detail.agents[0].status).toBe('removed')
@@ -458,7 +464,7 @@ describe('jianjioffice mcp with a symlinked config', () => {
   })
 })
 
-describe('jianjioffice mcp with a symlinked config directory', () => {
+describe('jianjingoffice mcp with a symlinked config directory', () => {
   it('follows a relative link from the real directory, not the lexical one', async () => {
     const m = fakeMachine([])
     const dotfiles = join(m.home, 'dotfiles')
@@ -472,19 +478,19 @@ describe('jianjioffice mcp with a symlinked config directory', () => {
     const r = await run(['mcp', 'install', 'cursor', '--json'], { env: m.env })
     expect(r.code).toBe(0)
     expect(r.json().detail.agents[0].status).toBe('installed')
-    expect(readJson(target).mcpServers.jianjioffice.command).toBe(LAUNCHER)
+    expect(readJson(target).mcpServers.jianjingoffice.command).toBe(LAUNCHER)
     expect(lstatSync(join(m.home, '.cursor')).isSymbolicLink()).toBe(true)
     expect(lstatSync(join(dotfiles, 'cursor', 'mcp.json')).isSymbolicLink()).toBe(true)
     expect(existsSync(join(m.home, 'store'))).toBe(false)
   })
 })
 
-describe('jianjioffice mcp uninstall', () => {
+describe('jianjingoffice mcp uninstall', () => {
   it('words refusals for removing, not writing', async () => {
     const m = fakeMachine(['.gemini', '.cursor'])
     writeFileSync(
       join(m.home, '.gemini', 'settings.json'),
-      JSON.stringify({ mcpServers: { jianjioffice: { command: 'npx' } } }),
+      JSON.stringify({ mcpServers: { jianjingoffice: { command: 'npx' } } }),
     )
     writeFileSync(join(m.home, '.cursor', 'mcp.json'), '{ broken')
     const absent = await run(['mcp', 'uninstall', 'codex', '--json'], { env: m.env })
@@ -497,17 +503,17 @@ describe('jianjioffice mcp uninstall', () => {
     expect(occupied.json().suggestion).toBe('repeat with --force to remove the foreign entry')
     const manual = await run(['mcp', 'uninstall', 'cursor', '--json'], { env: m.env })
     expect(manual.code).toBe(2)
-    expect(manual.json().suggestion).toBe('remove the jianjioffice entry from the file yourself')
+    expect(manual.json().suggestion).toBe('remove the jianjingoffice entry from the file yourself')
     expect(manual.json().detail.snippet).toBeUndefined()
     const all = await run(['mcp', 'uninstall', 'all', '--json'], { env: m.env })
     expect(all.json().warnings.map((w: any) => w.suggestion)).toEqual([
-      'remove the jianjioffice entry from the file yourself',
+      'remove the jianjingoffice entry from the file yourself',
       'repeat with --force to remove the foreign entry',
     ])
     expect(all.json().warnings[0].message).toContain('remove the entry by hand')
   })
 
-  it('removes only the jianjioffice key and leaves the rest of the file', async () => {
+  it('removes only the jianjingoffice key and leaves the rest of the file', async () => {
     const m = fakeMachine(['.cursor', '.codex'])
     const json = join(m.home, '.cursor', 'mcp.json')
     writeFileSync(
@@ -515,7 +521,7 @@ describe('jianjioffice mcp uninstall', () => {
       JSON.stringify({
         mcpServers: {
           other: { url: 'https://x.test/mcp' },
-          jianjioffice: { command: LAUNCHER, args: ['mcp'] },
+          jianjingoffice: { command: LAUNCHER, args: ['mcp'] },
         },
         theme: 'dark',
       }),
@@ -523,7 +529,7 @@ describe('jianjioffice mcp uninstall', () => {
     const toml = join(m.home, '.codex', 'config.toml')
     writeFileSync(
       toml,
-      `model = "gpt-5"\n\n[mcp_servers.jianjioffice]\ncommand = ${JSON.stringify(LAUNCHER)}\nargs = ["mcp"]\n\n[mcp_servers.other]\ncommand = "npx"\n`,
+      `model = "gpt-5"\n\n[mcp_servers.jianjingoffice]\ncommand = ${JSON.stringify(LAUNCHER)}\nargs = ["mcp"]\n\n[mcp_servers.other]\ncommand = "npx"\n`,
     )
     const r = await run(['mcp', 'uninstall', 'all', '--json'], { env: m.env })
     expect(r.code).toBe(0)
@@ -549,18 +555,18 @@ describe('jianjioffice mcp uninstall', () => {
   it('does not remove an entry that starts another program unless --force', async () => {
     const m = fakeMachine(['.gemini'])
     const file = join(m.home, '.gemini', 'settings.json')
-    writeFileSync(file, JSON.stringify({ mcpServers: { jianjioffice: { command: 'npx' } } }))
+    writeFileSync(file, JSON.stringify({ mcpServers: { jianjingoffice: { command: 'npx' } } }))
     const r = await run(['mcp', 'uninstall', 'gemini', '--json'], { env: m.env })
     expect(r.code).toBe(2)
     expect(r.json().detail.status).toBe('occupied')
-    expect(readJson(file).mcpServers.jianjioffice.command).toBe('npx')
+    expect(readJson(file).mcpServers.jianjingoffice.command).toBe('npx')
     const forced = await run(['mcp', 'uninstall', 'gemini', '--force', '--json'], { env: m.env })
     expect(forced.code).toBe(0)
     expect(readJson(file)).toEqual({ mcpServers: {} })
   })
 })
 
-describe('jianjioffice mcp argument parsing', () => {
+describe('jianjingoffice mcp argument parsing', () => {
   it('keeps serving flags and subcommands apart', async () => {
     const m = fakeMachine([])
     const mixed = await run(['mcp', 'install', 'all', '--http', '3000', '--json'], { env: m.env })

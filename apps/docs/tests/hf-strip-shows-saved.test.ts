@@ -14,7 +14,7 @@ import {
   type HfImage,
   type HfParagraph,
   type SectionSettings,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { hfEditorSlot } from '../src/renderer/components/HeaderFooterArea'
 import { hfPictureLines, hfStripGeom, makeGapHfEl } from '../src/renderer/editor/hf-dom'

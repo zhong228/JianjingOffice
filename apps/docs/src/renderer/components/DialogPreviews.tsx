@@ -1,6 +1,6 @@
 /** The samples Word draws in its dialogs: pictures of the dialog's present values, nothing to operate. */
 import { useLayoutEffect, useRef, type CSSProperties } from 'react'
-import type { FieldTableLeader, SectionSettings } from '@jianjioffice/docx-engine'
+import type { FieldTableLeader, SectionSettings } from '@jianjingoffice/docx-engine'
 import type { IndexTablesKind, TableSpec } from '../editor/index-tables'
 import type { TableFormat } from '../editor/table-formats'
 import { useI18n } from '../i18n/locale'

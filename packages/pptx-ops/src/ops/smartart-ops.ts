@@ -25,7 +25,7 @@ import {
   type DgmBranchChoice,
   type DgmNodeAction,
   type PassthroughElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   GuidedError,
   register,

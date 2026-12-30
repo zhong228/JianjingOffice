@@ -102,7 +102,7 @@ describe('documentToMarkdown', () => {
       content: '<p></p>',
     })
     const png = 'data:image/png;base64,iVBORw0KGgo='
-    const lazy = 'jianjioffice-docx-media://abc/word/media/photo%201.jpeg'
+    const lazy = 'jianjingoffice-docx-media://abc/word/media/photo%201.jpeg'
     try {
       editor.commands.setContent({
         type: 'doc',
@@ -161,10 +161,10 @@ describe('documentToMarkdown', () => {
       })
       expect(documentToMarkdown(editor)).toEqual({
         markdown:
-          'see ![](__jianjioffice_media__/image1.png)\n\n' +
-          '![](__jianjioffice_media__/image2.jpeg)\n\n' +
-          '![](__jianjioffice_media__/image1.png)\n\n' +
-          '| tall | cell ![](__jianjioffice_media__/image1.png) |\n| --- | --- |\n|  | b2 |\n',
+          'see ![](__jianjingoffice_media__/image1.png)\n\n' +
+          '![](__jianjingoffice_media__/image2.jpeg)\n\n' +
+          '![](__jianjingoffice_media__/image1.png)\n\n' +
+          '| tall | cell ![](__jianjingoffice_media__/image1.png) |\n| --- | --- |\n|  | b2 |\n',
         images: [
           { name: 'image1.png', src: png },
           { name: 'image2.jpeg', src: lazy },

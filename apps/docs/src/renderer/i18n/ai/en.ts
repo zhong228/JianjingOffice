@@ -8,9 +8,9 @@ export const en = {
   aiStarterPolishAll: 'Make the tone more professional',
   aiStarterContinue: 'Continue writing from the end',
   aiStarterFillTemplate: 'Fill in the placeholders',
-  aiGskLoginBtn: 'Sign in to JianjiOffice',
-  aiGskLoginOk: 'Signed in to JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Sign in to JianjingOffice',
+  aiGskLoginOk: 'Signed in to JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'Open AI assistant',
   aiSummarizeBtn: 'AI Summarize',
   aiSummarizePrompt: 'Summarize the main content and key points of this document',
@@ -133,8 +133,7 @@ export const en = {
   aiOverloadedError: 'The AI service is busy right now — please try again in a moment',
   aiNetworkError:
     'Network problem: could not reach the AI service. Check your connection and try again',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiSumReadAttachment: 'Read attachment',
   aiSumImageAttachment: 'Image attachment {name}',
   aiSumRead: 'Read {name}',

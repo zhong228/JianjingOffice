@@ -5,7 +5,7 @@ import type {
   ThemeColors,
   ThemeFonts,
   ThemeFormat,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 
 /** Format > Document > Default…: the page setup new blank documents start with */
 export interface PageDefault {

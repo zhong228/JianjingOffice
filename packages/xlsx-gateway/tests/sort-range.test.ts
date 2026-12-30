@@ -122,7 +122,7 @@ describe('computeSortedRowOrder CJK text', () => {
   })
 
   it('is order-independent on a mixed Latin/bridge/Chinese column (transitivity)', () => {
-    // jianjioffice#3310's column mixes pure-Latin rows, Latin-prefixed CJK bridge
+    // jianjingoffice#3310's column mixes pure-Latin rows, Latin-prefixed CJK bridge
     // rows and pure-CJK rows. A pairwise dual-collator gate formed an
     // A < B < C < A cycle; every input permutation must now yield one order.
     const bridge = ['DOP \u5e73\u53f0 69', 'EU-BU 143', '\u8d22\u52a1\u4e2d\u5fc3 116']

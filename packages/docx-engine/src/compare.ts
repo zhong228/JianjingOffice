@@ -110,7 +110,7 @@ export const DEFAULT_COMPARE_SETTINGS: CompareSettings = {
 }
 
 export interface CompareOptions {
-  /** author recorded on every revision; default "JianjiOffice" */
+  /** author recorded on every revision; default "JianjingOffice" */
   author?: string
   /** ISO timestamp recorded on every revision; default: now */
   date?: string
@@ -218,7 +218,7 @@ interface Token {
 const PAIR_THRESHOLD = 0.6
 
 /** the author recorded when the caller names none */
-export const DEFAULT_COMPARE_AUTHOR = 'JianjiOffice'
+export const DEFAULT_COMPARE_AUTHOR = 'JianjingOffice'
 
 /**
  * Build the redline: the revised document with the differences marked as

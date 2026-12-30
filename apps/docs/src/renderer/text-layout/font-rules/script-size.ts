@@ -7,7 +7,7 @@ const HALF_SIZE_FACES = new Set(['simsun', 'nsimsun', 'simhei', 'kaiti', 'fangso
 
 /**
  * Share of its own size a raised or lowered run is drawn at. The Word export
- * of jianjioffice#3319 sets the scripts of 10.5pt runs in Times New Roman at
+ * of jianjingoffice#3319 sets the scripts of 10.5pt runs in Times New Roman at
  * 7pt; the OS/2 subscript size of that face, Arial, Calibri and Cambria is
  * 0.65em.
  */

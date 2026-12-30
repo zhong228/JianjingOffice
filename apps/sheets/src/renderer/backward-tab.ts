@@ -33,7 +33,7 @@ import { moveWouldWrap } from './selection-wrap-fix'
 import type { UniverRuntime } from './univer-state'
 
 export const MOVE_ENTER_TAB_COMMAND = 'sheet.command.move-selection-enter-tab'
-const COMMIT_EDIT_BACKWARD_ID = 'jianjioffice.command.commit-edit-backward'
+const COMMIT_EDIT_BACKWARD_ID = 'jianjingoffice.command.commit-edit-backward'
 
 type Selections = readonly ISelectionWithStyle[]
 

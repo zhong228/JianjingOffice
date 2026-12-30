@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentStreamCallbacks, AgentTransport } from '@jianjioffice/agent-core'
+import type { AgentStreamCallbacks, AgentTransport } from '@jianjingoffice/agent-core'
 import {
   buildPageWriterRequest,
   extractPageHtml,

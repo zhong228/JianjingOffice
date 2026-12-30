@@ -20,13 +20,13 @@ import {
   type SkillLedger,
 } from '../src/agent-skills'
 
-const skillText = (version: string, body = 'Run `jianjioffice --version` first.') =>
-  `---\nname: jianjioffice\ndescription: test\nmetadata:\n  version: ${version}\n  cli: '>=0.4.0'\n---\n\n${body}\n`
+const skillText = (version: string, body = 'Run `jianjingoffice --version` first.') =>
+  `---\nname: jianjingoffice\ndescription: test\nmetadata:\n  version: ${version}\n  cli: '>=0.4.0'\n---\n\n${body}\n`
 
 const bundled = (version = '1.2.0') => bundledSkillFrom(Buffer.from(skillText(version)))
 
 function home(): string {
-  return mkdtempSync(join(tmpdir(), 'jianjioffice-skills-'))
+  return mkdtempSync(join(tmpdir(), 'jianjingoffice-skills-'))
 }
 
 describe('detectAgents', () => {
@@ -67,7 +67,7 @@ describe('detectAgents', () => {
     expect(agentTarget('gemini', {}, h)).toBeNull()
     expect(agentTarget('copilot', {}, h)).toBeNull()
     expect(agentTarget('opencode', {}, h)).toBeNull()
-    // `jianjioffice mcp` still reaches the per-tool dotfolders
+    // `jianjingoffice mcp` still reaches the per-tool dotfolders
     expect(agentConfigDir('codex', {}, h)).toBe(join(h, '.codex'))
     expect(agentConfigDir('cursor', {}, h)).toBe(join(h, '.cursor'))
     expect(agentConfigDir('gemini', {}, h)).toBe(join(h, '.gemini'))
@@ -110,7 +110,7 @@ describe('detectAgents', () => {
 describe('parseSkillFrontmatter / compareVersions', () => {
   it('reads name and metadata.version', () => {
     expect(parseSkillFrontmatter(skillText('2.1.0'))).toEqual({
-      name: 'jianjioffice',
+      name: 'jianjingoffice',
       version: '2.1.0',
     })
     expect(parseSkillFrontmatter('---\nname: other\n---\nx')).toEqual({
@@ -137,7 +137,7 @@ describe('readInstallState', () => {
 
     // our install, current
     const path = installSkill(dir, b, ledger)
-    expect(path).toBe(join(dir, 'jianjioffice', 'SKILL.md'))
+    expect(path).toBe(join(dir, 'jianjingoffice', 'SKILL.md'))
     expect(readFileSync(path, 'utf-8')).toBe(b.text)
     expect(ledger[path]).toMatchObject({ version: '1.2.0', sha256: b.sha256, channel: 'app' })
     expect(readInstallState(dir, b, ledger)).toMatchObject({
@@ -176,7 +176,7 @@ describe('readInstallState', () => {
     // the folder holds something else
     writeFileSync(path, '---\nname: other-skill\n---\n')
     expect(readInstallState(dir, b, ledger).status).toBe('occupied')
-    mkdirSync(join(dir, 'jianjioffice', 'nested'))
+    mkdirSync(join(dir, 'jianjingoffice', 'nested'))
     writeFileSync(path, 'not a skill at all')
     expect(readInstallState(dir, b, ledger).status).toBe('occupied')
   })
@@ -188,16 +188,16 @@ describe('uninstallSkill', () => {
     const b = bundled()
     const ledger: SkillLedger = {}
     // foreign file: never touched
-    mkdirSync(join(dir, 'jianjioffice'), { recursive: true })
-    writeFileSync(join(dir, 'jianjioffice', 'SKILL.md'), skillText('1.0.0'))
+    mkdirSync(join(dir, 'jianjingoffice'), { recursive: true })
+    writeFileSync(join(dir, 'jianjingoffice', 'SKILL.md'), skillText('1.0.0'))
     expect(uninstallSkill(dir, ledger)).toBe(false)
-    expect(existsSync(join(dir, 'jianjioffice', 'SKILL.md'))).toBe(true)
+    expect(existsSync(join(dir, 'jianjingoffice', 'SKILL.md'))).toBe(true)
 
     const path = installSkill(dir, b, ledger)
-    writeFileSync(join(dir, 'jianjioffice', 'notes.txt'), 'mine')
+    writeFileSync(join(dir, 'jianjingoffice', 'notes.txt'), 'mine')
     expect(uninstallSkill(dir, ledger)).toBe(true)
     expect(existsSync(path)).toBe(false)
-    expect(existsSync(join(dir, 'jianjioffice', 'notes.txt'))).toBe(true)
+    expect(existsSync(join(dir, 'jianjingoffice', 'notes.txt'))).toBe(true)
     expect(ledger[path]).toBeUndefined()
 
     installSkill(dir, b, ledger)
@@ -205,17 +205,19 @@ describe('uninstallSkill', () => {
     const dir2 = join(home(), 'skills')
     const p2 = installSkill(dir2, b, ledger)
     expect(uninstallSkill(dir2, ledger)).toBe(true)
-    expect(existsSync(join(dir2, 'jianjioffice'))).toBe(false)
+    expect(existsSync(join(dir2, 'jianjingoffice'))).toBe(false)
     expect(existsSync(p2)).toBe(false)
   })
 })
 
 describe('buildSkillZip', () => {
-  it('holds jianjioffice/SKILL.md with the exact bundled bytes', async () => {
+  it('holds jianjingoffice/SKILL.md with the exact bundled bytes', async () => {
     const b = bundled('1.2.0')
     const zip = await JSZip.loadAsync(await buildSkillZip(b))
-    expect(Object.keys(zip.files).filter((f) => !zip.files[f]!.dir)).toEqual(['jianjioffice/SKILL.md'])
-    expect(await zip.file('jianjioffice/SKILL.md')!.async('string')).toBe(b.text)
+    expect(Object.keys(zip.files).filter((f) => !zip.files[f]!.dir)).toEqual([
+      'jianjingoffice/SKILL.md',
+    ])
+    expect(await zip.file('jianjingoffice/SKILL.md')!.async('string')).toBe(b.text)
   })
 })
 
@@ -227,8 +229,8 @@ describe('the legacy per-tool skill copies', () => {
     // a copy this app wrote in the old layout
     installSkill(join(h, '.codex', 'skills'), b, ledger)
     // a copy in a folder the ledger does not know: not ours to touch
-    mkdirSync(join(h, '.gemini', 'skills', 'jianjioffice'), { recursive: true })
-    writeFileSync(join(h, '.gemini', 'skills', 'jianjioffice', 'SKILL.md'), 'hand written\n')
+    mkdirSync(join(h, '.gemini', 'skills', 'jianjingoffice'), { recursive: true })
+    writeFileSync(join(h, '.gemini', 'skills', 'jianjingoffice', 'SKILL.md'), 'hand written\n')
 
     const found = findLegacySkillCopies(ledger, {}, h)
     expect(found.map((c) => c.agent)).toEqual(['codex'])
@@ -252,7 +254,7 @@ describe('the legacy per-tool skill copies', () => {
     expect(sweep.removed.map((c) => c.agent)).toEqual(['codex'])
     expect(sweep.kept.map((c) => c.agent)).toEqual(['cursor'])
     expect(existsSync(codexPath)).toBe(false)
-    expect(existsSync(join(h, '.codex', 'skills', 'jianjioffice'))).toBe(false)
+    expect(existsSync(join(h, '.codex', 'skills', 'jianjingoffice'))).toBe(false)
     expect(existsSync(cursorPath)).toBe(true)
     expect(ledger[codexPath]).toBeUndefined()
     expect(ledger[cursorPath]).toBeDefined()

@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 import { NodeSelection } from '@tiptap/pm/state'
-import type { ThemeColors } from '@jianjioffice/docx-engine'
+import type { ThemeColors } from '@jianjingoffice/docx-engine'
 import { getActiveSubEditor } from '../editor/active-editor'
 import { PictureFormatPane } from './PictureFormatPane'
 import { TextFormatPane } from './TextFormatPane'

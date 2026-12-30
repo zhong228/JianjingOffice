@@ -4,7 +4,7 @@
  * taller than the picture, with the paragraph's own spacing.
  */
 import { describe, expect, it } from 'vitest'
-import type { HfImage, HfParagraph, SectionSettings } from '@jianjioffice/docx-engine'
+import type { HfImage, HfParagraph, SectionSettings } from '@jianjingoffice/docx-engine'
 import {
   HF_PICTURE_LINE_EXTRA_PX,
   hfFlowSpacingPx,

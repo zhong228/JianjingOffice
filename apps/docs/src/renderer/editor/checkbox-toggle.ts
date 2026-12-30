@@ -1,7 +1,7 @@
 import { Extension } from '@tiptap/core'
 import type { Mark as PmMark } from '@tiptap/pm/model'
 import { Plugin, TextSelection, type EditorState, type Transaction } from '@tiptap/pm/state'
-import { sdtCheckboxGlyphs } from '@jianjioffice/docx-engine'
+import { sdtCheckboxGlyphs } from '@jianjingoffice/docx-engine'
 import { TRACK_IGNORE } from './revisions'
 import { SECTION_GUARD_PASS } from './section-edit-guard'
 

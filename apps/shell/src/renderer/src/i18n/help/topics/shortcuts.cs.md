@@ -18,7 +18,6 @@ Každý editor má vlastní přiřazení kláves a funguje všude jen několik z
 - **Přepínač pásu je `Ctrl+F1`, nebo `⌥⌘R` na macOS.** Samotné `F1` nic neudělá — F1 je příručka a klávesa pásu ji záměrně nesdílí. `Ctrl+F1` se na macOS také přijímá, ale `⌥⌘R` je klávesa, kterou používá Office pro Mac.
 - **List Klávesové zkratky existuje jen ve Wordu** (`⌘/`). Vypisuje přesně tabulku Wordu níže. Jiný editor ho nemá.
 
-
 - **`⌘O`, `⌘S` a `⌘P` jsou v každém editoru implementované samostatně** a nechovají se úplně stejně. `⌘P` ve Wordu nejdřív sestaví náhled tisku, aby jeden vytištěný list odpovídal jedné stránce na obrazovce; v PDF otevře tiskové dialogové okno PDF; Sheets a Slides mají zase vlastní.
 - **Zbytek je per aplikace.** Když je aktivní panel Wordu, `⌘B` je tučné písmo Wordu. Když je aktivní Slides, `⌘B` je tučné písmo Slides a menu, do kterého patří, není to, na které jste zvyklí. Tam, kde přiřazení funguje jen s výběrem nebo v konkrétním podokně, uvádí to sloupec Akce.
 
@@ -26,7 +25,7 @@ Každý editor má vlastní přiřazení kláves a funguje všude jen několik z
 
 - Sloupec macOS používá známé symboly: `⌘` Command, `⌥` Option, `⇧` Shift, `⌃` Control.
 - Sloupec Windows / Linux je vypisuje slovy: `Ctrl`, `Alt`, `Shift`.
-- Tam, kde JianjiOffice na dvou platformách skutečně potřebuje různé klávesy, tabulka to ukazuje. Běžné případy jsou `⌃H` pro Najít a nahradit (macOS má `⌘H` pro Skrýt) a `⌥⌘G` pro Přejít na.
+- Tam, kde JianjingOffice na dvou platformách skutečně potřebuje různé klávesy, tabulka to ukazuje. Běžné případy jsou `⌃H` pro Najít a nahradit (macOS má `⌘H` pro Skrýt) a `⌥⌘G` pro Přejít na.
 - Chord, který funguje jen s výběrem, je zapsaný ve sloupci Akce, ne v samostatném sloupci, aby tabulka měla pořád tři sloupce.
 
 ## Word
@@ -271,7 +270,7 @@ F1 otevírá **uživatelskou příručku**, ne tento seznam. List zkratek je ⌘
 
 ## Sheets
 
-JianjiOffice Sheets je mřížka kompatibilní s Excelem. Většina zkratek níže jsou zkratky Excelu, které už znáte.
+JianjingOffice Sheets je mřížka kompatibilní s Excelem. Většina zkratek níže jsou zkratky Excelu, které už znáte.
 
 > **Úpravy mají přednost.** Téměř každá zkratka v Sheets se během úpravy buňky nebo psaní do **řádku vzorců** ignoruje, aby psaní, pohyb kurzoru a Backspace si zachovaly svůj obvyklý význam při úpravě textu. Pokud klávesa jako by nic nedělala, zkontrolujte, jestli právě neupravujete: nejdřív stiskněte Esc nebo Enter a pak to zkuste znovu. Příkazy působící na výběr také nic nedělají, dokud je otevřené dialogové okno. Tam, kde je chord výjimkou z tohoto pravidla, uvádí to tabulka.
 
@@ -399,7 +398,7 @@ Zkratka filtru Excelu, Ctrl+Shift+L, na Windows ani Linuxu nedělá nic. Na macO
 
 ## Slides
 
-JianjiOffice Slides je editor prezentací ve stylu PowerPointu. Většina kláves dělá všude to samé, ale pár z nich mění význam podle fokusu — uvnitř textového pole, nebo když má fokus klávesnice **panel náhledů**, **panel osnovy** nebo **třídění snímků**. Tyto případy jsou ve sloupci Akce označené.
+JianjingOffice Slides je editor prezentací ve stylu PowerPointu. Většina kláves dělá všude to samé, ale pár z nich mění význam podle fokusu — uvnitř textového pole, nebo když má fokus klávesnice **panel náhledů**, **panel osnovy** nebo **třídění snímků**. Tyto případy jsou ve sloupci Akce označené.
 
 ### Soubor a aplikace
 
@@ -594,7 +593,7 @@ Escape rozvinuje jednu vrstvu po druhé — nejdřív otevřené dialogové okno
 
 ## Markdown
 
-JianjiOffice Markdown upravuje Markdown s živým náhledem vedle sebe.
+JianjingOffice Markdown upravuje Markdown s živým náhledem vedle sebe.
 
 ### Soubor a zobrazení
 
@@ -635,7 +634,7 @@ Použití prázdného vzorce místo toho smaže blok. Editor se také zavře př
 
 ## HTML
 
-JianjiOffice HTML zobrazuje editor kódu vedle živého náhledu. Klávesy, které působí na prvek stránky, fungují jen tehdy, když má samotný náhled fokus klávesnice.
+JianjingOffice HTML zobrazuje editor kódu vedle živého náhledu. Klávesy, které působí na prvek stránky, fungují jen tehdy, když má samotný náhled fokus klávesnice.
 
 ### Soubor a zobrazení zdroje
 

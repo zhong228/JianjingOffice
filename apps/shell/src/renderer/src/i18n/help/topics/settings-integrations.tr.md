@@ -4,7 +4,6 @@
 
 Giriş'in sol altındaki hesap satırı ayarlar panelini açar (oturum kapalıyken Oturum aç yazar). Altı bölümü vardır: Hesap, AI Modeli, AI Medya ve Arama, Genel, Tümleştirmeler ve Hakkında.
 
-
 AI modeli yapılandırmasının kendi makalesi vardır; **AI Medya ve Arama**, görsel oluşturma, görsel analizi, video analizi, web araması ve yerel dosya aramasını sağlayıcı bazında açtığınız yerdir.
 
 ## Dil
@@ -24,7 +23,7 @@ Açık / Koyu / Sistem. Sistem, işletim sisteminin görünümünü izler ve dü
 - **Tüm belgeleri otomatik kaydet** her düzenleyicide Otomatik Kaydet'i varsayılan olarak açar; tek bir pencere için yine de kapatabilirsiniz.
 - **Hariç tutulan klasörler** — bu klasörlerdeki dosyalar son kullanılanlar, arama ve oturum geri yükleme dışında tutulur.
 - **Ölçü birimi**, uygulamanın tamamı için bir kez ayarlanır ve her düzenleyici tarafından izlenir; seçimde beliren hareketli AI düzenleme çipi gizlenebilir ve son oturumun belgeleri ile pencere konumu açılışta geri yüklenir.
-- **Değiştir** düğmesiyle **Kayıt Konumu** ve .docx / .xlsx / .pptx dosyalarını JianjiOffice'e atamak için **Office belgeleri için varsayılan uygulama**.
+- **Değiştir** düğmesiyle **Kayıt Konumu** ve .docx / .xlsx / .pptx dosyalarını JianjingOffice'e atamak için **Office belgeleri için varsayılan uygulama**.
 
 ## AI Medya ve Arama
 
@@ -40,7 +39,7 @@ Anahtar değil — her yetenek ona hizmet eden satıcıyı seçer ve bir satıc�
 
 ## Varsayılan uygulama bağlamaları
 
-Ayarlar, JianjiOffice'i .docx / .xlsx / .pptx / .pdf ve benzerleri için işleyici olarak kaydedebilir (platform düzeyinde varsayılan uygulama kaydı; istendiğinde onaylayın).
+Ayarlar, JianjingOffice'i .docx / .xlsx / .pptx / .pdf ve benzerleri için işleyici olarak kaydedebilir (platform düzeyinde varsayılan uygulama kaydı; istendiğinde onaylayın).
 
 ## Üçüncü taraf bildirimleri ve güncellemeler
 
@@ -48,23 +47,22 @@ Ayarlar, JianjiOffice'i .docx / .xlsx / .pptx / .pdf ve benzerleri için işleyi
 - Yardım ▸ Güncellemeleri denetle: elle denetimi tetikler; daha yeni bir sürüm yükleme ister.
 - **Sessiz güncellemeler**: güncellemeler arka planda indirilip çıkışta kurulabilir ya da otomatik güncelleme denetimi tamamen kapatılabilir.
 
-## JianjiOffice oturum açma
+## JianjingOffice oturum açma
 
-- Oturum açma girişi (ayarlar veya bulut proje listesi) bir **cihaz kodu** akışı kullanır: JianjiOffice bir kod gösterir ve tarayıcıda oturum açma sayfasını açar; tamamlandığında otomatik olarak devam eder.
-- Oturum açma yalnızca şunlar için kullanılır: bulut proje listesi ve JianjiOffice'ın barındırılan modelleri. Onsuz her yerel özellik ve özel modeller çalışmaya devam eder.
-- Oturumu kapatma önce onay ister, ardından JianjiOffice hesabına bağlı tüm AI özelliklerinden (bulut projeleri ve barındırılan modeller) çıkış yapar; yerel özellikler çalışmaya devam eder.
+- Oturum açma girişi (ayarlar veya bulut proje listesi) bir **cihaz kodu** akışı kullanır: JianjingOffice bir kod gösterir ve tarayıcıda oturum açma sayfasını açar; tamamlandığında otomatik olarak devam eder.
+- Oturum açma yalnızca şunlar için kullanılır: bulut proje listesi ve JianjingOffice'ın barındırılan modelleri. Onsuz her yerel özellik ve özel modeller çalışmaya devam eder.
+- Oturumu kapatma önce onay ister, ardından JianjingOffice hesabına bağlı tüm AI özelliklerinden (bulut projeleri ve barındırılan modeller) çıkış yapar; yerel özellikler çalışmaya devam eder.
 
 ## MCP tümleştirmesi (ileri düzey kullanıcılar / AI istemcileri için)
 
-**Tümleştirmeler**, JianjiOffice'i bir kodlama aracısına bağlayan bölmedir ve kendi makalesi vardır: Bir kodlama aracısını bağlama. Kısa sürüm — bir yol seçin (komut satırı veya MCP), o bölümü izleyin, sonra yeni bir sohbet başlatıp sorun.
-
+**Tümleştirmeler**, JianjingOffice'i bir kodlama aracısına bağlayan bölmedir ve kendi makalesi vardır: Bir kodlama aracısını bağlama. Kısa sürüm — bir yol seçin (komut satırı veya MCP), o bölümü izleyin, sonra yeni bir sohbet başlatıp sorun.
 
 **Yerel HTTP sunucusu** altında uygulama sunucuyu kendisi çalıştırabilir — bir etkinleştirme anahtarı, bir bağlantı noktası — ve **Gelişmiş**, durum denetimi URL'si ile günlük dosyasını ekler. Yalnızca localhost üzerinde dinler.
 
 ## Komut satırı kopya kağıdı
 
-| Komut              | Ne yapar                      |
-| ------------------ | ----------------------------- |
-| `jianjioffice <file>` | bir dosya açar                |
-| `jianjioffice mcp`    | yerel MCP sunucusunu başlatır |
-| `jianjioffice --help` | tüm komutlar ve bayraklar     |
+| Komut                   | Ne yapar                      |
+| ----------------------- | ----------------------------- |
+| `jianjingoffice <file>` | bir dosya açar                |
+| `jianjingoffice mcp`    | yerel MCP sunucusunu başlatır |
+| `jianjingoffice --help` | tüm komutlar ve bayraklar     |

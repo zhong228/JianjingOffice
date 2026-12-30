@@ -88,7 +88,7 @@ describe('containsUnresolvedNames', () => {
     expect(containsUnresolvedNames("SUM(A1:B5,'My Sheet'!C1)-Data!A1:B5")).toBe(false)
   })
 
-  it('does not read error literals as defined names (jianjioffice#2024 sample)', () => {
+  it('does not read error literals as defined names (jianjingoffice#2024 sample)', () => {
     expect(containsUnresolvedNames('((D2*#REF!)+(E2))/C2')).toBe(false)
     expect(containsUnresolvedNames('#REF!')).toBe(false)
     expect(containsUnresolvedNames('IF(A1>0,#N/A,#DIV/0!)+#VALUE!+#NAME?+#NUM!+#NULL!')).toBe(false)

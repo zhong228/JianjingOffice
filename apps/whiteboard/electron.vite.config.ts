@@ -6,12 +6,12 @@ export default defineConfig({
     plugins: [
       externalizeDepsPlugin({
         exclude: [
-          '@jianjioffice/electron-utils',
-          '@jianjioffice/ai-provider',
-          '@jianjioffice/ai-search',
-          '@jianjioffice/i18n',
-          '@jianjioffice/ui',
-          '@jianjioffice/vsdx-reader',
+          '@jianjingoffice/electron-utils',
+          '@jianjingoffice/ai-provider',
+          '@jianjingoffice/ai-search',
+          '@jianjingoffice/i18n',
+          '@jianjingoffice/ui',
+          '@jianjingoffice/vsdx-reader',
           'zod',
         ],
       }),

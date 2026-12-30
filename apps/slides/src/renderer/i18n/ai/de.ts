@@ -17,9 +17,9 @@ export const de = {
   aiQcPageFailed: 'Seite {n}: Prüfung fehlgeschlagen ({error})',
   aiQcPageSkipped: 'Seite {n}: automatische Layoutprüfung übersprungen',
   aiQcStopped: 'Layoutprüfung gestoppt',
-  aiGskLoginBtn: 'Bei JianjiOffice anmelden',
-  aiGskLoginOk: 'Bei JianjiOffice angemeldet',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Bei JianjingOffice anmelden',
+  aiGskLoginOk: 'Bei JianjingOffice angemeldet',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'KI-Assistenten öffnen',
   aiFactCheckBtn: 'KI-Faktencheck',
   aiFactCheckPrompt:
@@ -123,8 +123,7 @@ export const de = {
   aiErrOverloaded: 'Der KI-Dienst ist derzeit überlastet — bitte gleich erneut versuchen',
   aiErrNetwork:
     'Netzwerkproblem: Der KI-Dienst ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'Senden der Anfrage fehlgeschlagen: {msg}',
   aiErrGenerateFailed: 'Generierung fehlgeschlagen',
   aiErrRegenFailed: 'Neuerstellung der Folie fehlgeschlagen',

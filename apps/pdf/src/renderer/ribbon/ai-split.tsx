@@ -1,10 +1,10 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { useDismissablePopover } from '@jianjioffice/ui'
-import { JianjiOfficeMark } from '../ai/AiPanel'
+import { useDismissablePopover } from '@jianjingoffice/ui'
+import { JianjingOfficeMark } from '../ai/AiPanel'
 import { RbCaret } from './caret'
 
 /**
- * Home ▸ JianjiOffice AI as one split button, as on the Docs ribbon:
+ * Home ▸ JianjingOffice AI as one split button, as on the Docs ribbon:
  * the glyph half opens and closes the AI panel, the ⌄ lists the one-click AI
  * actions this tab had as their own big buttons. Same commands, now in one
  * place.
@@ -49,13 +49,13 @@ export function AiSplit({
             }}
           >
             <span className="rb-big-icon">
-              <JianjiOfficeMark size={26} />
+              <JianjingOfficeMark size={26} />
             </span>
-            <span>JianjiOffice</span>
+            <span>JianjingOffice</span>
           </button>
           <button
             className={`rb-big-split-caret${menu ? ' active' : ''}`}
-            aria-label="JianjiOffice"
+            aria-label="JianjingOffice"
             aria-haspopup="menu"
             aria-expanded={menu}
             onClick={() => setMenu((v) => !v)}

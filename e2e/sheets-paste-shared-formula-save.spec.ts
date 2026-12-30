@@ -6,8 +6,8 @@ import { join } from 'node:path'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 import { pressCell } from './sheets-grid'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+// the preload exposes window.__jianjingofficeDebug only under this env var
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
  * Regression for "tile-pasted cells vanish after save" (user
@@ -18,7 +18,7 @@ process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
  */
 test.describe('sheets: tiled paste of formulas survives save', () => {
   test('followers keep their (shifted) formula in the saved xlsx', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-paste-save-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-paste-save-'))
     const launched = await launchShell({
       onboardingSeen: true,
       videoDir: 'sheets-paste-shared-formula-save',
@@ -28,8 +28,8 @@ test.describe('sheets: tiled paste of formulas survives save', () => {
       await app.evaluate(({ app: electronApp }, dir) => {
         electronApp.setPath('documents', dir)
       }, scratch)
-      const saveDir = join(scratch, 'JianjiOffice')
-      // the workbook has no file yet: Save answers the Save As picker (jianjioffice#1036)
+      const saveDir = join(scratch, 'JianjingOffice')
+      // the workbook has no file yet: Save answers the Save As picker (jianjingoffice#1036)
       await app.evaluate(
         ({ dialog }, target) => {
           dialog.showSaveDialog = async () => ({ canceled: false, filePath: target })
@@ -50,7 +50,7 @@ test.describe('sheets: tiled paste of formulas survives save', () => {
 
       // source row A1:C1: two values and a formula referencing the row
       await sheets.evaluate(async () => {
-        const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+        const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
           univerAPI: {
             getActiveWorkbook(): {
               getActiveSheet(): {
@@ -73,7 +73,7 @@ test.describe('sheets: tiled paste of formulas survives save', () => {
 
       // tile-paste into A2:C3 — row 3's formula cell becomes an si follower
       await sheets.evaluate(() => {
-        const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+        const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
           univerAPI: {
             getActiveWorkbook(): {
               getActiveSheet(): {
@@ -108,7 +108,7 @@ test.describe('sheets: tiled paste of formulas survives save', () => {
         expect(xml).toContain('<c r="A3" s="1"><v>10</v></c>')
         // the formula keeps its row-shifted text and now also carries the value
         // the engine computed for it: a formula the session owns is saved with
-        // its cache (jianjioffice#2466), so a reader that takes the cached value
+        // its cache (jianjingoffice#2466), so a reader that takes the cached value
         // as is sees the right result instead of an empty one
         expect(xml).toMatch(/<c r="C2" s="1"[^>]*><f>A2&amp;"-x"<\/f><v>10-x<\/v><\/c>/)
         expect(xml).toMatch(/<c r="C3" s="1"[^>]*><f>A3&amp;"-x"<\/f><v>10-x<\/v><\/c>/)

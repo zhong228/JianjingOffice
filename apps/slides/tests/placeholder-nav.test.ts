@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { RenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 import {
   firstPlaceholderId,
   nextPlaceholder,

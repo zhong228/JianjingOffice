@@ -12,7 +12,7 @@ import type { TabSummary } from '../src/shared/tabs-api'
 const home: TabSummary = {
   id: 'home',
   kind: 'home',
-  title: 'JianjiOffice',
+  title: 'JianjingOffice',
   closable: false,
   active: false,
 }

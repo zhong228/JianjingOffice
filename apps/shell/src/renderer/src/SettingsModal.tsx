@@ -8,13 +8,13 @@ import {
   NumberSpin,
   aiPanelFontPx,
   clampAiCustomFontSize,
-} from '@jianjioffice/ui'
-import type { AiFontSize, AiPanelPrefs, AiPanelSide } from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
+import type { AiFontSize, AiPanelPrefs, AiPanelSide } from '@jianjingoffice/ui'
 import {
   getProviderAdapter,
   liveModelList,
   thinkingShapeFor,
-} from '@jianjioffice/ai-provider/browser'
+} from '@jianjingoffice/ai-provider/browser'
 import type {
   DecisionEndpoint,
   DefaultAppStatus,
@@ -41,7 +41,7 @@ import {
   upsertCustomEndpoint,
   AI_CUSTOM_PROTOCOLS,
   AI_WATCHDOG_MAX_TIMEOUT_MS,
-} from '@jianjioffice/ai-provider/browser'
+} from '@jianjingoffice/ai-provider/browser'
 import type {
   AiCustomCompat,
   AiCustomEndpoint,
@@ -54,7 +54,7 @@ import type {
   AiSearchProviderMeta,
   AiSearchSettings,
   AiSettings,
-} from '@jianjioffice/ai-provider'
+} from '@jianjingoffice/ai-provider'
 import { useI18n } from './locale'
 import type { StringKey, TFunc } from './locale'
 import type {
@@ -75,7 +75,7 @@ import {
   isMeasurementUnit,
   type MeasurementUnit,
   type MeasurementUnitState,
-} from '@jianjioffice/ui/measurement'
+} from '@jianjingoffice/ui/measurement'
 
 const IDLE_TIMEOUT_MAX_SECONDS = AI_WATCHDOG_MAX_TIMEOUT_MS / 1000
 
@@ -91,7 +91,7 @@ import './settings-skin.css'
 import './settings-fx.css'
 
 // ── Settings modal (opened from the account menu) ─────────
-// JianjiOffice-style two-pane dialog: section nav on the left, fields on the right.
+// JianjingOffice-style two-pane dialog: section nav on the left, fields on the right.
 // All values go through the existing home IPC; nothing is stored locally.
 
 // sorted by ISO 639 language code — native-script labels have no natural
@@ -129,7 +129,7 @@ const THEME_OPTIONS = [
   { value: 'dark', labelKey: 'themeDark' },
 ] as const satisfies readonly { value: UiTheme; labelKey: StringKey }[]
 
-// Document page theme (jianjioffice#1811): the canvas/paper preference the editors follow;
+// Document page theme (jianjingoffice#1811): the canvas/paper preference the editors follow;
 // 'follow' keeps the pre-existing behavior of riding the UI theme
 const DOC_THEME_OPTIONS = [
   { value: 'follow', labelKey: 'docThemeFollowApp' },
@@ -474,12 +474,12 @@ function AiModelPane({ t }: { t: TFunc }) {
         setTesting(false)
         setTestResult(null)
         setSaved(false)
-        // The switch is disabled with jianjioffice, so never present it stranded
+        // The switch is disabled with jianjingoffice, so never present it stranded
         // off. Display-only: s.provider may be the activeProvider fallback for
         // a half-configured BYOK selection, so writing anything back here would
         // clobber the stored choice — the main process heals a genuine legacy
-        // jianjioffice+off file itself, judged on the raw stored provider.
-        if (s.provider === 'jianjioffice' && s.gskToolsEnabled === false) {
+        // jianjingoffice+off file itself, judged on the raw stored provider.
+        if (s.provider === 'jianjingoffice' && s.gskToolsEnabled === false) {
           s = { ...s, gskToolsEnabled: true }
         }
         setSettings(s)
@@ -503,7 +503,7 @@ function AiModelPane({ t }: { t: TFunc }) {
   // endpoint itself. Keyed on the catalog's `needsBaseUrl` flag rather than on
   // the literal 'custom' id, so it follows the slot rather than the name, and
   // stays a no-op while any other provider is selected — a local server saved
-  // months ago is never contacted while JianjiOffice is in use. Aggregators flagged
+  // months ago is never contacted while JianjingOffice is in use. Aggregators flagged
   // `liveModels` (OpenRouter) join in at their default address, their shipped
   // list standing in until the catalog answers.
   const liveEntry = catalog.find(
@@ -601,7 +601,7 @@ function AiModelPane({ t }: { t: TFunc }) {
     baseUrl: undefined,
     cliPath: undefined,
   }
-  const isJianjiOffice = provider === 'jianjioffice'
+  const isJianjingOffice = provider === 'jianjingoffice'
   const isCodex = provider === 'codex'
 
   const touch = () => {
@@ -715,11 +715,11 @@ function AiModelPane({ t }: { t: TFunc }) {
     touch()
   }
   const selectProvider = (id: AiSettings['provider']) => {
-    // cloud tools cannot be off with jianjioffice (chat runs through gsk anyway)
+    // cloud tools cannot be off with jianjingoffice (chat runs through gsk anyway)
     setSettings({
       ...settings,
       provider: id,
-      ...(id === 'jianjioffice' ? { gskToolsEnabled: true } : {}),
+      ...(id === 'jianjingoffice' ? { gskToolsEnabled: true } : {}),
     })
     touch()
   }
@@ -819,8 +819,8 @@ function AiModelPane({ t }: { t: TFunc }) {
         />
       </div>
       <div className="set-field-desc set-ai-note">
-        {isJianjiOffice
-          ? t('setAiJianjiOfficeHint')
+        {isJianjingOffice
+          ? t('setAiJianjingOfficeHint')
           : isCodex
             ? t('setAiCodexHint')
             : t('setAiByokNote')}
@@ -959,7 +959,7 @@ function AiModelPane({ t }: { t: TFunc }) {
             }}
           />
         </div>
-      ) : !isJianjiOffice ? (
+      ) : !isJianjingOffice ? (
         <>
           <div className="set-field">
             <div className="set-field-text">
@@ -1408,7 +1408,7 @@ function AiMediaPane({
           window.aiOffice.testAiSearchSettings?.({
             provider: search.provider,
             apiKey:
-              search.provider === 'jianjioffice'
+              search.provider === 'jianjingoffice'
                 ? ''
                 : (search.providers[search.provider]?.apiKey ?? ''),
           }) ?? Promise.resolve(fallback),
@@ -1672,9 +1672,9 @@ function AiMediaPane({
         {subhead(cap, title)}
         {providerRow(title, id, options, pick)}
         <div className="set-field-desc set-ai-note">
-          {id === 'jianjioffice' ? t('setAiMediaJianjiOfficeHint') : meta.description}
+          {id === 'jianjingoffice' ? t('setAiMediaJianjingOfficeHint') : meta.description}
         </div>
-        {id !== 'jianjioffice' && (
+        {id !== 'jianjingoffice' && (
           <>
             {modelRow(
               `set-ai-${cap}-model`,
@@ -1697,7 +1697,7 @@ function AiMediaPane({
 
   const searchMeta = searchCatalog.find((m) => m.id === search.provider)
   const searchKey =
-    search.provider === 'jianjioffice' ? '' : (search.providers[search.provider]?.apiKey ?? '')
+    search.provider === 'jianjingoffice' ? '' : (search.providers[search.provider]?.apiKey ?? '')
 
   return (
     <>
@@ -1720,8 +1720,8 @@ function AiMediaPane({
           setSearch({ ...search, provider: v as AiSearchSettings['provider'] }),
         )}
         <div className="set-field-desc set-ai-note">
-          {search.provider === 'jianjioffice'
-            ? t('setAiSearchJianjiOfficeHint')
+          {search.provider === 'jianjingoffice'
+            ? t('setAiSearchJianjingOfficeHint')
             : search.provider === 'parallel'
               ? t('setAiSearchParallelHint')
               : search.provider === 'keenable'
@@ -1734,7 +1734,7 @@ function AiMediaPane({
                       ? t('setAiSearchSerperHint')
                       : t('setAiSearchTavilyHint')}
         </div>
-        {search.provider !== 'jianjioffice' &&
+        {search.provider !== 'jianjingoffice' &&
           keyRow('set-ai-search-key', searchKey, searchMeta?.keyPlaceholder ?? 'API Key', (v) =>
             setSearch({
               ...search,
@@ -1900,7 +1900,7 @@ export interface SettingsModalProps {
   onClose: () => void
   /** the decision-model search settings were saved; the home search re-judges or drops its current order */
   onFileSearchChange?: () => void
-  /** closes the modal and launches the JianjiOffice login flow (progress shows on the account entry) */
+  /** closes the modal and launches the JianjingOffice login flow (progress shows on the account entry) */
   onLogin: () => void
   onLogout: () => void
   /** an installed skill is older than the bundled one: dot on the Integrations entry */
@@ -2703,8 +2703,8 @@ export function SettingsModal({
                   label={t('setGithub')}
                   value={
                     githubStars === null
-                      ? 'github.com/zhong228/Jianjioffice'
-                      : `github.com/zhong228/Jianjioffice · ★ ${formatStars(githubStars)}`
+                      ? 'github.com/zhong228/JianjingOffice'
+                      : `github.com/zhong228/JianjingOffice · ★ ${formatStars(githubStars)}`
                   }
                   action={
                     <button

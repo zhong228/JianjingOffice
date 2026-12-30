@@ -46,7 +46,7 @@ export const whiteboardCommand: CommandDef = {
     {
       name: 'force',
       description:
-        'apply: overwrite an existing --out file, or write while JianjiOffice has the file open',
+        'apply: overwrite an existing --out file, or write while JianjingOffice has the file open',
     },
   ],
   async run(args, ctx) {
@@ -55,7 +55,7 @@ export const whiteboardCommand: CommandDef = {
     if (verb === 'apply') return apply(file, args, ctx)
     throw new CliError(EXIT.usage, 'expected "whiteboard read|apply <file.board>"', undefined, {
       reason: verb === undefined ? 'missing_argument' : 'invalid_argument',
-      suggestion: 'run `jianjioffice help whiteboard`',
+      suggestion: 'run `jianjingoffice help whiteboard`',
     })
   },
 }
@@ -125,7 +125,7 @@ async function apply(
       {
         reason: first?.reason ?? 'missing_argument',
         suggestion: first
-          ? 'fix the op (`jianjioffice guide whiteboard` lists the ops, `jianjioffice whiteboard read <file> --json` the ids), then resend the whole batch; --best-effort keeps the ops that can apply'
+          ? 'fix the op (`jianjingoffice guide whiteboard` lists the ops, `jianjingoffice whiteboard read <file> --json` the ids), then resend the whole batch; --best-effort keeps the ops that can apply'
           : undefined,
       },
     )

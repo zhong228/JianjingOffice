@@ -6,7 +6,7 @@
  * mixing text and anchors) must apply the turn.
  */
 import { Editor } from '@tiptap/core'
-import { parseDocx } from '@jianjioffice/docx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
 import { describe, expect, it } from 'vitest'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { blocksToPmDoc } from '../src/renderer/editor/convert'
@@ -273,7 +273,7 @@ describe('rotated pictures', () => {
   })
 })
 
-describe('handle axes of a turned picture (jianjioffice#3091)', () => {
+describe('handle axes of a turned picture (jianjingoffice#3091)', () => {
   it('swaps the sides only where the handles sit on the quarter-turned bounds', () => {
     expect(handleAxesOf(270, 'bounds').swap).toBe(true)
     expect(handleAxesOf(-90, 'bounds').swap).toBe(true)
@@ -327,7 +327,7 @@ describe('handle axes of a turned picture (jianjioffice#3091)', () => {
   })
 })
 
-describe('dragging a handle of a quarter-turned picture (jianjioffice#3091)', () => {
+describe('dragging a handle of a quarter-turned picture (jianjingoffice#3091)', () => {
   const drag = (handle: Element, dx: number, dy: number) => {
     const at = (type: string, x: number, y: number) =>
       new MouseEvent(type, { bubbles: true, cancelable: true, button: 0, clientX: x, clientY: y })

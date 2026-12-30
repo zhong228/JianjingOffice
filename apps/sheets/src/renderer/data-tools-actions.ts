@@ -6,13 +6,13 @@
  */
 import { ILayoutService } from '@univerjs/preset-sheets-core'
 
-import { columnLabel } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import { columnLabel } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import {
   decodeCsvBuffer,
   isNumericCell,
   parseCsv,
-} from '@jianjioffice/xlsx-gateway/gateway/csv-import'
-import { CSV_IMPORT_DEFAULT_LIMIT_MB } from '@jianjioffice/xlsx-gateway/gateway/csv-limits'
+} from '@jianjingoffice/xlsx-gateway/gateway/csv-import'
+import { CSV_IMPORT_DEFAULT_LIMIT_MB } from '@jianjingoffice/xlsx-gateway/gateway/csv-limits'
 import type { AdvancedFilterColumn, AdvancedFilterCriteria } from './AdvancedFilterDialog'
 import {
   buildLabelMatrix,

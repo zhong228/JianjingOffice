@@ -5,9 +5,9 @@ import { join } from 'node:path'
 import JSZip from 'jszip'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var; the
+// the preload exposes window.__jianjingofficeDebug only under this env var; the
 // spec drives the freeze and reads cell data through the Facade
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
  * Regression: a frozen top row that unfroze after scrolling a streamed workbook.
@@ -80,7 +80,7 @@ interface HeaderState {
 test.describe('sheets: frozen top row survives streamed scrolling', () => {
   test('in-session Freeze Top Row keeps the header painted past the loaded window', async () => {
     test.setTimeout(240_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-freeze-stream-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-freeze-stream-'))
     const fixture = join(scratch, 'freeze-stream.xlsx')
     await writeStreamingFixture(fixture)
     const launched = await launchShell({
@@ -92,13 +92,13 @@ test.describe('sheets: frozen top row survives streamed scrolling', () => {
       const { app } = launched
       const sheets = await waitForPageWithUrl(app, '://sheets/')
       await sheets.waitForFunction(
-        () => Boolean((window as unknown as Record<string, unknown>).__jianjiofficeDebug),
+        () => Boolean((window as unknown as Record<string, unknown>).__jianjingofficeDebug),
         null,
         { timeout: 60_000 },
       )
       const headerState = (): Promise<HeaderState> =>
         sheets.evaluate(() => {
-          const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+          const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
             univerAPI: {
               getActiveWorkbook(): {
                 getActiveSheet(): {
@@ -138,7 +138,7 @@ test.describe('sheets: frozen top row survives streamed scrolling', () => {
       // workbook this size can be after its first cells are readable.
       await expect(async () => {
         const firstVisibleRow = await sheets.evaluate(() => {
-          const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+          const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
             univerAPI: {
               getActiveWorkbook(): {
                 setActiveRange(range: unknown): void

@@ -1,6 +1,6 @@
 import { ANTHROPIC_BASE_URL } from './protocols/anthropic'
 import { GEMINI_BASE_URL } from './protocols/gemini'
-import { AI_PROVIDERS, DEEPSEEK_V41_FLASH, JIANJIOFFICE_LLM_BASE_URLS } from './providers'
+import { AI_PROVIDERS, DEEPSEEK_V41_FLASH, JIANJINGOFFICE_LLM_BASE_URLS } from './providers'
 import {
   customProtocolBaseUrl,
   normalizeCustomProfile,
@@ -138,19 +138,19 @@ function fixedEndpoint(
 }
 
 export const AI_PROVIDER_ADAPTERS: Record<AiProviderId, ProviderAdapter> = {
-  jianjioffice: {
-    meta: metaOf('jianjioffice'),
+  jianjingoffice: {
+    meta: metaOf('jianjingoffice'),
     capabilities: { auth: 'gsk-login', vision: true },
     // Route by model id prefix: claude uses the Anthropic protocol (preserves image
     // input fidelity), the rest OpenAI-compatible. The proxy's gemini endpoint was
     // removed server-side (405 as of 2026-08-31) along with its gemini models.
     resolveEndpoint(config) {
       if (config.model.startsWith('claude')) {
-        return { protocol: 'anthropic', baseUrl: JIANJIOFFICE_LLM_BASE_URLS.anthropic }
+        return { protocol: 'anthropic', baseUrl: JIANJINGOFFICE_LLM_BASE_URLS.anthropic }
       }
       return {
         protocol: 'openai-compatible',
-        baseUrl: JIANJIOFFICE_LLM_BASE_URLS.openai,
+        baseUrl: JIANJINGOFFICE_LLM_BASE_URLS.openai,
         ...(modelHasFixedSampling(config.model) ? { omitTemperature: true } : {}),
       }
     },
@@ -193,7 +193,7 @@ export const AI_PROVIDER_ADAPTERS: Record<AiProviderId, ProviderAdapter> = {
         : OPENAI_BASE_URL
       if (modelUsesResponsesApi(config.model)) return { protocol: 'openai-responses', baseUrl }
       // every current OpenAI model accepts the renamed field, so it is safe endpoint-wide;
-      // other openai-compatible vendors (and the LiteLLM-backed JianjiOffice proxy) still expect `max_tokens`
+      // other openai-compatible vendors (and the LiteLLM-backed JianjingOffice proxy) still expect `max_tokens`
       return fixedEndpoint('openai-compatible', OPENAI_BASE_URL, { useMaxCompletionTokens: true })(
         config,
       )

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ChartModel } from '@jianjioffice/pptx-engine'
+import type { ChartModel } from '@jianjingoffice/pptx-engine'
 import { buildChartNode } from '../src/build-chart'
 import { HeuristicMetrics } from '../src/metrics'
 import { makeViewport } from '../src/coords'

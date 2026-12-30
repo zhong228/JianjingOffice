@@ -6,7 +6,7 @@
  * classes. The scope also outranks each app's own header rules, so the import
  * order does not matter. The composer has its own sheet (ai-composer.css).
  *
- * Type follows the JianjiOffice design system (v4.1): the Arial-first
+ * Type follows the JianjingOffice design system (v4.1): the Arial-first
  * --gs-font-sans throughout, 18px/600 empty-state title, 14px secondary body. */
 
 :is(.ai-panel, .copilot):has(> .ai-chat) {

@@ -1,5 +1,5 @@
 #!/bin/sh
-# deb/rpm post-remove: drop the jianjioffice symlink only on a real uninstall.
+# deb/rpm post-remove: drop the jianjingoffice symlink only on a real uninstall.
 # rpm runs the old package's %postun after the new %post during an upgrade
 # (with $1 = 1); deb passes "upgrade" there. Removing then would kill the
 # link the new version just created.
@@ -10,24 +10,24 @@ esac
 # fpm already removed our MIME file; rebuild the database so the icons we
 # overrode come back without a relogin.
 command -v update-mime-database >/dev/null 2>&1 && update-mime-database /usr/share/mime >/dev/null 2>&1 || true
-profile="/etc/apparmor.d/jianjioffice"
+profile="/etc/apparmor.d/jianjingoffice"
 if [ -f "$profile" ]; then
   if apparmor_status --enabled >/dev/null 2>&1 && ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; } && command -v apparmor_parser >/dev/null 2>&1; then
     apparmor_parser --remove "$profile" >/dev/null 2>&1 || true
   fi
   rm -f "$profile"
 fi
-link="/usr/bin/jianjioffice"
+link="/usr/bin/jianjingoffice"
 # same ownership rule as the post-install: only a link into our install dir is ours
 if [ -L "$link" ]; then
   case "$(readlink "$link")" in
-    /opt/JianjiOffice/*) rm -f "$link" ;;
+    /opt/JianjingOffice/*) rm -f "$link" ;;
   esac
 fi
 # Drop the KDE "Create New" templates the post-install step installed. Only
 # our exact file names are removed, so the directory and every other app's
-# templates stay (jianjioffice#2384).
-for name in "JianjiOffice Document.docx" "JianjiOffice Spreadsheet.xlsx" "JianjiOffice Presentation.pptx"; do
+# templates stay (jianjingoffice#2384).
+for name in "JianjingOffice Document.docx" "JianjingOffice Spreadsheet.xlsx" "JianjingOffice Presentation.pptx"; do
   rm -f "/usr/share/templates/$name"
 done
 exit 0

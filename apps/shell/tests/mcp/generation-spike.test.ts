@@ -6,7 +6,7 @@ import {
   parseDocx,
   saveDocx,
   type SaveBlock,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 
 /**
  * M0 de-risking spike: the whole docx generation recipe

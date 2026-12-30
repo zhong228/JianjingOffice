@@ -8,7 +8,7 @@ import {
   type Slide,
   type SlideElement,
   type SlideSize,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 
 export interface CompressPlan {
   /** source pixels kept, when cropped areas are deleted */

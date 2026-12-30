@@ -1,8 +1,11 @@
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
 
-import { applyCellEditsToXlsx, type CellEdit } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import { SheetEditError } from '@jianjioffice/xlsx-gateway/gateway/xlsx-sheets'
+import {
+  applyCellEditsToXlsx,
+  type CellEdit,
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import { SheetEditError } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-sheets'
 import { buildSheetsFixture } from './fixture-builder'
 
 // Per-sheet states name an existing sheet by its original file name and an

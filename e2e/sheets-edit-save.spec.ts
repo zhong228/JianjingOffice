@@ -8,7 +8,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } fr
 import { pressCell } from './sheets-grid'
 
 // sheets-grid asks the grid engine where a cell is; exposed only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-basic.xlsx')
 
@@ -36,7 +36,7 @@ function sheetXml(workbookPath: string): string {
 
 test.describe('sheets: edit and save an external workbook', () => {
   test('cell edit round-trips through save and reopen', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-e2e-'))
     const workbook = join(scratch, 'edit-save.xlsx')
     await copyFile(FIXTURE, workbook)
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { RenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 import type { ShapeKey } from '../src/shared/ipc'
 import {
   TURN_CAMERA,

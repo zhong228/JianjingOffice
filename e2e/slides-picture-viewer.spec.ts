@@ -36,7 +36,7 @@ test('a second double-click on a picture opens it in the viewer, and so does Vie
       offset: { x: INCH, y: INCH, cx: 3 * INCH, cy: 2.25 * INCH },
     }),
   ).not.toBeNull()
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-picture-viewer-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-picture-viewer-'))
   const pptx = join(dir, 'deck.pptx')
   await writeFile(pptx, await savePptx(opened))
   const launched = await launchShell({

@@ -1,10 +1,10 @@
 {
-  "name": "@jianjioffice/pipelines",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/pipelines",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
-  "description": "Electron-free generation stages and agent guides shared by the apps' AI pipelines and the jianjioffice CLI (slides today; docs and html to follow)",
+  "description": "Electron-free generation stages and agent guides shared by the apps' AI pipelines and the jianjingoffice CLI (slides today; docs and html to follow)",
   "exports": {
     ".": "./src/index.ts",
     "./slides": "./src/slides/index.ts",
@@ -22,8 +22,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@jianjioffice/pptx-engine": "*",
-    "@jianjioffice/pptx-render": "*"
+    "@jianjingoffice/pptx-engine": "*",
+    "@jianjingoffice/pptx-render": "*"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

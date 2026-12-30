@@ -8,7 +8,7 @@ import { closeAndSaveVideo, launchShell, screenshotPath, waitForPageWithUrl } fr
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-basic.xlsx')
 
 test('sheets: the Review tab changes the password of a protected workbook', async () => {
-  const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-change-password-e2e-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-change-password-e2e-'))
   const workbook = join(scratch, 'secret.xlsx')
   await writeFile(workbook, encryptOoxml(await readFile(FIXTURE), 'old'))
   const launched = await launchShell({

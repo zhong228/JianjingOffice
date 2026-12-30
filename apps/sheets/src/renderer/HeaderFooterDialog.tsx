@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 
-import { dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 
 import { useI18n, type StringKey } from './i18n/locale'
 

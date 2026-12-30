@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { CSV_IMPORT_DEFAULT_LIMIT_MB } from '@jianjioffice/xlsx-gateway/gateway/csv-limits'
+import { CSV_IMPORT_DEFAULT_LIMIT_MB } from '@jianjingoffice/xlsx-gateway/gateway/csv-limits'
 
 import { delimitedImportLimit, setDelimitedImportLimit } from '../src/main/csv-import-limit'
 

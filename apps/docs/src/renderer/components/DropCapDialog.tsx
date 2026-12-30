@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { useModalKeys } from './modal-keys'
-import { SpinField, stepOnGrid } from '@jianjioffice/ui'
+import { SpinField, stepOnGrid } from '@jianjingoffice/ui'
 import { fontFamiliesFor } from '../font-list'
 import { LengthInput } from './LengthInput'
 import {

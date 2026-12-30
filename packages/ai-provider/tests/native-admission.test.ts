@@ -2,17 +2,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aiFetch } from '../src/fetch'
 import { createNativeAdmission, nativeAdmissionHosts } from '../src/native-admission'
 
-const OPENAI = 'https://api.jianjioffice.invalid/v1/chat/completions'
-const ANTHROPIC = 'https://api.jianjioffice.invalid/anthropic/v1/messages'
+const OPENAI = 'https://api.jianjingoffice.invalid/v1/chat/completions'
+const ANTHROPIC = 'https://api.jianjingoffice.invalid/anthropic/v1/messages'
 const pass = (seconds = Math.floor(Date.now() / 1000)) => `${seconds}-${'A'.repeat(43)}`
 const issued = (token: string, family = 'llm') => Response.json({ data: { token, family } })
 
 beforeEach(() => {
-  delete process.env.JIANJIOFFICE_NATIVE_WAF
+  delete process.env.JIANJINGOFFICE_NATIVE_WAF
 })
 
 afterEach(() => {
-  delete process.env.JIANJIOFFICE_NATIVE_WAF
+  delete process.env.JIANJINGOFFICE_NATIVE_WAF
   vi.unstubAllGlobals()
 })
 
@@ -25,9 +25,9 @@ function recorder(reply: (url: string, init: RequestInit) => Response | Promise<
   return { calls, fetcher }
 }
 
-describe('native admission for JianjiOffice provider requests', () => {
-  it('JIANJIOFFICE_NATIVE_WAF=0: no issuer call and the init passes through untouched', async () => {
-    process.env.JIANJIOFFICE_NATIVE_WAF = '0'
+describe('native admission for JianjingOffice provider requests', () => {
+  it('JIANJINGOFFICE_NATIVE_WAF=0: no issuer call and the init passes through untouched', async () => {
+    process.env.JIANJINGOFFICE_NATIVE_WAF = '0'
     const { fetcher } = recorder(() => issued(pass()))
     const init = { headers: { Authorization: 'Bearer gsk-k' } }
     expect(await createNativeAdmission().prepare(OPENAI, init, fetcher)).toBe(init)
@@ -36,15 +36,15 @@ describe('native admission for JianjiOffice provider requests', () => {
 
   it('is on by default, and the legacy opt-in value still works', async () => {
     for (const value of [undefined, '1']) {
-      if (value === undefined) delete process.env.JIANJIOFFICE_NATIVE_WAF
-      else process.env.JIANJIOFFICE_NATIVE_WAF = value
+      if (value === undefined) delete process.env.JIANJINGOFFICE_NATIVE_WAF
+      else process.env.JIANJINGOFFICE_NATIVE_WAF = value
       const { fetcher } = recorder(() => issued(pass()))
       const prepared = await createNativeAdmission().prepare(
         OPENAI,
         { headers: { Authorization: 'Bearer gsk-k' } },
         fetcher,
       )
-      expect(new Headers(prepared.headers).get('x-jianjioffice-token-pass')).toBeTruthy()
+      expect(new Headers(prepared.headers).get('x-jianjingoffice-token-pass')).toBeTruthy()
       expect(fetcher).toHaveBeenCalledTimes(1)
     }
   })
@@ -78,12 +78,14 @@ describe('native admission for JianjiOffice provider requests', () => {
       fetcher,
     )
     expect(calls).toHaveLength(2)
-    expect(calls[0]!.url).toBe('https://jianjioffice.invalid/api/native-waf/token-pass?family=llm')
+    expect(calls[0]!.url).toBe(
+      'https://jianjingoffice.invalid/api/native-waf/token-pass?family=llm',
+    )
     expect(new Headers(calls[0]!.init.headers).get('authorization')).toBe('Bearer gsk-k')
     expect(new Headers(calls[1]!.init.headers).get('x-api-key')).toBe('gsk-k')
     expect(calls[0]!.init.redirect).toBe('error')
     for (const init of [openai, anthropic]) {
-      expect(new Headers(init.headers).get('x-jianjioffice-token-pass')).toBe(token)
+      expect(new Headers(init.headers).get('x-jianjingoffice-token-pass')).toBe(token)
       expect(init.redirect).toBe('error')
     }
     expect(new Headers(openai.headers).get('authorization')).toBe('Bearer gsk-k')
@@ -101,7 +103,7 @@ describe('native admission for JianjiOffice provider requests', () => {
       [ANTHROPIC, { 'x-api-key': 'sk-ant-byok' }],
       [OPENAI.replace('https:', 'http:'), { Authorization: 'Bearer gsk-k' }],
       [
-        OPENAI.replace('www.jianjioffice.invalid', 'www.jianjioffice.invalid.evil.test'),
+        OPENAI.replace('www.jianjingoffice.invalid', 'www.jianjingoffice.invalid.evil.test'),
         { Authorization: 'Bearer gsk-k' },
       ],
       [OPENAI.replace('/api/llm_proxy/', '/api/tool_cli/'), { Authorization: 'Bearer gsk-k' }],
@@ -195,9 +197,9 @@ describe('native admission for JianjiOffice provider requests', () => {
     })
     const business = sent.find((call) => call.url === OPENAI)!
     const headers = new Headers(business.init.headers)
-    expect(headers.get('x-jianjioffice-token-pass')).toBe(token)
+    expect(headers.get('x-jianjingoffice-token-pass')).toBe(token)
     expect(headers.get('authorization')).toBe('Bearer gsk-live')
-    expect(headers.get('user-agent')).toBe('JianjiOffice')
+    expect(headers.get('user-agent')).toBe('JianjingOffice')
     expect(business.init.body).toBe('{"a":1}')
     expect(business.init.redirect).toBe('error')
   })
@@ -205,15 +207,15 @@ describe('native admission for JianjiOffice provider requests', () => {
 
 describe('nativeAdmissionHosts', () => {
   it('keeps the default proxy host and adds the configured ones', () => {
-    expect([...nativeAdmissionHosts({})]).toEqual(['www.jianjioffice.invalid'])
+    expect([...nativeAdmissionHosts({})]).toEqual(['www.jianjingoffice.invalid'])
     expect([...nativeAdmissionHosts({ GSK_BASE_URL: 'https://office.example.com/x' })]).toEqual([
-      'www.jianjioffice.invalid',
+      'www.jianjingoffice.invalid',
       'office.example.com',
     ])
     expect([
       ...nativeAdmissionHosts({
-        JIANJIOFFICE_NATIVE_WAF_HOSTS: ' Tenant.Example.com, ,second.example.com',
+        JIANJINGOFFICE_NATIVE_WAF_HOSTS: ' Tenant.Example.com, ,second.example.com',
       }),
-    ]).toEqual(['www.jianjioffice.invalid', 'tenant.example.com', 'second.example.com'])
+    ]).toEqual(['www.jianjingoffice.invalid', 'tenant.example.com', 'second.example.com'])
   })
 })

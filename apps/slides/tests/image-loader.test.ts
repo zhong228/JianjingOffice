@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { metafileToDataUrl } from '@jianjioffice/docx-engine/metafile'
+import { metafileToDataUrl } from '@jianjingoffice/docx-engine/metafile'
 import {
   createImageLoader,
   MAX_METAFILE_BASE64_CHARS,
   setImageSource,
 } from '../src/renderer/image-loader'
 
-vi.mock('@jianjioffice/docx-engine/metafile', () => ({
+vi.mock('@jianjingoffice/docx-engine/metafile', () => ({
   metafileToDataUrl: vi.fn(async () => 'data:image/png;base64,AA=='),
 }))
 
@@ -101,7 +101,7 @@ describe('createImageLoader', () => {
 })
 
 describe('metafile rasterization waits for private fonts', () => {
-  const flag = window as { __jianjiofficeDocFontsSynced?: boolean }
+  const flag = window as { __jianjingofficeDocFontsSynced?: boolean }
   beforeEach(() => {
     FakeImage.instances = []
     vi.stubGlobal('Image', FakeImage)
@@ -112,16 +112,16 @@ describe('metafile rasterization waits for private fonts', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
     vi.useRealTimers()
-    delete flag.__jianjiofficeDocFontsSynced
+    delete flag.__jianjingofficeDocFontsSynced
   })
 
   it('holds the EMF until the doc-fonts sync flag flips, then rasterizes', async () => {
-    flag.__jianjiofficeDocFontsSynced = false
+    flag.__jianjingofficeDocFontsSynced = false
     const loader = createImageLoader(vi.fn(), 16, 100)
     loader.load(['data:image/x-emf;base64,AQAAAA=='])
     await vi.advanceTimersByTimeAsync(300)
     expect(metafileToDataUrl).not.toHaveBeenCalled()
-    flag.__jianjiofficeDocFontsSynced = true
+    flag.__jianjingofficeDocFontsSynced = true
     await vi.advanceTimersByTimeAsync(100)
     expect(metafileToDataUrl).toHaveBeenCalledTimes(1)
   })
@@ -135,7 +135,7 @@ describe('metafile rasterization waits for private fonts', () => {
 
   it('fetches lazy EMF bytes and rasterizes them under the original URL key', async () => {
     const bytes = new Uint8Array([1, 0, 0, 0])
-    const url = 'jianjioffice-slide-media://archive/test?mime=image%2Fx-emf'
+    const url = 'jianjingoffice-slide-media://archive/test?mime=image%2Fx-emf'
     const fetchMedia = vi.fn(async () => ({
       ok: true,
       headers: new Headers({ 'Content-Length': String(bytes.length) }),
@@ -163,7 +163,7 @@ describe('metafile rasterization waits for private fonts', () => {
       })),
     )
     const loader = createImageLoader(vi.fn())
-    loader.load(['jianjioffice-slide-media://archive/test?mime=image%2Fx-wmf'])
+    loader.load(['jianjingoffice-slide-media://archive/test?mime=image%2Fx-wmf'])
     await vi.advanceTimersByTimeAsync(0)
     expect(arrayBuffer).not.toHaveBeenCalled()
     expect(metafileToDataUrl).not.toHaveBeenCalled()
@@ -190,7 +190,7 @@ it('sets anonymous CORS before assigning slide media sources only', () => {
       assignments.push([url, this.crossOrigin])
     },
   }
-  setImageSource(image as HTMLImageElement, 'jianjioffice-slide-media://archive/image')
+  setImageSource(image as HTMLImageElement, 'jianjingoffice-slide-media://archive/image')
   const other = {
     crossOrigin: null as string | null,
     set src(url: string) {
@@ -199,7 +199,7 @@ it('sets anonymous CORS before assigning slide media sources only', () => {
   }
   setImageSource(other as HTMLImageElement, 'data:image/png;base64,AA==')
   expect(assignments).toEqual([
-    ['jianjioffice-slide-media://archive/image', 'anonymous'],
+    ['jianjingoffice-slide-media://archive/image', 'anonymous'],
     ['data:image/png;base64,AA==', null],
   ])
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { SectionSettings } from '@jianjioffice/docx-engine'
+import type { SectionSettings } from '@jianjingoffice/docx-engine'
 import {
   borderDraftOf,
   borderSpecOfDraft,

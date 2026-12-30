@@ -34,7 +34,7 @@ function fakeWc(id: number, pid: number) {
     id,
     isDestroyed: () => false,
     getOSProcessId: () => pid,
-    getURL: () => 'jianjioffice-app://sheets/index.html',
+    getURL: () => 'jianjingoffice-app://sheets/index.html',
     debugger: { isAttached: () => true },
   }
 }

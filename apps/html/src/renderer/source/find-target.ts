@@ -1,5 +1,5 @@
 import { EditorView } from '@codemirror/view'
-import type { FindOptions, FindTarget } from '@jianjioffice/ui'
+import type { FindOptions, FindTarget } from '@jianjingoffice/ui'
 import { collectMatches, setActiveFindHit, setFindHits, type FindRange } from './cm-find'
 import { External } from './cm-setup'
 

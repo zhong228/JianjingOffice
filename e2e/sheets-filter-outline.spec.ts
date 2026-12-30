@@ -3,8 +3,8 @@ import type { Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } from './helpers'
 import { cellRect, gridOrigin } from './sheets-grid'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+// the preload exposes window.__jianjingofficeDebug only under this env var
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 interface CellRect {
   left: number
@@ -109,7 +109,7 @@ test.describe('sheets: no outline around a filtered range', () => {
       await sheets.waitForTimeout(1_500)
 
       await sheets.evaluate(async () => {
-        const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+        const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
           univerAPI: { getActiveWorkbook(): { getActiveSheet(): unknown } }
         }
         const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet() as {
@@ -132,7 +132,7 @@ test.describe('sheets: no outline around a filtered range', () => {
       // deselect: park the selection far from the filter range so its own
       // selection border cannot be mistaken for the filter outline
       await sheets.evaluate(() => {
-        const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+        const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
           univerAPI: { getActiveWorkbook(): { getActiveSheet(): unknown } }
         }
         const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet() as {
@@ -150,7 +150,7 @@ test.describe('sheets: no outline around a filtered range', () => {
       await sheets.screenshot({ path: screenshotPath('sheets-filter-outline') })
 
       const hasFilter = await sheets.evaluate(() => {
-        const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+        const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
           univerAPI: { getActiveWorkbook(): { getActiveSheet(): unknown } }
         }
         const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet() as {

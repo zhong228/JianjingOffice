@@ -1,4 +1,4 @@
-import type { PictureHyperlink } from '@jianjioffice/docx-engine'
+import type { PictureHyperlink } from '@jianjingoffice/docx-engine'
 
 /**
  * The picture run of a paragraph that holds one in-line picture (Word's In

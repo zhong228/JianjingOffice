@@ -9,13 +9,13 @@ import {
   resolveImportDelimiter,
   sniffDelimiter,
   splitSepDeclaration,
-} from '@jianjioffice/xlsx-gateway/gateway/csv-import'
+} from '@jianjingoffice/xlsx-gateway/gateway/csv-import'
 import {
   blankXlsxBuffer,
   csvToXlsxBuffer,
   csvToXlsxBufferForOpen,
   sheetCsvToXlsxBuffer,
-} from '@jianjioffice/xlsx-gateway/gateway/csv-import-xlsx'
+} from '@jianjingoffice/xlsx-gateway/gateway/csv-import-xlsx'
 
 describe('decodeCsvBuffer', () => {
   const rows = '城市,人口\n东京,37\n'

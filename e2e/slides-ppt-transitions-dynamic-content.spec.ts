@@ -156,7 +156,7 @@ const watchTransition = (page: Page, kind: string): Promise<Seen[]> =>
 
 test('Pan and Conveyor move the boxes and leave the background where it is', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-transitions-dynamic-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-transitions-dynamic-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const require = createRequire(resolve('apps/slides/package.json'))
@@ -168,7 +168,7 @@ test('Pan and Conveyor move the boxes and leave the background where it is', asy
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   try {
     holdEvaluations(app)

@@ -15,11 +15,11 @@ export const nl = {
   micOffState: 'Microfoon uit — klik om te beginnen',
   noDocument: 'Geen document geopend',
   fastNotReady:
-    'Het snelle model is niet ingesteld. Log in bij JianjiOffice of vul het in onder Instellingen \u203a Algemeen \u203a Modellen voor spraakbesturing.',
+    'Het snelle model is niet ingesteld. Log in bij JianjingOffice of vul het in onder Instellingen \u203a Algemeen \u203a Modellen voor spraakbesturing.',
   asrNotReady:
-    'Spraakherkenning is niet ingesteld, dus alleen getypte opdrachten werken. Log in bij JianjiOffice of vul het in onder Instellingen \u203a Algemeen \u203a Modellen voor spraakbesturing.',
+    'Spraakherkenning is niet ingesteld, dus alleen getypte opdrachten werken. Log in bij JianjingOffice of vul het in onder Instellingen \u203a Algemeen \u203a Modellen voor spraakbesturing.',
   ttsNotReady:
-    'Gesproken antwoorden zijn niet ingesteld, dus antwoorden verschijnen alleen als tekst. Log in bij JianjiOffice of vul ze in onder Instellingen \u203a Algemeen \u203a Modellen voor spraakbesturing.',
+    'Gesproken antwoorden zijn niet ingesteld, dus antwoorden verschijnen alleen als tekst. Log in bij JianjingOffice of vul ze in onder Instellingen \u203a Algemeen \u203a Modellen voor spraakbesturing.',
   micDenied: 'Toegang tot de microfoon is geweigerd.',
   micMissing: 'Er is geen microfoon gevonden. Sluit er een aan en probeer het opnieuw.',
   micBusy: 'De microfoon kon niet worden geopend. Mogelijk gebruikt een andere app hem.',
@@ -56,26 +56,26 @@ export const nl = {
   asr: 'Spraakherkenning',
   tts: 'Gesproken antwoorden',
   fast: 'Snel model',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'Hoofdmodel',
   custom: 'Aangepast (OpenAI-compatibel)',
   voice: 'Stem',
-  asrJianjiOffice: 'Herkent terwijl je spreekt, via je JianjiOffice-account.',
-  ttsJianjiOffice: 'Stemmen via je JianjiOffice-account.',
-  fastJianjiOffice:
-    'DeepSeek V4.1 Flash Ultra-fast via je JianjiOffice-account. Begrijpt elke opdracht en kiest de actie.',
+  asrJianjingOffice: 'Herkent terwijl je spreekt, via je JianjingOffice-account.',
+  ttsJianjingOffice: 'Stemmen via je JianjingOffice-account.',
+  fastJianjingOffice:
+    'DeepSeek V4.1 Flash Ultra-fast via je JianjingOffice-account. Begrijpt elke opdracht en kiest de actie.',
   fastMain:
     'Gebruikt het model dat onder AI-model is gekozen (nu: {model}). Het moet toolaanroepen en afbeeldingsinvoer ondersteunen; een trager model maakt elke opdracht trager.',
   fastMainNone: 'Onder AI-model is nog geen model ingesteld.',
   fastMainSignIn:
-    'Het model dat onder AI-model is gekozen, is van JianjiOffice. Log in bij JianjiOffice of kies daar een ander model.',
+    'Het model dat onder AI-model is gekozen, is van JianjingOffice. Log in bij JianjingOffice of kies daar een ander model.',
   asrUrlHint: 'Moet /audio/transcriptions aanbieden',
   ttsUrlHint: 'Moet /audio/speech aanbieden',
   fastUrlHint: 'Moet /chat/completions aanbieden met toolaanroepen en afbeeldingsinvoer',
   signedOut:
-    'Je bent niet ingelogd bij JianjiOffice. Log in om JianjiOffice voor alle drie te gebruiken, of vul hieronder je eigen providers in.',
+    'Je bent niet ingelogd bij JianjingOffice. Log in om JianjingOffice voor alle drie te gebruiken, of vul hieronder je eigen providers in.',
   notSetUp: 'Niet ingesteld',
-  needsSignIn: 'Log in bij JianjiOffice',
+  needsSignIn: 'Log in bij JianjingOffice',
   needs: 'Niet ingesteld: {blocks}',
   prefsTitle: 'Voorkeuren voor spraakbesturing',
   shortcut: 'Sneltoets',

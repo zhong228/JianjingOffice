@@ -4,8 +4,8 @@
  * current content instead of a snapshot taken at annotation time.
  */
 import React, { useState } from 'react'
-import { useImeEnterGuard } from '@jianjioffice/ui'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import { useImeEnterGuard } from '@jianjingoffice/ui'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import { useI18n } from '../i18n/locale'
 import {
   describeNode,

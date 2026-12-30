@@ -1,9 +1,8 @@
 # Início rápido: a interface e o básico
 
-O JianjiOffice é um pacote de escritório que funciona inteiramente na sua máquina: uma janela, uma faixa de guias, com sete editores — Docs (processamento de texto), Sheets (planilhas), Slides (apresentações), PDF, Markdown, HTML e Whiteboard (diagramas). Os arquivos são .docx / .xlsx / .pptx / .pdf de verdade, totalmente compatíveis com o Word, o Excel e o PowerPoint. Não é necessária rede.
+O JianjingOffice é um pacote de escritório que funciona inteiramente na sua máquina: uma janela, uma faixa de guias, com sete editores — Docs (processamento de texto), Sheets (planilhas), Slides (apresentações), PDF, Markdown, HTML e Whiteboard (diagramas). Os arquivos são .docx / .xlsx / .pptx / .pdf de verdade, totalmente compatíveis com o Word, o Excel e o PowerPoint. Não é necessária rede.
 
 ## A interface em resumo
-
 
 A janela tem três partes:
 
@@ -18,7 +17,7 @@ De qualquer uma destas formas:
 
 - Clique em um cartão de criação rápida na seção [Início rápido](help://getting-started) do **Início** (AI Docs, AI Sheets, AI Slides, ...).
 - Menu **Arquivo ▸ Novo**: Docs (⌘N/ctrl+N), Sheets, Slides, Markdown, HTML ou PDF.
-- Arraste um arquivo para a janela, ou clique duas vezes nele no gerenciador de arquivos (se o JianjiOffice for o aplicativo padrão).
+- Arraste um arquivo para a janela, ou clique duas vezes nele no gerenciador de arquivos (se o JianjingOffice for o aplicativo padrão).
 
 O documento novo abre sem título; o arquivo no disco só é criado no primeiro salvamento.
 
@@ -26,7 +25,7 @@ O documento novo abre sem título; o arquivo no disco só é criado no primeiro 
 
 - O menu **Arquivo ▸ Abrir…** (⌘O/ctrl+O) abre o seletor de arquivos do sistema: .docx / .doc / .xlsx / .xls / .csv / .tsv / .pptx / .ppt / .pdf / .md / .html.
 - Clique em qualquer item da lista **Recentes** na tela Início.
-- `jianjioffice <arquivo>` a partir de um terminal também abre arquivos.
+- `jianjingoffice <arquivo>` a partir de um terminal também abre arquivos.
 
 ## Como funciona o salvamento
 
@@ -52,7 +51,7 @@ Os atalhos dentro de cada editor (pincel de formatação, pesquisar e substituir
 
 ## Os atalhos Option+Command
 
-Option+Command é a camada que o Word reserva para saltos estruturados, e o JianjiOffice preenche-a da mesma forma. O Docs fica com a maioria deles, o Sheets fica com dois seus para ficar em paridade com o Excel; um atalho funciona em todo o lado.
+Option+Command é a camada que o Word reserva para saltos estruturados, e o JianjingOffice preenche-a da mesma forma. O Docs fica com a maioria deles, o Sheets fica com dois seus para ficar em paridade com o Excel; um atalho funciona em todo o lado.
 
 **Docs**
 
@@ -81,7 +80,7 @@ Repare que **⌥⌘0 significa Normal no Docs e Bordas externas no Sheets**. Nun
 
 **Todos os editores**: **⌥⌘R / Ctrl+F1** recolhe a faixa de opções, tal como descrito acima.
 
-Isso deixa o ⌥⌘D livre para o JianjiOffice usar no macOS, se um comando futuro precisar dele.
+Isso deixa o ⌥⌘D livre para o JianjingOffice usar no macOS, se um comando futuro precisar dele.
 
 ## Para onde ir a seguir
 

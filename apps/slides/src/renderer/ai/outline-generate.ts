@@ -1,5 +1,5 @@
-import { outlineDefects } from '@jianjioffice/pipelines/slides/outline'
-import { outlineRepairFollowUp } from '@jianjioffice/pipelines/slides/prompts'
+import { outlineDefects } from '@jianjingoffice/pipelines/slides/outline'
+import { outlineRepairFollowUp } from '@jianjingoffice/pipelines/slides/prompts'
 import { extractJsonObject, parseOutlineJson, type OutlineJson } from './outline-json'
 
 export interface OutlineGenDeps {

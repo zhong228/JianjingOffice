@@ -13,7 +13,7 @@ import {
 } from './helpers'
 
 const WORK = 'an hour of work'
-const env = { JIANJIOFFICE_DEBUG_HOOKS: '1' }
+const env = { JIANJINGOFFICE_DEBUG_HOOKS: '1' }
 
 interface Facade {
   getActiveWorkbook(): {
@@ -25,8 +25,8 @@ interface Facade {
 
 function cellA1(sheets: Page, value?: string): Promise<unknown> {
   return sheets.evaluate((text) => {
-    const debug = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-      .__jianjiofficeDebug
+    const debug = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+      .__jianjingofficeDebug
     const range = debug?.univerAPI.getActiveWorkbook()?.getActiveSheet()?.getRange('A1')
     if (text !== undefined) range?.setValue(text)
     return range?.getValue() ?? null
@@ -72,7 +72,10 @@ async function closeTab(launched: LaunchedApp, answer: 'Save' | "Don't Save"): P
 
 /** Answers the Save As dialog; the returned check waits for the work in that file. */
 async function answerSaveAs(launched: LaunchedApp): Promise<() => Promise<void>> {
-  const target = join(await mkdtemp(join(tmpdir(), 'jianjioffice-new-workbook-e2e-')), 'named.xlsx')
+  const target = join(
+    await mkdtemp(join(tmpdir(), 'jianjingoffice-new-workbook-e2e-')),
+    'named.xlsx',
+  )
   await launched.app.evaluate(({ dialog }, filePath) => {
     dialog.showSaveDialog = async () => ({ canceled: false, filePath })
   }, target)

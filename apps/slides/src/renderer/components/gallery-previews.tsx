@@ -1,11 +1,11 @@
 /**
  * Geometry-driven gallery previews. The shape geometry/preview implementation
- * is shared across apps via @jianjioffice/ui (re-exported here for existing
+ * is shared across apps via @jianjingoffice/ui (re-exported here for existing
  * imports); SmartArt thumbs reuse the engine's layout math so preview and
  * insert result always match.
  */
 import { useId } from 'react'
-import { shapePreviewPath } from '@jianjioffice/ui'
+import { shapePreviewPath } from '@jianjingoffice/ui'
 import { dgmLayoutBoxes } from '../../../../../packages/pptx-engine/src/dgm-layouts'
 import {
   layoutShapes,
@@ -15,7 +15,7 @@ import {
   type SmartArtLayout,
 } from '../../../../../packages/pptx-engine/src/smartart-layout'
 
-export { ShapePreview, shapePreviewBox, shapePreviewPath } from '@jianjioffice/ui'
+export { ShapePreview, shapePreviewBox, shapePreviewPath } from '@jianjingoffice/ui'
 
 type DgmLayout = Parameters<typeof dgmLayoutBoxes>[0]
 

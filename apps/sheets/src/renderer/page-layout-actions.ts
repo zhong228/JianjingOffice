@@ -5,17 +5,17 @@
  * per-sheet print settings; nothing renders in the grid (Univer has no
  * page-layout view), everything lands in the saved file.
  */
-import { isMetafileMime, metafileToDataUrl } from '@jianjioffice/docx-engine/metafile'
+import { isMetafileMime, metafileToDataUrl } from '@jianjingoffice/docx-engine/metafile'
 import type {
   PrinterInfo,
   WorkbookExportPdfRequest,
   WorkbookExportPdfResult,
 } from '../shared/desktop-api'
 import type { FWorksheet } from '@univerjs/sheets/facade'
-import type { WorkbookOperation } from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
-import type { ApplyOutcome } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+import type { WorkbookOperation } from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
+import type { ApplyOutcome } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 
-import { columnLabel } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import { columnLabel } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import {
   isSheetRemoved,
   journalSize,
@@ -624,7 +624,7 @@ const FULL_LOAD_TIMEOUT_MS = 180_000
 
 /// Print and PDF export lay out every cell of what they print, so a streamed
 /// workbook loads it first instead of refusing and leaving the user to wait
-/// and retry: the one sheet named by `sheetId` (jianjioffice#3317: a workbook of
+/// and retry: the one sheet named by `sheetId` (jianjingoffice#3317: a workbook of
 /// 220 sheets took its whole load before the dialog showed the active one),
 /// or the whole workbook, the same load as the Load-all prompt, joined if one
 /// already runs. `notLoaded` is the status shown while it runs. False (after

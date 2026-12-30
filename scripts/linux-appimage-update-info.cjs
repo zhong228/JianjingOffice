@@ -18,8 +18,8 @@ const path = require('path')
 const zlib = require('zlib')
 
 const TAG = '[appimage-update-info]'
-const GH_OWNER = 'jianjioffice-ai'
-const GH_REPO = 'jianjioffice'
+const GH_OWNER = 'jianjingoffice-ai'
+const GH_REPO = 'jianjingoffice'
 
 function fatal(msg) {
   console.error(`${TAG} ERROR: ${msg}`)
@@ -29,8 +29,8 @@ function fatal(msg) {
 /** x64 artifacts carry no arch in the name; arm64 ones end in -arm64. */
 function updateInformationFor(fileName) {
   const pattern = /-arm64\.AppImage$/.test(fileName)
-    ? 'JianjiOffice-*-arm64.AppImage.zsync'
-    : 'JianjiOffice-*.AppImage.zsync'
+    ? 'JianjingOffice-*-arm64.AppImage.zsync'
+    : 'JianjingOffice-*.AppImage.zsync'
   return `gh-releases-zsync|${GH_OWNER}|${GH_REPO}|latest|${pattern}`
 }
 

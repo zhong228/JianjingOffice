@@ -1,7 +1,7 @@
 /** How the dialogs' samples are laid out; the drawing itself is in DialogPreviews.tsx. */
 import type { CSSProperties } from 'react'
 import type { Editor } from '@tiptap/core'
-import { gutterSide, type SectionInfo, type SectionSettings } from '@jianjioffice/docx-engine'
+import { gutterSide, type SectionInfo, type SectionSettings } from '@jianjingoffice/docx-engine'
 import { columnRuleXs, hasColumnRule } from '../editor/column-rules'
 import { columnLefts } from '../editor/line-numbers'
 import { pageMargins } from '../page-margins'

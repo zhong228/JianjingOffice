@@ -242,7 +242,7 @@ async function contextItem(page: Page, target: ReturnType<Page['locator']>, labe
 
 test('a shape takes a share of the page from Size and Position, keeps it in the file, and follows the margins', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-rel-size-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-rel-size-')))
   const docPath = join(dir, 'relative.docx')
   // the second box states half the text area but caches 200 px, as files in the wild do
   const stale = textBox(
@@ -387,7 +387,7 @@ const selectText = (page: Page, from: number, to: number) =>
 
 test('a gradient, a transparent and a differing text fill are drawn; Text Effects puts a gradient on and takes it off', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-text-fill-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-text-fill-')))
   const docPath = join(dir, 'fill.docx')
   const fileRuns =
     run('blend', `<w:color w:val="FF0000"/>${gradFill}`) +
@@ -501,7 +501,7 @@ test('a gradient, a transparent and a differing text fill are drawn; Text Effect
 
 test('Text Effects edits the stops of a gradient: one more, its colour, place and transparency, and the angle', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-text-fill-stops-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-text-fill-stops-')))
   const docPath = join(dir, 'stops.docx')
   writeFileSync(
     docPath,
@@ -600,7 +600,7 @@ const gradientRows = (pane: ReturnType<Page['locator']>) =>
 
 test('Text Effects gradient fill has its controls in order; a preset, the type, a direction and a brightness reach the file and read back', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-text-fill-pane-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-text-fill-pane-')))
   const docPath = join(dir, 'pane.docx')
   const lin = '<w14:lin w14:ang="2700000" w14:scaled="1"/>'
   const fileFill = gradFill.replace('<w14:lin w14:ang="0" w14:scaled="0"/>', lin)
@@ -743,7 +743,7 @@ test('Text Effects gradient fill has its controls in order; a preset, the type, 
 
 test('Auto Crop trims a picture in a line of text, and a BMP is scaled from the size its header states', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-inline-crop-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-inline-crop-')))
   const docPath = join(dir, 'inline.docx')
   writeFileSync(
     docPath,

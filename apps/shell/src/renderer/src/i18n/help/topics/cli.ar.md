@@ -1,18 +1,17 @@
 # سطر الأوامر والوكلاء
 
-كل تثبيت يشحن أمر `jianjioffice` يقود المحركات نفسها التي تستخدمها النافذة — المحلّلات نفسها، والكاتب نفسه، والمحرّك نفسه. الملف الذي يحفظه التطبيق والملف الذي يكتبه الأمر هما الملف نفسه، والفحص الذي يجتازه لوحة الذكاء الاصطناعي في التطبيق يجتازه الأمر أيضًا.
+كل تثبيت يشحن أمر `jianjingoffice` يقود المحركات نفسها التي تستخدمها النافذة — المحلّلات نفسها، والكاتب نفسه، والمحرّك نفسه. الملف الذي يحفظه التطبيق والملف الذي يكتبه الأمر هما الملف نفسه، والفحص الذي يجتازه لوحة الذكاء الاصطناعي في التطبيق يجتازه الأمر أيضًا.
 
 ```sh
-jianjioffice --help          # every command
-jianjioffice guide slides    # the op reference, for writing your own
+jianjingoffice --help          # every command
+jianjingoffice guide slides    # the op reference, for writing your own
 ```
 
 هذه هي الواجهة كاملة في شاشة واحدة — كل أمر مع سطر يشرح ما يفعله، ثم الخيارات العامة ورموز الخروج:
 
-
 ## الحصول على الأمر
 
-في macOS وWindows يأتي الأمر داخل حزمة التطبيق. لمناداته بالاسم شغّل `jianjioffice install-cli` مرة واحدة: يصل الملف الثنائي من الحزمة بدليل على PATH لديك — في macOS إلى ‎/usr/local/bin‎ ما لم يكن بادئة Homebrew ‏(أدلة Homebrew نفسها لا تُمس أبدًا)، وإلا إلى دليل bin الخاص بك — أو في Windows إلى ‏`PATH`‎ المستخدم.
+في macOS وWindows يأتي الأمر داخل حزمة التطبيق. لمناداته بالاسم شغّل `jianjingoffice install-cli` مرة واحدة: يصل الملف الثنائي من الحزمة بدليل على PATH لديك — في macOS إلى ‎/usr/local/bin‎ ما لم يكن بادئة Homebrew ‏(أدلة Homebrew نفسها لا تُمس أبدًا)، وإلا إلى دليل bin الخاص بك — أو في Windows إلى ‏`PATH`‎ المستخدم.
 
 ## الأوامر التي تستحق المعرفة
 
@@ -30,26 +29,26 @@ jianjioffice guide slides    # the op reference, for writing your own
 | `merge`           | ملء العناصر النائبة `{{key}}` في قالب `.docx` أو `.pptx` أو `.xlsx`.                                                                                                                          |
 | `capabilities`    | الإبلاغ عن ميزات السحابة المهيّأة على هذا الجهاز.                                                                                                                                             |
 | `guide`           | مرجع العمليات وأدلة التصميم، مولَّد من التعريفات نفسها التي يتحقق منها المنفّذ — لذا لا يمكن أن ينحرف عمّا يقبله `apply`. ويعيد `--json` المرجع مع مخطط كل عملية.                             |
-| `install-cli`     | وضع `jianjioffice` في `PATH`.                                                                                                                                                                    |
-| `skill`           | عرض وكلاء البرمجة الموجودين على هذا الجهاز وتثبيت مهارة JianjiOffice فيها أو تحديثها.                                                                                                            |
+| `install-cli`     | وضع `jianjingoffice` في `PATH`.                                                                                                                                                               |
+| `skill`           | عرض وكلاء البرمجة الموجودين على هذا الجهاز وتثبيت مهارة JianjingOffice فيها أو تحديثها.                                                                                                       |
 | `mcp`             | تقديم كل أمر كأداة ضمن Model Context Protocol. انظر **ربط وكيل برمجي**.                                                                                                                       |
 
 ## التحرير: مستندات وجداول وعروض
 
-`jianjioffice docs` و`jianjioffice sheet` و`jianjioffice slides` تقرأ وتحرّر عبر مسار الكتابة نفسه الذي يستخدمه التطبيق، وهي تتشارك مفردات واحدة: **العملية** (op) هي تعديل واحد، و**المواصفة** (spec) قائمة عمليات تُطبَّق بالترتيب.
+`jianjingoffice docs` و`jianjingoffice sheet` و`jianjingoffice slides` تقرأ وتحرّر عبر مسار الكتابة نفسه الذي يستخدمه التطبيق، وهي تتشارك مفردات واحدة: **العملية** (op) هي تعديل واحد، و**المواصفة** (spec) قائمة عمليات تُطبَّق بالترتيب.
 
 ```sh
-jianjioffice sheet read report.xlsx
-jianjioffice slides apply deck.pptx --ops ops.json --dry-run
-jianjioffice docs apply brief.docx --ops ops.json
+jianjingoffice sheet read report.xlsx
+jianjingoffice slides apply deck.pptx --ops ops.json --dry-run
+jianjingoffice docs apply brief.docx --ops ops.json
 ```
 
 يعرض `--dry-run` ما ستفعله دفعة ولا يكتب شيئًا، وهذه أرخص طريقة للتحقق من مواصفة قبل تطبيقها. ولوحة الذكاء الاصطناعي في التطبيق تعمل على هذه العمليات بالضبط، فأي شيء تطلبه منها يمكنك برمجته.
 
 ## Model Context Protocol
 
-يقدّم `jianjioffice mcp` كل أمر كأداة MCP، ويسجّل `jianjioffice mcp install <agent|all>` في إعداد وكيل البرمجة نفسه. انظر **ربط وكيل برمجي** لتلك الجهة.
+يقدّم `jianjingoffice mcp` كل أمر كأداة MCP، ويسجّل `jianjingoffice mcp install <agent|all>` في إعداد وكيل البرمجة نفسه. انظر **ربط وكيل برمجي** لتلك الجهة.
 
 ## ما لا يفعله الأمر
 
-هو يقرأ الملف ويكتبه. لكنه ليس التطبيق: لا توجد نافذة، ولا ينطبق حوار التحديث داخل التطبيق. وأي شيء يحتاج إلى النافذة — لوحة الذكاء الاصطناعي، أو مراجعة الجودة QC لشريحة مُعرضة — عليه أن ينتظر حتى تفتح الملف. ويمنحك `jianjioffice render` البكسلات دون ذلك، وتُدقّق `jianjioffice slides` في تخطيط العرض بنفسها.
+هو يقرأ الملف ويكتبه. لكنه ليس التطبيق: لا توجد نافذة، ولا ينطبق حوار التحديث داخل التطبيق. وأي شيء يحتاج إلى النافذة — لوحة الذكاء الاصطناعي، أو مراجعة الجودة QC لشريحة مُعرضة — عليه أن ينتظر حتى تفتح الملف. ويمنحك `jianjingoffice render` البكسلات دون ذلك، وتُدقّق `jianjingoffice slides` في تخطيط العرض بنفسها.

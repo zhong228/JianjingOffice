@@ -7,7 +7,7 @@ import type {
   ChartRenderNode,
   PictureRenderNode,
   TableRenderNode,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import { handleSlidesControl, type ControlRequest } from './control'
 import { showRemote } from './show-remote'
 import type {
@@ -132,7 +132,7 @@ import {
 import { MorphStage, morphOption } from './components/MorphStage'
 import { SlideShowView } from './components/SlideShowView'
 import type { NarrationTake } from './narration/use-recording'
-import { WordGlyph } from '@jianjioffice/ui/word-glyph'
+import { WordGlyph } from '@jianjingoffice/ui/word-glyph'
 import { GALLERY_SMALL_GLYPHS } from './components/slides-gallery-glyphs'
 import { Fl, Sg } from './components/ribbon-glyphs'
 import { PresenterView } from './components/PresenterView'
@@ -246,7 +246,7 @@ import {
   ColorPickerThemeContext,
   type ThemeColorPick,
   type ThemePaletteCell,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import type { ChartPresetDef, IconDef, SmartArtDef } from './insert-presets'
 import { ToastHost } from './components/toast'
 import { showToast } from './components/toast-bus'
@@ -299,7 +299,7 @@ import * as clipboardActions from './clipboard-actions'
 import * as insertActions from './insert-actions'
 import * as model3dActions from './model3d/actions'
 import { Model3dTurnHandle } from './model3d/Model3dTurnHandle'
-import type { Model3dRotation } from '@jianjioffice/pptx-engine/model3d'
+import type { Model3dRotation } from '@jianjingoffice/pptx-engine/model3d'
 import { bytesToBase64 } from './insert-actions'
 import { classifyDroppedFile, fileExt } from '../shared/media-kinds'
 import * as animationActions from './animation-actions'
@@ -1725,8 +1725,8 @@ export function App() {
         pushAiPreset(request.text, true, undefined, request.attachments)
       }
     }
-    window.addEventListener('jianjioffice:ask-assistant', ask)
-    return () => window.removeEventListener('jianjioffice:ask-assistant', ask)
+    window.addEventListener('jianjingoffice:ask-assistant', ask)
+    return () => window.removeEventListener('jianjingoffice:ask-assistant', ask)
   }, [pushAiPreset])
 
   // ── AI element edit queue ──────────────────────────────────────────────
@@ -4764,9 +4764,11 @@ export function App() {
 
   const controlSlideRef = useRef(current)
   controlSlideRef.current = current
-  // jianjioffice CLI (`open --slide/--el`, `selection`): the shell evaluates this hook
+  // jianjingoffice CLI (`open --slide/--el`, `selection`): the shell evaluates this hook
   useEffect(() => {
-    ;(window as unknown as Record<string, unknown>).__jianjiofficeControl = (req: ControlRequest) =>
+    ;(window as unknown as Record<string, unknown>).__jianjingofficeControl = (
+      req: ControlRequest,
+    ) =>
       handleSlidesControl(req, {
         slides,
         path,
@@ -5307,7 +5309,7 @@ export function App() {
 
       <div className="app-main">
         {slide && viewMode !== 'reading' && viewMode !== 'sorter' && (
-          // collapsed, the panel leaves no rail behind: the ribbon's JianjiOffice AI button reopens it
+          // collapsed, the panel leaves no rail behind: the ribbon's JianjingOffice AI button reopens it
           <div className={`ai-dock${showAi && aiSettings ? '' : ' collapsed ai-dock-off'}`}>
             {/* always mounted once settings load: collapse must not drop state or in-flight runs */}
             {aiSettings ? (

@@ -6,8 +6,8 @@
  * side or slides up when the window is too narrow or short.
  */
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useEscapeLayer } from '@jianjioffice/ui'
-import { IconChevronRight } from '@jianjioffice/ui/chrome-icons'
+import { useEscapeLayer } from '@jianjingoffice/ui'
+import { IconChevronRight } from '@jianjingoffice/ui/chrome-icons'
 
 const OPEN_DELAY = 120
 const CLOSE_DELAY = 220

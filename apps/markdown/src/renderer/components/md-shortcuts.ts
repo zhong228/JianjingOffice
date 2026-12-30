@@ -3,7 +3,7 @@
  * already answers to (the block editor's own keymaps, editor/blockId.ts and
  * App.tsx). One table, so a tip never names a key the editor does not take.
  */
-import { IS_MAC_PLATFORM } from '@jianjioffice/ui'
+import { IS_MAC_PLATFORM } from '@jianjingoffice/ui'
 
 interface Keys {
   mac: string

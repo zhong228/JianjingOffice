@@ -6,8 +6,8 @@ import { join, resolve } from 'node:path'
 import type { ElectronApplication, Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+// the preload exposes window.__jianjingofficeDebug only under this env var
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIXTURES = resolve(__dirname, '../apps/sheets/native/xlsx-engine/tests/fixtures')
 
@@ -25,7 +25,7 @@ async function openWorkbook(app: ElectronApplication): Promise<Page> {
   const sheets = await waitForPageWithUrl(app, '://sheets/')
   await sheets.waitForFunction(
     () => {
-      const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as
+      const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as
         Facade | undefined
       return (
         document.body.textContent?.includes('Budget') === true &&
@@ -44,7 +44,7 @@ async function editAndSaveAs(app: ElectronApplication, sheets: Page, target: str
     dialog.showSaveDialog = async () => ({ canceled: false, filePath })
   }, target)
   await sheets.evaluate(() => {
-    const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as Facade
+    const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as Facade
     debug.univerAPI.getActiveWorkbook()?.getActiveSheet().getRange(3, 0).setValue('edited')
   })
   await sheets.waitForTimeout(500)
@@ -60,15 +60,15 @@ function workbookXml(path: string): string {
 
 function sheetCount(sheets: Page): Promise<number> {
   return sheets.evaluate(() => {
-    const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as Facade
+    const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as Facade
     return debug.univerAPI.getActiveWorkbook()?.getSheets().length ?? 0
   })
 }
 
-test.describe('sheets: an .xls keeps its workbook protection (jianjioffice#3327)', () => {
+test.describe('sheets: an .xls keeps its workbook protection (jianjingoffice#3327)', () => {
   test('a protected structure refuses sheet changes and survives Save As', async () => {
     test.setTimeout(180_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-xls-wbprot-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-xls-wbprot-'))
     const source = join(scratch, 'budget.xls')
     await copyFile(join(FIXTURES, 'workbook-password.xls'), source)
     const saved = join(scratch, 'budget.xlsx')
@@ -84,7 +84,7 @@ test.describe('sheets: an .xls keeps its workbook protection (jianjioffice#3327)
 
       expect(await sheetCount(sheets)).toBe(2)
       await sheets.evaluate(() => {
-        const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as Facade
+        const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as Facade
         return debug.univerAPI.executeCommand('sheet.command.insert-sheet')
       })
       await expect(status).toContainText('The workbook structure is protected')
@@ -112,7 +112,7 @@ test.describe('sheets: an .xls keeps its workbook protection (jianjioffice#3327)
     try {
       const sheets = await openWorkbook(reopened.app)
       await sheets.evaluate(() => {
-        const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as Facade
+        const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as Facade
         return debug.univerAPI.executeCommand('sheet.command.insert-sheet')
       })
       await expect(sheets.locator('.status-msg')).toContainText(
@@ -126,7 +126,7 @@ test.describe('sheets: an .xls keeps its workbook protection (jianjioffice#3327)
 
   test('a read-only recommendation survives Save As', async () => {
     test.setTimeout(120_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-xls-readonly-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-xls-readonly-'))
     const source = join(scratch, 'budget.xls')
     await copyFile(join(FIXTURES, 'read-only-recommended.xls'), source)
     const saved = join(scratch, 'budget.xlsx')

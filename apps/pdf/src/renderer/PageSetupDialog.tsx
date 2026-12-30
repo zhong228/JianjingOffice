@@ -5,7 +5,7 @@
  * paper, orientation and scale); Cancel leaves everything as it was.
  */
 import { useEffect, useState } from 'react'
-import { Dropdown, NumberSpin, dialogTitle, fieldLabel } from '@jianjioffice/ui'
+import { Dropdown, NumberSpin, dialogTitle, fieldLabel } from '@jianjingoffice/ui'
 import { useI18n } from './i18n/locale'
 import { useModalDialog } from './modal-dialog'
 import { PRINT_SYSTEM_DIALOG, type PrintJobApi } from './usePrintJob'

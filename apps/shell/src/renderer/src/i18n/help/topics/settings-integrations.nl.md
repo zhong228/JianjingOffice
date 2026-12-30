@@ -4,7 +4,6 @@
 
 De accountregel linksonder op Start opent het instellingenpaneel (als je niet bent aangemeld staat er Inloggen). Het paneel heeft zes secties: Account, AI-model, AI-media en zoeken, Algemeen, Integraties en Over.
 
-
 Modelconfiguratie heeft een eigen artikel; onder **AI-media en zoeken** zet je per provider beeldgeneratie, afbeeldingsanalyse, video-analyse, zoeken op het web en lokale bestanden zoeken aan.
 
 ## Taal
@@ -24,7 +23,7 @@ Licht / Donker / Systeem volgen. Systeem volgen volgt het uiterlijk van het best
 - **Alle documenten automatisch opslaan** zet AutoSave standaard aan in elke editor; u kunt het voor één venster nog steeds uitschakelen.
 - **Uitgesloten mappen** — bestanden in deze mappen blijven buiten Recent, zoeken en sessieherstel.
 - **Meeteenheid** wordt één keer voor de hele app ingesteld en door elke editor gevolgd; het zwevende AI-bewerkingschip bij een selectie kan worden verborgen, en de documenten en vensterpositie van de laatste sessie worden bij het starten hersteld.
-- **Opslaglocatie** met de knop **Wijzigen** en **Standaardapp voor Office-documenten** om .docx / .xlsx / .pptx aan JianjiOffice toe te kennen.
+- **Opslaglocatie** met de knop **Wijzigen** en **Standaardapp voor Office-documenten** om .docx / .xlsx / .pptx aan JianjingOffice toe te kennen.
 
 ## AI-media en zoeken
 
@@ -40,7 +39,7 @@ Geen schakelaars — elke functie kiest de leverancier die haar bedient, en de s
 
 ## Standaardapp-koppelingen
 
-Met de instellingen kun je JianjiOffice registreren als verwerker van .docx / .xlsx / .pptx / .pdf en vergelijkbare bestanden (registratie van de standaardapp op systeemniveau; bevestiging wanneer daarom wordt gevraagd).
+Met de instellingen kun je JianjingOffice registreren als verwerker van .docx / .xlsx / .pptx / .pdf en vergelijkbare bestanden (registratie van de standaardapp op systeemniveau; bevestiging wanneer daarom wordt gevraagd).
 
 ## Mededelingen over software van derden en updates
 
@@ -49,23 +48,22 @@ Met de instellingen kun je JianjiOffice registreren als verwerker van .docx / .x
 
 - **Stille updates**: updates kunnen op de achtergrond worden gedownload en bij het afsluiten worden geïnstalleerd, of automatische updatecontroles kunnen helemaal worden uitgeschakeld.
 
-## Aanmelden bij JianjiOffice
+## Aanmelden bij JianjingOffice
 
-- Het aanmeldpunt (in de instellingen of in de lijst met cloudprojecten) gebruikt een flow met **apparaatcode**: JianjiOffice toont een code en opent de aanmeldpagina in de browser; daarna gaat het automatisch verder.
-- Aanmelden wordt alleen gebruikt voor: de lijst met cloudprojecten en de modellen die JianjiOffice host. Zonder aanmelden blijven alle lokale functies en eigen modellen werken.
-- Uitloggen vraagt eerst om bevestiging en logt daarna alle AI-functies die aan het JianjiOffice-account hangen uit (cloudprojecten en gehoste modellen); lokale functies blijven werken.
+- Het aanmeldpunt (in de instellingen of in de lijst met cloudprojecten) gebruikt een flow met **apparaatcode**: JianjingOffice toont een code en opent de aanmeldpagina in de browser; daarna gaat het automatisch verder.
+- Aanmelden wordt alleen gebruikt voor: de lijst met cloudprojecten en de modellen die JianjingOffice host. Zonder aanmelden blijven alle lokale functies en eigen modellen werken.
+- Uitloggen vraagt eerst om bevestiging en logt daarna alle AI-functies die aan het JianjingOffice-account hangen uit (cloudprojecten en gehoste modellen); lokale functies blijven werken.
 
 ## MCP-integratie (voor gevorderde gebruikers / AI-clients)
 
-**Integraties** is het paneel dat JianjiOffice met een coding agent verbindt, en daarvoor is er een eigen artikel: Verbinden met een coding agent. De korte versie — kies een route (de opdrachtregel, of MCP), volg dat onderdeel en start daarna een nieuw gesprek en stel je vraag.
-
+**Integraties** is het paneel dat JianjingOffice met een coding agent verbindt, en daarvoor is er een eigen artikel: Verbinden met een coding agent. De korte versie — kies een route (de opdrachtregel, of MCP), volg dat onderdeel en start daarna een nieuw gesprek en stel je vraag.
 
 Onder **Lokale HTTP-server** kan de app de server ook zelf draaien — een inschakelschakelaar en een poort —, terwijl **Geavanceerd** de URL voor de statuscontrole en het logbestand toevoegt, in plaats van hem over te laten aan de assistent. Hij luistert alleen op localhost.
 
 ## Commandoregel in één oogopslag
 
-| Opdracht              | Wat het doet               |
-| --------------------- | -------------------------- |
-| `jianjioffice <bestand>` | opent een bestand          |
-| `jianjioffice mcp`       | start de lokale MCP-server |
-| `jianjioffice --help`    | alle opdrachten en opties  |
+| Opdracht                   | Wat het doet               |
+| -------------------------- | -------------------------- |
+| `jianjingoffice <bestand>` | opent een bestand          |
+| `jianjingoffice mcp`       | start de lokale MCP-server |
+| `jianjingoffice --help`    | alle opdrachten en opties  |

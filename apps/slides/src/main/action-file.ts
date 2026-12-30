@@ -32,4 +32,4 @@ export function actionFilePath(target: string, deckPath: string | null): string 
   return deckPath ? resolve(dirname(deckPath), path) : null
 }
 
-export { opensAsProgram } from '@jianjioffice/electron-utils/program-files'
+export { opensAsProgram } from '@jianjingoffice/electron-utils/program-files'

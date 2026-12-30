@@ -19,13 +19,13 @@ import {
   type AnimEffectProgram,
   type AnimRepeat,
   type AnimFrame,
-} from '@jianjioffice/pptx-engine/anim-behaviors'
+} from '@jianjingoffice/pptx-engine/anim-behaviors'
 import {
   animPresetOf,
   motionPathPresetFor,
   motionPathPresetPar,
   motionPathTokenRe,
-} from '@jianjioffice/pptx-engine/anim-presets'
+} from '@jianjingoffice/pptx-engine/anim-presets'
 import type { AnimDirection, AnimEffectKind, AnimTextVariant, AnimationItem } from '../shared/ipc'
 
 export interface TimedAnim {

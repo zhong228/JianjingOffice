@@ -19,7 +19,7 @@ runInNewContext(readFileSync(resolve(import.meta.dirname, '../electron-builder.c
 const config = configModule.exports
 
 describe('packaged file associations', () => {
-  // The OS can only offer JianjiOffice in "Open With" (mac CFBundleDocumentTypes,
+  // The OS can only offer JianjingOffice in "Open With" (mac CFBundleDocumentTypes,
   // the Linux desktop MimeType list, the NSIS ProgIds) for types the bundle
   // declares. A routing entry without a matching declaration means a file the
   // app opens fine can never reach it from Finder/Explorer — the .txt/.json
@@ -63,7 +63,9 @@ describe('packaged file associations', () => {
   it('hands plain text, JSON, legacy .doc/.dot/.ppt and Visio back to the system on Windows', () => {
     expect(config.win.fileAssociations).toBeUndefined()
     const nsh = readFileSync(resolve(import.meta.dirname, '../build/installer.nsh'), 'utf8')
-    const released = [...nsh.matchAll(/!insertmacro JianjiOfficeOpenWithOnly "(\w+)" "([^"]+)" "/g)]
+    const released = [
+      ...nsh.matchAll(/!insertmacro JianjingOfficeOpenWithOnly "(\w+)" "([^"]+)" "/g),
+    ]
     expect(released.map((m) => m[1]).sort()).toEqual(
       ['doc', 'dot', 'json', 'ppt', 'txt', 'vsdm', 'vsdx'].sort(),
     )
@@ -73,10 +75,11 @@ describe('packaged file associations', () => {
       )
       expect(association?.name, `.${ext} class name in the installer script`).toBe(progId)
     }
-    const register = nsh.match(/!macro JianjiOfficeRegisterDefaultApp[\s\S]*?!macroend/)?.[0] ?? ''
-    expect(register.indexOf('JianjiOfficeOpenWithOnlyTypes')).toBeGreaterThan(-1)
-    expect(register.indexOf('JianjiOfficeOpenWithOnlyTypes')).toBeLessThan(
-      register.indexOf('jianjiofficeClassLoop:'),
+    const register =
+      nsh.match(/!macro JianjingOfficeRegisterDefaultApp[\s\S]*?!macroend/)?.[0] ?? ''
+    expect(register.indexOf('JianjingOfficeOpenWithOnlyTypes')).toBeGreaterThan(-1)
+    expect(register.indexOf('JianjingOfficeOpenWithOnlyTypes')).toBeLessThan(
+      register.indexOf('jianjingofficeClassLoop:'),
     )
   })
 })

@@ -435,7 +435,7 @@ func displayContaining(_ point: CGPoint) -> CGDirectDisplayID {
 /// pre-macOS 14 fallback: `screencapture` honours the calling app's grant.
 func captureViaScreencapture(windowId: Int?) throws -> CGImage {
     let tmp = FileManager.default.temporaryDirectory
-        .appendingPathComponent("jianjioffice-shot-\(getpid())-\(Int(Date().timeIntervalSince1970 * 1000)).png")
+        .appendingPathComponent("jianjingoffice-shot-\(getpid())-\(Int(Date().timeIntervalSince1970 * 1000)).png")
     let proc = Process()
     proc.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
     var argv = ["-x", "-o", "-t", "png"]
@@ -626,7 +626,7 @@ final class Recorder: NSObject, SCStreamOutput, SCStreamDelegate {
         self.input = input
 
         let stream = SCStream(filter: filter, configuration: config, delegate: self)
-        try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: DispatchQueue(label: "jianjioffice.record"))
+        try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: DispatchQueue(label: "jianjingoffice.record"))
         trace("startCapture")
         try await stream.startCapture()
         trace("capturing")

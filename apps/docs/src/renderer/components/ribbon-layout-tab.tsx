@@ -1,6 +1,6 @@
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import { useContext, useRef, useState } from 'react'
-import { type SectionSettings } from '@jianjioffice/docx-engine'
+import { type SectionSettings } from '@jianjingoffice/docx-engine'
 import { MarginDialog, marginsFitPage, type PageMargins } from './MarginDialog'
 import { LengthInput } from './LengthInput'
 import { PaperSizeDialog } from './PaperSizeDialog'

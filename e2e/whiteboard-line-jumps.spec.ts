@@ -13,7 +13,7 @@ const pick = async (pane: Locator, label: string | RegExp, option: string) => {
 
 test('line jumps are set once for the board, a line can keep out of them, and the bar hides them', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-jumps-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-jumps-'))
   const source = join(dir, 'jumps.whiteboard')
   const line = (id: string, x: number, y: number, dx: number, dy: number) => ({
     id,
@@ -54,7 +54,7 @@ test('line jumps are set once for the board, a line can keep out of them, and th
     // the AI panel floats over the left of the board in a small window (CI's screen is
     // 640 by 480), where it would take the click meant for a line
     // the button is waited for: asked before it is drawn, the panel would stay open
-    const ai = board.locator('button[aria-label="JianjiOffice"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"]')
     await expect(ai).toBeVisible()
     if ((await ai.getAttribute('aria-pressed')) === 'true') {
       await ai.click()

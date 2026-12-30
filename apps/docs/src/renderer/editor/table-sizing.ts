@@ -2,7 +2,7 @@ import type { Node as PmNode } from '@tiptap/pm/model'
 import type { Command, EditorState, Transaction } from '@tiptap/pm/state'
 import type { EditorView } from '@tiptap/pm/view'
 import { TableMap, isInTable, selectedRect } from '@tiptap/pm/tables'
-import type { TableAutoFitMode, TablePreferredWidth } from '@jianjioffice/docx-engine'
+import type { TableAutoFitMode, TablePreferredWidth } from '@jianjingoffice/docx-engine'
 import { layoutPreferredWidth, preferredWidthOf, tableAutoFitModeOf } from '../table-layout'
 import { pmTableToModel, type PmNode as PmNodeJson } from './convert'
 

@@ -2,7 +2,7 @@ import {
   DOCX_MEDIA_SCHEME_PRIVILEGE,
   SLIDE_MEDIA_SCHEME_PRIVILEGE,
   RENDERER_SCHEME_PRIVILEGE,
-} from '@jianjioffice/electron-utils'
+} from '@jianjingoffice/electron-utils'
 import { protocol } from 'electron'
 import { ASSET_SCHEME, PREVIEW_SCHEME, buildPreviewDocument } from './preview-document'
 

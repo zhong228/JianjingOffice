@@ -19,7 +19,7 @@ describe('mcp http session cap', () => {
       host: '127.0.0.1',
       token: TOKEN,
       cwd: mkdtempSync(join(tmpdir(), 'mcp-cap-')),
-      env: { ...process.env, JIANJIOFFICE_AUDIT_LOG: 'off', JIANJIOFFICE_ALLOWED_ROOTS: '' },
+      env: { ...process.env, JIANJINGOFFICE_AUDIT_LOG: 'off', JIANJINGOFFICE_ALLOWED_ROOTS: '' },
       log: () => {},
     })
   })

@@ -1,18 +1,18 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { setGskProxyUrl } from '@jianjioffice/ai-search'
-import { jianjiofficeUserDataDir } from './gui'
+import { setGskProxyUrl } from '@jianjingoffice/ai-search'
+import { jianjingofficeUserDataDir } from './gui'
 import { packagedResourcesDir } from './resources'
 
 /**
  * The cloud commands (search / image / media) reuse the editors' provider
- * routing: JianjiOffice when signed in (~/.jianjioffice/auth.json) and cloud tools
+ * routing: JianjingOffice when signed in (~/.jianjingoffice/auth.json) and cloud tools
  * are on, otherwise the BYOK provider chosen in the app's AI settings. That
- * settings file lives in the shell's Electron userData directory, which jianjioffice
+ * settings file lives in the shell's Electron userData directory, which jianjingoffice
  * has to locate without Electron.
  */
 export function aiSettingsPath(env: NodeJS.ProcessEnv): string {
-  return env.JIANJIOFFICE_AI_SETTINGS || join(jianjiofficeUserDataDir(env), 'ai-settings.json')
+  return env.JIANJINGOFFICE_AI_SETTINGS || join(jianjingofficeUserDataDir(env), 'ai-settings.json')
 }
 
 /** First http(s) proxy in the usual environment variables, as the app's main process reads them. */
@@ -43,7 +43,15 @@ export async function prepareCloud(env: NodeJS.ProcessEnv): Promise<void> {
   }
   const packaged = packagedResourcesDir()
   if (packaged && !env.GSK_CLI_PATH) {
-    const entry = join(packaged, 'gsk', 'node_modules', '@jianjioffice', 'cli', 'dist', 'index.js')
+    const entry = join(
+      packaged,
+      'gsk',
+      'node_modules',
+      '@jianjingoffice',
+      'cli',
+      'dist',
+      'index.js',
+    )
     if (existsSync(entry)) process.env.GSK_CLI_PATH = entry
   }
 }

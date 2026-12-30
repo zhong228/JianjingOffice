@@ -7,9 +7,9 @@ import {
   animFrameAt,
   type AnimEffectProgram,
   type AnimFrame,
-} from '@jianjioffice/pptx-engine/anim-behaviors'
-import type { Slide, SlideElement, TextBody, TextRun } from '@jianjioffice/pptx-engine'
-import type { RenderNode, RenderSlide, ShapeRenderNode } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine/anim-behaviors'
+import type { Slide, SlideElement, TextBody, TextRun } from '@jianjingoffice/pptx-engine'
+import type { RenderNode, RenderSlide, ShapeRenderNode } from '@jianjingoffice/pptx-render'
 import type { AnimTextVariant } from '../shared/ipc'
 import { buildPieceParagraphs, buildSlots } from '../shared/text-pieces'
 

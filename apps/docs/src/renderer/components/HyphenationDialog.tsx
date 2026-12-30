@@ -1,4 +1,4 @@
-import { fieldLabel, SpinField } from '@jianjioffice/ui'
+import { fieldLabel, SpinField } from '@jianjingoffice/ui'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Editor } from '@tiptap/core'
 import { useI18n } from '../i18n/locale'

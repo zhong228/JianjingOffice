@@ -8,7 +8,7 @@ const PNG =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
 const found = vi.hoisted(() => ({ images: [] as Array<{ title: string; imageUrl: string }> }))
 
-vi.mock('@jianjioffice/ai-search', () => ({
+vi.mock('@jianjingoffice/ai-search', () => ({
   imageSearchTool: async () => ({ method: 'test', images: found.images }),
   webSearchTool: async () => ({ method: 'test', results: [] }),
 }))

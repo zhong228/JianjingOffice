@@ -40,8 +40,8 @@ vi.mock('../src/main/shaped-metrics', () => ({
   shapedMeasure: () => ({ width: 0 }),
 }))
 
-import { createBlankPptx, openPptx } from '@jianjioffice/pptx-engine'
-import { formatDateField } from '@jianjioffice/pptx-render'
+import { createBlankPptx, openPptx } from '@jianjingoffice/pptx-engine'
+import { formatDateField } from '@jianjingoffice/pptx-render'
 import { registerSlidesIpc } from '../src/main/slides-main'
 import { sessions, type Session } from '../src/main/session-state'
 import type { HandoutPageTexts, NotesPageText, PageHeaderFooter } from '../src/shared/ipc'

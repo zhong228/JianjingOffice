@@ -4,8 +4,8 @@ import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
-import { parseDocx } from '@jianjioffice/docx-engine'
-import { openPptx } from '@jianjioffice/pptx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
+import { openPptx } from '@jianjingoffice/pptx-engine'
 
 const require = createRequire(import.meta.url)
 // Inspect packaging metadata without downloading Electron or compiling OCR helpers.

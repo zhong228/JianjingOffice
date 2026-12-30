@@ -6,11 +6,11 @@ import {
   AiSkillsMenu,
   useImeEnterGuard,
   AiWorkSession,
-  JianjiOfficeRetryIcon,
+  JianjingOfficeRetryIcon,
   planWorkSessions,
   aiReplyStyleSuffix,
   ReplyStylePicker,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import React, { useEffect, useRef, useState } from 'react'
 import {
   AgentLoop,
@@ -19,14 +19,14 @@ import {
   IPC_STREAM_SILENCE_TIMEOUT_MS,
   type AgentImage,
   type ToolDisplay,
-} from '@jianjioffice/agent-core'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/agent-core'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import {
   activeMediaConfig,
   imageGenerationAvailable,
   mediaAnalysisAvailable,
-} from '@jianjioffice/ai-provider/browser'
-import { generatedImageDisplayUrl } from '@jianjioffice/electron-utils/generated-image-url'
+} from '@jianjingoffice/ai-provider/browser'
+import { generatedImageDisplayUrl } from '@jianjingoffice/electron-utils/generated-image-url'
 import type { AiSettings, AttachmentAddResult, AttachmentMeta } from '../../shared/ipc'
 import { ATTACHMENT_IMAGE_EXTS } from '../../shared/ipc'
 import {
@@ -37,7 +37,7 @@ import {
   formatAttachmentSize,
   SentAttachments,
   truncateCardName,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   createSlidesSkill,
   type DeckAccess,
@@ -52,8 +52,8 @@ import {
   parseImagePick,
   parseImagePickSearch,
   styleRequest,
-} from '@jianjioffice/pipelines/slides/prompts'
-import { parseDeckStyle } from '@jianjioffice/pipelines/slides/deck-style'
+} from '@jianjingoffice/pipelines/slides/prompts'
+import { parseDeckStyle } from '@jianjingoffice/pipelines/slides/deck-style'
 import { generatePage, pagePromptVariant, pageRequestsWithCap } from './page-generate'
 import { createPageDraftBoard, createPageDraftFeed, type PageDraft } from './page-draft'
 import {
@@ -112,8 +112,8 @@ import {
   IconComposerStop,
   IconNewChat,
   IconSidebarCollapse,
-} from '@jianjioffice/ui'
-import { JianjiOfficeMark } from '../components/icons'
+} from '@jianjingoffice/ui'
+import { JianjingOfficeMark } from '../components/icons'
 import { showToast } from '../components/toast-bus'
 
 interface ToolActivity {
@@ -142,7 +142,7 @@ const PASTE_MIME_EXT: Record<string, string> = {
   'image/webp': 'webp',
 }
 
-/** File-type icons for attachment cards (JianjiOffice attachment icon set); exts the
+/** File-type icons for attachment cards (JianjingOffice attachment icon set); exts the
  *  attachment allowlist doesn't accept yet are mapped ahead so they light up when added */
 
 /** Cap on tool args/output persisted to the transcript (the store layer has another 16k truncation fallback) */
@@ -163,7 +163,7 @@ interface ChatEntry {
   text: string
   error?: string
   streaming?: boolean
-  /** the run failed because JianjiOffice is signed out — render an inline sign-in button */
+  /** the run failed because JianjingOffice is signed out — render an inline sign-in button */
   loginRequired?: boolean
   tools?: ToolActivity[]
   /** Generation progress card (only one per turn, replaced in real time) */
@@ -367,7 +367,7 @@ export function AiPanel({
   const [attachments, setAttachments] = useState<AttachmentMeta[]>([])
   const [attachedSkills, setAttachedSkills] = useState<string[]>([])
   const [attachNotice, setAttachNotice] = useState<string | null>(null)
-  /** data-URL previews for image attachments, keyed by path (JianjiOffice composer thumbnails) */
+  /** data-URL previews for image attachments, keyed by path (JianjingOffice composer thumbnails) */
   const [attachmentPreviews, setAttachmentPreviews] = useState<Record<string, string>>({})
   /** image paths with a read already issued — one readAttachmentImage per attach, even while pending */
   const previewRequestedRef = useRef(new Set<string>())
@@ -506,7 +506,7 @@ export function AiPanel({
     }
   }, [])
 
-  // A browser-approved JianjiOffice login landed (from this panel's sign-in button
+  // A browser-approved JianjingOffice login landed (from this panel's sign-in button
   // or any other surface): confirm it where the user is and retire the inline
   // sign-in buttons — nothing else in an editor view changes visibly on login.
   useEffect(
@@ -1525,13 +1525,13 @@ export function AiPanel({
           })
           // Signed-out failures get an inline sign-in button; detected via
           // gsk status rather than matching the localized error text — but only
-          // when JianjiOffice is the provider: a BYOK user's error (e.g. their own
-          // provider's rate limit) must not advertise a JianjiOffice sign-in (jianjioffice#1948)
+          // when JianjingOffice is the provider: a BYOK user's error (e.g. their own
+          // provider's rate limit) must not advertise a JianjingOffice sign-in (jianjingoffice#1948)
           void window.slidesApi
             .aiGskStatus()
             .then((status) => {
               if (status.loggedIn) return
-              if ((settingsRef.current?.provider ?? 'jianjioffice') !== 'jianjioffice') return
+              if ((settingsRef.current?.provider ?? 'jianjingoffice') !== 'jianjingoffice') return
               setChat((prev) => {
                 const next = [...prev]
                 const last = next.at(-1)
@@ -2177,7 +2177,7 @@ export function AiPanel({
         aria-label={t('appAiRailExpand')}
         onClick={onExpand}
       >
-        <JianjiOfficeMark size={22} />
+        <JianjingOfficeMark size={22} />
       </button>
     )
   }
@@ -2212,7 +2212,7 @@ export function AiPanel({
       />
       <div className="ai-panel-header">
         <span className="ai-panel-title">
-          <JianjiOfficeMark size={22} />
+          <JianjingOfficeMark size={22} />
           {t('aiPanelTitle')}
         </span>
         <div className="ai-panel-header-actions">
@@ -2434,7 +2434,7 @@ export function AiPanel({
                       aria-label={t('aiRegenerate')}
                       data-tip={t('aiRegenerate')}
                     >
-                      <JianjiOfficeRetryIcon />
+                      <JianjingOfficeRetryIcon />
                     </button>
                   )}
                   {entry.rolledBack && !entry.rollbackUndo && (

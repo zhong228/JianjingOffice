@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactElement } from 'react'
-import { useModalKeys } from '@jianjioffice/ui'
+import { useModalKeys } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 import { layoutGraph, type LayoutPoint } from './graph-layout'
 import type { WikiGraph } from '../../shared/ipc'

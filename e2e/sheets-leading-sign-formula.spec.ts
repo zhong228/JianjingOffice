@@ -7,9 +7,9 @@ import type { Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } from './helpers'
 import { cellCentre, gridOrigin, pressCell } from './sheets-grid'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var; the
+// the preload exposes window.__jianjingofficeDebug only under this env var; the
 // spec seeds cells and reads them back through Univer's Facade
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 interface FacadeRange {
   setValues(values: number[][]): unknown
@@ -20,7 +20,7 @@ interface FacadeRange {
 function range(page: Page, row: number, column: number) {
   return page.evaluateHandle(
     ([r, c]) => {
-      const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+      const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
         univerAPI: {
           getActiveWorkbook(): {
             getActiveSheet(): { getRange(row: number, column: number): FacadeRange }
@@ -41,12 +41,12 @@ async function cell(page: Page, row: number, column: number) {
 }
 
 /**
- * jianjioffice#3065: an entry typed with a leading + or - is a formula, as in
+ * jianjingoffice#3065: an entry typed with a leading + or - is a formula, as in
  * Excel, and a cell clicked while typing it adds its reference.
  */
 test.describe('sheets: entries that start with + or -', () => {
   test('+20*20 computes, clicks and arrows add references, values and text stay', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-leading-sign-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-leading-sign-'))
     const launched = await launchShell({ onboardingSeen: true, videoDir: 'sheets-leading-sign' })
     try {
       const { app, page } = launched

@@ -16,10 +16,10 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { useImeEnterGuard } from '@jianjioffice/ui'
+import { useImeEnterGuard } from '@jianjingoffice/ui'
 import type { Editor } from '@tiptap/core'
 import { NodeSelection, type Transaction } from '@tiptap/pm/state'
-import type { ChartDisplay, ChartSeries } from '@jianjioffice/docx-engine'
+import type { ChartDisplay, ChartSeries } from '@jianjingoffice/docx-engine'
 import { useI18n } from '../i18n/locale'
 import { ANCHOR_REBASE_META } from '../editor/anchor-rebase'
 import {

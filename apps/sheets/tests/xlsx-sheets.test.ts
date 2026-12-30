@@ -4,9 +4,12 @@ import { describe, expect, it } from 'vitest'
 import {
   applyCellEditsToXlsx,
   assertOnlyTouchedEntriesChanged,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import { relsPathFor, resolveRelTarget } from '@jianjioffice/xlsx-gateway/gateway/xlsx-drawing-add'
-import { renameTablesInWorksheet } from '@jianjioffice/xlsx-gateway/gateway/xlsx-sheet-clone'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import {
+  relsPathFor,
+  resolveRelTarget,
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-drawing-add'
+import { renameTablesInWorksheet } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-sheet-clone'
 import {
   classifyRemovedSheetRels,
   definedNamesUseToken,
@@ -21,7 +24,7 @@ import {
   stripPageSetupRelIds,
   tableDisplayName,
   validateSheetName,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-sheets'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-sheets'
 import {
   buildCompatibilityFixture,
   buildSatelliteSheetFixture,

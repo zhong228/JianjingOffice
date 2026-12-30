@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { Dropdown, CropDialog, CutoutDialog, FindPanel, type FindTarget } from '@jianjioffice/ui'
+import { Dropdown, CropDialog, CutoutDialog, FindPanel, type FindTarget } from '@jianjingoffice/ui'
 import { RedactDialog } from '../src/renderer/components/RedactDialog'
 import { isModalOpen, keepInputInModal, modalHoldsShortcut } from '../src/renderer/modal-open'
 

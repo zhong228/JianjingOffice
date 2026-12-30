@@ -97,7 +97,7 @@ it("hangs under a box-less control's children, not in the window's corner", () =
   // the glyph half of a split button is laid out as display: contents: it
   // measures 0 x 0 at the origin, and its glyph and caption carry the box
   const split = document.createElement('button')
-  split.setAttribute('data-tip', 'JianjiOffice AI')
+  split.setAttribute('data-tip', 'JianjingOffice AI')
   split.getBoundingClientRect = () => rect(0, 0, 0, 0)
   const glyph = document.createElement('span')
   glyph.getBoundingClientRect = () => rect(200, 40, 32, 32)

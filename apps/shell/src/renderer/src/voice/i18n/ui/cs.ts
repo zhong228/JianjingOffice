@@ -15,11 +15,11 @@ export const cs = {
   micOffState: 'Mikrofon je vypnutý — kliknutím spustíte',
   noDocument: 'Není otevřený žádný dokument',
   fastNotReady:
-    'Rychlý model není nastavený. Přihlaste se do JianjiOffice, nebo ho vyplňte v Nastavení \u203a Obecné \u203a Modely hlasového ovládání.',
+    'Rychlý model není nastavený. Přihlaste se do JianjingOffice, nebo ho vyplňte v Nastavení \u203a Obecné \u203a Modely hlasového ovládání.',
   asrNotReady:
-    'Rozpoznávání řeči není nastavené, takže fungují jen psané příkazy. Přihlaste se do JianjiOffice, nebo ho vyplňte v Nastavení \u203a Obecné \u203a Modely hlasového ovládání.',
+    'Rozpoznávání řeči není nastavené, takže fungují jen psané příkazy. Přihlaste se do JianjingOffice, nebo ho vyplňte v Nastavení \u203a Obecné \u203a Modely hlasového ovládání.',
   ttsNotReady:
-    'Mluvené odpovědi nejsou nastavené, takže se odpovědi zobrazují jen jako text. Přihlaste se do JianjiOffice, nebo je vyplňte v Nastavení \u203a Obecné \u203a Modely hlasového ovládání.',
+    'Mluvené odpovědi nejsou nastavené, takže se odpovědi zobrazují jen jako text. Přihlaste se do JianjingOffice, nebo je vyplňte v Nastavení \u203a Obecné \u203a Modely hlasového ovládání.',
   micDenied: 'Přístup k mikrofonu byl zamítnut.',
   micMissing: 'Nebyl nalezen žádný mikrofon. Připojte jej a zkuste to znovu.',
   micBusy: 'Mikrofon se nepodařilo otevřít. Možná jej používá jiná aplikace.',
@@ -56,26 +56,26 @@ export const cs = {
   asr: 'Rozpoznávání řeči',
   tts: 'Mluvené odpovědi',
   fast: 'Rychlý model',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'Hlavní model',
   custom: 'Vlastní (kompatibilní s OpenAI)',
   voice: 'Hlas',
-  asrJianjiOffice: 'Rozpoznává, už když mluvíte, přes váš účet JianjiOffice.',
-  ttsJianjiOffice: 'Hlasy přes váš účet JianjiOffice.',
-  fastJianjiOffice:
-    'DeepSeek V4.1 Flash Ultra-fast přes váš účet JianjiOffice. Rozumí každému příkazu a vybírá akci.',
+  asrJianjingOffice: 'Rozpoznává, už když mluvíte, přes váš účet JianjingOffice.',
+  ttsJianjingOffice: 'Hlasy přes váš účet JianjingOffice.',
+  fastJianjingOffice:
+    'DeepSeek V4.1 Flash Ultra-fast přes váš účet JianjingOffice. Rozumí každému příkazu a vybírá akci.',
   fastMain:
     'Používá model vybraný v části „Model AI“ (nyní: {model}). Musí podporovat volání nástrojů a obrazový vstup; pomalejší model zpomalí každý příkaz.',
   fastMainNone: 'V části „Model AI“ zatím není nastavený žádný model.',
   fastMainSignIn:
-    'Model vybraný v části „Model AI“ patří JianjiOfficeu. Přihlaste se do JianjiOffice, nebo tam vyberte jiný model.',
+    'Model vybraný v části „Model AI“ patří JianjingOfficeu. Přihlaste se do JianjingOffice, nebo tam vyberte jiný model.',
   asrUrlHint: 'Musí poskytovat /audio/transcriptions',
   ttsUrlHint: 'Musí poskytovat /audio/speech',
   fastUrlHint: 'Musí poskytovat /chat/completions s voláním nástrojů a obrazovým vstupem',
   signedOut:
-    'Nejste přihlášeni do JianjiOffice. Přihlaste se a používejte JianjiOffice pro všechny tři, nebo níže vyplňte vlastní poskytovatele.',
+    'Nejste přihlášeni do JianjingOffice. Přihlaste se a používejte JianjingOffice pro všechny tři, nebo níže vyplňte vlastní poskytovatele.',
   notSetUp: 'Nenastaveno',
-  needsSignIn: 'Přihlaste se do JianjiOffice',
+  needsSignIn: 'Přihlaste se do JianjingOffice',
   needs: 'Nenastaveno: {blocks}',
   prefsTitle: 'Předvolby hlasového ovládání',
   shortcut: 'Zkratka',

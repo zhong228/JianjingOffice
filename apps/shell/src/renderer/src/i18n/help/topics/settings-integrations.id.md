@@ -4,7 +4,6 @@
 
 Baris akun di kiri bawah Beranda membuka panel pengaturan (bacaannya Masuk saat Anda belum masuk). Panel ini punya enam bagian: Akun, Model AI, Media & Pencarian AI, Umum, Integrasi, dan Tentang.
 
-
 Konfigurasi model punya bab tersendiri; di **Media & Pencarian AI** Anda menyalakan pembuatan gambar, analisis gambar, analisis video, pencarian web, dan pencarian file lokal untuk tiap penyedia.
 
 ## Bahasa
@@ -24,7 +23,7 @@ Terang / Gelap / Ikuti Sistem. Mode Ikuti Sistem mengikuti tampilan sistem opera
 - **Simpan otomatis semua dokumen** menyalakan AutoSave secara default di setiap editor; Anda tetap bisa mematikannya untuk satu jendela.
 - **Folder yang dikecualikan** — berkas di folder ini tidak masuk daftar terbaru, pencarian, dan pemulihan sesi.
 - **Satuan ukuran** ditetapkan sekali untuk seluruh aplikasi dan diikuti oleh setiap editor; chip mengambang untuk suntingan AI pada seleksi dapat disembunyikan, dan dokumen serta posisi jendela dari sesi terakhir dipulihkan saat diluncurkan.
-- **Lokasi penyimpanan** dengan tombol **Ubah**, dan **Aplikasi default untuk dokumen Office** untuk mengambil alih .docx / .xlsx / .pptx bagi JianjiOffice.
+- **Lokasi penyimpanan** dengan tombol **Ubah**, dan **Aplikasi default untuk dokumen Office** untuk mengambil alih .docx / .xlsx / .pptx bagi JianjingOffice.
 
 ## Media & Pencarian AI
 
@@ -40,7 +39,7 @@ Bukan sakelar — setiap kemampuan memilih vendor yang melayaninya, dan kunci se
 
 ## Pengikatan aplikasi predefinida
 
-Pengaturan dapat mendaftarkan JianjiOffice sebagai aplikasi penangan .docx / .xlsx / .pptx / .pdf dan sejenisnya (pendaftaran aplikasi predefinida tingkat sistem; konfirmasi saat diminta).
+Pengaturan dapat mendaftarkan JianjingOffice sebagai aplikasi penangan .docx / .xlsx / .pptx / .pdf dan sejenisnya (pendaftaran aplikasi predefinida tingkat sistem; konfirmasi saat diminta).
 
 ## Pemberitahuan pihak ketiga dan pembaruan
 
@@ -48,23 +47,22 @@ Pengaturan dapat mendaftarkan JianjiOffice sebagai aplikasi penangan .docx / .xl
 - Bantuan ▸ Periksa Pembaruan…: memicu pemeriksaan manual; versi yang lebih baru menawarkan dipasang.
 - **Pembaruan senyap**: pembaruan dapat diunduh di latar belakang dan dipasang saat keluar, atau pemeriksaan pembaruan otomatis dapat dimatikan sepenuhnya.
 
-## Masuk dengan JianjiOffice
+## Masuk dengan JianjingOffice
 
-- Jalur masuk (di pengaturan atau di daftar proyek cloud) memakai alur **device-code**: JianjiOffice menampilkan kode dan membuka login di browser; prosesnya dilanjutkan otomatis setelah selesai.
-- Login hanya dipakai untuk: daftar proyek cloud dan model terkelola JianjiOffice. Tanpa login, semua fitur lokal dan model kustom tetap berfungsi.
-- Keluar akan meminta konfirmasi lebih dulu, lalu mengeluarkan semua fitur AI berbasis akun JianjiOffice (proyek cloud dan model terhosting); fitur lokal tetap berfungsi.
+- Jalur masuk (di pengaturan atau di daftar proyek cloud) memakai alur **device-code**: JianjingOffice menampilkan kode dan membuka login di browser; prosesnya dilanjutkan otomatis setelah selesai.
+- Login hanya dipakai untuk: daftar proyek cloud dan model terkelola JianjingOffice. Tanpa login, semua fitur lokal dan model kustom tetap berfungsi.
+- Keluar akan meminta konfirmasi lebih dulu, lalu mengeluarkan semua fitur AI berbasis akun JianjingOffice (proyek cloud dan model terhosting); fitur lokal tetap berfungsi.
 
 ## Integrasi MCP (untuk pengguna lanjutan / klien AI)
 
-**Integrasi** adalah panel yang menghubungkan JianjiOffice dengan agen pemrograman, dan ia punya artikel tersendiri: Menghubungkan agen pemrograman. Versi singkat — pilih jalurnya (baris perintah, atau MCP), ikuti bagian itu, lalu mulai obrolan baru dan bertanya.
-
+**Integrasi** adalah panel yang menghubungkan JianjingOffice dengan agen pemrograman, dan ia punya artikel tersendiri: Menghubungkan agen pemrograman. Versi singkat — pilih jalurnya (baris perintah, atau MCP), ikuti bagian itu, lalu mulai obrolan baru dan bertanya.
 
 Di bawah **Server HTTP lokal**, aplikasi juga bisa menjalankan server itu sendiri — sakelar aktif dan port — dan **Lanjutan** menambahkan URL pemeriksaan kesehatan serta file log, alih-alih menghandalkannya kepada asisten. Ia hanya mendengarkan di localhost.
 
 ## Lembar pintasan baris perintah
 
-| Perintah           | Fungsinya                |
-| ------------------ | ------------------------ |
-| `jianjioffice <file>` | membuka sebuah file      |
-| `jianjioffice mcp`    | memulai server MCP lokal |
-| `jianjioffice --help` | semua perintah dan opsi  |
+| Perintah                | Fungsinya                |
+| ----------------------- | ------------------------ |
+| `jianjingoffice <file>` | membuka sebuah file      |
+| `jianjingoffice mcp`    | memulai server MCP lokal |
+| `jianjingoffice --help` | semua perintah dan opsi  |

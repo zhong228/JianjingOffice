@@ -16,9 +16,9 @@ export const tr = {
   aiQcPageFailed: 'Sayfa {n}: denetim başarısız ({error})',
   aiQcPageSkipped: 'Sayfa {n}: otomatik düzen denetimi atlandı',
   aiQcStopped: 'Düzen denetimi durduruldu',
-  aiGskLoginBtn: 'JianjiOffice’a giriş yap',
-  aiGskLoginOk: 'JianjiOffice’a giriş yapıldı',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'JianjingOffice’a giriş yap',
+  aiGskLoginOk: 'JianjingOffice’a giriş yapıldı',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'AI asistanı aç',
   aiFactCheckBtn: 'AI Doğruluk Denetimi',
   aiFactCheckPrompt:
@@ -118,8 +118,7 @@ export const tr = {
     'Bu modelin sağlayıcısı bulunduğunuz bölgeye hizmet vermiyor — başka bir model seçin veya ağınızı değiştirin',
   aiErrOverloaded: 'AI hizmeti şu anda yoğun — lütfen birazdan yeniden deneyin',
   aiErrNetwork: 'Ağ sorunu: AI hizmetine ulaşılamadı. Bağlantınızı denetleyip yeniden deneyin',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'İstek gönderilemedi: {msg}',
   aiErrGenerateFailed: 'Oluşturma başarısız',
   aiErrRegenFailed: 'Slayt yeniden oluşturulamadı',

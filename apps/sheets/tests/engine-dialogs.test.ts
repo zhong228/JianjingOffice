@@ -111,7 +111,7 @@ describe('installEngineConfirms: the boxes that only tell something', () => {
 
   it('leaves every other question its Cancel', () => {
     for (const id of [
-      'jianjioffice.sheet-tab.delete',
+      'jianjingoffice.sheet-tab.delete',
       'sheet.merge.confirm',
       'extend-sort-range-dialog',
     ])

@@ -1,4 +1,4 @@
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import { useState } from 'react'
 import type { ZoteroCommand } from '../../shared/ipc'
 import { useI18n, type StringKey } from '../i18n/locale'

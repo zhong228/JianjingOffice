@@ -16,9 +16,9 @@ export const fr = {
   aiQcPageFailed: 'Page {n} : échec de la vérification ({error})',
   aiQcPageSkipped: 'Page {n} : vérification automatique de la mise en page ignorée',
   aiQcStopped: 'Vérification de la mise en page arrêtée',
-  aiGskLoginBtn: 'Se connecter à JianjiOffice',
-  aiGskLoginOk: 'Connecté à JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Se connecter à JianjingOffice',
+  aiGskLoginOk: 'Connecté à JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: "Ouvrir l'assistant IA",
   aiFactCheckBtn: 'Vérification IA',
   aiFactCheckPrompt:
@@ -121,8 +121,7 @@ export const fr = {
   aiErrOverloaded: "Le service d'IA est actuellement surchargé — réessayez dans un instant",
   aiErrNetwork:
     'Problème réseau : impossible de joindre le service IA. Vérifiez votre connexion et réessayez',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: "Échec de l'envoi de la requête : {msg}",
   aiErrGenerateFailed: 'Échec de la génération',
   aiErrRegenFailed: 'Échec de la régénération de la diapositive',

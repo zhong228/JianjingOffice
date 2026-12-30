@@ -1,4 +1,4 @@
-import { NO_ROTATION, type Model3dRotation } from '@jianjioffice/pptx-engine/model3d'
+import { NO_ROTATION, type Model3dRotation } from '@jianjingoffice/pptx-engine/model3d'
 import type { StringKey } from '../i18n/locale'
 
 /** am3d:rot units */

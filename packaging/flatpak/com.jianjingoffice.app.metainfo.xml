@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.jianjioffice.app</id>
+  <id>com.jianjingoffice.app</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Apache-2.0</project_license>
-  <name>简极Office</name>
+  <name>简境Office</name>
   <summary>AI-native office suite — Word, Excel, PowerPoint, PDF and Markdown in one app</summary>
   <description>
     <p>
-      JianjiOffice is a unified, AI-native office suite. One local app hosts the
+      JianjingOffice is a unified, AI-native office suite. One local app hosts the
       word processor, spreadsheet, presentation and PDF modules behind a home
       launcher, reads and writes the standard Office file formats, and puts an
       AI copilot beside every editor.
@@ -21,12 +21,12 @@
       <li>A local-first design: files stay on disk, working offline</li>
     </ul>
   </description>
-  <developer id="ai.jianjioffice">
-    <name>JianjiOffice Contributors</name>
+  <developer id="ai.jianjingoffice">
+    <name>JianjingOffice Contributors</name>
   </developer>
-  <launchable type="desktop-id">com.jianjioffice.app.desktop</launchable>
-  <url type="homepage">https://github.com/zhong228/Jianjioffice</url>
-  <url type="bugtracker">https://github.com/zhong228/Jianjioffice/issues</url>
+  <launchable type="desktop-id">com.jianjingoffice.app.desktop</launchable>
+  <url type="homepage">https://github.com/zhong228/JianjingOffice</url>
+  <url type="bugtracker">https://github.com/zhong228/JianjingOffice/issues</url>
   <content_rating type="oars-1.1" />
   <provides>
     <mediatype type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
@@ -42,7 +42,7 @@
   </provides>
   <releases>
     <release version="0.11.0" date="2026-09-28">
-      <url type="details">https://github.com/zhong228/Jianjioffice/releases/tag/v0.11.0</url>
+      <url type="details">https://github.com/zhong228/JianjingOffice/releases/tag/v0.11.0</url>
     </release>
   </releases>
 </component>

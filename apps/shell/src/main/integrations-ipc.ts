@@ -16,8 +16,8 @@ import {
   uninstallSkill,
   type BundledSkill,
   type SkillLedger,
-} from '@jianjioffice/cli/agent-skills'
-import { inspectCliLink } from '@jianjioffice/cli/install'
+} from '@jianjingoffice/cli/agent-skills'
+import { inspectCliLink } from '@jianjingoffice/cli/install'
 import { readAppSettings, writeAppSetting } from './app-settings'
 import { isEphemeralInstall } from './cli-link'
 import {
@@ -46,9 +46,9 @@ export interface IntegrationsDeps {
   settingsPath: () => string
   /** the shell window dialogs attach to */
   window: () => BrowserWindow | null
-  /** directory holding jianjioffice / jianjioffice.cmd and, packaged, skills/jianjioffice/SKILL.md */
+  /** directory holding jianjingoffice / jianjingoffice.cmd and, packaged, skills/jianjingoffice/SKILL.md */
   cliDir: string
-  /** skills/jianjioffice/SKILL.md (repo file in dev, Resources/cli/skills/... packaged) */
+  /** skills/jianjingoffice/SKILL.md (repo file in dev, Resources/cli/skills/... packaged) */
   skillPath: string
   /** packages/cli/package.json (its version is the CLI version) */
   cliPackageJson: string
@@ -73,7 +73,10 @@ export function registerIntegrationsIpc(deps: IntegrationsDeps): void {
   ipcMain.handle(INTEGRATIONS_CHANNELS.status, (): IntegrationsStatus => {
     const skill = bundled()
     const l = ledger()
-    const launcher = join(deps.cliDir, process.platform === 'win32' ? 'jianjioffice.cmd' : 'jianjioffice')
+    const launcher = join(
+      deps.cliDir,
+      process.platform === 'win32' ? 'jianjingoffice.cmd' : 'jianjingoffice',
+    )
     return {
       cli: {
         ...inspectCliLink({ launcher }),
@@ -150,7 +153,7 @@ export function registerIntegrationsIpc(deps: IntegrationsDeps): void {
       const skill = bundled()
       const opts: Electron.SaveDialogOptions = {
         title: String(title ?? ''),
-        defaultPath: join(app.getPath('downloads'), `jianjioffice-skill-${skill.version}.zip`),
+        defaultPath: join(app.getPath('downloads'), `jianjingoffice-skill-${skill.version}.zip`),
         filters: [{ name: 'ZIP', extensions: ['zip'] }],
       }
       const win = deps.window()

@@ -1,4 +1,4 @@
-import { htmlLang, type Lang } from '@jianjioffice/i18n'
+import { htmlLang, type Lang } from '@jianjingoffice/i18n'
 
 /**
  * A minimal, standards-mode document, for a blank one to start from.

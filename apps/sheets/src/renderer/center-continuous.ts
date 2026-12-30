@@ -48,7 +48,7 @@ export function installCenterAcrossCopy(runtime: UniverRuntime): { dispose(): vo
     .__getInjector()
     .get(ISheetClipboardService)
     .addClipboardHook({
-      id: 'jianjioffice-center-across-copy',
+      id: 'jianjingoffice-center-across-copy',
       onCopyCellStyle: (row, column) => {
         const sheet = runtime.univerAPI.getActiveWorkbook()?.getActiveSheet()?.getSheet()
         return isCenterAcross(sheet?.getComposedCellStyle(row, column))

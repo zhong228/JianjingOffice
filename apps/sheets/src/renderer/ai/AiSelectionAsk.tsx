@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
-import { AiAskBox, IconAiSpark, useAiPanelPrefs } from '@jianjioffice/ui'
+import { AiAskBox, IconAiSpark, useAiPanelPrefs } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 import {
   selectionAskPosition,

@@ -1,4 +1,4 @@
-import { defineStrings } from '@jianjioffice/i18n'
+import { defineStrings } from '@jianjingoffice/i18n'
 import { zh } from './panes/zh'
 import { en } from './panes/en'
 import { ja } from './panes/ja'

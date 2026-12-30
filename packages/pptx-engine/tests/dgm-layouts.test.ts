@@ -111,11 +111,11 @@ describe('the layouts written as real diagrams', () => {
 
   it.each(NEW)('%s is a definition of our own, under our own id and no version', (layout) => {
     const xml = buildDgmLayoutXml(layout)
-    expect(xml).toContain(`uniqueId="urn:jianjioffice/officeart/layout/${layout}"`)
+    expect(xml).toContain(`uniqueId="urn:jianjingoffice/officeart/layout/${layout}"`)
     expect(xml).not.toContain('microsoft')
     expect(ownDgmLayout(xml)).toBe(layout)
     expect(ownDgmLayout(xml.replace(`${layout}"`, `${layout}#4"`))).toBe(layout)
-    expect(dgmLayoutId(layout)).toBe(`urn:jianjioffice/officeart/layout/${layout}`)
+    expect(dgmLayoutId(layout)).toBe(`urn:jianjingoffice/officeart/layout/${layout}`)
     // only Basic Process has an older definition to be told from
     expect(ownDgmLayoutVersion(xml)).toBe(2)
   })

@@ -7,9 +7,9 @@ own themes next to the built-in ones. A theme is one CSS file.
 
 1. In the theme menu, choose **Open themes folder…**. This creates and opens
    `<user data>/markdown-themes/`:
-   - macOS: `~/Library/Application Support/JianjiOffice/markdown-themes/`
-   - Windows: `%APPDATA%\JianjiOffice\markdown-themes\`
-   - Linux: `~/.config/JianjiOffice/markdown-themes/`
+   - macOS: `~/Library/Application Support/JianjingOffice/markdown-themes/`
+   - Windows: `%APPDATA%\JianjingOffice\markdown-themes\`
+   - Linux: `~/.config/JianjingOffice/markdown-themes/`
 2. Put a `.css` file there. It appears under **Your themes** in the menu.
 3. Pick it. Saving the file again updates the open documents at once.
 

@@ -1,5 +1,5 @@
 /**
- * Formatting marks reach headers and footers (jianjioffice#2809): the strips at
+ * Formatting marks reach headers and footers (jianjingoffice#2809): the strips at
  * the page edges, the ones between pages and the editor an open strip mounts
  * all show them, drawn beside the page so no line moves. In the body, the
  * mark of a paragraph that ends in a line break (an empty one too) sits on
@@ -126,7 +126,7 @@ const HEADER_MARKS = '\u2192\u2192\u00b0\u00b6\u21b5\u00b6\u00b6'
 
 test('formatting marks show in headers and footers and move no line', async () => {
   test.setTimeout(180_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-hfmarks-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-hfmarks-')))
   const docPath = join(dir, 'hf-marks.docx')
   writeFileSync(docPath, await docx())
   const launched = await launchShell({

@@ -16,7 +16,7 @@ const MAP = `mindmap
 
 test('plan and flowchart templates, topic levels and a two-finger pinch', async () => {
   test.setTimeout(150_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-levels-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-levels-'))
   const empty = join(dir, 'empty.whiteboard')
   const map = join(dir, 'map.mmd')
   await writeFile(empty, JSON.stringify(onePage([], 'empty')))
@@ -28,7 +28,7 @@ test('plan and flowchart templates, topic levels and a two-finger pinch', async 
   })
   try {
     const board = await waitForPageWithUrl(launched.app, '://whiteboard/')
-    const ai = board.locator('button[aria-label="JianjiOffice"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"]')
     if ((await ai.getAttribute('aria-pressed')) !== 'true') await ai.click()
     await expect(board.getByRole('button', { name: 'Extract action items' })).toBeVisible()
     const shot = async (name: string) => {

@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
-import { FluentIcon } from '@jianjioffice/ui/fluent-icon'
-import { WordGlyph, type Glyph } from '@jianjioffice/ui/word-glyph'
-import { OFFICE_GLYPHS, type OfficeGlyphName } from '@jianjioffice/ui/office-glyphs'
-import { FL_BIG, FL_SMALL, FL_STACK } from '@jianjioffice/ui/ribbon-metrics'
+import { FluentIcon } from '@jianjingoffice/ui/fluent-icon'
+import { WordGlyph, type Glyph } from '@jianjingoffice/ui/word-glyph'
+import { OFFICE_GLYPHS, type OfficeGlyphName } from '@jianjingoffice/ui/office-glyphs'
+import { FL_BIG, FL_SMALL, FL_STACK } from '@jianjingoffice/ui/ribbon-metrics'
 import { FLUENT_RIBBON_ICONS, type FluentRibbonIconName } from './fluent-ribbon-icons'
 import { HOME_GLYPHS } from './sheet-glyphs-home'
 import { FORMULAS_GLYPHS } from './sheet-glyphs-formulas'
@@ -16,7 +16,7 @@ import { BIG_GLYPHS } from './sheet-glyphs-big'
  * 1. Fluent UI System Icons where the meaning matches, from the suite's one
  *    meaning -> icon dictionary (apps/sheets/scripts/fluent-icons.mjs), so Cut,
  *    Find or Filter wear the same Fluent glyph as in Docs.
- * 2. The shared Office glyphs (@jianjioffice/ui/office-glyphs): Docs' Word for
+ * 2. The shared Office glyphs (@jianjingoffice/ui/office-glyphs): Docs' Word for
  *    Mac drawings for the commands both ribbons have (Paste, Bold, Table, New
  *    Comment, Margins...), the same picture in both apps.
  * 3. Excel's own commands, hand-drawn in the same line language
@@ -34,7 +34,7 @@ const SHEET_GLYPHS = {
 
 type SheetGlyphName = keyof typeof SHEET_GLYPHS
 
-/** JianjiOffice's own AI glyphs (brand ink), drawn on a 24 grid like the AI panel's */
+/** JianjingOffice's own AI glyphs (brand ink), drawn on a 24 grid like the AI panel's */
 const AI_ICONS = {
   // Review ▸ Translate: the Docs ribbon's translate glyph (spark, frame corners, letter)
   aiTranslate: (
@@ -53,7 +53,7 @@ const AI_ICONS = {
       <path d="M10.5 18 14 9.5l3.5 8.5M11.7 15.2h4.6" />
     </svg>
   ),
-  // JianjiOffice AI ▸ AI Check: a magnifier holding a check
+  // JianjingOffice AI ▸ AI Check: a magnifier holding a check
   aiCheck: (
     <svg
       className="ai-glyph"
@@ -70,7 +70,7 @@ const AI_ICONS = {
       <path d="M20 20.5 16.5 17" />
     </svg>
   ),
-  // JianjiOffice AI ▸ AI Analyze: text lines and a spark
+  // JianjingOffice AI ▸ AI Analyze: text lines and a spark
   aiAnalyze: (
     <svg
       className="ai-glyph"
@@ -114,7 +114,7 @@ const BIG_TWIN: Partial<Record<SheetIconName, SheetGlyphName | OfficeGlyphName>>
   autosum: 'autosumBig',
   filter: 'filterBig',
   screenshot: 'screenshotBig',
-  // the suite's 32-grid drawings (@jianjioffice/ui/office-glyphs), shared with
+  // the suite's 32-grid drawings (@jianjingoffice/ui/office-glyphs), shared with
   // Slides and PDF
   switchRowCol: 'switchRowCol',
   delete: 'delete32',

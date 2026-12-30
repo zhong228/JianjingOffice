@@ -81,9 +81,11 @@ describe('fontAttrsFromFamilyChain', () => {
     })
   })
 
-  it('skips internal JianjiOffice aliases even at the chain head', () => {
+  it('skips internal JianjingOffice aliases even at the chain head', () => {
     expect(
-      fontAttrsFromFamilyChain("'JianjiOffice Songti SC','STSong','SimSun','Noto Serif CJK SC',serif"),
+      fontAttrsFromFamilyChain(
+        "'JianjingOffice Songti SC','STSong','SimSun','Noto Serif CJK SC',serif",
+      ),
     ).toEqual({ font: 'STSong' })
   })
 
@@ -93,7 +95,9 @@ describe('fontAttrsFromFamilyChain', () => {
       fontAscii: 'SomeCustomFont',
     })
     expect(
-      fontAttrsFromFamilyChain("'PT Serif Custom','Noto Serif CJK GO','JianjiOffice PUA Blank',serif"),
+      fontAttrsFromFamilyChain(
+        "'PT Serif Custom','Noto Serif CJK GO','JianjingOffice PUA Blank',serif",
+      ),
     ).toEqual({ font: 'PT Serif Custom', fontAscii: 'PT Serif Custom' })
   })
 

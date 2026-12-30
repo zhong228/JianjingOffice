@@ -1,14 +1,14 @@
 import { fontsDetail } from '../formats/font-menu'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
-import { imageGenerationAvailable } from '@jianjioffice/ai-provider'
+import { imageGenerationAvailable } from '@jianjingoffice/ai-provider'
 import {
   generateImageTool,
   hasGskAuth,
   imageSearchTool,
   localMediaRoots,
   readAiSettingsFile,
-} from '@jianjioffice/ai-search'
+} from '@jianjingoffice/ai-search'
 import { aiSettingsPath, prepareCloud } from '../cloud'
 import {
   oneAtATime,
@@ -54,9 +54,9 @@ import {
   type PageRepairRequest,
   type PageRequest,
   type StyleRequest,
-} from '@jianjioffice/pipelines/slides'
+} from '@jianjingoffice/pipelines/slides'
 import { readOpsInput } from '../ops-input'
-import type { TxnResult } from '@jianjioffice/pptx-ops'
+import type { TxnResult } from '@jianjingoffice/pptx-ops'
 import type { CommandContext, CommandDef } from '../registry'
 import { CliError, EXIT, type CommandResult } from '../result'
 import { txnDetail, txnFailure } from './txn'
@@ -145,7 +145,7 @@ export const slidesCommand: CommandDef = {
     {
       name: 'force',
       description:
-        'apply: overwrite an existing --out file, or write while JianjiOffice has the file open',
+        'apply: overwrite an existing --out file, or write while JianjingOffice has the file open',
     },
     {
       name: 'page',
@@ -191,7 +191,7 @@ export const slidesCommand: CommandDef = {
           undefined,
           {
             reason: verb === undefined ? 'missing_argument' : 'invalid_argument',
-            suggestion: 'run `jianjioffice help slides`',
+            suggestion: 'run `jianjingoffice help slides`',
           },
         )
     }
@@ -483,7 +483,7 @@ async function check(
       notes: style
         ? []
         : ['no style.json beside the outline: write the deck style before the pages'],
-      next: 'write pages/01.json … one file per outline page, running `jianjioffice slides check <page.json>` on each',
+      next: 'write pages/01.json … one file per outline page, running `jianjingoffice slides check <page.json>` on each',
     }
     if (errors.length) {
       throw new CliError(
@@ -578,7 +578,7 @@ async function imagesInto(
   const max = Math.min(MAX_CANDIDATES, resultCount(flagString(args, 'max')) ?? DEFAULT_CANDIDATES)
   await prepareCloud(ctx.env)
   const settings = aiSettingsPath(ctx.env)
-  // pictures are generated where JianjiOffice has image generation configured, and not planned for otherwise
+  // pictures are generated where JianjingOffice has image generation configured, and not planned for otherwise
   const canGenerate = imageGenerationAvailable(readAiSettingsFile(settings), hasGskAuth())
   // the style of this deck is the one beside its outline, not one a folder above
   const styleFile = join(dirname(path), 'style.json')
@@ -636,7 +636,7 @@ async function imagesInto(
   if (failed.length && queries.every((q) => q.candidates.length === 0)) {
     throw new CliError(EXIT.app, failed[0]!.error!, undefined, {
       suggestion:
-        'run `jianjioffice capabilities --json`: without image search, plan pages that need no photo',
+        'run `jianjingoffice capabilities --json`: without image search, plan pages that need no photo',
     })
   }
   const notes = failed.map(
@@ -750,12 +750,12 @@ async function replace(
         : null,
       offPalette: r.stage?.offPalette ?? [],
       notes: stage.notes,
-      next: 'element ids on the rebuilt slide are new: run `jianjioffice slides read` before targeting them',
+      next: 'element ids on the rebuilt slide are new: run `jianjingoffice slides read` before targeting them',
     },
   }
 }
 
-/** One PNG per slide, through the app's PDF export (hidden JianjiOffice process) and pdfium. */
+/** One PNG per slide, through the app's PDF export (hidden JianjingOffice process) and pdfium. */
 async function render(
   file: string | undefined,
   args: Parameters<CommandDef['run']>[0],

@@ -1,5 +1,5 @@
 /**
- * Cells dragged over merge (zhong228/Jianjioffice#3312): a drag down the first
+ * Cells dragged over merge (zhong228/JianjingOffice#3312): a drag down the first
  * column of a new 3 x 3 table is a text selection across cells, and Merge Cells
  * takes the cells it runs from and to, as Word does.
  */

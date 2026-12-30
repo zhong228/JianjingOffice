@@ -6,9 +6,9 @@ import type { Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } from './helpers'
 import { gridOrigin, pressCell } from './sheets-grid'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var; the spec
+// the preload exposes window.__jianjingofficeDebug only under this env var; the spec
 // reads the edited cell back through Univer's Facade
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
  * Ctrl+wheel must keep zooming while a cell is being edited (Excel does), and
@@ -71,14 +71,14 @@ async function ctrlWheel(sheets: Page, origin: { x: number; y: number }, notches
 
 test.describe('sheets: Ctrl+wheel zoom with a cell editor open', () => {
   test('keeps zooming and lays the open editor out on its cell', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-zoom-edit-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-zoom-edit-'))
     const launched = await launchShell({
       onboardingSeen: true,
       videoDir: 'sheets-zoom-while-editing',
     })
     try {
       const { app, page } = launched
-      // keep the auto-created workbook out of the real ~/Documents/JianjiOffice
+      // keep the auto-created workbook out of the real ~/Documents/JianjingOffice
       await app.evaluate(({ app: electronApp }, dir) => {
         electronApp.setPath('documents', dir)
       }, scratch)
@@ -152,7 +152,7 @@ test.describe('sheets: Ctrl+wheel zoom with a cell editor open', () => {
       await sheets.keyboard.type('4', { delay: 50 })
       await sheets.keyboard.press('Enter')
       const value = await sheets.evaluate(() => {
-        const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+        const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
           univerAPI: {
             getActiveWorkbook(): {
               getActiveSheet(): {

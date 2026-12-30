@@ -7,8 +7,8 @@ import {
   savePptx,
   type GroupElement,
   type OpenedPptx,
-} from '@jianjioffice/pptx-engine'
-import { buildRenderSlide, type GroupRenderNode } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide, type GroupRenderNode } from '@jianjingoffice/pptx-render'
 import { runTxn } from '../src/ops/index'
 
 const XFRM =

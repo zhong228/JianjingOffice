@@ -7,7 +7,7 @@ import {
   AiWorkSession,
   IconNewChat,
   IconSidebarCollapse,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import React, { useEffect, useRef, useState } from 'react'
 import {
   AiComposer,
@@ -20,9 +20,9 @@ import {
   type AiTokenUsageView,
   useAiStreamScroll,
   useChatRunQueue,
-} from '@jianjioffice/ui'
-import { JianjiOfficeMark } from '../ribbon-icons'
-import type { ChangePlan } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+} from '@jianjingoffice/ui'
+import { JianjingOfficeMark } from '../ribbon-icons'
+import type { ChangePlan } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { ATTACHMENT_IMAGE_EXTS, type AttachmentMeta } from '../../shared/desktop-api'
 import {
   AttachmentCardIcon,
@@ -33,9 +33,9 @@ import {
   saveAiPanelWidth,
   SentAttachments,
   truncateCardName,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { useI18n, type TFunc } from '../i18n/locale'
-import { AiSkillChips, AiSkillsMenu, createFileNav, Markdown } from '@jianjioffice/ui'
+import { AiSkillChips, AiSkillsMenu, createFileNav, Markdown } from '@jianjingoffice/ui'
 import { SHEET_NAV_SCHEME } from './sheet-nav'
 import { workRowRunning } from './work-row'
 import type { SheetsRollbackPoint } from '../ai-rollback'
@@ -57,7 +57,7 @@ const PASTE_MIME_EXT: Record<string, string> = {
   'image/webp': 'webp',
 }
 
-/** File-type icons for attachment cards (JianjiOffice attachment icon set); exts the
+/** File-type icons for attachment cards (JianjingOffice attachment icon set); exts the
  *  attachment allowlist doesn't accept yet are mapped ahead so they light up when added */
 
 /** Resizable panel width: persisted, clamped to min/max, drives the .sheet-body grid column via --copilot-width */
@@ -84,7 +84,7 @@ export interface AiChatMessage {
   readonly undelivered?: boolean | undefined
   /** this user message was written to the project-store chat log (Retry re-persists when it wasn't) */
   readonly persisted?: boolean | undefined
-  /** the run failed because JianjiOffice is signed out — render an inline sign-in button */
+  /** the run failed because JianjingOffice is signed out — render an inline sign-in button */
   readonly loginRequired?: boolean | undefined
   /** where this run's edits begin in the workbook's history — rendered as an inline roll-back action */
   readonly snapshot?: SheetsRollbackPoint | undefined
@@ -157,7 +157,7 @@ export function AiChatPanel({
   onCollapse,
 }: {
   readonly isOpen: boolean
-  /** true leaves no collapsed rail: the ribbon's JianjiOffice AI button reopens the panel */
+  /** true leaves no collapsed rail: the ribbon's JianjingOffice AI button reopens the panel */
   readonly hideRail?: boolean
   /** the workbook has cells with content — empty workbooks get "build me a sheet" copy instead */
   readonly hasContent: boolean
@@ -226,7 +226,7 @@ export function AiChatPanel({
   const [dragOver, setDragOver] = useState(false)
   const asideRef = useRef<HTMLElement | null>(null)
   const [resizing, setResizing] = useState(false)
-  /** data-URL previews for image attachments, keyed by path (JianjiOffice composer thumbnails) */
+  /** data-URL previews for image attachments, keyed by path (JianjingOffice composer thumbnails) */
   const [attachmentPreviews, setAttachmentPreviews] = useState<Record<string, string>>({})
   /** image paths with a read already issued — one readAttachmentImage per attach, even while pending */
   const previewRequestedRef = useRef(new Set<string>())
@@ -376,7 +376,7 @@ export function AiChatPanel({
           data-tip={t('aiOpenAssistant')}
           aria-label={t('aiOpenAssistant')}
         >
-          <JianjiOfficeMark size={22} />
+          <JianjingOfficeMark size={22} />
         </button>
       </aside>
     )
@@ -459,12 +459,12 @@ export function AiChatPanel({
         onPointerDown={startResize}
         role="separator"
         aria-orientation="vertical"
-        aria-label={t('aiJianjiOfficeAccount')}
+        aria-label={t('aiJianjingOfficeAccount')}
       />
       <header className="ai-panel-header">
         <span className="ai-panel-title">
-          <JianjiOfficeMark size={22} />
-          JianjiOffice
+          <JianjingOfficeMark size={22} />
+          JianjingOffice
         </span>
         <div className="ai-panel-header-actions">
           {(chat.length > 0 || historicChat.length > 0) && (

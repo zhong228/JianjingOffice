@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { offsetFormulaRefs } from '@jianjioffice/xlsx-gateway/domain/formula-shift'
+import { offsetFormulaRefs } from '@jianjingoffice/xlsx-gateway/domain/formula-shift'
 import {
   expandToPrimitiveOps,
   MAX_EXPANDED_CELL_OPS,
   type WorkbookCommandBatch,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
-import { InMemoryWorkbookAdapter } from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
+import { InMemoryWorkbookAdapter } from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
 import { buildLazyChangePlan } from '../src/renderer/lazy-plan'
 import { fillFormulaCostError } from '../src/renderer/formula-cost'
 

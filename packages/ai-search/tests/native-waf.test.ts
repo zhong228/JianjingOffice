@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { NativeWaf, nativeWaf, nativeWafHosts } from '../src/native-waf'
-import { reloadJianjiOfficeAuth } from '../src/jianjioffice-auth'
+import { reloadJianjingOfficeAuth } from '../src/jianjingoffice-auth'
 
-const url = 'https://jianjioffice.invalid/api/api_tokens/create'
+const url = 'https://jianjingoffice.invalid/api/api_tokens/create'
 const pass = () => `${Math.floor(Date.now() / 1000)}-${'a'.repeat(43)}`
 const init = () => ({ headers: { Cookie: 'session_id=original', 'GS-Test': 'legacy' } })
 
@@ -19,9 +19,9 @@ describe('optional cookie admission', () => {
           finish = resolve
         }),
     )
-    reloadJianjiOfficeAuth()
+    reloadJianjingOfficeAuth()
     finish(Response.json({ data: { token } }))
-    expect(new Headers((await pending).headers).get('X-JianjiOffice-Native-Pass')).toBe(token)
+    expect(new Headers((await pending).headers).get('X-JianjingOffice-Native-Pass')).toBe(token)
     nativeWaf.clear()
   })
   it('coalesces cookie-bound issuer requests and preserves legacy headers', async () => {
@@ -41,7 +41,7 @@ describe('optional cookie admission', () => {
     ])
     expect(calls).toBe(1)
     for (const request of requests) {
-      expect(new Headers(request.headers).get('X-JianjiOffice-Native-Pass')).toBe(token)
+      expect(new Headers(request.headers).get('X-JianjingOffice-Native-Pass')).toBe(token)
       expect(request.credentials).toBe('omit')
     }
   })
@@ -68,7 +68,7 @@ describe('optional cookie admission', () => {
     for (let i = 0; i < 2; i++) {
       const outgoing = await admission.prepare(url, init(), failing)
       expect(new Headers(outgoing.headers).get('Cookie')).toBe('session_id=original')
-      expect(new Headers(outgoing.headers).has('X-JianjiOffice-Native-Pass')).toBe(false)
+      expect(new Headers(outgoing.headers).has('X-JianjingOffice-Native-Pass')).toBe(false)
     }
     expect(calls).toBe(1)
     admission.clear()
@@ -83,17 +83,19 @@ describe('optional cookie admission', () => {
     )
     admission.clear()
     finish(Response.json({ data: { token: pass() } }))
-    expect(new Headers((await pending).headers).has('X-JianjiOffice-Native-Pass')).toBe(false)
+    expect(new Headers((await pending).headers).has('X-JianjingOffice-Native-Pass')).toBe(false)
   })
 
   it('admitted hosts come from the configured base URL and the extra-hosts setting', async () => {
-    expect([...nativeWafHosts({})]).toEqual(['www.jianjioffice.invalid'])
+    expect([...nativeWafHosts({})]).toEqual(['www.jianjingoffice.invalid'])
     expect([...nativeWafHosts({ GSK_BASE_URL: 'https://office.example.com/' })]).toEqual([
       'office.example.com',
     ])
     expect([
-      ...nativeWafHosts({ JIANJIOFFICE_NATIVE_WAF_HOSTS: ' Tenant.Example.com, ,second.example.com' }),
-    ]).toEqual(['www.jianjioffice.invalid', 'tenant.example.com', 'second.example.com'])
+      ...nativeWafHosts({
+        JIANJINGOFFICE_NATIVE_WAF_HOSTS: ' Tenant.Example.com, ,second.example.com',
+      }),
+    ]).toEqual(['www.jianjingoffice.invalid', 'tenant.example.com', 'second.example.com'])
 
     const admission = new NativeWaf()
     const token = pass()
@@ -101,18 +103,18 @@ describe('optional cookie admission', () => {
     const tenant = 'https://tenant.example.com/api/api_tokens/create'
     expect(
       new Headers((await admission.prepare(tenant, init(), fetcher)).headers).has(
-        'X-JianjiOffice-Native-Pass',
+        'X-JianjingOffice-Native-Pass',
       ),
     ).toBe(false)
-    process.env.JIANJIOFFICE_NATIVE_WAF_HOSTS = 'tenant.example.com'
+    process.env.JIANJINGOFFICE_NATIVE_WAF_HOSTS = 'tenant.example.com'
     try {
       expect(
         new Headers((await admission.prepare(tenant, init(), fetcher)).headers).get(
-          'X-JianjiOffice-Native-Pass',
+          'X-JianjingOffice-Native-Pass',
         ),
       ).toBe(token)
     } finally {
-      delete process.env.JIANJIOFFICE_NATIVE_WAF_HOSTS
+      delete process.env.JIANJINGOFFICE_NATIVE_WAF_HOSTS
     }
   })
 })

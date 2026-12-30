@@ -10,14 +10,14 @@ import {
   rangeLabelOf,
   redactIntentFor,
 } from '../src/renderer/redact-actions'
-import { nextDefaultLabel } from '@jianjioffice/agent-core/redact-core'
+import { nextDefaultLabel } from '@jianjingoffice/agent-core/redact-core'
 import { NO_REDACTIONS } from '../src/renderer/ai/redact'
 import { modelTextOf } from '../src/renderer/ai/redact-view'
 import {
   parseRedactionPart,
   serializeRedactionPart,
   type SheetRedactionState,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-redaction'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-redaction'
 import type { SelectionRequest } from '../src/renderer/redact-menu'
 import { createWorkbookSkill } from '../src/renderer/ai/workbook-skill'
 

@@ -5,8 +5,8 @@ import { join } from 'node:path'
 import type { Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
-// the preload exposes window.__jianjiofficeDebug only under this env var
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+// the preload exposes window.__jianjingofficeDebug only under this env var
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 interface DebugSheet {
   getZoom(): number
@@ -22,7 +22,7 @@ interface DebugSheet {
 }
 
 type DebugWindow = Window & {
-  __jianjiofficeDebug: {
+  __jianjingofficeDebug: {
     univerAPI: {
       getActiveWorkbook(): {
         setEditable(value: boolean): void
@@ -44,7 +44,7 @@ async function cellPoint(sheets: Page, row: number, column: number) {
   if (!grid) throw new Error('worksheet canvas not found')
   const cell = await sheets.evaluate(
     ([row, column]) => {
-      const sheet = (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+      const sheet = (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
         .getActiveWorkbook()
         .getActiveSheet()
       return { rect: sheet.getRange(row, column, 1, 1).getCellRect(), zoom: sheet.getZoom() }
@@ -60,13 +60,13 @@ async function cellPoint(sheets: Page, row: number, column: number) {
 
 const setEditable = (sheets: Page, editable: boolean) =>
   sheets.evaluate((editable) => {
-    ;(window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+    ;(window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
       .getActiveWorkbook()
       .setEditable(editable)
   }, editable)
 
 test('sheets: the column-header menu is usable after a formula-bar click on a read-only workbook', async () => {
-  const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-header-menu-e2e-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-header-menu-e2e-'))
   const launched = await launchShell({ onboardingSeen: true, videoDir: 'sheets-header-menu' })
   try {
     await launched.app.evaluate(({ app }, dir) => {
@@ -94,7 +94,7 @@ test('sheets: the column-header menu is usable after a formula-bar click on a re
     await expect
       .poll(() =>
         sheets.evaluate(() => {
-          const range = (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+          const range = (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
             .getActiveWorkbook()
             .getActiveRange()
             ?.getRange()
@@ -124,7 +124,7 @@ test('sheets: the column-header menu is usable after a formula-bar click on a re
     await expect
       .poll(() =>
         sheets.evaluate(() =>
-          (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+          (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
             .getActiveWorkbook()
             .getActiveSheet()
             .getRange(1, 1, 1, 1)

@@ -16,7 +16,7 @@ import {
   type DocDefaults,
   type StyleInfo,
   type StyleUpsert,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { useI18n } from '../i18n/locale'
 import {
   activeStyleKey,

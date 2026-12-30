@@ -260,7 +260,7 @@ describe('remove_parts package scrub', () => {
       expect(after.has(name), name).toBe(false)
     }
     // the save writes no folder entries at all (Word does not write them;
-    // jianjioffice#2554), removed families or not
+    // jianjingoffice#2554), removed families or not
     const zip = await JSZip.loadAsync(saved)
     const folders = Object.keys(zip.files).filter((name) => name.endsWith('/'))
     expect(folders).toEqual([])
@@ -321,7 +321,7 @@ describe('remove_parts package scrub', () => {
     expect(plan.refusedPaths).toEqual(['[Content_Types].xml', 'docProps/core.xml'])
     expect(plan.removedPaths).toContain('customXml/item1.xml')
     // a save that names a structural part refuses outright: the package would
-    // be damaged (jianjioffice#2554 — core.xml used to be removed on request)
+    // be damaged (jianjingoffice#2554 — core.xml used to be removed on request)
     await expect(
       saveFixture(bytes, {
         kinds: ['customXml'],
@@ -332,7 +332,7 @@ describe('remove_parts package scrub', () => {
 
   it('removing a customXml item by path takes its itemProps along and runs the binding check', async () => {
     const bytes = await fixtureDocx({ dataBinding: true })
-    // the bound control would be orphaned by item1.xml alone (jianjioffice#2554)
+    // the bound control would be orphaned by item1.xml alone (jianjingoffice#2554)
     await expect(saveFixture(bytes, { paths: ['customXml/item1.xml'] })).rejects.toThrow(
       /would orphan content controls/,
     )
@@ -359,7 +359,7 @@ describe('remove_parts package scrub', () => {
     // not write folder entries, so the save drops them and keeps each part
     // entry's source date — that date carry-over is what made two saves
     // byte-identical even when they straddled a 2-second DOS-time tick
-    // (jianjioffice#2343/#2443); jianjioffice#2554 adds the folder-entry drop
+    // (jianjingoffice#2343/#2443); jianjingoffice#2554 adds the folder-entry drop
     const saved = await saveFixture(bytes, { kinds: ['customXml'] })
     const zip = await JSZip.loadAsync(saved)
     const folders = Object.keys(zip.files).filter((name) => zip.files[name]!.dir)

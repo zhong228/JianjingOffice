@@ -13,9 +13,9 @@ import {
   savePptx,
   type OpenedPptx,
   type TextElement,
-} from '@jianjioffice/pptx-engine'
-import { runTxn, elementDurableId, slideDurableId } from '@jianjioffice/pptx-ops'
-import { elementCNvPrId, groupChildDurableId, patchSlideXml } from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
+import { runTxn, elementDurableId, slideDurableId } from '@jianjingoffice/pptx-ops'
+import { elementCNvPrId, groupChildDurableId, patchSlideXml } from '@jianjingoffice/pptx-engine'
 
 let opened: OpenedPptx
 

@@ -5,9 +5,9 @@ import {
   evaluatePivotFormula,
   formatPivotFormula,
   parsePivotFormula,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-formula'
-import { recomputePivotData } from '@jianjioffice/xlsx-gateway/domain/pivot-engine'
-import { parsePivotDefinition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-pivot'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-formula'
+import { recomputePivotData } from '@jianjingoffice/xlsx-gateway/domain/pivot-engine'
+import { parsePivotDefinition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-pivot'
 
 const FIELDS = ['Revenue', 'Cost', 'Order Count']
 

@@ -29,12 +29,12 @@ interface Logged {
 
 /** Voice control on, without the account of whoever runs the tests. */
 async function signedOut(): Promise<Record<string, string>> {
-  const auth = await mkdtemp(join(tmpdir(), 'jianjioffice-voice-auth-'))
+  const auth = await mkdtemp(join(tmpdir(), 'jianjingoffice-voice-auth-'))
   return {
-    JIANJIOFFICE_VOICE_CONTROL: '1',
-    JIANJIOFFICE_AUTH_DIR: auth,
+    JIANJINGOFFICE_VOICE_CONTROL: '1',
+    JIANJINGOFFICE_AUTH_DIR: auth,
     GSK_API_KEY: '',
-    JIANJIOFFICE_DEBUG_HOOKS: '1',
+    JIANJINGOFFICE_DEBUG_HOOKS: '1',
   }
 }
 
@@ -69,7 +69,7 @@ async function command(launched: LaunchedApp, voice: Page, text: string): Promis
 test.describe('voice commands that need no model', () => {
   test('a PDF turns its pages', async () => {
     test.setTimeout(120_000)
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-voice-pdf-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-voice-pdf-'))
     const pdfPath = join(dir, 'five.pdf')
     const doc = await PDFDocument.create()
     for (let n = 0; n < 5; n++) doc.addPage([400, 600])
@@ -104,12 +104,12 @@ test.describe('voice commands that need no model', () => {
 
   test('notes kept in mind do not hold up a page turn, and the home page is one command', async () => {
     test.setTimeout(120_000)
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-voice-pdf-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-voice-pdf-'))
     const pdfPath = join(dir, 'five.pdf')
     const doc = await PDFDocument.create()
     for (let n = 0; n < 5; n++) doc.addPage([400, 600])
     await writeFile(pdfPath, await doc.save())
-    const userDataDir = await mkdtemp(join(tmpdir(), 'jianjioffice-e2e-'))
+    const userDataDir = await mkdtemp(join(tmpdir(), 'jianjingoffice-e2e-'))
     await writeFile(
       join(userDataDir, 'voice-preferences.json'),
       JSON.stringify({ notes: 'Call me Lin.' }),
@@ -190,11 +190,11 @@ test.describe('voice commands that need no model', () => {
           }
           const { univerAPI } = (
             window as unknown as {
-              __jianjiofficeDebug: {
+              __jianjingofficeDebug: {
                 univerAPI: { getActiveWorkbook(): { getActiveSheet(): Sheet } }
               }
             }
-          ).__jianjiofficeDebug
+          ).__jianjingofficeDebug
           const cells = univerAPI.getActiveWorkbook().getActiveSheet().getRange('A1:H30')
           return cells.getValues().flat().includes('zqxj')
         })

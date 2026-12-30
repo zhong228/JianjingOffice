@@ -1,4 +1,4 @@
-import type { ExecutedToolCall } from '@jianjioffice/agent-core'
+import type { ExecutedToolCall } from '@jianjingoffice/agent-core'
 
 /**
  * Claimed-selection guard for the sheets skill (AgentSkill.verifyResponse):

@@ -7,21 +7,21 @@ import {
   IconNewChat,
   IconSidebarCollapse,
   aiReplyStyleSuffix,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   AI_PANEL_WIDTH_DEFAULT,
   clampAiPanelWidth,
   loadAiPanelWidth,
   saveAiPanelWidth,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react'
-import { AgentLoop, withAttachedSkills } from '@jianjioffice/agent-core'
+import { AgentLoop, withAttachedSkills } from '@jianjingoffice/agent-core'
 import {
   endpointSupportsVision,
   imageGenerationAvailable,
   type AiSettings,
-} from '@jianjioffice/ai-provider/browser'
+} from '@jianjingoffice/ai-provider/browser'
 import {
   AiComposer,
   AiQueueStrip,
@@ -36,9 +36,9 @@ import {
   useChatRunQueue,
   type AiScopeQuoteData,
   type AiTokenUsageView,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { aiLangDirective, t as tGlobal, useI18n } from '../i18n/locale'
-import { createFileNav, Markdown } from '@jianjioffice/ui'
+import { createFileNav, Markdown } from '@jianjingoffice/ui'
 import { createPdfSkill } from './pdf-skill'
 import { createElectronTransport } from './transport'
 import { PDF_NAV_SCHEME, parsePdfNavHref } from './pdf-nav'
@@ -321,7 +321,7 @@ export function AiPanel({
     sel: ReturnType<PdfAppDeps['selection']>
     picture: string | null
   } | null>(null)
-  /** "Selection only" (jianjioffice#3161): off by default; a send with a selection then carries only that selection */
+  /** "Selection only" (jianjingoffice#3161): off by default; a send with a selection then carries only that selection */
   const [selectionOnly, setSelectionOnly] = useState(false)
   const selectionOnlyRef = useRef(selectionOnly)
   selectionOnlyRef.current = selectionOnly
@@ -788,8 +788,8 @@ export function AiPanel({
       />
       <header className="ai-panel-header">
         <span className="ai-panel-title">
-          <JianjiOfficeMark size={22} />
-          JianjiOffice
+          <JianjingOfficeMark size={22} />
+          JianjingOffice
         </span>
         <div className="ai-panel-header-actions">
           {chat.length > 0 && (
@@ -1055,9 +1055,9 @@ export function AiPanel({
   )
 }
 
-/** JianjiOffice brand mark (rounded-square sparkle badge), inline so it renders
+/** JianjingOffice brand mark (rounded-square sparkle badge), inline so it renders
  * crisply at device resolution instead of going through <img> rasterization */
-export function JianjiOfficeMark({ size = 18 }: { size?: number }): React.JSX.Element {
+export function JianjingOfficeMark({ size = 18 }: { size?: number }): React.JSX.Element {
   return (
     <svg
       width={size}

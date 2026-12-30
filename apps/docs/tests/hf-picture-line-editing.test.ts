@@ -6,7 +6,12 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import type { HeaderFooter, HfImage, HfParagraph, SectionSettings } from '@jianjioffice/docx-engine'
+import type {
+  HeaderFooter,
+  HfImage,
+  HfParagraph,
+  SectionSettings,
+} from '@jianjingoffice/docx-engine'
 import { HfContent } from '../src/renderer/components/HeaderFooterArea'
 import { hfPictureLines, hfStripGeom, makeGapHfEl } from '../src/renderer/editor/hf-dom'
 import {

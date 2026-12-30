@@ -4,11 +4,15 @@
  * pageMargins / printOptions / headerFooter plus the workbook-level
  * _xlnm.Print_Area / _xlnm.Print_Titles defined names).
  */
-import { columnIndex, columnLabel, parseRange } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import {
+  columnIndex,
+  columnLabel,
+  parseRange,
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import {
   MAX_PAGE_MARGIN_INCHES,
   type PageMarginsSetting,
-} from '@jianjioffice/xlsx-gateway/shared/edit-schemas'
+} from '@jianjingoffice/xlsx-gateway/shared/edit-schemas'
 import type { WorkbookPagePrintSettings } from '../shared/desktop-api'
 import type { HeaderFooterParts, PageSetupJournalState, StructuralJournalOp } from './edit-journal'
 import { fileRangeToScreenRange, fileToScreen } from './view-transform'

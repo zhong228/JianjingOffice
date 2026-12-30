@@ -10,7 +10,7 @@ import {
 import { createPortal } from 'react-dom'
 import { BooleanNumber } from '@univerjs/core'
 import { SheetCanvasFloatDomManagerService } from '@univerjs/sheets-drawing-ui'
-import { Dropdown, shapePreviewPath, useDismissablePopover } from '@jianjioffice/ui'
+import { Dropdown, shapePreviewPath, useDismissablePopover } from '@jianjingoffice/ui'
 
 import { formatNumberForDisplay } from './numfmt-fix'
 import { numberTextToLocal } from './number-separators'
@@ -26,8 +26,8 @@ import {
   scatterAxisBounds,
   splitSheetRef,
   valueAxisScale,
-} from '@jianjioffice/xlsx-gateway/domain/chart-visual'
-import { parseAddress } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+} from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
+import { parseAddress } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import {
   editedSeriesRef,
   hasRefError,
@@ -2113,7 +2113,7 @@ function ChartVisual({
     let cancelled = false
     void (async () => {
       // Cells the engine has not evaluated yet read as empty and would plot
-      // as 0 (jianjioffice#3288): read again until they hold their results.
+      // as 0 (jianjingoffice#3288): read again until they hold their results.
       const pendingDeadline = Date.now() + PENDING_FORMULA_WAIT_MS
       // The lazy sheet may still be indexing right after open; retry briefly.
       for (let attempt = 0; attempt < 8 && !cancelled; attempt += 1) {

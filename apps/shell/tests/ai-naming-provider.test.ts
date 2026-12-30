@@ -4,7 +4,7 @@ import { resolveNamingProvider } from '../src/main/ai-naming-provider'
 /**
  * The naming service used to resolve its provider on its own: a hardcoded list
  * of three ids, and the key read out of the settings file. That list did not
- * know every provider the build can talk to, and it never saw the JianjiOffice
+ * know every provider the build can talk to, and it never saw the JianjingOffice
  * key — which lives in the login state, not in the file — so for the default
  * account the call failed and the feature quietly did nothing.
  *
@@ -13,13 +13,13 @@ import { resolveNamingProvider } from '../src/main/ai-naming-provider'
  */
 
 describe('resolveNamingProvider', () => {
-  it('takes the JianjiOffice key from the login state, not from the settings file', () => {
+  it('takes the JianjingOffice key from the login state, not from the settings file', () => {
     const resolved = resolveNamingProvider({}, 'gsk-live-key')
-    expect(resolved?.provider).toBe('jianjioffice')
+    expect(resolved?.provider).toBe('jianjingoffice')
     expect(resolved?.config.apiKey).toBe('gsk-live-key')
   })
 
-  it('declines when JianjiOffice is selected and nobody is signed in', () => {
+  it('declines when JianjingOffice is selected and nobody is signed in', () => {
     expect(resolveNamingProvider({}, '')).toBeNull()
   })
 
@@ -40,7 +40,7 @@ describe('resolveNamingProvider', () => {
     expect(resolved?.config.model).toBe('claude-sonnet-4-6')
   })
 
-  it('falls back to JianjiOffice when the configured provider is half-filled', () => {
+  it('falls back to JianjingOffice when the configured provider is half-filled', () => {
     const resolved = resolveNamingProvider(
       {
         provider: 'anthropic',
@@ -48,16 +48,16 @@ describe('resolveNamingProvider', () => {
       },
       'gsk-live-key',
     )
-    expect(resolved?.provider).toBe('jianjioffice')
+    expect(resolved?.provider).toBe('jianjingoffice')
     expect(resolved?.config.apiKey).toBe('gsk-live-key')
   })
 
-  it('falls back to JianjiOffice for a provider this build does not have', () => {
+  it('falls back to JianjingOffice for a provider this build does not have', () => {
     const resolved = resolveNamingProvider(
       { provider: 'not-a-provider', providers: {} },
       'gsk-live-key',
     )
-    expect(resolved?.provider).toBe('jianjioffice')
+    expect(resolved?.provider).toBe('jianjingoffice')
   })
 
   it('does not need a key for codex', () => {
@@ -66,7 +66,7 @@ describe('resolveNamingProvider', () => {
   })
 
   it("resolves a custom endpoint's key from the environment", () => {
-    process.env.JIANJIOFFICE_NAMING_TEST_KEY = 'from-env'
+    process.env.JIANJINGOFFICE_NAMING_TEST_KEY = 'from-env'
     try {
       const resolved = resolveNamingProvider(
         {
@@ -76,7 +76,7 @@ describe('resolveNamingProvider', () => {
               apiKey: '',
               model: 'local-model',
               baseUrl: 'http://127.0.0.1:11434/v1',
-              profile: { apiKeyEnv: 'JIANJIOFFICE_NAMING_TEST_KEY' },
+              profile: { apiKeyEnv: 'JIANJINGOFFICE_NAMING_TEST_KEY' },
             },
           },
         },
@@ -85,7 +85,7 @@ describe('resolveNamingProvider', () => {
       expect(resolved?.provider).toBe('custom')
       expect(resolved?.config.apiKey).toBe('from-env')
     } finally {
-      delete process.env.JIANJIOFFICE_NAMING_TEST_KEY
+      delete process.env.JIANJINGOFFICE_NAMING_TEST_KEY
     }
   })
 })

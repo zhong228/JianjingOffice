@@ -15,7 +15,7 @@ import {
   rebuildChartPart,
   saveDocx,
   type ChartDisplay,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { buildChartDocx, buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { ChartDataPopover, placeChartData } from '../src/renderer/components/ChartDataPopover'
 import { CHART_TYPES } from '../src/renderer/components/chart-types'

@@ -52,20 +52,20 @@ interface Facade {
 
 /** Opens the workbook, runs the step, saves at once, and returns the saved sheet when it has `edit`. */
 async function savedAfter(step: (page: Page) => Promise<void>, edit: string): Promise<string> {
-  const path = join(await mkdtemp(join(tmpdir(), 'jianjioffice-save-entry-')), 'entry.xlsx')
+  const path = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-save-entry-')), 'entry.xlsx')
   await writeFile(path, await workbook())
   const launched = await launchShell({
     onboardingSeen: true,
     videoDir: 'sheets-save-after-entry',
     openFile: path,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
   })
   try {
     const page = await waitForPageWithUrl(launched.app, '://sheets/')
     const valueOfC1 = () =>
       page.evaluate(() => {
-        const debug = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-          .__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+          .__jianjingofficeDebug
         return debug?.univerAPI.getActiveWorkbook()?.getActiveSheet().getRange('C1').getValue()
       })
     await expect.poll(valueOfC1, { timeout: 30_000 }).toBe(3)
@@ -91,8 +91,8 @@ async function savedAfter(step: (page: Page) => Promise<void>, edit: string): Pr
 
 const withSheet = (page: Page, action: 'select A1' | 'insert a row'): Promise<void> =>
   page.evaluate((action) => {
-    const debug = (window as unknown as { __jianjiofficeDebug: { univerAPI: Facade } })
-      .__jianjiofficeDebug
+    const debug = (window as unknown as { __jianjingofficeDebug: { univerAPI: Facade } })
+      .__jianjingofficeDebug
     const sheet = debug.univerAPI.getActiveWorkbook()!.getActiveSheet()
     if (action === 'select A1') sheet.getRange('A1').activate()
     else sheet.insertRowsBefore(1, 1)

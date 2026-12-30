@@ -7,11 +7,11 @@ body:
     attributes:
       label: App
       options:
-        - JianjiOffice Docs (docs)
-        - JianjiOffice Sheets (sheets)
-        - JianjiOffice Slides (slides)
-        - JianjiOffice PDF (pdf)
-        - JianjiOffice Markdown (markdown)
+        - JianjingOffice Docs (docs)
+        - JianjingOffice Sheets (sheets)
+        - JianjingOffice Slides (slides)
+        - JianjingOffice PDF (pdf)
+        - JianjingOffice Markdown (markdown)
         - Shell / home screen
         - AI panel / providers
         - Whole suite

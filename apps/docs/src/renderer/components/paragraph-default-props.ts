@@ -1,4 +1,4 @@
-import type { StyleParaProps } from '@jianjioffice/docx-engine'
+import type { StyleParaProps } from '@jianjingoffice/docx-engine'
 
 const STYLE_FLAGS = [
   'widowControl',

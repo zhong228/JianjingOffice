@@ -2,7 +2,7 @@
  * A table row with several cells that runs over a page turn is shown as Word
  * shows it: the row stops at the foot of the page, the footer, the gap between
  * the pages and the next header follow, and every cell carries on at the top
- * of the next page (jianjioffice#2651). It used to be drawn as one unbroken row
+ * of the next page (jianjingoffice#2651). It used to be drawn as one unbroken row
  * with a dashed line across it.
  *
  * The plan itself (which line each cell resumes at) is unit-tested in
@@ -164,7 +164,7 @@ async function caretInto(page: Page, text: string): Promise<void> {
 test.describe('a multi-cell table row over a page turn', () => {
   test('is split per page, each cell carrying on at the top of the next', async () => {
     test.setTimeout(300_000)
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-split-row-')))
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-split-row-')))
     const docPath = join(dir, 'split-row.docx')
     writeFileSync(docPath, await splitRowDocx())
 
@@ -251,7 +251,7 @@ test.describe('a multi-cell table row over a page turn', () => {
 
   test('repeats the header rows above the part on the next page', async () => {
     test.setTimeout(300_000)
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-split-row-')))
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-split-row-')))
     const docPath = join(dir, 'split-row-header.docx')
     writeFileSync(docPath, await splitRowDocx(true))
 

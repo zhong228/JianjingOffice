@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest'
 import {
   createBufferEntrySource,
   planCellEditsToXlsx,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetNoteState } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetNoteState } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 import { buildEditFixture, buildKitchenSinkFixture } from './fixture-builder'
 
 async function planNotes(noteStates: SheetNoteState[], fixture?: Buffer) {

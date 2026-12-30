@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useDismissablePopover } from '@jianjioffice/ui'
+import { useDismissablePopover } from '@jianjingoffice/ui'
 import type { Page } from '../shared/board'
 import type { TFunc } from './i18n/locale'
 import { Icon } from './icons'

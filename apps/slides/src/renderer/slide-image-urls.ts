@@ -1,4 +1,4 @@
-import type { RenderFill, RenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderFill, RenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 
 /**
  * Every image a deck draws: pictures, picture fills, picture bullets and

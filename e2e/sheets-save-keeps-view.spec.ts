@@ -6,15 +6,15 @@ import { join, resolve } from 'node:path'
 import type { Page } from '@playwright/test'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl, type LaunchedApp } from './helpers'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
  * A save reopens the workbook over the written file. It used to come back on
  * the file's own tab at A1 and only then return to the reader's sheet, with
- * every other sheet's selection and scroll position reset (jianjioffice#3345).
+ * every other sheet's selection and scroll position reset (jianjingoffice#3345).
  * Shift+Tab and Shift+Enter left a lone cell without an active cell, stopped
  * at the first cell of a range, and did nothing in a cell being edited
- * (jianjioffice#3346). The arrow keys stopped moving the selection after a save
+ * (jianjingoffice#3346). The arrow keys stopped moving the selection after a save
  * until the grid lost and took the focus again, and Select All of the Edit
  * menu left the selection on the one cell.
  */
@@ -42,12 +42,12 @@ interface FacadeWorkbook {
   getScrollStateBySheetId(sheetId: string): { sheetViewStartRow: number } | null
 }
 interface DebugWindow {
-  __jianjiofficeDebug: { univerAPI: { getActiveWorkbook(): FacadeWorkbook } }
+  __jianjingofficeDebug: { univerAPI: { getActiveWorkbook(): FacadeWorkbook } }
   __views: string[]
 }
 
 async function open(videoDir: string): Promise<{ launched: LaunchedApp; workbook: string }> {
-  const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-save-view-e2e-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-save-view-e2e-'))
   const workbook = join(scratch, 'book.xlsx')
   await copyFile(FIXTURE, workbook)
   const launched = await launchShell({ onboardingSeen: true, videoDir, openFile: workbook })
@@ -81,7 +81,7 @@ async function select(page: Page, sheetName: string, a1: string, scrollRow = 0):
     ([name, ref, row]) => {
       const workbook = (
         window as unknown as DebugWindow
-      ).__jianjiofficeDebug.univerAPI.getActiveWorkbook()
+      ).__jianjingofficeDebug.univerAPI.getActiveWorkbook()
       const sheet = workbook.getSheetByName(name)
       workbook.setActiveSheet(sheet)
       sheet.getRange(ref).activate()
@@ -96,7 +96,7 @@ async function view(page: Page): Promise<{ sheet: string; range: string; scrollR
   return page.evaluate(() => {
     const workbook = (
       window as unknown as DebugWindow
-    ).__jianjiofficeDebug.univerAPI.getActiveWorkbook()
+    ).__jianjingofficeDebug.univerAPI.getActiveWorkbook()
     const sheet = workbook.getActiveSheet()
     return {
       sheet: sheet.getSheetName(),
@@ -110,7 +110,7 @@ async function activeCell(page: Page): Promise<string> {
   return page.evaluate(() => {
     const workbook = (
       window as unknown as DebugWindow
-    ).__jianjiofficeDebug.univerAPI.getActiveWorkbook()
+    ).__jianjingofficeDebug.univerAPI.getActiveWorkbook()
     const cell = workbook.getActiveSheet().getSelection()?.getCurrentCell()
     return cell ? `${String.fromCharCode(65 + cell.actualColumn)}${cell.actualRow + 1}` : 'none'
   })
@@ -119,7 +119,7 @@ async function activeCell(page: Page): Promise<string> {
 async function value(page: Page, a1: string): Promise<unknown> {
   return page.evaluate(
     (ref) =>
-      (window as unknown as DebugWindow).__jianjiofficeDebug.univerAPI
+      (window as unknown as DebugWindow).__jianjingofficeDebug.univerAPI
         .getActiveWorkbook()
         .getActiveSheet()
         .getRange(ref)
@@ -134,7 +134,7 @@ async function watchView(page: Page): Promise<void> {
     const debug = window as unknown as DebugWindow
     debug.__views = []
     const frame = (): void => {
-      const workbook = debug.__jianjiofficeDebug.univerAPI.getActiveWorkbook()
+      const workbook = debug.__jianjingofficeDebug.univerAPI.getActiveWorkbook()
       if (workbook) {
         const sheet = workbook.getActiveSheet()
         let range: string
@@ -199,7 +199,7 @@ test.describe('sheets: a save leaves the view alone', () => {
 
       const workbookId = () =>
         page.evaluate(() => {
-          const { univerAPI } = (window as unknown as DebugWindow).__jianjiofficeDebug
+          const { univerAPI } = (window as unknown as DebugWindow).__jianjingofficeDebug
           return univerAPI.getActiveWorkbook().getId()
         })
       const beforeSave = await workbookId()
@@ -231,7 +231,7 @@ test.describe('sheets: a save leaves the view alone', () => {
       // A background write at the same address on another sheet must
       // leave the input in Data!F46 alone.
       const otherValue = await page.evaluate(() => {
-        const { univerAPI } = (window as unknown as DebugWindow).__jianjiofficeDebug
+        const { univerAPI } = (window as unknown as DebugWindow).__jianjingofficeDebug
         const cell = univerAPI.getActiveWorkbook().getSheetByName('Other').getRange('F46')
         cell.setValue(42)
         return cell.getValue()
@@ -246,7 +246,7 @@ test.describe('sheets: a save leaves the view alone', () => {
       await page.evaluate(() => {
         const workbook = (
           window as unknown as DebugWindow
-        ).__jianjiofficeDebug.univerAPI.getActiveWorkbook()
+        ).__jianjingofficeDebug.univerAPI.getActiveWorkbook()
         workbook.setActiveSheet(workbook.getSheetByName('My Sheet'))
       })
       await expect.poll(() => view(page)).toEqual({ sheet: 'My Sheet', range: 'C5', scrollRow: 0 })
@@ -277,7 +277,7 @@ test.describe('sheets: a save leaves the view alone', () => {
       await page.evaluate(() => {
         const workbook = (
           window as unknown as DebugWindow
-        ).__jianjiofficeDebug.univerAPI.getActiveWorkbook()
+        ).__jianjingofficeDebug.univerAPI.getActiveWorkbook()
         workbook.setActiveSheet(workbook.getSheetByName('Other'))
       })
       await expect.poll(() => view(page)).toEqual({ sheet: 'Other', range: 'B4:C6', scrollRow: 20 })

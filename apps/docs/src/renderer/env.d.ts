@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 import type { DesktopApi } from '../shared/ipc'
-import type { ProjectApi } from '@jianjioffice/project-store'
+import type { ProjectApi } from '@jianjingoffice/project-store'
 
 declare global {
   interface Window {

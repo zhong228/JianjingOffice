@@ -1,4 +1,4 @@
-import { createIpcTransport, type AgentTransport } from '@jianjioffice/agent-core'
+import { createIpcTransport, type AgentTransport } from '@jianjingoffice/agent-core'
 import type { AiSettings } from '../../shared/ipc'
 import { t } from '../i18n/locale'
 

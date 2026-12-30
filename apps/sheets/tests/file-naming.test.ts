@@ -24,9 +24,9 @@
 
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { InMemoryWorkbookAdapter } from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
-import type { WorkbookSnapshot } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
-import type { SheetRedactionState } from '@jianjioffice/xlsx-gateway/gateway/xlsx-redaction'
+import { InMemoryWorkbookAdapter } from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
+import type { WorkbookSnapshot } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
+import type { SheetRedactionState } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-redaction'
 import { buildRedactionIndex, NO_REDACTIONS } from '../src/renderer/ai/redact'
 import type { WorkbookReadContext } from '../src/renderer/ai/workbook-readers'
 import { createEditJournal, recordSetRangeValues } from '../src/renderer/edit-journal'

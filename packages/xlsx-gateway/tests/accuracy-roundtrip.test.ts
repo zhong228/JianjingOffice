@@ -21,7 +21,7 @@
  *   lost     — gone
  *
  * One small styles resolver scores both engines' outputs, so LibreOffice's
- * restructured styles.xml reads the same way the jianjioffice output does.
+ * restructured styles.xml reads the same way the jianjingoffice output does.
  */
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -316,7 +316,7 @@ async function scoreWorkbook(
           : lost('A5 runs')
 
   // the probe cell: bold + double underline + fill + double bottom border +
-  // custom "Total" format. The jianjioffice run asks bold OFF; everything else
+  // custom "Total" format. The jianjingoffice run asks bold OFF; everything else
   // must survive the composition. LibreOffice only round-trips the file, so
   // its probe keeps bold too.
   const probe = styles.cellStyle(invoice, 'B8')
@@ -400,7 +400,7 @@ async function scoreWorkbook(
     ? ok()
     : lost('Data!A1')
 
-  // the value edit landed (jianjioffice only)
+  // the value edit landed (jianjingoffice only)
   if (opts.expectEditedValue) {
     const b2 = cell(data, 'B2') ?? ''
     v['edit landed: Data!B2 = 5'] = /<v>5<\/v>/.test(b2) ? ok() : lost(`B2 = ${cellText(b2)}`)
@@ -412,14 +412,14 @@ async function scoreWorkbook(
 // ── the bench ───────────────────────────────────────────────────────────
 
 describe.skipIf(!RUN)('xlsx round-trip accuracy bench (styled workbook class)', () => {
-  it('scores jianjioffice streamed save vs soffice round-trip', async () => {
+  it('scores jianjingoffice streamed save vs soffice round-trip', async () => {
     const fixture = await buildFixture()
     const workDir = mkdtempSync(join(tmpdir(), 'xlsx-roundtrip-accuracy-'))
     const fixturePath = join(workDir, 'styled.xlsx')
     writeFileSync(fixturePath, fixture)
 
     // the app's save: one value edit on Data!B2 and one style-only edit that
-    // turns bold OFF on the probe cell B8 (the jianjioffice#2912-class composition)
+    // turns bold OFF on the probe cell B8 (the jianjingoffice#2912-class composition)
     const saved = await applyCellEditsToXlsx(Buffer.from(fixture), [
       { sheetName: 'Data', row: 1, column: 1, writeValue: true, cell: { value: 5 } },
       {
@@ -432,8 +432,8 @@ describe.skipIf(!RUN)('xlsx round-trip accuracy bench (styled workbook class)', 
       },
     ])
 
-    const jianjioffice = await readWorkbook(saved.buffer)
-    const jianjiofficeVerdicts = await scoreWorkbook(jianjioffice, {
+    const jianjingoffice = await readWorkbook(saved.buffer)
+    const jianjingofficeVerdicts = await scoreWorkbook(jianjingoffice, {
       expectProbeBoldRemoved: true,
       expectEditedValue: true,
     })
@@ -459,27 +459,27 @@ describe.skipIf(!RUN)('xlsx round-trip accuracy bench (styled workbook class)', 
       expectEditedValue: false,
     })
 
-    const attributes = Object.keys(jianjiofficeVerdicts).filter(
+    const attributes = Object.keys(jianjingofficeVerdicts).filter(
       (k) => k !== 'edit landed: Data!B2 = 5',
     )
     const scorecard: string[] = [
       '# XLSX round-trip accuracy — styled workbook class',
       '',
       'Attribute = a formatting/structure fact the fixture baked in. intact = present',
-      'with its original value on the original cell. The jianjioffice run saves with two',
+      'with its original value on the original cell. The jianjingoffice run saves with two',
       'edits (Data!B2 = 5, and bold OFF on the probe cell that also carries double',
       'underline + fill + double border + a custom format); the LibreOffice run is its',
       'own open + re-save of the untouched fixture.',
       '',
-      '| attribute | jianjioffice | soffice |',
+      '| attribute | jianjingoffice | soffice |',
       '|---|---|---|',
     ]
-    let jianjiofficeIntact = 0
+    let jianjingofficeIntact = 0
     let sofficeIntact = 0
     for (const key of attributes) {
-      const g = jianjiofficeVerdicts[key]!
+      const g = jianjingofficeVerdicts[key]!
       const s = sofficeVerdicts[key]!
-      if (g.status === 'intact') jianjiofficeIntact += 1
+      if (g.status === 'intact') jianjingofficeIntact += 1
       if (s.status === 'intact') sofficeIntact += 1
       const note = (x: Verdict) =>
         x.status === 'intact' ? '✓' : `${x.status}${x.note ? `: ${x.note}` : ''}`
@@ -487,7 +487,7 @@ describe.skipIf(!RUN)('xlsx round-trip accuracy bench (styled workbook class)', 
     }
     scorecard.push(
       '',
-      `jianjioffice intact ${jianjiofficeIntact}/${attributes.length}; LibreOffice intact ${sofficeIntact}/${attributes.length}.`,
+      `jianjingoffice intact ${jianjingofficeIntact}/${attributes.length}; LibreOffice intact ${sofficeIntact}/${attributes.length}.`,
     )
     rmSync(workDir, { recursive: true, force: true })
 
@@ -497,8 +497,8 @@ describe.skipIf(!RUN)('xlsx round-trip accuracy bench (styled workbook class)', 
 
     // smoke-level pins only: the corpus ran, and the composition guarantees the
     // style pipeline exists to keep are real (the numbers above are narrative)
-    expect(jianjiofficeVerdicts['probe: double underline']!.status).toBe('intact')
-    expect(jianjiofficeVerdicts['probe: fill']!.status).toBe('intact')
-    expect(jianjiofficeVerdicts['edit landed: Data!B2 = 5']!.status).toBe('intact')
+    expect(jianjingofficeVerdicts['probe: double underline']!.status).toBe('intact')
+    expect(jianjingofficeVerdicts['probe: fill']!.status).toBe('intact')
+    expect(jianjingofficeVerdicts['edit landed: Data!B2 = 5']!.status).toBe('intact')
   })
 })

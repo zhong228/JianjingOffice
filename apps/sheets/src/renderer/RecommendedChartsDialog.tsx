@@ -1,8 +1,8 @@
 import type {
   ChartRecommendations,
   RecommendedKind,
-} from '@jianjioffice/xlsx-gateway/domain/chart-recommend'
-import { dialogTitle } from '@jianjioffice/ui'
+} from '@jianjingoffice/xlsx-gateway/domain/chart-recommend'
+import { dialogTitle } from '@jianjingoffice/ui'
 
 import { useI18n, type StringKey } from './i18n/locale'
 import { useModalDialog } from './modal-dialog'

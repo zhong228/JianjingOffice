@@ -20,7 +20,7 @@ export function sortFilteredRowsOnDemand(code: string): string | null {
 
 export function univerFilterRowsPlugin(): Plugin {
   return univerSourcePatchPlugin({
-    name: 'jianjioffice:univer-filter-rows',
+    name: 'jianjingoffice:univer-filter-rows',
     entry: /[\\/]@univerjs[\\/]sheets-filter[\\/]lib[\\/]es[\\/]index\.js$/,
     module: '@univerjs/sheets-filter',
     patch: sortFilteredRowsOnDemand,

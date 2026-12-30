@@ -1,6 +1,6 @@
 import { statSync } from 'node:fs'
-import { parseDocx } from '@jianjioffice/docx-engine'
-import { openPptx } from '@jianjioffice/pptx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
+import { openPptx } from '@jianjingoffice/pptx-engine'
 import { flagString } from '../args'
 import { csvInfo } from '../formats/csv'
 import { pdfInfo } from '../formats/pdf'

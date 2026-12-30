@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ColorPicker } from '@jianjioffice/ui'
+import { ColorPicker } from '@jianjingoffice/ui'
 
 import { useI18n } from './i18n/locale'
 import { onEnter, useModalDialog } from './modal-dialog'

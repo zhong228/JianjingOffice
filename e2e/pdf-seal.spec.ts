@@ -56,7 +56,7 @@ function scannedSeal(): Buffer {
 }
 
 test('A picture seal lands at the width set, without its white paper, and can be resized', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-pdf-seal-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-pdf-seal-'))
   const pdfPath = join(dir, 'contract.pdf')
   const sealPath = join(dir, 'seal.png')
   const doc = await PDFDocument.create()

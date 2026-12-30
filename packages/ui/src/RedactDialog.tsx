@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
-import { nextDefaultLabel } from '@jianjioffice/agent-core/redact-core'
-import type { Lang } from '@jianjioffice/i18n'
+import { nextDefaultLabel } from '@jianjingoffice/agent-core/redact-core'
+import type { Lang } from '@jianjingoffice/i18n'
 import { dialogTitle } from './dialog-labels'
 import { useModalKeys } from './modal-keys'
 import { REDACT_LABELS } from './strings-redact'

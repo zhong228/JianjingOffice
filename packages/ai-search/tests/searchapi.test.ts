@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { defaultAiSettings } from '@jianjioffice/ai-provider'
+import { defaultAiSettings } from '@jianjingoffice/ai-provider'
 import { imageSearch, webSearch } from '../src/index'
 import { searchOptionsFromSettings, testSearchProvider } from '../src/search-tools'
 
@@ -10,12 +10,17 @@ const webResponse = () =>
     organic_results: [
       {
         position: 1,
-        title: 'JianjiOffice',
-        link: 'https://github.com/zhong228/Jianjioffice',
+        title: 'JianjingOffice',
+        link: 'https://github.com/zhong228/JianjingOffice',
         snippet: 'A free, open-source office suite.',
       },
       { position: 2, title: 'Not a page', link: 'javascript:void(0)', snippet: 'dropped' },
-      { position: 3, title: 'Docs', link: 'https://github.com/zhong228/Jianjioffice#readme', snippet: 'Documentation.' },
+      {
+        position: 3,
+        title: 'Docs',
+        link: 'https://github.com/zhong228/JianjingOffice#readme',
+        snippet: 'Documentation.',
+      },
     ],
   })
 const image = (title: string, link: string, sourceLink: string, sourceName: string) => ({
@@ -50,7 +55,7 @@ describe('SearchApi web search', () => {
   it('sends a GET with a Bearer token and maps organic_results[]', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>(async () => webResponse())
     vi.stubGlobal('fetch', fetch)
-    const r = await webSearch('jianjioffice', 5, {
+    const r = await webSearch('jianjingoffice', 5, {
       useGsk: false,
       searchapiKey: 'user-key',
       serperKey: 'serper-key',
@@ -59,11 +64,15 @@ describe('SearchApi web search', () => {
     expect(r).toEqual({
       results: [
         {
-          title: 'JianjiOffice',
-          url: 'https://github.com/zhong228/Jianjioffice',
+          title: 'JianjingOffice',
+          url: 'https://github.com/zhong228/JianjingOffice',
           snippet: 'A free, open-source office suite.',
         },
-        { title: 'Docs', url: 'https://github.com/zhong228/Jianjioffice#readme', snippet: 'Documentation.' },
+        {
+          title: 'Docs',
+          url: 'https://github.com/zhong228/JianjingOffice#readme',
+          snippet: 'Documentation.',
+        },
       ],
       method: 'searchapi',
     })
@@ -72,14 +81,14 @@ describe('SearchApi web search', () => {
     const parsed = new URL(String(url))
     expect(`${parsed.origin}${parsed.pathname}`).toBe(endpoint)
     expect(parsed.searchParams.get('engine')).toBe('google')
-    expect(parsed.searchParams.get('q')).toBe('jianjioffice')
+    expect(parsed.searchParams.get('q')).toBe('jianjingoffice')
     // Google ignores a result count, so none is sent; the cap is applied locally
     expect(parsed.searchParams.get('num')).toBeNull()
     expect(parsed.searchParams.get('api_key')).toBeNull()
     expect(init?.method).toBeUndefined()
     expect(init?.headers).toEqual({
       Authorization: 'Bearer user-key',
-      'User-Agent': 'jianjioffice',
+      'User-Agent': 'jianjingoffice',
     })
   })
 
@@ -89,9 +98,9 @@ describe('SearchApi web search', () => {
       'fetch',
       vi.fn<typeof globalThis.fetch>(async () => webResponse()),
     )
-    const r = await webSearch('jianjioffice', 1)
+    const r = await webSearch('jianjingoffice', 1)
     expect(r.method).toBe('searchapi')
-    expect(r.results.map((x) => x.url)).toEqual(['https://github.com/zhong228/Jianjioffice'])
+    expect(r.results.map((x) => x.url)).toEqual(['https://github.com/zhong228/JianjingOffice'])
   })
 
   it('falls through to the next backend when SearchApi rejects the key', async () => {
@@ -107,7 +116,7 @@ describe('SearchApi web search', () => {
         return fallback()
       }),
     )
-    const r = await webSearch('jianjioffice', 3, {
+    const r = await webSearch('jianjingoffice', 3, {
       useGsk: false,
       searchapiKey: 'bad-key',
       prefer: 'searchapi',
@@ -131,7 +140,7 @@ describe('SearchApi web search', () => {
         return fallback()
       }),
     )
-    const r = await webSearch('jianjioffice', 3, {
+    const r = await webSearch('jianjingoffice', 3, {
       useGsk: false,
       searchapiKey: 'k',
       serperKey: 'serper-key',

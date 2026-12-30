@@ -1,6 +1,6 @@
 /** The sample entries of Index and Tables, made by the code that writes the real tables. */
 import type { CSSProperties } from 'react'
-import type { FieldTableLine } from '@jianjioffice/docx-engine'
+import type { FieldTableLine } from '@jianjingoffice/docx-engine'
 import { indexLines } from '../commands/reference-commands'
 import {
   authoritiesOptionsOf,

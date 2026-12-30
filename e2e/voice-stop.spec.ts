@@ -89,7 +89,7 @@ interface Logged {
 }
 
 async function start(model: Model, videoDir: string) {
-  const userDataDir = await mkdtemp(join(tmpdir(), 'jianjioffice-voice-stop-'))
+  const userDataDir = await mkdtemp(join(tmpdir(), 'jianjingoffice-voice-stop-'))
   await writeFile(
     join(userDataDir, 'voice-models.json'),
     JSON.stringify({
@@ -102,8 +102,8 @@ async function start(model: Model, videoDir: string) {
     videoDir,
     openFile: DOC,
     env: {
-      JIANJIOFFICE_VOICE_CONTROL: '1',
-      JIANJIOFFICE_AUTH_DIR: await mkdtemp(join(tmpdir(), 'jianjioffice-voice-auth-')),
+      JIANJINGOFFICE_VOICE_CONTROL: '1',
+      JIANJINGOFFICE_AUTH_DIR: await mkdtemp(join(tmpdir(), 'jianjingoffice-voice-auth-')),
       GSK_API_KEY: '',
     },
   })

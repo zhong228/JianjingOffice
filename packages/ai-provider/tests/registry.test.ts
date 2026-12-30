@@ -7,7 +7,7 @@ import {
   modelLacksVision,
 } from '../src/registry'
 import { endpointUrl } from '../src/protocols/shared'
-import { AI_PROVIDERS, JIANJIOFFICE_LLM_BASE_URLS } from '../src/providers'
+import { AI_PROVIDERS, JIANJINGOFFICE_LLM_BASE_URLS } from '../src/providers'
 import type { AiProviderConfig, AiProviderId } from '../src/types'
 
 function config(model: string, baseUrl?: string): AiProviderConfig {
@@ -22,16 +22,17 @@ describe('provider registry', () => {
     expect(Object.keys(AI_PROVIDER_ADAPTERS).sort()).toEqual(AI_PROVIDERS.map((m) => m.id).sort())
   })
 
-  it('routes jianjioffice by model id prefix onto the two proxy endpoints', () => {
-    const resolve = (model: string) => AI_PROVIDER_ADAPTERS.jianjioffice.resolveEndpoint(config(model))
+  it('routes jianjingoffice by model id prefix onto the two proxy endpoints', () => {
+    const resolve = (model: string) =>
+      AI_PROVIDER_ADAPTERS.jianjingoffice.resolveEndpoint(config(model))
     expect(resolve('claude-opus-4-7')).toEqual({
       protocol: 'anthropic',
-      baseUrl: JIANJIOFFICE_LLM_BASE_URLS.anthropic,
+      baseUrl: JIANJINGOFFICE_LLM_BASE_URLS.anthropic,
     })
     // gpt-5.x fixes sampling, so the proxy's OpenAI route also drops temperature
     expect(resolve('gpt-5.2')).toEqual({
       protocol: 'openai-compatible',
-      baseUrl: JIANJIOFFICE_LLM_BASE_URLS.openai,
+      baseUrl: JIANJINGOFFICE_LLM_BASE_URLS.openai,
       omitTemperature: true,
     })
   })
@@ -59,7 +60,7 @@ describe('provider registry', () => {
       protocol: 'openai-compatible',
       baseUrl: 'https://api.deepseek.com/v1',
     })
-    // a config still carrying the JianjiOffice pool spelling goes out as the vendor id
+    // a config still carrying the JianjingOffice pool spelling goes out as the vendor id
     expect(AI_PROVIDER_ADAPTERS.deepseek.resolveEndpoint(config('deep-seek-v4.1-flash'))).toEqual({
       protocol: 'openai-compatible',
       baseUrl: 'https://api.deepseek.com/v1',
@@ -401,10 +402,10 @@ describe('provider registry', () => {
     ).toBe('https://mirror/v1')
   })
 
-  it('only jianjioffice authenticates through the gsk login', () => {
+  it('only jianjingoffice authenticates through the gsk login', () => {
     for (const [id, adapter] of Object.entries(AI_PROVIDER_ADAPTERS)) {
       expect(adapter.capabilities.auth).toBe(
-        id === 'jianjioffice' ? 'gsk-login' : id === 'codex' ? 'codex-chatgpt' : 'api-key',
+        id === 'jianjingoffice' ? 'gsk-login' : id === 'codex' ? 'codex-chatgpt' : 'api-key',
       )
     }
   })

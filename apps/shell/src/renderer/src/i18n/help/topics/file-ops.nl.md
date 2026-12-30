@@ -4,7 +4,6 @@ Dit hoofdstuk behandelt de bestandsbewerkingen die alle editors delen; de eigen 
 
 Het **⋯-menu** in de rij (verschijnt als je over een bestandsrij zweeft) bundelt deze acties:
 
-
 ## Hernoemen
 
 Twee instappen, één set controles:
@@ -16,7 +15,7 @@ Regels: de extensie blijft automatisch behouden; ongeldige tekens, afsluitende p
 
 ## Verwijderen
 
-- **⋯ ▸ Verwijderen** op Start: vraagt welke bestanden, verplaatst ze daarna naar de **prullenbak van het systeem**, waar het besturingssysteem ze kan herstellen. JianjiOffice bewaart hiervoor zelf geen ongedaan maken — herstel is de taak van de prullenbak, niet van een melding.
+- **⋯ ▸ Verwijderen** op Start: vraagt welke bestanden, verplaatst ze daarna naar de **prullenbak van het systeem**, waar het besturingssysteem ze kan herstellen. JianjingOffice bewaart hiervoor zelf geen ongedaan maken — herstel is de taak van de prullenbak, niet van een melding.
 
 ## Dupliceren
 

@@ -16,7 +16,7 @@ const MAP = `mindmap
 
 test('a mind map takes a subtopic with Tab and a topic beside with Shift+Enter', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-mind-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-mind-'))
   const empty = join(dir, 'empty.whiteboard')
   const map = join(dir, 'map.mmd')
   await writeFile(empty, JSON.stringify(onePage([], 'empty')))
@@ -28,7 +28,7 @@ test('a mind map takes a subtopic with Tab and a topic beside with Shift+Enter',
   })
   try {
     const board = await waitForPageWithUrl(launched.app, '://whiteboard/')
-    const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
     if (await ai.count()) await ai.click()
     await board.getByRole('button', { name: 'More', exact: true }).click()
     const chooser = board.waitForEvent('filechooser')
@@ -92,7 +92,7 @@ test('a mind map takes a subtopic with Tab and a topic beside with Shift+Enter',
 
 test('a mind map is started from the templates and grown from there', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-mind-tpl-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-mind-tpl-'))
   const empty = join(dir, 'empty.whiteboard')
   await writeFile(empty, JSON.stringify(onePage([], 'empty')))
   const launched = await launchShell({
@@ -102,7 +102,7 @@ test('a mind map is started from the templates and grown from there', async () =
   })
   try {
     const board = await waitForPageWithUrl(launched.app, '://whiteboard/')
-    const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
     if (await ai.count()) await ai.click()
     await board.locator('button[aria-label="Templates"]').click()
     await board.getByRole('button', { name: 'Mind map', exact: true }).click()

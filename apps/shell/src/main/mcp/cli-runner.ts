@@ -1,10 +1,10 @@
 import { spawn } from 'node:child_process'
-import { decodeChunksUtf8 } from '@jianjioffice/electron-utils'
+import { decodeChunksUtf8 } from '@jianjingoffice/electron-utils'
 
 /**
- * Shell-main half of the MCP → `jianjioffice` CLI delegation.
+ * Shell-main half of the MCP → `jianjingoffice` CLI delegation.
  *
- * The app already ships the CLI (`@jianjioffice/cli`) and runs it on its own Node
+ * The app already ships the CLI (`@jianjingoffice/cli`) and runs it on its own Node
  * runtime, so the headless MCP tools do not reimplement document engines: they
  * spawn the same CLI a shell user or another agent would, with `--json`, and
  * map its result contract (`{ status, command, summary, output_path, detail }`,
@@ -50,19 +50,19 @@ export interface CliRunOptions {
   timeoutMs?: number
   /** working directory relative paths resolve against (default: the app's) */
   cwd?: string
-  /** per-run environment on top of the runner's (e.g. JIANJIOFFICE_ALLOWED_ROOTS) */
+  /** per-run environment on top of the runner's (e.g. JIANJINGOFFICE_ALLOWED_ROOTS) */
   env?: NodeJS.ProcessEnv
 }
 
 export interface CliRunner {
-  /** run `jianjioffice <args> --json`; never rejects — failures come back as `ok:false` */
+  /** run `jianjingoffice <args> --json`; never rejects — failures come back as `ok:false` */
   run(args: string[], options?: CliRunOptions): Promise<CliRunOutcome>
 }
 
 export interface CliRunnerPaths {
   /** node/electron executable that runs the CLI entry */
   executable: string
-  /** absolute path to the bundled CLI entry (dist/jianjioffice.cjs) */
+  /** absolute path to the bundled CLI entry (dist/jianjingoffice.cjs) */
   entry: string
   /** extra environment (the runner adds ELECTRON_RUN_AS_NODE when needed) */
   env?: NodeJS.ProcessEnv
@@ -147,7 +147,7 @@ export function createCliRunner(paths: CliRunnerPaths): CliRunner {
             ok: false,
             code: -1,
             stdout: text.stdout,
-            stderr: `${text.stderr}\njianjioffice timed out`,
+            stderr: `${text.stderr}\njianjingoffice timed out`,
           })
         }, timeoutMs)
         child.stdout?.on('data', (chunk: Buffer) => onChunk(chunk, 'out'))
@@ -183,5 +183,7 @@ export function createCliRunner(paths: CliRunnerPaths): CliRunner {
 export function cliErrorMessage(outcome: CliRunOutcome): string {
   if (outcome.json && outcome.json.status === 'error') return outcome.json.message
   const detail = outcome.stderr.trim() || outcome.stdout.trim()
-  return detail ? `jianjioffice failed: ${detail}` : `jianjioffice exited with code ${outcome.code}`
+  return detail
+    ? `jianjingoffice failed: ${detail}`
+    : `jianjingoffice exited with code ${outcome.code}`
 }

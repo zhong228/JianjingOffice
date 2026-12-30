@@ -5,8 +5,17 @@
  * Electron-free, so the request shapes run under vitest against a fake fetch.
  */
 
-import type { AgentImage, AgentMessage, AgentToolCall, AgentToolDef } from '@jianjioffice/agent-core'
-import { streamForProvider, type AiProviderConfig, type AiProviderId } from '@jianjioffice/ai-provider'
+import type {
+  AgentImage,
+  AgentMessage,
+  AgentToolCall,
+  AgentToolDef,
+} from '@jianjingoffice/agent-core'
+import {
+  streamForProvider,
+  type AiProviderConfig,
+  type AiProviderId,
+} from '@jianjingoffice/ai-provider'
 import type { VoiceEndpoint } from '../../shared/voice-shell-api'
 import type { ChatMessage, ChatRequest, ChatToolCall } from './voice-agent'
 

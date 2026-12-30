@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { defaultAiSettings } from '@jianjioffice/ai-provider'
+import { defaultAiSettings } from '@jianjingoffice/ai-provider'
 import { imageSearch, webSearch } from '../src/index'
 import { searchOptionsFromSettings, testSearchProvider } from '../src/search-tools'
 
@@ -9,12 +9,16 @@ const webResponse = () =>
   Response.json({
     results: [
       {
-        title: 'JianjiOffice',
-        link: 'https://github.com/zhong228/Jianjioffice',
+        title: 'JianjingOffice',
+        link: 'https://github.com/zhong228/JianjingOffice',
         description: 'A free, open-source office suite.',
       },
       { title: 'Not a page', link: 'javascript:void(0)', description: 'dropped' },
-      { title: 'Docs', link: 'https://github.com/zhong228/Jianjioffice#readme', description: 'Documentation.' },
+      {
+        title: 'Docs',
+        link: 'https://github.com/zhong228/JianjingOffice#readme',
+        description: 'Documentation.',
+      },
     ],
     answers: [],
   })
@@ -47,7 +51,7 @@ describe('Serply web search', () => {
   it('sends a GET with the key header and maps results[].description', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>(async () => webResponse())
     vi.stubGlobal('fetch', fetch)
-    const r = await webSearch('jianjioffice', 5, {
+    const r = await webSearch('jianjingoffice', 5, {
       useGsk: false,
       serplyKey: 'user-key',
       serperKey: 'serper-key',
@@ -56,11 +60,15 @@ describe('Serply web search', () => {
     expect(r).toEqual({
       results: [
         {
-          title: 'JianjiOffice',
-          url: 'https://github.com/zhong228/Jianjioffice',
+          title: 'JianjingOffice',
+          url: 'https://github.com/zhong228/JianjingOffice',
           snippet: 'A free, open-source office suite.',
         },
-        { title: 'Docs', url: 'https://github.com/zhong228/Jianjioffice#readme', snippet: 'Documentation.' },
+        {
+          title: 'Docs',
+          url: 'https://github.com/zhong228/JianjingOffice#readme',
+          snippet: 'Documentation.',
+        },
       ],
       method: 'serply',
     })
@@ -68,10 +76,10 @@ describe('Serply web search', () => {
     const [url, init] = fetch.mock.calls[0]!
     const parsed = new URL(String(url))
     expect(`${parsed.origin}${parsed.pathname}`).toBe(webEndpoint)
-    expect(parsed.searchParams.get('q')).toBe('jianjioffice')
+    expect(parsed.searchParams.get('q')).toBe('jianjingoffice')
     expect(parsed.searchParams.get('num')).toBe('5')
     expect(init?.method).toBeUndefined()
-    expect(init?.headers).toEqual({ 'X-Api-Key': 'user-key', 'User-Agent': 'jianjioffice' })
+    expect(init?.headers).toEqual({ 'X-Api-Key': 'user-key', 'User-Agent': 'jianjingoffice' })
   })
 
   it('reads SERPLY_API_KEY and caps the mapped results at maxResults', async () => {
@@ -80,9 +88,9 @@ describe('Serply web search', () => {
       'fetch',
       vi.fn<typeof globalThis.fetch>(async () => webResponse()),
     )
-    const r = await webSearch('jianjioffice', 1)
+    const r = await webSearch('jianjingoffice', 1)
     expect(r.method).toBe('serply')
-    expect(r.results.map((x) => x.url)).toEqual(['https://github.com/zhong228/Jianjioffice'])
+    expect(r.results.map((x) => x.url)).toEqual(['https://github.com/zhong228/JianjingOffice'])
   })
 
   it('falls through to the next backend when Serply rejects the key', async () => {
@@ -98,7 +106,7 @@ describe('Serply web search', () => {
         return fallback()
       }),
     )
-    const r = await webSearch('jianjioffice', 3, {
+    const r = await webSearch('jianjingoffice', 3, {
       useGsk: false,
       serplyKey: 'bad-key',
       prefer: 'serply',

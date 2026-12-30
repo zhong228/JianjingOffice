@@ -3,7 +3,7 @@ import { act, createElement, useState } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
-import type { ChartVisualState } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
+import type { ChartVisualState } from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
 import { ChartFormatPane } from '../src/renderer/ChartPanels'
 import type { ChartEditData } from '../src/renderer/WorkbookVisuals'
 

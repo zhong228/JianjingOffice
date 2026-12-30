@@ -1,4 +1,4 @@
-/* Shared chrome/AI-panel tokens come from @jianjioffice/ui/tokens.css (imported
+/* Shared chrome/AI-panel tokens come from @jianjingoffice/ui/tokens.css (imported
  * before this file in main.tsx); only pdf-specific values live here. */
 :root {
   /* the PDF app icon's red (shell tab / file-pdf badge), so the selected tab
@@ -56,7 +56,7 @@
   --pdf-redaction-stripe-dark: rgba(0, 0, 0, 0.72);
   --pdf-redaction-stripe-light: rgba(58, 58, 58, 0.78);
   --pdf-redaction-border: #d93333;
-  /* "Select region for AI" (jianjioffice#3161): the dragged region on the page */
+  /* "Select region for AI" (jianjingoffice#3161): the dragged region on the page */
   --pdf-ai-region-border: #2b66ff;
   --pdf-ai-region-fill: rgb(43 102 255 / 8%);
   --pdf-form-border: rgb(60 120 216 / 55%);
@@ -336,7 +336,7 @@ button {
   overflow-x: scroll;
   overflow-y: hidden;
   /* Slim visible scrollbar so mouse users can reach overflowed groups
-     (zhong228/Jianjioffice#55). Its 5px lane is carved out of the bottom
+     (zhong228/JianjingOffice#55). Its 5px lane is carved out of the bottom
      padding, keeping the 80px band and the content area unchanged; Chromium
      paints a thumb only while the row actually overflows. */
   padding-bottom: 1px;
@@ -1054,7 +1054,7 @@ button {
   color: transparent;
 }
 
-/* Choice widget: shared dropdown (@jianjioffice/ui gs-dd) sized to the AcroForm
+/* Choice widget: shared dropdown (@jianjingoffice/ui gs-dd) sized to the AcroForm
  * rect — the wrapper carries the absolute position, the trigger the field look */
 .pdf-form-select {
   position: absolute;
@@ -1501,7 +1501,7 @@ button {
 
 /* Bates preview: a page outline with the number strips where the position puts them */
 
-/* JianjiOffice DS buttons of the side panels and notes: secondary = bg-subtle, primary = black (#232425) */
+/* JianjingOffice DS buttons of the side panels and notes: secondary = bg-subtle, primary = black (#232425) */
 .pdf-modal-btn {
   display: inline-flex;
   align-items: center;
@@ -2470,7 +2470,7 @@ button {
   white-space: nowrap;
 }
 
-/* the font and size fields are .gs-controls (@jianjioffice/ui/dialog.css), as high as the buttons */
+/* the font and size fields are .gs-controls (@jianjingoffice/ui/dialog.css), as high as the buttons */
 .pdf-textedit-bar.gs-controls {
   --ctl-height: 22px;
   --ctl-radius: 4px;
@@ -2702,7 +2702,7 @@ button {
   z-index: 8;
 }
 
-/* Positioning-only wrapper: the shared @jianjioffice/ui .gcp-palette inside
+/* Positioning-only wrapper: the shared @jianjingoffice/ui .gcp-palette inside
    draws the panel chrome (background, border, radius, shadow). */
 .pdf-color-popover {
   position: absolute;
@@ -3071,15 +3071,15 @@ button {
   white-space: nowrap;
 }
 
-/* JianjiOffice brand logo (shared by the collapsed entry and the AI panel title) */
-.jianjioffice-badge {
+/* JianjingOffice brand logo (shared by the collapsed entry and the AI panel title) */
+.jianjingoffice-badge {
   display: block;
   width: 22px;
   height: 22px;
   border-radius: 50%;
 }
 
-.ai-panel-title .jianjioffice-badge {
+.ai-panel-title .jianjingoffice-badge {
   width: 18px;
   height: 18px;
 }
@@ -3275,7 +3275,7 @@ button {
   flex-basis: 100%;
 }
 
-/* "Selection only" pill beside the scope chip (jianjioffice#3161): quiet when off, accent-tinted when on */
+/* "Selection only" pill beside the scope chip (jianjingoffice#3161): quiet when off, accent-tinted when on */
 .ai-scope-only-btn {
   display: inline-flex;
   align-items: center;
@@ -3605,7 +3605,7 @@ button {
   justify-content: space-between;
   align-items: center;
   /* Docs' Word for Mac status bar (STATUS_BAR / STATUS_FONT in
-     @jianjioffice/ui/ribbon-metrics): a 27px bar under a 1px hairline, 12px text,
+     @jianjingoffice/ui/ribbon-metrics): a 27px bar under a 1px hairline, 12px text,
      25px insets, ~22px between readouts, on the ribbon's band colour */
   box-sizing: border-box;
   height: 28px;
@@ -3960,7 +3960,7 @@ button {
   color: var(--pdf-caret-ink);
 }
 
-/* The JianjiOffice mark is a solid brand badge, not a line glyph: in the grey
+/* The JianjingOffice mark is a solid brand badge, not a line glyph: in the grey
    glyph ink it read as a disabled control. It keeps full-strength text ink. */
 .ribbon-body .rb-big-icon svg[viewBox='0 0 130 130.025'] {
   color: var(--text);
@@ -4057,8 +4057,8 @@ button {
 }
 
 /* ---- glyphs: the Docs ribbon's ----
- * Fluent UI glyphs (.fl-icon, @jianjioffice/ui/fluent-icon) and the hand-drawn
- * ones (.wd-icon, @jianjioffice/ui/word-glyph) at the shared sizes: 32px on big
+ * Fluent UI glyphs (.fl-icon, @jianjingoffice/ui/fluent-icon) and the hand-drawn
+ * ones (.wd-icon, @jianjingoffice/ui/word-glyph) at the shared sizes: 32px on big
  * buttons (FL_BIG), 16px in stacks and menus (FL_STACK). They carry their size
  * inline, so none of the old stroke re-pinning applies; both draw in Word's
  * near-black ink, colour only from the --wd-ico-* tokens. */
@@ -4096,7 +4096,7 @@ button {
   height: auto;
 }
 
-/* JianjiOffice's mark is a solid badge: 24px on the 32px plate, as on Docs */
+/* JianjingOffice's mark is a solid badge: 24px on the 32px plate, as on Docs */
 .ribbon-body .rb-big-icon svg[viewBox='0 0 130 130.025'] {
   width: 24px;
   height: 24px;
@@ -4132,7 +4132,7 @@ button {
   transform: translateX(-50%);
 }
 
-/* ---- split buttons (Highlight, JianjiOffice AI): as in Docs ----
+/* ---- split buttons (Highlight, JianjingOffice AI): as in Docs ----
  * Glyph and ⌄ side by side, the caption centred under both; the ⌄ plate as
  * tall as the glyph plate. The two halves do two different things, so only the
  * one under the pointer lights up, on its own round plate; the ⌄ stays pressed
@@ -4396,7 +4396,7 @@ button {
 
 /* ---- no scrollbar under the band ----
  * An overflowing band is reached through the edge arrows
- * (@jianjioffice/ui ribbon-edge-scroll), the trackpad or the wheel. The 5px lane
+ * (@jianjingoffice/ui ribbon-edge-scroll), the trackpad or the wheel. The 5px lane
  * the scrollbar kept reserved goes back into the bottom padding, so the
  * content box, and with it every row line, stays where it was. */
 .ribbon-body::-webkit-scrollbar {
@@ -4410,7 +4410,7 @@ button {
 
 /* ---- a band short of room (ribbon-fit.ts) ----
  * Spacing gives first, one class on the band per step; then the groups take
- * the shared Office steps (@jianjioffice/ui ribbon-group.css). Only horizontal
+ * the shared Office steps (@jianjingoffice/ui ribbon-group.css). Only horizontal
  * values change here, so the band keeps its height and every row line. Compact
  * density takes no step. */
 
@@ -4445,7 +4445,7 @@ button {
   border-bottom-color: var(--toolbar-hairline);
 }
 
-/* ---- the JianjiOffice entry holds still across editors ----
+/* ---- the JianjingOffice entry holds still across editors ----
  * It leads the band in every editor, so switching tabs must not move it: a
  * tight band keeps the entry's own inset, and compact density draws the mark
  * at 20px on the same spot everywhere. Change these numbers in all six. */

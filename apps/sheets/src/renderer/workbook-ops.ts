@@ -14,9 +14,13 @@ import type {
   AddTableRowOperation,
   DeleteTableColumnOperation,
   DeleteTableRowOperation,
-} from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
-import { columnLabel, parseAddress, parseRange } from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import { renameRefSheet } from '@jianjioffice/xlsx-gateway/domain/chart-visual'
+} from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
+import {
+  columnLabel,
+  parseAddress,
+  parseRange,
+} from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import { renameRefSheet } from '@jianjingoffice/xlsx-gateway/domain/chart-visual'
 import {
   areasOverlap,
   buildPivotLayout,
@@ -27,7 +31,7 @@ import {
   type PivotArea,
   type PivotLayout,
   type PivotLayoutErrorCode,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-layout'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-layout'
 import type {
   WorkbookPivotAdd,
   WorkbookTableAdd,
@@ -52,7 +56,7 @@ import { DEFAULT_TABLE_STYLE, builtinTablePalette, tableThemeJson } from './tabl
 import { FieldError } from './error-text'
 import { t } from './i18n/locale'
 import type { OoXmlPivotConfig, PivotField } from './PivotDialog'
-import type { PivotDefinition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-pivot'
+import type { PivotDefinition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-pivot'
 import { applyFormatPatchToRange, nextSessionPivotName, nextSessionTableName } from './univer-sync'
 import type { LazyWorkbookState, UniverRuntime, UniverWorksheet } from './univer-state'
 

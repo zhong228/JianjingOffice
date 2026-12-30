@@ -5,7 +5,7 @@ import {
   type PictureRenderNode,
   type RenderSlide,
   type Scene3DProps,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 import { drawnOverhang, renderSlideToSvg } from '../src/renderer/export-svg'
 import { projectedPictureCanvas, projectionOverhang } from '../src/renderer/picture-projection'
 

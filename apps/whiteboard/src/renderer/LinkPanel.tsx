@@ -1,4 +1,4 @@
-import { Dropdown } from '@jianjioffice/ui'
+import { Dropdown } from '@jianjingoffice/ui'
 import { useState } from 'react'
 import { linkFrom, linkedPage, pageLink } from '../shared/board'
 import { useI18n } from './i18n/locale'

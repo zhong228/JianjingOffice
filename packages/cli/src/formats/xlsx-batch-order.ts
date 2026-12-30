@@ -1,12 +1,12 @@
-import type { RangeBounds } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import type { RangeBounds } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import {
   shiftIndex,
   shiftSpecForOp,
   type ShiftSpec,
-} from '@jianjioffice/xlsx-gateway/domain/formula-shift'
-import { InMemoryWorkbookAdapter } from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
-import type { StructuralOperation } from '@jianjioffice/xlsx-gateway/domain/workbook-dsl'
-import type { WorkbookSnapshot } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+} from '@jianjingoffice/xlsx-gateway/domain/formula-shift'
+import { InMemoryWorkbookAdapter } from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
+import type { StructuralOperation } from '@jianjingoffice/xlsx-gateway/domain/workbook-dsl'
+import type { WorkbookSnapshot } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { CliError, EXIT, type ErrorHints } from '../result'
 
 export type BatchOp = Record<string, unknown> & { op: string; __index?: number }
@@ -43,7 +43,7 @@ export function replayStructure(
     if (!REPLAYED_OPS.has(op.op) && op.op !== 'rename_sheet') continue
     const plan = adapter.plan({
       dslVersion: 1,
-      transactionId: `jianjioffice-structure-${index}`,
+      transactionId: `jianjingoffice-structure-${index}`,
       baseRevision: adapter.getSnapshot().revision,
       summary: 'structural replay',
       operations: [op as unknown as StructuralOperation],

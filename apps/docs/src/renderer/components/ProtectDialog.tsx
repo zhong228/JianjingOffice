@@ -11,14 +11,14 @@
  * The dialog only computes a diff (ProtectDialogResult); applying it (IPC for
  * the open password, dirty-state for the rest) is the caller's job.
  */
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useState } from 'react'
 import {
   hashProtectionPassword,
   verifyProtectionPassword,
   type DocProtection,
   type WriteProtection,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { useI18n } from '../i18n/locale'
 import { PasswordInput } from './PasswordInput'
 import { isSubmitEnter, useModalKeys } from './modal-keys'

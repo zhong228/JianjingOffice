@@ -8,7 +8,7 @@
  * this list rather than an invisible one.
  */
 
-import { LANGS } from '@jianjioffice/i18n'
+import { LANGS } from '@jianjingoffice/i18n'
 import { topicTitle } from './help-titles'
 
 export type HelpGroupId = 'start' | 'apps' | 'ai' | 'manage'
@@ -286,7 +286,7 @@ export const HELP_TOPICS: HelpTopicMeta[] = [
       'byok',
       '端点',
       'endpoint',
-      'jianjioffice',
+      'jianjingoffice',
       '登录',
       'login',
       'image model',
@@ -354,7 +354,7 @@ export const HELP_TOPICS: HelpTopicMeta[] = [
     id: 'cli',
     group: 'manage',
     order: 3,
-    keywords: ['命令行', 'cli', 'jianjioffice', 'convert', 'render', '命令行工具', '终端'],
+    keywords: ['命令行', 'cli', 'jianjingoffice', 'convert', 'render', '命令行工具', '终端'],
   },
   {
     id: 'mcp',

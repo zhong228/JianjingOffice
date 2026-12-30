@@ -8,7 +8,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl, screenshotPath } fr
 import { cellCentre } from './sheets-grid'
 
 // the cell positions are read through Univer's Facade
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 const FIXTURE = resolve(__dirname, '../apps/sheets/fixtures/generated/compatibility-basic.xlsx')
 
@@ -28,7 +28,7 @@ function saveWorkbook(app: Awaited<ReturnType<typeof launchShell>>['app']): Prom
 
 test.describe('sheets: Insert → Equation and Checkbox', () => {
   test('renders LaTeX to a picture and saves it into the workbook', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-tier2-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-tier2-e2e-'))
     const workbook = join(scratch, 'equation.xlsx')
     await copyFile(FIXTURE, workbook)
 
@@ -70,7 +70,7 @@ test.describe('sheets: Insert → Equation and Checkbox', () => {
   })
 
   test('inserts a checkbox rule that saves as a two-value list validation', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-tier2-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-tier2-e2e-'))
     const workbook = join(scratch, 'checkbox.xlsx')
     await copyFile(FIXTURE, workbook)
 
@@ -102,7 +102,7 @@ test.describe('sheets: Insert → Equation and Checkbox', () => {
 
 test.describe('sheets: Insert → Timeline', () => {
   test('filters a pivot by month range through the timeline panel', async () => {
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-tier2-e2e-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-tier2-e2e-'))
     const workbook = join(scratch, 'timeline.xlsx')
     await copyFile(FIXTURE, workbook)
 

@@ -56,15 +56,15 @@ function sealPicture(): Buffer {
 }
 
 async function workDir(name: string): Promise<string> {
-  const base = process.env.JIANJIOFFICE_SEAL_SPEC_DIR
-  if (!base) return mkdtemp(join(tmpdir(), `jianjioffice-${name}-`))
+  const base = process.env.JIANJINGOFFICE_SEAL_SPEC_DIR
+  if (!base) return mkdtemp(join(tmpdir(), `jianjingoffice-${name}-`))
   await mkdir(join(base, name), { recursive: true })
   return join(base, name)
 }
 
 /** A directory made for one run goes with it; one the caller named is theirs to keep */
 async function dropWorkDir(dir: string): Promise<void> {
-  if (!process.env.JIANJIOFFICE_SEAL_SPEC_DIR) await rm(dir, { recursive: true, force: true })
+  if (!process.env.JIANJINGOFFICE_SEAL_SPEC_DIR) await rm(dir, { recursive: true, force: true })
 }
 
 async function contract(path: string, pages: number): Promise<void> {
@@ -183,7 +183,7 @@ test('A seal saved in the file is resized, moved and removed in place', async ()
     const placed = await stampsIn(pdfPath)
     const sizeAfterPlacing = (await stat(pdfPath)).size
     expect(placed.stamps[0]!.rect[2]! - placed.stamps[0]!.rect[0]!).toBeCloseTo(40 * MM, 1)
-    if (process.env.JIANJIOFFICE_SEAL_SPEC_DIR) {
+    if (process.env.JIANJINGOFFICE_SEAL_SPEC_DIR) {
       await writeFile(join(dir, 'placed.pdf'), await readFile(pdfPath))
     }
 
@@ -220,7 +220,7 @@ test('A seal saved in the file is resized, moved and removed in place', async ()
     expect(big!.rect[3]!).toBeCloseTo(placed.stamps[0]!.rect[3]!, 0)
     // only the annotation was written again, behind the bytes already there
     expect((await stat(pdfPath)).size - sizeAfterPlacing).toBeLessThan(2000)
-    if (process.env.JIANJIOFFICE_SEAL_SPEC_DIR) {
+    if (process.env.JIANJINGOFFICE_SEAL_SPEC_DIR) {
       await writeFile(join(dir, 'resized.pdf'), await readFile(pdfPath))
     }
 
@@ -249,7 +249,7 @@ test('A seal saved in the file is resized, moved and removed in place', async ()
       big!.rect[2]! - big!.rect[0]!,
       0,
     )
-    if (process.env.JIANJIOFFICE_SEAL_SPEC_DIR) {
+    if (process.env.JIANJINGOFFICE_SEAL_SPEC_DIR) {
       await writeFile(join(dir, 'moved.pdf'), await readFile(pdfPath))
     }
 

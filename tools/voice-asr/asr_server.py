@@ -1,4 +1,4 @@
-"""Local speech recognizer for JianjiOffice's experimental voice control.
+"""Local speech recognizer for JianjingOffice's experimental voice control.
 
 Runs Whisper (MLX, Apple Silicon) behind a loopback HTTP endpoint so audio
 never leaves the machine:

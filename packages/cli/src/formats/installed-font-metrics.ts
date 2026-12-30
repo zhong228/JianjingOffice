@@ -3,13 +3,13 @@ import {
   arabicContextualForms,
   familyVerticalMetrics,
   isFamilyInstalled,
-} from '@jianjioffice/font-metrics'
+} from '@jianjingoffice/font-metrics'
 import {
   HeuristicMetrics,
   type FontMetrics,
   type FontMetricsProvider,
   type RunStyle,
-} from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
 
 const FORM = /[\ufb50-\ufbff\ufe80-\ufefc]/
 

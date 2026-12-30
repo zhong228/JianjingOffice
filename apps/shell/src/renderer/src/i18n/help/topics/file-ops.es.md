@@ -4,7 +4,6 @@ Este capítulo cubre las operaciones de archivo comunes a todos los editores; la
 
 El **menú ⋯** de la fila (pase el cursor por una fila de archivo) reúne estas acciones:
 
-
 ## Cambiar nombre
 
 Dos puntos de entrada, un mismo conjunto de comprobaciones:
@@ -16,7 +15,7 @@ Reglas: la extensión se conserva automáticamente; los caracteres no permitidos
 
 ## Eliminar
 
-- **⋯ ▸ Eliminar** en Inicio: pregunta qué archivos y luego los mueve a la **papelera del sistema**, desde donde el sistema operativo puede restaurarlos. JianjiOffice no guarda ningún deshacer propio para esto — la recuperación es cosa de la papelera, no de una notificación.
+- **⋯ ▸ Eliminar** en Inicio: pregunta qué archivos y luego los mueve a la **papelera del sistema**, desde donde el sistema operativo puede restaurarlos. JianjingOffice no guarda ningún deshacer propio para esto — la recuperación es cosa de la papelera, no de una notificación.
 
 ## Duplicar
 

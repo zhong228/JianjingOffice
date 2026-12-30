@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { Lang } from '@jianjioffice/i18n'
-import type { AiSettings } from '@jianjioffice/ai-provider/browser'
+import type { Lang } from '@jianjingoffice/i18n'
+import type { AiSettings } from '@jianjingoffice/ai-provider/browser'
 import {
   aiModelPickerGroups,
   aiModelPickerSelection,

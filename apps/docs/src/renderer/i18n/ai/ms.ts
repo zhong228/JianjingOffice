@@ -8,9 +8,9 @@ export const ms = {
   aiStarterPolishAll: 'Jadikan nada lebih profesional',
   aiStarterContinue: 'Teruskan menulis dari akhir',
   aiStarterFillTemplate: 'Isi ruang letak',
-  aiGskLoginBtn: 'Log masuk ke JianjiOffice',
-  aiGskLoginOk: 'Berjaya log masuk ke JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Log masuk ke JianjingOffice',
+  aiGskLoginOk: 'Berjaya log masuk ke JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'Buka pembantu AI',
   aiSummarizeBtn: 'Ringkasan AI',
   aiSummarizePrompt: 'Ringkaskan kandungan utama dan perkara penting dokumen ini',
@@ -134,8 +134,7 @@ export const ms = {
   aiOverloadedError: 'Perkhidmatan AI sedang sibuk — sila cuba lagi sebentar lagi',
   aiNetworkError:
     'Masalah rangkaian: tidak dapat menghubungi perkhidmatan AI. Semak sambungan anda dan cuba lagi',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiSumReadAttachment: 'Baca lampiran',
   aiSumImageAttachment: 'Lampiran imej {name}',
   aiSumRead: 'Baca {name}',

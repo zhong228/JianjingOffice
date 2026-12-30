@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { groupValue } from '@jianjioffice/xlsx-gateway/domain/pivot-grouping'
+import { groupValue } from '@jianjingoffice/xlsx-gateway/domain/pivot-grouping'
 import {
   growPivotDefinition,
   recomputePivotData,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-engine'
-import { parsePivotDefinition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-pivot'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-engine'
+import { parsePivotDefinition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-pivot'
 
 describe('groupValue', () => {
   it('groups dates by year / quarter / month from ISO strings', () => {

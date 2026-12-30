@@ -16,13 +16,13 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import JSZip from 'jszip'
 
-import { applyChartEdit } from '@jianjioffice/xlsx-gateway/gateway/xlsx-chart'
+import { applyChartEdit } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-chart'
 import {
   assembleWithJsZip,
   createBufferEntrySource,
   planCellEditsToXlsx,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetVisualAddition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetVisualAddition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 import { workbookFileSchema } from '../src/shared/desktop-api'
 import { XlsxSidecarClient } from '../src/main/xlsx-sidecar-client'
 import { buildEditFixture } from './fixture-builder'

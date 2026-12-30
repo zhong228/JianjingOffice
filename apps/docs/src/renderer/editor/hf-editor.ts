@@ -24,7 +24,7 @@ import {
   type HfTableCell,
   type HfTableRow,
   type Run,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { subEditorClosing } from '../commands/repeat'
 import { dropActiveSubEditor, notifySubEditorState, setActiveSubEditor } from './active-editor'
 import { pictureVectorOf } from './picture-vectors'

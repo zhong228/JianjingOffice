@@ -1,4 +1,4 @@
-import type { TableCell, TableModel, TableParagraph } from '@jianjioffice/docx-engine'
+import type { TableCell, TableModel, TableParagraph } from '@jianjingoffice/docx-engine'
 import { textHasComplexScript } from '../line-metrics'
 import { borderTotalPt } from '../editor/border-metrics'
 import type { MeasureRun, RunDefaults, TextMeasure } from './measure'

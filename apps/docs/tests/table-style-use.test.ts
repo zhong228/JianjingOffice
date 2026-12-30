@@ -1,4 +1,4 @@
-import type { ParsedDocFull, StyleInfo, TableStyleDisplay } from '@jianjioffice/docx-engine'
+import type { ParsedDocFull, StyleInfo, TableStyleDisplay } from '@jianjingoffice/docx-engine'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { docStyleCss } from '../src/renderer/doc-style-css'
 import {

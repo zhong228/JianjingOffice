@@ -7,7 +7,7 @@ import {
   textModeBoxAt,
   trackTextboxEditor,
 } from '../src/renderer/editor/active-editor'
-import type { HeaderFooter } from '@jianjioffice/docx-engine'
+import type { HeaderFooter } from '@jianjingoffice/docx-engine'
 import {
   closedStorySpelling,
   type ClosedStoryCopy,

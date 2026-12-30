@@ -102,10 +102,10 @@ async function main(): Promise<void> {
       env: {
         ...hostEnv,
         HOME: home,
-        JIANJIOFFICE_USER_DATA: userData,
-        JIANJIOFFICE_AUTH_DIR: join(home, '.jianjioffice'),
-        JIANJIOFFICE_NO_SPARE_VIEW: '1',
-        JIANJIOFFICE_LANG: lang,
+        JIANJINGOFFICE_USER_DATA: userData,
+        JIANJINGOFFICE_AUTH_DIR: join(home, '.jianjingoffice'),
+        JIANJINGOFFICE_NO_SPARE_VIEW: '1',
+        JIANJINGOFFICE_LANG: lang,
       },
     })
 

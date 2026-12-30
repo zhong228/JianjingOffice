@@ -1,4 +1,4 @@
-import { createAttachmentsSkill, type AgentSkill } from '@jianjioffice/agent-core'
+import { createAttachmentsSkill, type AgentSkill } from '@jianjingoffice/agent-core'
 import type { AttachmentMeta } from '../../shared/ipc'
 import { t } from '../i18n/locale'
 

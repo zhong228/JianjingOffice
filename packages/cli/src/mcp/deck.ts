@@ -10,8 +10,8 @@ import {
 } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
 import { z } from 'zod'
-import { parseDeckStyle } from '@jianjioffice/pipelines/slides'
-import { applyPagePatch } from '@jianjioffice/pipelines/slides/page-patch'
+import { parseDeckStyle } from '@jianjingoffice/pipelines/slides'
+import { applyPagePatch } from '@jianjingoffice/pipelines/slides/page-patch'
 import { assertAllowed } from '../fs'
 import { normQuery } from '../formats/deck-images'
 import { CliError, EXIT, toJsonError, type JsonError, type JsonOk } from '../result'
@@ -20,8 +20,8 @@ import type { ZodShape } from './tools'
 
 /**
  * The staged deck flow as tools. The deck directory is the state: style.json,
- * outline.json and pages/NN.json are exactly what `jianjioffice slides check` and
- * `jianjioffice create --spec <dir>` read, so a deck started here can be finished
+ * outline.json and pages/NN.json are exactly what `jianjingoffice slides check` and
+ * `jianjingoffice create --spec <dir>` read, so a deck started here can be finished
  * from the command line and vice versa. Each tool refuses to run before the
  * stage it depends on exists, pages are written in outline order, and a page
  * that fails its check, or has more defects than the one it would replace,
@@ -544,7 +544,7 @@ function resolvePath(path: string, ctx: McpContext): string {
   return isAbsolute(path) ? path : resolve(ctx.cwd, path)
 }
 
-/** The deck folder, inside JIANJIOFFICE_ALLOWED_ROOTS when that is set: everything the tools write lives under it. */
+/** The deck folder, inside JIANJINGOFFICE_ALLOWED_ROOTS when that is set: everything the tools write lives under it. */
 function deckDir(raw: unknown, ctx: McpContext): string {
   return assertAllowed(resolvePath(String(raw), ctx), ctx.env, 'write')
 }

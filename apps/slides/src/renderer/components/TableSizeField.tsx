@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { formatLength, parseLengthEmu } from '@jianjioffice/ui/measurement'
+import { formatLength, parseLengthEmu } from '@jianjingoffice/ui/measurement'
 
 import { useI18n } from '../i18n/locale'
 import { unitSuffixes, useMeasurementUnit } from '../measurement-unit'

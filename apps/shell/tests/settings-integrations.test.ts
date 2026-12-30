@@ -62,10 +62,10 @@ function baseStatus(): IntegrationsStatus {
   return {
     cli: {
       status: 'missing',
-      location: '/usr/local/bin/jianjioffice',
+      location: '/usr/local/bin/jianjingoffice',
       manual:
-        'sudo ln -sf /Applications/JianjiOffice.app/Contents/Resources/cli/jianjioffice /usr/local/bin/jianjioffice',
-      launcherDir: '/Applications/JianjiOffice.app/Contents/Resources/cli',
+        'sudo ln -sf /Applications/JianjingOffice.app/Contents/Resources/cli/jianjingoffice /usr/local/bin/jianjingoffice',
+      launcherDir: '/Applications/JianjingOffice.app/Contents/Resources/cli',
       ephemeral: false,
       version: '0.4.0',
     },
@@ -77,7 +77,7 @@ function baseStatus(): IntegrationsStatus {
         id: 'claude-code',
         label: 'Claude Code',
         skillsDir: '/home/u/.claude/skills',
-        state: { status: 'missing', path: '/home/u/.claude/skills/jianjioffice/SKILL.md' },
+        state: { status: 'missing', path: '/home/u/.claude/skills/jianjingoffice/SKILL.md' },
       },
       {
         id: 'codex',
@@ -85,7 +85,7 @@ function baseStatus(): IntegrationsStatus {
         skillsDir: '/home/u/.codex/skills',
         state: {
           status: 'outdated',
-          path: '/home/u/.codex/skills/jianjioffice/SKILL.md',
+          path: '/home/u/.codex/skills/jianjingoffice/SKILL.md',
           installedVersion: '2.0.0',
           older: true,
         },
@@ -96,7 +96,7 @@ function baseStatus(): IntegrationsStatus {
         skillsDir: '/home/u/.cursor/skills',
         state: {
           status: 'foreign',
-          path: '/home/u/.cursor/skills/jianjioffice/SKILL.md',
+          path: '/home/u/.cursor/skills/jianjingoffice/SKILL.md',
           installedVersion: '2.1.0',
         },
       },
@@ -152,7 +152,7 @@ describe('Settings → Integrations', () => {
     expect(rows[2]!.textContent).toContain('Installed 2.1.0 (not by this app)')
     expect(rows[2]!.querySelectorAll('button')).toHaveLength(0)
     // CLI block: launcher path, PATH state in plain words, the manual command as copyable code
-    expect(host.textContent).toContain('/Applications/JianjiOffice.app/Contents/Resources/cli')
+    expect(host.textContent).toContain('/Applications/JianjingOffice.app/Contents/Resources/cli')
     expect(host.textContent).toContain("not on your terminal's PATH")
     expect(host.querySelector('.set-intg-cli code')?.textContent).toContain('sudo ln -sf')
     expect(host.textContent).toContain('skill 2.1.0')
@@ -166,16 +166,16 @@ describe('Settings → Integrations', () => {
     expect(examples).toHaveLength(3)
     expect(examples.every((row) => row.querySelector('button'))).toBe(true)
     expect(host.textContent).toContain('through the command line or MCP')
-    expect(host.textContent).toContain('npx skills add zhong228/Jianjioffice')
-    // MCP block: the launcher itself while jianjioffice is not on the PATH, as a command and as JSON
+    expect(host.textContent).toContain('npx skills add zhong228/JianjingOffice')
+    // MCP block: the launcher itself while jianjingoffice is not on the PATH, as a command and as JSON
     const mcp = [...host.querySelectorAll('.set-intg-mcp code')].map((c) => c.textContent)
     expect(mcp[0]).toBe(
-      'claude mcp add --transport stdio jianjioffice -- /Applications/JianjiOffice.app/Contents/Resources/cli/jianjioffice mcp',
+      'claude mcp add --transport stdio jianjingoffice -- /Applications/JianjingOffice.app/Contents/Resources/cli/jianjingoffice mcp',
     )
     expect(JSON.parse(mcp[1]!)).toEqual({
       mcpServers: {
-        jianjioffice: {
-          command: '/Applications/JianjiOffice.app/Contents/Resources/cli/jianjioffice',
+        jianjingoffice: {
+          command: '/Applications/JianjingOffice.app/Contents/Resources/cli/jianjingoffice',
           args: ['mcp'],
         },
       },
@@ -190,7 +190,7 @@ describe('Settings → Integrations', () => {
         agent: 'codex',
         label: 'Codex',
         skillsDir: '/home/u/.codex/skills',
-        path: '/home/u/.codex/skills/jianjioffice/SKILL.md',
+        path: '/home/u/.codex/skills/jianjingoffice/SKILL.md',
         ours: true,
       },
     ]
@@ -205,34 +205,37 @@ describe('Settings → Integrations', () => {
     })
     const legacyRow = host.querySelector('.set-intg-row[data-agent="legacy"]')
     expect(legacyRow).toBeTruthy()
-    expect(legacyRow!.textContent).toContain('/home/u/.codex/skills/jianjioffice/SKILL.md')
+    expect(legacyRow!.textContent).toContain('/home/u/.codex/skills/jianjingoffice/SKILL.md')
     await click(buttonWithText('Remove old copies', legacyRow!))
     expect(swept).toBe(1)
   })
 
-  it('names the bare command once jianjioffice is on the PATH and runs the app as Node on Windows', () => {
+  it('names the bare command once jianjingoffice is on the PATH and runs the app as Node on Windows', () => {
     expect(
       mcpLaunch({
         status: 'present',
-        launcherDir: '/Applications/JianjiOffice.app/Contents/Resources/cli',
+        launcherDir: '/Applications/JianjingOffice.app/Contents/Resources/cli',
       }),
-    ).toEqual({ command: 'jianjioffice', args: ['mcp'] })
-    const winDir = 'C:\\Users\\Jane Doe\\AppData\\Local\\Programs\\JianjiOffice\\resources\\cli'
+    ).toEqual({ command: 'jianjingoffice', args: ['mcp'] })
+    const winDir = 'C:\\Users\\Jane Doe\\AppData\\Local\\Programs\\JianjingOffice\\resources\\cli'
     const win = {
-      command: `${winDir}\\..\\..\\JianjiOffice.exe`,
-      args: [`${winDir}\\jianjioffice.cjs`, 'mcp'],
+      command: `${winDir}\\..\\..\\JianjingOffice.exe`,
+      args: [`${winDir}\\jianjingoffice.cjs`, 'mcp'],
       env: { ELECTRON_RUN_AS_NODE: '1' },
     }
     expect(mcpLaunch({ status: 'missing', launcherDir: winDir })).toEqual(win)
     expect(mcpLaunch({ status: 'present', launcherDir: winDir })).toEqual(win)
     expect(mcpClaudeCommand(win)).toBe(
-      `claude mcp add -e ELECTRON_RUN_AS_NODE=1 --transport stdio jianjioffice -- "${win.command}" "${win.args[0]}" mcp`,
+      `claude mcp add -e ELECTRON_RUN_AS_NODE=1 --transport stdio jianjingoffice -- "${win.command}" "${win.args[0]}" mcp`,
     )
-    expect(JSON.parse(mcpConfigJson(win))).toEqual({ mcpServers: { jianjioffice: win } })
+    expect(JSON.parse(mcpConfigJson(win))).toEqual({ mcpServers: { jianjingoffice: win } })
     expect(
-      mcpClaudeCommand({ command: '/Applications/Gen Office.app/cli/jianjioffice', args: ['mcp'] }),
+      mcpClaudeCommand({
+        command: '/Applications/Gen Office.app/cli/jianjingoffice',
+        args: ['mcp'],
+      }),
     ).toBe(
-      'claude mcp add --transport stdio jianjioffice -- "/Applications/Gen Office.app/cli/jianjioffice" mcp',
+      'claude mcp add --transport stdio jianjingoffice -- "/Applications/Gen Office.app/cli/jianjingoffice" mcp',
     )
   })
 
@@ -250,7 +253,7 @@ describe('Settings → Integrations', () => {
     const row = host.querySelector('[data-agent="claude-code"]')!
     await click(buttonWithText('Install', row))
     expect(install).not.toHaveBeenCalled()
-    expect(row.textContent).toContain('Will write: /home/u/.claude/skills/jianjioffice/SKILL.md')
+    expect(row.textContent).toContain('Will write: /home/u/.claude/skills/jianjingoffice/SKILL.md')
 
     await click(buttonWithText('Cancel', row))
     expect(row.querySelector('.set-intg-confirm')).toBeNull()
@@ -268,10 +271,10 @@ describe('Settings → Integrations', () => {
   it('installs into a picked folder and saves the zip through the main process', async () => {
     const install = vi.fn(async () => ({
       status: 'installed' as const,
-      path: '/x/jianjioffice/SKILL.md',
+      path: '/x/jianjingoffice/SKILL.md',
       installedVersion: '2.1.0',
     }))
-    const saveZip = vi.fn(async () => '/Users/u/Downloads/jianjioffice-skill-2.1.0.zip')
+    const saveZip = vi.fn(async () => '/Users/u/Downloads/jianjingoffice-skill-2.1.0.zip')
     await openIntegrations({
       status: async () => baseStatus(),
       pickSkillDir: async () => '/x',
@@ -279,13 +282,13 @@ describe('Settings → Integrations', () => {
       saveSkillZip: saveZip,
     })
     await click(buttonWithText('Install into another folder…'))
-    expect(host.textContent).toContain('Will write: /x/jianjioffice/SKILL.md')
+    expect(host.textContent).toContain('Will write: /x/jianjingoffice/SKILL.md')
     await click(buttonWithText('Confirm'))
     expect(install).toHaveBeenCalledWith({ dir: '/x' })
 
     await click(buttonWithText('Download skill (zip)'))
     expect(saveZip).toHaveBeenCalledWith('Save skill')
-    expect(host.textContent).toContain('Saved to /Users/u/Downloads/jianjioffice-skill-2.1.0.zip')
+    expect(host.textContent).toContain('Saved to /Users/u/Downloads/jianjingoffice-skill-2.1.0.zip')
   })
 
   it('marks the Integrations entry while a detected assistant holds an older skill', async () => {

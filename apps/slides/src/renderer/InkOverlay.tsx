@@ -1,6 +1,6 @@
 import React, { useCallback, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import {
   inkNodeHitTest,
   inkNodesOf,

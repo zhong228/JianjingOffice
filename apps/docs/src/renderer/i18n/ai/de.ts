@@ -8,9 +8,9 @@ export const de = {
   aiStarterPolishAll: 'Den Ton professioneller gestalten',
   aiStarterContinue: 'Am Ende weiterschreiben',
   aiStarterFillTemplate: 'Platzhalter ausfüllen',
-  aiGskLoginBtn: 'Bei JianjiOffice anmelden',
-  aiGskLoginOk: 'Bei JianjiOffice angemeldet',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Bei JianjingOffice anmelden',
+  aiGskLoginOk: 'Bei JianjingOffice angemeldet',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'KI-Assistenten öffnen',
   aiSummarizeBtn: 'KI-Zusammenfassung',
   aiSummarizePrompt: 'Fasse den Hauptinhalt und die Kernpunkte dieses Dokuments zusammen',
@@ -138,8 +138,7 @@ export const de = {
   aiOverloadedError: 'Der KI-Dienst ist derzeit überlastet — bitte gleich erneut versuchen',
   aiNetworkError:
     'Netzwerkproblem: Der KI-Dienst ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiSumReadAttachment: 'Anlage lesen',
   aiSumImageAttachment: 'Bildanlage {name}',
   aiSumRead: '{name} lesen',

@@ -1,8 +1,8 @@
-import type { AgentToolCall, ToolExecution } from '@jianjioffice/agent-core'
+import type { AgentToolCall, ToolExecution } from '@jianjingoffice/agent-core'
 import { t } from '../i18n/locale'
 
 /**
- * "Selection only" PDF runs (zhong228/Jianjioffice#3161): the request is
+ * "Selection only" PDF runs (zhong228/JianjingOffice#3161): the request is
  * limited to the user's selection, a text selection or a dragged region, so
  * the agent changes nothing outside the pages it covers.
  *

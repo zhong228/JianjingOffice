@@ -14,7 +14,7 @@ import {
   type HfParagraph,
   type PictureHyperlink,
   type Run,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'

@@ -1,12 +1,12 @@
 /// How the PDF band gives up room in a narrow window: the shared Office steps
-/// (@jianjioffice/ui ribbon-group-fit), in this ribbon's own order per tab. The
+/// (@jianjingoffice/ui ribbon-group-fit), in this ribbon's own order per tab. The
 /// groups used most hold out longest.
 
 import {
   fitOrder,
   installRibbonGroupFit,
   type RibbonFitOrder,
-} from '@jianjioffice/ui/ribbon-group-fit'
+} from '@jianjingoffice/ui/ribbon-group-fit'
 
 export const SPACING = ['ribbon-tight', 'ribbon-snug'] as const
 

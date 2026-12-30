@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { COMBINE_BRACKETS, type CombineBrackets } from '@jianjioffice/docx-engine'
+import { COMBINE_BRACKETS, type CombineBrackets } from '@jianjingoffice/docx-engine'
 import {
   COMBINE_BRACKET_PAIRS,
   twoLinesWidthEm,

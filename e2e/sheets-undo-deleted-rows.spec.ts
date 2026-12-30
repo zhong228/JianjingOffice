@@ -57,21 +57,21 @@ interface Facade {
 }
 
 test('sheets: rows are complete again in the file after their deletion is undone', async () => {
-  const path = join(await mkdtemp(join(tmpdir(), 'jianjioffice-undo-rows-')), 'rows.xlsx')
+  const path = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-undo-rows-')), 'rows.xlsx')
   await writeFile(path, await workbook())
   const launched = await launchShell({
     onboardingSeen: true,
     videoDir: 'sheets-undo-deleted-rows',
     openFile: path,
-    env: { JIANJIOFFICE_DEBUG_HOOKS: '1' },
+    env: { JIANJINGOFFICE_DEBUG_HOOKS: '1' },
   })
   try {
     const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
     /** Deletes rows and undoes it, or only reads A3. */
     const third = (rows?: readonly [number, number]): Promise<unknown> =>
       sheets.evaluate(async (rows) => {
-        const api = (window as unknown as { __jianjiofficeDebug?: { univerAPI: Facade } })
-          .__jianjiofficeDebug?.univerAPI
+        const api = (window as unknown as { __jianjingofficeDebug?: { univerAPI: Facade } })
+          .__jianjingofficeDebug?.univerAPI
         const sheet = api?.getActiveWorkbook()?.getActiveSheet()
         if (rows) {
           sheet!.deleteRows(...rows)
@@ -87,8 +87,8 @@ test('sheets: rows are complete again in the file after their deletion is undone
       expect(await third(rows)).toBe('third')
     }
     await sheets.evaluate(() => {
-      const api = (window as unknown as { __jianjiofficeDebug: { univerAPI: Facade } })
-        .__jianjiofficeDebug.univerAPI
+      const api = (window as unknown as { __jianjingofficeDebug: { univerAPI: Facade } })
+        .__jianjingofficeDebug.univerAPI
       api.getActiveWorkbook()!.getActiveSheet().getRange('A1').setValue('edited')
     })
     await launched.app.evaluate(({ webContents }) => {

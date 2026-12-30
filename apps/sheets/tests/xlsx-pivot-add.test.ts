@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest'
 import {
   growPivotDefinition,
   recomputePivotData,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-engine'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-engine'
 import {
   createBufferEntrySource,
   planCellEditsToXlsx,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetPivotAddition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import { parsePivotDefinition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-pivot'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetPivotAddition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import { parsePivotDefinition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-pivot'
 import { buildEditFixture } from './fixture-builder'
 
 function pivotAddition(overrides: Partial<SheetPivotAddition> = {}): SheetPivotAddition {

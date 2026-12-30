@@ -5,7 +5,7 @@
  */
 import { Editor } from '@tiptap/core'
 import { NodeSelection } from '@tiptap/pm/state'
-import { parseDocx, retargetImageBlip, saveDocx, type Run } from '@jianjioffice/docx-engine'
+import { parseDocx, retargetImageBlip, saveDocx, type Run } from '@jianjingoffice/docx-engine'
 import { describe, expect, it } from 'vitest'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'
 import { blocksToPmDoc, pmDocToSavePlan, type PmNode } from '../src/renderer/editor/convert'

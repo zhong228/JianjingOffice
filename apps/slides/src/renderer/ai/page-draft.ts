@@ -1,4 +1,4 @@
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 
 export interface PageDraft {
   slide: RenderSlide

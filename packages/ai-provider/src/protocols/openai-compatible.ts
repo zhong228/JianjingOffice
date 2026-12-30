@@ -1,7 +1,7 @@
-import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjioffice/agent-core'
+import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjingoffice/agent-core'
 import { aiFetch } from '../fetch'
 import { httpBodyDetail } from '../http-error'
-import { jianjiofficeAttributionHeaders, opencodeSessionHeaders } from '../providers'
+import { jianjingofficeAttributionHeaders, opencodeSessionHeaders } from '../providers'
 import { modelEchoesReasoning } from '../registry'
 import type { AiChatResponse, AiProviderConfig } from '../types'
 import { createEndpointWatchdog, type StreamWatchdog } from '../watchdog'
@@ -225,7 +225,7 @@ async function openAiCompatibleTurn(
     headers: {
       'Content-Type': 'application/json',
       ...(config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : {}),
-      ...jianjiofficeAttributionHeaders(baseUrl),
+      ...jianjingofficeAttributionHeaders(baseUrl),
       ...opencodeSessionHeaders(baseUrl, cb.sessionId),
       // user-hosted endpoints may route on static headers; merged last so a
       // deliberate profile header beats an inferred one
@@ -421,7 +421,7 @@ export async function chatOpenAiCompatible(
     headers: {
       'Content-Type': 'application/json',
       ...(config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : {}),
-      ...jianjiofficeAttributionHeaders(baseUrl),
+      ...jianjingofficeAttributionHeaders(baseUrl),
       ...opencodeSessionHeaders(baseUrl),
       ...options.headers,
     },

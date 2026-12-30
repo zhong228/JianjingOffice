@@ -18,7 +18,6 @@ Every editor has its own key bindings, and only a few of them work everywhere. T
 - **The ribbon toggle is `Ctrl+F1`, or `⌥⌘R` on macOS.** Pressing bare `F1` does nothing — F1 is the manual, and the ribbon key deliberately does not share it. `Ctrl+F1` is accepted on macOS as well, though `⌥⌘R` is the key Office for Mac uses.
 - **The Keyboard Shortcuts sheet is Word's alone** (`⌘/`). It lists exactly the Word table below. No other editor has one.
 
-
 - **`⌘O`, `⌘S` and `⌘P` are implemented separately behind each editor**, and they do not quite behave alike. Word's `⌘P` first lays out a print preview so one printed sheet equals one on-screen page; PDF's opens the PDF print dialog; Sheets and Slides have their own again.
 - **The rest is per-application.** When the Word tab is active, `⌘B` is Word's Bold. When Slides is active, `⌘B` is Slides' Bold, and the menu it belongs to is not the one you are used to. Where a binding only fires with something selected, or in a particular pane, the Action column says so.
 
@@ -26,7 +25,7 @@ Every editor has its own key bindings, and only a few of them work everywhere. T
 
 - The macOS column uses the familiar symbols: `⌘` Command, `⌥` Option, `⇧` Shift, `⌃` Control.
 - The Windows / Linux column spells them out: `Ctrl`, `Alt`, `Shift`.
-- Where JianjiOffice genuinely needs different keys on the two platforms, the table shows it. The common cases are `⌃H` for Find & Replace (macOS owns `⌘H` for Hide) and `⌥⌘G` for Go To.
+- Where JianjingOffice genuinely needs different keys on the two platforms, the table shows it. The common cases are `⌃H` for Find & Replace (macOS owns `⌘H` for Hide) and `⌥⌘G` for Go To.
 - A chord that only works with a selection is written in the Action column rather than given its own column, so a table stays three columns wide.
 
 ## Word
@@ -271,7 +270,7 @@ F1 opens the **User Guide**, not this list. The shortcut sheet is ⌘/ or Ctrl+/
 
 ## Sheets
 
-JianjiOffice Sheets is an Excel-compatible grid. Most of the shortcuts below are the Excel ones you already know.
+JianjingOffice Sheets is an Excel-compatible grid. Most of the shortcuts below are the Excel ones you already know.
 
 > **Editing wins.** Almost every shortcut in Sheets is ignored while you are editing a cell or typing in the **formula bar**, so that typing, moving the caret and Backspace keep their normal text-editing meaning. If a key seems to do nothing, check whether you are mid-edit: press Esc or Enter first, then try again. Commands that act on the selection also do nothing while a dialog is open. Where a chord is an exception to this rule, the table says so.
 
@@ -399,7 +398,7 @@ Excel's filter shortcut, Ctrl+Shift+L, does nothing on Windows or Linux. Press �
 
 ## Slides
 
-JianjiOffice Slides is a PowerPoint-style presentation editor. Most keys do the same thing wherever you are, but a few change meaning with focus — inside a text box, or while the **thumbnail pane**, **outline pane** or **slide sorter** has keyboard focus. Those cases are marked in the Action column.
+JianjingOffice Slides is a PowerPoint-style presentation editor. Most keys do the same thing wherever you are, but a few change meaning with focus — inside a text box, or while the **thumbnail pane**, **outline pane** or **slide sorter** has keyboard focus. Those cases are marked in the Action column.
 
 ### File and app
 
@@ -594,7 +593,7 @@ Escape unwinds one layer at a time — an open dialog first, then the AI popover
 
 ## Markdown
 
-JianjiOffice Markdown edits Markdown with a live preview alongside.
+JianjingOffice Markdown edits Markdown with a live preview alongside.
 
 ### File and view
 
@@ -635,7 +634,7 @@ Applying an empty formula deletes the block instead. The editor also closes on a
 
 ## HTML
 
-JianjiOffice HTML shows a code editor beside a live preview. The keys that act on a page element apply only when the preview itself has keyboard focus.
+JianjingOffice HTML shows a code editor beside a live preview. The keys that act on a page element apply only when the preview itself has keyboard focus.
 
 ### File and source view
 

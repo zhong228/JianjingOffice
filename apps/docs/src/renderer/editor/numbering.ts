@@ -10,4 +10,4 @@ export {
   markerTabAdvance,
   type ListItemRef,
   type ListMarkerInfo,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'

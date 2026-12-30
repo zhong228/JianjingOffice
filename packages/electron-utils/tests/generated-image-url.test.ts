@@ -30,14 +30,16 @@ describe('generatedImageDisplayUrl', () => {
 describe('resolveGeneratedImageFile', () => {
   it('serves only store-shaped names from the renderer scheme', () => {
     const display = generatedImageDisplayUrl(fileUrl)
-    expect(resolveGeneratedImageFile(`jianjioffice-app://slides${display}`)).toBe(
+    expect(resolveGeneratedImageFile(`jianjingoffice-app://slides${display}`)).toBe(
       join(STORE_DIR, NAME),
     )
-    expect(resolveGeneratedImageFile(`jianjioffice-app://docs${display}`)).toBe(join(STORE_DIR, NAME))
+    expect(resolveGeneratedImageFile(`jianjingoffice-app://docs${display}`)).toBe(
+      join(STORE_DIR, NAME),
+    )
   })
 
   it('refuses traversal and foreign names', () => {
-    const prefix = 'jianjioffice-app://slides/generated-images/'
+    const prefix = 'jianjingoffice-app://slides/generated-images/'
     for (const name of [
       'notes.txt',
       '../outside.png',
@@ -48,6 +50,6 @@ describe('resolveGeneratedImageFile', () => {
       expect(resolveGeneratedImageFile(`${prefix}${name}`)).toBeNull()
     }
     expect(resolveGeneratedImageFile(fileUrl)).toBeNull()
-    expect(resolveGeneratedImageFile('jianjioffice-app://slides/index.html')).toBeNull()
+    expect(resolveGeneratedImageFile('jianjingoffice-app://slides/index.html')).toBeNull()
   })
 })

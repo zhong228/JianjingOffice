@@ -1,10 +1,10 @@
-@import '@jianjioffice/ui/tokens.css';
-@import '@jianjioffice/ui/word-glyph.css';
-@import '@jianjioffice/ui/jianjioffice-panel.css';
-@import '@jianjioffice/ui/ai-panel-look.css';
-@import '@jianjioffice/ui/ai-composer.css';
-@import '@jianjioffice/ui/ai-model-picker.css';
-@import '@jianjioffice/ui/ai-panel-prefs.css';
+@import '@jianjingoffice/ui/tokens.css';
+@import '@jianjingoffice/ui/word-glyph.css';
+@import '@jianjingoffice/ui/jianjingoffice-panel.css';
+@import '@jianjingoffice/ui/ai-panel-look.css';
+@import '@jianjingoffice/ui/ai-composer.css';
+@import '@jianjingoffice/ui/ai-model-picker.css';
+@import '@jianjingoffice/ui/ai-panel-prefs.css';
 
 :root {
   color-scheme: light;
@@ -1195,7 +1195,7 @@ kbd {
 /* ---- glyphs ----
  * Fluent glyphs (.fl-icon) are filled outlines sized inline by FluentIcon:
  * FL_SMALL (20px artboard, ~15px ink) on the palettes, FL_STACK (16px) on the
- * small rows. Hand-drawn glyphs (.wd-icon, @jianjioffice/ui/word-glyph) sit in a
+ * small rows. Hand-drawn glyphs (.wd-icon, @jianjingoffice/ui/word-glyph) sit in a
  * .wb-glyph slot and are sized here exactly as Docs sizes them: in a 20px slot
  * a 16-unit drawing at 18px (GLYPH_ROW, the optical size of the Fluent glyph
  * beside it) and a 32-unit one at 20px; in a 16px slot both at 16px. The line
@@ -1508,9 +1508,9 @@ kbd,
 }
 
 /* the AI pane's button is the one filled control of the title row: on, it
-   takes the accent tint, as the JianjiOffice card of the Docs and Slides ribbon */
-.jianjioffice-toggle[aria-pressed='true'],
-.jianjioffice-toggle[aria-pressed='true']:hover:not(:disabled) {
+   takes the accent tint, as the JianjingOffice card of the Docs and Slides ribbon */
+.jianjingoffice-toggle[aria-pressed='true'],
+.jianjingoffice-toggle[aria-pressed='true']:hover:not(:disabled) {
   background: var(--accent-soft);
   color: var(--accent-dark);
 }

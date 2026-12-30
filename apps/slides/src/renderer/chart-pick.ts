@@ -2,7 +2,7 @@
  * Picking inside a selected chart, as PowerPoint does: a click on a data mark picks its
  * series, a click on a mark of the series already picked picks that one point.
  */
-import type { ChartPick, ChartRenderNode } from '@jianjioffice/pptx-render'
+import type { ChartPick, ChartRenderNode } from '@jianjingoffice/pptx-render'
 import type { EditChartOp } from '../shared/ipc'
 
 export interface ChartSelection {

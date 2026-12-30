@@ -123,7 +123,7 @@ async function open(
   name: string,
   slides: string[] | string,
 ): Promise<{ app: ElectronApplication; page: Page; dir: string; pptx: string }> {
-  const dir = await mkdtemp(join(tmpdir(), `jianjioffice-${name}-`))
+  const dir = await mkdtemp(join(tmpdir(), `jianjingoffice-${name}-`))
   const pptx = join(dir, 'deck.pptx')
   if (typeof slides === 'string') await copyFile(slides, pptx)
   else await buildPptx(pptx, slides)
@@ -136,7 +136,7 @@ async function open(
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   const page = await app.firstWindow()

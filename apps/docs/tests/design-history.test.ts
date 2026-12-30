@@ -8,7 +8,7 @@ import {
   readDocxStylesXml,
   styleSetUpserts,
   upsertStyleXml,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { afterEach, describe, expect, it } from 'vitest'
 import { themedDocx } from '../../../packages/docx-engine/tests/helpers/themed-docx'
 import { blocksToPmDoc } from '../src/renderer/editor/convert'

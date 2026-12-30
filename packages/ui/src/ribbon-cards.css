@@ -2,7 +2,7 @@
  * Current Office sets the ribbon on a white rounded card with its assistant on
  * a second one, in the same place on every tab.
  *
- * Markup contract, inside the .ribbon-collapsible root: the JianjiOffice entry in
+ * Markup contract, inside the .ribbon-collapsible root: the JianjingOffice entry in
  * a `.ribbon-ai-card` that also wears the app's band class (so its button keeps
  * every band rule), then the [data-ribbon-body] band. Only the band scrolls and
  * is measured by ribbon-fit. */
@@ -49,7 +49,7 @@
   border-end-end-radius: var(--radius-12);
 }
 
-/* ---- the JianjiOffice mark: 28px, centred on its caption ----
+/* ---- the JianjingOffice mark: 28px, centred on its caption ----
  * As tall as the page glyphs beside it, on the same 32px plate. The caption is
  * 14px wider than the plate, so pulling the ⌄ (14px) in by half of that on both
  * sides keeps it against the plate and adds nothing to the card's width.

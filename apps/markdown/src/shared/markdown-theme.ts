@@ -28,7 +28,7 @@ export type BuiltinMarkdownTheme = (typeof MARKDOWN_THEME_IDS)[number]
 
 /**
  * A theme the user added as a CSS file in `<userData>/markdown-themes/`
- * (zhong228/Jianjioffice#3170): `user:<file name>.css`.
+ * (zhong228/JianjingOffice#3170): `user:<file name>.css`.
  */
 export type UserMarkdownTheme = `user:${string}`
 

@@ -1,5 +1,5 @@
 import type { zh } from './zh'
-import { ribbonCommonCs } from '@jianjioffice/i18n'
+import { ribbonCommonCs } from '@jianjingoffice/i18n'
 
 export const cs = {
   ...ribbonCommonCs,
@@ -1435,7 +1435,7 @@ export const cs = {
   ribbonPasteFormatHtml: 'Formát HTML',
   ribbonPasteFormatText: 'Neformátovaný text Unicode',
   ribbonPasteFormatPicture: 'Obrázek (PNG)',
-  ribbonPasteFormatObject: 'Objekt JianjiOffice Slides',
+  ribbonPasteFormatObject: 'Objekt JianjingOffice Slides',
   ribbonAnimPainter: 'Kopírovat animaci',
   ribbonAnimTrigger: 'Aktivační událost',
   ribbonAnimTriggerOnClickOf: 'Při kliknutí na',

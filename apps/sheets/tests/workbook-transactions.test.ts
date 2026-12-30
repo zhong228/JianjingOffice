@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import {
   InMemoryWorkbookAdapter,
   WorkbookConflictError,
-} from '@jianjioffice/xlsx-gateway/domain/in-memory-workbook'
-import type { WorkbookSnapshot } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+} from '@jianjingoffice/xlsx-gateway/domain/in-memory-workbook'
+import type { WorkbookSnapshot } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 
 function createAdapter(): InMemoryWorkbookAdapter {
   const snapshot: WorkbookSnapshot = {

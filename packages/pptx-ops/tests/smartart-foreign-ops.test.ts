@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { openPptx, type OpenedPptx, type PassthroughElement } from '@jianjioffice/pptx-engine'
+import { openPptx, type OpenedPptx, type PassthroughElement } from '@jianjingoffice/pptx-engine'
 import {
   DATA,
   DRAWING,
@@ -52,7 +52,9 @@ describe("the SmartArt ops on another application's diagram", () => {
     expect(opened.archive.readText(LAYOUT)).toBe(layoutPart)
     const changed = run(opened, { op: 'setSmartArtLayout', layout: 'cycle' })
     expect(changed.applied).toBe(true)
-    expect(opened.archive.readText(LAYOUT)).toContain('urn:jianjioffice/officeart/layout/basicCycle')
+    expect(opened.archive.readText(LAYOUT)).toContain(
+      'urn:jianjingoffice/officeart/layout/basicCycle',
+    )
   })
 
   it('any other layout takes text and a conversion, and says so for the rest', async () => {

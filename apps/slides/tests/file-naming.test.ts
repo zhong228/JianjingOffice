@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { parseSlide } from '@jianjioffice/pptx-engine'
-import { setRedactExt } from '@jianjioffice/pptx-engine'
-import { buildRenderSlide, type RenderSlide } from '@jianjioffice/pptx-render'
+import { parseSlide } from '@jianjingoffice/pptx-engine'
+import { setRedactExt } from '@jianjingoffice/pptx-engine'
+import { buildRenderSlide, type RenderSlide } from '@jianjingoffice/pptx-render'
 import { modelSaveAsName } from '../src/renderer/file-naming'
 
 /**

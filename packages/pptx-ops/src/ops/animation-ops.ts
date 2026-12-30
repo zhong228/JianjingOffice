@@ -26,7 +26,7 @@ import {
   type Slide,
   type SlideAnimation,
   type SlideElement,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import {
   GuidedError,
   register,

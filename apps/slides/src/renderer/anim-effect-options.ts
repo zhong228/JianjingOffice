@@ -4,7 +4,7 @@ import {
   animOptionSections,
   animVariantOf,
   type AnimOptionSectionId,
-} from '@jianjioffice/pptx-engine/anim-presets'
+} from '@jianjingoffice/pptx-engine/anim-presets'
 import type { AnimDirection, AnimEffectKind, AnimationItem } from '../shared/ipc'
 import type { StringKey } from './i18n/locale'
 import { ANIM_DIRECTION_LABEL, animDirectionOf, animDirectionsOf } from './transition-options'

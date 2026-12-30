@@ -53,7 +53,7 @@ describe('link fields', () => {
       automatic: false,
     })
     expect(doc.blocks[0].originalXml).toContain('INCLUDETEXT')
-    expect(doc.blocks[0].originalXml).not.toContain('JIANJIOFFICE')
+    expect(doc.blocks[0].originalXml).not.toContain('JIANJINGOFFICE')
   })
 
   it('write the field characters back where the markers stand', async () => {
@@ -82,7 +82,7 @@ describe('link fields', () => {
         '<w:r><w:fldChar w:fldCharType="separate"/></w:r>',
     )
     expect(xml.match(/w:fldCharType="end"/g)).toHaveLength(1)
-    expect(xml).not.toContain('JIANJIOFFICE')
+    expect(xml).not.toContain('JIANJINGOFFICE')
     expect(marks(await parseDocx(saved)).slice(0, 2)).toEqual(['[One', 'New Two]'])
   })
 

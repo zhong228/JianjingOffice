@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { isFamilyInstalled } from '@jianjioffice/font-metrics'
-import { HeuristicMetrics } from '@jianjioffice/pptx-render'
+import { isFamilyInstalled } from '@jianjingoffice/font-metrics'
+import { HeuristicMetrics } from '@jianjingoffice/pptx-render'
 import { InstalledFontMetrics } from '../src/formats/installed-font-metrics'
 
 const style = (fontFamily: string) => ({ fontFamily, fontSizePx: 24, bold: false, italic: false })

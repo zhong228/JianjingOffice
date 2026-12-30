@@ -83,12 +83,12 @@ vi.mock('electron', () => ({
   },
 }))
 
-vi.mock('@jianjioffice/electron-utils', () => ({
+vi.mock('@jianjingoffice/electron-utils', () => ({
   configuredDefaultSaveDir: vi.fn(() => fake.userData),
   contextMenuLabels: vi.fn(() => ({})),
   installContextMenu: vi.fn(),
   installNavigationGuard: vi.fn(),
-  rendererUrl: vi.fn(() => 'jianjioffice-app://markdown/index.html'),
+  rendererUrl: vi.fn(() => 'jianjingoffice-app://markdown/index.html'),
   safeExternalUrl: vi.fn(() => null),
   showOpenDialogWithMemory: vi.fn(),
   showSaveDialogWithMemory: vi.fn(),
@@ -224,7 +224,7 @@ describe('the image host over IPC', () => {
   })
 
   it('lets an unpackaged run act as a computer that cannot encrypt, and no installed app', async () => {
-    vi.stubEnv('JIANJIOFFICE_NO_SAFE_STORAGE', '1')
+    vi.stubEnv('JIANJINGOFFICE_NO_SAFE_STORAGE', '1')
     fake.packaged = false
     expect(await invoke<ImageHostSaveResult>(MARKDOWN_CHANNELS.setImageHost, GITHUB)).toEqual({
       ok: false,
@@ -289,7 +289,7 @@ describe('the image host over IPC', () => {
 /**
  * An unpackaged run (development, tests, screenshots) encrypts with a keychain
  * the installed app does not have. Its profile is its own by default, but
- * JIANJIOFFICE_USER_DATA can point it at any folder, the installed app's
+ * JIANJINGOFFICE_USER_DATA can point it at any folder, the installed app's
  * included: every test below puts both in ONE folder, which is that case. The
  * two must then not read, move or replace each other's image host.
  */
@@ -453,7 +453,7 @@ describe('an unpackaged run and the installed app, in one profile folder', () =>
     await plainInstalled()
     const before = await rawSettings()
     fake.packaged = false
-    vi.stubEnv('JIANJIOFFICE_NO_SAFE_STORAGE', '1')
+    vi.stubEnv('JIANJINGOFFICE_NO_SAFE_STORAGE', '1')
     expect(await invoke<ImageHostState>(MARKDOWN_CHANNELS.getImageHost)).toEqual(NO_HOST)
     expect(await invoke<ImageHostSaveResult>(MARKDOWN_CHANNELS.setImageHost, DEV_HOST)).toEqual({
       ok: false,

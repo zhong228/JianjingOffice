@@ -26,8 +26,8 @@
 /// `{{private}}` — a visible false refusal, which is the better trade against a
 /// silent leak.
 
-import { parseAddress } from '@jianjioffice/xlsx-gateway/domain/cell-address'
-import type { CellScalar } from '@jianjioffice/xlsx-gateway/domain/workbook.types'
+import { parseAddress } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
+import type { CellScalar } from '@jianjingoffice/xlsx-gateway/domain/workbook.types'
 import { placeholderSource, type RedactionIndex } from './redact'
 import { WITHHELD_UNKNOWN } from './redact-load'
 

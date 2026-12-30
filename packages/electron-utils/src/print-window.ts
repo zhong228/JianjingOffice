@@ -58,7 +58,7 @@ export async function loadPrintHtml(
   win: PrintDialogWindow,
   html: string,
   fileName = 'print.html',
-  dirPrefix = 'jianjioffice-print-',
+  dirPrefix = 'jianjingoffice-print-',
 ): Promise<{ tempDir: string }> {
   // a temp file, not a data: URL: long documents truncate the URL
   const tempDir = await mkdtemp(join(tmpdir(), dirPrefix))
@@ -94,7 +94,7 @@ export async function printHtmlDocument({
   html,
   window: win,
   fileName = 'print.html',
-  dirPrefix = 'jianjioffice-print-',
+  dirPrefix = 'jianjingoffice-print-',
   platform = process.platform,
   printOptions,
 }: PrintDocumentOptions): Promise<PrintDialogOutcome> {

@@ -8,22 +8,24 @@
       // resolve workspace types from this checkout's sources: in a git worktree
       // node_modules is a symlink into the main checkout, so bare specifiers
       // would typecheck against the other checkout's (possibly stale) types
-      "@jianjioffice/docx-engine": ["../../packages/docx-engine/src/index.ts"],
-      "@jianjioffice/font-metrics": ["../../packages/font-metrics/src/index.ts"],
-      "@jianjioffice/font-metrics/resolve": ["../../packages/font-metrics/src/resolve.ts"],
-      "@jianjioffice/font-metrics/word-faces.json": ["../../packages/font-metrics/word-faces.json"],
-      "@jianjioffice/electron-utils/headless-export": [
+      "@jianjingoffice/docx-engine": ["../../packages/docx-engine/src/index.ts"],
+      "@jianjingoffice/font-metrics": ["../../packages/font-metrics/src/index.ts"],
+      "@jianjingoffice/font-metrics/resolve": ["../../packages/font-metrics/src/resolve.ts"],
+      "@jianjingoffice/font-metrics/word-faces.json": [
+        "../../packages/font-metrics/word-faces.json"
+      ],
+      "@jianjingoffice/electron-utils/headless-export": [
         "../../packages/electron-utils/src/headless-export.ts"
       ],
-      "@jianjioffice/electron-utils/atomic-write": [
+      "@jianjingoffice/electron-utils/atomic-write": [
         "../../packages/electron-utils/src/atomic-write.ts"
       ],
-      "@jianjioffice/electron-utils": ["../../packages/electron-utils/src/index.ts"],
-      "@jianjioffice/ai-provider": ["../../packages/ai-provider/src/index.ts"],
-      "@jianjioffice/agent-core": ["../../packages/agent-core/src/index.ts"],
-      "@jianjioffice/i18n": ["../../packages/i18n/src/index.ts"],
-      "@jianjioffice/ui": ["../../packages/ui/src/index.ts"],
-      "@jianjioffice/xlsx-gateway/*": ["../../packages/xlsx-gateway/src/*"]
+      "@jianjingoffice/electron-utils": ["../../packages/electron-utils/src/index.ts"],
+      "@jianjingoffice/ai-provider": ["../../packages/ai-provider/src/index.ts"],
+      "@jianjingoffice/agent-core": ["../../packages/agent-core/src/index.ts"],
+      "@jianjingoffice/i18n": ["../../packages/i18n/src/index.ts"],
+      "@jianjingoffice/ui": ["../../packages/ui/src/index.ts"],
+      "@jianjingoffice/xlsx-gateway/*": ["../../packages/xlsx-gateway/src/*"]
     }
   },
   "include": ["src", "tests", "electron.vite.config.ts", "vitest.config.ts"]

@@ -6,7 +6,7 @@
  */
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
-import { blankXlsxBuffer } from '@jianjioffice/xlsx-gateway/gateway/csv-import-xlsx'
+import { blankXlsxBuffer } from '@jianjingoffice/xlsx-gateway/gateway/csv-import-xlsx'
 import {
   assembleWithJsZip,
   createBufferEntrySource,
@@ -14,8 +14,8 @@ import {
   type CellEdit,
   type SheetStructuralOps,
   type SheetTableAddition,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetEditPlan } from '@jianjioffice/xlsx-gateway/gateway/xlsx-sheets'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetEditPlan } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-sheets'
 
 async function save(
   source: Buffer,

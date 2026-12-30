@@ -16,9 +16,9 @@ export const en = {
   aiQcPageFailed: 'Page {n}: check failed ({error})',
   aiQcPageSkipped: 'Page {n}: automatic layout check skipped',
   aiQcStopped: 'Layout check stopped',
-  aiGskLoginBtn: 'Sign in to JianjiOffice',
-  aiGskLoginOk: 'Signed in to JianjiOffice',
-  aiPanelTitle: 'JianjiOffice',
+  aiGskLoginBtn: 'Sign in to JianjingOffice',
+  aiGskLoginOk: 'Signed in to JianjingOffice',
+  aiPanelTitle: 'JianjingOffice',
   aiOpenAssistant: 'Open AI assistant',
   aiFactCheckBtn: 'AI Fact Check',
   aiFactCheckPrompt:
@@ -119,8 +119,7 @@ export const en = {
   aiErrOverloaded: 'The AI service is busy right now — please try again in a moment',
   aiErrNetwork:
     'Network problem: could not reach the AI service. Check your connection and try again',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiErrRequestFailed: 'Failed to send request: {msg}',
   aiErrGenerateFailed: 'Generation failed',
   aiErrRegenFailed: 'Slide redo failed',

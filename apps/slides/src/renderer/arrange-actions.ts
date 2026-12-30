@@ -3,7 +3,7 @@
  * ungrouping, align/distribute, z-order, and freehand ink. Functions read the
  * latest App state through ActionCtx.
  */
-import type { GroupRenderNode, RenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import type { GroupRenderNode, RenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 import type { EditGroupMemberOp, ReorderDirection } from '../shared/ipc'
 import type { ActionCtx, UngroupedSet } from './action-context'
 import { FIT_WIDTH } from './app-constants'

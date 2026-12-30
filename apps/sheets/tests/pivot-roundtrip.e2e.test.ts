@@ -11,8 +11,8 @@ import {
   assembleWithJsZip,
   createBufferEntrySource,
   planCellEditsToXlsx,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetPivotAddition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetPivotAddition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 
 /// Round-trips a pivot-carrying save through LibreOffice: a headless convert
 /// re-parses the whole package, so a malformed pivot part fails the convert

@@ -1,4 +1,4 @@
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import type { ReactNode } from 'react'
 import type { Editor } from '@tiptap/core'
 import { WRAP_OPTIONS } from './ContextMenu'

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ChatMessage, ChatMeta, ProjectApi } from '@jianjioffice/project-store'
+import type { ChatMessage, ChatMeta, ProjectApi } from '@jianjingoffice/project-store'
 
 import {
   claimThread,

@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import JSZip from 'jszip'
-import { assertZipInflatesWithinLimits } from '@jianjioffice/zip-gate'
+import { assertZipInflatesWithinLimits } from '@jianjingoffice/zip-gate'
 
 /**
  * JSZip over bytes the user supplied, behind the metered-inflate gate.

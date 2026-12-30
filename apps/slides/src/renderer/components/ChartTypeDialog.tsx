@@ -10,7 +10,7 @@ import {
   isChartexKind,
   type ChartPresetDef,
 } from '../insert-presets'
-import type { ChartStyleInfo } from '@jianjioffice/pptx-render'
+import type { ChartStyleInfo } from '@jianjingoffice/pptx-render'
 import { useI18n, type StringKey } from '../i18n/locale'
 import { useModalDialog } from './modal-dialog'
 

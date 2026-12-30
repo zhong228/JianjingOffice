@@ -9,7 +9,7 @@
  */
 
 import JSZip from 'jszip'
-import type { ChatMessage } from '@jianjioffice/project-store'
+import type { ChatMessage } from '@jianjingoffice/project-store'
 
 export interface ExportedConversation {
   chatId: string
@@ -19,7 +19,7 @@ export interface ExportedConversation {
 }
 
 export interface ConversationExport {
-  app: 'JianjiOffice'
+  app: 'JianjingOffice'
   type: 'knowledge-base-conversation'
   version: 1
   exportedAt: string
@@ -40,7 +40,7 @@ export interface ConversationIndexEntry {
 }
 
 export interface ExportIndex {
-  app: 'JianjiOffice'
+  app: 'JianjingOffice'
   type: 'knowledge-base-export'
   version: 1
   exportedAt: string
@@ -78,7 +78,7 @@ export function buildConversationExport(input: {
   exportedAt?: string
 }): ConversationExport {
   return {
-    app: 'JianjiOffice',
+    app: 'JianjingOffice',
     type: 'knowledge-base-conversation',
     version: 1,
     exportedAt: input.exportedAt ?? new Date().toISOString(),
@@ -136,7 +136,7 @@ export async function buildConversationsZip(input: {
   })
 
   const index: ExportIndex = {
-    app: 'JianjiOffice',
+    app: 'JianjingOffice',
     type: 'knowledge-base-export',
     version: 1,
     exportedAt,
@@ -148,7 +148,7 @@ export async function buildConversationsZip(input: {
   zip.file(
     'README.md',
     [
-      '# JianjiOffice knowledge-base conversations',
+      '# JianjingOffice knowledge-base conversations',
       '',
       `Exported at: ${exportedAt}`,
       `Conversations: ${conversations.length}`,

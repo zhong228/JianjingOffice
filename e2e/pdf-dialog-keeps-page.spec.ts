@@ -9,7 +9,7 @@ import { closeAndSaveVideo, launchShell, waitForPageWithUrl } from './helpers'
 async function openSixPages(videoDir: string) {
   const doc = await PDFDocument.create()
   for (let i = 0; i < 6; i++) doc.addPage([612, 792])
-  const file = join(await mkdtemp(join(tmpdir(), 'jianjioffice-pdf-dialog-')), 'pages.pdf')
+  const file = join(await mkdtemp(join(tmpdir(), 'jianjingoffice-pdf-dialog-')), 'pages.pdf')
   await writeFile(file, await doc.save())
   return launchShell({ onboardingSeen: true, videoDir, openFile: file })
 }

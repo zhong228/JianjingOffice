@@ -50,7 +50,7 @@ import type {
   ThemeColors,
   ThemeFonts,
   ThemeFormat,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   BUILT_IN_TABLE_NORMAL_XML,
   CITATION_STYLES,
@@ -62,8 +62,8 @@ import {
   builtInTableStyle,
   type CellBorder,
   type StyleSetId,
-} from '@jianjioffice/docx-engine'
-import { WORDART_PRESETS } from '@jianjioffice/ui'
+} from '@jianjingoffice/docx-engine'
+import { WORDART_PRESETS } from '@jianjingoffice/ui'
 import { runUiOps } from '../ai/ops'
 import {
   TEXTBOX_HEIGHT_EMU,

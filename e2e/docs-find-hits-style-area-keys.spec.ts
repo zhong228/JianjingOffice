@@ -47,7 +47,7 @@ interface TextNode {
 
 test('kept Find hits take one Bold, the collapsed triangle takes Enter, the style area names cell paragraphs and drags wider', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-find-hits-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-find-hits-')))
   const docPath = join(dir, 'leftovers.docx')
   writeFileSync(docPath, await withWordPart(await docxWith(BODY), 'styles', STYLES))
   const launched = await launchShell({

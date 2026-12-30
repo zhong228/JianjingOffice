@@ -1,6 +1,6 @@
 /** The style info names the Change Chart Type entry a chart is, where `kind` only names its parent. */
 import { describe, expect, it } from 'vitest'
-import type { ChartModel, Slide } from '@jianjioffice/pptx-engine'
+import type { ChartModel, Slide } from '@jianjingoffice/pptx-engine'
 import { buildRenderSlide } from '../src/build-slide'
 import type { ChartRenderNode } from '../src/render-tree'
 

@@ -18,7 +18,7 @@ import {
   useAiPanelPrefs,
   type AiAskAnchor,
   type AiAskIconName,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import type { Editor } from '@tiptap/core'
 import { NodeSelection } from '@tiptap/pm/state'
 import { CellSelection } from '@tiptap/pm/tables'

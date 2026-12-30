@@ -1,7 +1,7 @@
 import React from 'react'
 import { AiComposer } from './AiComposer'
 
-export function JianjiOfficePanel({
+export function JianjingOfficePanel({
   title,
   actions,
   leading,
@@ -18,7 +18,7 @@ export function JianjiOfficePanel({
       {leading}
       <div className="ai-panel-header">
         <span className="ai-panel-title">
-          <JianjiOfficeMark size={22} />
+          <JianjingOfficeMark size={22} />
           {title}
         </span>
         <div className="ai-panel-header-actions">{actions}</div>
@@ -28,11 +28,11 @@ export function JianjiOfficePanel({
   )
 }
 
-export function JianjiOfficeChat(props: Omit<React.ComponentProps<'div'>, 'className'>) {
+export function JianjingOfficeChat(props: Omit<React.ComponentProps<'div'>, 'className'>) {
   return <div {...props} className="ai-chat" />
 }
 
-export function JianjiOfficeEmptyState({
+export function JianjingOfficeEmptyState({
   title,
   body,
   prompts,
@@ -56,7 +56,7 @@ export function JianjiOfficeEmptyState({
   )
 }
 
-export function JianjiOfficeComposer(
+export function JianjingOfficeComposer(
   props: Omit<
     React.ComponentProps<typeof AiComposer>,
     'iconOnly' | 'sendIconEnabled' | 'sendIconDisabled' | 'stopIcon'
@@ -65,13 +65,13 @@ export function JianjiOfficeComposer(
   return <AiComposer {...props} iconOnly />
 }
 
-export function JianjiOfficeLoginButton(
+export function JianjingOfficeLoginButton(
   props: Omit<React.ComponentProps<'button'>, 'className' | 'type'>,
 ) {
   return <button {...props} type="button" className="ai-login-btn" />
 }
 
-export function JianjiOfficeRetryIcon() {
+export function JianjingOfficeRetryIcon() {
   return (
     // 17px: the round glyph then draws level with the 18px copy glyph beside it; stroke 1.58
     // on the 24 canvas paints 1.12px, that glyph's line weight at 18px
@@ -93,7 +93,7 @@ export function JianjiOfficeRetryIcon() {
   )
 }
 
-export function JianjiOfficeMark({ size = 30 }: { size?: number }) {
+export function JianjingOfficeMark({ size = 30 }: { size?: number }) {
   return (
     <svg
       width={size}

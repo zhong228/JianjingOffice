@@ -37,7 +37,7 @@ export async function cleanupSessionResources(
   } catch {
     // Continue with owned temp cleanup even when the sidecar is already gone.
   }
-  const snapshotRoot = join(options.tempRoot, 'jianjioffice-sheets-sessions')
+  const snapshotRoot = join(options.tempRoot, 'jianjingoffice-sheets-sessions')
   if (isDirectOwnedChild(options.snapshotPath, snapshotRoot, SESSION_SNAPSHOT_NAME)) {
     await rm(options.snapshotPath, { force: true }).catch(() => undefined)
   }
@@ -52,10 +52,10 @@ export async function cleanupImportTempDirectory(
 ): Promise<void> {
   // The copy of a protected workbook lies among the snapshots of its process.
   const parent = dirname(resolve(importTempDir))
-  const snapshotRoot = join(tempRoot, 'jianjioffice-sheets-sessions')
+  const snapshotRoot = join(tempRoot, 'jianjingoffice-sheets-sessions')
   const importRoot = isDirectOwnedChild(parent, snapshotRoot, PROCESS_DIRECTORY_NAME)
     ? parent
-    : join(tempRoot, 'jianjioffice-imports')
+    : join(tempRoot, 'jianjingoffice-imports')
   if (!isDirectOwnedChild(importTempDir, importRoot, IMPORT_DIRECTORY_NAME)) return
   await rm(importTempDir, { recursive: true, force: true }).catch(() => undefined)
 }
@@ -68,7 +68,7 @@ export async function cleanupExpiredPastedFiles(
   tempRoot: string,
   now = Date.now(),
 ): Promise<string[]> {
-  const dir = join(tempRoot, 'jianjioffice-pasted')
+  const dir = join(tempRoot, 'jianjingoffice-pasted')
   const cutoff = now - PASTED_FILE_TTL_MS
   const removed: string[] = []
   let entries

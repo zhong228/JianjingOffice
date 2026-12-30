@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Node as PmNode } from '@tiptap/pm/model'
-import type { SectionSettings, TextboxDisplay } from '@jianjioffice/docx-engine'
+import type { SectionSettings, TextboxDisplay } from '@jianjingoffice/docx-engine'
 import {
   boxWithSize,
   boxesFittedToSection,

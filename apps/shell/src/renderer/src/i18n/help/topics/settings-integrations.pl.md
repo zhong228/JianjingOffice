@@ -4,7 +4,6 @@
 
 Wiersz konta w lewym dolnym rogu strony głównej otwiera panel ustawień (gdy nie jesteś zalogowany, pokazuje Zaloguj się). Ma sześć sekcji: Konto, Model AI, Media i wyszukiwanie AI, Ogólne, Integracje i O aplikacji.
 
-
 Konfiguracja modeli ma własny artykuł; w sekcji **Media i wyszukiwanie AI** włączasz dla każdego dostawcy generowanie obrazów, analizę obrazów, analizę wideo, wyszukiwanie w sieci i wyszukiwanie plików lokalnych.
 
 ## Język
@@ -24,7 +23,7 @@ Jasny / Ciemny / Zgodnie z systemem. Opcja Zgodnie z systemem podąża za wyglą
 - **Automatycznie zapisuj wszystkie dokumenty** włącza AutoSave domyślnie w każdym edytorze; nadal można je wyłączyć dla jednego okna.
 - **Wykluczone foldery** — pliki w tych folderach nie trafiają do ostatnich, wyszukiwania i przywracania sesji.
 - **Jednostka miary** ustawiana jest raz dla całej aplikacji i obowiązuje w każdym edytorze; pływająca etykieta edycji AI przy zaznaczeniu może być ukryta, a dokumenty i położenie okna z ostatniej sesji są przywracane przy uruchomieniu.
-- **Lokalizacja zapisu** z przyciskiem **Zmień** oraz **Domyślna aplikacja dla dokumentów Office**, aby przejąć .docx / .xlsx / .pptx dla JianjiOffice.
+- **Lokalizacja zapisu** z przyciskiem **Zmień** oraz **Domyślna aplikacja dla dokumentów Office**, aby przejąć .docx / .xlsx / .pptx dla JianjingOffice.
 
 ## Media i wyszukiwanie AI
 
@@ -40,7 +39,7 @@ To nie są przełączniki — każda możliwość wybiera dostawcę, który ją 
 
 ## Powiązanie z aplikacją domyślną
 
-Ustawienia mogą zarejestrować JianjiOffice jako obsługę plików .docx / .xlsx / .pptx / .pdf i podobnych (rejestracja aplikacji domyślnej na poziomie systemu; potwierdzenie, gdy aplikacja o to poprosi).
+Ustawienia mogą zarejestrować JianjingOffice jako obsługę plików .docx / .xlsx / .pptx / .pdf i podobnych (rejestracja aplikacji domyślnej na poziomie systemu; potwierdzenie, gdy aplikacja o to poprosi).
 
 ## Informacje o oprogramowaniu innych firm i aktualizacje
 
@@ -48,23 +47,22 @@ Ustawienia mogą zarejestrować JianjiOffice jako obsługę plików .docx / .xls
 - Pomoc ▸ Sprawdź aktualizacje…: uruchamia ręczne sprawdzenie; nowsza wersja wyświetla monit o instalacji.
 - **Ciche aktualizacje**: aktualizacje mogą pobierać się w tle i instalować przy zamknięciu, a automatyczne sprawdzanie aktualizacji można całkowicie wyłączyć.
 
-## Logowanie do JianjiOffice
+## Logowanie do JianjingOffice
 
-- Punkt logowania (w ustawieniach lub na liście projektów w chmurze) korzysta z przepływu z **kodem urządzenia**: JianjiOffice pokazuje kod i otwiera stronę logowania w przeglądarce; po zakończeniu proces przebiega dalej automatycznie.
-- Logowanie służy wyłącznie do: listy projektów w chmurze i modeli hostowanych przez JianjiOffice. Bez niego wszystkie funkcje lokalne i modele niestandardowe działają dalej.
-- Wylogowanie najpierw prosi o potwierdzenie, a następnie wylogowuje wszystkie funkcje AI powiązane z kontem JianjiOffice (projekty w chmurze i modele hostowane); funkcje lokalne nadal działają.
+- Punkt logowania (w ustawieniach lub na liście projektów w chmurze) korzysta z przepływu z **kodem urządzenia**: JianjingOffice pokazuje kod i otwiera stronę logowania w przeglądarce; po zakończeniu proces przebiega dalej automatycznie.
+- Logowanie służy wyłącznie do: listy projektów w chmurze i modeli hostowanych przez JianjingOffice. Bez niego wszystkie funkcje lokalne i modele niestandardowe działają dalej.
+- Wylogowanie najpierw prosi o potwierdzenie, a następnie wylogowuje wszystkie funkcje AI powiązane z kontem JianjingOffice (projekty w chmurze i modele hostowane); funkcje lokalne nadal działają.
 
 ## Integracja MCP (dla zaawansowanych użytkowników i klientów AI)
 
-Do **Integracji** łączy JianjiOffice z agentem programistycznym i ma własny artykuł: Podłączenie z agentem programistycznym. Wersja skrócona — wybierz drogę (wiersz poleceń albo MCP), przejdź tę część, a potem rozpocznij nową rozmowę i zapytaj.
-
+Do **Integracji** łączy JianjingOffice z agentem programistycznym i ma własny artykuł: Podłączenie z agentem programistycznym. Wersja skrócona — wybierz drogę (wiersz poleceń albo MCP), przejdź tę część, a potem rozpocznij nową rozmowę i zapytaj.
 
 W sekcji **Lokalny serwer HTTP** aplikacja może też sama uruchomić ten serwer — przełącznik włączania i port —, a **Zaawansowane** dodaje adres sprawdzenia stanu i plik dziennika, zamiast zostawiać serwer asystentowi. Nasłuchuje wyłącznie na localhost.
 
 ## Ściągawka z poleceń
 
-| Polecenie          | Co robi                      |
-| ------------------ | ---------------------------- |
-| `jianjioffice <plik>` | otwiera plik                 |
-| `jianjioffice mcp`    | uruchamia lokalny serwer MCP |
-| `jianjioffice --help` | wszystkie polecenia i opcje  |
+| Polecenie               | Co robi                      |
+| ----------------------- | ---------------------------- |
+| `jianjingoffice <plik>` | otwiera plik                 |
+| `jianjingoffice mcp`    | uruchamia lokalny serwer MCP |
+| `jianjingoffice --help` | wszystkie polecenia i opcje  |

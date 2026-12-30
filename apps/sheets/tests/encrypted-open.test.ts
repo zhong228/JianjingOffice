@@ -1,4 +1,4 @@
-import { decryptOoxml, encryptOoxml, OoxmlDecryptError } from '@jianjioffice/electron-utils'
+import { decryptOoxml, encryptOoxml, OoxmlDecryptError } from '@jianjingoffice/electron-utils'
 import { describe, expect, it } from 'vitest'
 
 import { encryptedOpenProblem } from '../src/main/encrypted-open'

@@ -1,6 +1,6 @@
-# 安装 JianjiOffice
+# 安装 JianjingOffice
 
-每个构建都发布在 [Releases 页面](https://github.com/zhong228/Jianjioffice/releases/latest)。它们全部出自 `main`；macOS 与 Windows 的安装包已签名。
+每个构建都发布在 [Releases 页面](https://github.com/zhong228/JianjingOffice/releases/latest)。它们全部出自 `main`；macOS 与 Windows 的安装包已签名。
 
 ## 选择适合你机器的文件
 
@@ -18,32 +18,32 @@
 
 ## 在 macOS 上
 
-打开 `.dmg`，把 **JianjiOffice** 拖进「应用程序」文件夹。Intel 版首次启动时会请你确认打开：在「应用程序」里右键点这个应用 ▸ 打开。这只是 Gatekeeper 遇到一个看起来未签名的磁盘映像，并不是下载损坏。
+打开 `.dmg`，把 **JianjingOffice** 拖进「应用程序」文件夹。Intel 版首次启动时会请你确认打开：在「应用程序」里右键点这个应用 ▸ 打开。这只是 Gatekeeper 遇到一个看起来未签名的磁盘映像，并不是下载损坏。
 
 ## 在 Windows 上
 
-运行 `.exe` 安装程序。它会把 JianjiOffice 放进开始菜单，并注册 `.docx`、`.xlsx`、`.pptx`、`.pdf` 等格式，双击文件就会用 JianjiOffice 打开。
+运行 `.exe` 安装程序。它会把 JianjingOffice 放进开始菜单，并注册 `.docx`、`.xlsx`、`.pptx`、`.pdf` 等格式，双击文件就会用 JianjingOffice 打开。
 
 ## 在 Linux 上
 
 **Debian / Ubuntu**
 
 ```sh
-sudo apt install ./jianjioffice_<version>_amd64.deb
+sudo apt install ./jianjingoffice_<version>_amd64.deb
 ```
 
 **Fedora / RHEL / openSUSE**
 
 ```sh
-sudo dnf install ./jianjioffice-<version>.x86_64.rpm     # Fedora / RHEL family
-sudo zypper install ./jianjioffice-<version>.x86_64.rpm  # openSUSE
+sudo dnf install ./jianjingoffice-<version>.x86_64.rpm     # Fedora / RHEL family
+sudo zypper install ./jianjingoffice-<version>.x86_64.rpm  # openSUSE
 ```
 
 **AppImage** — 免安装，放在哪儿就在哪儿运行：
 
 ```sh
-chmod +x JianjiOffice-<version>.AppImage
-./JianjiOffice-<version>.AppImage
+chmod +x JianjingOffice-<version>.AppImage
+./JianjingOffice-<version>.AppImage
 ```
 
 它需要 FUSE 2 运行时。如果不想安装它，可以用 `--appimage-extract-and-run` 来运行，沙箱会从解压出来的目录工作。
@@ -51,7 +51,6 @@ chmod +x JianjiOffice-<version>.AppImage
 ## 你正在运行的构建
 
 **设置 ▸ 关于** 是应用报告你所用的构建、它跟随的更新渠道以及项目所在地的地方。当该渠道上发布了更新的构建时，同一个面板会提示更新；Flatpak、Nix 或 Docker 安装则不会，因为这些安装会被当初装上它们的工具替换掉。
-
 
 ## 另外三条路
 
@@ -63,4 +62,4 @@ chmod +x JianjiOffice-<version>.AppImage
 
 ## 命令行随包附带
 
-每个安装版本都带一个 `jianjioffice` 命令，它和窗口调用的是同一套引擎，因此两者对同一个文件不会给出不同的结果。在 macOS 和 Windows 上它位于应用包内；`jianjioffice install-cli` 会把它放进你的 `PATH`。它能做什么，见**命令行与代理**。
+每个安装版本都带一个 `jianjingoffice` 命令，它和窗口调用的是同一套引擎，因此两者对同一个文件不会给出不同的结果。在 macOS 和 Windows 上它位于应用包内；`jianjingoffice install-cli` 会把它放进你的 `PATH`。它能做什么，见**命令行与代理**。

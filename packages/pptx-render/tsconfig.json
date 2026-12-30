@@ -5,11 +5,13 @@
     // Pin resolution to this repo's workspace sources (avoids stale types when node_modules links point elsewhere)
     "baseUrl": ".",
     "paths": {
-      "@jianjioffice/pptx-engine": ["../pptx-engine/src/index.ts"],
-      "@jianjioffice/pptx-engine/table-grid": ["../pptx-engine/src/table-grid.ts"],
-      "@jianjioffice/pptx-engine/identity": ["../pptx-engine/src/identity.ts"],
-      "@jianjioffice/pptx-engine/background-promote": ["../pptx-engine/src/background-promote.ts"],
-      "@jianjioffice/pptx-engine/chart-subkind": ["../pptx-engine/src/chart-subkind.ts"]
+      "@jianjingoffice/pptx-engine": ["../pptx-engine/src/index.ts"],
+      "@jianjingoffice/pptx-engine/table-grid": ["../pptx-engine/src/table-grid.ts"],
+      "@jianjingoffice/pptx-engine/identity": ["../pptx-engine/src/identity.ts"],
+      "@jianjingoffice/pptx-engine/background-promote": [
+        "../pptx-engine/src/background-promote.ts"
+      ],
+      "@jianjingoffice/pptx-engine/chart-subkind": ["../pptx-engine/src/chart-subkind.ts"]
     }
   },
   "include": ["src", "tests"]

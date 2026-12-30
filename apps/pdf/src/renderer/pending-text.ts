@@ -1,4 +1,4 @@
-import { foldCase } from '@jianjioffice/ui'
+import { foldCase } from '@jianjingoffice/ui'
 import type { TextEditInput } from '../shared/ipc'
 import { rangeRects } from './search'
 import type { IndexedItem, PageEntry } from './search'

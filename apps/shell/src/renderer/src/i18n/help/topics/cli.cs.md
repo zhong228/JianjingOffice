@@ -1,18 +1,17 @@
 # Příkazová řádka a agenti
 
-Každá instalace obsahuje příkaz `jianjioffice`, který používá stejné enginy jako okno — stejné parsery, stejný zapisovač, stejný vykreslovač. Soubor, který aplikace uloží, a soubor, který zapíše příkaz, je stejný soubor, a kontrola, kterou projde panel AI v aplikaci, projde i příkaz.
+Každá instalace obsahuje příkaz `jianjingoffice`, který používá stejné enginy jako okno — stejné parsery, stejný zapisovač, stejný vykreslovač. Soubor, který aplikace uloží, a soubor, který zapíše příkaz, je stejný soubor, a kontrola, kterou projde panel AI v aplikaci, projde i příkaz.
 
 ```sh
-jianjioffice --help          # every command
-jianjioffice guide slides    # the op reference, for writing your own
+jianjingoffice --help          # every command
+jianjingoffice guide slides    # the op reference, for writing your own
 ```
 
 To je celá plocha na jedné obrazovce — každý příkaz s řádkem, který říká, co dělá, a pak globální přepínače a návratové kódy:
 
-
 ## Získání příkazu
 
-V macOS i Windows je příkaz uvnitř balíčku aplikace. Chcete-li ho volat jménem, spusťte jednou `jianjioffice install-cli`: napojí binárku z balíčku do adresáře na vaší PATH — v macOS `/usr/local/bin`, pokud to není prefix Homebrew (adresáře samotného Homebrew se nikdy nedotýká), jinak do vašeho uživatelského bin — nebo na Windows do uživatelské `PATH`.
+V macOS i Windows je příkaz uvnitř balíčku aplikace. Chcete-li ho volat jménem, spusťte jednou `jianjingoffice install-cli`: napojí binárku z balíčku do adresáře na vaší PATH — v macOS `/usr/local/bin`, pokud to není prefix Homebrew (adresáře samotného Homebrew se nikdy nedotýká), jinak do vašeho uživatelského bin — nebo na Windows do uživatelské `PATH`.
 
 ## Příkazy, které stojí za to znát
 
@@ -30,26 +29,26 @@ V macOS i Windows je příkaz uvnitř balíčku aplikace. Chcete-li ho volat jm�
 | `merge`           | Vyplní zástupné značky `{{key}}` v šabloně `.docx`, `.pptx` nebo `.xlsx`.                                                                                                                                     |
 | `capabilities`    | Označí, které cloudové funkce jsou na tomto počítači nastavené.                                                                                                                                               |
 | `guide`           | Referenční příručka op a návrhové průvodce, vygenerované ze stejných definic, proti kterým executor validuje — takže se nemůže rozejít s tím, co přijímá `apply`. `--json` ji vrátí se schématem každé op.    |
-| `install-cli`     | Umístí `jianjioffice` do `PATH`.                                                                                                                                                                                 |
-| `skill`           | Vypíše programové agenty nalezené na tomto počítači a nainstaluje do nich nebo v nich aktualizuje dovednost JianjiOffice.                                                                                        |
+| `install-cli`     | Umístí `jianjingoffice` do `PATH`.                                                                                                                                                                            |
+| `skill`           | Vypíše programové agenty nalezené na tomto počítači a nainstaluje do nich nebo v nich aktualizuje dovednost JianjingOffice.                                                                                   |
 | `mcp`             | Vystaví každý příkaz jako nástroj Model Context Protocol. Viz **Připojení programového agenta**.                                                                                                              |
 
 ## Úpravy: Docs, Sheets, Slides
 
-`jianjioffice docs`, `jianjioffice sheet` a `jianjioffice slides` čtou a upravují stejnou cestou zápisu, jakou používá aplikace, a sdílejí jednu slovní zásobu: **op** je jediná úprava a **spec** je seznam op aplikovaných v pořadí.
+`jianjingoffice docs`, `jianjingoffice sheet` a `jianjingoffice slides` čtou a upravují stejnou cestou zápisu, jakou používá aplikace, a sdílejí jednu slovní zásobu: **op** je jediná úprava a **spec** je seznam op aplikovaných v pořadí.
 
 ```sh
-jianjioffice sheet read report.xlsx
-jianjioffice slides apply deck.pptx --ops ops.json --dry-run
-jianjioffice docs apply brief.docx --ops ops.json
+jianjingoffice sheet read report.xlsx
+jianjingoffice slides apply deck.pptx --ops ops.json --dry-run
+jianjingoffice docs apply brief.docx --ops ops.json
 ```
 
 `--dry-run` hlásí, co by dávka udělala, a nic nezapíše — to je nejlevnější způsob, jak si spec před použitím ověřit. Panel AI v aplikaci běží přesně na těchto op, takže všechno, co mu můžete zadat, můžete i zapsat skriptem.
 
 ## Model Context Protocol
 
-`jianjioffice mcp` vystaví každý příkaz jako nástroj MCP a `jianjioffice mcp install <agent|all>` jej zaregistruje ve vlastní konfiguraci programového agenta. Této části se týká kapitola **Připojení programového agenta**.
+`jianjingoffice mcp` vystaví každý příkaz jako nástroj MCP a `jianjingoffice mcp install <agent|all>` jej zaregistruje ve vlastní konfiguraci programového agenta. Této části se týká kapitola **Připojení programového agenta**.
 
 ## Co příkaz neumí
 
-Čte a zapisuje soubor. Není to aplikace: není tu okno a dialog aktualizace v aplikaci zde neplatí. Všechno, co potřebuje okno — panel AI, kontrolu kvality vykreslené snímku — musí počkat, než soubor otevřete. `jianjioffice render` vám dá pixely bez něj a `jianjioffice slides` prověří rozvržení prezentace sám.
+Čte a zapisuje soubor. Není to aplikace: není tu okno a dialog aktualizace v aplikaci zde neplatí. Všechno, co potřebuje okno — panel AI, kontrolu kvality vykreslené snímku — musí počkat, než soubor otevřete. `jianjingoffice render` vám dá pixely bez něj a `jianjingoffice slides` prověří rozvržení prezentace sám.

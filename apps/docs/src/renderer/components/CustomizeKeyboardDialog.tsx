@@ -4,10 +4,10 @@
  * template here) or the open document, which then carries the keys in its
  * Customizations part for the commands Word has a name for.
  */
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useEffect, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
-import type { StyleInfo } from '@jianjioffice/docx-engine'
+import type { StyleInfo } from '@jianjingoffice/docx-engine'
 import { NONE } from '../../shared/commands'
 import { bindingId, isAssignableChord } from '../../shared/keybindings'
 import { HIGHLIGHT_CSS } from '../editor/marks'

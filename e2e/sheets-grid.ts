@@ -10,7 +10,7 @@ export interface ScreenRect {
 /**
  * Where a cell (0-based) is on screen, asked of the grid engine. Fixed pixel offsets do not
  * hold: 100% draws at a ratio of 0.75 on a Mac and 1 elsewhere, and a workbook brings its own
- * column widths. The spec must set JIANJIOFFICE_DEBUG_HOOKS=1 before it launches the app.
+ * column widths. The spec must set JIANJINGOFFICE_DEBUG_HOOKS=1 before it launches the app.
  */
 export async function cellRect(page: Page, row: number, column: number): Promise<ScreenRect> {
   return page.evaluate(
@@ -35,12 +35,12 @@ export async function cellRect(page: Page, row: number, column: number): Promise
       }
       const debug = (
         window as unknown as {
-          __jianjiofficeDebug?: {
+          __jianjingofficeDebug?: {
             univerAPI: { getActiveWorkbook(): { getActiveSheet(): Sheet } }
           }
         }
-      ).__jianjiofficeDebug
-      if (!debug) throw new Error('cellRect needs JIANJIOFFICE_DEBUG_HOOKS=1 before launch')
+      ).__jianjingofficeDebug
+      if (!debug) throw new Error('cellRect needs JIANJINGOFFICE_DEBUG_HOOKS=1 before launch')
       const canvas = [...document.querySelectorAll('canvas')]
         .map((element) => element.getBoundingClientRect())
         .find((rect) => rect.width > 500 && rect.height > 300)

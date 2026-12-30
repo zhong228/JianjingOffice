@@ -4,8 +4,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { sanitizeLabel } from '@jianjioffice/agent-core/redact-core'
-import { LANGS, type Lang } from '@jianjioffice/i18n'
+import { sanitizeLabel } from '@jianjingoffice/agent-core/redact-core'
+import { LANGS, type Lang } from '@jianjingoffice/i18n'
 import { RedactDialog, type RedactDialogProps } from '../src/RedactDialog'
 import { REDACT_LABELS } from '../src/strings-redact'
 

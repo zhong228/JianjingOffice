@@ -65,7 +65,7 @@ const tableDialog = (page: Page) =>
 
 test('Table Properties measures a column in percent and keeps cell options behind Options, Page Number Format restarts numbering', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-parity-m-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-parity-m-')))
   const docPath = join(dir, 'table.docx')
   writeFileSync(
     docPath,
@@ -198,7 +198,7 @@ test('Table Properties measures a column in percent and keeps cell options behin
 
 test('Table Properties sets, saves and clears the preferred width of the table', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-table-width-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-table-width-')))
   const docPath = join(dir, 'width.docx')
   writeFileSync(docPath, await docxWith(TABLE + para('after the table') + sectPr()))
   const { launched, page } = await openDoc(docPath, 'after the table')
@@ -249,7 +249,7 @@ test('Table Properties sets, saves and clears the preferred width of the table',
 
 test('Word Count adds footnotes on request, Paste Special names its source and result, Protect Document lists Sections', async () => {
   test.setTimeout(240_000)
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjioffice-e2e-parity-m-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'jianjingoffice-e2e-parity-m-')))
   const docPath = join(dir, 'notes.docx')
   const zip = await JSZip.loadAsync(
     await docxWith(

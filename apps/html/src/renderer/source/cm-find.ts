@@ -1,7 +1,7 @@
 import { SearchQuery } from '@codemirror/search'
 import { EditorState, RangeSetBuilder, StateEffect, StateField, type Text } from '@codemirror/state'
 import { Decoration, EditorView, type DecorationSet } from '@codemirror/view'
-import type { FindOptions } from '@jianjioffice/ui'
+import type { FindOptions } from '@jianjingoffice/ui'
 
 export interface FindRange {
   from: number

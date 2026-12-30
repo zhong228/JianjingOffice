@@ -62,7 +62,7 @@ const middle = async (item: Locator) => {
 
 test('cells copied from a spreadsheet become a diagram that a later copy updates in place', async () => {
   test.setTimeout(150_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-table-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-table-'))
   const empty = join(dir, 'empty.whiteboard')
   const org = join(dir, 'team.csv')
   await writeFile(empty, JSON.stringify(onePage([], 'empty')))
@@ -81,7 +81,7 @@ test('cells copied from a spreadsheet become a diagram that a later copy updates
     const canvas = board.locator('svg.canvas')
     const drawn = (text: string) => canvas.getByText(text, { exact: true })
     const dialog = board.getByRole('dialog', { name: 'Diagram from table' })
-    const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+    const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
     if (await ai.count()) await ai.click()
     const paste = (text: string) =>
       board.evaluate((words) => {

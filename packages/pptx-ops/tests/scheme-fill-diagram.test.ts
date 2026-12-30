@@ -9,7 +9,7 @@ import {
   type OpenedPptx,
   type PassthroughElement,
   resolveSchemePick,
-} from '@jianjioffice/pptx-engine'
+} from '@jianjingoffice/pptx-engine'
 import { runTxn } from '../src/ops/executor'
 import '../src/ops/index'
 

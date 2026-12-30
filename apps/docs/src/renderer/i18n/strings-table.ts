@@ -1,4 +1,4 @@
-import { defineStrings } from '@jianjioffice/i18n'
+import { defineStrings } from '@jianjingoffice/i18n'
 
 const en = {
   ribbonTableStyleOptions: 'Table Style Options',

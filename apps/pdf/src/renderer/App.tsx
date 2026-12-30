@@ -126,7 +126,7 @@ import type { CropFractions, ImageBakeOp } from './image-bake'
 import { removeBackground, type PixelImage } from './cutout'
 import { navAction, shouldHandleDocumentUndo, waitsForDialog } from './keyNav'
 import { rowOfVisIdx, spreadRows, stepPage } from './spread'
-import { zoomStop } from '@jianjioffice/ui/view-control'
+import { zoomStop } from '@jianjingoffice/ui/view-control'
 import {
   captureViewState,
   captureZoomAnchor,
@@ -227,7 +227,7 @@ import {
   isCommandKey,
   type AiAskAnchor,
   NumberSpin,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import { useI18n } from './i18n/locale'
 import { useAutosave } from './useAutosave'
 import { useFontFamilies } from './useFontFamilies'
@@ -355,7 +355,7 @@ import type {
   SavedSnapshot,
   AnnotSelection,
 } from './edit-state'
-import { IconCheck, IconClose } from '@jianjioffice/ui/chrome-icons'
+import { IconCheck, IconClose } from '@jianjingoffice/ui/chrome-icons'
 import { FluentIcon } from './ribbon/fluent-icon'
 import { DocsGlyph, PdfGlyph } from './ribbon/pdf-glyphs'
 
@@ -384,7 +384,7 @@ const STALE_RELOAD_MS = 3000
 
 export default function App() {
   const { lang, t } = useI18n()
-  const collapse = useRibbonCollapse('jianjioffice-pdf-ribbon-collapsed', {
+  const collapse = useRibbonCollapse('jianjingoffice-pdf-ribbon-collapsed', {
     collapse: t('ribbonCollapse'),
     expand: t('ribbonExpand'),
     // ⌥⌘K / Ctrl+Alt+K: the icon-only middle density (docs parity, see #362)
@@ -480,14 +480,14 @@ export default function App() {
   }
   // Persisted so a closed AI panel stays closed on next launch (docs/slides parity)
   const [aiCollapsed, setAiCollapsed] = useState(
-    () => !aiPanelInitiallyOpen('jianjioffice-pdf-show-ai'),
+    () => !aiPanelInitiallyOpen('jianjingoffice-pdf-show-ai'),
   )
   /** the panel setter in the "true = visible" sense the sidebar hook expects */
   const setAiOpen = useCallback((open: boolean) => setAiCollapsed(!open), [])
   // the sidebar switch is a soft hide; it closes the panel when it turns off
   const aiSidebarEnabled = useAiSidebarEnabled(setAiOpen)
   useEffect(() => {
-    rememberAiPanelOpen('jianjioffice-pdf-show-ai', !aiCollapsed)
+    rememberAiPanelOpen('jianjingoffice-pdf-show-ai', !aiCollapsed)
   }, [aiCollapsed])
   /** One-shot prompt pushed by the ribbon AI buttons; the panel auto-runs it (docs preset pattern) */
   const [aiPreset, setAiPreset] = useState<{ text: string; nonce: number } | null>(null)
@@ -501,8 +501,8 @@ export default function App() {
         setAiPreset({ text, nonce: Date.now() })
       }
     }
-    window.addEventListener('jianjioffice:ask-assistant', ask)
-    return () => window.removeEventListener('jianjioffice:ask-assistant', ask)
+    window.addEventListener('jianjingoffice:ask-assistant', ask)
+    return () => window.removeEventListener('jianjingoffice:ask-assistant', ask)
   }, [])
   const [ribbonTab, setRibbonTab] = useState<RibbonTab>('home')
   const [spread, setSpread] = useState<1 | 2>(1)
@@ -1062,10 +1062,10 @@ export default function App() {
     page: number
     lastPage: number
     text: string
-    /** the scope is a region dragged with "Select region for AI" (jianjioffice#3161) */
+    /** the scope is a region dragged with "Select region for AI" (jianjingoffice#3161) */
     region?: AiRegion
   } | null>(null)
-  /** "Select region for AI" (jianjioffice#3161): the next drag on a page becomes the AI scope */
+  /** "Select region for AI" (jianjingoffice#3161): the next drag on a page becomes the AI scope */
   const [aiRegionMode, setAiRegionMode] = useState(false)
   /** the mouseup that ends a region drag must not clear the region it just set */
   const regionCommitRef = useRef(false)
@@ -1526,7 +1526,7 @@ export default function App() {
         }
         // A page that cannot be probed no longer destroys the document: the
         // tile renders as an error placeholder and the rest of the book opens
-        // (jianjioffice#2366 — one broken page deep in a large file used to blank
+        // (jianjingoffice#2366 — one broken page deep in a large file used to blank
         // the whole viewer with the reason only in the console)
         if (probe.failures.length > 0) {
           setFailedPages(new Set(probe.failures.map((f) => f.page)))
@@ -2204,9 +2204,11 @@ export default function App() {
     el.scrollTop = rowTop(rowOfVis(target - 1)) - PAGE_GAP / 2
   }
 
-  // jianjioffice CLI (`open --page`, `selection`): the shell evaluates this hook
+  // jianjingoffice CLI (`open --page`, `selection`): the shell evaluates this hook
   useEffect(() => {
-    ;(window as unknown as Record<string, unknown>).__jianjiofficeControl = (req: ControlRequest) =>
+    ;(window as unknown as Record<string, unknown>).__jianjingofficeControl = (
+      req: ControlRequest,
+    ) =>
       handlePdfControl(req, {
         loaded: doc !== null,
         pageCount,
@@ -8830,7 +8832,7 @@ export default function App() {
         {/* dock wrapper animates the width between panel and rail (docs-style 180ms ease);
               the panel stays mounted while collapsed so the chat history survives */}
         {/* collapsed, the panel leaves no rail behind (as in Docs): the ribbon's
-            JianjiOffice AI button reopens it */}
+            JianjingOffice AI button reopens it */}
         <div className={`ai-dock${aiCollapsed ? ' collapsed ai-dock-off' : ''}`}>
           <AiPanel
             api={aiApi}

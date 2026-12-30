@@ -18,7 +18,7 @@ import { blockIdAtSelection, initialPrintPageIndex, pageBlockIds } from '../prin
 import { parsePrintRange } from '../print-range'
 import { planPrintTurns, type SheetPx } from '../print-turn'
 import { clearPrintZoom, setPrintZoom } from '../print-zoom'
-import { NumberSpin } from '@jianjioffice/ui'
+import { NumberSpin } from '@jianjingoffice/ui'
 import { useModalKeys } from './modal-keys'
 
 type RangeMode = 'all' | 'current' | 'custom'

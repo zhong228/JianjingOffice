@@ -12,10 +12,10 @@ vi.mock('node:os', async (importOriginal) => {
 
 import {
   FRESH_AUTH_REQUIRED,
-  jianjiofficeLogout,
-  resetJianjiOfficeAuthCache,
-  setJianjiOfficeLoginOpener,
-} from '../src/jianjioffice-auth'
+  jianjingofficeLogout,
+  resetJianjingOfficeAuthCache,
+  setJianjingOfficeLoginOpener,
+} from '../src/jianjingoffice-auth'
 import {
   GskAuthError,
   gskApiKey,
@@ -27,18 +27,18 @@ import {
   resetGskRejectedKeys,
 } from '../src/gsk'
 
-const AUTH_URL = `https://jianjioffice.invalid/api/office_addin_auth/verify?code=${'a'.repeat(64)}`
+const AUTH_URL = `https://jianjingoffice.invalid/api/office_addin_auth/verify?code=${'a'.repeat(64)}`
 
 let dir: string
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'gsk-reauth-'))
   home.dir = dir
-  process.env.JIANJIOFFICE_AUTH_DIR = dir
+  process.env.JIANJINGOFFICE_AUTH_DIR = dir
   process.env.GSK_CLI_PATH = '/fake/gsk.js'
   delete process.env.GSK_API_KEY
   delete process.env.AI_SEARCH_DISABLE_GSK
-  resetJianjiOfficeAuthCache()
+  resetJianjingOfficeAuthCache()
   resetGskRejectedKeys()
   writeFileSync(
     join(dir, 'auth.json'),
@@ -48,12 +48,12 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals()
-  setJianjiOfficeLoginOpener(null)
-  resetJianjiOfficeAuthCache()
+  setJianjingOfficeLoginOpener(null)
+  resetJianjingOfficeAuthCache()
   resetGskRejectedKeys()
   rmSync(dir, { recursive: true, force: true })
   home.dir = ''
-  delete process.env.JIANJIOFFICE_AUTH_DIR
+  delete process.env.JIANJINGOFFICE_AUTH_DIR
   delete process.env.GSK_CLI_PATH
 })
 
@@ -127,8 +127,8 @@ describe('gsk CLI 401 recovery', () => {
   }
 
   function sharedLogin(): string {
-    const config = join(dir, '.jianjioffice-tool-cli', 'config.json')
-    mkdirSync(join(dir, '.jianjioffice-tool-cli'), { recursive: true })
+    const config = join(dir, '.jianjingoffice-tool-cli', 'config.json')
+    mkdirSync(join(dir, '.jianjingoffice-tool-cli'), { recursive: true })
     writeFileSync(config, JSON.stringify({ api_key: 'gsk-other-app', key_name: 'other app' }))
     return config
   }
@@ -138,7 +138,7 @@ describe('gsk CLI 401 recovery', () => {
     const before = readFileSync(config, 'utf-8')
     const log = fakeCli()
     rmSync(join(dir, 'auth.json'))
-    resetJianjiOfficeAuthCache()
+    resetJianjingOfficeAuthCache()
 
     expect(gskApiKey()).toBe('')
     expect(hasGskAuth()).toBe(false)
@@ -147,13 +147,13 @@ describe('gsk CLI 401 recovery', () => {
     expect(readFileSync(config, 'utf-8')).toBe(before)
   })
 
-  it('does not resume billing through the shared login after JianjiOffice sign-out', async () => {
+  it('does not resume billing through the shared login after JianjingOffice sign-out', async () => {
     const config = sharedLogin()
     const before = readFileSync(config, 'utf-8')
     const log = fakeCli()
     stubServer(() => response({ status: 0 }))
 
-    await jianjiofficeLogout()
+    await jianjingofficeLogout()
 
     expect(gskApiKey()).toBe('')
     expect(hasGskAuth()).toBe(false)
@@ -165,7 +165,7 @@ describe('gsk CLI 401 recovery', () => {
   it('never spawns an unauthenticated CLI even without a shared config file', async () => {
     const log = fakeCli()
     rmSync(join(dir, 'auth.json'))
-    resetJianjiOfficeAuthCache()
+    resetJianjingOfficeAuthCache()
 
     await expect(gskWebSearch('q')).rejects.toBeInstanceOf(GskAuthError)
 
@@ -219,7 +219,7 @@ describe('noteGskCallFailure (LLM proxy chat/stream)', () => {
       stubServer(() => response({ detail: FRESH_AUTH_REQUIRED }, 403))
       expect(gskApiKey()).toBe('gsk-env')
       noteGskCallFailure('gsk-env', 'HTTP 401: Unauthorized')
-      // falls through to JianjiOffice's own (still valid) key
+      // falls through to JianjingOffice's own (still valid) key
       expect(gskApiKey()).toBe('gsk-expired')
     } finally {
       delete process.env.GSK_API_KEY
@@ -231,7 +231,7 @@ describe('passive calls', () => {
   it('a 401 from a background call drops the key without opening the browser', async () => {
     stubServer(() => response({ detail: FRESH_AUTH_REQUIRED }, 403))
     const opener = vi.fn()
-    setJianjiOfficeLoginOpener(opener)
+    setJianjingOfficeLoginOpener(opener)
     await expect(noteGskKeyRejected('gsk-expired', { allowLogin: false })).resolves.toBe(
       'login_required',
     )

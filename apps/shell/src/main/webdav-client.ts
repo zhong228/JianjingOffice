@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto'
 
 /**
  * Lightweight WebDAV client built on Node built-ins; no extra SDK or app credentials required.
- * The user copies the endpoint and secret from their cloud client; JianjiOffice talks directly to it and keeps credentials on this device.
+ * The user copies the endpoint and secret from their cloud client; JianjingOffice talks directly to it and keeps credentials on this device.
  */
 
 export class CloudSyncError extends Error {
@@ -67,9 +67,10 @@ export function normalizeWebDavUrl(raw: string): string {
 }
 
 function tagValue(block: string, tag: string): string {
-  const match = new RegExp(`<(?:[\\w-]+:)?${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:[\\w-]+:)?${tag}>`, 'i').exec(
-    block,
-  )
+  const match = new RegExp(
+    `<(?:[\\w-]+:)?${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:[\\w-]+:)?${tag}>`,
+    'i',
+  ).exec(block)
   return match ? match[1].trim() : ''
 }
 
@@ -95,12 +96,15 @@ function parseMultistatus(xml: string): {
     const block = match[1]
     const rawHref = tagValue(block, 'href')
     if (!rawHref) continue
-    const path = decodeHref(rawHref.startsWith('http://') || rawHref.startsWith('https://')
-      ? new URL(rawHref).pathname
-      : rawHref)
+    const path = decodeHref(
+      rawHref.startsWith('http://') || rawHref.startsWith('https://')
+        ? new URL(rawHref).pathname
+        : rawHref,
+    )
     const name = path.replace(/\/+$/, '').split('/').pop() ?? ''
     const resourcetype = tagValue(block, 'resourcetype')
-    const isDir = new RegExp(`<(?:[\\w-]+:)?collection\\b`, 'i').test(resourcetype) || path.endsWith('/')
+    const isDir =
+      new RegExp(`<(?:[\\w-]+:)?collection\\b`, 'i').test(resourcetype) || path.endsWith('/')
     const mtimeRaw = tagValue(block, 'getlastmodified')
     const mtimeMs = mtimeRaw ? Date.parse(mtimeRaw) || 0 : 0
     const sizeRaw = tagValue(block, 'getcontentlength')
@@ -109,7 +113,13 @@ function parseMultistatus(xml: string): {
     const quotaUsed = tagValue(block, 'quota-used-bytes')
     if (quotaAvail) quotaAvailableBytes = Number(quotaAvail) || 0
     if (quotaUsed) quotaUsedBytes = Number(quotaUsed) || 0
-    items.push({ name, path: isDir && !path.endsWith('/') ? `${path}/` : path, isDir, mtimeMs, sizeBytes })
+    items.push({
+      name,
+      path: isDir && !path.endsWith('/') ? `${path}/` : path,
+      isDir,
+      mtimeMs,
+      sizeBytes,
+    })
   }
   return { items, quotaAvailableBytes, quotaUsedBytes }
 }
@@ -160,7 +170,7 @@ export class WebDavClient implements CloudRemote {
         method,
         headers: {
           Authorization: this.authHeader,
-          'User-Agent': 'JianjiOffice/0.2',
+          'User-Agent': 'JianjingOffice/0.2',
           ...headers,
         },
         body,
@@ -221,7 +231,8 @@ export class WebDavClient implements CloudRemote {
   /** Upload a local file */
   async putFile(segments: readonly string[], localPath: string): Promise<void> {
     const data = await readFile(localPath)
-    const contentType = CONTENT_TYPES[extname(localPath).toLowerCase()] ?? 'application/octet-stream'
+    const contentType =
+      CONTENT_TYPES[extname(localPath).toLowerCase()] ?? 'application/octet-stream'
     await this.request('PUT', this.urlFor(segments), { 'Content-Type': contentType }, data)
   }
 

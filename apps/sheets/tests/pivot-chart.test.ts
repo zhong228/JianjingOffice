@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
-import { buildPivotChartData } from '@jianjioffice/xlsx-gateway/domain/pivot-chart'
+import { buildPivotChartData } from '@jianjingoffice/xlsx-gateway/domain/pivot-chart'
 import {
   parsePivotDefinition,
   type PivotDefinition,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-pivot'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-pivot'
 import {
   createBufferEntrySource,
   planCellEditsToXlsx,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
-import type { SheetVisualAddition } from '@jianjioffice/xlsx-gateway/gateway/xlsx-gateway'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
+import type { SheetVisualAddition } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-gateway'
 import { buildEditFixture } from './fixture-builder'
 
 /// Minimal pivot definition: single row field (Region: East/West/South) + Sum of Sales,

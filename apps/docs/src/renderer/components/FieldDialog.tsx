@@ -14,7 +14,7 @@ import {
   numericSwitch,
 } from '../editor/field-switches'
 import { useI18n } from '../i18n/locale'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { isSubmitEnter, useModalKeys } from './modal-keys'
 
 interface SwitchChoice {

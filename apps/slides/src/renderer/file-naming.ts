@@ -1,6 +1,6 @@
 /**
  * Model file naming for the slides editor: the app-side half of
- * `suggestFileName` (`@jianjioffice/ui`).
+ * `suggestFileName` (`@jianjingoffice/ui`).
  *
  * ## The text is the projected text
  *
@@ -25,8 +25,8 @@
  * name, the localized "Untitled presentation" the main process produces in
  * `pickDraftPath`.
  */
-import type { RenderSlide } from '@jianjioffice/pptx-render'
-import { suggestFileName } from '@jianjioffice/ui'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
+import { suggestFileName } from '@jianjingoffice/ui'
 import { textForModel } from './ai/redact-view'
 
 /**

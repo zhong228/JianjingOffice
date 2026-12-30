@@ -6,7 +6,7 @@
  * this only sends back the whole new list.
  */
 import React, { useState } from 'react'
-import { fieldLabel } from '@jianjioffice/ui'
+import { fieldLabel } from '@jianjingoffice/ui'
 import { useModalDialog } from './modal-dialog'
 import { useI18n } from '../i18n/locale'
 import { slideLabel, slideName } from '../slide-label'

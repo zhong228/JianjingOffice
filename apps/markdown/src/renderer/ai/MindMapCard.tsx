@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { MindMapTreeNode } from '@jianjioffice/agent-core'
+import type { MindMapTreeNode } from '@jianjingoffice/agent-core'
 import {
   countMindMapNodes,
   layoutMindMap,
   MIND_MAP_EXPORT_COLORS,
   MIND_MAP_METRICS,
   type MindMapOrientation,
-} from '@jianjioffice/agent-core/mind-map'
+} from '@jianjingoffice/agent-core/mind-map'
 import { useI18n } from '../i18n/locale'
 
 /**

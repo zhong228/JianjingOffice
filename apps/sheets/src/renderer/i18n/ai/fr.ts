@@ -5,8 +5,8 @@ export const fr = {
   aiEmptyBuildTitle: "Laissez l'IA construire ce classeur pour vous",
   aiEmptyBuildBody:
     "Décrivez le tableau, les données ou le graphique voulu — l'IA les crée directement.",
-  aiGskLoginBtn: 'Se connecter à JianjiOffice',
-  aiGskLoginOk: 'Connecté à JianjiOffice',
+  aiGskLoginBtn: 'Se connecter à JianjingOffice',
+  aiGskLoginOk: 'Connecté à JianjingOffice',
   aiUndelivered: 'Non envoyé',
   aiRetry: 'Réessayer',
   aiOpenAssistant: "Ouvrir l'assistant IA",
@@ -63,13 +63,13 @@ export const fr = {
   aiFileTooltip:
     "SHA-256 {sha}\nL'enregistrement ne réécrit que les entrées modifiées ; tout le reste est conservé.",
   aiFileMeta: '{sheets} feuilles · {entries} entrées',
-  aiJianjiOfficeAccount: 'Compte JianjiOffice',
+  aiJianjingOfficeAccount: 'Compte JianjingOffice',
   aiAccountChecking: 'Vérification…',
   aiLoggedIn: 'Connecté',
   aiLoggedInAs: 'Connecté : {email}',
-  aiNotLoggedIn: 'Non connecté (les fonctions IA nécessitent un compte JianjiOffice)',
+  aiNotLoggedIn: 'Non connecté (les fonctions IA nécessitent un compte JianjingOffice)',
   aiWaitingBrowserLogin: 'En attente de la connexion dans le navigateur…',
-  aiLoginJianjiOffice: 'Se connecter à JianjiOffice',
+  aiLoginJianjingOffice: 'Se connecter à JianjingOffice',
   aiModel: 'Modèle',
   aiCancel: 'Annuler',
   aiSave: 'Enregistrer',
@@ -81,8 +81,7 @@ export const fr = {
   aiOverloadedError: "Le service d'IA est actuellement surchargé — réessayez dans un instant",
   aiNetworkError:
     'Problème réseau : impossible de joindre le service IA. Vérifiez votre connexion et réessayez',
-  aiCreditsExhausted:
-    'AI quota exhausted — configure your own API key in Settings',
+  aiCreditsExhausted: 'AI quota exhausted — configure your own API key in Settings',
   aiToolWorkbookContext: 'Lire les informations du classeur',
   aiToolReadRange: 'Lire la plage',
   aiToolReadRangeOf: 'Lire la plage {range}',

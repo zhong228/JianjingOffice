@@ -7,7 +7,7 @@ import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 test('objects copied on one whiteboard paste onto another', async () => {
   test.setTimeout(120_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-whiteboard-paste-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-whiteboard-paste-'))
   const box = (id: string, x: number) => ({
     id,
     type: 'rectangle',
@@ -46,7 +46,7 @@ test('objects copied on one whiteboard paste onto another', async () => {
     const first = await waitForPageWithUrl(launched.app, '://whiteboard/')
     const shell = await waitForPageWithUrl(launched.app, 'shell/out')
     const closeAi = async (board: typeof first) => {
-      const ai = board.locator('button[aria-label="JianjiOffice"][aria-pressed="true"]')
+      const ai = board.locator('button[aria-label="JianjingOffice"][aria-pressed="true"]')
       if (await ai.count()) await ai.click()
     }
     await expect(first.locator('[data-shape]')).toHaveCount(3)

@@ -3,7 +3,7 @@ import {
   type StyleInfo,
   type ThemeColors,
   type ThemeFonts,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 
 /** Word's quick styles read once per theme */
 let cached: {

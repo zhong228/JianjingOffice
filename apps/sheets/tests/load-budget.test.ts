@@ -97,7 +97,7 @@ describe('load decisions', () => {
     expect(fitsFullLoad(counts)).toBe(false)
   })
 
-  it('style-only blanks below the data do not deny the offer (jianjioffice#1927)', () => {
+  it('style-only blanks below the data do not deny the offer (jianjingoffice#1927)', () => {
     const counts = workbookCellCounts([
       {
         rowCount: 61_000,

@@ -2,7 +2,7 @@
  * Shapes shared by the Sheets ribbon's hand-drawn glyphs (sheet-glyphs-*.tsx),
  * so every page, grid and book lines up across the tabs the way Excel's own
  * set does. Same format and rules as the shared Word glyphs
- * (@jianjioffice/ui/word-glyph): 16 units drawn at 16px or 32 units at 32px, one
+ * (@jianjingoffice/ui/word-glyph): 16 units drawn at 16px or 32 units at 32px, one
  * 1px line on half-unit coordinates, `.wd-f-paper` for every paper surface,
  * badges over a corner with `knock` clearing the gap. The page silhouette is
  * the one the Docs glyphs use, so a page reads the same in every app.

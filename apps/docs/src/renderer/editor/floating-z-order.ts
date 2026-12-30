@@ -1,6 +1,6 @@
 import type { ChainedCommands, Editor } from '@tiptap/core'
 import { NodeSelection, type Transaction } from '@tiptap/pm/state'
-import type { ImageWrap, TextboxDisplay } from '@jianjioffice/docx-engine'
+import type { ImageWrap, TextboxDisplay } from '@jianjingoffice/docx-engine'
 import { selectedBoxIndex } from './selected-box'
 
 const EMU_PER_PX = 9525

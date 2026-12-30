@@ -4,17 +4,17 @@ import {
   MEASUREMENT_UNIT_CHANNELS,
   isMeasurementUnit,
   isMeasurementUnitState,
-} from '@jianjioffice/ui/measurement'
+} from '@jianjingoffice/ui/measurement'
 import {
   AI_MEDIA_PROVIDERS,
   AI_PROVIDERS,
   AI_SEARCH_PROVIDERS,
   getProviderAdapter,
-} from '@jianjioffice/ai-provider/browser'
-import type { AiSettings, CodexModelCatalog } from '@jianjioffice/ai-provider/browser'
-import { installDropOpenBridge } from '@jianjioffice/electron-utils/drop-open'
+} from '@jianjingoffice/ai-provider/browser'
+import type { AiSettings, CodexModelCatalog } from '@jianjingoffice/ai-provider/browser'
+import { installDropOpenBridge } from '@jianjingoffice/electron-utils/drop-open'
 import type { UpdateUiState } from '../shared/update-api'
-import { normalizeAiPanelPrefs } from '@jianjioffice/ui/ai-panel-prefs'
+import { normalizeAiPanelPrefs } from '@jianjingoffice/ui/ai-panel-prefs'
 import type {
   AccountLoginEvent,
   AccountStatus,
@@ -33,7 +33,7 @@ import type {
   FileSearchRerank,
   FileSearchSettings,
 } from '../shared/home-api'
-import type { ProjectApi } from '@jianjioffice/project-store'
+import type { ProjectApi } from '@jianjingoffice/project-store'
 import { HOME_CHANNELS } from '../shared/home-api'
 import {
   VOICE_SHELL_CHANNELS,
@@ -721,10 +721,10 @@ const homeApi: HomeApi = {
     await ipcRenderer.invoke('ai:set-settings', settings)
   },
   getAiProviders() {
-    return AI_PROVIDERS.filter((meta) => meta.id !== 'jianjioffice').map((meta) => {
+    return AI_PROVIDERS.filter((meta) => meta.id !== 'jianjingoffice').map((meta) => {
       let defaultBaseUrl = ''
-      // jianjioffice routes by model and custom has no default — both stay ''
-      if (meta.id !== 'jianjioffice' && !meta.needsBaseUrl && !meta.needsCliPath) {
+      // jianjingoffice routes by model and custom has no default — both stay ''
+      if (meta.id !== 'jianjingoffice' && !meta.needsBaseUrl && !meta.needsCliPath) {
         defaultBaseUrl = getProviderAdapter(meta.id).resolveEndpoint({
           apiKey: '',
           model: meta.defaultModel,
@@ -797,7 +797,7 @@ contextBridge.exposeInMainWorld('aiOffice', homeApi)
  * Model file naming.
  *
  * The same channel the editor apps expose under this name, so the shared
- * client (`@jianjioffice/ui`) finds one bridge wherever it runs.
+ * client (`@jianjingoffice/ui`) finds one bridge wherever it runs.
  *
  * A global of its own rather than part of `aiOffice`: `aiOffice` is the
  * shell's home API, and an editor window that reused the name would shadow it
@@ -900,7 +900,11 @@ const cloudSyncApi: CloudSyncApi = {
     await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.sendSmsCode, phone)
   },
   async verifySmsCode(phone, code) {
-    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.verifySmsCode, phone, code)) as CloudSyncStatus
+    return (await ipcRenderer.invoke(
+      CLOUD_SYNC_CHANNELS.verifySmsCode,
+      phone,
+      code,
+    )) as CloudSyncStatus
   },
   async openWebPage() {
     await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.openWebPage)
@@ -1043,7 +1047,7 @@ const voiceShellApi: VoiceShellApi = {
     return () => ipcRenderer.removeListener(VOICE_SHELL_CHANNELS.prefsChanged, listener)
   },
 }
-contextBridge.exposeInMainWorld('jianjiofficeVoiceShell', voiceShellApi)
+contextBridge.exposeInMainWorld('jianjingofficeVoiceShell', voiceShellApi)
 
 // open documents dragged from the OS anywhere over Home or the tab strip
 installDropOpenBridge((target) => {

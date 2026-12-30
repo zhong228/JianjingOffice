@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import JSZip from 'jszip'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 // Past the cell count a workbook can load in full, so the filter runs on the file.
 const DATA_ROWS = 260_000
@@ -82,7 +82,7 @@ interface Debug {
 const cellText = (page: Page, row: number, column: number): Promise<string | null> =>
   page.evaluate(
     ([r, c]) => {
-      const debug = (window as unknown as { __jianjiofficeDebug: Debug }).__jianjiofficeDebug
+      const debug = (window as unknown as { __jianjingofficeDebug: Debug }).__jianjingofficeDebug
       const data = debug.univerAPI
         .getActiveWorkbook()
         .getActiveSheet()
@@ -95,7 +95,7 @@ const cellText = (page: Page, row: number, column: number): Promise<string | nul
 
 const filteredOutCount = (page: Page): Promise<number> =>
   page.evaluate((rows) => {
-    const debug = (window as unknown as { __jianjiofficeDebug: Debug }).__jianjiofficeDebug
+    const debug = (window as unknown as { __jianjingofficeDebug: Debug }).__jianjingofficeDebug
     const sheet = debug.univerAPI.getActiveWorkbook().getActiveSheet().getSheet()
     let hidden = 0
     for (let row = 1; row <= rows; row += 1) if (sheet.isRowFiltered(row)) hidden += 1
@@ -104,13 +104,13 @@ const filteredOutCount = (page: Page): Promise<number> =>
 
 const rowFiltered = (page: Page, row: number): Promise<boolean> =>
   page.evaluate((index) => {
-    const debug = (window as unknown as { __jianjiofficeDebug: Debug }).__jianjiofficeDebug
+    const debug = (window as unknown as { __jianjingofficeDebug: Debug }).__jianjingofficeDebug
     return debug.univerAPI.getActiveWorkbook().getActiveSheet().getSheet().isRowFiltered(index)
   }, row)
 
 async function openRegionFilter(page: Page): Promise<void> {
   await page.evaluate(async () => {
-    const debug = (window as unknown as { __jianjiofficeDebug: Debug }).__jianjiofficeDebug
+    const debug = (window as unknown as { __jianjingofficeDebug: Debug }).__jianjingofficeDebug
     const workbook = debug.univerAPI.getActiveWorkbook()
     await debug.univerAPI.executeCommand('sheet.operation.open-filter-panel', {
       unitId: workbook.getId(),
@@ -120,10 +120,10 @@ async function openRegionFilter(page: Page): Promise<void> {
   })
 }
 
-test.describe('sheets: a filter on a workbook too large to load in full (jianjioffice#2926)', () => {
+test.describe('sheets: a filter on a workbook too large to load in full (jianjingoffice#2926)', () => {
   test('filters on the file, and scrolling the filtered sheet shows the rows that match', async () => {
     test.setTimeout(240_000)
-    const scratch = await mkdtemp(join(tmpdir(), 'jianjioffice-large-filter-'))
+    const scratch = await mkdtemp(join(tmpdir(), 'jianjingoffice-large-filter-'))
     const fixture = join(scratch, 'large-filter.xlsx')
     await writeFixture(fixture)
     const launched = await launchShell({
@@ -134,7 +134,7 @@ test.describe('sheets: a filter on a workbook too large to load in full (jianjio
     try {
       const sheets = await waitForPageWithUrl(launched.app, '://sheets/')
       await sheets.waitForFunction(
-        () => Boolean((window as unknown as Record<string, unknown>).__jianjiofficeDebug),
+        () => Boolean((window as unknown as Record<string, unknown>).__jianjingofficeDebug),
         null,
         { timeout: 60_000 },
       )
@@ -174,7 +174,7 @@ test.describe('sheets: a filter on a workbook too large to load in full (jianjio
       // a row run of its own between filtered-out rows.
       const target = 200_001
       await sheets.evaluate((row) => {
-        const debug = (window as unknown as { __jianjiofficeDebug: Debug }).__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: Debug }).__jianjingofficeDebug
         debug.univerAPI.getActiveWorkbook().getActiveSheet().scrollToCell(row, 0)
       }, target)
       await expect(async () => {
@@ -188,7 +188,7 @@ test.describe('sheets: a filter on a workbook too large to load in full (jianjio
 
       // the panel hangs off the header cell, so bring the header back first
       await sheets.evaluate(() => {
-        const debug = (window as unknown as { __jianjiofficeDebug: Debug }).__jianjiofficeDebug
+        const debug = (window as unknown as { __jianjingofficeDebug: Debug }).__jianjingofficeDebug
         debug.univerAPI.getActiveWorkbook().getActiveSheet().scrollToCell(0, 0)
       })
       await expect(async () => {

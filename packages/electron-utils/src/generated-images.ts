@@ -1,5 +1,5 @@
 /// Local store for AI-generated images that arrive as bytes (BYOK image
-/// providers answer with base64, unlike the JianjiOffice CDN URLs the insert
+/// providers answer with base64, unlike the JianjingOffice CDN URLs the insert
 /// pipelines were built around). The bytes are written to a fixed temp
 /// directory and handed back as a file:// URL, which is the only file:// shape
 /// fetchRemoteImage accepts — anything outside this directory stays refused.
@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { GENERATED_IMAGE_FILE_RE } from './generated-image-url'
 
-export const GENERATED_IMAGE_DIR = join(tmpdir(), 'jianjioffice-ai-images')
+export const GENERATED_IMAGE_DIR = join(tmpdir(), 'jianjingoffice-ai-images')
 
 const MIME_BY_EXT: Record<string, string> = {
   png: 'image/png',

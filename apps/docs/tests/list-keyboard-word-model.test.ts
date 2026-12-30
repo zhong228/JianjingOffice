@@ -6,7 +6,7 @@
  */
 import { Editor } from '@tiptap/core'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { NumberingDef } from '@jianjioffice/docx-engine'
+import type { NumberingDef } from '@jianjingoffice/docx-engine'
 import { editorExtensions } from '../src/renderer/editor/extensions'
 import { setAutocorrectPref } from '../src/renderer/autocorrect-pref'
 

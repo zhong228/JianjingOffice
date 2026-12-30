@@ -4,7 +4,7 @@ import {
   buildPivotLayout,
   PivotLayoutError,
   pivotOutputArea,
-} from '@jianjioffice/xlsx-gateway/domain/pivot-layout'
+} from '@jianjingoffice/xlsx-gateway/domain/pivot-layout'
 import { readPivotSourceGrid } from '../src/renderer/workbook-ops'
 
 const GRID = [

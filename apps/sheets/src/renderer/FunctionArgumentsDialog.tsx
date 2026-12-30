@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { dialogTitle, Dropdown } from '@jianjioffice/ui'
+import { dialogTitle, Dropdown } from '@jianjingoffice/ui'
 
 import {
   buildFunctionCall,
@@ -46,7 +46,7 @@ export function FunctionArgumentsDialog({
   readonly error: string | null
   readonly onOk: (args: readonly string[]) => void
   readonly onCancel: () => void
-  /** every edit of the arguments, for the target cell's live formula preview (jianjioffice#3172) */
+  /** every edit of the arguments, for the target cell's live formula preview (jianjingoffice#3172) */
   readonly onArgsChange?: (args: readonly string[]) => void
 }): React.JSX.Element {
   const { t } = useI18n()
@@ -55,7 +55,7 @@ export function FunctionArgumentsDialog({
   const [collapsed, setCollapsed] = useState(false)
   const [previews, setPreviews] = useState<ReadonlyMap<string, string>>(new Map())
   /// Linked workbooks of the edited file: open ones take a grid pick through
-  /// another tab, closed ones a typed range (jianjioffice#2109).
+  /// another tab, closed ones a typed range (jianjingoffice#2109).
   const [pickTargets, setPickTargets] = useState<readonly ExternalPickTarget[]>([])
   const [pickingName, setPickingName] = useState<string | null>(null)
   const [typedSheets, setTypedSheets] = useState<ReadonlyMap<number, string>>(new Map())

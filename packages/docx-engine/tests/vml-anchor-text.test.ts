@@ -19,7 +19,7 @@ async function firstBlock(bodyXml: string) {
   return doc.blocks[0]!
 }
 
-describe('text and shapes of a VML anchor paragraph (jianjioffice#3319)', () => {
+describe('text and shapes of a VML anchor paragraph (jianjingoffice#3319)', () => {
   it('draws a filled rect that carries a bare v:imagedata', async () => {
     const block = await firstBlock(
       `<w:p>${pict(

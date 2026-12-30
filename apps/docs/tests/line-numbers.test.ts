@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
-import type { LineNumbering, SectionInfo } from '@jianjioffice/docx-engine'
+import type { LineNumbering, SectionInfo } from '@jianjingoffice/docx-engine'
 import {
   columnAt,
   columnLefts,

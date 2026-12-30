@@ -7,7 +7,7 @@ import {
   runPictureAltOf,
   type TabStop,
   type TocEntry,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { isEastAsianFontName } from '../font-list'
 import { t } from '../i18n/locale'
 import { selectedParagraphRanges } from '../editor/multi-select'
@@ -249,7 +249,7 @@ function validateTarget(target: unknown, where: string): string | null {
     }
   }
   if (tg.scope !== undefined && tg.scope !== 'selection' && tg.scope !== 'document') {
-    return `${where}: scope ${JSON.stringify(tg.scope)} is not available in this editor, which edits body blocks ("selection" or "document"); headers, footers and comments are reached by findReplace in \`jianjioffice docs apply\` on a saved file`
+    return `${where}: scope ${JSON.stringify(tg.scope)} is not available in this editor, which edits body blocks ("selection" or "document"); headers, footers and comments are reached by findReplace in \`jianjingoffice docs apply\` on a saved file`
   }
   const hasCondition =
     tg.nodeType !== undefined ||
@@ -1073,7 +1073,7 @@ function runFindReplace(op: Op, env: RunEnv): OpResult {
     //    block with none is the document's own text, and a `{{token}}` in it
     //    is content to be filled in rather than a marker of ours — a mail
     //    merge template is the normal case, and policing it is what stopped
-    //    `jianjioffice merge` from filling a docx at all. Where a block is
+    //    `jianjingoffice merge` from filling a docx at all. Where a block is
     //    policed, the whole `{{...}}` bag has to match, so a marker cannot be
     //    renamed, split, or shadowed by a token the model invented.
     //

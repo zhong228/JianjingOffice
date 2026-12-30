@@ -15,11 +15,11 @@ export const tr = {
   micOffState: 'Mikrofon kapalı — başlatmak için tıklayın',
   noDocument: 'Açık belge yok',
   fastNotReady:
-    'Hızlı model ayarlanmamış. JianjiOffice\u2019a giriş yapın veya Ayarlar \u203a Genel \u203a Sesle kontrol modelleri bölümünde doldurun.',
+    'Hızlı model ayarlanmamış. JianjingOffice\u2019a giriş yapın veya Ayarlar \u203a Genel \u203a Sesle kontrol modelleri bölümünde doldurun.',
   asrNotReady:
-    'Konuşma tanıma ayarlanmamış, bu yüzden yalnızca yazılan komutlar çalışır. JianjiOffice\u2019a giriş yapın veya Ayarlar \u203a Genel \u203a Sesle kontrol modelleri bölümünde doldurun.',
+    'Konuşma tanıma ayarlanmamış, bu yüzden yalnızca yazılan komutlar çalışır. JianjingOffice\u2019a giriş yapın veya Ayarlar \u203a Genel \u203a Sesle kontrol modelleri bölümünde doldurun.',
   ttsNotReady:
-    'Sesli yanıtlar ayarlanmamış, bu yüzden yanıtlar yalnızca metin olarak gösterilir. JianjiOffice\u2019a giriş yapın veya Ayarlar \u203a Genel \u203a Sesle kontrol modelleri bölümünde doldurun.',
+    'Sesli yanıtlar ayarlanmamış, bu yüzden yanıtlar yalnızca metin olarak gösterilir. JianjingOffice\u2019a giriş yapın veya Ayarlar \u203a Genel \u203a Sesle kontrol modelleri bölümünde doldurun.',
   micDenied: 'Mikrofon erişimi reddedildi.',
   micMissing: 'Mikrofon bulunamadı. Bir mikrofon bağlayıp yeniden deneyin.',
   micBusy: 'Mikrofon açılamadı. Başka bir uygulama kullanıyor olabilir.',
@@ -56,26 +56,26 @@ export const tr = {
   asr: 'Konuşma tanıma',
   tts: 'Sesli yanıtlar',
   fast: 'Hızlı model',
-  jianjioffice: 'JianjiOffice',
+  jianjingoffice: 'JianjingOffice',
   main: 'Ana model',
   custom: 'Özel (OpenAI uyumlu)',
   voice: 'Ses',
-  asrJianjiOffice: 'JianjiOffice hesabınız üzerinden, siz konuşurken tanır.',
-  ttsJianjiOffice: 'JianjiOffice hesabınız üzerinden sesler.',
-  fastJianjiOffice:
-    'JianjiOffice hesabınız üzerinden DeepSeek V4.1 Flash Ultra-fast. Her komutu anlar ve eylemi seçer.',
+  asrJianjingOffice: 'JianjingOffice hesabınız üzerinden, siz konuşurken tanır.',
+  ttsJianjingOffice: 'JianjingOffice hesabınız üzerinden sesler.',
+  fastJianjingOffice:
+    'JianjingOffice hesabınız üzerinden DeepSeek V4.1 Flash Ultra-fast. Her komutu anlar ve eylemi seçer.',
   fastMain:
     'AI Modeli bölümünde seçilen modeli kullanır (şu an: {model}). Araç çağrılarını ve görüntü girdisini desteklemelidir; daha yavaş bir model her komutu yavaşlatır.',
   fastMainNone: 'AI Modeli bölümünde henüz ayarlanmış bir model yok.',
   fastMainSignIn:
-    'AI Modeli bölümünde seçilen model JianjiOffice\u2019ın modeli. JianjiOffice\u2019a giriş yapın veya orada başka bir model seçin.',
+    'AI Modeli bölümünde seçilen model JianjingOffice\u2019ın modeli. JianjingOffice\u2019a giriş yapın veya orada başka bir model seçin.',
   asrUrlHint: '/audio/transcriptions sunmalıdır',
   ttsUrlHint: '/audio/speech sunmalıdır',
   fastUrlHint: 'Araç çağrıları ve görüntü girdisiyle /chat/completions sunmalıdır',
   signedOut:
-    'JianjiOffice\u2019a giriş yapmadınız. Üçü için de JianjiOffice\u2019ı kullanmak üzere giriş yapın veya aşağıya kendi sağlayıcılarınızı girin.',
+    'JianjingOffice\u2019a giriş yapmadınız. Üçü için de JianjingOffice\u2019ı kullanmak üzere giriş yapın veya aşağıya kendi sağlayıcılarınızı girin.',
   notSetUp: 'Ayarlanmamış',
-  needsSignIn: 'JianjiOffice\u2019a giriş yapın',
+  needsSignIn: 'JianjingOffice\u2019a giriş yapın',
   needs: 'Ayarlanmamış: {blocks}',
   prefsTitle: 'Sesle denetim tercihleri',
   shortcut: 'Kısayol',

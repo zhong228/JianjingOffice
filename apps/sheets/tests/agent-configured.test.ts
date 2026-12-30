@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultAiSettings } from '@jianjioffice/ai-provider'
+import { defaultAiSettings } from '@jianjingoffice/ai-provider'
 import { agentConfigured, sendRoute } from '../src/ai/agent-configured'
 import {
   isOfflinePrompt,
@@ -14,9 +14,9 @@ describe('agentConfigured', () => {
     expect(agentConfigured(undefined)).toBe(false)
   })
 
-  it('accepts jianjioffice without a stored key (main injects the gsk key)', () => {
+  it('accepts jianjingoffice without a stored key (main injects the gsk key)', () => {
     const settings = defaultAiSettings()
-    expect(settings.provider).toBe('jianjioffice')
+    expect(settings.provider).toBe('jianjingoffice')
     expect(agentConfigured(settings)).toBe(true)
   })
 
@@ -61,7 +61,7 @@ describe('agentConfigured', () => {
   })
 })
 
-// jianjioffice#2967: a provider picked without a key answered every message with
+// jianjingoffice#2967: a provider picked without a key answered every message with
 // the offline planner's syntax hint instead of the missing-key error.
 describe('sendRoute', () => {
   const keyless = () => {

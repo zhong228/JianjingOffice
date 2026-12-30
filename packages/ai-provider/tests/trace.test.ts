@@ -12,7 +12,7 @@ afterEach(() => {
 
 const request = {
   requestId: 'r1',
-  provider: 'jianjioffice',
+  provider: 'jianjingoffice',
   model: 'claude-opus-5-5',
   maxTokens: 32768,
   system: 'sys',
@@ -21,14 +21,14 @@ const request = {
 }
 
 describe('startAiTrace', () => {
-  it('is off without JIANJIOFFICE_AI_TRACE_DIR', () => {
+  it('is off without JIANJINGOFFICE_AI_TRACE_DIR', () => {
     expect(startAiTrace(request, {})).toBeNull()
   })
 
   it('appends one JSON line per turn with the streamed response', () => {
     const dir = mkdtempSync(join(tmpdir(), 'ai-trace-'))
     dirs.push(dir)
-    const env = { JIANJIOFFICE_AI_TRACE_DIR: dir }
+    const env = { JIANJINGOFFICE_AI_TRACE_DIR: dir }
     const a = startAiTrace(request, env)!
     a.onReasoningDelta('think ')
     a.onDelta('Hel')

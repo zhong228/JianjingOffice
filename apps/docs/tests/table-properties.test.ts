@@ -7,7 +7,7 @@ import {
   parseDocx,
   saveDocx,
   upsertStyleXml,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import JSZip from 'jszip'
 import { describe, expect, it, vi } from 'vitest'
 import { buildDocx } from '../../../packages/docx-engine/tests/helpers/build-docx'

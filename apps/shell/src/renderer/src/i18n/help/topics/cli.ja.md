@@ -1,18 +1,17 @@
 # コマンドラインとエージェント
 
-どのインストールにも `jianjioffice` コマンドが含まれ、ウィンドウと同じエンジンを動かします。同じパーサー、同じ書き出し、同じレンダラーです。アプリが保存したファイルとコマンドが書き込むファイルはまったく同じものであり、アプリの AI パネルが通る検査にはコマンドも通ります。
+どのインストールにも `jianjingoffice` コマンドが含まれ、ウィンドウと同じエンジンを動かします。同じパーサー、同じ書き出し、同じレンダラーです。アプリが保存したファイルとコマンドが書き込むファイルはまったく同じものであり、アプリの AI パネルが通る検査にはコマンドも通ります。
 
 ```sh
-jianjioffice --help          # every command
-jianjioffice guide slides    # the op reference, for writing your own
+jianjingoffice --help          # every command
+jianjingoffice guide slides    # the op reference, for writing your own
 ```
 
 画面一つに全体の機能が収まっています — 各コマンドには何をするかの1行が添えられ、続いてグローバルオプションと終了コードです:
 
-
 ## コマンドを用意する
 
-macOS と Windows ではアプリバンドル内に同梱されています。名前で呼ぶには `jianjioffice install-cli` を一度実行します：バンドル内のバイナリを PATH 上のディレクトリにリンクします — macOS では Homebrew プレフィックスでない限り `/usr/local/bin`（Homebrew 自身のディレクトリには決して書き込みません）、それ以外はユーザーの bin へ。Windows ではユーザーの `PATH` にリンクします。
+macOS と Windows ではアプリバンドル内に同梱されています。名前で呼ぶには `jianjingoffice install-cli` を一度実行します：バンドル内のバイナリを PATH 上のディレクトリにリンクします — macOS では Homebrew プレフィックスでない限り `/usr/local/bin`（Homebrew 自身のディレクトリには決して書き込みません）、それ以外はユーザーの bin へ。Windows ではユーザーの `PATH` にリンクします。
 
 ## 覚えておきたいコマンド
 
@@ -30,26 +29,26 @@ macOS と Windows ではアプリバンドル内に同梱されています。�
 | `merge`           | `.docx`、`.pptx`、`.xlsx` のテンプレートの `{{key}}` プレースホルダーを埋めます。                                                                                                                                                    |
 | `capabilities`    | このマシンでクラウド機能がどう設定されているかを報告します。                                                                                                                                                                         |
 | `guide`           | op のリファレンスとデザインガイドです。executor が検証に使うのと同じ定義から生成されるので、`apply` が受け付ける内容からずれることはありません。`--json` を付けると各 op のスキーマ付きで返します。                                  |
-| `install-cli`     | `jianjioffice` を `PATH` に追加します。                                                                                                                                                                                                 |
-| `skill`           | このマシンで見つかったコーディングエージェントを一覧し、JianjiOffice のスキルをインストールまたは更新します。                                                                                                                           |
+| `install-cli`     | `jianjingoffice` を `PATH` に追加します。                                                                                                                                                                                            |
+| `skill`           | このマシンで見つかったコーディングエージェントを一覧し、JianjingOffice のスキルをインストールまたは更新します。                                                                                                                      |
 | `mcp`             | すべてのコマンドを Model Context Protocol のツールとして公開します。**コーディングエージェントの接続** を参照してください。                                                                                                          |
 
 ## 編集：ドキュメント、スプレッドシート、スライド
 
-`jianjioffice docs`、`jianjioffice sheet`、`jianjioffice slides` は、アプリと同じ書き込み経路で読み書きします。語彙は共通です。**op** は 1 回の編集、**spec** は op を順番に適用したリストです。
+`jianjingoffice docs`、`jianjingoffice sheet`、`jianjingoffice slides` は、アプリと同じ書き込み経路で読み書きします。語彙は共通です。**op** は 1 回の編集、**spec** は op を順番に適用したリストです。
 
 ```sh
-jianjioffice sheet read report.xlsx
-jianjioffice slides apply deck.pptx --ops ops.json --dry-run
-jianjioffice docs apply brief.docx --ops ops.json
+jianjingoffice sheet read report.xlsx
+jianjingoffice slides apply deck.pptx --ops ops.json --dry-run
+jianjingoffice docs apply brief.docx --ops ops.json
 ```
 
 `--dry-run` は、そのバッチが何をするかを報告するだけで、何も書き込みません。spec を適用する前に手早く確認するための、安い方法です。アプリ内の AI パネルが動くのもこの op なので、AI に依頼できることはすべてスクリプトにできます。
 
 ## Model Context Protocol
 
-`jianjioffice mcp` はすべてのコマンドを MCP のツールとして公開し、`jianjioffice mcp install <agent|all>` はコーディングエージェント自身の設定に登録します。そちらは **コーディングエージェントの接続** を参照してください。
+`jianjingoffice mcp` はすべてのコマンドを MCP のツールとして公開し、`jianjingoffice mcp install <agent|all>` はコーディングエージェント自身の設定に登録します。そちらは **コーディングエージェントの接続** を参照してください。
 
 ## コマンドがしないこと
 
-ファイルを読んで書き込むことはできます。アプリそのものではありません。ウィンドウはなく、アプリ内の更新ダイアログも適用外です。ウィンドウが必要な処理 — AI パネル、レンダリング済みのスライドに対する QC パス — は、ファイルを開くまで待ってください。`jianjioffice render` ならウィンドウなしでピクセルが得られ、`jianjioffice slides` はデッキのレイアウトを自分で検査します。
+ファイルを読んで書き込むことはできます。アプリそのものではありません。ウィンドウはなく、アプリ内の更新ダイアログも適用外です。ウィンドウが必要な処理 — AI パネル、レンダリング済みのスライドに対する QC パス — は、ファイルを開くまで待ってください。`jianjingoffice render` ならウィンドウなしでピクセルが得られ、`jianjingoffice slides` はデッキのレイアウトを自分で検査します。

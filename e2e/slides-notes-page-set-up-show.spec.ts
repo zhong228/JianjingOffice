@@ -83,7 +83,7 @@ async function launch(dir: string, pptx: string): Promise<ElectronApplication> {
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   return app
@@ -113,7 +113,7 @@ const partsText = async (pptx: string, dir: string): Promise<string> => {
 
 test("Notes Page shows a slide over its notes; what is typed there becomes that slide's notes", async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-notes-page-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-notes-page-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   const app = await launch(dir, pptx)
@@ -160,7 +160,7 @@ test("Notes Page shows a slide over its notes; what is typed there becomes that 
 
 test('Set Up Show is saved in the file, and the show plays the range it names in a loop', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-set-up-show-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-set-up-show-'))
   const pptx = join(dir, 'deck.pptx')
   await buildPptx(pptx)
   let app = await launch(dir, pptx)

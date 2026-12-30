@@ -3,7 +3,7 @@
  * small layout components, and the RibbonTabCtx bundle handed to the
  * extracted tab components.
  */
-import { RibbonGroup } from '@jianjioffice/ui/ribbon-group'
+import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import type { Dispatch, MouseEvent as ReactMouseEvent, ReactNode, SetStateAction } from 'react'
 import type {
   AnimEffectKind,
@@ -27,15 +27,15 @@ import type {
 import type { InkTool } from '../ink'
 import type { EraserKind } from '../ink-erase'
 import type { InkPreset } from '../ink-presets'
-import type { ThemeColorPick, WordArtPreset } from '@jianjioffice/ui'
+import type { ThemeColorPick, WordArtPreset } from '@jianjingoffice/ui'
 import type { EffectPaneSection } from '../effect-presets'
 import type { ChartPresetDef, IconDef, SmartArtDef } from '../insert-presets'
 import type { ZoomMode } from '../zoom-actions'
 import type { SlideThemePreset } from '../themes'
 import type { ThemeScheme } from '../theme-variants'
-import type { ChartStyleInfo } from '@jianjioffice/pptx-render'
-import { BUILTIN_FONT_FAMILIES } from '@jianjioffice/ui'
-import type { Model3dRotation } from '@jianjioffice/pptx-engine/model3d'
+import type { ChartStyleInfo } from '@jianjingoffice/pptx-render'
+import { BUILTIN_FONT_FAMILIES } from '@jianjingoffice/ui'
+import type { Model3dRotation } from '@jianjingoffice/pptx-engine/model3d'
 import type { ContextElementType, ContextTabRequest } from './context-tabs'
 import type { DiagramNode, SmartArtPick } from '../smartart-design'
 import type { CommandId } from '../../shared/commands'
@@ -46,7 +46,7 @@ import type { AnimOptionPatch } from '../anim-effect-options'
 import type { PathDrawKind } from '../motion-path-edit'
 import type { CropCommand } from '../picture-format-actions'
 import type { PictureEffectHost } from './RibbonPictureMenus'
-import { FL_BIG, FL_STACK } from '@jianjioffice/ui/ribbon-metrics'
+import { FL_BIG, FL_STACK } from '@jianjingoffice/ui/ribbon-metrics'
 import { useI18n } from '../i18n/locale'
 import type { TextFmtState } from '../text-fmt-state'
 import { layoutLabel } from '../layout-names'
@@ -116,7 +116,7 @@ export type InsertDropKey =
   | 'numberLib'
   | 'themesMore'
 
-/** big buttons: Office's 32px glyph (@jianjioffice/ui ribbon-metrics FL_BIG) */
+/** big buttons: Office's 32px glyph (@jianjingoffice/ui ribbon-metrics FL_BIG) */
 export const BIG = FL_BIG
 /** glyph size of a stacked small row and of a menu row: 16px (FL_STACK) */
 export const STACK_ICON = FL_STACK
@@ -140,7 +140,7 @@ export type SlidesViewMode = 'normal' | 'outline' | 'sorter' | 'notes' | 'readin
 export const FONT_FAMILIES = BUILTIN_FONT_FAMILIES
 
 /** Font size dropdown candidates (pt): the same ladder grow/shrink font walks */
-export { FONT_SIZES } from '@jianjioffice/pptx-ops/font-size'
+export { FONT_SIZES } from '@jianjingoffice/pptx-ops/font-size'
 
 /** Font color palette (applied with onMouseDown while editing, so the native picker doesn't steal focus and commit the edit) */
 export const TEXT_COLORS = [
@@ -199,7 +199,7 @@ export const RIBBON_SHAPE_STYLES: ShapeStylePreset[] = [
 /**
  * The ribbon's ⌄, as on the Docs band: Word for Mac's 6 x 4px
  * chevron on a ~1.5px line (CARET_WIDTH / CARET_HEIGHT in
- * @jianjioffice/ui/ribbon-metrics) — a 10.1 x 6 unit chevron on a 3.2 unit line
+ * @jianjingoffice/ui/ribbon-metrics) — a 10.1 x 6 unit chevron on a 3.2 unit line
  * in an 11px box. Its darker caret ink is the stylesheet's.
  */
 export function RbCaret() {

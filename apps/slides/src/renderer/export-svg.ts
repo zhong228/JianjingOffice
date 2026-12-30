@@ -26,8 +26,13 @@ import type {
   ShapeRenderNode,
   TableCellRender,
   TableRenderNode,
-} from '@jianjioffice/pptx-render'
-import { SHADE_FILL, extrusionShadowCaster, glowSpread, shadowSigma } from '@jianjioffice/pptx-render'
+} from '@jianjingoffice/pptx-render'
+import {
+  SHADE_FILL,
+  extrusionShadowCaster,
+  glowSpread,
+  shadowSigma,
+} from '@jianjingoffice/pptx-render'
 import { projectionOverhang } from './picture-projection'
 import { textTilt } from './text-warp'
 import { textMirrorsBack } from '../shared/text-flip'

@@ -1,5 +1,5 @@
 /**
- * A user theme's CSS as the editor injects it (zhong228/Jianjioffice#3170).
+ * A user theme's CSS as the editor injects it (zhong228/JianjingOffice#3170).
  *
  * The file is parsed by the browser's own CSS parser (a constructed sheet that
  * is never adopted, so it applies nowhere and loads nothing) and rebuilt rule

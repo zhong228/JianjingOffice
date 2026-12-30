@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import JSZip from 'jszip'
-import type { ChatMessage } from '@jianjioffice/project-store'
+import type { ChatMessage } from '@jianjingoffice/project-store'
 import {
   buildConversationExport,
   buildConversationsZip,
@@ -37,7 +37,7 @@ describe('knowledge-base conversation export', () => {
       messages,
       exportedAt: ts,
     })
-    expect(out.app).toBe('JianjiOffice')
+    expect(out.app).toBe('JianjingOffice')
     expect(out.type).toBe('knowledge-base-conversation')
     expect(out.version).toBe(1)
     expect(out.exportedAt).toBe(ts)

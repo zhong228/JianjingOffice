@@ -1,5 +1,5 @@
 /**
- * jianjioffice#2788: a face of a font collection is read without loading the whole
+ * jianjingoffice#2788: a face of a font collection is read without loading the whole
  * collection, and comes out byte for byte as the full-file extraction did.
  */
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'

@@ -18,7 +18,6 @@ Setiap editor punya pengikatan tombol sendiri, dan hanya sebagian yang berlaku d
 - **Tombol pita adalah `Ctrl+F1`, atau `⌥⌘R` di macOS.** Menekan `F1` polos tidak melakukan apa pun — F1 adalah manualnya, dan tombol pita sengaja tidak berbagi kunci dengan F1. `Ctrl+F1` juga diterima di macOS, meski `⌥⌘R` adalah tombol yang dipakai Office for Mac.
 - **Lembar Pintasan Papan Ketik hanya milik Word** (`⌘/`). Isinya persis tabel Word di bawah ini. Tidak ada editor lain yang memilikinya.
 
-
 - **`⌘O`, `⌘S`, dan `⌘P` diimplementasikan terpisah di balik tiap editor**, dan perilakunya tidak sepenuhnya sama. `⌘P` milik Word menyusun pratinjau cetak lebih dulu sehingga satu lembar cetak sama dengan satu halaman di layar; milik PDF membuka dialog cetak PDF; Sheets dan Slides punya versinya sendiri lagi.
 - **Selebihnya bersifat per-aplikasi.** Saat tab Word aktif, `⌘B` adalah Tebal milik Word. Saat Slides aktif, `⌘B` adalah Tebal milik Slides, dan menu tempatnya tinggal bukan menu yang biasa Anda pakai. Wherever sebuah pengikatan hanya aktif dengan ada sesuatu yang terpilih, atau di panel tertentu, kolom Tindakan mengatakannya.
 
@@ -26,7 +25,7 @@ Setiap editor punya pengikatan tombol sendiri, dan hanya sebagian yang berlaku d
 
 - Kolom macOS memakai simbol yang familier: `⌘` Command, `⌥` Option, `⇧` Shift, `⌃` Control.
 - Kolom Windows / Linux mengeja nama tombolnya: `Ctrl`, `Alt`, `Shift`.
-- Kalau JianjiOffice memang butuh tombol berbeda di dua platform, tabelnya menunjukkannya. Kasus yang umum adalah `⌃H` untuk Temukan & Ganti (macOS memakai `⌘H` untuk Sembunyikan) dan `⌥⌘G` untuk Ke.
+- Kalau JianjingOffice memang butuh tombol berbeda di dua platform, tabelnya menunjukkannya. Kasus yang umum adalah `⌃H` untuk Temukan & Ganti (macOS memakai `⌘H` untuk Sembunyikan) dan `⌥⌘G` untuk Ke.
 - Pintasan yang hanya berlaku saat ada seleksi ditulis di kolom Tindakan, bukan diberi kolom sendiri, supaya tabelnya tetap lebar tiga kolom.
 
 ## Word
@@ -271,7 +270,7 @@ F1 membuka **Panduan Pengguna**, bukan daftar ini. Lembar pintasannya adalah `�
 
 ## Sheets
 
-JianjiOffice Sheets adalah kisi yang kompatibel dengan Excel. Sebagian besar pintasan di bawah ini adalah pintasan Excel yang sudah Anda kenal.
+JianjingOffice Sheets adalah kisi yang kompatibel dengan Excel. Sebagian besar pintasan di bawah ini adalah pintasan Excel yang sudah Anda kenal.
 
 > **Penyuntingan menang.** Hampir semua pintasan di Sheets diabaikan selama Anda menyunting sel atau mengetik di **Bilah Rumus**, supaya mengetik, memindahkan caret, dan Backspace tetap bermakna penyuntingan teks biasa. Kalau sebuah tombol tidak melakukan apa pun, periksa apakah Anda sedang di tengah menyunting: tekan Esc atau Enter dulu, lalu coba lagi. Perintah yang bekerja pada seleksi juga tidak melakukan apa pun selama dialog terbuka. Di mana sebuah pintasan menjadi pengecualian terhadap aturan ini, tabel menyatakannya.
 
@@ -399,7 +398,7 @@ Pintasan filter milik Excel, Ctrl+Shift+L, tidak melakukan apa pun di Windows ma
 
 ## Slides
 
-JianjiOffice Slides adalah editor presentasi bergaya PowerPoint. Sebagian besar tombol melakukan hal yang sama di mana pun Anda berada, tetapi beberapa berubah makna mengikuti fokus — di dalam kotak teks, atau ketika **rel thumbnail**, **kerangka garis besar**, atau **penyusun slide** punya fokus papan tik. Kasus itu ditandai di kolom Tindakan.
+JianjingOffice Slides adalah editor presentasi bergaya PowerPoint. Sebagian besar tombol melakukan hal yang sama di mana pun Anda berada, tetapi beberapa berubah makna mengikuti fokus — di dalam kotak teks, atau ketika **rel thumbnail**, **kerangka garis besar**, atau **penyusun slide** punya fokus papan tik. Kasus itu ditandai di kolom Tindakan.
 
 ### Berkas dan aplikasi
 
@@ -594,7 +593,7 @@ Escape membongkar satu lapisan setiap kali — lebih dulu dialog yang terbuka, l
 
 ## Markdown
 
-JianjiOffice Markdown menyunting Markdown dengan pratinjau langsung di sampingnya.
+JianjingOffice Markdown menyunting Markdown dengan pratinjau langsung di sampingnya.
 
 ### Berkas dan tampilan
 
@@ -635,7 +634,7 @@ Menerapkan rumus kosong akan menghapus bloknya. Editor itu juga menutup pada per
 
 ## HTML
 
-JianjiOffice HTML menampilkan editor kode di samping pratinjau langsung. Tombol yang bekerja pada sebuah elemen halaman hanya berlaku ketika pratinjau itu sendiri yang punya fokus papan tik.
+JianjingOffice HTML menampilkan editor kode di samping pratinjau langsung. Tombol yang bekerja pada sebuah elemen halaman hanya berlaku ketika pratinjau itu sendiri yang punya fokus papan tik.
 
 ### Berkas dan tampilan sumber
 

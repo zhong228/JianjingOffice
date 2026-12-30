@@ -25,7 +25,7 @@ export function setRescueFetch(fn: FetchLike | null): void {
  * clients to identify themselves and flags "broad" user agents). Main
  * processes refine the default with the app version.
  */
-export const AI_DEFAULT_USER_AGENT = 'JianjiOffice'
+export const AI_DEFAULT_USER_AGENT = 'JianjingOffice'
 
 let userAgent = AI_DEFAULT_USER_AGENT
 
@@ -46,7 +46,7 @@ export function withUserAgent(init: RequestInit): RequestInit {
   return { ...init, headers }
 }
 
-const GSK_APP_HEADER = 'X-JianjiOffice-App'
+const GSK_APP_HEADER = 'X-JianjingOffice-App'
 let gskAppId = ''
 
 /** The id is supplied by the official build; builds without one send no app header. */

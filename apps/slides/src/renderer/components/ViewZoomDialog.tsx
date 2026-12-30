@@ -3,7 +3,7 @@
  * percent. Not the Insert › Zoom dialog (ZoomDialog), which makes slide zooms.
  */
 import { useId, useState } from 'react'
-import { SpinField, fieldLabel, stepOnGrid } from '@jianjioffice/ui'
+import { SpinField, fieldLabel, stepOnGrid } from '@jianjingoffice/ui'
 import { FieldError } from './FieldError'
 import { useModalDialog } from './modal-dialog'
 import { confirmOnEnter } from './TextDialogs'

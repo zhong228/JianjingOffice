@@ -18,7 +18,7 @@ import {
   type TabStop,
   effectiveCellBorders,
   effectiveCellFill,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import {
   autoSpacingPt,
   autospaceMode,

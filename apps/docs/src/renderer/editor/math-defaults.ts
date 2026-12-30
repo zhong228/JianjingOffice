@@ -1,4 +1,4 @@
-import { DEFAULT_MATH_PR, type MathLimits, type MathPr } from '@jianjioffice/docx-engine'
+import { DEFAULT_MATH_PR, type MathLimits, type MathPr } from '@jianjingoffice/docx-engine'
 
 let limits: MathLimits = {}
 

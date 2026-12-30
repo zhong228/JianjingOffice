@@ -11,7 +11,7 @@ import type { EffectPaneSection } from './effect-presets'
 import type { NarrationTake } from './narration/use-recording'
 import type { PathCmd } from './edit-points'
 import type React from 'react'
-import type { GroupRenderNode, RenderNode, RenderSlide } from '@jianjioffice/pptx-render'
+import type { GroupRenderNode, RenderNode, RenderSlide } from '@jianjingoffice/pptx-render'
 import type {
   AnimationItem,
   GetLayoutsResult,

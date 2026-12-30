@@ -38,8 +38,8 @@ vi.mock('../src/main/shaped-metrics', () => ({
   shapedFamily: () => null,
   shapedMeasure: () => ({ width: 0 }),
 }))
-vi.mock('@jianjioffice/pptx-render', async (original) => {
-  const real = await original<typeof import('@jianjioffice/pptx-render')>()
+vi.mock('@jianjingoffice/pptx-render', async (original) => {
+  const real = await original<typeof import('@jianjingoffice/pptx-render')>()
   return {
     ...real,
     buildRenderSlide: (...args: Parameters<typeof real.buildRenderSlide>) => {
@@ -51,9 +51,14 @@ vi.mock('@jianjioffice/pptx-render', async (original) => {
   }
 })
 
-import { createBlankPptx, openPptx, type Paragraph, type TextElement } from '@jianjioffice/pptx-engine'
-import type { EditParagraph } from '@jianjioffice/pptx-ops'
-import type { RenderSlide } from '@jianjioffice/pptx-render'
+import {
+  createBlankPptx,
+  openPptx,
+  type Paragraph,
+  type TextElement,
+} from '@jianjingoffice/pptx-engine'
+import type { EditParagraph } from '@jianjingoffice/pptx-ops'
+import type { RenderSlide } from '@jianjingoffice/pptx-render'
 import { registerSlidesIpc } from '../src/main/slides-main'
 import { sessions, takeSnapshot, type Session } from '../src/main/session-state'
 

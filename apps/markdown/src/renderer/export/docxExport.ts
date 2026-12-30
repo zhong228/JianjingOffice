@@ -10,7 +10,7 @@ import {
   mathParagraphXml,
   parseDocx,
   saveDocx,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import type {
   GeneratedBlock,
   NewImage,
@@ -21,7 +21,7 @@ import type {
   TableCell,
   TableModel,
   TableParagraph,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { diagramLanguage } from '../editor/diagrams'
 import type { DiagramLanguage } from '../editor/diagrams'
 

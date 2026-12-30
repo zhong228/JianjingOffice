@@ -1,6 +1,6 @@
 import React from 'react'
-import type { Lang } from '@jianjioffice/i18n'
-import { addTokenUsage, type AgentTokenUsage } from '@jianjioffice/agent-core'
+import type { Lang } from '@jianjingoffice/i18n'
+import { addTokenUsage, type AgentTokenUsage } from '@jianjingoffice/agent-core'
 import { AI_USAGE_LABELS, type AiUsageLabels } from './strings-ai-usage'
 import './ai-usage.css'
 

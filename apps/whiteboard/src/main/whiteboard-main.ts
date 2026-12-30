@@ -16,10 +16,10 @@ import {
   recoveryCopyDiskNewer,
   rendererUrl,
   safeExternalUrl,
-} from '@jianjioffice/electron-utils'
-import { normalizeLang, type Lang } from '@jianjioffice/i18n'
+} from '@jianjingoffice/electron-utils'
+import { normalizeLang, type Lang } from '@jianjingoffice/i18n'
 import { z } from 'zod'
-import { VsdxError, readVsdx, writeVsdx, type VisioDocument } from '@jianjioffice/vsdx-reader'
+import { VsdxError, readVsdx, writeVsdx, type VisioDocument } from '@jianjingoffice/vsdx-reader'
 import {
   WHITEBOARD_CHANNELS as ipc,
   type CopiedObjects,

@@ -11,8 +11,8 @@
  * additionally suspend that region while a popover is open (drag regions
  * swallow mouse events, so no listener can see presses on the blank band).
  * While any popover installed here is open, `<html>` carries the
- * `jianjioffice-popover-open` class — suspend the drag region with
- * `html.jianjioffice-popover-open .your-drag-row { -webkit-app-region: no-drag; }`.
+ * `jianjingoffice-popover-open` class — suspend the drag region with
+ * `html.jianjingoffice-popover-open .your-drag-row { -webkit-app-region: no-drag; }`.
  */
 import { useEffect, useRef } from 'react'
 
@@ -41,7 +41,7 @@ export function subscribeChromePressed(handler: () => void): (() => void) | unde
 let openPopovers = 0
 function bumpOpenPopovers(delta: 1 | -1): void {
   openPopovers = Math.max(0, openPopovers + delta)
-  document.documentElement.classList.toggle('jianjioffice-popover-open', openPopovers > 0)
+  document.documentElement.classList.toggle('jianjingoffice-popover-open', openPopovers > 0)
 }
 
 export interface PopoverDismissOptions {

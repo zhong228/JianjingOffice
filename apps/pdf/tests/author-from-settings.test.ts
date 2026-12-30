@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFString } from 'pdf-lib'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { systemAuthorName } from '@jianjioffice/electron-utils'
+import { systemAuthorName } from '@jianjingoffice/electron-utils'
 import type { PdfApi, SavePdfResult } from '../src/shared/ipc'
 
 type Handler = (event: { sender: FakeContents }, ...args: any[]) => any
@@ -59,7 +59,7 @@ vi.mock('electron', () => ({
     removeListener: (channel: string, fn: Listener) => rendererListeners.get(channel)?.delete(fn),
   },
 }))
-vi.mock('@jianjioffice/electron-utils/drop-open', () => ({ installDropOpenBridge: () => {} }))
+vi.mock('@jianjingoffice/electron-utils/drop-open', () => ({ installDropOpenBridge: () => {} }))
 import { createPdfView } from '../src/main/pdf-main'
 import '../src/preload/index'
 

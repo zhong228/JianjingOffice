@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { DrawingGrid } from '@jianjioffice/docx-engine'
+import type { DrawingGrid } from '@jianjingoffice/docx-engine'
 import {
   DEFAULT_GRID_DISPLAY_EVERY,
   DEFAULT_GRID_ORIGIN_TWIPS,
@@ -7,7 +7,7 @@ import {
 } from '../editor/drawing-grid'
 import { useI18n } from '../i18n/locale'
 import { useModalKeys } from './modal-keys'
-import { NumberSpin } from '@jianjioffice/ui'
+import { NumberSpin } from '@jianjingoffice/ui'
 
 export interface DrawingGridResult {
   /** the grid to write, when a grid field was changed */

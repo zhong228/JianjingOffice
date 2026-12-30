@@ -14,7 +14,7 @@ export const isOpenAiChatModel = (id: string): boolean =>
 
 /**
  * The model picker's list once a provider's own /models route has answered
- * (zhong228/Jianjioffice#3038).
+ * (zhong228/JianjingOffice#3038).
  *
  * OpenAI: the shipped list stays first and in its order (the models the app is
  * tuned and tool-tested for), followed by the other chat models the key can

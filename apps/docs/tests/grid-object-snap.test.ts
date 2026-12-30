@@ -5,8 +5,8 @@
  * expose the object height as --doc-obj-h; docStyleCss turns it into padding.
  */
 import { Editor } from '@tiptap/core'
-import { parseDocx } from '@jianjioffice/docx-engine'
-import type { ParsedDocFull } from '@jianjioffice/docx-engine'
+import { parseDocx } from '@jianjingoffice/docx-engine'
+import type { ParsedDocFull } from '@jianjingoffice/docx-engine'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   buildDocx,

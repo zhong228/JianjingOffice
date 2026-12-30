@@ -1,6 +1,6 @@
 {
-  "name": "@jianjioffice/ppt2pptx",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/ppt2pptx",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -14,7 +14,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@jianjioffice/compound-file": "*",
+    "@jianjingoffice/compound-file": "*",
     "cfb": "^1.2.2",
     "jszip": "^3.10.1"
   },

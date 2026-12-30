@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { parseRange } from '@jianjioffice/xlsx-gateway/domain/cell-address'
+import { parseRange } from '@jianjingoffice/xlsx-gateway/domain/cell-address'
 import {
   getSourceRange,
   handleCreatePivot,

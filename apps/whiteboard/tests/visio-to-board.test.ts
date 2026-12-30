@@ -6,7 +6,7 @@ import {
   type VisioPage,
   type VisioShape,
   type VisioShapeKind,
-} from '@jianjioffice/vsdx-reader'
+} from '@jianjingoffice/vsdx-reader'
 import {
   PNG,
   box,

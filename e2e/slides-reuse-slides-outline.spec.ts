@@ -33,7 +33,7 @@ async function launch(dir: string, pptx: string): Promise<ElectronApplication> {
       resolve('apps/slides'),
       pptx,
     ],
-    env: { ...env, JIANJIOFFICE_USER_DATA: join(dir, 'user-data'), JIANJIOFFICE_LANG: 'en' },
+    env: { ...env, JIANJINGOFFICE_USER_DATA: join(dir, 'user-data'), JIANJINGOFFICE_LANG: 'en' },
   })
   holdEvaluations(app)
   return app
@@ -89,7 +89,7 @@ const plain = (xml: string): string =>
 
 test('Reuse Slides lists another presentation in a pane; a click puts that page after the current slide', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-reuse-slides-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-reuse-slides-'))
   const pptx = join(dir, 'deck.pptx')
   const source = join(dir, 'source.pptx')
   await copyFile(FIXTURE, pptx)
@@ -141,7 +141,7 @@ test('Reuse Slides lists another presentation in a pane; a click puts that page 
 
 test('Slides From Outline makes a slide per top-level line, with the lines under it as body levels', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-outline-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-outline-'))
   const pptx = join(dir, 'deck.pptx')
   const outline = join(dir, 'outline.txt')
   await copyFile(FIXTURE, pptx)
@@ -175,7 +175,7 @@ test('Slides From Outline makes a slide per top-level line, with the lines under
 
 test('File starts with New Presentation, New from Template, Open and Open Recent, which lists the deck just opened', async () => {
   test.setTimeout(240_000)
-  const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-file-menu-'))
+  const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-file-menu-'))
   const pptx = join(dir, 'deck.pptx')
   await copyFile(FIXTURE, pptx)
   const app = await launch(dir, pptx)

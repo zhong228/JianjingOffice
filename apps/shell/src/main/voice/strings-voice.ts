@@ -4,7 +4,7 @@
  * them the way the document tools expect.
  */
 const ASR_PROMPT =
-  '以下是用户对办公软件说的操作指令，使用简体中文。常用词：居中、加粗、斜体、下划线、字号、字体、标题、段落、表格、几行几列、插入一行、删除一列、求和公式、合计、单元格、幻灯片、文本框、撤销、简极Office、简极Office。'
+  '以下是用户对办公软件说的操作指令，使用简体中文。常用词：居中、加粗、斜体、下划线、字号、字体、标题、段落、表格、几行几列、插入一行、删除一列、求和公式、合计、单元格、幻灯片、文本框、撤销、简境Office、简境Office。'
 
 /** The prompt for an interface in simplified characters: it asks for them, so any other language goes without. */
 export const asrPrompt = (lang: string): string => (lang === 'zh' ? ASR_PROMPT : '')

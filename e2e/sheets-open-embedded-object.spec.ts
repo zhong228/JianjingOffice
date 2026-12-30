@@ -8,11 +8,11 @@ import { writePackageObject } from '../packages/compound-file/src/index'
 import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
 
 // the save step edits a cell through Univer's Facade
-process.env.JIANJIOFFICE_DEBUG_HOOKS = '1'
+process.env.JIANJINGOFFICE_DEBUG_HOOKS = '1'
 
 /**
  * Double-clicking an embedded object opens the file it holds, as Excel does
- * (jianjioffice#3339): an Office file in a JianjiOffice tab, any other file in the
+ * (jianjingoffice#3339): an Office file in a JianjingOffice tab, any other file in the
  * system's app after a yes, a program never, and an object with nothing to
  * open says so.
  */
@@ -111,7 +111,7 @@ const object = (page: Page, serial: number) => page.locator(`[data-print-visual=
 test.describe('sheets: embedded objects', () => {
   test('double-click opens the embedded file, and says so when it cannot', async () => {
     test.setTimeout(180_000)
-    const dir = await mkdtemp(join(tmpdir(), 'jianjioffice-sheets-object-'))
+    const dir = await mkdtemp(join(tmpdir(), 'jianjingoffice-sheets-object-'))
     const path = join(dir, 'embedded.xlsx')
     const inner = await workbook('inner sheet')
     const archive = writePackageObject({ fileName: 'C:\\Users\\me\\notes.zip', data: text('PK') })
@@ -176,7 +176,7 @@ test.describe('sheets: embedded objects', () => {
 
       // save: the objects stay in the file as they were, and still open
       await page.evaluate(() => {
-        const debug = (window as unknown as Record<string, unknown>).__jianjiofficeDebug as {
+        const debug = (window as unknown as Record<string, unknown>).__jianjingofficeDebug as {
           univerAPI: {
             getActiveWorkbook(): {
               getActiveSheet(): { getRange(a1: string): { setValue(value: string): void } }
@@ -213,14 +213,14 @@ test.describe('sheets: embedded objects', () => {
       const after = await recorded(app)
       expect(after.asked[1]).toContain('Open “notes.zip”?')
       const copy = after.opened[0]!
-      expect(copy.startsWith(join(after.temp, 'jianjioffice-embedded-objects'))).toBe(true)
+      expect(copy.startsWith(join(after.temp, 'jianjingoffice-embedded-objects'))).toBe(true)
       expect(basename(copy)).toBe('notes.zip')
       expect((await readFile(copy)).toString()).toBe('PK')
 
       expect(await sheetsTabs(app)).toBe(1)
       await object(page, 5).dblclick()
       await expect.poll(() => sheetsTabs(app)).toBe(2)
-      const copies = join(after.temp, 'jianjioffice-embedded-objects')
+      const copies = join(after.temp, 'jianjingoffice-embedded-objects')
       const sheets: string[] = []
       for (const folder of await readdir(copies)) {
         for (const name of await readdir(join(copies, folder)).catch(() => [])) {

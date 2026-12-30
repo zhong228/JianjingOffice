@@ -1,10 +1,10 @@
 {
-  "name": "@jianjioffice/pptx-ops",
-  "version": "0.2.0",
+  "name": "@jianjingoffice/pptx-ops",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
-  "description": "pptx op layer: validated, journaled edit operations over an OpenedPptx (registry + executor + op docs), Electron-free so the app, tests and the jianjioffice CLI share one implementation",
+  "description": "pptx op layer: validated, journaled edit operations over an OpenedPptx (registry + executor + op docs), Electron-free so the app, tests and the jianjingoffice CLI share one implementation",
   "exports": {
     ".": "./src/index.ts",
     "./op-docs": "./src/op-docs.ts",
@@ -16,9 +16,9 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@jianjioffice/docx-engine": "*",
-    "@jianjioffice/pptx-engine": "*",
-    "@jianjioffice/pptx-render": "*"
+    "@jianjingoffice/docx-engine": "*",
+    "@jianjingoffice/pptx-engine": "*",
+    "@jianjingoffice/pptx-render": "*"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

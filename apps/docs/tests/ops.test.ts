@@ -83,7 +83,7 @@ function fixtureDoc(): JsonNode[] {
         docxIndex: 0,
       },
     ),
-    para([text('JianjiOffice intro,'), text('JianjiOffice is great', [{ type: 'bold' }])], {
+    para([text('JianjingOffice intro,'), text('JianjingOffice is great', [{ type: 'bold' }])], {
       docxIndex: 1,
     }),
     heading([text('Risk Notes')], 2, { docxIndex: 2 }),
@@ -298,24 +298,24 @@ describe('findReplace', () => {
   it('replaces every occurrence and keeps marks', () => {
     const editor = createEditor(fixtureDoc())
     const outcome = executeOps(editor, [
-      { op: 'findReplace', find: 'JianjiOffice', replace: 'JianjiOffice' },
+      { op: 'findReplace', find: 'JianjingOffice', replace: 'JianjingOffice' },
     ])
     expect(outcome.ok).toBe(true)
     expect(outcome.results[0].detail).toBe('Replaced 2 occurrence(s)')
     const block = editor.state.doc.child(1)
-    expect(block.textContent).toBe('JianjiOffice intro,JianjiOffice is great')
+    expect(block.textContent).toBe('JianjingOffice intro,JianjingOffice is great')
     const boldChild = block.child(block.childCount - 1)
     expect(boldChild.marks.some((m) => m.type.name === 'bold')).toBe(true)
   })
 
   it('matchCase: sensitive by default, insensitive when false', () => {
     const editor = createEditor(fixtureDoc())
-    const strict = executeOps(editor, [{ op: 'findReplace', find: 'jianjioffice', replace: 'X' }])
+    const strict = executeOps(editor, [{ op: 'findReplace', find: 'jianjingoffice', replace: 'X' }])
     expect(strict.results[0].changed).toBe(0)
-    expect(editor.state.doc.child(1).textContent).toContain('JianjiOffice')
+    expect(editor.state.doc.child(1).textContent).toContain('JianjingOffice')
 
     const loose = executeOps(editor, [
-      { op: 'findReplace', find: 'jianjioffice', replace: 'X', matchCase: false },
+      { op: 'findReplace', find: 'jianjingoffice', replace: 'X', matchCase: false },
     ])
     expect(loose.results[0].detail).toBe('Replaced 2 occurrence(s)')
     expect(editor.state.doc.child(1).textContent).toBe('X intro,X is great')
@@ -395,7 +395,7 @@ describe('findReplace', () => {
       para([text('GEN', [{ type: 'bold' }]), text('spark')], { docxIndex: 0 }),
     ])
     const outcome = executeOps(editor, [
-      { op: 'findReplace', find: 'jianjioffice', replace: 'X', matchCase: false },
+      { op: 'findReplace', find: 'jianjingoffice', replace: 'X', matchCase: false },
     ])
     expect(outcome.ok).toBe(true)
     expect(editor.state.doc.child(0).textContent).toBe('X')
@@ -443,13 +443,15 @@ describe('updateMatchedTextStyle', () => {
   it('merges docTextStyle attrs per match without wiping existing ones', () => {
     const editor = createEditor([
       para([
-        text('keep JianjiOffice styled', [{ type: 'docTextStyle', attrs: { sizeHalfPoints: 32 } }]),
+        text('keep JianjingOffice styled', [
+          { type: 'docTextStyle', attrs: { sizeHalfPoints: 32 } },
+        ]),
       ]),
     ])
-    executeOps(editor, [{ op: 'setMatchedFont', text: 'JianjiOffice', color: 'FF0000' }])
+    executeOps(editor, [{ op: 'setMatchedFont', text: 'JianjingOffice', color: 'FF0000' }])
     let styled: Record<string, unknown> | null = null
     editor.state.doc.child(0).forEach((child) => {
-      if (child.isText && child.text === 'JianjiOffice') {
+      if (child.isText && child.text === 'JianjingOffice') {
         styled = child.marks.find((m) => m.type.name === 'docTextStyle')?.attrs ?? null
       }
     })
@@ -459,12 +461,12 @@ describe('updateMatchedTextStyle', () => {
   it('rejects invalid baselineOffset and malformed link like updateTextStyle does', () => {
     const editor = createEditor(fixtureDoc())
     const badBaseline = executeOps(editor, [
-      { op: 'setMatchedFont', text: 'JianjiOffice', baseline: 'MIDDLE' },
+      { op: 'setMatchedFont', text: 'JianjingOffice', baseline: 'MIDDLE' },
     ] as never)
     expect(badBaseline.ok).toBe(false)
     expect(badBaseline.error).toContain('baseline')
     const badLink = executeOps(editor, [
-      { op: 'setMatchedFont', text: 'JianjiOffice', link: 'https://example.com' },
+      { op: 'setMatchedFont', text: 'JianjingOffice', link: 'https://example.com' },
     ] as never)
     expect(badLink.ok).toBe(false)
     expect(badLink.error).toContain('link')
@@ -563,7 +565,7 @@ describe('envelope validation', () => {
     const editor = createEditor(fixtureDoc())
     const before = JSON.stringify(editor.getJSON())
     const outcome = executeOps(editor, [
-      { op: 'findReplace', find: 'JianjiOffice', replace: 'X' },
+      { op: 'findReplace', find: 'JianjingOffice', replace: 'X' },
       { op: 'insertTable', rows: 2 },
     ])
     expect(outcome.ok).toBe(false)
@@ -584,7 +586,12 @@ describe('envelope validation', () => {
     const editor = createEditor(fixtureDoc())
     for (const scope of ['headers', ['document', 'comments']]) {
       const out = executeOps(editor, [
-        { op: 'findReplace', find: 'JianjiOffice', replace: 'X', target: { scope, blockIndexes: [0] } },
+        {
+          op: 'findReplace',
+          find: 'JianjingOffice',
+          replace: 'X',
+          target: { scope, blockIndexes: [0] },
+        },
       ])
       expect(out.ok).toBe(false)
       expect(out.error).toContain('is not available in this editor')
@@ -619,7 +626,7 @@ describe('transaction atomicity and aiChanged', () => {
     const before = JSON.stringify(editor.getJSON())
     const outcome = executeOps(editor, [
       { op: 'setFont', target: { nodeType: 'docHeading' }, color: 'FF0000' },
-      { op: 'findReplace', find: 'JianjiOffice', replace: 'JianjiOffice' },
+      { op: 'findReplace', find: 'JianjingOffice', replace: 'JianjingOffice' },
       { op: 'deleteBlocks', target: { blockIndexes: [3] } },
     ])
     expect(outcome.ok).toBe(true)
@@ -842,7 +849,7 @@ describe('setImageProperties', () => {
 })
 
 describe('partial selection (character-precise scope)', () => {
-  // block 1 = 'JianjiOffice intro,' + bold 'JianjiOffice is great'; content starts at pos 21
+  // block 1 = 'JianjingOffice intro,' + bold 'JianjingOffice is great'; content starts at pos 21
   const BLOCK1_CONTENT = 21
   const styleOfText = (editor: Editor, blockIndex: number, needle: string) => {
     const block = editor.state.doc.child(blockIndex)
@@ -867,10 +874,10 @@ describe('partial selection (character-precise scope)', () => {
     expect(outcome.results[0]).toMatchObject({ matched: 1, changed: 1 })
     const block = editor.state.doc.child(1)
     expect(block.childCount).toBe(3)
-    expect(block.child(0).text).toBe('JianjiOffice intro,')
-    expect(block.child(1).text).toBe('JianjiOffice ')
-    expect(styleOfText(editor, 1, 'JianjiOffice intro,')).toBeNull()
-    expect(styleOfText(editor, 1, 'JianjiOffice ')).toBeNull()
+    expect(block.child(0).text).toBe('JianjingOffice intro,')
+    expect(block.child(1).text).toBe('JianjingOffice ')
+    expect(styleOfText(editor, 1, 'JianjingOffice intro,')).toBeNull()
+    expect(styleOfText(editor, 1, 'JianjingOffice ')).toBeNull()
     expect(styleOfText(editor, 1, 'is great')).toMatchObject({ color: 'FF0000' })
     // the bold of the enclosing run survives on the styled slice
     expect(block.child(2).marks.some((m) => m.type.name === 'bold')).toBe(true)
@@ -911,7 +918,9 @@ describe('partial selection (character-precise scope)', () => {
     ])
     expect(outcome.results[0].changed).toBe(1)
     expect(editor.state.doc.child(1).attrs.align).toBe('right')
-    expect(editor.state.doc.child(1).textContent).toBe('JianjiOffice intro,JianjiOffice is great')
+    expect(editor.state.doc.child(1).textContent).toBe(
+      'JianjingOffice intro,JianjingOffice is great',
+    )
   })
 
   it('a frozen selection with positions stays character-precise even after the live selection moved', () => {
@@ -930,7 +939,7 @@ describe('partial selection (character-precise scope)', () => {
       },
     })
     expect(styleOfText(editor, 1, 'is great')).toMatchObject({ color: 'FF0000' })
-    expect(styleOfText(editor, 1, 'JianjiOffice intro,')).toBeNull()
+    expect(styleOfText(editor, 1, 'JianjingOffice intro,')).toBeNull()
     expect(styleOfText(editor, 3, 'Body paragraph')).toBeNull()
   })
 
@@ -939,34 +948,44 @@ describe('partial selection (character-precise scope)', () => {
     executeOps(editor, [{ op: 'setFont', target: { scope: 'selection' }, color: 'FF0000' }], {
       selection: { startIndex: 1, endIndex: 1 },
     })
-    expect(styleOfText(editor, 1, 'JianjiOffice intro,')).toMatchObject({ color: 'FF0000' })
-    expect(styleOfText(editor, 1, 'JianjiOffice is great')).toMatchObject({ color: 'FF0000' })
+    expect(styleOfText(editor, 1, 'JianjingOffice intro,')).toMatchObject({ color: 'FF0000' })
+    expect(styleOfText(editor, 1, 'JianjingOffice is great')).toMatchObject({ color: 'FF0000' })
   })
 
   it('replaceAllText scoped to a partial selection skips matches outside the selected span', () => {
     const editor = createEditor(fixtureDoc())
-    // select the second run 'JianjiOffice is great' (offsets 15..32)
+    // select the second run 'JianjingOffice is great' (offsets 15..32)
     editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 15, to: BLOCK1_CONTENT + 32 })
     const outcome = executeOps(editor, [
-      { op: 'findReplace', find: 'JianjiOffice', replace: 'Acme', target: { scope: 'selection' } },
+      {
+        op: 'findReplace',
+        find: 'JianjingOffice',
+        replace: 'Acme',
+        target: { scope: 'selection' },
+      },
     ])
     expect(outcome.ok).toBe(true)
-    expect(editor.state.doc.child(1).textContent).toBe('JianjiOffice intro,Acme is great')
+    expect(editor.state.doc.child(1).textContent).toBe('JianjingOffice intro,Acme is great')
   })
 
   it('updateMatchedTextStyle scoped to a partial selection styles only matches inside the span', () => {
     const editor = createEditor(fixtureDoc())
     editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 15, to: BLOCK1_CONTENT + 32 })
     executeOps(editor, [
-      { op: 'setMatchedFont', text: 'JianjiOffice', target: { scope: 'selection' }, italic: true },
+      {
+        op: 'setMatchedFont',
+        text: 'JianjingOffice',
+        target: { scope: 'selection' },
+        italic: true,
+      },
     ])
     const block = editor.state.doc.child(1)
     const italic: string[] = []
     block.forEach((child) => {
       if (child.marks.some((m) => m.type.name === 'italic')) italic.push(child.text ?? '')
     })
-    expect(italic).toEqual(['JianjiOffice'])
-    expect(block.child(0).text).toBe('JianjiOffice intro,')
+    expect(italic).toEqual(['JianjingOffice'])
+    expect(block.child(0).text).toBe('JianjingOffice intro,')
     expect(block.child(0).marks.some((m) => m.type.name === 'italic')).toBe(false)
   })
 })

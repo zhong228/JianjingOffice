@@ -96,7 +96,7 @@ import {
   type RevisionResolution,
   rawPPrOf,
   dropPictureParagraphRevision,
-} from '@jianjioffice/docx-engine'
+} from '@jianjingoffice/docx-engine'
 import { t } from '../i18n/locale'
 import { defaultNoteNumFmt } from '../note-format'
 import { symbolFontCovers } from '../font-check'
@@ -5021,7 +5021,7 @@ export function inlineToRuns(inline: PmNode[]): Run[] {
           prev.image)
       if (node.marks?.length) runs.push(runFromMarks(ch, node.marks))
       // an unformatted break joins a plain run only: folding it into a
-      // formatted neighbour re-authors a bare <w:br/> run as bold (jianjioffice#524)
+      // formatted neighbour re-authors a bare <w:br/> run as bold (jianjingoffice#524)
       else if (prev && !prevAtomic && runStyleKey(prev) === PLAIN_RUN_KEY) prev.text += ch
       else runs.push({ text: ch })
       continue

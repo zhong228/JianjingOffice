@@ -4,7 +4,6 @@
 
 La riga dell'account in basso a sinistra in Home apre il pannello delle impostazioni (quando non hai effettuato l'accesso riporta Accedi). Ha sei sezioni: Account, Modello IA, Media e ricerca IA, Generale, Integrazioni e Informazioni.
 
-
 La configurazione dei modelli ha un articolo tutto suo; in **Media e ricerca IA** attivi, per ogni provider, generazione di immagini, analisi delle immagini, analisi video, ricerca web e ricerca file locali.
 
 ## Lingua
@@ -24,7 +23,7 @@ Chiaro / Scuro / Segui il sistema. L'opzione Segui il sistema segue l'aspetto de
 - **Salva automaticamente tutti i documenti** attiva il salvataggio automatico per impostazione predefinita in ogni editor; puoi comunque disattivarlo per una singola finestra.
 - **Cartelle escluse** — i file in queste cartelle restano fuori da recenti, ricerca e ripristino della sessione.
 - **Unità di misura** si imposta una sola volta per tutta l'app ed è seguita da ogni editor; il piccolo chip flottante per la modifica con IA su una selezione può essere nascosto, e i documenti e la posizione della finestra dell'ultima sessione vengono ripristinati all'avvio.
-- **Posizione di salvataggio** con il pulsante **Cambia** e **App predefinita per i documenti Office** per far gestire a JianjiOffice .docx / .xlsx / .pptx.
+- **Posizione di salvataggio** con il pulsante **Cambia** e **App predefinita per i documenti Office** per far gestire a JianjingOffice .docx / .xlsx / .pptx.
 
 ## Media e ricerca IA
 
@@ -40,7 +39,7 @@ Non sono interruttori: ogni capacità sceglie il fornitore che la serve e la chi
 
 ## Associazioni come app predefinita
 
-Le impostazioni possono registrare JianjiOffice come gestore dei file .docx / .xlsx / .pptx / .pdf e simili (registrazione dell'app predefinita a livello di sistema; conferma quando richiesto).
+Le impostazioni possono registrare JianjingOffice come gestore dei file .docx / .xlsx / .pptx / .pdf e simili (registrazione dell'app predefinita a livello di sistema; conferma quando richiesto).
 
 ## Note sul software di terze parti e aggiornamenti
 
@@ -49,23 +48,22 @@ Le impostazioni possono registrare JianjiOffice come gestore dei file .docx / .x
 
 - **Aggiornamenti silenziosi**: gli aggiornamenti possono essere scaricati in background e installati alla chiusura, oppure i controlli automatici degli aggiornamenti possono essere disattivati del tutto.
 
-## Accesso a JianjiOffice
+## Accesso a JianjingOffice
 
-- Il punto d'ingresso per l'accesso (nelle impostazioni o nell'elenco dei progetti cloud) usa un flusso con **codice dispositivo**: JianjiOffice mostra un codice e apre la pagina di accesso nel browser; una volta completato, l'operazione prosegue automaticamente.
-- L'accesso serve soltanto per: l'elenco dei progetti cloud e i modelli ospitati da JianjiOffice. Senza di esso ogni funzione locale e i modelli personalizzati continuano a funzionare.
-- La disconnessione chiede prima conferma, poi disconnette tutte le funzioni IA legate all'account JianjiOffice (progetti cloud e modelli ospitati); le funzioni locali continuano a funzionare.
+- Il punto d'ingresso per l'accesso (nelle impostazioni o nell'elenco dei progetti cloud) usa un flusso con **codice dispositivo**: JianjingOffice mostra un codice e apre la pagina di accesso nel browser; una volta completato, l'operazione prosegue automaticamente.
+- L'accesso serve soltanto per: l'elenco dei progetti cloud e i modelli ospitati da JianjingOffice. Senza di esso ogni funzione locale e i modelli personalizzati continuano a funzionare.
+- La disconnessione chiede prima conferma, poi disconnette tutte le funzioni IA legate all'account JianjingOffice (progetti cloud e modelli ospitati); le funzioni locali continuano a funzionare.
 
 ## Integrazione MCP (per utenti avanzati / client IA)
 
-**Integrazioni** è il riquadro che collega JianjiOffice a un agente di programmazione, e ha un articolo tutto suo: Collegare un agente di programmazione. In breve — scegli una strada (la riga di comando, oppure MCP), segui quella sezione, poi apri una nuova conversazione e fai la domanda.
-
+**Integrazioni** è il riquadro che collega JianjingOffice a un agente di programmazione, e ha un articolo tutto suo: Collegare un agente di programmazione. In breve — scegli una strada (la riga di comando, oppure MCP), segui quella sezione, poi apri una nuova conversazione e fai la domanda.
 
 Sotto **Server HTTP locale** l'app può anche eseguire il server per conto proprio — un interruttore di attivazione e una porta — e **Avanzato** aggiunge l'URL di controllo integrità e il file di registro, invece di lasciarlo all'assistente. Ascolta solo su localhost.
 
 ## Riepilogo rapido dei comandi
 
-| Comando            | Cosa fa                      |
-| ------------------ | ---------------------------- |
-| `jianjioffice <file>` | apre un file                 |
-| `jianjioffice mcp`    | avvia il server MCP locale   |
-| `jianjioffice --help` | tutti i comandi e le opzioni |
+| Comando                 | Cosa fa                      |
+| ----------------------- | ---------------------------- |
+| `jianjingoffice <file>` | apre un file                 |
+| `jianjingoffice mcp`    | avvia il server MCP locale   |
+| `jianjingoffice --help` | tutti i comandi e le opzioni |

@@ -15,7 +15,7 @@ const FALLBACK_STATUS: CloudSyncStatus = {
   mode: 'local',
   preset: 'localFolder',
   label: '同步文件夹',
-  account: '简极Office',
+  account: '简境Office',
   localDir: '',
   remoteDir: '',
   connected: true,
@@ -131,7 +131,7 @@ export function CloudSyncPane() {
       setStatus(await api.verifySmsCode(phone, code.trim()))
       setCode('')
       setSmsSent(false)
-      setNotice('登录成功，已自动创建「简极Office」文件夹，以后会自动同步')
+      setNotice('登录成功，已自动创建「简境Office」文件夹，以后会自动同步')
     } catch (err) {
       setError(err instanceof Error ? err.message : '登录失败，请检查验证码后重试')
     } finally {
@@ -171,7 +171,7 @@ export function CloudSyncPane() {
       setStatus(next)
       setShowConnect(false)
       setSecret('')
-      setNotice('连接成功，已自动创建「简极Office」文件夹，以后会自动同步')
+      setNotice('连接成功，已自动创建「简境Office」文件夹，以后会自动同步')
     } catch (err) {
       setError(err instanceof Error ? err.message : '连接失败，请检查后重试')
     } finally {
@@ -258,7 +258,11 @@ export function CloudSyncPane() {
         <h3 className="set-pane-title">云同步</h3>
         <div className="set-pane-actions">
           {isCloud && (
-            <button className="set-btn" disabled={busy || status.syncing} onClick={() => void syncNow()}>
+            <button
+              className="set-btn"
+              disabled={busy || status.syncing}
+              onClick={() => void syncNow()}
+            >
               {status.syncing ? '同步中…' : '立即同步'}
             </button>
           )}
@@ -289,13 +293,15 @@ export function CloudSyncPane() {
           <div className="cs-card-head">
             <div>
               <div className="cs-card-title">我的云盘</div>
-              <div className="cs-card-desc">每次打开文档、保存后都会自动同步，本地删掉也能找回来</div>
+              <div className="cs-card-desc">
+                每次打开文档、保存后都会自动同步，本地删掉也能找回来
+              </div>
             </div>
             <span className="cs-tag">仅绑定一个</span>
           </div>
           <div className="cs-kv">
             <span>云端文件夹</span>
-            <strong>简极Office</strong>
+            <strong>简境Office</strong>
           </div>
           <div className="cs-kv">
             <span>账号</span>
@@ -336,7 +342,8 @@ export function CloudSyncPane() {
               <span className="cs-badge">免装客户端 · 免费 2TB</span>
             </div>
             <div className="cs-intro-desc">
-              不用下载光鸭客户端，也不用填任何密钥。输入手机号收个验证码，简极Office 就会自动建好「简极Office」文件夹并同步文档；若短信验证被拦截，也可点下方「网页版登录一次」，登录后会自动连上同步。
+              不用下载光鸭客户端，也不用填任何密钥。输入手机号收个验证码，简境Office
+              就会自动建好「简境Office」文件夹并同步文档；若短信验证被拦截，也可点下方「网页版登录一次」，登录后会自动连上同步。
             </div>
             <div className="cs-form">
               <label className="cs-label">
@@ -390,7 +397,9 @@ export function CloudSyncPane() {
                   网页版登录一次
                 </button>
               </div>
-              <div className="cs-hint">登录信息只加密保存在本机；在网页版登录成功后会自动连上同步，不用再填验证码</div>
+              <div className="cs-hint">
+                登录信息只加密保存在本机；在网页版登录成功后会自动连上同步，不用再填验证码
+              </div>
             </div>
           </div>
 

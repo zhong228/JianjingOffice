@@ -1,4 +1,4 @@
-import type { NoteInfo } from '@jianjioffice/docx-engine'
+import type { NoteInfo } from '@jianjingoffice/docx-engine'
 
 /**
  * Measurements kept per note. Every edit replaces the note it changes and leaves the

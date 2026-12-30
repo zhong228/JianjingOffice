@@ -1,4 +1,4 @@
-import { tiffToDataUrlAsync } from '@jianjioffice/docx-engine'
+import { tiffToDataUrlAsync } from '@jianjingoffice/docx-engine'
 
 export type StoredPictureMime = 'image/png' | 'image/jpeg' | 'image/gif'
 

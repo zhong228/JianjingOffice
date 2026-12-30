@@ -1,6 +1,6 @@
 /**
  * disposeUnit leaves the FOCUSING_* context bits of a dead editing session
- * standing (jianjioffice#3025 family): the cell-editor overlay and the fx-bar/drawing
+ * standing (jianjingoffice#3025 family): the cell-editor overlay and the fx-bar/drawing
  * focus are session-scoped in spirit but global in Univer's context service,
  * and a stale `true` disables the whole column-header menu group (Univer's
  * getCurrentRangeDisable$ ORs them) and keeps shortcut-gated keys alive —
@@ -50,7 +50,7 @@ export function resetStaleEditorContext(
 }
 
 /// A formula-bar click on a read-only workbook raises the bit with no edit
-/// session to lower it; it must not outlive the read-only state (jianjioffice#3025).
+/// session to lower it; it must not outlive the read-only state (jianjingoffice#3025).
 export function installReadOnlyFormulaBarFocusRelease(runtime: UniverRuntime): {
   dispose(): void
 } {

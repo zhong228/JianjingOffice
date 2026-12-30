@@ -12,11 +12,11 @@ import {
   useAiSidebarEnabled,
   IS_MAC_PLATFORM,
   isCommandKey,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import {
   pollUntilReady,
   runHeadlessRendererExport,
-} from '@jianjioffice/electron-utils/headless-export'
+} from '@jianjingoffice/electron-utils/headless-export'
 import { useI18n } from './i18n/locale'
 import { parseDocText, serializeDocText, type Envelope } from './document/envelope'
 import {
@@ -46,7 +46,12 @@ import {
   type CanvasMode,
   type ViewMode,
 } from './components/Ribbon'
-import { CropDialog, CutoutDialog, type ImageDialogLabels, type PictureSize } from '@jianjioffice/ui'
+import {
+  CropDialog,
+  CutoutDialog,
+  type ImageDialogLabels,
+  type PictureSize,
+} from '@jianjingoffice/ui'
 import {
   scrolledTo,
   viewError,
@@ -55,7 +60,7 @@ import {
   viewTimes,
   type ViewReply,
   type ViewRequest,
-} from '@jianjioffice/ui/view-control'
+} from '@jianjingoffice/ui/view-control'
 import { FloatToolbar } from './components/FloatToolbar'
 import { Fl } from './components/icons'
 import { RedactDialog } from './components/RedactDialog'
@@ -531,13 +536,13 @@ export default function App() {
         setAiPreset({ text, nonce: Date.now() })
       }
     }
-    window.addEventListener('jianjioffice:ask-assistant', ask)
-    return () => window.removeEventListener('jianjioffice:ask-assistant', ask)
+    window.addEventListener('jianjingoffice:ask-assistant', ask)
+    return () => window.removeEventListener('jianjingoffice:ask-assistant', ask)
   }, [])
 
   // voice control ("scroll down", "zoom in"): the shell evaluates this hook
   useEffect(() => {
-    ;(window as unknown as Record<string, unknown>).__jianjiofficeControl = (req: {
+    ;(window as unknown as Record<string, unknown>).__jianjingofficeControl = (req: {
       cmd: string
       view?: ViewRequest
     }): ViewReply | Promise<ViewReply> => {
@@ -1932,7 +1937,7 @@ export default function App() {
 
       <div className="app-main">
         {/* collapsed, the panel leaves no rail (as in Docs): the ribbon's
-            JianjiOffice AI button brings it back */}
+            JianjingOffice AI button brings it back */}
         <div className={`ai-dock${aiOpen ? '' : ' collapsed ai-dock-off'}`}>
           {/* stays mounted while collapsed: an in-flight run, its snapshots and the loop context survive */}
           <AiPanel

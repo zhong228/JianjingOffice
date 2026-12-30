@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { Glyph } from '@jianjioffice/ui/word-glyph'
+import type { Glyph } from '@jianjingoffice/ui/word-glyph'
 
 /**
  * Header & Footer, Shape Format and Zotero tab glyphs (see word-icons.tsx for

@@ -1,5 +1,5 @@
 import type { Editor } from '@tiptap/core'
-import { parseDocx, type Block } from '@jianjioffice/docx-engine'
+import { parseDocx, type Block } from '@jianjingoffice/docx-engine'
 import { fetchDocBytes } from '../doc-bytes'
 import { insertFieldMarks, occurrenceEnds } from './index-entry'
 

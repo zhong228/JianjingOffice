@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { HeaderFooter, HfImage, HfTextBox, SectionSettings } from '@jianjioffice/docx-engine'
+import type { HeaderFooter, HfImage, HfTextBox, SectionSettings } from '@jianjingoffice/docx-engine'
 import {
   hfCellParaStyle,
   hfFloatPagePos,

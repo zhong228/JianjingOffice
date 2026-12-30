@@ -1,19 +1,19 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { createIpcTransport, streamText } from '@jianjioffice/agent-core'
-import type { Lang } from '@jianjioffice/i18n'
+import { createIpcTransport, streamText } from '@jianjingoffice/agent-core'
+import type { Lang } from '@jianjingoffice/i18n'
 import {
   AiModelPicker,
   AiTypingIndicator,
-  JianjiOfficeChat,
-  JianjiOfficeComposer,
-  JianjiOfficeEmptyState,
-  JianjiOfficeLoginButton,
-  JianjiOfficePanel,
-  JianjiOfficeRetryIcon,
+  JianjingOfficeChat,
+  JianjingOfficeComposer,
+  JianjingOfficeEmptyState,
+  JianjingOfficeLoginButton,
+  JianjingOfficePanel,
+  JianjingOfficeRetryIcon,
   IconSidebarCollapse,
   IconNewChat,
   useAiPanelPrefs,
-} from '@jianjioffice/ui'
+} from '@jianjingoffice/ui'
 import type { WhiteboardAiApi, WhiteboardApi } from '../../shared/api'
 import { fitPicture } from './fit-picture'
 import { FL_STACK, Icon } from '../icons'
@@ -220,7 +220,7 @@ export function AiPanel({
     try {
       const settings = await api.getSettings()
       if (controller.signal.aborted) return
-      if (settings.provider === 'jianjioffice' && (await refreshStatus()) === false) {
+      if (settings.provider === 'jianjingoffice' && (await refreshStatus()) === false) {
         if (!controller.signal.aborted) fail(signInMessage, true)
         return
       }
@@ -245,7 +245,8 @@ export function AiPanel({
       })
       if (controller.signal.aborted) return
       if (result.status !== 'complete') {
-        const stillSignedIn = settings.provider === 'jianjioffice' ? await refreshStatus() : undefined
+        const stillSignedIn =
+          settings.provider === 'jianjingoffice' ? await refreshStatus() : undefined
         if (controller.signal.aborted) return
         if (stillSignedIn === false) fail(signInMessage, true)
         else fail(result.error ?? t('aiIncomplete'))
@@ -325,12 +326,12 @@ export function AiPanel({
   }
 
   return (
-    <JianjiOfficePanel
+    <JianjingOfficePanel
       className="whiteboard-ai"
       data-side={side}
       hidden={!open}
-      title="JianjiOffice"
-      aria-label="JianjiOffice"
+      title="JianjingOffice"
+      aria-label="JianjingOffice"
       actions={
         <>
           {(history.length > 0 || failed) && (
@@ -356,9 +357,9 @@ export function AiPanel({
         </>
       }
     >
-      <JianjiOfficeChat ref={scroll}>
+      <JianjingOfficeChat ref={scroll}>
         {history.length === 0 && !busy && !failed && (
-          <JianjiOfficeEmptyState
+          <JianjingOfficeEmptyState
             title={t('aiEmptyTitle')}
             body={
               <>
@@ -474,9 +475,9 @@ export function AiPanel({
                 {failed.error}
               </div>
               {failed.needsLogin && (
-                <JianjiOfficeLoginButton disabled={waitingForLogin} onClick={() => void login()}>
+                <JianjingOfficeLoginButton disabled={waitingForLogin} onClick={() => void login()}>
                   {waitingForLogin ? t('aiWaitingSignIn') : t('aiSignIn')}
-                </JianjiOfficeLoginButton>
+                </JianjingOfficeLoginButton>
               )}
               <div className="ai-msg-toolbar">
                 <button
@@ -486,7 +487,7 @@ export function AiPanel({
                   title={t('aiRetry')}
                   aria-label={t('aiRetry')}
                 >
-                  <JianjiOfficeRetryIcon />
+                  <JianjingOfficeRetryIcon />
                 </button>
               </div>
             </div>
@@ -497,9 +498,9 @@ export function AiPanel({
             {error}
           </div>
         )}
-      </JianjiOfficeChat>
+      </JianjingOfficeChat>
       <div className="ai-composer">
-        <JianjiOfficeComposer
+        <JianjingOfficeComposer
           value={draft}
           busy={busy}
           textareaRef={input}
@@ -551,6 +552,6 @@ export function AiPanel({
           }
         />
       </div>
-    </JianjiOfficePanel>
+    </JianjingOfficePanel>
   )
 }

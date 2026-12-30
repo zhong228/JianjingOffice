@@ -18,7 +18,6 @@ Mỗi trình soạn thảo có tổ hợp phím riêng, và chỉ vài tổ hợ
 - **Phím bật/tắt Ribbon là `Ctrl+F1`, hoặc `⌥⌘R` trên macOS.** Nhấn `F1` trần không làm gì — F1 là sổ tay, còn phím của Ribbon cố ý không dùng chung với nó. `Ctrl+F1` cũng được chấp nhận trên macOS, dù `⌥⌘R` mới là phím mà Office for Mac dùng.
 - **Bảng Phím tắt là của riêng Word** (`⌘/`). Nó liệt kê đúng bảng Word ở dưới đây. Không trình soạn thảo nào khác có bảng đó.
 
-
 - **`⌘O`, `⌘S` và `⌘P` được hiện thực riêng biệt sau mỗi trình soạn thảo**, và chúng không hành xử giống hệt nhau. `⌘P` của Word trước tiên dàn trang xem trước khi in, để một trang in ra đúng bằng một trang trên màn hình; của PDF thì mở hộp thoại in PDF; Sheets và Slides lại có bản riêng.
 - **Phần còn lại thuộc về từng ứng dụng.** Khi thẻ Word đang hoạt động, `⌘B` là Đậm của Word. Khi Slides đang hoạt động, `⌘B` là Đậm của Slides, và menu chứa nó không phải menu bạn quen. Ở những chỗ tổ hợp phím chỉ chạy khi có vùng được chọn, hoặc trong một khung bên cạnh cụ thể, cột Hành động sẽ nói rõ.
 
@@ -26,7 +25,7 @@ Mỗi trình soạn thảo có tổ hợp phím riêng, và chỉ vài tổ hợ
 
 - Cột macOS dùng các ký hiệu quen thuộc: `⌘` Command, `⌥` Option, `⇧` Shift, `⌃` Control.
 - Cột Windows / Linux viết tên đầy đủ: `Ctrl`, `Alt`, `Shift`.
-- Khi JianjiOffice thực sự cần phím khác nhau trên hai nền tảng, bảng sẽ ghi rõ. Các trường hợp thường gặp là `⌃H` cho Tìm và Thay thế (macOS dành `⌘H` cho Ẩn) và `⌥⌘G` cho Đi tới.
+- Khi JianjingOffice thực sự cần phím khác nhau trên hai nền tảng, bảng sẽ ghi rõ. Các trường hợp thường gặp là `⌃H` cho Tìm và Thay thế (macOS dành `⌘H` cho Ẩn) và `⌥⌘G` cho Đi tới.
 - Một tổ hợp phím chỉ chạy khi có vùng được chọn thì được viết trong cột Hành động thay vì tách thành cột riêng, để bảng vẫn chỉ rộng ba cột.
 
 ## Word
@@ -271,7 +270,7 @@ F1 mở **Hướng dẫn sử dụng**, không phải danh sách này. Bảng ph
 
 ## Sheets
 
-JianjiOffice Sheets là một lưới tương thích Excel. Hầu hết các phím tắt bên dưới chính là những phím Excel mà bạn đã quen.
+JianjingOffice Sheets là một lưới tương thích Excel. Hầu hết các phím tắt bên dưới chính là những phím Excel mà bạn đã quen.
 
 > **Khi đang soạn thảo thì thắng.** Hầu như mọi phím tắt trong Sheets bị bỏ qua khi bạn đang soạn một ô hoặc gõ trong **thanh công thức**, để việc gõ, di chuyển con trỏ và phím Backspace giữ nguyên nghĩa soạn văn bản. Nếu một phím tưởng như không làm gì, hãy kiểm tra xem bạn đang ở giữa chừng một lần soạn thảo: nhấn Esc hoặc Enter trước đã, rồi thử lại. Những lệnh tác động tới vùng chọn cũng không làm gì khi một hộp thoại đang mở. Ở những nơi một tổ hợp phím là ngoại lệ của quy tắc này, bảng sẽ ghi rõ.
 
@@ -399,7 +398,7 @@ Phím lọc của Excel là Ctrl+Shift+L, không làm gì trên Windows hay Linu
 
 ## Slides
 
-JianjiOffice Slides là một trình soạn thảo trình chiếu kiểu PowerPoint. Hầu hết phím đều làm cùng một việc ở mọi nơi, nhưng vài phím đổi nghĩa theo tiêu điểm — bên trong một hộp văn bản, hoặc khi **khung hình thu nhỏ**, **khung dàn ý** hay **bộ sắp xếp** có tiêu điểm bàn phím. Những trường hợp đó được đánh dấu ở cột Hành động.
+JianjingOffice Slides là một trình soạn thảo trình chiếu kiểu PowerPoint. Hầu hết phím đều làm cùng một việc ở mọi nơi, nhưng vài phím đổi nghĩa theo tiêu điểm — bên trong một hộp văn bản, hoặc khi **khung hình thu nhỏ**, **khung dàn ý** hay **bộ sắp xếp** có tiêu điểm bàn phím. Những trường hợp đó được đánh dấu ở cột Hành động.
 
 ### Tệp và ứng dụng
 
@@ -594,7 +593,7 @@ Esc lùi từng lớp một — trước hết là hộp thoại đang mở, r�
 
 ## Markdown
 
-JianjiOffice Markdown soạn thảo Markdown với bản xem trước trực tiếp bên cạnh.
+JianjingOffice Markdown soạn thảo Markdown với bản xem trước trực tiếp bên cạnh.
 
 ### Tệp và chế độ xem
 
@@ -635,7 +634,7 @@ Những phím này chỉ áp dụng khi trình soạn thảo LaTeX nổi đang m
 
 ## HTML
 
-JianjiOffice HTML hiển thị một trình soạn thảo mã bên cạnh bản xem trước trực tiếp. Những phím tác động tới một phần tử của trang chỉ áp dụng khi chính khung xem trước có tiêu điểm bàn phím.
+JianjingOffice HTML hiển thị một trình soạn thảo mã bên cạnh bản xem trước trực tiếp. Những phím tác động tới một phần tử của trang chỉ áp dụng khi chính khung xem trước có tiêu điểm bàn phím.
 
 ### Tệp và chế độ xem mã nguồn
 

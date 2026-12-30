@@ -18,7 +18,7 @@ O Whiteboard é o sétimo editor, para brainstormings e diagramas em uma tela in
 
 ## IA no quadro
 
-O Whiteboard compartilha o painel de chat do JianjiOffice com o Docs: descreva um sistema, um processo ou uma equipe e o assistente desenha fluxogramas, raias de atividade, organogramas, mapas mentais, arquiteturas em camadas ou diagramas de sequência como objetos que você pode mover e reformular.
+O Whiteboard compartilha o painel de chat do JianjingOffice com o Docs: descreva um sistema, um processo ou uma equipe e o assistente desenha fluxogramas, raias de atividade, organogramas, mapas mentais, arquiteturas em camadas ou diagramas de sequência como objetos que você pode mover e reformular.
 
 - Peça novamente para recolorir, mover, conectar ou anotar o que já está lá — o painel lista as alterações que fará, e nada muda até que você as aplique.
 - Predefinições como **Agrupar notas adesivas por tema** partem das notas já presentes no quadro.

@@ -4,7 +4,7 @@
  * pass hands over a reader, and the geometry is only worked out when someone
  * listens or asks.
  */
-import type { SectionSettings } from '@jianjioffice/docx-engine'
+import type { SectionSettings } from '@jianjingoffice/docx-engine'
 import { pageMargins } from '../page-margins'
 import { pagePaperEdges, type PageCut } from '../pagination-cuts'
 import { bodyBottomPx } from '../pagination-sections'

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { dialogTitle } from '@jianjioffice/ui'
+import { dialogTitle } from '@jianjingoffice/ui'
 
 import { useI18n } from './i18n/locale'
 import { CELLS_CHOICES, DEFAULT_CELLS_CHOICE } from './insert-delete-cells'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Run } from '@jianjioffice/docx-engine'
+import type { Run } from '@jianjingoffice/docx-engine'
 import { layoutParaOfRuns, paraPositionBasePt } from '../src/renderer/editor/para-layout-spec'
 import { positionDecl } from '../src/renderer/editor/text-effects'
 import { textParaLineBox } from '../src/renderer/text-layout/para-line-box'
@@ -10,7 +10,7 @@ const para = (...runs: Run[]) => layoutParaOfRuns(runs, runs.map((r) => r.text).
 const base = (...runs: Run[]) =>
   textParaLineBox(para(...runs)).styles.find((s) => s.startsWith('--doc-pos-base'))
 
-describe('w:position runs size their line (jianjioffice#3319)', () => {
+describe('w:position runs size their line (jianjingoffice#3319)', () => {
   it('moves the run box from the shift the paragraph shares', () => {
     expect(positionDecl(6)).toBe('--doc-pos:3pt;vertical-align:calc(3pt - var(--doc-pos-base,0pt))')
     expect(positionDecl(-1)).toContain('vertical-align:calc(-0.5pt - ')

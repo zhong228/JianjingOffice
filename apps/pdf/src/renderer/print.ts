@@ -169,7 +169,7 @@ export async function printPdf(
     const page = await doc.getPage(n)
     try {
       // a page lying the other way from the paper is drawn turned, so it fills
-      // the sheet instead of shrinking onto it (jianjioffice#3250)
+      // the sheet instead of shrinking onto it (jianjingoffice#3250)
       const box = boxes[i]
       const turned =
         box && paper && placeOnJobPaper(box, paper).rotate

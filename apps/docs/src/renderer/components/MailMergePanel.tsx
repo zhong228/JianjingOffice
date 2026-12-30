@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Editor } from '@tiptap/core'
-import { mergeFieldInstruction } from '@jianjioffice/docx-engine'
+import { mergeFieldInstruction } from '@jianjingoffice/docx-engine'
 import type { MergeDataSource, MergeOutputMode } from '../../shared/ipc'
 import type { PmNode } from '../editor/convert'
 import { documentText, previewDocument } from '../mail-merge/template'
@@ -25,7 +25,7 @@ import { useModalKeys } from './modal-keys'
  * The panel asks for things and shows what comes back — the record list comes
  * from the main process, the preview from the merge module, the documents from
  * the app. It holds no merge logic of its own.
- * jianjioffice#2097.
+ * jianjingoffice#2097.
  */
 
 export interface MailMergePanelProps {

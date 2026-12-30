@@ -5,7 +5,7 @@ import {
   applySheetProtection,
   applyWorkbookProtection,
   SheetProtectionError,
-} from '@jianjioffice/xlsx-gateway/gateway/xlsx-protection'
+} from '@jianjingoffice/xlsx-gateway/gateway/xlsx-protection'
 
 const BARE = '<worksheet><sheetData/><autoFilter ref="A1:C4"/></worksheet>'
 

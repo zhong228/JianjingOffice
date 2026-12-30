@@ -1,11 +1,11 @@
 import type { Editor } from '@tiptap/core'
-import type { AgentToolCall } from '@jianjioffice/agent-core'
+import type { AgentToolCall } from '@jianjingoffice/agent-core'
 import { t } from '../i18n/locale'
 import type { ToolExecution } from './tools'
 import { withAiScopeEnforced } from '../editor/ai-scope-guard'
 
 /**
- * "Selection only" runs (zhong228/Jianjioffice#3161): what the agent may do
+ * "Selection only" runs (zhong228/JianjingOffice#3161): what the agent may do
  * while the request is limited to the user's selection.
  *
  * Edits to the document body go through the editor and are held inside the

@@ -9,9 +9,9 @@ import { describe, expect, it } from 'vitest'
 import JSZip from 'jszip'
 import { z } from 'zod'
 
-import { decryptOoxml, encryptOoxml, isEncryptedOoxml } from '@jianjioffice/electron-utils'
-import { blankXlsxBuffer } from '@jianjioffice/xlsx-gateway/gateway/csv-import-xlsx'
-import { saveWorkbookViaSidecar } from '@jianjioffice/xlsx-gateway/gateway/xlsx-package-io'
+import { decryptOoxml, encryptOoxml, isEncryptedOoxml } from '@jianjingoffice/electron-utils'
+import { blankXlsxBuffer } from '@jianjingoffice/xlsx-gateway/gateway/csv-import-xlsx'
+import { saveWorkbookViaSidecar } from '@jianjingoffice/xlsx-gateway/gateway/xlsx-package-io'
 import { XlsxSidecarClient } from '../src/main/xlsx-sidecar-client'
 import { workbookRangeResultSchema } from '../src/shared/desktop-api'
 import { buildCompatibilityFixture } from './fixture-builder'
@@ -596,7 +596,9 @@ describe('XLSX Rust sidecar', () => {
         { row: 1, hidden: true },
         { row: 2, hidden: false, outlineLevel: 1 },
       ])
-      expect(result.hyperlinks).toEqual([{ row: 3, column: 0, target: 'https://jianjioffice.invalid' }])
+      expect(result.hyperlinks).toEqual([
+        { row: 3, column: 0, target: 'https://jianjingoffice.invalid' },
+      ])
       const richCell = result.cells.find((cell) => cell.row === 2 && cell.column === 1)
       expect(richCell?.value).toBe('Red plain')
       expect(richCell?.rich).toEqual([
@@ -842,7 +844,7 @@ async function buildStructureFixture(): Promise<Buffer> {
     <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
       <Relationship Id="rId1"
         Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
-        Target="https://jianjioffice.invalid" TargetMode="External"/>
+        Target="https://jianjingoffice.invalid" TargetMode="External"/>
       <Relationship Id="rId2"
         Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/table"
         Target="../tables/table1.xml"/>

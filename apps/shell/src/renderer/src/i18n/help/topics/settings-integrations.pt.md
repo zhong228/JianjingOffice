@@ -4,7 +4,6 @@
 
 A linha da conta no canto inferior esquerdo da tela Início abre o painel de configurações (mostra Entrar quando não tem sessão iniciada). O painel tem seis seções: Conta, Modelo de IA, Mídia e busca de IA, Geral, Integrações e Sobre.
 
-
 A configuração dos modelos tem o seu próprio artigo; em **Mídia e busca de IA** liga, por cada fornecedor, a geração de imagens, a análise de imagens, a análise de vídeo, a busca na web e a pesquisa de arquivos locais.
 
 ## Idioma
@@ -24,7 +23,7 @@ Claro / Escuro / Seguir o Sistema. O modo Seguir o Sistema acompanha a aparênci
 - **Salvar automaticamente todos os documentos** ativa a gravação automática por padrão em todos os editores; continua a poder desativá-la para uma janela.
 - **Pastas excluídas** — os arquivos nessas pastas ficam fora de recentes, pesquisa e restauração de sessão.
 - **Unidade de medida** é definida uma única vez para todo o aplicativo e seguida por cada editor; a pastilha flutuante de edição por IA sobre uma seleção pode ser ocultada, e os documentos e a posição da janela da última sessão são restaurados ao iniciar.
-- **Local de salvamento** com o botão **Alterar** e **App padrão para documentos do Office** para reservar .docx / .xlsx / .pptx ao JianjiOffice.
+- **Local de salvamento** com o botão **Alterar** e **App padrão para documentos do Office** para reservar .docx / .xlsx / .pptx ao JianjingOffice.
 
 ## Mídia e busca de IA
 
@@ -40,32 +39,31 @@ Não são interruptores — cada capacidade escolhe o fornecedor que a serve, e 
 
 ## Associações de aplicativos padrão
 
-As Configurações podem registrar o JianjiOffice como o aplicativo que abre arquivos .docx / .xlsx / .pptx / .pdf e semelhantes (registro de aplicativo padrão no sistema; confirme quando for solicitado).
+As Configurações podem registrar o JianjingOffice como o aplicativo que abre arquivos .docx / .xlsx / .pptx / .pdf e semelhantes (registro de aplicativo padrão no sistema; confirme quando for solicitado).
 
 ## Avisos de software de terceiros e atualizações
 
 - Ajuda ▸ Avisos de software de terceiros: o inventário completo das licenças de código aberto que acompanha o aplicativo.
-- Ajuda ▸ Procurar atualizações…: inicia uma verificação manual; e se houver uma versão mais recente, o JianjiOffice propõe a instalação.
+- Ajuda ▸ Procurar atualizações…: inicia uma verificação manual; e se houver uma versão mais recente, o JianjingOffice propõe a instalação.
 
 - **Atualizações discretas**: as atualizações podem ser baixadas em segundo plano e instaladas ao sair, ou as verificações automáticas de atualização podem ser desligadas por completo.
 
-## Entrar na JianjiOffice
+## Entrar na JianjingOffice
 
-- O acesso (nas Configurações ou na lista de projetos na nuvem) usa um fluxo de **código de dispositivo**: o JianjiOffice mostra um código e abre o início de sessão no navegador; e a partir daí o processo prossegue sozinho.
-- O início de sessão serve apenas para: a lista de projetos na nuvem e os modelos hospedados da JianjiOffice. Sem ele, todas as funcionalidades locais e os modelos personalizados continuam a funcionar.
-- Sair da conta pede confirmação primeiro e depois desconecta todas as funções de IA ligadas à conta JianjiOffice (projetos na nuvem e modelos hospedados); as funções locais continuam funcionando.
+- O acesso (nas Configurações ou na lista de projetos na nuvem) usa um fluxo de **código de dispositivo**: o JianjingOffice mostra um código e abre o início de sessão no navegador; e a partir daí o processo prossegue sozinho.
+- O início de sessão serve apenas para: a lista de projetos na nuvem e os modelos hospedados da JianjingOffice. Sem ele, todas as funcionalidades locais e os modelos personalizados continuam a funcionar.
+- Sair da conta pede confirmação primeiro e depois desconecta todas as funções de IA ligadas à conta JianjingOffice (projetos na nuvem e modelos hospedados); as funções locais continuam funcionando.
 
 ## Integração MCP (para usuários avançados / clientes de IA)
 
-**Integrações** é o painel que liga o JianjiOffice a um agente de programação, e tem o seu próprio artigo: Ligar um agente de programação. A versão curta — escolha um caminho (a linha de comandos, ou MCP), siga essa seção e depois inicie uma conversa nova e pergunte.
-
+**Integrações** é o painel que liga o JianjingOffice a um agente de programação, e tem o seu próprio artigo: Ligar um agente de programação. A versão curta — escolha um caminho (a linha de comandos, ou MCP), siga essa seção e depois inicie uma conversa nova e pergunte.
 
 Em **Servidor HTTP local**, o aplicativo também pode arrancar o servidor por si — um interruptor de ativação e uma porta —, enquanto **Avançado** acrescenta o URL de verificação de integridade e o arquivo de registro, em vez de o deixar ao assistente. Escuta apenas em localhost.
 
 ## Folha de referência da linha de comandos
 
-| Comando            | O que faz                    |
-| ------------------ | ---------------------------- |
-| `jianjioffice <file>` | abrir um arquivo             |
-| `jianjioffice mcp`    | iniciar o servidor MCP local |
-| `jianjioffice --help` | todos os comandos e opções   |
+| Comando                 | O que faz                    |
+| ----------------------- | ---------------------------- |
+| `jianjingoffice <file>` | abrir um arquivo             |
+| `jianjingoffice mcp`    | iniciar o servidor MCP local |
+| `jianjingoffice --help` | todos os comandos e opções   |

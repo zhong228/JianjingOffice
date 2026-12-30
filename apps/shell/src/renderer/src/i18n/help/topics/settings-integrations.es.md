@@ -4,7 +4,6 @@
 
 La fila de cuenta de la parte inferior izquierda de Inicio abre el panel de configuración (muestra «Iniciar sesión» cuando está desconectado). Tiene seis secciones: Cuenta, Modelo de IA, Medios de IA y búsqueda, General, Integraciones y Acerca de.
 
-
 La configuración de modelos tiene su propio artículo; en **Medios de IA y búsqueda** se activan, por proveedor, la generación de imágenes, el análisis de imágenes, el análisis de vídeo, la búsqueda web y la búsqueda de archivos locales.
 
 ## Idioma
@@ -24,7 +23,7 @@ Claro / Oscuro / Seguir el sistema. «Seguir el sistema» sigue la apariencia de
 - **Guardar automáticamente todos los documentos** activa el guardado automático de forma predeterminada en todos los editores; todavía puedes desactivarlo para una ventana.
 - **Carpetas excluidas** — los archivos de estas carpetas quedan fuera de recientes, búsqueda y restauración de sesión.
 - **Unidad de medida** se establece una sola vez para toda la aplicación y la siguen todos los editores; la pastilla flotante de edición con IA sobre una selección se puede ocultar, y los documentos y la posición de la ventana de la última sesión se restauran al iniciar.
-- **Ubicación de guardado** con un botón **Cambiar** y **App predeterminada para documentos de Office** para reclamar .docx / .xlsx / .pptx para JianjiOffice.
+- **Ubicación de guardado** con un botón **Cambiar** y **App predeterminada para documentos de Office** para reclamar .docx / .xlsx / .pptx para JianjingOffice.
 
 ## Medios de IA y búsqueda
 
@@ -40,7 +39,7 @@ No son conmutadores: cada capacidad elige el proveedor que la sirve, y la clave 
 
 ## Aplicaciones predeterminadas
 
-La configuración puede registrar JianjiOffice como programa predeterminado para .docx / .xlsx / .pptx / .pdf y formatos similares (registro de aplicación predeterminada a nivel de plataforma; confirme cuando se le pida).
+La configuración puede registrar JianjingOffice como programa predeterminado para .docx / .xlsx / .pptx / .pdf y formatos similares (registro de aplicación predeterminada a nivel de plataforma; confirme cuando se le pida).
 
 ## Avisos de software de terceros y actualizaciones
 
@@ -49,23 +48,22 @@ La configuración puede registrar JianjiOffice como programa predeterminado para
 
 - **Actualizaciones silenciosas**: las actualizaciones pueden descargarse en segundo plano e instalarse al salir, o las comprobaciones automáticas se pueden desactivar por completo.
 
-## Iniciar sesión en JianjiOffice
+## Iniciar sesión en JianjingOffice
 
-- El acceso a la sesión (en la configuración o en la lista de proyectos de la nube) usa un flujo de **código de dispositivo**: JianjiOffice muestra un código y abre el inicio de sesión en el navegador; continúa solo cuando ha terminado.
-- El inicio de sesión solo se usa para: la lista de proyectos de la nube y los modelos alojados de JianjiOffice. Sin él, todas las funciones locales y los modelos personalizados siguen funcionando.
-- Al cerrar sesión se pide confirmación primero y luego se cierran todas las funciones de IA vinculadas a la cuenta de JianjiOffice (proyectos en la nube y modelos alojados); las funciones locales siguen funcionando.
+- El acceso a la sesión (en la configuración o en la lista de proyectos de la nube) usa un flujo de **código de dispositivo**: JianjingOffice muestra un código y abre el inicio de sesión en el navegador; continúa solo cuando ha terminado.
+- El inicio de sesión solo se usa para: la lista de proyectos de la nube y los modelos alojados de JianjingOffice. Sin él, todas las funciones locales y los modelos personalizados siguen funcionando.
+- Al cerrar sesión se pide confirmación primero y luego se cierran todas las funciones de IA vinculadas a la cuenta de JianjingOffice (proyectos en la nube y modelos alojados); las funciones locales siguen funcionando.
 
 ## Integración MCP (para usuarios avanzados / clientes de IA)
 
-**Integraciones** es el panel que conecta JianjiOffice con un agente de programación, y tiene su propio artículo: Conectar un agente de programación. La versión corta: elija una vía (la línea de comandos o MCP), siga esa sección y después abra una conversación nueva y pregunte.
-
+**Integraciones** es el panel que conecta JianjingOffice con un agente de programación, y tiene su propio artículo: Conectar un agente de programación. La versión corta: elija una vía (la línea de comandos o MCP), siga esa sección y después abra una conversación nueva y pregunte.
 
 En **Servidor HTTP local**, la aplicación también puede ejecutar el servidor por su cuenta —un interruptor de activación y un puerto— y **Avanzado** añade la URL de comprobación de estado y el archivo de registro, en lugar de dejarlo en manos del asistente. Solo escucha en localhost.
 
 ## Chuleta de la línea de comandos
 
-| Comando            | Qué hace                      |
-| ------------------ | ----------------------------- |
-| `jianjioffice <file>` | abrir un archivo              |
-| `jianjioffice mcp`    | iniciar el servidor MCP local |
-| `jianjioffice --help` | todos los comandos y opciones |
+| Comando                 | Qué hace                      |
+| ----------------------- | ----------------------------- |
+| `jianjingoffice <file>` | abrir un archivo              |
+| `jianjingoffice mcp`    | iniciar el servidor MCP local |
+| `jianjingoffice --help` | todos los comandos y opciones |
