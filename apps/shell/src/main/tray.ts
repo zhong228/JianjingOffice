@@ -39,9 +39,9 @@ export interface TrayActions {
 export function installTray(labels: TrayLabels, actions: TrayActions): Tray | null {
   if (process.platform === 'darwin') return null
   const image = nativeImage.createFromPath(trayIconPath)
-  const tray = new Tray(
-    image.isEmpty() ? nativeImage.createEmpty() : image.resize({ width: 16, height: 16 }),
-  )
+  // The 32px tray PNG is contrast-optimized for small sizes; let Windows scale
+  // it for the current DPI instead of downscaling a larger raster at runtime.
+  const tray = new Tray(image.isEmpty() ? nativeImage.createEmpty() : image)
   tray.setToolTip(labels.title)
 
   const buildMenu = () =>
