@@ -127,11 +127,11 @@ describe('packaged CLI version agreement', () => {
   it('uses the release version electron-builder injects into extraMetadata', async () => {
     const { config, rebuilds } = loadConfig({
       baked: shellPackage.version,
-      extraMetadataVersion: '0.5.149',
+      extraMetadataVersion: '0.1.0',
     })
     await config.beforePack({ electronPlatformName: 'linux' })
     expect(rebuilds).toHaveLength(1)
-    expect(rebuilds[0].appVersion).toBe('0.5.149')
+    expect(rebuilds[0].appVersion).toBe('0.1.0')
   })
 
   it('leaves an already matching bundle alone', async () => {

@@ -1027,7 +1027,7 @@ export const strings = {
     setAiEndpointAdd: 'Add endpoint',
     setAiEndpointRemove: 'Remove',
     setAiEndpointName: 'Name',
-    setAiJianjiOfficeHint: 'Uses your JianjiOffice sign-in; no API key needed.',
+    setAiJianjiOfficeHint: 'Bring your own API key; supports major providers and local endpoints.',
     setAiCodexPath: 'Codex executable',
     setAiCodexPathHint: 'Only set this for a custom install; leave blank to auto-detect.',
     setAiCodexAutoPlaceholder: 'Auto-detect (recommended)',
@@ -1045,7 +1045,7 @@ export const strings = {
     setAiMaxTokensDesc:
       'Output budget for one turn. Reasoning models spend part of it thinking, so an answer can come back empty once the budget runs out; raise this value if that happens.',
     setSecAiMedia: 'AI Media & Search',
-    setAiMediaJianjiOfficeHint: 'Image generation and image/video analysis use your JianjiOffice sign-in.',
+    setAiMediaJianjiOfficeHint: 'Configure your image and media provider with an API key in Settings.',
     setAiSearchJianjiOfficeHint:
       'Web and image search use your JianjiOffice sign-in; signed out or with cloud tools off they fall back to free sources.',
     setAiSearchSerperHint: 'Serper serves both web and image search with your key.',
@@ -1096,8 +1096,8 @@ export const strings = {
       'Create docs, build sheets, make slides, and review PDFs. AI is built into every step.',
     onbTitle2: 'This is just the beginning',
     onbBody2:
-      'JianjiOffice is still in alpha. Join the group chat on GenTeam to share feedback and help shape what comes next.',
-    onbCredits: 'Active contributors get **1,000+ JianjiOffice credits**',
+      'JianjiOffice is an early release. Your feedback helps shape what comes next.',
+    onbCredits: 'Open source, local-first, and free to use',
     onbJoinGenTeam: 'Join GenTeam',
     onbSkip: 'Skip',
     onbNext: 'Next',
@@ -1105,7 +1105,7 @@ export const strings = {
     onbStepAria: 'Page {n} of {total}',
     onbTitle3: 'Free for everyone',
     onbBody3: 'No license fees. No ads. No watermarks.',
-    onbNote3: 'AI features may consume JianjiOffice credits.',
+    onbNote3: 'AI features use your own API keys.',
     onbBack: 'Back',
     intgSkillsDesc:
       'JianjiOffice only uses skills in its own skills folder. Importing a folder or a zip copies the whole skill in; nothing runs on import.',

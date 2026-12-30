@@ -846,7 +846,7 @@ const config = {
     // GTK/NSS runtime deps) + rpm (dnf/zypper install on Fedora / RHEL /
     // openSUSE). Default artifact names are kept on purpose —
     // JianjiOffice-<v>.AppImage / jianjioffice_<v>_amd64.deb — because the public
-    // README download links and the already-published linux-v0.5.149 release
+    // README download links and the already-published linux-v0.1.0 release
     // use them. The arm64 targets reuse the ${arch}-templated deb/rpm names
     // (jianjioffice_<v>_arm64.deb).
     target: [
@@ -854,7 +854,7 @@ const config = {
       { target: 'deb', arch: [linuxArm64 ? 'arm64' : 'x64'] },
       { target: 'rpm', arch: [linuxArm64 ? 'arm64' : 'x64'] },
     ],
-    // deb control metadata; values match the manually published 0.5.149 deb
+    // deb control metadata; values match the manually published 0.1.0 deb
     // so apt sees the new packages as the same lineage. Homepage comes from
     // package.json "homepage"; the Package field is pinned in the deb block
     // below (packageName is a per-target option, rejected here by the schema).
@@ -911,8 +911,8 @@ const config = {
   // Same "@jianjioffice/shell" problem as executableName above: the default deb
   // artifact name derives from package.json "name", and the scope's "/" makes
   // fpm treat "@jianjioffice" as a directory. Spell the published name out
-  // (jianjioffice_<version>_amd64.deb, matching the linux-v0.5.149 release).
-  // packageName pins the control Package field to the same value the 0.5.149
+  // (jianjioffice_<version>_amd64.deb, matching the linux-v0.1.0 release).
+  // packageName pins the control Package field to the same value the 0.1.0
   // deb shipped with — apt treats a different Package name as an unrelated
   // install, breaking upgrades. Without it, fpm receives productName
   // "JianjiOffice" and only happens to downcase it to the right value.

@@ -1,20 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160" fill="none">
   <g transform="translate(8, 8) scale(0.28125)">
-  <rect width="512" height="512" rx="112" fill="#1D4ED8"/>
-  <rect x="140" y="90" width="248" height="300" rx="36"
-        fill="#93C5FD" opacity="0.75" transform="rotate(9 264 240)"/>
-  <rect x="104" y="108" width="272" height="316" rx="38" fill="#FFFFFF"/>
-  <path d="M312 108h26a38 38 0 0 1 38 38v26h-64z" fill="#DBEAFE"/>
-  <rect x="148" y="184" width="180" height="20" rx="10" fill="#1E3A8A"/>
-  <rect x="148" y="228" width="150" height="16" rx="8" fill="#93C5FD"/>
-  <rect x="148" y="264" width="176" height="16" rx="8" fill="#93C5FD"/>
-  <rect x="148" y="300" width="112" height="16" rx="8" fill="#93C5FD"/>
-  <circle cx="336" cy="356" r="60" fill="#06B6D4"/>
-  <path d="M308 356l20 20 38-42" fill="none" stroke="#FFFFFF"
-        stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="jjGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4338CA"/>
+      <stop offset="22%" stop-color="#9333EA"/>
+      <stop offset="48%" stop-color="#EC4899"/>
+      <stop offset="78%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+    <linearGradient id="jjSlash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDE9FE" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#CFFAFE" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#FFFFFF"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="114.5" fill="none" stroke="#E5E7EB" stroke-width="3"/>
+  <path d="M-20 396 L532 148 L532 250 L-20 498 Z" fill="url(#jjSlash)"/>
+  <circle cx="428" cy="92" r="56" fill="#FDE68A" opacity="0.55"/>
+  <circle cx="86" cy="424" r="44" fill="#A5F3FC" opacity="0.55"/>
+  <g transform="rotate(-8 256 256)">
+    <text x="290" y="416" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif"
+          font-size="404" font-weight="900" fill="#CBD5E1" opacity="0.85">简</text>
+    <text x="274" y="398" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif"
+          font-size="404" font-weight="900" fill="#06B6D4">简</text>
+    <text x="256" y="382" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif"
+          font-size="404" font-weight="900" fill="none" stroke="#0F172A"
+          stroke-width="24" stroke-linejoin="round">简</text>
+    <text x="256" y="382" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif"
+          font-size="404" font-weight="900" fill="url(#jjGrad)">简</text>
+    <text x="256" y="382" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif"
+          font-size="404" font-weight="900" fill="none" stroke="#FFFFFF"
+          stroke-width="3" opacity="0.65">简</text>
+  </g>
+  <path d="M426 74l7 20 20 7-20 7-7 20-7-20-20-7 20-7z" fill="#F97316" stroke="#0F172A" stroke-width="3"/>
+  <path d="M92 98l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#EC4899" stroke="#0F172A" stroke-width="2.5"/>
 </g>
-  <text x="165" y="88" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"
-        font-size="62" font-weight="700" fill="#111827" letter-spacing="1">简极Office</text>
+  <text x="166" y="88" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"
+        font-size="60" font-weight="800" fill="#0F172A">简极Office</text>
   <text x="168" y="126" font-family="'Noto Sans',sans-serif"
-        font-size="20" font-weight="600" fill="#64748B" letter-spacing="4">JIANJI OFFICE · 极简 · 高效</text>
+        font-size="19" font-weight="600" fill="#64748B" letter-spacing="3">JIANJI OFFICE · 极简 · 高效</text>
 </svg>

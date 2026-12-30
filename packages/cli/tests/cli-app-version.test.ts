@@ -22,17 +22,17 @@ describe('packaged CLI version', () => {
   })
 
   it('reports the injected app version the release build baked in', () => {
-    expect(resolveCliVersion({ [CLI_VERSION_ENV]: '0.5.149' }, packageJson.version)).toBe('0.5.149')
+    expect(resolveCliVersion({ [CLI_VERSION_ENV]: '0.1.0' }, packageJson.version)).toBe('0.1.0')
     expect(resolveCliVersion({ [CLI_VERSION_ENV]: ' 0.6.0 ' }, packageJson.version)).toBe('0.6.0')
   })
 
   it('round-trips the version through the bundle banner', () => {
     const bundle = [
       "const __cliImportMetaUrl = require('node:url').pathToFileURL(__filename).href;",
-      cliVersionBanner('0.5.149'),
+      cliVersionBanner('0.1.0'),
       'module.exports = {}',
     ].join('\n')
-    expect(readBundledCliVersion(bundle)).toBe('0.5.149')
+    expect(readBundledCliVersion(bundle)).toBe('0.1.0')
     expect(readBundledCliVersion(`var x = ${JSON.stringify(CLI_VERSION_BANNER_PREFIX)}`)).toBeNull()
     expect(readBundledCliVersion(`${CLI_VERSION_BANNER_PREFIX}not json;`)).toBeNull()
   })

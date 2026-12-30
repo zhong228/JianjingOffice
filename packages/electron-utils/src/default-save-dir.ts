@@ -88,6 +88,6 @@ export function configuredDefaultSaveDir(app: PathProvider): string {
     } catch {
       base = app.getPath('home')
     }
-    return join(base, 'JianjiOffice')
+    return join(base, '简极Office')
   })
 }

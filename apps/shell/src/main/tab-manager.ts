@@ -105,7 +105,7 @@ const HOME_ID = 'home'
  */
 export class TabManager {
   private readonly tabs: TabRecord[] = [
-    { id: HOME_ID, kind: 'home', view: null, title: 'JianjiOffice', lastActiveAt: Date.now() },
+    { id: HOME_ID, kind: 'home', view: null, title: '简极Office', lastActiveAt: Date.now() },
   ]
   private activeId: string = HOME_ID
   private nextId = 1
@@ -409,7 +409,7 @@ export class TabManager {
       id,
       kind: 'help',
       view,
-      title: this.untitled('help', 'JianjiOffice Help'),
+      title: this.untitled('help', '简极Office 帮助'),
       lastActiveAt: Date.now(),
     })
     this.activateTab(id)
@@ -445,7 +445,7 @@ export class TabManager {
       lastActiveAt: Date.now(),
       kind: 'docs',
       view,
-      title: openPath ? basename(openPath) : this.untitled('docs', 'JianjiOffice Docs'),
+      title: openPath ? basename(openPath) : this.untitled('docs', '简极Office 文档'),
       filePath: openPath,
       ...(openPath && options?.deferReveal ? { loading: true } : {}),
     })

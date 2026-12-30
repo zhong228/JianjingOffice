@@ -3471,7 +3471,7 @@ export function Home() {
         style={sidebarWidth === null ? undefined : { width: sidebarWidth }}
       >
         <div className="sidebar-logo">
-          <img className="logo-lockup" src={logoLockup} alt="JianjiOffice" />
+          <img className="logo-lockup" src={logoLockup} alt="简极Office" />
         </div>
         <nav className="sidebar-nav">
           <button

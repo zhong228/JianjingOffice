@@ -140,7 +140,7 @@ body.vib .home {
   display: block;
   height: 28px;
   width: auto;
-  filter: invert(var(--logo-invert)) hue-rotate(calc(var(--logo-invert) * 180deg));
+  /* iOS white icon lockup stays crisp in both themes */
 }
 
 .sidebar-nav {

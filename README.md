@@ -88,7 +88,7 @@ jianjioffice --help
 jianjioffice --version
 ```
 
-首次打开桌面应用后，在 **设置 → AI 模型** 中填写你自己的 API Key 即可启用 AI 功能；不填写也能正常使用全部本地编辑能力。
+首次打开桌面应用后，在 **设置 → AI 模型** 中填写你自己的 API Key 即可启用 AI 功能；默认使用 OpenAI 兼容接口，也可切换 Anthropic、Gemini、DeepSeek、Kimi、GLM、Qwen、OpenRouter 或自定义端点，不填写也能正常使用全部本地编辑能力。
 
 ## 目录结构
 
