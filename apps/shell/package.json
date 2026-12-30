@@ -53,5 +53,8 @@
     "vite": "^7.3.8",
     "vitest": "^4.1.12"
   },
-  "author": "JianjiOffice"
+  "author": "JianjiOffice",
+  "dependencies": {
+    "ali-oss": "^6.23.0"
+  }
 }

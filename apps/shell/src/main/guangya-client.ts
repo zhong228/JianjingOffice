@@ -1,6 +1,8 @@
-import { createHmac, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import { readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
+
+import OSS from 'ali-oss'
 
 import { CloudSyncError, type WebDavItem, type WebDavProbeResult } from './webdav-client'
 
@@ -11,8 +13,6 @@ const API_BASE = 'https://api.guangyapan.com'
 const CLIENT_ID = 'aMe-8VSlkrbQXpUR'
 const REQUEST_TIMEOUT_MS = 60_000
 const RATE_INTERVAL_MS = 500
-const MULTIPART_THRESHOLD = 100 * 1024 * 1024
-const MULTIPART_PART_SIZE = 2 * 1024 * 1024
 
 export interface GuangyaTokens {
   accessToken: string
@@ -93,6 +93,7 @@ interface UploadToken {
   objectPath: string
   bucketName: string
   endPoint: string
+  region?: string
   accessKeyId: string
   secretAccessKey: string
   sessionToken: string
@@ -165,7 +166,11 @@ async function requestJson<T extends object>(
   try {
     response = await fetch(url, {
       method: 'POST',
-      headers: { Accept: 'application/json, text/plain, */*', 'Content-Type': 'application/json', ...headers },
+      headers: {
+        Accept: 'application/json, text/plain, */*',
+        'Content-Type': 'application/json',
+        ...headers,
+      },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(timeoutMs),
     })
@@ -208,73 +213,6 @@ function unixMs(value: number | undefined): number {
   return value < 1e12 ? value * 1000 : value
 }
 
-function xmlTag(xml: string, tag: string): string {
-  const match = new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'i').exec(xml)
-  return match ? match[1].trim() : ''
-}
-
-function ossHeaders(
-  method: string,
-  bucket: string,
-  objectPath: string,
-  creds: { accessKeyId: string; secretAccessKey: string; sessionToken: string },
-): Record<string, string> {
-  const contentType = 'application/octet-stream'
-  const date = new Date().toUTCString()
-  const canonicalHeaders = `x-oss-security-token:${creds.sessionToken}\n`
-  const resource = `/${bucket}/${objectPath}`
-  const stringToSign = `${method}\n\n${contentType}\n${date}\n${canonicalHeaders}${resource}`
-  const signature = createHmac('sha1', creds.secretAccessKey).update(stringToSign).digest('base64')
-  return {
-    Authorization: `OSS ${creds.accessKeyId}:${signature}`,
-    Date: date,
-    'Content-Type': contentType,
-    'x-oss-security-token': creds.sessionToken,
-  }
-}
-
-function ossOrigin(endPoint: string, fullEndPoint: string, bucketName: string): string {
-  const raw = (fullEndPoint || endPoint || '').trim()
-  const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`
-  const url = new URL(withScheme)
-  const prefix = `${bucketName}.`
-  if (url.host.startsWith(prefix)) url.host = url.host.slice(prefix.length)
-  return url.origin
-}
-
-async function ossRequest(
-  url: string,
-  method: string,
-  bucket: string,
-  objectPath: string,
-  creds: { accessKeyId: string; secretAccessKey: string; sessionToken: string },
-    body?: BodyInit | Buffer,
-    extraHeaders: Record<string, string> = {},
-  ): Promise<Response> {
-  let response: Response
-  try {
-    response = await fetch(url, {
-      method,
-      headers: { ...ossHeaders(method, bucket, objectPath, creds), ...extraHeaders },
-      body: body as BodyInit | undefined,
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    })
-  } catch (err) {
-    const name = err instanceof Error ? err.name : ''
-    if (name === 'TimeoutError' || name === 'AbortError') {
-      throw new CloudSyncError('上传到光鸭超时，请检查网络后重试')
-    }
-    throw new CloudSyncError('上传到光鸭失败，请检查网络后重试')
-  }
-  if (response.status >= 400) {
-    const detail = await response.text().catch(() => '')
-    throw new CloudSyncError(
-      `上传到光鸭失败（${response.status}）${detail ? `：${detail.slice(0, 120)}` : ''}`,
-    )
-  }
-  return response
-}
-
 /** Guangya cloud client using its web/API endpoints; no desktop client required. */
 export class GuangyaCloudClient {
   private accessToken = ''
@@ -302,7 +240,11 @@ export class GuangyaCloudClient {
     body: Record<string, unknown>,
     headers: Record<string, string> = {},
   ): Promise<{ status: number; data: T }> {
-    const result = await requestJson<T>(`${ACCOUNT_BASE}${path}`, body, accountHeaders(this.deviceId, headers['X-Captcha-Token']))
+    const result = await requestJson<T>(
+      `${ACCOUNT_BASE}${path}`,
+      body,
+      accountHeaders(this.deviceId, headers['X-Captcha-Token']),
+    )
     return result
   }
 
@@ -487,7 +429,10 @@ export class GuangyaCloudClient {
       const list = data.data?.list ?? []
       const found = list.find((item) => item.resType === 2 && item.fileName === name)
       if (found) return found
-      if (list.length < pageSize || (data.data?.total && (page + 1) * pageSize >= data.data.total)) {
+      if (
+        list.length < pageSize ||
+        (data.data?.total && (page + 1) * pageSize >= data.data.total)
+      ) {
         return undefined
       }
     }
@@ -539,7 +484,10 @@ export class GuangyaCloudClient {
           sizeBytes: item.fileSize ?? 0,
         })
       }
-      if (list.length < pageSize || (data.data?.total && (page + 1) * pageSize >= data.data.total)) {
+      if (
+        list.length < pageSize ||
+        (data.data?.total && (page + 1) * pageSize >= data.data.total)
+      ) {
         break
       }
     }
@@ -569,14 +517,20 @@ export class GuangyaCloudClient {
       if (data.data?.fileId) return
       const code = data.code ?? 0
       if (![0, 145, 146, 147, 155, 163].includes(code)) {
-        throw new CloudSyncError(data.msg ? friendlyApiError(data, 400) : '光鸭上传失败，请稍后重试')
+        throw new CloudSyncError(
+          data.msg ? friendlyApiError(data, 400) : '光鸭上传失败，请稍后重试',
+        )
       }
       await new Promise((resolve) => setTimeout(resolve, 500))
     }
     throw new CloudSyncError('光鸭上传超时，请稍后重试')
   }
 
-  private async getUploadToken(parentId: string, name: string, size: number): Promise<{ token: UploadToken; instant: boolean }> {
+  private async getUploadToken(
+    parentId: string,
+    name: string,
+    size: number,
+  ): Promise<{ token: UploadToken; instant: boolean }> {
     // The web client uses /userres/v2/get_res_center_token with creds.accessKeyID
     // (capital ID); capacity 2 selects Aliyun OSS, the backend this client signs for.
     const body = { capacity: 2, name, parentId, res: { fileSize: size } }
@@ -626,7 +580,8 @@ export class GuangyaCloudClient {
             taskId: d.taskId,
             objectPath: d.objectPath.replace(/^\/+/, ''),
             bucketName: d.bucketName,
-            endPoint: ossOrigin(d.endPoint ?? '', d.fullEndPoint ?? '', d.bucketName),
+            endPoint: (d.endPoint || d.fullEndPoint || '').trim(),
+            region: d.region,
             accessKeyId,
             secretAccessKey,
             sessionToken,
@@ -639,67 +594,43 @@ export class GuangyaCloudClient {
   }
 
   private async uploadToOss(token: UploadToken, buffer: Buffer): Promise<void> {
-    const objectUrl = `${token.endPoint}/${token.bucketName}/${token.objectPath}`
-    const creds = {
-      accessKeyId: token.accessKeyId,
-      secretAccessKey: token.secretAccessKey,
-      sessionToken: token.sessionToken,
-    }
-    if (buffer.length <= MULTIPART_THRESHOLD) {
-      await ossRequest(objectUrl, 'PUT', token.bucketName, token.objectPath, creds, buffer)
-      return
-    }
-    const init = await ossRequest(
-      `${objectUrl}?uploads`,
-      'POST',
-      token.bucketName,
-      token.objectPath,
-      creds,
-    )
-    const uploadId = xmlTag(await init.text(), 'UploadId')
-    if (!uploadId) throw new CloudSyncError('光鸭分片上传初始化失败，请稍后重试')
-    const parts: { partNumber: number; etag: string }[] = []
+    // Use the same ali-oss SDK and endpoint/region fields as the Guangya web client;
+    // hand-rolled OSS signing hit nginx 405 on Guangya's upload endpoint.
     try {
-      for (let offset = 0, partNumber = 1; offset < buffer.length; offset += MULTIPART_PART_SIZE, partNumber++) {
-        const chunk = buffer.subarray(offset, Math.min(offset + MULTIPART_PART_SIZE, buffer.length))
-        const response = await ossRequest(
-          `${objectUrl}?partNumber=${partNumber}&uploadId=${encodeURIComponent(uploadId)}`,
-          'PUT',
-          token.bucketName,
-          token.objectPath,
-          creds,
-          chunk,
-        )
-        const etag = response.headers.get('etag') ?? ''
-        if (!etag) throw new CloudSyncError('光鸭分片上传失败，请稍后重试')
-        parts.push({ partNumber, etag })
-      }
-      const completeXml =
-        '<CompleteMultipartUpload>' +
-        parts.map((p) => `<Part><PartNumber>${p.partNumber}</PartNumber><ETag>${p.etag}</ETag></Part>`).join('') +
-        '</CompleteMultipartUpload>'
-      await ossRequest(
-        `${objectUrl}?uploadId=${encodeURIComponent(uploadId)}`,
-        'POST',
-        token.bucketName,
-        token.objectPath,
-        creds,
-        completeXml,
-      )
+      const client = new OSS({
+        region: token.region || undefined,
+        endpoint: token.endPoint,
+        accessKeyId: token.accessKeyId,
+        accessKeySecret: token.secretAccessKey,
+        stsToken: token.sessionToken,
+        bucket: token.bucketName,
+      })
+      await client.multipartUpload(token.objectPath, buffer, {
+        partSize: 8 * 1024 * 1024,
+        parallel: 3,
+        timeout: 120_000,
+      })
     } catch (err) {
-      await ossRequest(
-        `${objectUrl}?uploadId=${encodeURIComponent(uploadId)}`,
-        'DELETE',
-        token.bucketName,
-        token.objectPath,
-        creds,
-      ).catch(() => {})
-      throw err
+      const detail = err instanceof Error ? err.message : String(err)
+      throw new CloudSyncError(
+        `上传到光鸭失败${
+          detail
+            ? `：${detail
+                .replace(/<[^>]+>/g, '')
+                .trim()
+                .slice(0, 120)}`
+            : ''
+        }`,
+      )
     }
   }
 
   /** Guangya does not overwrite existing files, so delete before uploading when needed. */
-  async putFile(segments: readonly string[], localPath: string, replaceExisting = false): Promise<void> {
+  async putFile(
+    segments: readonly string[],
+    localPath: string,
+    replaceExisting = false,
+  ): Promise<void> {
     const folderName = segments[0]
     const fileName = segments[1]
     if (!folderName || !fileName) throw new CloudSyncError('同步路径无效')
@@ -765,7 +696,10 @@ export class GuangyaCloudClient {
       const list = data.data?.list ?? []
       const found = list.find((item) => item.fileName === name && item.resType !== 2)
       if (found?.fileId) return found.fileId
-      if (list.length < pageSize || (data.data?.total && (page + 1) * pageSize >= data.data.total)) {
+      if (
+        list.length < pageSize ||
+        (data.data?.total && (page + 1) * pageSize >= data.data.total)
+      ) {
         return undefined
       }
     }
