@@ -1,36 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="120" viewBox="0 0 620 120" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="160" viewBox="0 0 620 160" fill="none">
+  <g transform="translate(8, 8) scale(0.28125)">
   <defs>
-    <linearGradient id="jjInk" gradientUnits="userSpaceOnUse" x1="130" y1="100" x2="380" y2="420">
-      <stop offset="0%" stop-color="#2563EB"/><stop offset="52%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#8B5CF6"/>
-    </linearGradient>
-    <radialGradient id="jjHalo" cx="50%" cy="46%" r="52%">
-      <stop offset="0%" stop-color="#EEF2FF" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="jjClip">
-      <rect width="512" height="512" rx="112"/>
-    </clipPath>
+    <clipPath id="jjClip"><rect width="512" height="512" rx="112"/></clipPath>
   </defs>
-  <g transform="translate(4, 4) scale(0.21875)">
-    <g clip-path="url(#jjClip)">
-      <rect width="512" height="512" rx="112" fill="#FFFFFF"/>
-      <circle cx="256" cy="244" r="230" fill="url(#jjHalo)"/>
-      <g transform="rotate(-2 256 256)">
-        <text x="262" y="266" text-anchor="middle" dominant-baseline="central"
-              font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
-              fill="#C7D2FE" opacity="0.55">简</text>
-        <text x="256" y="256" text-anchor="middle" dominant-baseline="central"
-              font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
-              fill="url(#jjInk)">简</text>
-        <text x="256" y="256" text-anchor="middle" dominant-baseline="central"
-              font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="354" font-weight="900"
-              fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.35">简</text>
-      </g>
+  <g clip-path="url(#jjClip)">
+    <rect width="512" height="512" rx="112" fill="#FFFFFF"/>
+    <g transform="rotate(-5 256 256)">
+      <path d="M545 326Q558 319 562.5 296.0Q567 273 569 201Q570 174 570.5 162.0Q571 150 569.5 136.0Q568 122 565.5 118.0Q563 114 555.5 108.5Q548 103 541.5 100.5Q535 98 519 95Q443 73 443 86Q443 93 429.0 93.0Q415 93 412.5 101.5Q410 110 402 134Q398 149 395.5 188.0Q393 227 396 260Q397 274 392.0 284.5Q387 295 394 304Q398 310 402.5 309.5Q407 309 417 302Q431 293 436.5 293.5Q442 294 455 303Q474 316 494 324Q514 331 524.0 331.5Q534 332 545 326ZM508 281Q500 283 485.5 276.5Q471 270 463 260Q458 254 458.0 250.0Q458 246 465 240Q470 233 476.5 233.0Q483 233 497 239Q509 243 513.0 248.5Q517 254 516 263Q515 280 508 281ZM498 187Q474 187 468.5 183.0Q463 179 463 160Q463 149 466.0 146.0Q469 143 478 145Q496 150 510.5 160.5Q525 171 525 178Q525 187 498 187ZM260 328Q289 305 294.5 282.0Q300 259 292 201Q285 144 283 62L281 -20L261 -19Q244 -18 240.0 -12.5Q236 -7 223 28Q215 53 213.5 66.0Q212 79 217 97Q224 125 224.0 225.0Q224 325 217.0 329.0Q210 333 210 343Q210 367 260 328ZM435 448Q451 435 460.0 438.5Q469 442 474 435Q479 425 464.5 401.0Q450 377 424 357Q393 333 372.5 333.5Q352 334 336 359Q320 382 321.0 387.5Q322 393 343 389L366 386L364 419Q362 453 357.0 465.0Q352 477 368 477Q397 476 435 448ZM647 508Q676 504 687.0 495.0Q698 486 702.5 463.0Q707 440 711 382Q714 289 708 265Q698 216 718 71Q724 18 720 -6Q718 -24 713.5 -27.0Q709 -30 695 -29Q678 -28 671.5 -20.5Q665 -13 650 21Q638 48 619.0 57.0Q600 66 604.0 72.5Q608 79 621.0 72.0Q634 65 646 65Q655 65 657.0 83.5Q659 102 658 190Q658 290 652.5 362.0Q647 434 640 439Q635 442 617 425Q601 409 592.5 409.5Q584 410 566 428Q537 456 548 466Q551 469 557 469Q567 469 592 490Q608 505 617.0 507.5Q626 510 647 508ZM317 763Q320 760 320 753Q320 742 299.0 680.0Q278 618 278.0 613.0Q278 608 315 600L353 591L384 616Q415 641 458 699Q506 763 504 745Q504 738 494 719Q483 696 477 693Q465 684 422 578Q407 539 391.0 520.0Q375 501 375 496Q375 490 362.5 487.0Q350 484 339 486Q327 490 327.0 497.0Q327 504 312 525Q301 539 295.0 542.0Q289 545 272 541Q248 536 225 516Q203 497 194.0 503.5Q185 510 179 546Q177 566 178.5 574.0Q180 582 192 594Q208 610 239.5 656.0Q271 702 289 734Q310 776 317 763ZM600 811Q632 795 637.5 774.5Q643 754 630 691Q628 676 633.0 670.5Q638 665 668 655Q711 639 717.0 625.0Q723 611 699 582Q659 533 569 510Q535 501 527.0 494.5Q519 488 514.0 492.0Q509 496 540 526Q580 562 568 570Q563 572 554 573Q540 574 537.5 580.5Q535 587 534 614Q531 653 542 663Q555 677 568.0 720.5Q581 764 574 775Q569 781 553.5 790.0Q538 799 538 812Q538 821 546.0 824.0Q554 827 568.5 824.0Q583 821 600 811Z" transform="translate(79.213 412.502) scale(0.393097 -0.393097)" fill="#4F46E5"
+            stroke="#4F46E5" stroke-width="8.140" stroke-linejoin="round"/>
     </g>
-    <rect x="1.5" y="1.5" width="509" height="509" rx="110.5"
-          fill="none" stroke="#E6E9F0" stroke-width="3"/>
   </g>
-  <text x="148" y="60" text-anchor="start" dominant-baseline="central"
-        font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"
-        font-size="66" font-weight="700" fill="#0F172A" letter-spacing="-1">简极Office</text>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="110.5"
+        fill="none" stroke="#E7EAF2" stroke-width="3"/>
+</g>
+  <text x="166" y="88" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"
+        font-size="60" font-weight="800" fill="#0F172A">简极Office</text>
+  <text x="168" y="126" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif"
+        font-size="19" font-weight="600" fill="#64748B" letter-spacing="3">极简 · 高效 · 本地优先</text>
 </svg>
