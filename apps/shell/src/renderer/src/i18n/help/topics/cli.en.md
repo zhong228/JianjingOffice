@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 That is the whole surface in one screen — every command with a line saying what it does, then the global options and the exit codes:
 
-![The real output of jianjioffice --help: the version banner, every command with a one-line description, and the global options and exit codes](img/cli.png)
 
 ## Getting the command
 

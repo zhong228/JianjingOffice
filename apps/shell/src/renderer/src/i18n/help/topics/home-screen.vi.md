@@ -2,7 +2,6 @@
 
 Trang chủ là trang khởi đầu của JianjiOffice: thanh điều hướng bên trái, danh sách tập tin và các thẻ tạo nhanh bên phải.
 
-![Màn hình Trang chủ](img/home-screen.png)
 
 ## Điều hướng trên thanh bên
 

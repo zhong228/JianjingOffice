@@ -52,7 +52,6 @@ It needs the FUSE 2 runtime. If you would rather not install it, run it with `--
 
 **Settings ▸ About** is where the app reports the build you have, the channel it follows and where the project lives. When a newer build is published on that channel, the same pane offers the update; a Flatpak, Nix or Docker install does not, because those are replaced by the tool that put them there.
 
-![Settings ▸ About, showing the installed version, the update channel the app follows, and the project's GitHub link](img/install.png)
 
 ## Three more routes
 

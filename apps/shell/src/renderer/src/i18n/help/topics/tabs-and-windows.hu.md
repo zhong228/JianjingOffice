@@ -2,7 +2,6 @@
 
 Minden megnyitott fájl ugyanazt az ablakot használja; a felül látható lapsáv böngészőszerűen vált közöttük.
 
-![A lapsáv: Kezdőképernyő és két dokumentum](img/tabs.png)
 
 ## Alapok
 

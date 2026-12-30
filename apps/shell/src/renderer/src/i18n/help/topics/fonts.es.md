@@ -4,7 +4,6 @@
 
 Los controles de fuente están en la pestaña Inicio de cada editor (abajo: el grupo de fuentes de Slides):
 
-![El grupo de fuentes en la cinta de opciones de Slides](img/fonts.png)
 
 El selector de fuentes de cada editor combina: fuentes instaladas en el equipo + los candidatos habituales de la plataforma (las familias habituales de Windows y macOS, tanto latinas como de Asia oriental, incluidos los nombres localizados que las fuentes de Asia oriental declaran en su sistema de origen). Cuando el sistema puede enumerar las fuentes locales, la lista se agrupa por lo que existe realmente; si no, degrada a la lista completa de candidatos.
 

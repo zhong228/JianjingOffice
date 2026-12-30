@@ -13,7 +13,6 @@ Trình soạn thảo HTML mở .html / .htm ở hai chế độ: **Xem trước*
 
 Nhấp vào bất kỳ phần tử nào trong bản xem trước, một thanh công cụ sẽ nổi lên phía trên:
 
-![Thanh công cụ nổi trên một phần tử đang chọn](img/html-toolbar.png)
 
 - **Tệp và lịch sử**: Lưu, Lưu dưới dạng, Hoàn tác, Làm lại, Tìm kiếm; công tắc **Tự động lưu** ghi thay đổi theo định kỳ.
 - Chuyển đổi **Xem trước / Mã nguồn**; **Toàn màn hình** hiển thị trang ở chế độ toàn màn hình.

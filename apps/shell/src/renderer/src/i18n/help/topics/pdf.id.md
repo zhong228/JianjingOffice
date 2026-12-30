@@ -17,7 +17,6 @@ Coba pada paragraf mana pun:
 
 1. **Seret mouse melewati sebuah kalimat** — saat dilepas, sebuah bilah anotasi melayang di atasnya:
 
-![Bilah anotasi setelah memilih teks](img/pdf-highlight.png)
 
 2. Pilih **Sorot** (swatch kuning membuka palet warna), **Garis bawah** atau **Coret**; **Tanya AI** mengirim pilihan beserta pertanyaan Anda ke panel AI.
 3. Untuk membatalkan sebuah anotasi, seret-pilih ulang bagian yang sama lalu klik tombol aktif pada bilah itu (sakelar bergaya Word), atau pilih bagian itu dan tekan Delete.
@@ -41,7 +40,6 @@ Enam alat: **Gambar, Persegi, Elips, Panah, Catatan**, ditambah **Redaksi area**
   1. Tab Anotasi ▸ klik **Redaksi area** (alat aktif).
   2. **Seret sebuah kotak di atas konten** — isinya tertutup tanda arsir, dan bilah alat memperoleh tombol **Hapus tanda / Terapkan redaksi**:
 
-  ![Halaman setelah menandai area redaksi](img/pdf-redact.png)
 
   3. Klik **Terapkan redaksi** lalu konfirmasi — hasilnya adalah salinan kerja tempat teks dan gambar yang tertutup benar-benar dihapus (bukan sekadar ditutupi) dan tidak dapat dibatalkan; dokumen asli tidak tersentuh.
 

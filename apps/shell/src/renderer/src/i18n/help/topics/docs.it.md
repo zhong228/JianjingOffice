@@ -14,7 +14,6 @@ Le schede: **Home / Inserisci / Disegno / Layout / Progettazione / Riferimenti /
 - **Progettazione**: temi, set di colori, filigrana, bordi di pagina.
 - **Riferimenti**: indice (aggiornabile), note a piè di pagina e di fine documento, didascalie, riferimenti incrociati.
 
-  ![La scheda Riferimenti](img/docs-references.png)
 
 - **Stampa unione**: unisce un'origine dati locale in lettere, fogli di etichette e buste; **Zotero Quick Cite** in Riferimenti inserisce citazioni dalla tua libreria Zotero, con un riquadro della libreria e l'aggiornamento all'apertura.
 - **Revisione**: **Editor** controlla l'intero documento per ortografia, grammatica e punteggiatura; **Traduci**; controllo ortografico; commenti (**Commenti con IA** lavora quelli aperti); revisioni con le viste Tutte le modifiche/Revisioni semplici, accetta/rifiuta e **Riepilogo revisioni IA**; conteggio delle parole; **Confronta** con un altro file; **Proteggi documento**.

@@ -19,11 +19,9 @@ Baris tab (di macOS dimulai dari Beranda; Windows menambahkan tab File):
 - **Desain**: tema, skema warna dan latar; master dan tata letak.
 - **Transisi**: pilih transisi untuk slide saat ini (berlaku di presentasi PowerPoint), dengan Terapkan ke Semua; Tidak Ada menghapus efeknya.
 
-![Tab Transisi](img/slides-transitions.png)
 
 - **Animasi**: efek masuk/penegas untuk bentuk yang dipilih, **jalur gerak** (bergerak mengikuti jalur); **Pratinjau** memainkan animasi slide di kanvas; Tidak Ada menghapusnya.
 
-![Tab Animasi](img/slides-animations.png)
 
 Coba: pilih kotak teks judul ▸ tab Animasi ▸ pilih efek masuk ▸ **Pratinjau** memainkannya di kanvas.
 

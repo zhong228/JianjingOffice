@@ -52,7 +52,6 @@ Nó cần môi trường chạy FUSE 2. Nếu bạn không muốn cài đặt, h
 
 **Cài đặt ▸ Giới thiệu** là nơi ứng dụng báo bạn đang có bản dựng nào, đang theo kênh nào và dự án nằm ở đâu. Khi bản dựng mới hơn được phát hành trên kênh đó, chính bảng đó sẽ đề nghị cập nhật; bản cài đặt qua Flatpak, Nix hoặc Docker thì không, vì bị công cụ đã cài chúng thay thế.
 
-![Cài đặt ▸ Giới thiệu, hiển thị phiên bản đã cài, kênh cập nhật mà ứng dụng theo dõi và liên kết GitHub của dự án](img/install.png)
 
 ## Ba cách nữa
 

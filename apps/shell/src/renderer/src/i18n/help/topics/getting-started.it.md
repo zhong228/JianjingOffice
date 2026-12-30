@@ -4,7 +4,6 @@ JianjiOffice è una suite per ufficio che funziona interamente sulla tua macchin
 
 ## Panoramica dell'interfaccia
 
-![La schermata Home](img/home-screen.png)
 
 La finestra è composta da tre parti:
 

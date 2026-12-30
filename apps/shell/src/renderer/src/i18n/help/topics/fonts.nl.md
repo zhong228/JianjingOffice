@@ -4,7 +4,6 @@
 
 De lettertypebesturing vind je op het tabblad Start van elke editor (hieronder: de lettertypegroep in Slides):
 
-![De lettertypegroep op het lint van Slides](img/fonts.png)
 
 De lettertypekiezer van elke editor voegt samen: lokaal geïnstalleerde lettertypen + gangbare kandidaten van het platform (de gebruikelijke Windows- en macOS-families, westerse en CJK, inclusief de gelokaliseerde namen die CJK-lettertypen op hun eigen systeem melden). Kan het systeem lokale lettertypen opsommen, dan wordt de lijst gegroepeerd op basis van wat er werkelijk bestaat; anders valt hij terug op de volledige kandidatenlijst.
 

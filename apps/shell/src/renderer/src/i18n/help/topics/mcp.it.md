@@ -36,7 +36,6 @@ Un agente installato in una posizione non convenzionale richiede `--dir <path>`;
 
 Tutto ciò che il server accetta sta su una sola schermata: le forme per installare, rimuovere e elencare, l'erogazione via HTTP e le due opzioni sugli schemi:
 
-![L'output reale di jianjioffice mcp --help: le forme install, uninstall e list, con le opzioni --http, --host, --token, --compact-schemas, --dir e --force](img/mcp.png)
 
 ## Eseguirlo senza un assistente
 

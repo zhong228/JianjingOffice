@@ -4,7 +4,6 @@ JianjiOffice est une suite bureautique qui fonctionne entièrement sur votre mac
 
 ## Aperçu de l’interface
 
-![L’écran d’accueil](img/home-screen.png)
 
 La fenêtre comporte trois parties :
 

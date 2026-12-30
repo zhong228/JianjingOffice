@@ -52,7 +52,6 @@ Ehhez a FUSE 2 futtatókörnyezet szükséges. Ha nem szeretnéd telepíteni, in
 
 A **Beállítások ▸ Névjegy** panelen látod, melyik buildet használod, melyik csatornát követi az alkalmazás, és hol található a projekt. Ha ezen a csatornán újabb build jelenik meg, ugyanez a panel felajánlja a frissítést; Flatpak-, Nix- vagy Docker-telepítésnél ez nincs így, mert ezeket az az eszköz cseréli le, amellyel telepítetted őket.
 
-![Beállítások ▸ Névjegy, amelyen látható a telepített verzió, az alkalmazás által követett frissítési csatorna és a projekt GitHub-hivatkozása](img/install.png)
 
 ## Három további telepítési mód
 

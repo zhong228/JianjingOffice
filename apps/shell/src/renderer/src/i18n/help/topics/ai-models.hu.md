@@ -4,7 +4,6 @@
 
 A modellek és kulcsok a Beállításokban adhatók meg (a Kezdőképernyő bal alsó sarkában lévő fióksoron):
 
-![A Beállítások ablak](img/settings-general.png)
 
 - **JianjiOffice által üzemeltetett**: jelentkezz be (eszközkódos bejelentkezéssel), és már használhatod is — külön beállítás nélkül.
 - **Egyéni végpontok (BYOK)**: a Beállítások ▸ AI oldalon protokollonként megadhatsz egy alap URL-t és egy API-kulcsot — OpenAI-kompatibilis, Anthropic, Gemini, DeepSeek, DashScope (qwen) és továbbiak. A kulcsok az alkalmazás beállítási fájljában tárolódnak ezen a gépen, és csak a kérések fejlécében kerülnek elküldésre. A beépített protokollok között az Atlas Cloud is szerepel.

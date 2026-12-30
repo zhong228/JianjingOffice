@@ -2,7 +2,6 @@
 
 Beranda adalah halaman awal JianjiOffice: bilah navigasi di sebelah kiri, daftar file dan kartu pembuatan cepat di sebelah kanan.
 
-![Layar Beranda](img/home-screen.png)
 
 ## Navigasi bilah sisi
 

@@ -19,11 +19,9 @@ A faixa de guias (no macOS começa em Página Inicial; o Windows acrescenta a gu
 - **Design**: temas, esquema de cores e plano de fundo; mestres e layouts.
 - **Transições**: escolha uma transição para o slide atual (surge na apresentação do PowerPoint), com Aplicar a Todos; Nenhuma remove-a.
 
-![A guia Transições](img/slides-transitions.png)
 
 - **Animações**: efeitos de entrada e de ênfase para a forma selecionada, **caminhos de movimento** (mover ao longo de um caminho); **Visualizar** reproduz as animações do slide na tela; Nenhuma remove-as.
 
-![A guia Animações](img/slides-animations.png)
 
 Experimente: selecione a caixa de texto do título ▸ guia Animações ▸ escolha um efeito de entrada ▸ **Visualizar** reproduz-o na tela.
 

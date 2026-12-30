@@ -14,7 +14,6 @@ Sekmeler: **Giriş / Ekle / Çiz / Düzen / Tasarım / Başvurular / Gözden Ge�
 - **Tasarım**: temalar, renk kümeleri, filigran, sayfa kenarlıkları.
 - **Başvurular**: içindekiler tablosu (güncellenebilir), dipnotlar/sonnotlar, resim yazıları, çapraz başvurular.
 
-  ![Başvurular sekmesi](img/docs-references.png)
 
 - **Posta birleştirme**: yerel bir veri kaynağını mektuplara, etiket sayfalarına ve zarflara birleştirir; Başvurular sekmesindeki **Zotero Quick Cite**, Zotero kitaplığınızdan alıntı ekler, kitaplık bölmesi ve Açılışta Yenile özelliğiyle.
 - **Gözden Geçir**: **Düzenleyici** tüm belgeyi yazım, dil bilgisi ve noktalama açısından denetler; **Çevir**; yazım denetimi; açıklamalar (**AI ile Açıklamaları Çöz** açık olanları sırayla işler); Tümü/Basit işaretleme görünümleriyle değişiklikleri izleme, kabul/ret ve **AI Düzeltme Özeti**; sözcük sayısı; başka bir dosyayla **Karşılaştır**; **Belgeyi Koru**.

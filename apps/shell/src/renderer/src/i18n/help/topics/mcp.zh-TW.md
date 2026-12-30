@@ -36,7 +36,6 @@ jianjioffice mcp uninstall cursor  # take it back out
 
 伺服器能接受的東西都列在一個畫面上——註冊、移除與列出這三種形式，改用 HTTP 提供服務，以及兩個 schema 開關：
 
-![jianjioffice mcp --help 的真實輸出：install、uninstall 與 list 三種形式，以及 --http、--host、--token、--compact-schemas、--dir 和 --force 選項](img/mcp.png)
 
 ## 沒有助理也能執行
 

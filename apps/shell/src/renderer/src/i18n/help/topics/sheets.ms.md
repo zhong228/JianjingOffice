@@ -28,7 +28,6 @@ Sheets ialah editor yang menyerupai Excel. Pengiraan dijalankan dalam proses ber
 
 Tab Data, butiran demi butiran (dari kiri ke kanan dalam gambar):
 
-![Tab Data](img/sheets-data.png)
 
 - **Jadual berpivot**: membina jadual berpivot daripada julat semasa. Seret medan untuk mengagregasikan.
 - **Muat semula**: mengira semula data jadual berpivot semasa.
@@ -50,7 +49,6 @@ Tab Data, butiran demi butiran (dari kiri ke kanan dalam gambar):
 
 Tab Formula, butiran demi butiran:
 
-![Tab Formula](img/sheets-formulas.png)
 
 - **Sisip fungsi** (fx): mencari fungsi dengan pemandu argumen.
 - **Fungsi Excel 365**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE dan PERCENTOF tersedia dalam bar formula (tandatangan Excel; corak regex tidak selamat ditolak), dan GROUPBY serta PIVOTBY mengambil hujah dalam bentuk fungsi terus yang sama seperti Excel.

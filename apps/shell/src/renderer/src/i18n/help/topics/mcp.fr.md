@@ -36,7 +36,6 @@ Un agent installé ailleurs demande `--dir <path>` ; `--force` réécrit une ent
 
 Tout ce que le serveur accepte tient sur un seul écran — les formes d’enregistrement, de retrait et de liste, le service en HTTP, et les deux options de schéma :
 
-![La vraie sortie de jianjioffice mcp --help : les formes install, uninstall et list, avec les options --http, --host, --token, --compact-schemas, --dir et --force](img/mcp.png)
 
 ## L’exécuter sans assistant
 

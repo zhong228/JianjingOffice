@@ -17,7 +17,6 @@ Probieren Sie es an einem beliebigen Absatz aus:
 
 1. **Ziehen Sie die Maus über einen Satz** — beim Loslassen schwebt eine Annotationsleiste darüber:
 
-![Die Annotationsleiste nach der Textauswahl](img/pdf-highlight.png)
 
 2. Wählen Sie **Hervorheben** (das gelbe Feld öffnet eine Farbpalette), **Unterstreichen** oder **Durchstreichen**; **KI fragen** sendet die Auswahl mit Ihrer Frage an den KI-Bereich.
 3. Um eine Annotation rückgängig zu machen, wählen Sie dieselbe Stelle erneut durch Ziehen aus und klicken Sie auf die aktive Schaltfläche der Leiste (ein Umschalter im Word-Stil) oder wählen Sie sie aus und drücken Sie Entf.
@@ -41,7 +40,6 @@ Sechs Werkzeuge: **Freihand, Rechteck, Ellipse, Pfeil, Notiz** sowie **Bereich s
   1. Tab „Anmerken“ ▸ klicken Sie auf **Bereich schwärzen** (das Werkzeug wird aktiviert).
   2. **Ziehen Sie ein Rechteck über den Inhalt** — er wird mit einer Schraffur überdeckt, und die Werkzeugleiste erhält die Schaltflächen **Markierungen löschen / Schwärzungen anwenden**:
 
-  ![Die Seite nach dem Markieren einer Schwärzung](img/pdf-redact.png)
 
   3. Klicken Sie auf **Schwärzungen anwenden** und bestätigen — das Ergebnis ist eine Arbeitskopie, in der der überdeckte Text und die Bilder physisch entfernt sind (nicht bloß verdeckt), und das lässt sich nicht rückgängig machen; das Originaldokument bleibt unberührt.
 

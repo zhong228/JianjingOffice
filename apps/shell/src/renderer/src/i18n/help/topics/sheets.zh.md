@@ -28,7 +28,6 @@ Sheets 是类 Excel 的表格编辑器，计算由一个独立的 Rust 引擎进
 
 「数据」页签逐个按钮（对照下图，从左到右）：
 
-![数据页签](img/sheets-data.png)
 
 - **数据透视表**：把当前区域生成透视表，拖字段做行列聚合分析。
 - **刷新**：重算当前透视表的数据。
@@ -50,7 +49,6 @@ Sheets 是类 Excel 的表格编辑器，计算由一个独立的 Rust 引擎进
 
 「公式」页签逐个按钮：
 
-![公式页签](img/sheets-formulas.png)
 
 - **插入函数**（fx）：搜索函数并带参数向导。
 - **Excel 365 函数**：编辑栏里可以使用 REGEXTEST、REGEXEXTRACT、REGEXREPLACE 和 PERCENTOF（与 Excel 的参数一致；不安全的正则表达式会被拒绝），GROUPBY 和 PIVOTBY 也和 Excel 一样直接接受函数名作为参数。

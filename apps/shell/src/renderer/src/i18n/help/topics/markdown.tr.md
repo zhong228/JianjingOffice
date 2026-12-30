@@ -15,7 +15,6 @@ Markdown düzenleyicisi .md / .markdown dosyalarını — ve doğrudan kaynak g�
 
 Düzenleyicinin üstünde tek sıra düğme (ipuçları için üzerine gelin):
 
-![Markdown araç çubuğu](img/md-toolbar.png)
 
 - **Dosya ve geçmiş**: Kaydet, Farklı Kaydet, Geri Al, Yinele, Bul; sağdaki **Otomatik Kaydet** anahtarı değişiklikleri bir zamanlayıcıyla diske yazar.
 - **AI düğmesi**: AI panelini açar; yanında yeniden yaz / genişlet / çevir hazır ayarları bulunur.

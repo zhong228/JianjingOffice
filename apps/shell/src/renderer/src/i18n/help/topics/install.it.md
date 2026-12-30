@@ -52,7 +52,6 @@ Richiede il runtime FUSE 2. Se preferisci non installarlo, avvialo con `--appima
 
 **Impostazioni ▸ Informazioni** è dove l'app riporta la build che hai, il canale che segue e dove vive il progetto. Quando una build più recente viene pubblicata su quel canale, lo stesso pannello offre l'aggiornamento; un'installazione Flatpak, Nix o Docker non lo fa, perché è quella che l'ha messa lì a sostituirla.
 
-![Impostazioni ▸ Informazioni, con la versione installata, il canale di aggiornamento seguito dall'app e il link GitHub del progetto](img/install.png)
 
 ## Altre tre vie
 

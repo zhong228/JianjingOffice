@@ -4,7 +4,6 @@
 
 Kawalan fon terletak pada tab Laman Utama setiap editor. Di bawah ini ialah kumpulan fon dalam Slides:
 
-![Kumpulan fon pada reben Slides](img/fonts.png)
 
 Pemilih fon setiap editor menggabungkan dua perkara, iaitu fon yang dipasang secara tempatan dan calon yang biasa ditemui pada platform tersebut.
 

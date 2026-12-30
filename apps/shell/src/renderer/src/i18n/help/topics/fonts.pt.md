@@ -4,7 +4,6 @@
 
 Os controles de fonte ficam na guia Página Inicial de cada editor (a seguir: o grupo de fontes no Slides):
 
-![O grupo de fontes na faixa de opções do Slides](img/fonts.png)
 
 O seletor de fontes de cada editor junta: fontes instaladas localmente + candidatos habituais da plataforma (as famílias comuns do Windows e do macOS, ocidentais e CJK, incluindo os nomes localizados que os tipos CJK indicam nos seus próprios sistemas). Quando o sistema consegue enumerar os tipos locais, a lista é agrupada conforme as fontes disponíveis; caso contrário, degrada para a lista completa de candidatos.
 

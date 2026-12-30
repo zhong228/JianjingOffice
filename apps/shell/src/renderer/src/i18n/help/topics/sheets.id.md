@@ -28,7 +28,6 @@ Sheets adalah editor mirip Excel; perhitungan dijalankan di proses mesin Rust te
 
 Tab Data, tombol demi tombol (dari kiri ke kanan pada gambar):
 
-![Tab Data](img/sheets-data.png)
 
 - **Tabel Pivot**: bangun pivot dari rentang saat ini; seret bidang untuk mengagregasi.
 - **Refresh**: menghitung ulang data pivot saat ini.
@@ -50,7 +49,6 @@ Tab Data, tombol demi tombol (dari kiri ke kanan pada gambar):
 
 Tab Rumus, tombol demi tombol:
 
-![Tab Rumus](img/sheets-formulas.png)
 
 - **Sisipkan Fungsi** (fx): cari fungsi dengan pemandu argumen.
 - **Fungsi Excel 365**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE, dan PERCENTOF tersedia di bilah rumus (tanda tangan Excel; pola regex tidak aman ditolak), dan GROUPBY serta PIVOTBY mengambil argumen dalam bentuk fungsi langsung yang sama seperti Excel.

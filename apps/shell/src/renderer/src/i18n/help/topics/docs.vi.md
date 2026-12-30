@@ -14,7 +14,6 @@ Các thẻ: **Trang chủ / Chèn / Vẽ / Bố trí / Thiết kế / Tham khả
 - **Thiết kế**: chủ đề, bộ màu, hình mờ, đường viền trang.
 - **Tham khảo**: mục lục (cập nhật được), chú thích cuối trang/chú thích cuối tài liệu, chú thích hình, tham chiếu chéo.
 
-  ![Thẻ Tham khảo](img/docs-references.png)
 
 - **Thư hàng loạt (Mailings)**: hợp nhất một nguồn dữ liệu cục bộ vào thư, trang nhãn và phong bì; **Zotero Quick Cite** trong Tham khảo chèn trích dẫn từ thư viện Zotero của bạn, kèm ngăn thư viện và tùy chọn Làm mới khi mở.
 - **Xem lại**: **Trình biên tập** kiểm tra chính tả, ngữ pháp và dấu câu cho toàn bộ tài liệu; **Dịch**; kiểm tra chính tả; nhận xét (**AI giải quyết nhận xét** xử lý những nhận xét đang mở); theo dõi thay đổi với chế độ Tất cả đánh dấu / Đánh dấu đơn giản, chấp nhận/từ chối và **Tóm tắt sửa đổi bằng AI**; thống kê từ; **So sánh** với tệp khác; **Bảo vệ tài liệu**.

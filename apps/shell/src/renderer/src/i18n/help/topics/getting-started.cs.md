@@ -4,7 +4,6 @@ JianjiOffice je kancelářský balík, který běží celý na vašem počítač
 
 ## Přehled rozhraní
 
-![Obrazovka domovské stránky](img/home-screen.png)
 
 Okno má tři části:
 

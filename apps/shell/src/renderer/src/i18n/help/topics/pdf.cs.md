@@ -17,7 +17,6 @@ Vyzkoušejte na libovolném odstavci:
 
 1. **Přetáhněte myší přes větu** — po puštění se nad textem objeví lišta s anotací:
 
-![Lišta s anotací po výběru textu](img/pdf-highlight.png)
 
 2. Zvolte **zvýraznění** (žlutý vzorek otevře paletu barev), **podtržení** nebo **přeškrtnutí**; **Zeptat se AI** odešle výběr spolu s vaší otázkou do panelu AI.
 3. Chcete-li anotaci zrušit, znovu přetáhnutím vyberte stejný úsek a klikněte na již aktivní tlačítko na liště (přepínač ve stylu Wordu), nebo výběr vyberte a stiskněte Odstranit.
@@ -41,7 +40,6 @@ Co očekávat:
   1. Karta Anotace ▸ klikněte na **Začernit oblast** (nástroj se zapne).
   2. **Přetáhněte rameček přes obsah** — bude překryt kresbou šrafování a na liště nástrojů se objeví tlačítka **vymazat značky / použít začernění**:
 
-  ![Stránka po označení začernění](img/pdf-redact.png)
 
   3. Klikněte na **Použít začernění** a potvrďte — výsledkem je pracovní kopie, ve které je zakrytý text a obrázky fyzicky odstraněny (nikoli jen překryty), a operaci nelze vzít zpět; původní dokument zůstane nedotčen.
 

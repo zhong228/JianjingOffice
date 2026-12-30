@@ -4,7 +4,6 @@ Dieses Kapitel behandelt die Dateivorgänge, die allen Editoren gemeinsam sind; 
 
 Das **⋯-Menü** einer Zeile (fahren Sie über eine Dateizeile) bündelt diese Aktionen:
 
-![Das ⋯-Menü einer Dateizeile](img/file-ops.png)
 
 ## Umbenennen
 

@@ -13,7 +13,6 @@ HTML düzenleyicisi .html / .htm dosyalarını iki modla açar: **önizleme** (i
 
 Önizlemede herhangi bir öğeye tıklayın, üstünde bir araç çubuğu belirir:
 
-![Seçili bir öğenin üstündeki yüzen araç çubuğu](img/html-toolbar.png)
 
 - **Dosya ve geçmiş**: Kaydet, Farklı Kaydet, Geri Al, Yinele, Bul; **Otomatik Kaydet** anahtarı değişiklikleri zamanlayıcıyla yazar.
 - **Önizleme / Kaynak** anahtarı; **Sun** sayfayı tam ekran gösterir.

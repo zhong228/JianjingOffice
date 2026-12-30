@@ -4,7 +4,6 @@ Este capítulo cobre as operações de arquivo comuns a todos os editores; as op
 
 O **menu ⋯** da linha do arquivo (passe o cursor sobre a linha do arquivo) reúne estas ações:
 
-![O menu ⋯ de uma linha de arquivo](img/file-ops.png)
 
 ## Renomear
 

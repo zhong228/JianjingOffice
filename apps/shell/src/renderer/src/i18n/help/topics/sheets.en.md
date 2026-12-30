@@ -28,7 +28,6 @@ Sheets is the Excel-like editor; calculation runs in a separate Rust engine proc
 
 The Data tab, button by button (left to right in the picture):
 
-![The Data tab](img/sheets-data.png)
 
 - **Pivot table**: build a pivot from the current range; drag fields to aggregate.
 - **Refresh**: recalculate the current pivot's data.
@@ -50,7 +49,6 @@ The Data tab, button by button (left to right in the picture):
 
 The Formulas tab, button by button:
 
-![The Formulas tab](img/sheets-formulas.png)
 
 - **Insert function** (fx): search functions with an argument wizard.
 - **Excel 365 functions**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE and PERCENTOF are available in the formula bar (Excel signatures; unsafe regex patterns are refused), and GROUPBY and PIVOTBY take their arguments in the same bare-function form as Excel.

@@ -52,7 +52,6 @@ FUSE 2 çalışma zamanına ihtiyaç duyar. Onu yüklemek istemiyorsanız `--app
 
 **Ayarlar ▸ Hakkında**, uygulamanın sahip olduğunuz derlemeyi, izlediği kanalı ve projenin nerede bulunduğunu bildirdiği yerdir. O kanalda daha yeni bir derleme yayımlandığında aynı bölme güncellemeyi sunar; Flatpak, Nix veya Docker kurulumu sunmaz, çünkü bunlar onları yerleştiren araç tarafından değiştirilir.
 
-![Ayarlar ▸ Hakkında: yüklü sürüm, uygulamanın izlediği güncelleme kanalı ve projenin GitHub bağlantısı](img/install.png)
 
 ## Üç yol daha
 

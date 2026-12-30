@@ -4,7 +4,6 @@ Bu bölüm her düzenleyicinin paylaştığı dosya işlemlerini kapsar; her dü
 
 Satırın **⋯ menüsü** (bir dosya satırının üzerine gelin) bu eylemleri toplar:
 
-![Bir dosya satırının ⋯ menüsü](img/file-ops.png)
 
 ## Yeniden adlandırma
 

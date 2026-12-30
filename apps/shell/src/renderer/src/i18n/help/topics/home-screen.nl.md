@@ -2,7 +2,6 @@
 
 Start is de beginpagina van JianjiOffice: een navigatiebalk links, bestandslijsten en snelmakenkaarten rechts.
 
-![Het startscherm](img/home-screen.png)
 
 ## Navigatie in de zijbalk
 

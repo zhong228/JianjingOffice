@@ -52,7 +52,6 @@ Potřebuje běhové prostředí FUSE 2. Pokud jej nechcete instalovat, spusťte 
 
 **Nastavení ▸ O aplikaci** je místo, kde aplikace oznamuje sestavení, které máte, kanál, kterého sleduje, a kde projekt sídlí. Jakmile se na tom kanálu objeví novější sestavení, stejný panel nabídne i aktualizaci; instalace přes Flatpak, Nix nebo Docker nikoli, protože je nahrazuje nástroj, který je tam nainstaloval.
 
-![Nastavení ▸ O aplikaci — zobrazuje nainstalovanou verzi, kanál aktualizací, kterého aplikace sleduje, a odkaz na GitHub projektu](img/install.png)
 
 ## Tři další cesty
 

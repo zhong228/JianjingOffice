@@ -442,7 +442,7 @@ export const strings = {
     setAiCodexHint:
       '自动查找并使用当前 Codex CLI，更新后无需重新选择；也可填写自定义路径。无需 API Key。',
     setAiByokNote:
-      '对话使用你自己的 key；生图与媒体解析按「生图与媒体」设置；网页搜索仍走简极Office登录或免费来源。',
+      '对话使用你自己的 API Key；生图、媒体解析与网页搜索可在「生图、媒体与搜索」中单独配置。',
     setAiSave: '保存',
     setAiSaved: '已保存',
     setAiTest: '测试连接',
@@ -498,7 +498,7 @@ export const strings = {
     newTab: '新建标签页',
     // First-run onboarding
     onbTitle1: '欢迎使用简极Office',
-    onbSubtitle1: '第一个开源的 AI 原生 Office 套件',
+    onbSubtitle1: '极简 · 高效 · 本地优先的开源 AI 办公套件',
     onbBody1: '创建文档、制作表格、生成演示、审阅 PDF。AI 深度融入每个环节。',
     onbTitle2: '这只是一个开始',
     onbBody2: '简极Office正在持续迭代。欢迎通过 GitHub Issues 提交反馈与建议。',
@@ -1034,7 +1034,7 @@ export const strings = {
     setAiCodexHint:
       'Automatically finds the current signed-in Codex CLI after updates; a custom path is optional. No API key is needed.',
     setAiByokNote:
-      'Chats use your own key. Image generation and media analysis follow the AI Media section; web search still uses the JianjiOffice sign-in or free sources.',
+      'Chats use your own API key. Image generation, media analysis and web search can be configured separately in AI Media & Search.',
     setAiSave: 'Save',
     setAiSaved: 'Saved',
     setAiTest: 'Test connection',
@@ -1091,7 +1091,7 @@ export const strings = {
     newTab: 'New tab',
     // First-run onboarding
     onbTitle1: 'Welcome to JianjiOffice',
-    onbSubtitle1: 'The first open-source, AI-native office suite',
+    onbSubtitle1: 'A simple, fast, local-first open-source AI office suite',
     onbBody1:
       'Create docs, build sheets, make slides, and review PDFs. AI is built into every step.',
     onbTitle2: 'This is just the beginning',

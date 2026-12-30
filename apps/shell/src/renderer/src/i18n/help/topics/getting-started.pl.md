@@ -4,7 +4,6 @@ JianjiOffice to pakiet biurowy działający w całości na Twoim komputerze: jed
 
 ## Przegląd interfejsu
 
-![Ekran strony głównej](img/home-screen.png)
 
 Okno składa się z trzech części:
 

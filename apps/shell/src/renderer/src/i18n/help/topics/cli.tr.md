@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 Tüm yüzey tek ekranda budur — her komut ne yaptığını söyleyen bir satırla, ardından genel seçenekler ve çıkış kodları:
 
-![jianjioffice --help komutunun gerçek çıktısı: sürüm başlığı, tek satırlık açıklamasıyla her komut, genel seçenekler ve çıkış kodları](img/cli.png)
 
 ## Komutu edinme
 

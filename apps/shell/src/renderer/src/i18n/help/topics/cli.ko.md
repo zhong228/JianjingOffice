@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 그게 전부입니다, 화면 한 번에 다 들어 있습니다 — 각 명령 옆에는 하는 일을 한 줄로 적은 설명이 붙고, 그다음 전역 옵션과 종료 코드가 나옵니다:
 
-![jianjioffice --help의 실제 출력: 버전 배너, 각 명령에 대한 한 줄 설명, 그리고 전역 옵션과 종료 코드](img/cli.png)
 
 ## 명령 준비하기
 

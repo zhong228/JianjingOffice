@@ -36,7 +36,6 @@ Un agente instalado en un sitio poco habitual necesita `--dir <path>`; `--force`
 
 Todo lo que acepta el servidor cabe en una pantalla: las formas de registro, eliminación y listado, el servicio por HTTP y las dos opciones de esquema:
 
-![La salida real de jianjioffice mcp --help: las formas install, uninstall y list, con las opciones --http, --host, --token, --compact-schemas, --dir y --force](img/mcp.png)
 
 ## Ejecutarlo sin asistente
 

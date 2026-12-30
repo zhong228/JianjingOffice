@@ -4,7 +4,6 @@ Este capítulo cubre las operaciones de archivo comunes a todos los editores; la
 
 El **menú ⋯** de la fila (pase el cursor por una fila de archivo) reúne estas acciones:
 
-![El menú ⋯ de una fila de archivo](img/file-ops.png)
 
 ## Cambiar nombre
 

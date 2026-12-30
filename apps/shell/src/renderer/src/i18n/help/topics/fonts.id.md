@@ -4,7 +4,6 @@
 
 Kontrol font berada di tab Beranda tiap editor (di bawah ini: grup font di Slides):
 
-![Grup font di friso Slides](img/fonts.png)
 
 Pemilih font tiap editor menggabungkan: font yang terpasang di komputer + kandidat umum platform (keluarga Windows dan macOS yang lazim, baik Latin maupun CJK, termasuk nama terlokalisasi yang dilaporkan sistem untuk font CJK). Ketika sistem dapat membuat daftar font lokal, daftarnya dikelompokkan menurut apa yang benar-benar ada; kalau tidak, daftar itu turun ke daftar kandidat lengkap.
 

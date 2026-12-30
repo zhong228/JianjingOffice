@@ -2,7 +2,6 @@
 
 首頁是 JianjiOffice 的起始頁：左側是導覽側邊欄，右側是檔案清單與快速建立卡片。
 
-![首頁畫面](img/home-screen.png)
 
 ## 側邊欄導覽
 

@@ -28,7 +28,6 @@ Sheets es el editor de hojas de cálculo similar a Excel; el cálculo se ejecuta
 
 La pestaña Datos, botón por botón (de izquierda a derecha en la imagen):
 
-![La pestaña Datos](img/sheets-data.png)
 
 - **Tabla dinámica**: construye una tabla dinámica a partir del rango actual; arrastre los campos para agregar.
 - **Actualizar**: recalcula los datos de la tabla dinámica actual.
@@ -50,7 +49,6 @@ La pestaña Datos, botón por botón (de izquierda a derecha en la imagen):
 
 La pestaña Fórmulas, botón por botón:
 
-![La pestaña Fórmulas](img/sheets-formulas.png)
 
 - **Insertar función** (fx): busca funciones con un asistente de argumentos.
 - **Funciones de Excel 365**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE y PERCENTOF están disponibles en la barra de fórmulas (firmas de Excel; los patrones regex inseguros se rechazan); GROUPBY y PIVOTBY toman sus argumentos en la misma forma que Excel, con la función pasada directamente.

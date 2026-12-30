@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 画面一つに全体の機能が収まっています — 各コマンドには何をするかの1行が添えられ、続いてグローバルオプションと終了コードです:
 
-![jianjioffice --help の実際の出力：バージョンバナー、各コマンドの一行説明、グローバルオプションと終了コード](img/cli.png)
 
 ## コマンドを用意する
 

@@ -4,7 +4,6 @@
 
 The account row at the bottom left of Home opens the settings panel (it reads Sign in when you are logged out). It has six sections: Account, AI Model, AI Media & Search, General, Integrations and About.
 
-![Settings ▸ General, where language, theme, AutoSave and the usage-statistics switch live](img/settings-general.png)
 
 AI model configuration has its own article; **AI Media & Search** is where you turn image generation, image analysis, video analysis, web search and local file search on per provider.
 
@@ -59,7 +58,6 @@ Settings can register JianjiOffice as the handler for .docx / .xlsx / .pptx / .p
 
 **Integrations** is the pane that connects JianjiOffice to a coding agent, and it has its own article: Connecting a coding agent. The short version — pick a route (the command line, or MCP), follow that section, then start a new chat and ask.
 
-![Settings ▸ Integrations: the three steps, then the skill rows and the MCP options](img/settings-integrations.png)
 
 Under **Local HTTP server** the app can run the server itself — an enable switch, a port — and **Advanced** adds the health-check URL and the log file. It listens on localhost only.
 

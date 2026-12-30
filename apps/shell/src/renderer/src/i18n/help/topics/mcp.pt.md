@@ -36,7 +36,6 @@ Um agente instalado em um local fora do comum precisa de `--dir <path>`; e `--fo
 
 Tudo aquilo que o servidor aceita cabe em uma tela — as formas de instalar, remover e listar, a publicação por HTTP e as duas opções de esquema:
 
-![A saída real de jianjioffice mcp --help: as formas install, uninstall e list, com as opções --http, --host, --token, --compact-schemas, --dir e --force](img/mcp.png)
 
 ## Executá-lo sem um assistente
 

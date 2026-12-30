@@ -2,7 +2,6 @@
 
 Alle geöffneten Dateien teilen sich ein Fenster; die Tab-Leiste oben wechselt wie im Browser zwischen ihnen.
 
-![Die Tab-Leiste: Startseite plus zwei Dokumente](img/tabs.png)
 
 ## Grundlagen
 

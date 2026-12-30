@@ -36,7 +36,6 @@ jianjioffice mcp uninstall cursor  # take it back out
 
 كل ما يقبله الخادم معروض في شاشة واحدة — صيغ التسجيل والإزالة والعرض، والإتاحة عبر HTTP، وعَلَمَي المخططات:
 
-![المخرجات الحقيقية لـ jianjioffice mcp --help: صيغ install وuninstall وlist، مع الخيارات --http و--host و--token و--compact-schemas و--dir و--force](img/mcp.png)
 
 ## تشغيله من دون مساعد
 

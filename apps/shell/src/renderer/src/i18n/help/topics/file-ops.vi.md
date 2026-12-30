@@ -4,7 +4,6 @@ Chương này nói về các thao tác tập tin dùng chung cho mọi trình so
 
 Menu **⋯** của một hàng tập tin (rê chuột lên hàng tập tin) gom các thao tác này:
 
-![Menu ⋯ của một hàng tập tin](img/file-ops.png)
 
 ## Đổi tên
 

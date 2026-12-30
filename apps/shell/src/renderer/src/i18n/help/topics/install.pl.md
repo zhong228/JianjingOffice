@@ -52,7 +52,6 @@ Wymaga środowiska uruchomieniowego FUSE 2. Jeśli wolisz go nie instalować, ur
 
 **Ustawienia ▸ O aplikacji** to miejsce, w którym aplikacja zgłasza posiadaną kompilację, kanał, za którym podąża, i to, gdzie mieszka projekt. Gdy na tym kanale pojawi się nowsza kompilacja, to samo okno zaproponuje aktualizację; instalacja przez Flatpak, Nix albo Docker tego nie robi, bo zastępuje je narzędzie, które je tam umieściło.
 
-![Ustawienia ▸ O aplikacji — zainstalowana wersja, kanał aktualizacji, za którym podąża aplikacja, oraz link do projektu na GitHubie](img/install.png)
 
 ## Trzy inne drogi
 

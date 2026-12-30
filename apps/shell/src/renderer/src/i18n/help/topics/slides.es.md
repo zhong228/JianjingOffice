@@ -19,11 +19,9 @@ La barra de pestañas (en macOS empieza por Inicio; en Windows se añade una pes
 - **Diseño**: temas, esquema de color y fondo; patrones y diseños.
 - **Transiciones**: elija una transición para la diapositiva actual (surte efecto en el modo Presentador de PowerPoint), con aplicación a todas; «Ninguna» la quita.
 
-![La pestaña Transiciones](img/slides-transitions.png)
 
 - **Animaciones**: efectos de entrada y énfasis para la forma seleccionada, **Trayectorias de la animación** (moverse a lo largo de una ruta); **Vista previa** reproduce las animaciones de la diapositiva en el lienzo; «Ninguna» las quita.
 
-![La pestaña Animaciones](img/slides-animations.png)
 
 Pruébelo: seleccione el cuadro de texto del título ▸ pestaña Animaciones ▸ elija un efecto de entrada ▸ **Vista previa** lo reproduce en el lienzo.
 

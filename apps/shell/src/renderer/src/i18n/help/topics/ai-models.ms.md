@@ -4,7 +4,6 @@
 
 Model dan kunci dikonfigurasikan dalam Tetapan, melalui baris akaun di penjuru kiri bawah pada Laman Utama:
 
-![Tetingkap Tetapan](img/settings-general.png)
 
 - **JianjiOffice dihoskan**: log masuk dan gunakannya terus. Tiada konfigurasi diperlukan.
 - **Titik akhir tersuai (BYOK)**: Tetapan ▸ Model AI menerima URL asas dan kunci API bagi setiap protokol, termasuk yang serasi dengan OpenAI, Anthropic, Gemini, DeepSeek, DashScope (qwen), dan lain-lain. Kunci disimpan dalam fail tetapan aplikasi pada mesin ini dan dihantar hanya dalam pengepala permintaan. Atlas Cloud antara protokol terbina dalam.

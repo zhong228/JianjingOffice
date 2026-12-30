@@ -28,7 +28,6 @@ Sheets ist der Excel-ähnliche Editor; die Berechnung läuft in einem separaten 
 
 Der Tab „Daten“, Knopf für Knopf (im Bild von links nach rechts):
 
-![Der Tab Daten](img/sheets-data.png)
 
 - **PivotTable**: erstellt aus dem aktuellen Bereich eine Pivot-Tabelle; Felder zum Aggregieren ziehen.
 - **Aktualisieren**: berechnet die Daten der aktuellen Pivot-Tabelle neu.
@@ -50,7 +49,6 @@ Der Tab „Daten“, Knopf für Knopf (im Bild von links nach rechts):
 
 Der Tab „Formeln“, Knopf für Knopf:
 
-![Der Tab Formeln](img/sheets-formulas.png)
 
 - **Funktion einfügen** (fx): sucht Funktionen mit einem Argumentassistenten.
 - **Excel-365-Funktionen**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE und PERCENTOF stehen in der Formelleiste bereit (Excel-Signaturen; unsichere Regex-Muster werden abgelehnt), und GROUPBY und PIVOTBY nehmen ihre Argumente wie in Excel in direkter Funktionsform entgegen.

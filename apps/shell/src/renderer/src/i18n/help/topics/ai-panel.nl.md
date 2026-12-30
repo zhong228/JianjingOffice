@@ -4,7 +4,6 @@ Elke editor kan het AI-paneel oproepen: selecteer iets, geef een instructie en z
 
 ## Openen en gebruiken
 
-![Het AI-paneel in Docs](img/ai-panel.png)
 
 - Instappen: de **AI-knop** op het lint van elke editor, **Vraag AI** in contextmenu's, of Vraag AI op de markeringsbalk.
 - Beschrijf de taak in gewone taal (herschrijf dit / maak deze kolom percentages / herbereken deze pagina...) en druk op Enter.

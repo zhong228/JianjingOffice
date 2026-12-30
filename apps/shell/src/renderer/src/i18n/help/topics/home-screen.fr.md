@@ -2,7 +2,6 @@
 
 Accueil est la page de démarrage de JianjiOffice : une barre de navigation à gauche, des listes de fichiers et des cartes de création rapide à droite.
 
-![L’écran d’accueil](img/home-screen.png)
 
 ## Navigation dans la barre latérale
 

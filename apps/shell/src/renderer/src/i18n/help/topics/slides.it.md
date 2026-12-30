@@ -19,11 +19,9 @@ La barra delle schede (su macOS parte da Home; su Windows c'è anche una scheda 
 - **Progettazione**: temi, combinazione di colori e sfondo; master e layout.
 - **Transizioni**: scegli una transizione per la diapositiva corrente (ha effetto nel visualizzatore di PowerPoint), con applicazione a tutte; Nessuna la rimuove.
 
-![La scheda Transizioni](img/slides-transitions.png)
 
 - **Animazioni**: effetti di entrata/evidenza per la forma selezionata, **percorsi di movimento** (muoversi lungo un tracciato); l'**anteprima** riproduce le animazioni della diapositiva sul telaio; Nessuna le rimuove.
 
-![La scheda Animazioni](img/slides-animations.png)
 
 Prova: seleziona la casella di testo del titolo ▸ scheda Animazioni ▸ scegli un effetto di entrata ▸ l'**Anteprima** lo riproduce sul telaio.
 

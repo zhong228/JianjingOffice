@@ -4,7 +4,6 @@
 
 模型与密钥在设置里配置（主屏左下角的账号行打开）：
 
-![设置窗口](img/settings-general.png)
 
 - **JianjiOffice 官方**：登录 JianjiOffice 账号（设备码流程）即可用，免配置。
 - **自定义端点（BYOK）**：设置 ▸ AI 里为每家协议填 base URL 与 API key——OpenAI 兼容、Anthropic、Gemini、DeepSeek、DashScope(qwen) 等。key 存在本机的应用设置文件里，发送时只进请求头。 Atlas Cloud 也在内置协议之列。

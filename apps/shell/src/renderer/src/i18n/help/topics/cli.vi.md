@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 Đó là toàn bộ bề mặt trong một màn hình — mọi lệnh đều có một dòng giải thích nó làm gì, rồi đến các tùy chọn toàn cục và mã thoát:
 
-![Kết quả thực tế của jianjioffice --help: biểu ngữ phiên bản, từng lệnh kèm mô tả một dòng, cùng các tùy chọn toàn cục và mã thoát](img/cli.png)
 
 ## Lấy lệnh
 

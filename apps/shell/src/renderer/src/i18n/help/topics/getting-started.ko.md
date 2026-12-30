@@ -4,7 +4,6 @@ JianjiOffice는 전적으로 내 컴퓨터에서 동작하는 오피스 스위�
 
 ## 화면 개요
 
-![홈 화면](img/home-screen.png)
 
 창은 세 부분으로 나뉩니다.
 

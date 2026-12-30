@@ -50,33 +50,6 @@ export const DEEPSEEK_V41_FLASH = 'deep-seek-v4.1-flash'
 
 export const AI_PROVIDERS: AiProviderMeta[] = [
   {
-    id: 'jianjioffice',
-    label: 'JianjiOffice',
-    // must stay within the proxy's served set (GET /api/llm_proxy/v1/models);
-    // bare gpt-5.6 and the gemini family dropped off it (verified 2026-08-31).
-    // DeepSeek goes by the proxy's hyphenated pool id; V4.1 Flash takes images
-    // (live-verified 2026-09-15). gpt-6-astra: chat, tool call and image
-    // input all live-verified through the proxy 2026-09-17; claude-opus-5-5,
-    // gpt-6-sol and gpt-6-luna the same way 2026-09-24. Opus 4.7/4.8 dropped
-    // 2026-10-09: 5.5 is cheaper and supersedes both. claude-opus-5-6,
-    // claude-sonnet-5-6 and gpt-6.3-astra live-verified the same way 2026-12-22.
-    models: [
-      'claude-opus-5-6',
-      'claude-sonnet-5-6',
-      'claude-opus-5-5',
-      'claude-sonnet-4-6',
-      'gpt-6.3-astra',
-      'gpt-6-astra',
-      'gpt-6-sol',
-      'gpt-6-luna',
-      'gpt-5.6-terra',
-      'gpt-5.6-luna',
-      DEEPSEEK_V41_FLASH,
-    ],
-    defaultModel: DEEPSEEK_V41_FLASH,
-    keyPlaceholder: 'Not required - sign in to JianjiOffice',
-  },
-  {
     id: 'codex',
     label: 'Codex CLI',
     // Populated at runtime from codex app-server model/list. Empty also lets
@@ -613,9 +586,9 @@ export function defaultAiSettings(
     }
   }
   return {
-    provider: 'jianjioffice',
+    provider: 'openai',
     providers,
-    gskToolsEnabled: true,
+    gskToolsEnabled: false,
     media: defaultAiMediaSettings(),
     search: defaultAiSearchSettings(),
   }
@@ -631,26 +604,25 @@ export function cloudToolsEnabled(settings: Pick<AiSettings, 'gskToolsEnabled'>)
  * (api-key providers need a key and a model id; custom also needs a base URL).
  * Codex can auto-discover its executable. Anything else — including unknown
  * ids from a hand-edited
- * settings file — falls back to jianjioffice, so a half-filled setup degrades
- * to the signed-in default instead of silently disabling AI.
+ * settings file — falls back to openai, so a half-filled setup does not
+ * silently disable AI.
  */
 export function activeProvider(settings: AiSettings): AiProviderId {
   const provider = settings.provider
-  if (provider === 'jianjioffice') return 'jianjioffice'
   const meta = AI_PROVIDERS.find((m) => m.id === provider)
   const config = settings.providers?.[provider]
-  if (!meta || !config) return 'jianjioffice'
+  if (!meta || !config) return 'openai'
   if (meta.needsCliPath) return provider
   // Trim-aware: in-memory settings bypass the trimConfigs applied to
   // persisted files, and a whitespace-only key/URL/model is a 401, not a config.
-  if (!config.model?.trim()) return 'jianjioffice'
+  if (!config.model?.trim()) return 'openai'
   if (meta.needsBaseUrl) {
     // Custom OpenAI-compatible endpoints (Ollama, LM Studio, vLLM) accept
     // anonymous requests: base URL + model suffice, the key stays optional.
-    if (!config.baseUrl?.trim()) return 'jianjioffice'
+    if (!config.baseUrl?.trim()) return 'openai'
     return provider
   }
-  if (!config.apiKey?.trim()) return 'jianjioffice'
+  if (!config.apiKey?.trim()) return 'openai'
   return provider
 }
 

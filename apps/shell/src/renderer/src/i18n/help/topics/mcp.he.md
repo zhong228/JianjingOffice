@@ -36,7 +36,6 @@ jianjioffice mcp uninstall cursor  # take it back out
 
 כל מה שהשרת מקבל נמצא במסך אחד — הצורות להתקנה, להסרה ולהצגה, הגשה דרך HTTP, ושני הדגלים של הסכמות:
 
-![הפלט האמיתי של jianjioffice mcp --help: הצורות install, uninstall ו-list, עם האפשרויות --http, --host, --token, --compact-schemas, --dir ו--force](img/mcp.png)
 
 ## הרצה ללא עוזר
 

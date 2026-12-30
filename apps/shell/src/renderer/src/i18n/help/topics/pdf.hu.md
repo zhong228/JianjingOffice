@@ -17,7 +17,6 @@ Próbáld ki bármelyik bekezdésen:
 
 1. **Húzd végig az egeret egy mondaton** — az egérgomb elengedésekor egy széljegyzetsáv jelenik meg fölötte:
 
-![A széljegyzetsáv a szöveg kijelölése után](img/pdf-highlight.png)
 
 2. Válaszd a **kiemelést** (a sárga színminta színpalettát nyit meg), az **aláhúzást** vagy az **áthúzást**; az **AI kérdezése** a kijelölést a kérdéseddel együtt az AI-panelnek küldi.
 3. Egy széljegyzet visszavonásához jelöld ki újra ugyanazt a részt egérhúzással, és kattints a sávon az aktív gombra (a Wordhöz hasonló kapcsolóként működik), vagy jelöld ki a széljegyzetet, és nyomd meg a Delete billentyűt.
@@ -41,7 +40,6 @@ Hat eszköz: **toll, téglalap, ellipszis, nyíl, jegyzet**, továbbá a **kitak
   1. Széljegyzetek lap ▸ kattints a **Terület kitakarása** gombra (az eszköz bekapcsol).
   2. **Húzz egy keretet a tartalom fölé** — azt egy vonalkázott jelölés fedi le, és az eszköztárban megjelennek a **Jelölések törlése / Kitakarások alkalmazása** gombok:
 
-  ![Az oldal egy kitakarás megjelölése után](img/pdf-redact.png)
 
   3. Kattints a **Kitakarások alkalmazása** gombra, és erősítsd meg — az eredmény egy munkapéldány, amelyből a lefedett szövegek és képek fizikailag eltávolításra kerülnek (nem csupán el vannak takarva), és ez nem vonható vissza; az eredeti dokumentum érintetlen marad.
 

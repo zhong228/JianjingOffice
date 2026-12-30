@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 Itulah keseluruhan permukaannya dalam satu skrin — setiap arahan dengan satu baris yang memberitahu apa yang dilalui, kemudian pilihan global dan kod keluar:
 
-![Keluaran sebenar daripada jianjioffice --help: banner versi, setiap arahan dengan penerangan satu baris, serta pilihan global dan kod keluar](img/cli.png)
 
 ## Mendapatkan perintah itu
 

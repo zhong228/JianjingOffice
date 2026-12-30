@@ -4,7 +4,6 @@
 
 Yazı tipi denetimleri her düzenleyicinin Giriş sekmesindedir (aşağıda: Slides'taki yazı tipi grubu):
 
-![Slides şeridindeki yazı tipi grubu](img/fonts.png)
 
 Her düzenleyicinin yazı tipi seçicisi şunları birleştirir: yerel olarak kurulu yazı tipleri + platformda yaygın adaylar (olağan Windows ve macOS aileleri, Batı ve CJK, CJK yazı tiplerinin kendi sistemlerinde bildirdiği yerelleştirilmiş adlar dahil). Sistem yerel yazı tiplerini sayabildiğinde liste gerçekten var olanlara göre gruplanır; aksi halde tam aday listesine düşer.
 

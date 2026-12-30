@@ -36,7 +36,6 @@ Einen Agent, den Sie an einem ungewöhnlichen Ort installiert haben, erreicht ma
 
 Alles, was der Server annimmt, steht auf einem Bildschirm — die Formen zum Registrieren, Entfernen und Auflisten, das Bereitstellen über HTTP und die beiden Schema-Schalter:
 
-![Die echte Ausgabe von jianjioffice mcp --help: die Formen install, uninstall und list mit den Optionen --http, --host, --token, --compact-schemas, --dir und --force](img/mcp.png)
 
 ## Ohne Assistenten ausführen
 

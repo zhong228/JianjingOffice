@@ -52,7 +52,6 @@ Il lui faut l’environnement d’exécution FUSE 2. Si vous préférez ne pas l
 
 **Paramètres ▸ À propos** est l'endroit où l'application indique le build que vous avez, le canal qu'elle suit et où se trouve le projet. Lorsqu'un build plus récent est publié sur ce canal, le même volet propose la mise à jour ; une installation Flatpak, Nix ou Docker ne le fait pas, car elle est remplacée par l'outil qui l'a mise là.
 
-![Paramètres ▸ À propos, avec la version installée, le canal de mise à jour suivi par l'application et le lien GitHub du projet](img/install.png)
 
 ## Trois autres voies
 

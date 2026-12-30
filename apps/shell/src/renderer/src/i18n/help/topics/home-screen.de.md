@@ -2,7 +2,6 @@
 
 Die Startseite ist JianjiOffices Startseite: eine Navigationsleiste links, Dateilisten und Schnellerstellungskarten rechts.
 
-![Der Startbildschirm](img/home-screen.png)
 
 ## Navigation in der Seitenleiste
 

@@ -2,7 +2,6 @@
 
 Giriş, JianjiOffice'in başlangıç sayfasıdır: solda bir gezinti kenar çubuğu, sağda dosya listeleri ve hızlı oluşturma kartları.
 
-![Giriş ekranı](img/home-screen.png)
 
 ## Kenar çubuğu gezintisi
 

@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 To cała powierzchnia na jednym ekranie — każde polecenie z wierszem, który mówi, co robi, a potem opcje globalne i kody wyjścia:
 
-![Rzeczywiste wyjście polecenia jianjioffice --help: banner wersji, każde polecenie z opisem w jednym wierszu oraz opcje globalne i kody wyjścia](img/cli.png)
 
 ## Zdobycie polecenia
 

@@ -13,7 +13,6 @@ A HTML-szerkesztő két módban nyitja meg a .html / .htm fájlokat: **előnéze
 
 Kattints az előnézet bármelyik elemére, és fölötte megjelenik egy lebegő eszköztár:
 
-![A lebegő eszköztár egy kijelölt elem fölött](img/html-toolbar.png)
 
 - **Fájl és előzmények**: Mentés, Mentés másként, Visszavonás, Újra, Keresés; az **Automatikus mentés** kapcsoló időzítővel menti a módosításokat.
 - **Előnézet / Forrás** kapcsoló; a **Bemutatás** teljes képernyőn jeleníti meg az oldalt.

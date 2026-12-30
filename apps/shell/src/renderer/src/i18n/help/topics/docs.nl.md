@@ -14,7 +14,6 @@ Tabs: **Start / Invoegen / Tekenen / Indeling / Ontwerpen / Verwijzingen / Contr
 - **Ontwerpen**: thema's, kleurensets, watermerk, paginarand.
 - **Verwijzingen**: inhoudsopgave (actualiseerbaar), voet- en eindnoten, bijschriften, kruisverwijzingen.
 
-  ![Het tabblad Verwijzingen](img/docs-references.png)
 
 - **Afdruksamenvoeging**: voegt een lokale gegevensbron samen in brieven, etikettenvellen en enveloppen; **Zotero Quick Cite** onder Verwijzingen voegt citaten uit uw Zotero-bibliotheek in, met een bibliotheekpaneel en Vernieuwen bij openen.
 - **Controleren**: **Editor** controleert het hele document op spelling, grammatica en interpunctie; **Vertalen**; spellingcontrole; opmerkingen (**AI-opmerkingen** werkt de openstaande door); wijzigingen bijhouden met de weergaven Alle markeringen / Eenvoudige markeringen, accepteren/weigeren en **AI-revisieoverzicht**; woordentelling; **Vergelijken** met een ander bestand; **Document beveiligen**.

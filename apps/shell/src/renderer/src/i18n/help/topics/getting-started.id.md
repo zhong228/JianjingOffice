@@ -4,7 +4,6 @@ JianjiOffice adalah rangkaian perkantoran yang berjalan sepenuhnya di komputer A
 
 ## Sekilas antarmuka
 
-![Layar Beranda](img/home-screen.png)
 
 Jendela ini terdiri dari tiga bagian:
 

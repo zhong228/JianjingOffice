@@ -4,7 +4,6 @@ JianjiOffice 是一套完全在你電腦上運作的辦公套件：單一視窗�
 
 ## 介面總覽
 
-![首頁畫面](img/home-screen.png)
 
 視窗分成三塊：
 

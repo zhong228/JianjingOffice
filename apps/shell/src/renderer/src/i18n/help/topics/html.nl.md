@@ -13,7 +13,6 @@ De HTML-editor opent .html / .htm met twee modi: **voorbeeld** (de weergegeven p
 
 Klik op een willekeurig element in het voorbeeld en er verschijnt een werkbalk boven:
 
-![De zwevende werkbalk boven een geselecteerd element](img/html-toolbar.png)
 
 - **Bestand en geschiedenis**: Opslaan, Opslaan als…, Ongedaan maken, Opnieuw, Zoeken; de schakelaar **Automatisch opslaan** schrijft wijzigingen op een timer.
 - Schakelaar **Voorbeeld / Bron**; **Presenteren** toont de pagina op volledig scherm.

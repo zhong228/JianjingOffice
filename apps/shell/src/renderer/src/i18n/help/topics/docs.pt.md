@@ -14,7 +14,6 @@ Guias: **Página Inicial / Inserir / Desenhar / Layout / Design / Referências /
 - **Design**: temas, conjuntos de cores, marca de água, bordas da página.
 - **Referências**: sumário (atualizável), notas de rodapé e de fim, legendas, referências cruzadas.
 
-  ![A guia Referências](img/docs-references.png)
 
 - **Correspondência**: mescla uma fonte de dados local em cartas, folhas de etiquetas e envelopes; **Zotero Quick Cite** em Referências insere citações da sua biblioteca Zotero, com um painel da biblioteca e a opção Atualizar ao Abrir.
 - **Revisão**: **Editor** revê a ortografia, a gramática e a pontuação de todo o documento; **Traduzir**; verificação ortográfica; comentários (**Comentários com IA** trata os que estão abertos); controlar alterações com as vistas Toda a Marcação / Marcação Simples, aceitar/rejeitar e **Resumo de revisões com IA**; contagem de palavras; **Comparar** com outro arquivo; **Proteger Documento**.

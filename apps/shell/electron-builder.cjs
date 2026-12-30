@@ -143,8 +143,7 @@ const LINUX_SIDECAR =
 
 function assertExtraResourceSources() {
   for (const rel of [
-    '../../node_modules/@jianjioffice/cli',
-    '../../node_modules/@jianjioffice/cli/node_modules/commander',
+    '../../packages/cli',
     '../../node_modules/ws',
     '../../node_modules/electron/dist/LICENSES.chromium.html',
     '../../node_modules/@embedpdf/pdfium/dist/pdfium.wasm',
@@ -721,10 +720,6 @@ const config = {
     },
     { from: 'native/desktop-sidecar', to: 'native/desktop-sidecar' },
     { from: 'native/desktop-sidecar.exe', to: 'native/desktop-sidecar.exe' },
-    {
-      from: '../../node_modules/@jianjioffice/cli',
-      to: 'gsk/node_modules/@jianjioffice/cli',
-    },
     // jianjioffice command line: runs on the app binary with ELECTRON_RUN_AS_NODE (as
     // the gsk CLI above already does), so the RunAsNode fuse must stay enabled.
     // Layout (Resources/cli next to wasm/, native/, ocr/) is what
@@ -760,10 +755,6 @@ const config = {
     {
       from: '../../packages/cli/dist/node_modules',
       to: 'cli/node_modules',
-    },
-    {
-      from: '../../node_modules/@jianjioffice/cli/node_modules/commander',
-      to: 'gsk/node_modules/commander',
     },
     {
       from: '../../node_modules/ws',

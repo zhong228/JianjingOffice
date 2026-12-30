@@ -4,7 +4,6 @@ Ce chapitre couvre les opérations sur les fichiers communes à tous les éditeu
 
 Le **menu ⋯** de la ligne (survolez une ligne de fichier) rassemble ces actions :
 
-![Le menu ⋯ d’une ligne de fichier](img/file-ops.png)
 
 ## Renommer
 

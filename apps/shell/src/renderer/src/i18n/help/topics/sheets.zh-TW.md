@@ -28,7 +28,6 @@ Sheets 是類 Excel 的表格編輯器；運算由一個獨立的 Rust 引擎程
 
 「資料」分頁逐個按鈕（對照下圖，由左至右）：
 
-![資料分頁](img/sheets-data.png)
 
 - **樞紐分析表**：由目前範圍建立樞紐分析表，拖曳欄位即可彙整。
 - **重新整理**：重新計算目前樞紐分析表的資料。
@@ -50,7 +49,6 @@ Sheets 是類 Excel 的表格編輯器；運算由一個獨立的 Rust 引擎程
 
 「公式」分頁逐個按鈕：
 
-![公式分頁](img/sheets-formulas.png)
 
 - **插入函數**（fx）：搜尋函數，並附上參數精靈。
 - **Excel 365 函式**：公式列支援 REGEXTEST、REGEXEXTRACT、REGEXREPLACE 與 PERCENTOF（簽名與 Excel 一致；不安全的正則表達式會被拒絕）GROUPBY 與 PIVOTBY 也可用，參數直接以函數給出，寫法與 Excel 相同。

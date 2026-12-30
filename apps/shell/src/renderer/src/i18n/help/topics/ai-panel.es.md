@@ -4,7 +4,6 @@ Todos los editores pueden invocar el panel de IA: seleccione algo, dé una instr
 
 ## Abrirlo y usarlo
 
-![El panel de IA en Docs](img/ai-panel.png)
 
 - Entradas: el **botón de IA** en la cinta de opciones de cada editor, **Pedir a la IA** en los menús contextuales, o Preguntar a la IA en la barra de marcado.
 - Describa la tarea en lenguaje natural (reescribir esto / convertir esta columna en porcentajes / rehacer el diseño de esta página…) y pulse Intro.

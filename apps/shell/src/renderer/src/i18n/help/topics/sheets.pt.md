@@ -28,7 +28,6 @@ O Sheets é o editor parecido com o Excel; os cálculos correm em um processo se
 
 A guia Dados, botão a botão (da esquerda para a direita na figura):
 
-![A guia Dados](img/sheets-data.png)
 
 - **Tabela Dinâmica**: constrói uma tabela dinâmica a partir do intervalo atual; arraste campos para agregar.
 - **Atualizar**: recalcula os dados da tabela dinâmica atual.
@@ -50,7 +49,6 @@ A guia Dados, botão a botão (da esquerda para a direita na figura):
 
 A guia Fórmulas, botão a botão:
 
-![A guia Fórmulas](img/sheets-formulas.png)
 
 - **Inserir Função** (fx): procure funções com um assistente de argumentos.
 - **Funções do Excel 365**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE e PERCENTOF estão disponíveis na barra de fórmulas (assinaturas do Excel; padrões regex inseguros são recusados); GROUPBY e PIVOTBY recebem os argumentos na mesma forma do Excel, com a função passada diretamente.

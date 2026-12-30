@@ -28,7 +28,6 @@ Sheets is de Excel-achtige editor; de berekeningen draaien in een apart proces m
 
 Het tabblad Gegevens, knop voor knop (van links naar rechts op de afbeelding):
 
-![Het tabblad Gegevens](img/sheets-data.png)
 
 - **Draaitabel**: bouwt een draaitabel uit het huidige bereik; sleep velden om te aggregeren.
 - **Vernieuwen**: berekent de gegevens van de huidige draaitabel opnieuw.
@@ -50,7 +49,6 @@ Het tabblad Gegevens, knop voor knop (van links naar rechts op de afbeelding):
 
 Het tabblad Formules, knop voor knop:
 
-![Het tabblad Formules](img/sheets-formulas.png)
 
 - **Functie invoegen** (fx): zoek functies met een argumentwizard.
 - **Excel 365-functies**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE en PERCENTOF zijn beschikbaar in de formulebalk (Excel-signaturen; onveilige regex-patronen worden geweigerd); GROUPBY en PIVOTBY nemen hun argumenten in dezelfde vorm als Excel, met de functie rechtstreeks als argument.

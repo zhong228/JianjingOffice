@@ -4,7 +4,6 @@ JianjiOffice ist ein Office-Paket, das vollständig auf Ihrem Rechner läuft: ei
 
 ## Überblick über die Oberfläche
 
-![Der Startbildschirm](img/home-screen.png)
 
 Das Fenster besteht aus drei Teilen:
 

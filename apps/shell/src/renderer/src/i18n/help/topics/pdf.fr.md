@@ -17,7 +17,6 @@ Essayez sur n’importe quel paragraphe :
 
 1. **Faites glisser la souris sur une phrase** — au relâchement, une barre d’annotation flotte au-dessus :
 
-![La barre d’annotation après la sélection de texte](img/pdf-highlight.png)
 
 2. Choisissez **Surligner** (la pastille jaune ouvre une palette de couleurs), **Souligner** ou **Barrer** ; **Demander à l’IA** envoie la sélection avec votre question au panneau IA.
 3. Pour annuler une annotation, sélectionnez de nouveau le même passage par glissement et cliquez sur le bouton actif de la barre (un interrupteur à la Word), ou sélectionnez-le et appuyez sur Suppr.
@@ -41,7 +40,6 @@ Six outils : **Dessin, Rectangle, Ellipse, Flèche, Note**, plus le **Caviarder 
   1. Onglet Annoter ▸ cliquez sur **Caviarder une zone** (l’outil s’arme).
   2. **Faites glisser un rectangle sur le contenu** — il est couvert d’une marque hachurée, et la barre d’outils gagne les boutons **effacer les marques / appliquer le caviardage** :
 
-  ![La page après avoir marqué un caviardage](img/pdf-redact.png)
 
   3. Cliquez sur **Appliquer le caviardage** et confirmez — le résultat est une copie de travail où le texte et les images couverts sont physiquement supprimés (et non masqués), et cela est irréversible ; le document d’origine reste intact.
 

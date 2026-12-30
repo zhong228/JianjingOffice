@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 Ez a teljes felület egyetlen képernyőn — minden parancs egy-egy soros leírással, majd a globális kapcsolók és a kilépési kódok:
 
-![A jianjioffice --help valódi kimenete: a verziófelirat, minden parancs egy soros leírással, valamint a globális kapcsolók és a kilépési kódok](img/cli.png)
 
 ## A parancs elérhetővé tétele
 

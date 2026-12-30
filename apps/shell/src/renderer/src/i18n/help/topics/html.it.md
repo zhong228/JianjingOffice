@@ -13,7 +13,6 @@ L'editor HTML apre i file .html / .htm con due modalità: **anteprima** (la pagi
 
 Fai clic su un qualsiasi elemento nell'anteprima e sopra di esso compare una barra degli strumenti:
 
-![La barra mobile sopra un elemento selezionato](img/html-toolbar.png)
 
 - **File e cronologia**: Salva, Salva con nome…, Annulla, Ripeti, Trova; l'interruttore **Salvataggio automatico** scrive le modifiche a intervalli regolari.
 - commutatore **Anteprima / Sorgente**; **Presenta** mostra la pagina a schermo intero.

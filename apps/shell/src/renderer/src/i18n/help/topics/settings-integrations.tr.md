@@ -4,7 +4,6 @@
 
 Giriş'in sol altındaki hesap satırı ayarlar panelini açar (oturum kapalıyken Oturum aç yazar). Altı bölümü vardır: Hesap, AI Modeli, AI Medya ve Arama, Genel, Tümleştirmeler ve Hakkında.
 
-![Ayarlar ▸ Genel: dil, tema, Otomatik Kaydet ve kullanım istatistikleri anahtarının bulunduğu yer](img/settings-general.png)
 
 AI modeli yapılandırmasının kendi makalesi vardır; **AI Medya ve Arama**, görsel oluşturma, görsel analizi, video analizi, web araması ve yerel dosya aramasını sağlayıcı bazında açtığınız yerdir.
 
@@ -59,7 +58,6 @@ Ayarlar, JianjiOffice'i .docx / .xlsx / .pptx / .pdf ve benzerleri için işleyi
 
 **Tümleştirmeler**, JianjiOffice'i bir kodlama aracısına bağlayan bölmedir ve kendi makalesi vardır: Bir kodlama aracısını bağlama. Kısa sürüm — bir yol seçin (komut satırı veya MCP), o bölümü izleyin, sonra yeni bir sohbet başlatıp sorun.
 
-![Ayarlar ▸ Tümleştirmeler: üç adım, ardından beceri satırları ve MCP seçenekleri](img/settings-integrations.png)
 
 **Yerel HTTP sunucusu** altında uygulama sunucuyu kendisi çalıştırabilir — bir etkinleştirme anahtarı, bir bağlantı noktası — ve **Gelişmiş**, durum denetimi URL'si ile günlük dosyasını ekler. Yalnızca localhost üzerinde dinler.
 

@@ -2,7 +2,6 @@
 
 Laman Utama ialah halaman permulaan JianjiOffice: bar navigasi di kiri, senarai fail dan kad penciptaan pantas di kanan.
 
-![Skrin Laman Utama](img/home-screen.png)
 
 ## Navigasi bar sisi
 

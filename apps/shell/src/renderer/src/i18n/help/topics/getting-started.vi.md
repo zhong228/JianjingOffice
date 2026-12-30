@@ -4,7 +4,6 @@ JianjiOffice là bộ ứng dụng văn phòng chạy hoàn toàn trên máy c�
 
 ## Tổng quan giao diện
 
-![Màn hình Trang chủ](img/home-screen.png)
 
 Cửa sổ gồm ba phần:
 

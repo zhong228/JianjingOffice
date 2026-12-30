@@ -14,7 +14,6 @@ Tab: **Laman Utama / Sisip / Lukis / Tataletak / Reka Bentuk / Rujukan / Semakan
 - **Reka Bentuk**: tema, set warna, tera air, sempadan halaman.
 - **Rujukan**: kandungan (boleh dikemas kini), nota kaki dan nota hujung, sarikat, rujukan silang.
 
-  ![Tab Rujukan](img/docs-references.png)
 
 - **Mel**: menggabungkan sumber data setempat ke dalam surat, helaian label dan sampul surat; **Zotero Quick Cite** dalam Rujukan memasukkan petikan daripada pustaka Zotero anda, bersama panel pustaka dan Muat Semula Semasa Dibuka.
 - **Semakan**: **Editor** menyemak keseluruhan dokumen dari segi ejaan, tatabahasa dan tanda baca; **Terjemah**; pemeriksaan ejaan; komen (**Komen dengan AI** mengendalikan yang masih terbuka); jejak perubahan dengan paparan Semua Penandaan / Penandaan Ringkas, terima/tolak, dan **Ringkasan semakan AI**; kiraan perkataan; **Banding** dengan fail lain; **Lindungi Dokumen**.

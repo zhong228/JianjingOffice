@@ -36,7 +36,6 @@ jianjioffice mcp uninstall cursor  # take it back out
 
 सर्वर जो कुछ लेता है, वह सब एक ही स्क्रीन पर है — पंजीकरण, हटाने और सूची बनाने के रूप, HTTP पर देना, और स्कीमा के दो स्विच:
 
-![jianjioffice mcp --help का असली आउटपुट: install, uninstall और list के रूप, साथ में --http, --host, --token, --compact-schemas, --dir और --force विकल्प](img/mcp.png)
 
 ## इसे बिना सहायक चलाना
 

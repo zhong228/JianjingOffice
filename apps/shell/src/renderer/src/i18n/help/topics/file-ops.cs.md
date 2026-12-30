@@ -4,7 +4,6 @@ Tato kapitola popisuje práci se soubory společnou všem editorům; vlastní mo
 
 Nabídka **⋯** na řádku (objeví se po najetí na řádek souboru) sdružuje tyto akce:
 
-![Nabídka ⋯ na řádku souboru](img/file-ops.png)
 
 ## Přejmenování
 

@@ -14,7 +14,6 @@ Tab: **Beranda / Sisipkan / Gambar / Tata Letak / Desain / Referensi / Tinjau / 
 - **Desain**: tema, set warna, tanda air, batas halaman.
 - **Referensi**: daftar isi (dapat diperbarui), catatan kaki/akhir, keterangan, referensi silang.
 
-  ![Tab Referensi](img/docs-references.png)
 
 - **Penggabungan surat**: menggabungkan sumber data lokal ke surat, lembar label, dan amplop; **Zotero Quick Cite** di Referensi menyisipkan sitasi dari pustaka Zotero Anda, dengan panel pustaka dan Segarkan Saat Dibuka.
 - **Tinjau**: **Editor** memeriksa seluruh dokumen untuk ejaan, tata bahasa, dan tanda baca; **Terjemahkan**; pemeriksaan ejaan; komentar (**Komentar dengan AI** mengerjakan yang masih terbuka); lacak perubahan dengan tampilan Semua Markup / Markup Sederhana, terima/tolak, dan **Ringkasan revisi AI**; jumlah kata; **Bandingkan** dengan berkas lain; **Proteksi Dokumen**.

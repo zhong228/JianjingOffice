@@ -13,7 +13,6 @@ Editor HTML membuka .html / .htm dengan dua mode: **Pratinjau** (halaman yang su
 
 Klik elemen apa pun di pratinjau dan sebuah bilah alat melayang di atasnya:
 
-![Bilah alat melayang di atas elemen yang dipilih](img/html-toolbar.png)
 
 - **File & riwayat**: Simpan, Simpan Sebagai…, Urungkan, Ulangi, Temukan; sakelar **Simpan Otomatis** menulis perubahan secara berkala.
 - Sakelar **Pratinjau / Sumber**; **Presentasi** menampilkan halaman di layar penuh.

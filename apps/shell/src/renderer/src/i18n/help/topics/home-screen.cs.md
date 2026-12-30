@@ -2,7 +2,6 @@
 
 Domů je startovní stránka JianjiOffice: navigační panel vlevo, seznamy souborů a karty pro rychlé vytvoření vpravo.
 
-![Obrazovka domovské stránky](img/home-screen.png)
 
 ## Navigace v postranním panelu
 

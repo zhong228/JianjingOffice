@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 整个界面就在这一屏里——每个命令后面都有一行说明它是做什么的，然后是全局选项和退出码：
 
-![jianjioffice --help 的真实输出：版本横幅、每个命令带一行说明，以及全局选项和退出码](img/cli.png)
 
 ## 取得命令
 

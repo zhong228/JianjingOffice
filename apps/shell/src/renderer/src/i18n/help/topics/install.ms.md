@@ -52,7 +52,6 @@ Ia memerlukan masa larian FUSE 2. Jika anda lebih suka tidak memasangnya, jalank
 
 **Tetapan ▸ Perihal** ialah tempat aplikasi melaporkan keluaran yang anda ada, saluran yang diikutinya dan di mana projek itu terletak. Apabila keluaran yang lebih baharu diterbitkan pada saluran itu, panel yang sama menawarkan kemas kini; pemasangan Flatpak, Nix atau Docker tidak, kerana ia digantikan oleh alat yang meletakkannya di situ.
 
-![Tetapan ▸ Perihal, menunjukkan versi yang dipasang, saluran kemas kini yang diikuti aplikasi dan pautan GitHub projek](img/install.png)
 
 ## Tiga laluan lagi
 

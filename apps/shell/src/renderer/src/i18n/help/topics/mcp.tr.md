@@ -36,7 +36,6 @@ Alışılmadık bir yere yüklediğiniz bir aracı `--dir <path>` alır; `--forc
 
 Sunucunun aldığı her şey tek ekrandadır — kaydetme, kaldırma ve listeleme biçimleri, HTTP üzerinden sunma ve iki şema bayrağı:
 
-![jianjioffice mcp --help komutunun gerçek çıktısı: install, uninstall ve list biçimleri ile --http, --host, --token, --compact-schemas, --dir ve --force seçenekleri](img/mcp.png)
 
 ## Yardımcı olmadan çalıştırma
 

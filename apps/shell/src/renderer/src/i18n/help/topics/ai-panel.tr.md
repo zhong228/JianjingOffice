@@ -4,7 +4,6 @@ Her düzenleyici AI panelini çağırabilir: bir şey seçin, bir yönerge verin
 
 ## Açma ve kullanma
 
-![Docs içindeki AI paneli](img/ai-panel.png)
 
 - Girişler: her düzenleyicinin şeridindeki **AI düğmesi**, bağlam menülerindeki **AI'ya Sor** veya işaretleme çubuğundaki AI'ya Sor.
 - Görevi düz bir dille tarif edin (bunu yeniden yaz / bu sütunu yüzdeye çevir / bu sayfayı yeniden düzenle...) ve Enter'a basın.

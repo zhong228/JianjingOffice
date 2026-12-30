@@ -4,7 +4,6 @@
 
 Hàng tài khoản ở góc dưới bên trái của Trang chủ mở bảng cài đặt (khi bạn chưa đăng nhập, hàng đó ghi "Đăng nhập"). Bảng đó có sáu mục: Tài khoản, Mô hình AI, Phương tiện AI & Tìm kiếm, Chung, Tích hợp và Giới thiệu.
 
-![Cài đặt ▸ Chung, nơi có ngôn ngữ, chủ đề, tự động lưu và công tắc thống kê sử dụng](img/settings-general.png)
 
 Việc cấu hình mô hình có bài riêng; trong **Phương tiện AI & Tìm kiếm**, bạn bật tạo hình ảnh, phân tích hình ảnh, phân tích video, tìm kiếm web và tìm kiếm tệp cục bộ cho từng nhà cung cấp.
 
@@ -59,7 +58,6 @@ Cài đặt có thể đăng ký JianjiOffice làm ứng dụng xử lý .docx /
 
 **Tích hợp** là bảng nối JianjiOffice với một tác nhân lập trình, và nó có bài riêng: Kết nối tác nhân lập trình. Nói ngắn gọn — chọn một lối (dòng lệnh, hoặc MCP), làm theo phần đó, rồi mở một cuộc trò chuyện mới và hỏi.
 
-![Cài đặt ▸ Tích hợp: ba bước, rồi đến các hàng kỹ năng và tuỳ chọn MCP](img/settings-integrations.png)
 
 Dưới **Máy chủ HTTP cục bộ**, ứng dụng cũng có thể tự chạy máy chủ đó — công tắc bật và cổng —, còn **Nâng cao** thêm URL kiểm tra tình trạng và tệp nhật ký, thay vì để dành cho trợ lý. Nó chỉ lắng nghe trên localhost.
 

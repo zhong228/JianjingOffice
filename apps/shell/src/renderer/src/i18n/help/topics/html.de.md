@@ -13,7 +13,6 @@ Der HTML-Editor öffnet .html / .htm mit zwei Modi: **Vorschau** (die gerenderte
 
 Klicken Sie in der Vorschau auf ein beliebiges Element, und eine Werkzeugleiste schwebt darüber:
 
-![Die schwebende Werkzeugleiste über einem ausgewählten Element](img/html-toolbar.png)
 
 - **Datei und Verlauf**: Speichern, Speichern unter, Rückgängig, Wiederholen, Suchen; der Schalter **AutoSpeichern** schreibt Änderungen in regelmäßigen Abständen.
 - Umschalter **Vorschau / Quelltext**; **Vollbild** zeigt die Seite im Vollbild.

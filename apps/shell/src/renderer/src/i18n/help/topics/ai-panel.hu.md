@@ -4,7 +4,6 @@ Minden szerkesztőben előhívható az AI-panel: jelölj ki valamit, adj egy uta
 
 ## Megnyitás és használat
 
-![Az AI-panel a Docsban](img/ai-panel.png)
 
 - Belépési pontok: az **AI gomb** az egyes szerkesztők menüszalagján, az **AI kérdezése** a helyi menükben, illetve az AI kérdezése a jelölősávon.
 - Írd le a feladatot köznyelven (írd át ezt / ez az oszlop legyen százalékos / alakítsd át az oldal elrendezését...), majd nyomd meg az Entert.

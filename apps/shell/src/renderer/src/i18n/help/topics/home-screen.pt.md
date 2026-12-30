@@ -2,7 +2,6 @@
 
 A tela Início é a página inicial do JianjiOffice: uma barra de navegação à esquerda e, à direita, as listas de arquivos e os cartões de criação rápida.
 
-![A tela Início](img/home-screen.png)
 
 ## Navegação na barra lateral
 

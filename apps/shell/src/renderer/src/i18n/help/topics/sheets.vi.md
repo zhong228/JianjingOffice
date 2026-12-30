@@ -28,7 +28,6 @@ Sheets là trình soạn thảo giống Excel; việc tính toán chạy trong m
 
 Thẻ "Dữ liệu", từng nút (theo ảnh, từ trái sang phải):
 
-![Thẻ Dữ liệu](img/sheets-data.png)
 
 - **PivotTable**: dựng PivotTable từ vùng hiện tại; kéo các trường để tổng hợp.
 - **Làm mới**: tính toán lại dữ liệu của PivotTable hiện tại.
@@ -50,7 +49,6 @@ Thẻ "Dữ liệu", từng nút (theo ảnh, từ trái sang phải):
 
 Thẻ "Công thức", từng nút:
 
-![Thẻ Công thức](img/sheets-formulas.png)
 
 - **Chèn hàm** (fx): tìm hàm kèm trình hướng dẫn tham số.
 - **Hàm Excel 365**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE và PERCENTOF có trong thanh công thức (chữ ký của Excel; các mẫu regex không an toàn bị từ chối); GROUPBY và PIVOTBY cũng có mặt, nhận đối số theo dạng hàm trực tiếp giống Excel.

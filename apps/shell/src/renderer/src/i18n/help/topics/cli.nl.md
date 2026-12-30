@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 Dat is het hele oppervlak op één scherm — elke opdracht met een regel die zegt wat hij doet, en daarna de globale opties en de exitcodes:
 
-![De echte uitvoer van jianjioffice --help: de versiebanner, elke opdracht met een beschrijving op één regel, en de globale opties en de exitcodes](img/cli.png)
 
 ## De opdracht bemachtigen
 

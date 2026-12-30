@@ -4,7 +4,6 @@ Todos os editores podem chamar o painel de IA: selecione algo, dê uma instruç�
 
 ## Abrir e usar
 
-![O painel de IA no Docs](img/ai-panel.png)
 
 - Pontos de entrada: o **botão de IA** na faixa de opções de cada editor, **Perguntar à IA** nos menus de contexto, ou Perguntar à IA na barra de marcação.
 - Descreva a tarefa por palavras normais (reescrever isto / transformar esta coluna em porcentagens / refazer a disposição desta página...) e pressione Enter.

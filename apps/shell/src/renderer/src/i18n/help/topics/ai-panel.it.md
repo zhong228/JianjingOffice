@@ -4,7 +4,6 @@ Ogni editor può richiamare il pannello IA: seleziona qualcosa, dai un'istruzion
 
 ## Come aprirlo e usarlo
 
-![Il pannello IA in Docs](img/ai-panel.png)
 
 - Punti d'ingresso: il **pulsante AI** nella barra multifunzione di ogni editor, **Chiedi all'IA** nei menu contestuali oppure Chiedi all'IA sulla barra di annotazione.
 - Descrivi l'attività in linguaggio naturale (riscrivi questo / trasforma questa colonna in percentuali / riorganizza l'impaginazione di questa pagina...) e premi Invio.

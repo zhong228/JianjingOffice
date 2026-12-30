@@ -2,7 +2,6 @@
 
 Todos os arquivos abertos compartilham uma janela; a barra de guias no topo muda entre eles, ao estilo de um navegador.
 
-![A barra de guias: Início e dois documentos](img/tabs.png)
 
 ## Noções básicas
 

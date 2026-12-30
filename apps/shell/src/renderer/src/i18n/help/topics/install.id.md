@@ -52,7 +52,6 @@ Ia membutuhkan runtime FUSE 2. Jika Anda lebih suka tidak memasangnya, jalankan 
 
 **Pengaturan ▸ Tentang** adalah tempat aplikasi melaporkan build yang Anda pakai, kanal yang diikutinya, dan letak proyeknya. Ketika build yang lebih baru diterbitkan di kanal itu, panel yang sama menawarkan pembaruan; instalasi Flatpak, Nix, atau Docker tidak, karena semuanya digantikan oleh alat yang memasang mereka di sana.
 
-![Pengaturan ▸ Tentang, menampilkan versi terpasang, kanal pembaruan yang diikuti aplikasi, dan tautan GitHub proyek](img/install.png)
 
 ## Tiga jalur lain
 

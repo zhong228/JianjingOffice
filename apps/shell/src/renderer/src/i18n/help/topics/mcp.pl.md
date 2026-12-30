@@ -36,7 +36,6 @@ Agent zainstalowany w nietypowym miejscu wymaga `--dir <path>`; `--force` przepi
 
 Wszystko, co przyjmuje serwer, mieści się na jednym ekranie — formularze rejestracji, usuwania i listowania, udostępnianie przez HTTP oraz dwie flagi schematów:
 
-![Prawdziwe wyjście jianjioffice mcp --help: formularze install, uninstall i list wraz z opcjami --http, --host, --token, --compact-schemas, --dir i --force](img/mcp.png)
 
 ## Uruchamianie samodzielne
 

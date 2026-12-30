@@ -4,7 +4,6 @@
 
 Os modelos e as chaves configuram-se nas Configurações (a linha da conta no canto inferior esquerdo da tela Início):
 
-![A janela de configurações](img/settings-general.png)
 
 - **JianjiOffice hospedado**: entre (com o fluxo de código de dispositivo) e use — sem configuração nenhuma.
 - **Endpoints personalizados (BYOK)**: em Configurações ▸ Modelo de IA indicam-se a URL base e a chave de API de cada protocolo — o compatível com OpenAI, Anthropic, Gemini, DeepSeek, DashScope (qwen) e outros. As chaves ficam salvas no arquivo de configurações do aplicativo nesta máquina e são enviadas apenas nos cabeçalhos dos pedidos. Atlas Cloud está entre os protocolos embutidos.

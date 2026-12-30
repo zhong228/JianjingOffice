@@ -17,7 +17,6 @@ Pruébelo en cualquier párrafo:
 
 1. **Arrastre el ratón por encima de una frase**: al soltar, flota una barra de anotación sobre ella:
 
-![La barra de anotación tras seleccionar texto](img/pdf-highlight.png)
 
 2. Elija **Resaltar** (la muestra amarilla abre una paleta de colores), **Subrayar** o **Tachar**; **Preguntar a la IA** envía la selección junto con su pregunta al panel de IA.
 3. Para deshacer una anotación, vuelva a seleccionar el mismo fragmento arrastrándolo y haga clic en el botón activo de la barra (un conmutador al estilo de Word), o selecciónelo y pulse Supr.
@@ -41,7 +40,6 @@ Seis herramientas: **Dibujar, Rectángulo, Elipse, Flecha, Nota**, más **Censur
   1. Pestaña Anotar ▸ haga clic en **Censurar área** (la herramienta se activa).
   2. **Arrastre un rectángulo sobre el contenido**: queda cubierto por una marca rayada y la barra de herramientas gana los botones **borrar marcas / aplicar censura**:
 
-  ![La página después de marcar una censura](img/pdf-redact.png)
 
   3. Haga clic en **Aplicar censura** y confirme: el resultado es una copia de trabajo en la que el texto y las imágenes cubiertos se han eliminado físicamente (no solo ocultos) y no se puede deshacer; el documento original queda intacto.
 

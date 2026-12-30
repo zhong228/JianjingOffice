@@ -14,7 +14,6 @@ Karty: **Narzędzia główne / Wstawianie / Rysowanie / Układ / Projektowanie /
 - **Projektowanie**: motywy, zestawy kolorów, znak wodny, obramowanie strony.
 - **Odwołania**: spis treści (z możliwością aktualizacji), przypisy dolne i końcowe, podpisy, odsyłacze.
 
-  ![Karta Odwołania](img/docs-references.png)
 
 - **Korespondencja seryjna**: scalanie lokalnego źródła danych z listami, arkuszami etykiet i kopertami; **Zotero Quick Cite** w kartach Odwołania wstawia cytowania z biblioteki Zotero, z okienkiem biblioteki i odświeżaniem przy otwarciu.
 - **Recenzja**: **Edytor** sprawdza cały dokument pod kątem pisowni, gramatyki i interpunkcji; **Przetłumacz**; sprawdzanie pisowni; komentarze (**Komentarze z AI** opracowuje nierozwiązane); śledzenie zmian z widokami Cała adiustacja / Prosta adiustacja, akceptowanie/odrzucanie oraz **Podsumowanie zmian AI**; licznik słów; **Porównaj** z innym plikiem; **Chroń dokument**.

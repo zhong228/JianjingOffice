@@ -13,7 +13,6 @@ Edytor HTML otwiera pliki .html / .htm w dwóch trybach: **podgląd** (wyrendero
 
 Kliknij dowolny element w podglądzie, a nad nim pojawi się pasek narzędzi:
 
-![Pływający pasek narzędzi nad zaznaczonym elementem](img/html-toolbar.png)
 
 - **Plik i historia**: Zapisz, Zapisz jako…, Cofnij, Ponów, Znajdź; przełącznik **Autozapisu** zapisuje zmiany w określonych odstępach czasu.
 - Przełącznik **Podgląd / Źródło**; **Prezentuj** pokazuje stronę na pełnym ekranie.

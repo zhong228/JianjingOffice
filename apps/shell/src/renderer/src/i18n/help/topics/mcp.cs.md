@@ -36,7 +36,6 @@ Agent nainstalovaný na neobvyklém místě vyžaduje `--dir <path>`; `--force` 
 
 Všechno, co server přijímá, se vejde na jednu obrazovku — tvary pro registraci, odebrání a výpis, poskytování přes HTTP a dva přepínače schémat:
 
-![Skutečný výstup jianjioffice mcp --help: tvary install, uninstall a list s volbami --http, --host, --token, --compact-schemas, --dir a --force](img/mcp.png)
 
 ## Spuštění vlastníma rukama
 

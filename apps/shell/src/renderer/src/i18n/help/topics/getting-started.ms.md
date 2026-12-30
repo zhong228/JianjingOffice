@@ -4,7 +4,6 @@ JianjiOffice ialah satu pek pejabat yang berjalan sepenuhnya pada mesin anda: sa
 
 ## Gambaran keseluruhan antara muka
 
-![Skrin Laman Utama](img/home-screen.png)
 
 Tingkap ini mempunyai tiga bahagian:
 

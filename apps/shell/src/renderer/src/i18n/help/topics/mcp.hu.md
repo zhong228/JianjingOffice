@@ -36,7 +36,6 @@ Ha az ügynököt szokatlan helyre telepítetted, add meg a `--dir <path>` kapcs
 
 A kiszolgáló minden lehetősége egyetlen képernyőn látható — a regisztrálás, az eltávolítás és a listázás parancsa, a HTTP-n való kiszolgálás, valamint a két sémakapcsoló:
 
-![A jianjioffice mcp --help valódi kimenete: az install, uninstall és list parancsok a --http, --host, --token, --compact-schemas, --dir és --force kapcsolókkal](img/mcp.png)
 
 ## Futtatás asszisztens nélkül
 

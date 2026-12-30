@@ -17,7 +17,6 @@ Prova su un qualsiasi paragrafo:
 
 1. **Trascina il mouse su una frase** — al rilascio sopra il testo compare una barra di annotazione:
 
-![La barra di annotazione dopo aver selezionato il testo](img/pdf-highlight.png)
 
 2. Scegli **evidenziazione** (il campione giallo apre una tavolozza di colori), **sottolineatura** o **barratura**; **Chiedi all'IA** invia la selezione insieme alla tua domanda al pannello IA.
 3. Per annullare un'annotazione, riseleziona con il trascinamento lo stesso passaggio e fai clic sul pulsante già attivo sulla barra (un interruttore in stile Word), oppure selezionalo e premi Canc.
@@ -41,7 +40,6 @@ Sei strumenti: **inchiostro, rettangolo, ellisse, freccia, nota**, più il **riq
   1. Scheda Annota ▸ fai clic su **Oscura area** (lo strumento si attiva).
   2. **Trascina un riquadro sul contenuto** — viene coperto da un segno tratteggiato e nella barra degli strumenti compaiono i pulsanti **cancella contrassegni / applica oscuramenti**:
 
-  ![La pagina dopo aver segnato un'oscuramento](img/pdf-redact.png)
 
   3. Fai clic su **Applica oscuramenti** e conferma — il risultato è una copia di lavoro in cui il testo e le immagini coperti vengono rimossi fisicamente (non semplicemente coperti) e l'operazione non è annullabile; il documento originale resta intatto.
 

@@ -14,7 +14,6 @@ Lapok: **Kezdőlap / Beszúrás / Rajzolás / Elrendezés / Tervezés / Hivatkoz
 - **Tervezés**: témák, színkészletek, vízjel, oldalszegélyek.
 - **Hivatkozások**: tartalomjegyzék (frissíthető), lábjegyzetek/végjegyzetek, képaláírások, kereszthivatkozások.
 
-  ![A Hivatkozások lap](img/docs-references.png)
 
 - **Levelezés**: helyi adatforrás összefésülése levelekbe, címkékbe és borítékokba; a **Zotero Quick Cite** a Hivatkozások lapon a Zotero-könyvtáradból szúr be idézeteket, könyvtárpanellel és megnyitáskori frissítéssel.
 - **Véleményezés**: a a **Szerkesztő** az egész dokumentumot átnézi helyesírás, nyelvtan és központozás szempontjából; **Fordítás**; helyesírás-ellenőrzés; megjegyzések (az **AI-megjegyzések megoldása** végigmegy a nyitottakon); változáskövetés Összes jelölés / Egyszerű jelölés nézettel, elfogadás/elutasítás, és a **Módosítások AI-összefoglalása**; szavak száma; **Összehasonlítás** másik fájllal; **Dokumentum védelme**.

@@ -4,7 +4,6 @@
 
 Các bộ điều khiển phông chữ nằm ở thẻ Trang chủ của từng trình soạn thảo (bên dưới: nhóm phông chữ trong Slides):
 
-![Nhóm phông chữ trên dải ruy-bâng của Slides](img/fonts.png)
 
 Bộ chọn phông của mỗi trình soạn thảo gộp: các phông đã cài trên máy + các ứng viên thông dụng của nền tảng (các họ phông phổ biến trên Windows và macOS, cả phương Tây lẫn CJK, gồm cả tên địa phương mà phông CJK báo cáo trên hệ thống của chúng). Khi hệ thống liệt kê được các phông cục bộ, danh sách được nhóm theo những gì thực sự tồn tại; nếu không liệt kê được, nó lùi về danh sách ứng viên đầy đủ.
 

@@ -19,11 +19,9 @@ Sekme şeridi (macOS Giriş ile başlar; Windows bir Dosya sekmesi ekler):
 - **Tasarım**: temalar, renk şeması ve arka plan; asıl slaytlar ve düzenler.
 - **Geçişler**: geçerli slayt için bir geçiş seçin (PowerPoint'in sunucusunda etkilidir), tümüne uygula ile; Yok onu kaldırır.
 
-![Geçişler sekmesi](img/slides-transitions.png)
 
 - **Animasyonlar**: seçili şekil için giriş/vurgu efektleri, **hareket yolları** (bir yol boyunca hareket); **önizleme** slaydın animasyonlarını tuvalde oynatır; Yok onları kaldırır.
 
-![Animasyonlar sekmesi](img/slides-animations.png)
 
 Deneyin: başlık metin kutusunu seçin ▸ Animasyonlar sekmesi ▸ bir giriş efekti seçin ▸ **Önizleme** onu tuvalde oynatır.
 

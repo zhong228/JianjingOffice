@@ -36,7 +36,6 @@ An agent you installed somewhere unusual takes `--dir <path>`; `--force` rewrite
 
 Everything the server takes is on one screen — the register, remove and list forms, serving over HTTP, and the two schema flags:
 
-![The real output of jianjioffice mcp --help: the install, uninstall and list forms, with the --http, --host, --token, --compact-schemas, --dir and --force options](img/mcp.png)
 
 ## Running it without an assistant
 

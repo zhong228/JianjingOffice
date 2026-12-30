@@ -4,7 +4,6 @@ Questo capitolo raccoglie le operazioni sui file comuni a tutti gli editor; le o
 
 Il **⋯ menu** della riga (compare passando il puntatore su una riga di file) raccoglie queste azioni:
 
-![Il ⋯ menu di una riga di file](img/file-ops.png)
 
 ## Rinomina
 

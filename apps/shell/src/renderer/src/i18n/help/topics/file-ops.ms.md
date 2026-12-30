@@ -4,7 +4,6 @@ Bab ini merangkumi operasi fail yang dikongsi oleh semua editor. Pilihan eksport
 
 **⋯ menu** pada baris fail, yang muncul apabila anda meletakkan penuding di atasnya, mengumpulkan tindakan berikut:
 
-![⋯ menu pada baris fail](img/file-ops.png)
 
 ## Menamakan semula
 

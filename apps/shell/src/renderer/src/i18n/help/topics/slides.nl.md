@@ -19,11 +19,9 @@ De tabbladenbalk (in macOS begint die bij Start; Windows voegt er een tabblad Be
 - **Ontwerpen**: thema's, kleurenschema en achtergrond; masters en indelingen.
 - **Overgangen**: kies een overgang voor de huidige dia (werkt in PowerPoint-diavoorstelling), met toepassen op alles; Geen verwijdert hem.
 
-![Het tabblad Overgangen](img/slides-transitions.png)
 
 - **Animaties**: binnenkomst- en nadrukeffecten voor de geselecteerde vorm, **bewegingspaden** (langs een pad bewegen); **voorbeeld** speelt de animaties van de dia op het tekenvlak af; Geen verwijdert ze.
 
-![Het tabblad Animaties](img/slides-animations.png)
 
 Probeer het: selecteer het tekstvak met de titel ▸ tabblad Animaties ▸ kies een binnenkomsteffect ▸ **Voorbeeld** speelt het op het tekenvlak af.
 

@@ -14,7 +14,6 @@ Onglets : **Accueil / Insertion / Dessin / Mise en page / Création / Référenc
 - **Création** : thèmes, jeux de couleurs, filigrane, bordures de page.
 - **Références** : table des matières (actualisable), notes de bas de page et notes de fin, légendes, renvois.
 
-  ![L’onglet Références](img/docs-references.png)
 
 - **Publipostage** : fusionne une source de données locale dans des lettres, des planches d’étiquettes et des enveloppes ; **Zotero Quick Cite** dans Références insère des citations de votre bibliothèque Zotero, avec un volet de bibliothèque et l’option Actualiser à l’ouverture.
 - **Révision** : **Éditeur** relit tout le document — orthographe, grammaire et ponctuation ; **Traduire** ; vérification orthographique ; commentaires (**Commentaires par IA** traite ceux qui sont ouverts) ; suivi des modifications avec les vues Toutes les marques / Marques simples, accepter/refuser, et **Résumé IA des révisions** ; comptage des mots ; **Comparer** avec un autre fichier ; **Protéger le document**.

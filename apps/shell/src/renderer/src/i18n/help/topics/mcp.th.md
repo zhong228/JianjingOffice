@@ -36,7 +36,6 @@ jianjioffice mcp uninstall cursor  # take it back out
 
 ทุกอย่างที่เซิร์ฟเวอร์รับอยู่ในหน้าจอเดียว ทั้งรูปแบบติดตั้ง ถอดออก และแสดงรายการ การให้บริการผ่าน HTTP และสวิตช์สคีมาสองตัว
 
-![ผลลัพธ์จริงของ jianjioffice mcp --help: รูปแบบ install, uninstall และ list พร้อมตัวเลือก --http, --host, --token, --compact-schemas, --dir และ --force](img/mcp.png)
 
 ## รันเองโดยไม่ต้องมีผู้ช่วย
 

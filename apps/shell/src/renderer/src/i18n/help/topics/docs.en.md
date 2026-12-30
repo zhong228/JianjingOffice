@@ -14,7 +14,6 @@ Tabs: **Home / Insert / Draw / Layout / Design / References / Review / View**, p
 - **Design**: themes, color sets, watermark, page borders.
 - **References**: table of contents (updatable), footnotes/endnotes, captions, cross-references.
 
-  ![The References tab](img/docs-references.png)
 
 - **Mailings**: merge a local data source into letters, label sheets and envelopes; **Zotero Quick Cite** in References inserts citations from your Zotero library, with a library pane and Refresh on Open.
 - **Review**: **Editor** proofreads the whole document for spelling, grammar and punctuation; **Translate**; spell check; comments (**AI Resolve Comments** works through the open ones); track changes with All/Simple markup views, accept/reject, and **AI Revision Summary**; word count; **Compare** against another file; **Protect Document**.

@@ -4,7 +4,6 @@ Chaque éditeur peut appeler le panneau IA: sélectionnez quelque chose, donnez 
 
 ## L’ouvrir et s’en servir
 
-![Le panneau IA dans Docs](img/ai-panel.png)
 
 - Entrées: le **bouton IA** du ruban de chaque éditeur, **Demander à l’IA** dans les menus contextuels, ou Demander à l’IA sur la barre de marquage.
 - Décrivez la tâche en langage naturel (réécrire ceci / transformer cette colonne en pourcentages / remettre cette page en page…) et appuyez sur Entrée.

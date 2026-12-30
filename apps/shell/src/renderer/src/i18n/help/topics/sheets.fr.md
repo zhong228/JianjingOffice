@@ -28,7 +28,6 @@ Sheets est l’éditeur de tableurs analogue à Excel ; le calcul s’exécute d
 
 L’onglet Données, bouton par bouton (de gauche à droite sur l’image) :
 
-![L’onglet Données](img/sheets-data.png)
 
 - **Tableau croisé dynamique** : construit un tableau croisé à partir de la plage courante ; faites glisser les champs pour agréger.
 - **Actualiser** : recalcule les données du tableau croisé courant.
@@ -50,7 +49,6 @@ L’onglet Données, bouton par bouton (de gauche à droite sur l’image) :
 
 L’onglet Formules, bouton par bouton :
 
-![L’onglet Formules](img/sheets-formulas.png)
 
 - **Insérer une fonction** (fx) : recherche des fonctions avec un assistant d’arguments.
 - **Fonctions Excel 365** : REGEXTEST, REGEXEXTRACT, REGEXREPLACE et PERCENTOF sont disponibles dans la barre de formule (signatures Excel ; les expressions régulières dangereuses sont refusées) ; GROUPBY et PIVOTBY prennent leurs arguments sous la même forme qu’Excel, avec la fonction passée directement.

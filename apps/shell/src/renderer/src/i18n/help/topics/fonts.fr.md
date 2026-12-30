@@ -4,7 +4,6 @@
 
 Les contrôles de police se trouvent sur l’onglet Accueil de chaque éditeur (ci-dessous : le groupe de polices dans Slides) :
 
-![Le groupe de polices dans le ruban de Slides](img/fonts.png)
 
 Le sélecteur de polices de chaque éditeur réunit : les polices installées localement + les candidates habituelles de la plateforme (les familles courantes de Windows et de macOS, latines et est-asiatiques, y compris les noms localisés que les polices est-asiatiques signalent sur leur système d’origine). Lorsque le système sait énumérer les polices locales, la liste est regroupée selon ce qui existe réellement ; sinon elle se replie sur la liste complète des candidates.
 

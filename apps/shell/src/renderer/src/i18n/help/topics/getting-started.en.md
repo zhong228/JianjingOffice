@@ -4,7 +4,6 @@ JianjiOffice is an office suite that runs entirely on your machine: one window, 
 
 ## Interface overview
 
-![The Home screen](img/home-screen.png)
 
 The window has three parts:
 

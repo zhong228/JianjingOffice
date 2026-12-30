@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 Das ist die gesamte Oberfläche auf einem Bildschirm — jeder Befehl mit einer Zeile dazu, was er bewirkt, dann die globalen Optionen und die Exit-Codes:
 
-![Die echte Ausgabe von jianjioffice --help: die Versionsbanner, jeder Befehl mit einzeiliger Beschreibung sowie die globalen Optionen und die Exit-Codes](img/cli.png)
 
 ## Den Befehl bereitstellen
 

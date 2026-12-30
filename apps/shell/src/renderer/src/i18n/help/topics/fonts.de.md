@@ -4,7 +4,6 @@
 
 Die Schriftsteuerelemente liegen auf der Startseite jedes Editors (unten: die Schriftgruppe in Slides):
 
-![Die Schriftgruppe im Menüband von Slides](img/fonts.png)
 
 Die Schriftauswahl jedes Editors führt zusammen: lokal installierte Schriften + die üblichen Kandidaten der Plattform (die gängigen Familien unter Windows und macOS, lateinisch und ostasiatisch, einschließlich der lokalisierten Namen, unter denen ostasiatische Schriften ihr Heimat-System melden). Wenn das System lokale Schriften aufzählen kann, gruppiert die Liste nach dem, was tatsächlich vorhanden ist; sonst weicht sie auf die vollständige Kandidatenliste aus.
 

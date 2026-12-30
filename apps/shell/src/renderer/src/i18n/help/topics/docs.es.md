@@ -14,7 +14,6 @@ Pestañas: **Inicio / Insertar / Dibujar / Disposición / Diseño / Referencias 
 - **Diseño**: temas, conjuntos de colores, marca de agua, bordes de página.
 - **Referencias**: tabla de contenido (actualizable), notas al pie y notas al final, títulos, referencias cruzadas.
 
-  ![La pestaña Referencias](img/docs-references.png)
 
 - **Correspondencia**: combina un origen de datos local en cartas, hojas de etiquetas y sobres; **Zotero Quick Cite** en Referencias inserta citas de tu biblioteca Zotero, con un panel de biblioteca y la opción Actualizar al abrir.
 - **Revisar**: **Editor** revisa la ortografía, la gramática y la puntuación de todo el documento; **Traducir**; corrección ortográfica; comentarios (**Comentarios con IA** trabaja los que están abiertos); control de cambios con las vistas Todas las revisiones / Revisiones simples, aceptar/rechazar y **Resumen IA de revisiones**; contar palabras; **Comparar** con otro archivo; **Proteger documento**.

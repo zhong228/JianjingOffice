@@ -2,7 +2,6 @@
 
 A Kezdőképernyő a JianjiOffice nyitóoldala: bal oldalt egy navigációs oldalsáv, jobb oldalt fájllisták és gyorsindító kártyák.
 
-![A Kezdőképernyő](img/home-screen.png)
 
 ## Navigálás az oldalsávon
 

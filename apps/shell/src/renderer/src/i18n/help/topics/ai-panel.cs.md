@@ -4,7 +4,6 @@ Každý editor může vyvolat panel AI: vyberte něco, zadejte pokyn a sledujte 
 
 ## Otevření a používání
 
-![Panel AI v Docs](img/ai-panel.png)
 
 - Vstupy: **tlačítko AI** na pásku každého editoru, **Zeptat se AI** v kontextových nabídkách nebo Zeptat se AI na liště značení.
 - Popište úkol běžnými slovy (přepsat to / udělat z této sloupce procenta / přelayoutovat tuto stránku...) a stiskněte Enter.

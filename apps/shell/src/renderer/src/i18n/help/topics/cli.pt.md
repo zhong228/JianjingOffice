@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 É essa a superfície completa em uma única tela — cada comando com uma linha a dizer o que faz, depois as opções globais e os códigos de saída:
 
-![A saída real de jianjioffice --help: a faixa de versão, cada comando com uma descrição de uma linha, e as opções globais e os códigos de saída](img/cli.png)
 
 ## Obter o comando
 

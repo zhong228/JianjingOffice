@@ -4,7 +4,6 @@
 
 Elementy do wyboru czcionek znajdują się w karcie Narzędzia główne każdego edytora (poniżej: grupa czcionek w Slides):
 
-![Grupa czcionek na wstążce Slides](img/fonts.png)
 
 Selektor czcionek każdego edytora scala: czcionki zainstalowane lokalnie + typowe kandydaty platformy (najpopularniejsze rodziny Windows i macOS, zachodnie i CJK, wraz z nazwami zlokalizowanymi, pod jakimi czcionki CJK zgłaszają się w swoich systemach). Gdy system potrafi wyliczyć czcionki lokalne, lista jest grupowana według tego, co faktycznie istnieje; w przeciwnym razie przechodzi na pełną listę kandydatów.
 

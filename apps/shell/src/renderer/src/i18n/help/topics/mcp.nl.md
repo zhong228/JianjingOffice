@@ -36,7 +36,6 @@ Een agent die je op een ongebruikelijke plek hebt geïnstalleerd, heeft `--dir <
 
 Alles wat de server accepteert staat op één scherm — de vormen om te registreren, te verwijderen en op te sommen, het aanbieden via HTTP, en de twee schema-opties:
 
-![De echte uitvoer van jianjioffice mcp --help: de vormen install, uninstall en list, met de opties --http, --host, --token, --compact-schemas, --dir en --force](img/mcp.png)
 
 ## Zonder assistent uitvoeren
 

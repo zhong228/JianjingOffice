@@ -4,7 +4,6 @@ O JianjiOffice é um pacote de escritório que funciona inteiramente na sua máq
 
 ## A interface em resumo
 
-![A tela Início](img/home-screen.png)
 
 A janela tem três partes:
 

@@ -19,11 +19,9 @@ Die Tab-Leiste (unter macOS beginnt sie mit „Start“; unter Windows kommt ein
 - **Entwurf**: Designs, Farbschema und Hintergrund; Master und Layouts.
 - **Übergänge**: einen Übergang für die aktuelle Folie wählen (wirkt in der Bildschirmpräsentation von PowerPoint), mit Anwendung auf alle; „Ohne“ entfernt ihn.
 
-![Der Tab Übergänge](img/slides-transitions.png)
 
 - **Animationen**: Eingangs- und Betonungseffekte für die ausgewählte Form, **Animationspfade** (entlang eines Pfades bewegen); **Vorschau** spielt die Animationen der Folie auf der Arbeitsfläche ab; „Ohne“ entfernt sie.
 
-![Der Tab Animationen](img/slides-animations.png)
 
 Ausprobieren: Titelfeld auswählen ▸ Tab „Animationen“ ▸ Eingangseffekt wählen ▸ **Vorschau** spielt ihn auf der Arbeitsfläche ab.
 

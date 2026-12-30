@@ -18,7 +18,6 @@ Her düzenleyicinin kendi tuş atamaları vardır ve bunlardan yalnızca birkaç
 - **Şerit anahtarı `Ctrl+F1`, macOS'te `⌥⌘R`.** Yalnız `F1`'e basmak hiçbir şey yapmaz — F1 kılavuzdur ve şerit tuşu bilerek onu paylaşmaz. `Ctrl+F1` macOS'te de kabul edilir, ancak `⌥⌘R` Office for Mac'in kullandığı tuştur.
 - **Klavye Kısayolları sayfası yalnızca Word'e aittir** (`⌘/`). Tam olarak aşağıdaki Word tablosunu listeler. Başka hiçbir düzenleyicide yoktur.
 
-![Word'ün kendi Klavye Kısayolları sayfası: solda eylem, sağda tuş bileşimi; Dosya, Düzenle, Metin, Paragraf, Ekle, Gözden Geçir ve Görünüm olarak gruplanmış](img/word-shortcuts.png)
 
 - **`⌘O`, `⌘S` ve `⌘P` her düzenleyicinin arkasında ayrı ayrı uygulanmıştır** ve tam olarak aynı davranmazlar. Word'ün `⌘P`'si önce bir baskı önizlemesi yerleştirir, böylece basılan bir yaprak ekrandaki bir sayfaya eşit olur; PDF'ninki PDF yazdırma iletişim kutusunu açar; Sheets ve Slides'ın yine kendilerininki vardır.
 - **Geri kalanı uygulama başınadır.** Word sekmesi etkinken `⌘B` Word'ün Kalın'ıdır. Slides etkinken `⌘B` Slides'ın Kalın'ıdır ve ait olduğu menü alışık olduğunuz menü değildir. Bir atama yalnızca bir şey seçiliyken ya da belirli bir bölmede tetikleniyorsa Eylem sütunu bunu belirtir.

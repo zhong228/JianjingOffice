@@ -28,7 +28,6 @@ Sheets è l'editor simile a Excel; il calcolo avviene in un processo separato, u
 
 La scheda Dati, pulsante per pulsante (da sinistra a destra nell'immagine):
 
-![La scheda Dati](img/sheets-data.png)
 
 - **Tabella pivot**: costruisce una tabella pivot dall'intervallo corrente; trascina i campi per aggregare.
 - **Aggiorna**: ricalcola i dati della tabella pivot corrente.
@@ -50,7 +49,6 @@ La scheda Dati, pulsante per pulsante (da sinistra a destra nell'immagine):
 
 La scheda Formule, pulsante per pulsante:
 
-![La scheda Formule](img/sheets-formulas.png)
 
 - **Inserisci funzione** (fx): cerca le funzioni con una procedura guidata per gli argomenti.
 - **Funzioni di Excel 365**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE e PERCENTOF sono disponibili nella barra della formula (firme di Excel; i pattern regex non sicuri vengono rifiutati); GROUPBY e PIVOTBY accettano gli argomenti nella stessa forma di Excel, con la funzione passata direttamente.

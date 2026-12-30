@@ -36,7 +36,6 @@ jianjioffice mcp uninstall cursor  # take it back out
 
 Всё, что принимает сервер, помещается на один экран — формы регистрации, удаления и списка, раздача по HTTP и два флага схем:
 
-![Настоящий вывод jianjioffice mcp --help: формы install, uninstall и list, а также параметры --http, --host, --token, --compact-schemas, --dir и --force](img/mcp.png)
 
 ## Запуск без помощника
 

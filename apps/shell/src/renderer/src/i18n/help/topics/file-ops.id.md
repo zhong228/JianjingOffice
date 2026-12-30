@@ -4,7 +4,6 @@ Bab ini mencakup operasi file yang dipakai bersama oleh semua editor; pilihan ek
 
 **Menu ⋯** pada baris file (arahkan kursor ke baris file) mengumpulkan tindakan berikut:
 
-![Menu ⋯ pada baris file](img/file-ops.png)
 
 ## Mengganti nama
 

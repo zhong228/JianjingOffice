@@ -17,7 +17,6 @@ Spróbuj na dowolnym akapicie:
 
 1. **Przeciągnij mysz przez zdanie** — po puszczeniu nad tekstem pojawia się pasek adnotacji:
 
-![Pasek adnotacji po zaznaczeniu tekstu](img/pdf-highlight.png)
 
 2. Wybierz **wyróżnienie** (żółta próbka otwiera paletę kolorów), **podkreślenie** albo **przekreślenie**; **Zapytaj AI** wysyła zaznaczenie razem z Twoim pytaniem do panelu AI.
 3. Aby cofnąć adnotację, zaznacz przeciągnięciem ten sam fragment i kliknij aktywny przycisk na pasku (przełącznik w stylu Worda), albo zaznacz go i naciśnij Usuń.
@@ -41,7 +40,6 @@ Sześć narzędzi: **tusz, prostokąt, elipsa, strzałka, notatka**, a ponadto *
   1. Karta Adnotacje ▸ kliknij **Zaczernij obszar** (narzędzie się włącza).
   2. **Przeciągnij ramkę na treść** — zostanie zakryta znacznikiem kreskowanym, a na pasku narzędzi pojawią się przyciski **wyczyść oznaczenia / zastosuj zaczernienia**:
 
-  ![Strona po zaznaczeniu zaciemnienia](img/pdf-redact.png)
 
   3. Kliknij **Zastosuj zaczernienia** i potwierdź — powstanie kopia robocza, w której zakryty tekst i obrazy są fizycznie usunięte (a nie tylko przykryte), a operacji nie można cofnąć; oryginalny dokument pozostaje nietknięty.
 

@@ -4,7 +4,6 @@ A JianjiOffice egy teljes egészében a gépeden futó irodai programcsomag: egy
 
 ## A felület áttekintése
 
-![A kezdőképernyő](img/home-screen.png)
 
 Az ablak három részből áll:
 

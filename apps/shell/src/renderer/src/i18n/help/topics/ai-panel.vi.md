@@ -4,7 +4,6 @@ Mọi trình soạn thảo đều có thể gọi bảng AI: chọn một nội 
 
 ## Mở và sử dụng
 
-![Bảng AI trong Docs](img/ai-panel.png)
 
 - Các lối vào: **nút AI** trên dải ruy-bâng của từng trình soạn thảo, **Hỏi AI** trong menu ngữ cảnh, hoặc Hỏi AI trên thanh đánh dấu.
 - Mô tả công việc bằng ngôn ngữ tự nhiên (viết lại đoạn này / biến cột này thành phần trăm / bố cục lại trang này...) rồi nhấn Enter.

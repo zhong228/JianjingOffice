@@ -13,7 +13,6 @@ L’éditeur HTML ouvre les .html / .htm avec deux modes : **Aperçu** (la page 
 
 Cliquez sur n’importe quel élément dans l’aperçu et une barre d’outils flotte au-dessus :
 
-![La barre d’outils flottante sur un élément sélectionné](img/html-toolbar.png)
 
 - **Fichier et historique** : Enregistrer, Enregistrer sous, Annuler, Rétablir, Rechercher ; l’interrupteur **Enregistrement automatique** écrit les modifications à intervalles réguliers.
 - Bascule **Aperçu / Source** ; **Plein écran** affiche la page en plein écran.

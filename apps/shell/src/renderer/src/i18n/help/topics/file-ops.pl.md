@@ -4,7 +4,6 @@ Ten rozdział opisuje operacje na plikach wspólne dla wszystkich edytorów; opc
 
 **⋯ menu** w wierszu (pojawia się po najechaniu na wiersz pliku) zbiera te działania:
 
-![⋯ menu wiersza pliku](img/file-ops.png)
 
 ## Zmiana nazwy
 

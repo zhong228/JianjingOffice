@@ -36,7 +36,6 @@ jianjioffice mcp uninstall cursor  # take it back out
 
 サーバーが受け取れるものは 1 画面にまとまっています——登録・削除・一覧の各形、HTTP での配信、そして 2 つのスキーマ用のフラグ：
 
-![jianjioffice mcp --help の実際の出力：install、uninstall、list の各形と、--http、--host、--token、--compact-schemas、--dir、--force の各オプション](img/mcp.png)
 
 ## アシスタントなしで動かす
 

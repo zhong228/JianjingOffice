@@ -2,7 +2,6 @@
 
 Alle geopende bestanden delen één venster; de tabbladenbalk bovenaan wisselt tussen ze, op de manier van een browser.
 
-![De tabbladenbalk: Start plus twee documenten](img/tabs.png)
 
 ## De basis
 

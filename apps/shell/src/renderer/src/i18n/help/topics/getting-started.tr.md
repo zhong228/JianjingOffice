@@ -4,7 +4,6 @@ JianjiOffice tamamen makinenizde çalışan bir ofis paketidir: tek pencere, tek
 
 ## Arayüze genel bakış
 
-![Giriş ekranı](img/home-screen.png)
 
 Pencere üç parçadan oluşur:
 

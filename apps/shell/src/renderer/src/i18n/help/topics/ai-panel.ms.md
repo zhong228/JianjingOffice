@@ -4,7 +4,6 @@ Setiap editor boleh memanggil panel AI. Pilih sesuatu, berikan arahan, dan lihat
 
 ## Membuka dan menggunakannya
 
-![Panel AI dalam Docs](img/ai-panel.png)
 
 - Akses kepada panel ini ialah melalui **butang AI** pada reben setiap editor, **Tanya AI** dalam menu konteks, atau Tanya AI pada bar anotasi.
 - Terangkan tugas itu dalam bahasa biasa, kemudian tekan Enter.

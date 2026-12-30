@@ -17,7 +17,6 @@ Cuba pada mana-mana perenggan:
 
 1. **Seret tetikus melepasi ayat** dan selepas dilepaskan, bar anotasi akan muncul di atas teks:
 
-![Bar anotasi selepas memilih teks](img/pdf-highlight.png)
 
 2. 2. Pilih **sorotan** yang contoh kuningnya membuka palet warna, **garisan bawah**, atau **potongan garis**, dan **Tanya AI** menghantar pilihan itu bersama soalan anda ke panel AI.
 3. Untuk membatalkan anotasi, pilih semula petikan yang sama dan klik butang yang sedang aktif pada bar tersebut, atau pilih dan tekan Delete.
@@ -43,7 +42,6 @@ Enam alat disediakan: **dakwat, segi empat, elips, anak panah, dan nota**, serta
 
   2. **Seret satu kotak di atas kandungan** supaya ia ditutup dengan tanda bercorak, dan bar alat akan memperoleh dua butang **Kosongkan tanda** serta **Gunakan redaksi**.
 
-  ![Halaman selepas menandakan redact](img/pdf-redact.png)
 
   3. Klik **Gunakan redaksi** dan sahkan. Hasilnya ialah salinan kerja yang teks dan imej yang ditutup itu akan dibuang secara fizikal, dan tindakan ini tidak boleh dibatalkan. Dokumen asal kekal tidak berubah.
 

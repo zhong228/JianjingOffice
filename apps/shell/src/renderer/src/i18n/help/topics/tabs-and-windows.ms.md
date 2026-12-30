@@ -2,7 +2,6 @@
 
 Semua fail yang dibuka berkongsi satu tingkap. Baris tab di atas bertukar antara mereka, gaya pelayar.
 
-![Baris tab: Laman Utama dan dua dokumen](img/tabs.png)
 
 ## Asas
 

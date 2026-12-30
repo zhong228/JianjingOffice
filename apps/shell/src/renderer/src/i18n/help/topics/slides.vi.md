@@ -19,11 +19,9 @@ Dải thẻ (macOS bắt đầu từ Trang chủ; Windows có thêm thẻ Tệp)
 - **Thiết kế**: chủ đề, bảng màu và nền; bố cục chủ và bố cục.
 - **Chuyển tiếp**: chọn hiệu ứng chuyển tiếp cho trang chiếu hiện tại (có tác dụng trong chế độ trình chiếu của PowerPoint), kèm áp dụng cho tất cả; "Không có" để gỡ bỏ.
 
-![Thẻ Chuyển tiếp](img/slides-transitions.png)
 
 - **Hoạt hình**: hiệu ứng xuất hiện/nhấn mạnh cho hình dạng đang chọn, **đường chuyển động** (di chuyển dọc theo một đường); **Xem trước** phát các hoạt hình của trang chiếu trên canvas; "Không có" để gỡ bỏ.
 
-![Thẻ Hoạt hình](img/slides-animations.png)
 
 Thử xem: chọn hộp văn bản tiêu đề ▸ thẻ Hoạt hình ▸ chọn một hiệu ứng xuất hiện ▸ **Xem trước** phát hiệu ứng đó trên canvas.
 

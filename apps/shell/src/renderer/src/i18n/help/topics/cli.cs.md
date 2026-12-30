@@ -9,7 +9,6 @@ jianjioffice guide slides    # the op reference, for writing your own
 
 To je celá plocha na jedné obrazovce — každý příkaz s řádkem, který říká, co dělá, a pak globální přepínače a návratové kódy:
 
-![Skutečný výstup příkazu jianjioffice --help: banner s verzí, každý příkaz s jednořádkovým popisem a globální přepínače s návratovými kódy](img/cli.png)
 
 ## Získání příkazu
 

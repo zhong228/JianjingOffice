@@ -4,7 +4,6 @@ JianjiOffice es una suite ofimática que funciona por completo en su equipo: una
 
 ## Descripción de la interfaz
 
-![La pantalla de inicio](img/home-screen.png)
 
 La ventana tiene tres partes:
 

@@ -19,11 +19,9 @@ A lapsor (macOS-en a Kezdőlappal indul; Windowson egy Fájl lap is van):
 - **Tervezés**: témák, színséma és háttér; minták és elrendezések.
 - **Áttűnések**: válassz áttűnést az aktuális diához (PowerPointban vetítve is érvényesül), lehetőség van az összes diára alkalmazásra; a Nincs eltávolítja az áttűnést.
 
-![Az Áttűnések lap](img/slides-transitions.png)
 
 - **Animációk**: belépő/kiemelő effektek a kijelölt alakzathoz, **mozgásútvonalak** (mozgás egy útvonal mentén); az **előnézet** lejátssza a dia animációit a vásznon; a Nincs eltávolítja őket.
 
-![Az Animációk lap](img/slides-animations.png)
 
 Próbáld ki: jelöld ki a cím szövegdobozát ▸ Animációk lap ▸ válassz egy belépő effektet ▸ az **Előnézet** lejátssza a vásznon.
 

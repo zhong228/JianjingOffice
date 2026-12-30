@@ -14,7 +14,6 @@ Tabs: **Start / Einfügen / Zeichnen / Layout / Entwurf / Referenzen / Überprü
 - **Entwurf**: Designs, Farbsätze, Wasserzeichen, Seitenrahmen.
 - **Referenzen**: Inhaltsverzeichnis (aktualisierbar), Fuß- und Endnoten, Beschriftungen, Querverweise.
 
-  ![Der Tab Referenzen](img/docs-references.png)
 
 - **Serienbriefe**: führt eine lokale Datenquelle in Briefe, Etikettenbögen und Umschläge zusammen; **Zotero Quick Cite** unter Referenzen fügt Zitate aus Ihrer Zotero-Bibliothek ein, mit Bibliotheksbereich und „Beim Öffnen aktualisieren“.
 - **Überprüfen**: **Editor** prüft das ganze Dokument auf Rechtschreibung, Grammatik und Zeichensetzung; **Übersetzen**; Rechtschreibprüfung; Kommentare (**KI-Kommentare** arbeitet die offenen durch); Änderungen nachverfolgen mit den Ansichten „Alle Markups“ / „Einfaches Markup“, Annehmen/Ablehnen und **KI-Änderungsübersicht**; Wörter zählen; **Vergleichen** mit einer anderen Datei; **Dokument schützen**.

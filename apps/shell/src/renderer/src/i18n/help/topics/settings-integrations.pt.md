@@ -4,7 +4,6 @@
 
 A linha da conta no canto inferior esquerdo da tela Início abre o painel de configurações (mostra Entrar quando não tem sessão iniciada). O painel tem seis seções: Conta, Modelo de IA, Mídia e busca de IA, Geral, Integrações e Sobre.
 
-![Configurações ▸ Geral, onde vivem o idioma, o tema, o salvamento automático e o interruptor das estatísticas de utilização](img/settings-general.png)
 
 A configuração dos modelos tem o seu próprio artigo; em **Mídia e busca de IA** liga, por cada fornecedor, a geração de imagens, a análise de imagens, a análise de vídeo, a busca na web e a pesquisa de arquivos locais.
 
@@ -60,7 +59,6 @@ As Configurações podem registrar o JianjiOffice como o aplicativo que abre arq
 
 **Integrações** é o painel que liga o JianjiOffice a um agente de programação, e tem o seu próprio artigo: Ligar um agente de programação. A versão curta — escolha um caminho (a linha de comandos, ou MCP), siga essa seção e depois inicie uma conversa nova e pergunte.
 
-![Configurações ▸ Integrações: os três passos, depois as linhas de competências e as opções de MCP](img/settings-integrations.png)
 
 Em **Servidor HTTP local**, o aplicativo também pode arrancar o servidor por si — um interruptor de ativação e uma porta —, enquanto **Avançado** acrescenta o URL de verificação de integridade e o arquivo de registro, em vez de o deixar ao assistente. Escuta apenas em localhost.
 

@@ -15,7 +15,6 @@ A Markdown-szerkesztő .md / .markdown — illetve .txt / .json fájlokat nyit m
 
 Egy sornyi gomb a szerkesztő fölött (a súgószövegekhez vidd fölé az egérmutatót):
 
-![A Markdown eszköztár](img/md-toolbar.png)
 
 - **Fájl és előzmények**: Mentés, Mentés másként, Visszavonás, Újra, Keresés; a jobb oldali **Automatikus mentés** kapcsoló időzítővel írja lemezre a módosításokat.
 - **AI-gomb**: megnyitja az AI-panelt; mellette az átírás / bővítés / fordítás előbeállításai találhatók.

@@ -18,7 +18,6 @@ Minden szerkesztőnek megvannak a saját billentyűhozzárendelései, és csak n
 - **A menüszalag megjelenítését a `Ctrl+F1` kapcsolja, macOS-en az `⌥⌘R`.** Az önmagában lenyomott `F1` nem csinál semmit — az F1 az útmutatóé, és a menüszalag billentyűje szándékosan nem osztozik rajta. A `Ctrl+F1` macOS-en is elfogadott, bár az `⌥⌘R` az a billentyű, amelyet az Office for Mac használ.
 - **A Billentyűparancsok panel kizárólag a Wordé** (`⌘/`). Pontosan a lenti Word-táblázatot sorolja fel. Egyetlen más szerkesztőben sincs ilyen.
 
-![A Word saját Billentyűparancsok panelje: balra a művelet, jobbra a billentyűkombináció, Fájl, Szerkesztés, Szöveg, Bekezdés, Beszúrás, Véleményezés és Nézet szerint csoportosítva](img/word-shortcuts.png)
 
 - **A `⌘O`, a `⌘S` és a `⌘P` minden szerkesztő mögött külön megvalósítású**, és nem pontosan ugyanúgy viselkednek. A Word `⌘P` parancsa először oldalrendezést készít a nyomtatási előnézethez, hogy egy nyomtatott lap egy képernyőn látható oldalnak feleljen meg; a PDF-é a PDF nyomtatási párbeszédpanelét nyitja meg; a Sheets és a Slides megint csak a sajátját használja.
 - **A többi alkalmazásonkénti.** Amikor a Word lap aktív, a `⌘B` a Word Félkövér parancsa. Amikor a Slides aktív, a `⌘B` a Slides Félkövér parancsa, és a menü, amelyhez tartozik, nem az, amelyhez szoktál. Ahol a hozzárendelés csak valaminek a kijelölésekor vagy egy adott panelen működik, azt a Művelet oszlop jelzi.

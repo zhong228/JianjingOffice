@@ -13,7 +13,6 @@ El editor HTML abre .html / .htm con dos modos: **Vista previa** (la página ren
 
 Haga clic en cualquier elemento de la vista previa y una barra de herramientas flota por encima:
 
-![La barra de herramientas flotante sobre un elemento seleccionado](img/html-toolbar.png)
 
 - **Archivo e historial**: Guardar, Guardar como, Deshacer, Rehacer, Buscar; el interruptor de **Autoguardado** escribe los cambios a intervalos.
 - Conmutador **Vista previa / Código**; **Pantalla completa** muestra la página a pantalla completa.

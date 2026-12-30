@@ -4,7 +4,6 @@
 
 Ovládání písem najdete na kartě Domů v každém editoru (níže: skupina písem ve Slides):
 
-![Skupina písem na pásku Slides](img/fonts.png)
 
 Výběr písma v každém editoru spojuje: místně nainstalovaná písma + běžné kandidáty platformy (nejčastější rodiny Windows a macOS, západní i CJK, včetně lokalizovaných názvů, pod jakými se písma CJK hlásí ve svých systémech). Když systém dokáže vypočítat místní písma, seznam se seskupí podle toho, co skutečně existuje; jinak přejde na úplný seznam kandidátů.
 

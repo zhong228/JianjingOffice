@@ -19,11 +19,9 @@ La barre d’onglets (macOS commence à Accueil; Windows ajoute un onglet Fichie
 - **Création**: thèmes, jeu de couleurs et arrière-plan; masques et dispositions.
 - **Transitions**: choisissez une transition pour la diapositive courante (elle prend effet dans le mode Présentateur de PowerPoint), avec application à toutes; Aucune la supprime.
 
-![L’onglet Transitions](img/slides-transitions.png)
 
 - **Animations**: effets d’entrée et d’accentuation pour la forme sélectionnée, **Trajectoires** (se déplacer le long d’un chemin); **Aperçu** joue les animations de la diapositive sur le canevas; Aucune les supprime.
 
-![L’onglet Animations](img/slides-animations.png)
 
 Essayez: sélectionnez la zone de texte du titre ▸ onglet Animations ▸ choisissez un effet d’entrée ▸ **Aperçu** le joue sur le canevas.
 

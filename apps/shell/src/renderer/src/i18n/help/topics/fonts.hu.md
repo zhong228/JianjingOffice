@@ -4,7 +4,6 @@
 
 A betűtípus-vezérlők az egyes szerkesztők Kezdőlap lapján találhatók (lent: a betűtípuscsoport a Slides menüszalagján):
 
-![A betűtípuscsoport a Slides menüszalagján](img/fonts.png)
 
 Minden szerkesztő betűtípus-választója egyesíti a helyben telepített betűtípusokat és a platformokon általános jelölteket (a megszokott Windows- és macOS-családokat, nyugati és CJK változatokat, beleértve a lokalizált neveket is, amelyeket a CJK betűtípusok a saját rendszerükön jelentenek). Ha a rendszer fel tudja sorolni a helyi betűtípusokat, a lista a ténylegesen meglévő betűtípusok szerint csoportosít; egyébként a teljes jelöltlistát mutatja.
 

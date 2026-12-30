@@ -6,12 +6,6 @@ import type {
 } from './types'
 
 export const AI_SEARCH_PROVIDERS: AiSearchProviderMeta[] = [
-  {
-    id: 'jianjioffice',
-    label: 'JianjiOffice',
-    keyPlaceholder: 'Not required - sign in to JianjiOffice',
-    imageSearch: true,
-  },
   { id: 'serper', label: 'Serper', keyPlaceholder: 'Serper API key', imageSearch: true },
   { id: 'serply', label: 'Serply', keyPlaceholder: 'Serply API key', imageSearch: true },
   { id: 'searchapi', label: 'SearchApi', keyPlaceholder: 'SearchApi API key', imageSearch: true },
@@ -26,7 +20,7 @@ export const AI_SEARCH_PROVIDERS: AiSearchProviderMeta[] = [
 
 export function defaultAiSearchSettings(): AiSearchSettings {
   return {
-    provider: 'jianjioffice',
+    provider: 'serper',
     providers: {
       serper: { apiKey: '' },
       serply: { apiKey: '' },
@@ -64,14 +58,14 @@ export function resolveAiSearchSettings(
 
 /**
  * Parallel and Keenable can run keylessly; other custom providers require a key or fall back
- * to JianjiOffice.
+ * to Serper.
  */
 export function activeSearchProvider(settings: Pick<AiSettings, 'search'>): AiSearchProviderId {
   const search = settings.search
-  if (!search || search.provider === 'jianjioffice') return 'jianjioffice'
-  if (!AI_SEARCH_PROVIDERS.some((m) => m.id === search.provider)) return 'jianjioffice'
+  if (!search || search.provider === 'jianjioffice') return 'serper'
+  if (!AI_SEARCH_PROVIDERS.some((m) => m.id === search.provider)) return 'serper'
   if (search.provider === 'parallel' || search.provider === 'keenable') return search.provider
   // Trim-aware: a whitespace-only key from in-memory settings falls back
   // instead of sending `Bearer    ` to the search backend.
-  return search.providers?.[search.provider]?.apiKey?.trim() ? search.provider : 'jianjioffice'
+  return search.providers?.[search.provider]?.apiKey?.trim() ? search.provider : 'serper'
 }

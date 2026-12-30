@@ -52,7 +52,6 @@ Necesita el entorno de ejecución de FUSE 2. Si prefiere no instalarlo, ejecúte
 
 **Configuración ▸ Acerca de** es donde la aplicación informa de la compilación que tiene, del canal que sigue y de dónde vive el proyecto. Cuando se publica una compilación más reciente en ese canal, el mismo panel ofrece la actualización; una instalación de Flatpak, Nix o Docker no lo hace, porque la reemplaza la herramienta que la puso ahí.
 
-![Configuración ▸ Acerca de, con la versión instalada, el canal de actualización que sigue la aplicación y el enlace de GitHub del proyecto](img/install.png)
 
 ## Tres rutas más
 

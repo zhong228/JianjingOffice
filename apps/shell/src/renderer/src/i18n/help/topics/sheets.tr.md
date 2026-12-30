@@ -28,7 +28,6 @@ Sheets, Excel benzeri düzenleyicidir; hesaplama ayrı bir Rust motoru sürecind
 
 Veri sekmesi, düğme düğme (resimde soldan sağa):
 
-![Veri sekmesi](img/sheets-data.png)
 
 - **Pivot tablo**: geçerli aralıktan bir pivot oluşturun; toplamak için alanları sürükleyin.
 - **Yenile**: geçerli pivotun verilerini yeniden hesaplayın.
@@ -50,7 +49,6 @@ Veri sekmesi, düğme düğme (resimde soldan sağa):
 
 Formüller sekmesi, düğme düğme:
 
-![Formüller sekmesi](img/sheets-formulas.png)
 
 - **İşlev ekle** (fx): bağımsız değişken sihirbazıyla işlev arayın.
 - **Excel 365 işlevleri**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE ve PERCENTOF formül çubuğunda kullanılabilir (Excel imzaları; güvenli olmayan regex desenleri reddedilir); GROUPBY ve PIVOTBY de argümanlarını Excel’deki gibi doğrudan işlev olarak alır.

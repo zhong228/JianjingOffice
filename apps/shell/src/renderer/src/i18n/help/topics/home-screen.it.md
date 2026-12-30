@@ -2,7 +2,6 @@
 
 Home è la pagina iniziale di JianjiOffice: una barra di navigazione a sinistra, elenchi di file e schede di creazione rapida a destra.
 
-![La schermata Home](img/home-screen.png)
 
 ## Navigazione laterale
 

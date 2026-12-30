@@ -28,7 +28,6 @@ Sheets je editor podobný Excelu; výpočty zajišťuje samostatný proces s eng
 
 Karta Data, tlačítko po tlačítku (zleva doprava na obrázku):
 
-![Karta Data](img/sheets-data.png)
 
 - **Kontingenční tabulka**: sestaví kontingenční tabulku z aktuální oblasti; přetažením polí vytvoříte agregaci.
 - **Aktualizovat**: přepočítá data aktuální kontingenční tabulky.
@@ -50,7 +49,6 @@ Karta Data, tlačítko po tlačítku (zleva doprava na obrázku):
 
 Karta Vzorce, tlačítko po tlačítku:
 
-![Karta Vzorce](img/sheets-formulas.png)
 
 - **Vložit funkci** (fx): vyhledá funkce s průvodcem po argumentech.
 - **Funkce Excel 365**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE a PERCENTOF jsou dostupné ve vzorcovém řádku (signatury Excelu; nebezpečné regex vzory jsou odmítnuty); GROUPBY a PIVOTBY navíc berou argumenty ve stejné přímé formě jako Excel, s funkcí předávanou přímo.

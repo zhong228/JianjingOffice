@@ -19,11 +19,9 @@ Pasek kart (w systemie macOS zaczyna się od Narzędzia główne; w Windows doch
 - **Projektowanie**: motywy, schemat kolorów i tło; wzorce slajdów i układy.
 - **Przejścia**: wybierz przejście dla bieżącego slajdu (działa w pokazie PowerPointa), z zastosowaniem do wszystkich; Brak usuwa je.
 
-![Karta Przejścia](img/slides-transitions.png)
 
 - **Animacje**: efekty wejścia i wyróżnienia dla zaznaczonego kształtu, **ścieżki ruchu** (ruch wzdłuż ścieżki); **podgląd** odtwarza animacje slajdu na obszarze roboczym; Brak je usuwa.
 
-![Karta Animacje](img/slides-animations.png)
 
 Spróbuj: zaznacz ramkę tekstową tytułu ▸ karta Animacje ▸ wybierz efekt wejścia ▸ **Podgląd** odtworzy go na obszarze roboczym.
 

@@ -36,7 +36,6 @@ Ejen yang anda pasang di tempat yang luar biasa menggunakan `--dir <path>`; `--f
 
 Segala yang diterima oleh pelayan itu muat pada satu skrin — borang untuk memasang, mengeluarkan dan menyenaraikan, menyajikan melalui HTTP, dan dua pilihan skema:
 
-![Keluaran sebenar jianjioffice mcp --help: borang install, uninstall dan list, bersama pilihan --http, --host, --token, --compact-schemas, --dir dan --force](img/mcp.png)
 
 ## Menjalankannya tanpa pembantu
 

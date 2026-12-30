@@ -17,7 +17,6 @@ Herhangi bir paragrafta deneyin:
 
 1. **Fareyi bir cümlenin üzerinden sürükleyin** — bıraktığınızda üstünde bir açıklama çubuğu belirir:
 
-![Metin seçildikten sonra açıklama çubuğu](img/pdf-highlight.png)
 
 2. **Vurgu** (sarı renk örneği bir renk paleti açar), **altı çizili** veya **üstü çizili** seçin; **AI'ya Sor** seçimi sorunuzla birlikte AI paneline gönderir.
 3. Bir açıklamayı geri almak için aynı bölümü yeniden sürükleyerek seçin ve çubuktaki etkin düğmeye tıklayın (Word tarzı açma/kapama) ya da onu seçip Delete'e basın.
@@ -41,7 +40,6 @@ Altı araç: **mürekkep, dikdörtgen, elips, ok, not** ve Açıklama sekmesinde
   1. Açıklama sekmesi ▸ **Alanı karart**'a tıklayın (araç etkinleşir).
   2. **İçeriğin üzerine bir kutu sürükleyin** — taralı bir işaretle örtülür ve araç çubuğuna **işaretleri temizle / karartmayı uygula** düğmeleri eklenir:
 
-  ![Bir karartma işaretlendikten sonra sayfa](img/pdf-redact.png)
 
   3. **Karartmayı uygula**'ya tıklayıp onaylayın — sonuç, örtülen metin ve görsellerin (örtülmek yerine) fiziksel olarak kaldırıldığı bir çalışma kopyasıdır ve geri alınamaz; özgün belge dokunulmadan kalır.
 

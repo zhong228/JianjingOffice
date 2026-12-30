@@ -4,7 +4,6 @@
 
 A Kezdőképernyő bal alsó sarkában lévő fióksor megnyitja a Beállítások panelt (kijelentkezve „Bejelentkezés” felirat áll rajta). Hat szakasza van: Fiók, AI-modell, AI média és keresés, Általános, Integrációk és Névjegy.
 
-![Beállítások ▸ Általános: itt állíthatod be a nyelvet, a témát, az automatikus mentést és a használati statisztika kapcsolóját](img/settings-general.png)
 
 Az AI-modell beállításairól külön cikk szól; az **AI média és keresés** szakaszban kapcsolhatod be szolgáltatónként a képgenerálást, a képelemzést, a videoelemzést, a webes keresést és a helyi fájlok keresését.
 
@@ -59,7 +58,6 @@ A Beállításokban a JianjiOffice beállítható alapértelmezett kezelőként 
 
 Az **Integrációk** az a panel, amely összeköti a JianjiOffice-ot egy kódoló ügynökkel, és külön cikk is szól róla: Kódoló ügynök csatlakoztatása. Röviden: válassz egy módot (parancssor vagy MCP), kövesd az adott szakaszt, majd indíts új csevegést, és kérdezz.
 
-![Beállítások ▸ Integrációk: a három lépés, majd a képességek sorai és az MCP-beállítások](img/settings-integrations.png)
 
 A **Helyi HTTP-kiszolgáló** alatt az alkalmazás maga is futtathatja a kiszolgálót — van hozzá egy engedélyezési kapcsoló és egy port —, a **Speciális** rész pedig az állapotellenőrző URL-t és a naplófájlt is megjeleníti. Csak a localhoston figyel.
 

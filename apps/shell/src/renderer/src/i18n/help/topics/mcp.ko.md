@@ -36,7 +36,6 @@ jianjioffice mcp uninstall cursor  # take it back out
 
 서버가 받는 것은 한 화면에 다 들어 있습니다. 등록, 제거, 목록 형태, HTTP로 서비스하기, 그리고 두 스키마 플래그까지.
 
-![jianjioffice mcp --help의 실제 출력: install·uninstall·list 형태와 --http, --host, --token, --compact-schemas, --dir, --force 옵션](img/mcp.png)
 
 ## 어시스턴트 없이 실행하기
 

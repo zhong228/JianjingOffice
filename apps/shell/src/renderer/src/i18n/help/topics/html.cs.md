@@ -13,7 +13,6 @@ Editor HTML otevírá soubory .html / .htm ve dvou režimech: **náhled** (vykre
 
 Klikněte na libovolný prvek v náhledu a nad ním se objeví pruh nástrojů:
 
-![Plovoucí pruh nástrojů nad vybraným prvkem](img/html-toolbar.png)
 
 - **Soubor a historie**: Uložit, Uložit jako…, Zpět, Znovu, Najít; přepínač **Automatické ukládání** zapisuje změny v pravidelných intervalech.
 - Přepínač **Náhled / Zdroj**; **Prezentovat** zobrazí stránku na celou obrazovku.

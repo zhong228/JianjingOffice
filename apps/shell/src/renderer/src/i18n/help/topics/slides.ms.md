@@ -19,11 +19,9 @@ Baris tab bermula pada Laman Utama dalam macOS, manakala Windows turut menambah 
 - **Reka Bentuk**: tema, skema warna dan latar belakang, serta induk dan susun atur slaid.
 - **Peralihan**: pilih peralihan untuk slaid semasa, yang berkuat kuasa dalam pemapar PowerPoint, dengan pilihan untuk menerapkannya kepada semua slaid. Tiada mengeluarkannya.
 
-![Tab Peralihan](img/slides-transitions.png)
 
 - **Animasi**: kesan masuk dan penekanan untuk bentuk yang dipilih, serta **laluan pergerakan** yang menggerakkan objek sepanjang laluan. **Pratonton** memutar semula animasi slaid pada kanvas, manakala Tiada mengeluarkannya.
 
-![Tab Animasi](img/slides-animations.png)
 
 - **Tayangan Slaid**: mulakan persembahan dari awal atau dari slaid semasa, bersama tetapan pertunjukan.
 - **Semakan**: **komen baharu** pada slaid semasa. Ia ditulis ke dalam fail.pptx dan kelihatan dalam PowerPoint.

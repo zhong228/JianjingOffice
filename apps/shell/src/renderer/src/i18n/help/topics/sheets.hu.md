@@ -28,7 +28,6 @@ A Sheets egy Excelhez hasonló szerkesztő; a számítás egy különálló Rust
 
 Az Adatok lap, gombonként (a képen balról jobbra):
 
-![Az Adatok lap](img/sheets-data.png)
 
 - **Kimutatás**: kimutatás készítése az aktuális tartományból; a mezők áthúzásával összesíthetsz.
 - **Frissítés**: az aktuális kimutatás adatainak frissítése.
@@ -50,7 +49,6 @@ Az Adatok lap, gombonként (a képen balról jobbra):
 
 A Képletek lap, gombonként:
 
-![A Képletek lap](img/sheets-formulas.png)
 
 - **Függvény beszúrása** (fx): függvények keresése, argumentumokat segítő varázslóval.
 - **Excel 365 függvények**: a REGEXTEST, REGEXEXTRACT, REGEXREPLACE és PERCENTOF elérhető a képletsorban (Excel-szignatúrák; a nem biztonságos regex-minták elutasítva); a GROUPBY és a PIVOTBY az argumentumokat ugyanabban a közvetlen függvényes formában veszi át, mint az Excel.

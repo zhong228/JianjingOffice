@@ -36,7 +36,6 @@ Một tác nhân bạn cài ở chỗ không mấy quen thuộc cần `--dir <pa
 
 Mọi thứ mà máy chủ nhận đều nằm trong một màn hình — các dạng đăng ký, gỡ bỏ và liệt kê, phục vụ qua HTTP, cùng hai cờ lược đồ:
 
-![Kết quả thật của jianjioffice mcp --help: các dạng install, uninstall và list, kèm các tùy chọn --http, --host, --token, --compact-schemas, --dir và --force](img/mcp.png)
 
 ## Tự chạy nó
 

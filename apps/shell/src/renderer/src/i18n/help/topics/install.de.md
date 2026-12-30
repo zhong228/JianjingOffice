@@ -52,7 +52,6 @@ Er benötigt die FUSE-2-Laufzeit. Wenn Sie sie lieber nicht installieren, starte
 
 **Einstellungen ▸ Über** ist der Ort, an dem die App meldet, welchen Build Sie haben, welchem Kanal sie folgt und wo das Projekt zu Hause ist. Sobald ein neuerer Build auf diesem Kanal erscheint, bietet derselbe Bereich die Aktualisierung an; eine Flatpak-, Nix- oder Docker-Installation tut das nicht, denn sie wird vom Werkzeug ersetzt, das sie dorthin gebracht hat.
 
-![Einstellungen ▸ Über mit installierter Version, dem Update-Kanal, dem die App folgt, und dem GitHub-Link des Projekts](img/install.png)
 
 ## Drei weitere Wege
 

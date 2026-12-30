@@ -13,7 +13,6 @@ O editor HTML abre .html / .htm com dois modos: **Visualizar** (a página render
 
 Clique em um elemento da pré-visualização e uma barra de ferramentas flutua por cima dele:
 
-![A barra de ferramentas flutuante sobre um elemento selecionado](img/html-toolbar.png)
 
 - **Arquivo e histórico**: Salvar, Salvar Como…, Desfazer, Refazer, Localizar; o interruptor de **Salvamento automático** grava as alterações periodicamente.
 - Interruptor **Visualizar / Código**; **Apresentar** mostra a página em tela inteira.

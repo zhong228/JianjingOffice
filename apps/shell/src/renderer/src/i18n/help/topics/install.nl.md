@@ -52,7 +52,6 @@ Het heeft de FUSE 2-runtime nodig. Wil je die niet installeren, start het dan me
 
 **Instellingen ▸ Over** is waar de app meldt welke build je hebt, welk kanaal hij volgt en waar het project woont. Zodra er een nieuwere build op dat kanaal verschijnt, biedt hetzelfde paneel die update aan; een Flatpak-, Nix- of Docker-installatie doet dat niet, omdat ze door het gereedschap dat ze daar heeft geplaatst worden vervangen.
 
-![Instellingen ▸ Over, met de geïnstalleerde versie, het updatekanaal dat de app volgt en de GitHub-link van het project](img/install.png)
 
 ## Nog drie routes
 

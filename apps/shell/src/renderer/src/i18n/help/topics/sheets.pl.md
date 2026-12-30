@@ -28,7 +28,6 @@ Sheets to edytor podobny do Excela; obliczenia obsługuje osobny proces silnika 
 
 Karta Dane, przycisk po przycisku (od lewej do prawej na obrazku):
 
-![Karta Dane](img/sheets-data.png)
 
 - **Tabela przestawna**: buduje tabelę przestawną z bieżącego zakresu; przeciągnij pola, aby agregować.
 - **Odśwież**: przelicza dane bieżącej tabeli przestawnej.
@@ -50,7 +49,6 @@ Karta Dane, przycisk po przycisku (od lewej do prawej na obrazku):
 
 Karta Formuły, przycisk po przycisku:
 
-![Karta Formuły](img/sheets-formulas.png)
 
 - **Wstaw funkcję** (fx): wyszukuje funkcje wraz z kreatorem argumentów.
 - **Funkcje Excel 365**: REGEXTEST, REGEXEXTRACT, REGEXREPLACE i PERCENTOF są dostępne na pasku formuły (sygnatury Excela; niebezpieczne wzorce regex są odrzucane), a GROUPBY i PIVOTBY przyjmują argumenty w tej samej formie co Excel, z funkcją przekazywaną bezpośrednio.

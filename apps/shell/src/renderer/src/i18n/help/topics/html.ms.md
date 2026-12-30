@@ -13,7 +13,6 @@ Editor HTML membuka fail .html dan .htm dengan dua mod: **pratonton** untuk hala
 
 Klik pada mana-mana elemen dalam pratonton, dan satu bar alat akan muncul di atasnya:
 
-![Bar alat terapung di atas elemen yang dipilih](img/html-toolbar.png)
 
 - **Fail dan sejarah**: Simpan, Simpan Sebagai, Buat Asal, Buat Semula, Cari, dan Togol **Autosimpan** yang menulis perubahan ke cakera secara berkala.
 - Penukar **Pratonton / Sumber** menukar antara paparan halaman dan kodnya, manakala butang **Presentasikan** memaparkan halaman dalam skrin penuh.

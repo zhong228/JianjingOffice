@@ -36,7 +36,6 @@ Agen yang Anda pasang di lokasi tidak biasa menerima `--dir <path>`; `--force` m
 
 Semua yang diterima server ada dalam satu layar — bentuk untuk mendaftar, melepas, dan mencantumkan, menyajikan lewat HTTP, serta dua opsi skema:
 
-![Keluaran nyata dari jianjioffice mcp --help: bentuk install, uninstall, dan list, beserta opsi --http, --host, --token, --compact-schemas, --dir, dan --force](img/mcp.png)
 
 ## Menjalankannya tanpa asisten
 

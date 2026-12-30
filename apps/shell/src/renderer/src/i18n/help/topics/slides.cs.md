@@ -19,11 +19,9 @@ Pruh karet (na macOS začíná na Domů; Windows přidává kartu Soubor):
 - **Návrh**: motivy, barevná schéma a pozadí; předlohy a rozvržení.
 - **Přechody**: vyberte přechod pro aktuální snímek (účinkuje v prezentátoru PowerPointu), s použitím na všechny; Žádný jej odstraní.
 
-![Karta Přechody](img/slides-transitions.png)
 
 - **Animace**: efekty vstupu a zvýraznění pro vybraný tvar, **pohybové cesty** (pohyb podél cesty); **náhled** přehraje animace snímku na plátně; Žádný je odstraní.
 
-![Karta Animace](img/slides-animations.png)
 
 Vyzkoušejte: vyberte textové pole názvu ▸ karta Animace ▸ zvolte vstupní efekt ▸ **Náhled** jej přehraje na plátně.
 

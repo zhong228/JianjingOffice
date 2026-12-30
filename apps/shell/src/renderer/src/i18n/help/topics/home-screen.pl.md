@@ -2,7 +2,6 @@
 
 Strona główna to punkt wyjścia JianjiOffice: pasek nawigacyjny po lewej, listy plików i karty szybkiego tworzenia po prawej.
 
-![Ekran strony głównej](img/home-screen.png)
 
 ## Nawigacja na pasku bocznym
 

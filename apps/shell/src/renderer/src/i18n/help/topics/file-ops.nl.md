@@ -4,7 +4,6 @@ Dit hoofdstuk behandelt de bestandsbewerkingen die alle editors delen; de eigen 
 
 Het **⋯-menu** in de rij (verschijnt als je over een bestandsrij zweeft) bundelt deze acties:
 
-![Het ⋯-menu van een bestandsrij](img/file-ops.png)
 
 ## Hernoemen
 

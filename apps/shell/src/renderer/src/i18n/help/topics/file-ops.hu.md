@@ -4,7 +4,6 @@ Ez a fejezet a minden szerkesztőben közös fájlműveleteket ismerteti; az egy
 
 A fájl sorának **⋯ menüje** (vidd az egérmutatót egy fájl sora fölé) egy helyen gyűjti össze ezeket a műveleteket:
 
-![Egy fájl sorának ⋯ menüje](img/file-ops.png)
 
 ## Átnevezés
 

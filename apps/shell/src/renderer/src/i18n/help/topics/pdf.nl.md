@@ -17,7 +17,6 @@ Probeer het op een willekeurige alinea:
 
 1. **Sleep de muis over een zin** — bij loslaten verschijnt boven de tekst een annotatiebalk:
 
-![De annotatiebalk na het selecteren van tekst](img/pdf-highlight.png)
 
 2. Kies **markeren** (het gele monster opent een kleurenpalet), **onderstrepen** of **doorhalen**; **Vraag AI** stuurt de selectie met je vraag naar het AI-paneel.
 3. Wil je een annotatie ongedaan maken, selecteer dan hetzelfde fragment opnieuw met slepen en klik op de al actieve knop op de balk (een schakelaar in Word-stijl), of selecteer het en druk op Verwijderen.
@@ -41,7 +40,6 @@ Zes gereedschappen: **inkt, rechthoek, ellips, pijl, notitie**, plus de **zwartm
   1. Tabblad Annoteren ▸ klik op **Gebied zwart maken** (het gereedschap wordt actief).
   2. **Sleep een vlak over de inhoud** — die wordt bedekt met een gearceerd merkteken en op de werkbalk verschijnen de knoppen **markeringen wissen / zwart maken toepassen**:
 
-  ![De pagina na het markeren voor zwart maken](img/pdf-redact.png)
 
   3. Klik op **Zwart maken toepassen** en bevestig — het resultaat is een werkexemplaar waarin de bedekte tekst en afbeeldingen fysiek zijn verwijderd (niet alleen bedekt) en dit kan niet ongedaan worden gemaakt; het oorspronkelijke document blijft ongewijzigd.
 

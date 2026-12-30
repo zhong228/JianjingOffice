@@ -4,7 +4,6 @@ JianjiOffice is een kantoorsuite die volledig op je eigen computer draait: één
 
 ## Overzicht van de interface
 
-![Het startscherm](img/home-screen.png)
 
 Het venster bestaat uit drie delen:
 
