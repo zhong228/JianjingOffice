@@ -1,0 +1,42 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // the docs/markdown editor modules are typed against the DOM even though jianjioffice runs them under jsdom
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["node"],
+    // resolve sibling source packages by path (worktree-safe, see pdf2docx/tsconfig.json)
+    "paths": {
+      "@jianjioffice/doc2docx": ["../doc2docx/src/index.ts"],
+      "@jianjioffice/docx-engine": ["../docx-engine/src/index.ts"],
+      "@jianjioffice/pptx-engine": ["../pptx-engine/src/index.ts"],
+      "@jianjioffice/pdf2docx": ["../pdf2docx/src/index.ts"],
+      "@jianjioffice/pptx-ops": ["../pptx-ops/src/index.ts"],
+      "@jianjioffice/pptx-render": ["../pptx-render/src/index.ts"],
+      "@jianjioffice/pipelines/slides": ["../pipelines/src/slides/index.ts"],
+      "@jianjioffice/pptx-ops/op-docs": ["../pptx-ops/src/op-docs.ts"],
+      "@jianjioffice/pptx-ops/font-size": ["../pptx-ops/src/font-size.ts"],
+      "@jianjioffice/xlsx-gateway/*": ["../xlsx-gateway/src/*"],
+      "@jianjioffice/font-metrics": ["../font-metrics/src/index.ts"],
+      "@jianjioffice/electron-utils": ["../electron-utils/src/index.ts"],
+      "@jianjioffice/electron-utils/*": ["../electron-utils/src/*"],
+      "@jianjioffice/ai-search": ["../ai-search/src/index.ts"],
+      "@jianjioffice/ai-provider": ["../ai-provider/src/index.ts"],
+      "@jianjioffice/ai-provider/browser": ["../ai-provider/src/browser.ts"],
+      "@jianjioffice/i18n": ["../i18n/src/index.ts"],
+      "@jianjioffice/ui": ["../ui/src/index.ts"]
+    }
+  },
+  // ambient declarations travel with the sources jianjioffice reuses: package module shims and the
+  // renderer window globals (window.desktop / window.markdownApi) the editor modules reference
+  "include": [
+    "src",
+    "tests",
+    "../pdf2docx/src/bidi-js.d.ts",
+    "../../apps/docs/src/renderer/hyphen.d.ts",
+    "../pptx-ops/src/raw.d.ts",
+    "../../apps/docs/src/renderer/env.d.ts",
+    "../../apps/markdown/src/renderer/env.d.ts",
+    "../../apps/markdown/src/renderer/types/wavedrom.d.ts"
+  ]
+}

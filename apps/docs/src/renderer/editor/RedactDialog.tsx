@@ -1,0 +1,8 @@
+import { RedactDialog as SharedRedactDialog, type RedactDialogProps } from '@jianjioffice/ui'
+import { useI18n } from '../i18n/locale'
+
+/** the suite's dialog for naming hidden content, in this app's language and words */
+export function RedactDialog(props: RedactDialogProps) {
+  const { lang, t } = useI18n()
+  return <SharedRedactDialog {...props} lang={lang} t={t} />
+}

@@ -1,0 +1,74 @@
+{
+  "name": "jianjioffice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-native office suite (docs, sheets, slides, pdf, markdown, html)",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhong228/Jianjioffice.git"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "postinstall": "install-electron",
+    "format": "node tools/format-changed.mjs --write",
+    "format:check": "node tools/format-changed.mjs --check",
+    "check:theme-colors": "node tools/check-theme-colors.mjs",
+    "check:docs-commands": "node tools/check-docs-commands.mjs",
+    "check:inline-rules": "node tools/check-inline-rules.mjs",
+    "check:page-cut-readers": "node tools/check-page-cut-readers.mjs",
+    "check:table-layout-rules": "node tools/check-table-layout-rules.mjs",
+    "check:font-rules": "node tools/check-font-rules.mjs",
+    "check:font-metrics-provenance": "node tools/check-font-metrics-provenance.mjs",
+    "check:generated-fonts": "node tools/check-generated-fonts.mjs",
+    "check:word-truths": "node tools/truths-coverage.mjs --check",
+    "check:english-comments": "node tools/check-english-comments.mjs",
+    "check:skill-version": "node tools/check-skill-version.mjs",
+    "check:help-langs": "node tools/check-help-langs.mjs",
+    "lint": "eslint .",
+    "fixtures": "npm run fixtures -w @jianjioffice/docx-engine",
+    "test": "npm run test -w @jianjioffice/i18n && npm run test -w @jianjioffice/electron-utils && npm run test -w @jianjioffice/font-metrics && npm run test -w @jianjioffice/zip-gate && npm run test -w @jianjioffice/docx-engine && npm run test -w @jianjioffice/pdf2docx && npm run test -w @jianjioffice/html2docx && npm run test -w @jianjioffice/compound-file && npm run test -w @jianjioffice/doc2docx && npm run test -w @jianjioffice/hwp2docx && npm run test -w @jianjioffice/ppt2pptx && npm run test -w @jianjioffice/file-parse && npm run test -w @jianjioffice/vsdx-reader && npm run test -w @jianjioffice/pptx-engine && npm run test -w @jianjioffice/xlsx-gateway && npm run test -w @jianjioffice/pptx-ops && npm run test -w @jianjioffice/pptx-render && npm run test -w @jianjioffice/pipelines && npm run test -w @jianjioffice/ai-search && npm run test -w @jianjioffice/agent-core && npm run test -w @jianjioffice/ai-provider && npm run test -w @jianjioffice/project-store && npm run test -w @jianjioffice/cli && npm run test -w @jianjioffice/ui && npm run test -w @jianjioffice/docs && npm run test -w @jianjioffice/sheets && npm run test -w @jianjioffice/shell && npm run test -w @jianjioffice/slides && npm run test -w @jianjioffice/pdf && npm run test -w @jianjioffice/markdown && npm run test -w @jianjioffice/html && npm run test -w @jianjioffice/whiteboard",
+    "typecheck": "npm run typecheck -w @jianjioffice/i18n && npm run typecheck -w @jianjioffice/electron-utils && npm run typecheck -w @jianjioffice/font-metrics && npm run typecheck -w @jianjioffice/zip-gate && npm run typecheck -w @jianjioffice/docx-engine && npm run typecheck -w @jianjioffice/pdf2docx && npm run typecheck -w @jianjioffice/html2docx && npm run typecheck -w @jianjioffice/compound-file && npm run typecheck -w @jianjioffice/doc2docx && npm run typecheck -w @jianjioffice/hwp2docx && npm run typecheck -w @jianjioffice/ppt2pptx && npm run typecheck -w @jianjioffice/file-parse && npm run typecheck -w @jianjioffice/vsdx-reader && npm run typecheck -w @jianjioffice/pptx-engine && npm run typecheck -w @jianjioffice/xlsx-gateway && npm run typecheck -w @jianjioffice/pptx-ops && npm run typecheck -w @jianjioffice/pptx-render && npm run typecheck -w @jianjioffice/pipelines && npm run typecheck -w @jianjioffice/ai-search && npm run typecheck -w @jianjioffice/agent-core && npm run typecheck -w @jianjioffice/ai-provider && npm run typecheck -w @jianjioffice/project-store && npm run typecheck -w @jianjioffice/cli && npm run typecheck -w @jianjioffice/ui && npm run typecheck -w @jianjioffice/docs && npm run typecheck -w @jianjioffice/sheets && npm run typecheck -w @jianjioffice/shell && npm run typecheck -w @jianjioffice/slides && npm run typecheck -w @jianjioffice/pdf && npm run typecheck -w @jianjioffice/markdown && npm run typecheck -w @jianjioffice/html && npm run typecheck -w @jianjioffice/whiteboard",
+    "predev": "node tools/build-stale-preloads.mjs",
+    "dev": "concurrently -k -n docs,sheets,slides,pdf,markdown,html,whiteboard,shell -c blue,green,yellow,red,cyan,white,magenta,cyan \"npm run dev:renderer -w @jianjioffice/docs\" \"npm run dev:renderer -w @jianjioffice/sheets\" \"npm run dev:renderer -w @jianjioffice/slides\" \"npm run dev:renderer -w @jianjioffice/pdf\" \"npm run dev:renderer -w @jianjioffice/markdown\" \"npm run dev:renderer -w @jianjioffice/html\" \"npm run dev:renderer -w @jianjioffice/whiteboard\" \"cross-env DOCS_RENDERER_URL=http://localhost:5173 SHEETS_RENDERER_URL=http://localhost:5174 SLIDES_RENDERER_URL=http://localhost:5175 PDF_RENDERER_URL=http://localhost:5176 MARKDOWN_RENDERER_URL=http://localhost:5177 HTML_RENDERER_URL=http://localhost:5178 WHITEBOARD_RENDERER_URL=http://localhost:5179 npm run dev -w @jianjioffice/shell\"",
+    "dev:docs": "npm run dev -w @jianjioffice/docs",
+    "build": "npm run build -w @jianjioffice/docs",
+    "build:all": "npm run build -w @jianjioffice/docs && npm run build -w @jianjioffice/sheets && npm run build -w @jianjioffice/slides && npm run build -w @jianjioffice/pdf && npm run build -w @jianjioffice/markdown && npm run build -w @jianjioffice/html && npm run build -w @jianjioffice/whiteboard && npm run build -w @jianjioffice/cli && npm run build -w @jianjioffice/shell",
+    "shell": "npm run build:all && electron apps/shell",
+    "test:e2e": "playwright test --config e2e/playwright.config.ts",
+    "notices": "node tools/gen-third-party-notices.mjs",
+    "licenses": "node tools/check-licenses.mjs",
+    "dist:mac": "npm run notices && npm run build:all && npm run native:build:universal -w @jianjioffice/sheets && npm run dist:mac -w @jianjioffice/shell",
+    "dist:win": "npm run notices && npm run build:all && npm run dist:win -w @jianjioffice/shell",
+    "dist:linux": "npm run notices && npm run build:all && npm run dist:linux -w @jianjioffice/shell"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  },
+  "overrides": {
+    "nanoid@3": "^3.3.17",
+    "nanoid@5": "^5.1.16",
+    "katex": "^0.18.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.61.1",
+    "concurrently": "^9.2.5",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.8.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.8.0",
+    "pixelmatch": "^7.2.0",
+    "playwright-core": "^1.61.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.9.6",
+    "typescript-eslint": "^8.65.0"
+  }
+}

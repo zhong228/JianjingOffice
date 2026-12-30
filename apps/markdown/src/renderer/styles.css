@@ -1,0 +1,3902 @@
+/* Per-app accent + markdown-only tokens.
+ * Chrome tokens (surface/text/border/…, AI panel --color-*) come from
+ * @jianjioffice/ui/tokens.css; nothing here may shadow those names. */
+:root {
+  /* the Markdown app icon's violet (shell tab), so toggled controls and the
+     icon read as one colour */
+  --accent: #8b5cf6;
+  --accent-dark: #764ed1;
+  --accent-soft: #f2edfe;
+  --word-blue: var(--accent);
+
+  --md-link: #0a69da;
+  --md-code-bg: #f6f8fa;
+  --md-code-inline-bg: rgb(129 139 152 / 14%);
+  --md-table-header-bg: #f6f8fa;
+  --md-ai-changed: rgb(255 213 79 / 40%);
+  --md-ai-anchor-bg: rgb(80 128 220 / 14%);
+  --md-ai-anchor-line: #5080dc;
+  --md-on-accent: #ffffff;
+  --md-selection: color-mix(in srgb, var(--accent) 10%, transparent);
+  --md-text-selection: color-mix(in srgb, var(--accent) 32%, transparent);
+  --md-focus: var(--accent);
+  --md-node-outline: color-mix(in srgb, var(--accent) 60%, transparent);
+  --md-focus-ring: rgb(35 36 37 / 20%);
+  --md-focus-ring-blue: rgb(74 141 246 / 30%);
+  --md-error: #c62828;
+  --md-error-border: rgb(198 40 40 / 45%);
+  --md-error-bg: rgb(198 40 40 / 8%);
+  --md-shadow-color: rgb(0 0 0 / 13%);
+  --md-shadow-soft: rgb(0 0 0 / 9%);
+  --md-shimmer-base: #666666;
+  --md-shimmer-hi: #d9d9d9;
+  --md-pop-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  --md-tip-shadow: 0 4px 6px rgb(0 0 0 / 10%);
+  /* same paper shadow as the pdf app's --pdf-shadow-page */
+  --md-page-shadow: 0 1px 4px rgb(0 0 0 / 18%);
+  /* toast pill is a dark surface in both themes */
+  --md-toast-bg: rgb(35 35 37 / 92%);
+  --md-toast-error-bg: rgb(196 49 75 / 95%);
+  --md-toast-ink: #ffffff;
+  --md-toast-ok: #34c759;
+  /* diagrams are document content: white paper behind them in both themes */
+  --md-diagram-bg: #ffffff;
+  /* preview paper under an explicit light document page (jianjioffice#1811) */
+  --md-paper-light: #ffffff;
+}
+
+[data-theme='dark'] {
+  /* the app icon's violet, a step lighter so it carries on the dark chrome */
+  --accent: #a78bfa;
+  --accent-dark: #9577ee;
+  --accent-soft: #302760;
+
+  --md-link: #4a9eff;
+  --md-code-bg: #23272e;
+  --md-code-inline-bg: rgb(129 139 152 / 22%);
+  --md-table-header-bg: #282c32;
+  --md-ai-changed: rgb(255 213 79 / 28%);
+  --md-ai-anchor-bg: rgb(96 148 240 / 22%);
+  --md-ai-anchor-line: #6a9aec;
+  --md-on-accent: #ffffff;
+  --md-selection: color-mix(in srgb, var(--accent) 20%, transparent);
+  --md-text-selection: color-mix(in srgb, var(--accent) 40%, transparent);
+  --md-focus: var(--accent);
+  --md-node-outline: color-mix(in srgb, var(--accent) 70%, transparent);
+  --md-focus-ring: rgb(228 228 228 / 25%);
+  --md-focus-ring-blue: rgb(74 158 255 / 40%);
+  --md-error: #f28b82;
+  --md-error-border: rgb(242 139 130 / 45%);
+  --md-error-bg: rgb(242 139 130 / 12%);
+  --md-shadow-color: rgb(0 0 0 / 55%);
+  --md-shadow-soft: rgb(0 0 0 / 45%);
+  --md-shimmer-base: #8a8a8a;
+  --md-shimmer-hi: #d0d0d0;
+  --md-pop-shadow: 0 8px 24px rgb(0 0 0 / 50%);
+  --md-tip-shadow: 0 4px 6px rgb(0 0 0 / 35%);
+  --md-page-shadow: 0 1px 4px rgb(0 0 0 / 18%);
+  --md-toast-bg: rgb(35 35 37 / 92%);
+  --md-toast-error-bg: rgb(196 49 75 / 95%);
+  --md-toast-ink: #ffffff;
+  --md-toast-ok: #34c759;
+  --md-diagram-bg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    --accent: #a78bfa;
+    --accent-dark: #9577ee;
+    --accent-soft: #302760;
+
+    --md-link: #4a9eff;
+    --md-code-bg: #23272e;
+    --md-code-inline-bg: rgb(129 139 152 / 22%);
+    --md-table-header-bg: #282c32;
+    --md-ai-changed: rgb(255 213 79 / 28%);
+    --md-ai-anchor-bg: rgb(96 148 240 / 22%);
+    --md-ai-anchor-line: #6a9aec;
+    --md-on-accent: #ffffff;
+    --md-selection: color-mix(in srgb, var(--accent) 20%, transparent);
+    --md-text-selection: color-mix(in srgb, var(--accent) 40%, transparent);
+    --md-focus: var(--accent);
+    --md-node-outline: color-mix(in srgb, var(--accent) 70%, transparent);
+    --md-focus-ring: rgb(228 228 228 / 25%);
+    --md-focus-ring-blue: rgb(74 158 255 / 40%);
+    --md-error: #f28b82;
+    --md-error-border: rgb(242 139 130 / 45%);
+    --md-error-bg: rgb(242 139 130 / 12%);
+    --md-shadow-color: rgb(0 0 0 / 55%);
+    --md-shadow-soft: rgb(0 0 0 / 45%);
+    --md-shimmer-base: #8a8a8a;
+    --md-shimmer-hi: #d0d0d0;
+    --md-pop-shadow: 0 8px 24px rgb(0 0 0 / 50%);
+    --md-tip-shadow: 0 4px 6px rgb(0 0 0 / 35%);
+    --md-page-shadow: 0 1px 4px rgb(0 0 0 / 18%);
+    --md-toast-bg: rgb(35 35 37 / 92%);
+    --md-toast-error-bg: rgb(196 49 75 / 95%);
+    --md-toast-ink: #ffffff;
+    --md-toast-ok: #34c759;
+    --md-diagram-bg: #ffffff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* UI CJK fonts per language, same table as the docs/slides chrome
+ * (documentElement.lang is set at bootstrap and on switch) */
+:root {
+  --ui-cjk: 'PingFang SC', 'Microsoft YaHei';
+}
+
+:root:lang(ja) {
+  --ui-cjk: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo';
+}
+
+:root:lang(ko) {
+  --ui-cjk: 'Apple SD Gothic Neo', 'Malgun Gothic';
+}
+
+:root:lang(zh-TW) {
+  --ui-cjk: 'PingFang TC', 'Microsoft JhengHei';
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* same UI stack as the docs/slides chrome ('Segoe UI' first + per-language
+     CJK token) so shared toolbar controls measure identically across apps */
+  font-family:
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    var(--ui-cjk),
+    sans-serif;
+  color: var(--text);
+  background: var(--surface-subtle);
+  /* grayscale AA like the docs/sheets/slides/pdf chrome — macOS subpixel
+     rendering paints the same weight visibly heavier */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* buttons follow the chrome font instead of the UA default, like docs */
+button {
+  font-family: inherit;
+}
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.center-note {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* the preview stays ltr under an RTL UI — the chrome mirrors, the content does not */
+
+.editor-scroll {
+  direction: ltr;
+  flex: 1;
+  overflow-y: auto;
+  /* same canvas backdrop as the slides workspace; .doc-page follows the theme surface */
+  background: var(--canvas);
+}
+
+.doc-page {
+  /* the picked sheet's width (jianjioffice#2950); the inline style omits the var for 'auto' */
+  max-width: var(--md-page-width, 860px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 40px 72px 120px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--md-page-shadow);
+}
+
+/* Document page theme (jianjioffice#1811): an explicit Light under the dark UI
+   theme re-scopes the paper's ink to the light values, so body copy, code,
+   tables and links read as on the light theme. Dark behaves as Follow. */
+html[data-doc-theme='light'] .doc-page {
+  --accent: #8b5cf6;
+  --accent-dark: #764ed1;
+  --accent-soft: #f2edfe;
+  --surface: #ffffff;
+  --border: #e3e6ea;
+  --border-strong: #d9d9d9;
+  --text: #242424;
+  --text-secondary: #606366;
+  --text-muted: #616870;
+  --text-primary: #232425;
+  --text-tertiary: #909499;
+  --text-dim: #605e5c;
+  --surface-subtle: #f6f7f9;
+  --bg-content: #fafafa;
+  --border-subtle: #efefef;
+  --hover: #f5f5f5;
+  --pressed: #edebe9;
+  --active-bg: #eaeaea;
+  --icon-muted: #b9bfc7;
+  --danger: #d13438;
+  --danger-bg: #fdf3f3;
+  --md-link: #0a69da;
+  --md-code-bg: #f6f8fa;
+  --md-code-inline-bg: rgb(129 139 152 / 14%);
+  --md-table-header-bg: #f6f8fa;
+  --md-ai-changed: rgb(255 213 79 / 40%);
+  --md-ai-anchor-bg: rgb(80 128 220 / 14%);
+  --md-ai-anchor-line: #5080dc;
+  --md-selection: color-mix(in srgb, var(--accent) 10%, transparent);
+  --md-text-selection: color-mix(in srgb, var(--accent) 32%, transparent);
+  --md-node-outline: color-mix(in srgb, var(--accent) 60%, transparent);
+  --md-focus-ring: rgb(35 36 37 / 20%);
+  --md-focus-ring-blue: rgb(74 141 246 / 30%);
+  --md-error: #c62828;
+  --md-error-border: rgb(198 40 40 / 45%);
+  --md-error-bg: rgb(198 40 40 / 8%);
+  color-scheme: light;
+  color: var(--text);
+  background: var(--md-paper-light);
+}
+
+.status-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  user-select: none;
+}
+
+.status-file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-save {
+  margin-left: auto;
+}
+
+.status-failed {
+  color: var(--danger);
+}
+
+/* ---- editor content ---- */
+
+.doc-editor {
+  outline: none;
+  font-size: 16px;
+  line-height: 1.75;
+  word-wrap: break-word;
+}
+
+.doc-editor > *:first-child {
+  margin-top: 0;
+}
+
+.doc-editor h1,
+.doc-editor h2,
+.doc-editor h3,
+.doc-editor h4,
+.doc-editor h5,
+.doc-editor h6 {
+  line-height: 1.3;
+  margin: 1.4em 0 0.5em;
+  font-weight: 650;
+}
+
+.doc-editor h1 {
+  font-size: 2em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-editor h2 {
+  font-size: 1.5em;
+}
+
+.doc-editor h3 {
+  font-size: 1.25em;
+}
+
+.doc-editor h4 {
+  font-size: 1.1em;
+}
+
+.doc-editor p {
+  margin: 0.6em 0;
+}
+
+.doc-editor ul,
+.doc-editor ol {
+  padding-left: 1.6em;
+  margin: 0.6em 0;
+}
+
+.doc-editor li > p {
+  margin: 0.15em 0;
+}
+
+.doc-editor blockquote {
+  margin: 0.8em 0;
+  padding: 0.1em 1em;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.doc-editor code {
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  background: var(--md-code-inline-bg);
+  border-radius: 4px;
+  padding: 0.15em 0.35em;
+}
+
+.doc-editor pre {
+  background: var(--md-code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  margin: 0.8em 0;
+}
+
+.doc-editor pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+.doc-editor hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 1.6em 0;
+}
+
+.doc-editor a {
+  color: var(--md-link);
+}
+
+/* Obsidian-style [[wiki links]]. A resolved one reads as an ordinary link; an
+ * unresolved one is dimmed and dashed so a typo is visible before it is
+ * clicked. The resolver's answer arrives as a decoration, never as a mark, so
+ * the document model and the block source map never see it. */
+.wiki-link {
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.wiki-link:hover {
+  text-decoration-style: solid;
+}
+
+.wiki-link-unresolved {
+  color: var(--text-muted);
+}
+
+/* An aliased link shows only its display text: the `[[target|` prefix and the
+ * closing `]]` are covered by the alias display pass's inline decorations and
+ * taken out of the flow. The words underneath are document text; only the view
+ * hides them. */
+.wiki-alias-hidden {
+  display: none;
+}
+
+/* A `^id` block marker is document text that other notes link to; it reads as
+ * an address, not as prose, so the view dims it the way Obsidian does. */
+.md-block-id {
+  color: var(--text-muted);
+  font-size: 0.82em;
+  opacity: 0.8;
+}
+
+/* GFM footnotes. The reference shows the label as written and jumps to its
+ * definition; the definition keeps its label in a fixed slot beside the body
+ * column. A separator opens the first definition of a run, echoing GitHub's
+ * footnotes section. */
+.doc-editor sup.md-footnote-ref {
+  color: var(--md-link);
+  cursor: pointer;
+  font-size: 0.78em;
+  line-height: 1;
+  padding: 0 1px;
+}
+
+.doc-editor sup.md-footnote-ref.ProseMirror-selectednode {
+  background: var(--md-selection);
+  border-radius: 3px;
+}
+
+.doc-editor .md-footnote-def {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 6px;
+  font-size: 0.92em;
+  color: var(--text-secondary);
+}
+
+.doc-editor > *:not(.md-footnote-def) + .md-footnote-def {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+.doc-editor .md-footnote-def-label {
+  cursor: pointer;
+  user-select: none;
+  white-space: pre;
+}
+
+.doc-editor .md-footnote-def-label:hover {
+  color: var(--md-link);
+  text-decoration: underline;
+}
+
+.doc-editor .md-footnote-def-body > p {
+  margin: 0.15em 0;
+}
+
+.doc-editor .md-footnote-flash {
+  background: var(--md-selection);
+  border-radius: 3px;
+  transition: background 0.6s ease;
+}
+
+/* Obsidian-style ![[embeds]]. The literal renders as a card: a resolved one
+ * shows its source, an unresolved one stays dashed so the typo is visible.
+ * A resolved picture swaps the literal for the picture itself (the widget the
+ * resolver adds next to the node); the node's own text is hidden then. */
+.wiki-embed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 2px 9px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 0.94em;
+  vertical-align: baseline;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wiki-embed-resolved {
+  border-style: solid;
+  border-color: var(--border);
+  color: var(--md-link);
+  background: var(--surface);
+}
+
+.wiki-embed-resolved.wiki-embed-image {
+  display: none;
+}
+
+.wiki-embed-img {
+  display: block;
+  max-width: min(100%, 480px);
+  max-height: 420px;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.wiki-suggest-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wiki-suggest-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wiki-suggest-path {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.doc-editor img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---- tables ---- */
+
+.doc-editor .tableWrapper {
+  margin: 0.8em 0;
+  overflow-x: auto;
+}
+
+.doc-editor table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+}
+
+.doc-editor th,
+.doc-editor td {
+  border: 1px solid var(--border-strong);
+  padding: 6px 10px;
+  vertical-align: top;
+  text-align: start;
+  /* break-word does not lower a cell's min-content width, so one long inline
+     code token would pin its column and push the table past the page */
+  overflow-wrap: anywhere;
+}
+
+/* cells hold paragraph nodes — the document paragraph margin would bloat rows */
+.doc-editor th > p,
+.doc-editor td > p {
+  margin: 0;
+}
+
+.doc-editor th {
+  background: var(--md-table-header-bg);
+  font-weight: 600;
+}
+
+/* ---- ribbon ---- */
+
+.ribbon {
+  flex: 0 0 auto;
+  /* white chrome + shared toolbar ink, same as the docs ribbon */
+  border-bottom: 1px solid var(--border);
+  /* Office's grey chrome; the command band sits on it as a raised card */
+  background: var(--ribbon-frame-bg);
+  user-select: none;
+  color: var(--text-primary);
+}
+
+/* slim quick-access row above the toolbar (AutoSave / save / undo / redo / find),
+ * same metrics as the docs tab row; it doubles as the window drag strip */
+.ribbon-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 10px 0;
+  /* docs/slides size this row with their menu tabs (13px semibold labels,
+     7/6 padding + 2.5px underline ⇒ 39px measured); markdown has no menu
+     tabs, so pin the row so the toolbar bottom edge lines up across tabs */
+  min-height: 39px;
+  -webkit-app-region: drag;
+}
+
+/* While a popover is open the row must deliver presses (drag regions swallow
+   them), so outside-press dismissal can see presses on the blank band */
+html.jianjioffice-popover-open .ribbon-tabs {
+  -webkit-app-region: no-drag;
+}
+
+/* Same for the wiki graph: its header (close button included) covers the
+   strip, so while the overlay is up the row has to yield or the press is
+   taken for a window drag and the graph cannot be closed */
+html.markdown-graph-open .ribbon-tabs {
+  -webkit-app-region: no-drag;
+}
+
+.ribbon-tabs button,
+.ribbon-tabs .autosave-toggle {
+  -webkit-app-region: no-drag;
+}
+
+/* the toolbar row below the QAT row (old single-row ribbon) */
+.ribbon-body {
+  display: flex;
+  /* stretch like the docs ribbon: groups fill the band and the tall AI
+     buttons top-align at the same size/position as docs */
+  align-items: stretch;
+  /* band metrics shared with the docs/slides/pdf ribbons; no row gap — groups
+     own their spacing (2px 4px padding) exactly like the docs/slides ribbons */
+  padding: 6px 12px;
+  /* HARD-fixed height like the other editors' ribbons, so switching shell tabs
+     never shifts the toolbar's bottom edge (no wrap-driven growth) */
+  height: 80px;
+  /* groups never shrink, so a narrow window scrolls the row inside the ribbon
+     instead of spilling controls out of reach (matching the docs ribbon). The
+     .rb-link-pop dropdown is position: fixed + anchor-positioned, so this
+     clip cannot cut it off */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  margin: 2px 8px 6px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--ribbon-card-shadow);
+}
+
+.ribbon-body::-webkit-scrollbar {
+  display: none;
+}
+
+.rb-sep {
+  width: 1px;
+  flex-shrink: 0;
+  align-self: stretch;
+  background: var(--border);
+  /* 2px matches the groups' vertical padding — same inset as docs/slides */
+  margin: 2px 6px;
+}
+
+/* ---- quick-access buttons (save / undo / redo), same as the docs QAT ---- */
+
+.qa-btn {
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.qa-btn svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.qa-btn:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.qa-btn:disabled {
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+.ribbon-tabs-spacer {
+  flex: 1;
+}
+
+/* ---- autosave toggle: leads the row as in Office, label then knob ---- */
+
+.autosave-toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  margin-left: 8px;
+  margin-right: 6px;
+  user-select: none;
+}
+
+.autosave-toggle input {
+  display: none;
+}
+
+.autosave-knob {
+  width: 26px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--border-strong, var(--border));
+  position: relative;
+  transition: background 0.15s;
+}
+
+.autosave-knob::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: left 0.15s;
+}
+
+.autosave-toggle.on .autosave-knob {
+  background: var(--accent);
+}
+
+.autosave-toggle.on .autosave-knob::after {
+  left: 14px;
+}
+
+.autosave-text {
+  font-size: 11px;
+  /* same ink as the docs/slides autosave label */
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* inline toolbar button + suite-wide states (ink/hover/neutral selected
+ * plate, no brand color) — same metrics as the docs/slides .rb-icon
+ * (28px min box, 30px tall, 3px radius, 15px letterform glyphs) */
+.rb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 30px;
+  padding: 0 4px;
+  white-space: nowrap;
+  border: none;
+  border-radius: 3px;
+  font-size: 15px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.rb-btn:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.rb-btn.active {
+  background: var(--active-bg);
+  color: var(--text-primary);
+}
+
+.rb-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---- docs-parity ribbon group with tall AI buttons ---- */
+
+.ribbon-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2px 4px;
+  /* groups never shrink below content, same as the docs/slides ribbons */
+  flex-shrink: 0;
+}
+
+.ribbon-group-items {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+}
+
+.rb-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  border-radius: 4px;
+  padding: 4px 7px 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.rb-big-icon {
+  min-height: 28px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  /* same icon-row box as docs: full button width with horizontal bleed */
+  align-self: stretch;
+  border-radius: 4px;
+  padding: 3px 4px;
+  margin: 0 -4px;
+}
+
+.rb-big:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* the AI entries read as one piece: hover/press tint the whole button */
+.rb-big.ai-entry:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+/* neutral gray open state, same control across docs/sheets/slides ribbons */
+.rb-big.ai-entry.active {
+  background: var(--active-bg);
+  color: var(--text-primary);
+}
+
+.ai-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--color-brand-secondary);
+}
+
+.ai-feature-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* typographic letterform glyphs (B/I/U/S): 15px/600 like the docs inline row */
+.rb-mono {
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11.5px;
+}
+
+/* block-style picker (shared @jianjioffice/ui gs-dd dropdown): same box as the
+ * docs/slides font pickers (28px tall, 3px radius, 13px label, 7px inline
+ * padding, strong border) */
+.rb-style.gs-dd {
+  min-width: 108px;
+}
+
+.rb-style .gs-dd-btn {
+  height: 28px;
+  padding: 0 7px;
+  border-color: var(--color-border-strong);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+/* Anchor for the link popover, which is position: fixed so it escapes the
+   ribbon-body scroll clip while tracking its trigger (same pattern as the
+   docs ribbon dropdowns) */
+.rb-link-anchor {
+  position: relative;
+  display: inline-flex;
+  anchor-name: --rb-link-anchor;
+  anchor-scope: --rb-link-anchor;
+}
+
+.rb-link-pop {
+  position: fixed;
+  position-anchor: --rb-link-anchor;
+  top: calc(anchor(bottom) + 2px);
+  left: anchor(left);
+  position-try-fallbacks: flip-inline;
+  position-visibility: anchors-visible;
+  z-index: 30;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px var(--md-shadow-color);
+}
+
+.rb-link-pop input {
+  width: 240px;
+  height: 26px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.rb-link-pop button {
+  height: 26px;
+  border: none;
+  border-radius: 5px;
+  background: var(--color-btn-primary);
+  color: var(--color-btn-primary-text);
+  font-size: 12.5px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.rb-link-pop button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---- slash menu ---- */
+
+.slash-menu {
+  z-index: 40;
+  min-width: 180px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 10px 32px var(--md-shadow-color);
+}
+
+.slash-item {
+  display: block;
+  width: 100%;
+  text-align: start;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13.5px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.slash-item.active {
+  background: var(--pressed);
+}
+
+.slash-empty {
+  padding: 8px 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ---- block drag handle ---- */
+
+.md-drag-handle-legacy {
+  position: absolute;
+  z-index: 20;
+  width: 18px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: var(--icon-muted);
+  cursor: grab;
+}
+
+.md-drag-handle-legacy:hover {
+  background: var(--hover);
+  color: var(--text-muted);
+}
+
+/* ---- task list ---- */
+
+.doc-editor ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0.4em;
+}
+
+.doc-editor ul[data-type='taskList'] li {
+  display: flex;
+  gap: 8px;
+}
+
+.doc-editor ul[data-type='taskList'] li > label {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  /* match the first line box (16px x 1.75) so the checkbox centers on it */
+  height: 1.75em;
+  margin-top: 0.15em;
+  user-select: none;
+}
+
+.doc-editor ul[data-type='taskList'] li > label input[type='checkbox'] {
+  margin: 0;
+}
+
+.doc-editor ul[data-type='taskList'] li > div {
+  flex: 1;
+}
+
+/* the task text lives in li > div > p, so the generic `li > p` list
+ * override misses it and it keeps the full 0.6em paragraph margin */
+.doc-editor ul[data-type='taskList'] li > div > p {
+  margin: 0.15em 0;
+}
+
+.doc-editor ul[data-type='taskList'] li[data-checked='true'] > div {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* ---- table selection ---- */
+
+.doc-editor .selectedCell {
+  background: var(--md-selection);
+}
+
+.doc-editor table .column-resize-handle {
+  background: var(--md-focus);
+}
+
+/* ---- placeholder ---- */
+
+.doc-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--icon-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+/* ---- frontmatter panel ---- */
+
+.fm-panel {
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-content);
+  overflow: hidden;
+}
+
+.fm-title {
+  padding: 6px 12px 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.fm-textarea {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  resize: vertical;
+  padding: 6px 12px 10px;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text);
+  outline: none;
+}
+
+/* ---- source view (raw Markdown, sharing the .doc-page column) ---- */
+
+.editor-scroll.source-off {
+  display: none;
+}
+
+.source-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--canvas);
+}
+
+.source-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 72px 6px;
+  background: var(--surface);
+}
+
+.source-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.source-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* the reader's switch for folding long lines (#3098) */
+.source-wrap-toggle {
+  margin-left: auto;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.source-wrap-toggle:hover {
+  background: var(--hover);
+}
+
+.source-wrap-toggle[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.source-textarea {
+  flex: 1;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4px 72px 120px;
+  border: none;
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  outline: none;
+  resize: none;
+  /* raw text reads wrong when the author soft-wraps it: keep lines intact,
+     until the reader turns wrapping on (.wrap) */
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+}
+
+/* on: long lines fold inside the pane; a save still writes the file's own line breaks */
+.source-textarea.wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---- editor drop cursor / node selection ---- */
+
+.doc-editor .ProseMirror-selectednode {
+  outline: 2px solid var(--md-node-outline);
+  border-radius: 4px;
+}
+/* ── AI sidebar (aligned with docs/sheets panel language) ── */
+
+/* dock wrapper: its width animates between the panel and the 34px collapsed rail
+ * (docs-parity 180ms ease); the panel inside keeps its natural width and is clipped */
+.ai-dock {
+  display: flex;
+  flex-shrink: 0;
+  min-height: 0;
+  width: var(--ai-panel-width, 360px);
+  overflow: hidden;
+  transition: width 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ai-dock.collapsed {
+  width: 34px;
+}
+
+/* "show the AI sidebar" off and panel closed: no rail, no sliver */
+.ai-dock.collapsed.ai-dock-off {
+  width: 0;
+}
+
+/* while dragging the resizer, follow the pointer without easing */
+.ai-dock:has(.ai-panel-resizing) {
+  transition: none;
+}
+
+/* the panel stays mounted (chat history survives) but hidden while collapsed */
+.ai-dock.collapsed .copilot {
+  display: none;
+}
+
+/* the rail stretches to fill the dock while the width animates */
+.ai-dock .ai-rail {
+  flex: 1;
+  width: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-dock {
+    transition: none;
+  }
+}
+
+/* collapsed AI sidebar: thin rail on the left edge (same as docs) */
+.ai-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 34px;
+  padding: 12px 2px;
+  border: none;
+  border-left: var(--ai-panel-border-left, 0px) solid var(--border);
+  border-right: var(--ai-panel-border-right, 1px) solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ai-rail:hover {
+  background: var(--hover);
+}
+
+.copilot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  flex-shrink: 0;
+  min-height: 0;
+  overflow: hidden;
+  /* same visible divider as the docs panel: strong border so it doesn't drown */
+  border-left: var(--ai-panel-border-left, 0px) solid var(--color-border-strong);
+  border-right: var(--ai-panel-border-right, 1px) solid var(--color-border-strong);
+  background: var(--color-bg-page);
+  font-family: var(--gs-font-sans);
+  color: var(--color-text-primary);
+}
+
+/* drag handle on the panel's right edge — resize the panel horizontally */
+.ai-panel-resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 20;
+  background: transparent;
+}
+
+/* while dragging: keep the col-resize cursor everywhere, no text selection */
+.ai-panel-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.ai-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 14px;
+  border-bottom: 1px solid var(--color-border-default);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.ai-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+/* JianjiOffice brand logo (shared by the collapsed entry and the AI panel title) */
+.jianjioffice-badge {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+.ai-panel-title .jianjioffice-badge {
+  width: 18px;
+  height: 18px;
+}
+
+.ai-panel-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ai-header-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  border-radius: var(--radius-8);
+  color: var(--color-text-secondary);
+  padding: 0;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.ai-header-btn:hover {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.ai-chat {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  /* uniform 16px flex gap between blocks, messages carry no margin */
+  gap: 16px;
+  overflow-y: auto;
+  padding: 32px 16px;
+  font-family: var(--gs-font-sans);
+}
+
+/* Chat messages (scaled to the 14px panel): user = gray pill, AI = plain text without a bubble, no accent colors */
+.ai-msg {
+  position: relative;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* User pill: gray, fully rounded (no tail) */
+.ai-msg-user {
+  align-self: flex-end;
+  color: var(--text-primary);
+  background: var(--color-bg-subtle);
+  padding: 8px 16px;
+  border-radius: 14px;
+  max-width: 80%;
+  line-height: 1.5;
+}
+
+.ai-msg-assistant {
+  align-self: stretch;
+  border: none;
+  background: none;
+  padding: 0;
+  max-width: 100%;
+  color: var(--text-primary);
+  white-space: normal;
+}
+
+/* an error reply: the shared AI error red at the 13px the other editors use */
+.ai-msg-error {
+  border-color: var(--md-error-border);
+  color: var(--ai-error);
+  font-size: 13px;
+}
+
+.ai-md p,
+.ai-md ul,
+.ai-md ol {
+  margin: 0 0 16px;
+}
+
+.ai-md :last-child {
+  margin-bottom: 0;
+}
+
+/* blank markdown paragraphs would each eat a 16px margin — the stream never renders them */
+.ai-md p:empty {
+  display: none;
+}
+
+.ai-md .ai-md-h {
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 20px 0 8px;
+}
+
+.ai-md .ai-md-h:first-child {
+  margin-top: 0;
+}
+
+.ai-md ul,
+.ai-md ol {
+  margin-bottom: 20px;
+  padding-inline-start: 20px;
+}
+
+.ai-md li {
+  margin-inline-start: 20px;
+  line-height: 28px;
+}
+
+/* inline code: neutral gray chip (deliberately not red), 2px below body size */
+.ai-md code {
+  border-radius: 4px;
+  padding: 1px 6px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 14px;
+}
+
+/* ---- interactive mind map card (generate_mindmap) ---- */
+.ai-mindmap {
+  margin-top: 12px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+}
+
+.ai-msg-assistant .ai-mindmap:first-child,
+.ai-mindmap:only-child {
+  margin-top: 0;
+}
+
+.ai-mindmap-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--surface);
+}
+
+.ai-mindmap-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.ai-mindmap-count {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.ai-mindmap-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.ai-mindmap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  transition:
+    color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ai-mindmap-btn:hover {
+  color: var(--color-text-primary);
+  background: var(--hover);
+}
+
+.ai-mindmap-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--md-focus-ring);
+}
+
+.ai-mindmap-viewport {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ai-mindmap-viewport:active {
+  cursor: grabbing;
+}
+
+.ai-mindmap-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  user-select: none;
+}
+
+.ai-mindmap-edges path {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+}
+
+.ai-mindmap-node {
+  cursor: pointer;
+}
+
+.ai-mindmap-node rect {
+  fill: var(--surface);
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.ai-mindmap-node.root rect {
+  fill: var(--color-ai-action);
+  stroke: var(--color-ai-action);
+}
+
+.ai-mindmap-node .ai-mindmap-label {
+  fill: var(--color-text-primary);
+  font-size: 12.5px;
+}
+
+.ai-mindmap-node.root .ai-mindmap-label {
+  fill: var(--color-ai-action-text);
+}
+
+.ai-mindmap-node:hover rect {
+  stroke: var(--color-ai-action);
+}
+
+.ai-mindmap-node:focus-visible {
+  outline: none;
+}
+
+.ai-mindmap-node:focus-visible rect {
+  stroke: var(--color-ai-action);
+  stroke-width: 2;
+}
+
+.ai-mindmap-badge {
+  cursor: pointer;
+}
+
+.ai-mindmap-badge rect {
+  fill: var(--color-brand-secondary);
+  stroke: none;
+}
+
+.ai-mindmap-badge text {
+  fill: var(--color-ai-action-text);
+  font-size: 10px;
+}
+
+.ai-mindmap-toggle {
+  cursor: pointer;
+}
+
+.ai-mindmap-toggle rect,
+.ai-mindmap-toggle circle {
+  fill: var(--hover);
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.ai-mindmap-toggle text {
+  fill: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.ai-mindmap-toggle:hover rect,
+.ai-mindmap-toggle:hover circle {
+  stroke: var(--color-ai-action);
+}
+
+/* Elapsed run time next to the typing indicator */
+.ai-typing-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* expanded step detail: subtle gray card, no border */
+.ai-tool-output {
+  background: var(--color-bg-subtle);
+  border: none;
+  border-radius: 12px;
+  font-family:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 14px;
+  color: var(--text-primary);
+  max-height: 300px;
+  overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ai-tool-output-pre {
+  padding: 12px 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+/* Thinking indicator: shimmer label above two grow/shrink dots */
+.ai-typing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.ai-typing-label {
+  display: inline-block;
+  position: relative;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--md-shimmer-base);
+  -webkit-text-fill-color: transparent;
+  background: var(--md-shimmer-base)
+    linear-gradient(
+      to left,
+      var(--md-shimmer-base),
+      var(--md-shimmer-hi) 50%,
+      var(--md-shimmer-base)
+    );
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-repeat: no-repeat;
+  background-size: 70% 100%;
+  animation: ai-thinking-shimmer 1.2s infinite alternate linear;
+}
+
+.ai-typing-elapsed {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ai-thinking-shimmer {
+  0% {
+    background-position: -100% top;
+  }
+  100% {
+    background-position: 250% top;
+  }
+}
+
+.ai-typing-dots {
+  height: 12px;
+  display: flex;
+  gap: 2px;
+}
+
+.ai-typing-dot-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 12px;
+}
+
+.ai-typing-dot-grow,
+.ai-typing-dot-shrink {
+  background: var(--color-brand-secondary);
+  border-radius: 50%;
+}
+
+.ai-typing-dot-grow {
+  animation: ai-dot-grow 2s infinite;
+}
+
+.ai-typing-dot-shrink {
+  animation: ai-dot-shrink 2s infinite;
+}
+
+@keyframes ai-dot-grow {
+  0%,
+  100% {
+    width: 4px;
+    height: 4px;
+    opacity: 0.45;
+  }
+  50% {
+    width: 12px;
+    height: 12px;
+    opacity: 1;
+  }
+}
+
+@keyframes ai-dot-shrink {
+  0%,
+  100% {
+    width: 12px;
+    height: 12px;
+    opacity: 1;
+  }
+  50% {
+    width: 4px;
+    height: 4px;
+    opacity: 0.45;
+  }
+}
+
+/* streaming caret at the tail of streaming assistant text */
+.ai-msg-streaming .ai-md > :last-child::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  margin-inline-start: 2px;
+  border-radius: 1px;
+  background: var(--color-text-secondary);
+  vertical-align: text-bottom;
+  animation: ai-caret-blink 900ms steps(1, end) infinite;
+}
+
+@keyframes ai-caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-typing-label,
+  .ai-msg-streaming .ai-md > :last-child::after {
+    animation: none;
+  }
+}
+
+/* hover actions under assistant messages (copy / regenerate):
+ * borderless 30px icon buttons, radius 8, hover = subtle gray fill (same as docs) */
+.ai-msg-toolbar {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.ai-msg-tool-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 30px;
+  min-width: 30px;
+  padding: 5px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ai-msg-tool-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ai-msg-tool-btn:hover {
+  background: var(--color-bg-subtle);
+}
+
+.ai-msg-tool-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--md-focus-ring-blue);
+}
+
+.ai-msg-tool-btn:active {
+  filter: brightness(0.88);
+  transform: scale(0.98);
+}
+
+/* ── pdfjs text layer (select/copy); structure requirements per pdfjs TextLayer ── */
+
+/* Matches pdf.js's official text_layer.css: spans laid out in unrotated page space,
+   whole layer rotated via data-main-rotation; font size/scale driven by --font-height/--scale-x vars */
+.textLayer {
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+}
+
+.textLayer[data-main-rotation='90'] {
+  transform: rotate(90deg) translateY(-100%);
+}
+
+.textLayer[data-main-rotation='180'] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+
+.textLayer[data-main-rotation='270'] {
+  transform: rotate(270deg) translateX(-100%);
+}
+
+.textLayer span,
+.textLayer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.textLayer .markedContent {
+  display: contents;
+}
+
+.textLayer span::selection {
+  background: var(--md-text-selection);
+}
+
+/* pdfjs uses endOfContent to carry cross-page selection */
+.textLayer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: -1;
+  cursor: default;
+  user-select: none;
+}
+
+.ai-msg-undelivered {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--md-error);
+}
+
+.ai-retry-btn {
+  border: 1px solid var(--md-error-border);
+  border-radius: 4px;
+  background: none;
+  padding: 1px 8px;
+  font-size: 12px;
+  color: var(--md-error);
+  cursor: pointer;
+}
+
+.ai-retry-btn:hover {
+  background: var(--md-error-bg);
+}
+
+/* ================= status bar (unified chrome shared with docs/sheets/slides) ================= */
+
+.status-bar {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  height: 24px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  background: var(--surface-subtle);
+  border-top: 1px solid var(--border);
+}
+
+.status-left {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-item {
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.zoom-btn {
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  line-height: 1;
+}
+
+.zoom-btn:hover {
+  background: var(--active-bg);
+}
+
+.zoom-slider {
+  width: 110px;
+  accent-color: var(--text-muted);
+  height: 3px;
+}
+
+.zoom-value {
+  min-width: 38px;
+  text-align: right;
+}
+
+/* body row (AI dock + content column) — the status bar spans only the content
+   column so the dock runs the full height of the window */
+.app-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.app-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.disk-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border);
+}
+.disk-notice span {
+  flex: 1;
+  min-width: 0;
+}
+.disk-notice button {
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.disk-notice button:hover {
+  background: var(--hover);
+}
+
+/* ---- main layout: AI dock (left) + editor ---- */
+
+.app-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.app-main .editor-scroll {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- document outline sidebar (PDF bookmark parity) ---- */
+
+.md-outline {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 232px;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  padding: 8px 4px;
+  overflow-y: auto;
+}
+
+.md-outline-resizer {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 5px;
+  margin: 0 -2px 0 -3px;
+  cursor: col-resize;
+}
+
+.md-outline-resizer:hover,
+.md-outline-resizer.dragging {
+  background: var(--accent-soft);
+}
+
+.md-outline-title {
+  padding: 2px 10px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.md-outline-empty {
+  padding: 2px 10px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.md-outline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.md-outline-item {
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-right: 8px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--text);
+  border-radius: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md-outline-item:hover {
+  background: var(--hover);
+}
+
+/* ---- transient AI-change highlight ---- */
+
+.doc-editor .ai-changed {
+  background: var(--md-ai-changed);
+  border-radius: 2px;
+  transition: background 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- code block chrome ---- */
+
+.md-codeblock {
+  position: relative;
+  margin: 0.8em 0;
+}
+
+.md-codeblock pre {
+  margin: 0;
+}
+
+.md-codeblock-bar {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.md-codeblock:hover .md-codeblock-bar,
+.md-codeblock-bar:focus-within {
+  opacity: 1;
+}
+
+/* language picker (shared @jianjioffice/ui gs-dd dropdown), sized like the copy
+   button beside it */
+.md-codeblock-lang .gs-dd-btn {
+  height: 22px;
+  border-radius: 5px;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  padding: 0 4px;
+}
+
+.md-codeblock-copy {
+  height: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  padding: 0 8px;
+  cursor: pointer;
+  outline: none;
+}
+
+.md-codeblock-copy:hover {
+  background: var(--hover);
+}
+
+/* ---- diagrams (```mermaid / ```wavedrom code blocks) ---- */
+
+/* the source stays in the DOM (ProseMirror needs its contentDOM) but is
+   visually collapsed while the caret is outside the block */
+.md-diagram-collapsed pre {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+.md-diagram-preview {
+  margin: 0.8em 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--md-diagram-bg);
+  text-align: center;
+  cursor: text;
+}
+
+.md-diagram:not(.md-diagram-collapsed) .md-diagram-preview {
+  margin-top: 8px;
+}
+
+.md-diagram-preview:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--md-focus-ring-blue);
+}
+
+.md-diagram-preview svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.md-diagram-error {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--md-error-border);
+  border-radius: 6px;
+  background: var(--md-error-bg);
+  color: var(--md-error);
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+
+/* ---- floating table menu ---- */
+
+.table-menu {
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px var(--md-shadow-color);
+}
+
+.tm-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.tm-btn:hover {
+  background: var(--hover);
+}
+
+.tm-btn.active {
+  background: var(--active-bg);
+  color: var(--color-text-primary);
+}
+
+.tm-btn.danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.tm-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  margin: 0 3px;
+}
+
+/* ---- block gutter (+ and grip) & block menu ---- */
+
+.md-block-gutter {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.md-gutter-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 22px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--icon-muted);
+  cursor: pointer;
+  padding: 0;
+}
+
+.md-gutter-btn:hover {
+  background: var(--hover);
+  color: var(--text-muted);
+}
+
+.md-gutter-grip {
+  cursor: grab;
+}
+
+.md-block-menu {
+  position: absolute;
+  z-index: 30;
+  min-width: 150px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 10px 32px var(--md-shadow-color);
+}
+
+.md-block-menu-item {
+  display: block;
+  width: 100%;
+  text-align: start;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.md-block-menu-item:hover {
+  background: var(--hover);
+}
+
+.md-block-menu-item.danger {
+  color: var(--danger);
+}
+
+.md-block-menu-item.danger:hover {
+  background: var(--danger-bg);
+}
+
+/* ---- math (KaTeX) nodes & LaTeX edit popover ---- */
+
+.tiptap-mathematics-render {
+  border-radius: 5px;
+}
+
+span.tiptap-mathematics-render {
+  display: inline-block;
+  padding: 0 2px;
+}
+
+div.tiptap-mathematics-render {
+  padding: 8px 12px;
+  margin: 0.5em 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.tiptap-mathematics-render--editable {
+  cursor: pointer;
+}
+
+.tiptap-mathematics-render--editable:hover {
+  background: var(--hover);
+}
+
+.tiptap-mathematics-render.ProseMirror-selectednode {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* KaTeX parse failure: show the raw source in the code font */
+.tiptap-mathematics-render.block-math-error,
+.tiptap-mathematics-render.inline-math-error {
+  color: var(--danger);
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  white-space: pre-wrap;
+}
+
+.md-math-pop {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 400px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 10px 32px var(--md-shadow-color);
+}
+
+.md-math-input {
+  resize: vertical;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 6px 8px;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  outline: none;
+}
+
+.md-math-input:focus {
+  border-color: var(--accent);
+}
+
+.md-math-preview {
+  display: flex;
+  /* `safe` keeps the start edge reachable when a tall formula scrolls */
+  align-items: safe center;
+  justify-content: safe center;
+  min-height: 36px;
+  max-height: 40vh;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--hover);
+  overflow: auto;
+}
+
+.md-math-preview-empty {
+  display: none;
+}
+
+.md-math-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.md-math-actions button {
+  height: 26px;
+  border: none;
+  border-radius: 5px;
+  font-size: 12.5px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.md-math-apply {
+  background: var(--color-btn-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.md-math-delete {
+  background: transparent;
+  color: var(--danger);
+}
+
+.md-math-delete:hover {
+  background: var(--danger-bg);
+}
+
+/* ---- selection scope chip in the AI composer header ---- */
+
+.ai-scope-row {
+  margin-bottom: 7px;
+}
+
+.ai-scope-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-30);
+  background: var(--accent-soft);
+  font-size: 11.5px;
+  color: var(--accent-dark);
+  font-weight: 500;
+}
+
+.ai-scope-hint .ai-scope-label,
+.ai-scope-hint .ai-scope-clear {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ai-scope-hint .ai-scope-clear {
+  opacity: 0.65;
+}
+
+.ai-scope-hint .ai-scope-clear:hover {
+  opacity: 1;
+}
+
+.ai-scope-preview {
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-8);
+  background: var(--color-bg-page);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  max-height: 96px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* in-answer citation links: click selects and scrolls to the cited block */
+.ai-md .ai-md-nav {
+  color: var(--accent);
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.ai-md .ai-md-nav:hover {
+  text-decoration-style: solid;
+}
+
+/* queued-edit anchor highlight inside the document (decoration, never document data) */
+.ai-queue-anchor {
+  background: var(--md-ai-anchor-bg);
+  border-bottom: 2px dashed var(--md-ai-anchor-line);
+  cursor: pointer;
+}
+
+/* state selection kept visible while the Ask-AI input owns the DOM selection;
+   translucent so it overlays run highlights (document canvas, not themed chrome) */
+.md-inactive-selection {
+  --md-inactive-selection-bg: rgb(0 0 0 / 18%);
+
+  background-color: var(--md-inactive-selection-bg);
+}
+
+/* ---- floating Ask-AI entry that follows the text selection ---- */
+
+.ai-ask-trigger {
+  position: fixed;
+  z-index: 59;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-8);
+  background: var(--surface);
+  color: var(--color-ai-action);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--md-pop-shadow);
+  cursor: pointer;
+}
+
+.ai-ask-trigger:hover {
+  background: var(--hover);
+}
+
+/* ---- queue card above the composer ---- */
+
+.ai-queue {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-12);
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+}
+
+.ai-queue-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.ai-queue-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ai-queue-count {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.ai-queue-fold {
+  margin-left: auto;
+  display: inline-flex;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.ai-queue-fold.folded {
+  transform: rotate(-90deg);
+}
+
+.ai-queue-hint {
+  padding: 0 10px 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.ai-queue-list {
+  margin: 0;
+  padding: 0 6px 4px;
+  list-style: none;
+  max-height: 168px;
+  overflow-y: auto;
+}
+
+.ai-queue-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 6px;
+  border-radius: var(--radius-6);
+  font-size: 12px;
+  color: var(--text);
+  cursor: default;
+}
+
+.ai-queue-row:hover {
+  background: var(--hover);
+}
+
+.ai-queue-row.stale {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.ai-queue-ord {
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.ai-queue-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-queue-target {
+  margin-right: 5px;
+  color: var(--text-dim);
+}
+
+.ai-queue-target::after {
+  content: ' ·';
+}
+
+.ai-queue-edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-6);
+  background: var(--color-bg-page);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.ai-queue-row-actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.ai-queue-row:hover .ai-queue-row-actions {
+  opacity: 1;
+}
+
+.ai-queue-row-btn {
+  display: inline-flex;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-6);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.ai-queue-row-btn:hover {
+  background: var(--active-bg);
+  color: var(--text);
+}
+
+.ai-queue-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 8px;
+}
+
+.ai-queue-confirm {
+  flex: 1;
+  min-width: 0;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.ai-queue-discard {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-6);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.ai-queue-discard:hover {
+  background: var(--hover);
+}
+
+.ai-queue-send {
+  margin-left: auto;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-6);
+  background: var(--accent);
+  color: var(--md-on-accent);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.ai-queue-send:disabled,
+.ai-queue-discard:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ================= transient toast (action feedback) ================= */
+
+.app-toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--md-toast-bg);
+  color: var(--md-toast-ink);
+  font-size: 13px;
+  box-shadow: var(--md-pop-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+  max-width: 60vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.app-toast.error {
+  background: var(--md-toast-error-bg);
+}
+
+.app-toast-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.app-toast.success .app-toast-icon {
+  color: var(--md-toast-ok);
+}
+
+.ai-partial-card .ai-queue-hint {
+  padding: 0 10px 4px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* ---- source mode: a .txt/.json edited as text, not as a block document ---- */
+.source-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* CodeMirror mounts into a host div that PlainTextEditor renders above it, so
+ * the flex item of this row is that div. A `>` selector aimed at .cm-editor
+ * selects nothing here, leaving the host on the flex default of shrink-to-fit:
+ * a .txt/.json pane then showed a narrow strip of editor beside empty canvas
+ * (jianjioffice#1969). */
+.source-editor > * {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+/* the host is the flex item, but the scroller inside it still has to be
+ * allowed to shrink, or a long line sets the pane's minimum width */
+.source-editor .cm-editor,
+.source-editor .cm-scroller {
+  min-width: 0;
+}
+
+/* ---- withheld spans: text kept in the document, hidden from the model ----
+   An underline rather than a fill, because every other decoration in this
+   editor is either a fill (search hits) or a style (bold, highlight) and the
+   reader has to be able to tell at a glance that this one means "the model
+   cannot see this". */
+:root {
+  --redact-ink: #6b4fc0;
+  --redact-rule: rgba(107, 79, 192, 0.55);
+  --redact-tint: rgba(107, 79, 192, 0.09);
+}
+
+.redact-span {
+  border-bottom: 2px solid var(--redact-rule);
+  background: var(--redact-tint);
+  color: var(--redact-ink);
+  border-radius: 2px;
+  padding: 0 1px;
+  cursor: pointer;
+}
+
+.redact-span.ProseMirror-selectednode {
+  outline: 2px solid var(--redact-ink);
+}
+
+.redact-menu {
+  position: fixed;
+  z-index: 1001;
+  min-width: 210px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-menu);
+}
+
+.redact-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.redact-menu-item:hover {
+  background: var(--hover);
+}
+
+/* ---- document paper theme picker (ribbon) ---- */
+
+/* Anchor for the theme menu, which is position: fixed so it escapes the
+   ribbon-body scroll clip while tracking its trigger through ribbon
+   scrolling (same pattern as .rb-link-pop and the docs ribbon dropdowns) */
+.md-theme-wrap {
+  position: relative;
+  anchor-name: --md-theme-wrap;
+  anchor-scope: --md-theme-wrap;
+}
+
+.md-theme-menu {
+  position: fixed;
+  position-anchor: --md-theme-wrap;
+  top: calc(anchor(bottom) + 6px);
+  left: anchor(left);
+  /* the palette button sits at the right end of the ribbon, so a menu that
+     opens to the right leaves the window; flip-inline mirrors it back */
+  position-try-fallbacks: flip-inline;
+  position-visibility: anchors-visible;
+  z-index: 30;
+  min-width: 190px;
+  /* a long list of user themes scrolls inside the menu */
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--md-page-shadow);
+}
+
+.md-theme-item,
+.md-theme-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.md-theme-item:hover,
+.md-theme-action:hover {
+  background: var(--surface-subtle);
+}
+
+.md-theme-item.on {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.md-theme-check {
+  font-size: 12px;
+}
+
+/* user themes (#3170): a labelled group after the built-in ones, then the folder item */
+.md-theme-section {
+  padding: 8px 10px 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.md-theme-sep {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--border);
+}
+
+/* ---- backlinks panel ---- */
+/* Derived entirely from the [[...]] links the vault already carries, so it
+ * mirrors what an Obsidian-compatible app shows for the same files. */
+.md-backlinks {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 260px;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  padding: 8px 4px;
+  overflow-y: auto;
+}
+
+.md-backlinks-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 10px 8px;
+}
+
+.md-backlinks-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.md-backlinks-refresh {
+  border: none;
+  background: none;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.md-backlinks-refresh:hover {
+  color: var(--text);
+}
+
+.md-backlinks-empty {
+  padding: 2px 10px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.md-backlinks-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.md-backlinks-item {
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--text);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.md-backlinks-item:hover {
+  background: var(--hover);
+}
+
+.md-backlinks-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md-backlinks-target {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* a tag's notes hang under the tag row: indent + a hairline rail, no bullets */
+.md-tags-notes {
+  list-style: none;
+  margin: 0 0 4px 10px;
+  padding: 0 0 0 8px;
+  border-left: 1px solid var(--border);
+}
+
+/* ---- graph view ---- */
+.graph-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
+.graph-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.graph-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* the node cap cut the vault: say so rather than let a 400-of-3000 draw
+   read as the whole vault */
+.graph-truncated {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-left: 10px;
+}
+
+.graph-close {
+  /* The graph overlaps the ribbon's native window drag strip. */
+  -webkit-app-region: no-drag;
+  border: none;
+  background: none;
+  font-size: 15px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.graph-close:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.graph-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.graph-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.graph-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ================= Word-shaped chrome (the Docs ribbon's spec) =================
+ * The ribbon, quick-access row and status bar take the rules Docs set when
+ * it took Word for Mac's ribbon, shared by every editor in
+ * @jianjioffice/ui (ribbon-metrics.ts, RIBBON-SPEC.md, tokens.css): one flat
+ * near-white band from title bar through ribbon to status bar, an 80px band
+ * (45px compact), 32px glyphs on 32px plates over two 13px caption lines,
+ * 24 x 22 plates round 18-20px glyphs on the format rows (22px rows 9px apart),
+ * 16px glyphs in the stacks, Word's dark 6 x 4 ⌄, grey hover / pressed plates,
+ * and a toggled-on control on the pressed plate keeping its own glyph colours.
+ * Office has no Markdown product, so nothing here is measured off a Microsoft
+ * app of its own: every number is Docs'.
+ * Kept in step with the Docs section "Pages-flavoured chrome" and after. */
+
+/* the band, the title bar and the status bar are one near-white band, as in
+   Docs (Word for Mac with its window frontmost); the canvas a step darker */
+:root {
+  --ribbon-frame-bg: #f5f5f5;
+  --canvas: #ececec;
+  --md-ribbon-rule: #cccccc;
+  --md-status-rule: #c1c1c1;
+  /* Word's ribbon ⌄ ink, darker than the glyph grey */
+  --md-caret-ink: #3a3a38;
+  /* status bar zoom: a uniform thin track and a white pill knob */
+  --md-zoom-track: #a8a8a8;
+  --md-zoom-knob: #ffffff;
+  --md-zoom-knob-shadow: 0 0 0 0.5px rgb(0 0 0 / 14%), 0 1px 2px rgb(0 0 0 / 22%);
+}
+
+[data-theme='dark'] {
+  /* the dark theme keeps the shared dark chrome (tokens.css) */
+  --ribbon-frame-bg: #1a1a1a;
+  --canvas: #2b2b2b;
+  --md-ribbon-rule: var(--toolbar-hairline);
+  --md-status-rule: var(--toolbar-hairline);
+  --md-caret-ink: #d6d6d6;
+  --md-zoom-track: #5c5c5c;
+  --md-zoom-knob: #cfcfcf;
+  --md-zoom-knob-shadow: 0 0 0 0.5px rgb(0 0 0 / 40%), 0 1px 2px rgb(0 0 0 / 45%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    --ribbon-frame-bg: #1a1a1a;
+    --canvas: #2b2b2b;
+    --md-ribbon-rule: var(--toolbar-hairline);
+    --md-status-rule: var(--toolbar-hairline);
+    --md-caret-ink: #d6d6d6;
+    --md-zoom-track: #5c5c5c;
+    --md-zoom-knob: #cfcfcf;
+    --md-zoom-knob-shadow: 0 0 0 0.5px rgb(0 0 0 / 40%), 0 1px 2px rgb(0 0 0 / 45%);
+  }
+}
+
+.ribbon {
+  border-bottom-color: var(--md-ribbon-rule);
+  /* toolbar text keeps macOS' native smoothing, as on the Docs ribbon: the
+     app-wide grayscale `antialiased` drew captions visibly thinner */
+  -webkit-font-smoothing: auto;
+}
+
+/* the flat band: no card, no shadow, the 80px band under the quick-access row */
+.ribbon-body {
+  margin: 0 8px 2px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* text boxes took the browser's Arial instead of the interface font */
+.ribbon input {
+  font-family: inherit;
+}
+
+/* ---- quick-access row (Docs' tab row, left) ----
+ * As tall as Docs' tab row (35.5px), so the band's bottom edge stands at the
+ * same height when the shell switches between a Docs and a Markdown tab. */
+.ribbon-tabs {
+  min-height: 35.5px;
+}
+
+.ribbon-tabs .qa-btn {
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.ribbon-tabs .qa-btn:not(:disabled) {
+  color: var(--toolbar-ink);
+}
+
+.ribbon-tabs .qa-btn:hover:not(:disabled) {
+  background: var(--toolbar-hover);
+}
+
+/* the 24-canvas save / undo / redo glyphs on the ribbon's 1.15px line */
+.ribbon-tabs .qa-btn svg[viewBox='0 0 24 24'] {
+  stroke-width: 1.725;
+}
+
+/* Find takes the row's ink like save / undo / redo beside it (the shared
+   glyph rule below would give it the text ink) */
+.ribbon-tabs .qa-btn .fl-icon {
+  display: block;
+  margin: 0 auto;
+  color: inherit;
+}
+
+/* ---- groups ---- */
+.ribbon-body .ribbon-group-items {
+  gap: 2px;
+}
+
+/* the same flexible cell as on the Docs ribbon: 16px where the band has room,
+   the rule in its middle and as tall as two icon rows (6px in from the band's
+   content edge); the only thing on the row that may shrink */
+.ribbon-body > .rb-sep {
+  flex: 0 1 16px;
+  width: auto;
+  min-width: 13px;
+  margin: 6px 0;
+  background: linear-gradient(var(--toolbar-divider), var(--toolbar-divider)) center / 1px 100%
+    no-repeat;
+}
+
+/* ---- glyphs: Fluent (fl-icon) and our line art (wd-icon) ----
+ * Fluent glyphs are filled, sized inline on the svg; the line art is the
+ * shared WordGlyph (1px line, colours from --wd-ico-*). Both draw in the
+ * near-black text ink, as Word's ribbon does. */
+.ribbon-body :is(.fl-icon, .wd-icon),
+.ribbon-tabs .fl-icon {
+  display: block;
+  flex: none;
+  margin: 0;
+  color: var(--text);
+}
+
+.ribbon-body .fl-icon,
+.ribbon-tabs .fl-icon,
+.status-bar .fl-icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+.ribbon-body .wd-icon {
+  overflow: visible;
+}
+
+/* the format rows' glyphs, letterforms and lists alike, in Docs' one ribbon
+   ink (--toolbar-ink), so the blue markers carry the shape */
+.ribbon-body .rb-icon > .wd-icon {
+  color: var(--toolbar-ink);
+}
+
+/* the line glyphs of the format rows: 16 units drawn at 18px, the optical
+   size of Fluent's 20px artboard beside them, on the same 1px line */
+.ribbon-body .rb-icon > .wd-icon[data-fl-size='16']:not([data-small]) {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 0.89 !important;
+}
+
+/* Docs draws Link only on its big Insert button (32 units); on our format row
+   the same drawing stands at the row's 18px size, its line held at 1px
+   (32 units at 18px = 1.78 units per px) */
+.ribbon-body .rb-icon > .wd-icon[data-fl-size='32'] {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 1.78 !important;
+}
+
+/* ---- big buttons: the 32px glyph plate over two caption lines ----
+ * 3px pad, the 32px plate, 5px, then a two-line caption block of 13px lines.
+ * Every glyph stands on one line and every caption's first line on one
+ * baseline; the button stands 3px under the band's centre, as on Docs. */
+.ribbon-body .rb-big {
+  position: relative;
+  top: 3px;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  color: var(--toolbar-label);
+}
+
+.ribbon-body .rb-big > span:not(.rb-big-icon) {
+  min-height: 26px;
+  font-size: 11px;
+  line-height: 13px;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.ribbon-body .rb-big-icon {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 4px;
+  border-radius: 5px;
+  color: var(--toolbar-ink);
+}
+
+.ribbon-body .rb-big:hover:not(:disabled) .rb-big-icon {
+  background: var(--toolbar-hover);
+}
+
+/* on: a view that is showing, a menu that is open */
+.ribbon-body .rb-big.active .rb-big-icon {
+  background: var(--toolbar-pressed);
+}
+
+.ribbon-body .rb-big:disabled {
+  opacity: 0.4;
+}
+
+/* a caption is never narrower than its longest word (Docs' two-line rule) */
+.ribbon:not(.ribbon-compact) .ribbon-body .rb-big > span:not(.rb-big-icon) {
+  min-width: min-content;
+  text-wrap: balance;
+}
+
+/* ---- Word's ⌄: 6 x 4px of ink on a ~1.5px line, darker than the glyph ---- */
+.ribbon-body .rb-caret-svg {
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  margin: 0;
+  color: var(--md-caret-ink);
+  stroke-width: 3.2;
+}
+
+.ribbon-body .rb-caret-svg path {
+  d: path('M6.94 8.98 12 15.02 17.06 8.98');
+}
+
+.ribbon-body .rb-big-icon > .rb-caret-svg {
+  margin-left: 4px;
+}
+
+/* ---- JianjiOffice AI: one split, glyph and ⌄ side by side ----
+ * Its caption is wider than its glyph, so the caption centres under both;
+ * the glyph button stays one target (display: contents keeps its glyph and
+ * caption inside it for clicks and :hover). */
+.ribbon-body .rb-ai-split {
+  position: relative;
+  top: 3px;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    'glyph caret'
+    'caption caption';
+  justify-content: center;
+  row-gap: 5px;
+  padding: 3px 7px;
+  anchor-name: --md-ai-split;
+  anchor-scope: --md-ai-split;
+}
+
+.ribbon-body .rb-ai-split > .rb-big {
+  display: contents;
+}
+
+/* without a box of its own the button's opacity dims nothing: while the
+   assistant is not ready, dim the glyph and the caption it holds */
+.ribbon-body .rb-ai-split > .rb-big:disabled > * {
+  opacity: 0.4;
+}
+
+.ribbon-body .rb-ai-split > .rb-big > .rb-big-icon {
+  grid-area: glyph;
+  margin: 0;
+  padding: 3px 4px;
+  border-radius: 5px;
+}
+
+.ribbon-body .rb-ai-split > .rb-big > span:not(.rb-big-icon) {
+  grid-area: caption;
+  justify-self: center;
+  color: var(--toolbar-label);
+}
+
+.ribbon-body .rb-ai-split > .rb-big-split-caret {
+  grid-area: caret;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  cursor: pointer;
+}
+
+/* The JianjiOffice mark is a solid brand badge, not a line glyph: full-strength
+   text ink, 24px inside the 32px plate */
+.ribbon-body .rb-ai-split .rb-big-icon > svg {
+  width: 24px;
+  height: 24px;
+  margin: 1px 2px;
+  color: var(--text);
+}
+
+/* as in Docs: only the half under the pointer lights up, on its own round
+   plate; the ⌄ stays pressed while its menu is open */
+.ribbon-body .rb-ai-split > .rb-big:hover:not(:disabled) .rb-big-icon,
+.ribbon-body .rb-ai-split > .rb-big-split-caret:hover:not(:disabled) {
+  background: var(--toolbar-hover);
+}
+
+.ribbon-body .rb-ai-split > .rb-big-split-caret.active,
+.ribbon-body .rb-ai-split > .rb-big-split-caret.active:hover:not(:disabled) {
+  background: var(--toolbar-pressed);
+}
+
+/* the entry opens and closes the AI pane, which shows for itself whether it is
+   open: no pressed plate while it is, only the hover plate */
+.ribbon-body .rb-ai-split > .rb-big.ai-entry.active:not(:hover) .rb-big-icon {
+  background: transparent;
+}
+
+.ribbon-body .rb-ai-split > .rb-big-split-caret:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* the ⌄ menu: the one-click AI actions in their brand glyphs, below the band
+   and above the page (fixed + anchored, so the band's scroll clip cannot cut it) */
+.md-ai-menu {
+  position: fixed;
+  position-anchor: --md-ai-split;
+  top: calc(anchor(bottom) + 4px);
+  left: anchor(left);
+  position-try-fallbacks: flip-inline;
+  position-visibility: anchors-visible;
+  z-index: 60;
+  min-width: 200px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: var(--md-pop-shadow);
+}
+
+.md-ai-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.md-ai-menu-item > svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--color-brand-secondary);
+}
+
+.md-ai-menu-item:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.md-ai-menu-item:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---- the format rows: Word's Font / Paragraph block ----
+ * Two 22px rows 9px apart (~31px centre to centre), 24 x 22 plates, the
+ * block-style field as wide as Word's font-name field. */
+.ribbon:not(.ribbon-compact) .ribbon-body .rb-font-group {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 9px;
+}
+
+.ribbon-body .rb-font-group > .rb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.ribbon-body .rb-icon {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 3px;
+  border-radius: 5px;
+  color: var(--toolbar-ink);
+}
+
+.ribbon-body .rb-icon:hover:not(:disabled) {
+  background: var(--toolbar-hover);
+}
+
+/* a toggled-on control sits on Word's grey pressed plate; the glyph keeps its
+   own ink and colours */
+.ribbon-body .rb-icon.active,
+.ribbon-body .rb-icon.active:hover:not(:disabled) {
+  background: var(--toolbar-pressed);
+  color: var(--toolbar-ink);
+}
+
+.ribbon-body .rb-icon:disabled {
+  opacity: 0.35;
+}
+
+.ribbon-body .rb-icon > :is(.fl-icon, .wd-icon) {
+  margin: 0 auto;
+}
+
+/* the block-style field: Word's font-name field, one flat white rounded box
+   with a hairline border, as tall as its row */
+.ribbon-body .rb-row > .rb-style.gs-dd {
+  flex: 1 1 0;
+  min-width: 112px;
+}
+
+.ribbon-body .rb-style .gs-dd-btn {
+  width: 100%;
+  height: 22px;
+  padding: 0 4px 0 6px;
+  border-color: var(--toolbar-field-border);
+  border-radius: 5px;
+  box-shadow: none;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.ribbon-body .rb-style .gs-dd-caret {
+  color: var(--md-caret-ink);
+}
+
+.ribbon-body .rb-style .gs-dd-caret svg {
+  width: 11px;
+  height: 11px;
+}
+
+.ribbon-body .rb-style .gs-dd-caret path {
+  stroke-width: 3.2;
+  d: path('M6.94 8.98 12 15.02 17.06 8.98');
+}
+
+/* ---- small captioned buttons, stacked ----
+ * Docs' secondary form: a 16px glyph, 5px, an 11px caption. Three to a column
+ * are 20px rows with no gap; a pair is two 22px rows 9px apart on the format
+ * rows' lines. */
+.ribbon-body .rb-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.ribbon:not(.ribbon-compact) .ribbon-body .rb-col.rb-pair {
+  gap: 9px;
+}
+
+.ribbon-body .rb-small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  height: 20px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 5px;
+  background: none;
+  color: var(--toolbar-label);
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ribbon-body .rb-pair > .rb-small {
+  height: 22px;
+}
+
+.ribbon-body .rb-small > :is(.fl-icon, .wd-icon) {
+  width: 16px;
+  height: 16px;
+}
+
+/* a 32-unit Docs glyph in a stack (Spelling) draws at 16px on the same 1px
+   line (32 units at 16px = 2 units per px), as Docs' collapsed stacks do */
+.ribbon-body .rb-small > .wd-icon[data-fl-size='32'] {
+  width: 16px !important;
+  height: 16px !important;
+  stroke-width: 2 !important;
+}
+
+.ribbon-body .rb-small:hover:not(:disabled) {
+  background: var(--toolbar-hover);
+}
+
+/* on: a pane that is showing, a switch that is set */
+.ribbon-body .rb-small.active,
+.ribbon-body .rb-small.active:hover:not(:disabled) {
+  background: var(--toolbar-pressed);
+}
+
+.ribbon-body .rb-small:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---- no scrollbar under the band: edge arrows instead ----
+ * (@jianjioffice/ui ribbon-edge-scroll). The collapse chevron owns the band's
+ * bottom corner on the side the band ends, so the arrow's plate stands just
+ * inside it instead of under it. */
+.ribbon > .ribbon-edge-end:dir(ltr),
+.ribbon > .ribbon-edge-start:dir(rtl) {
+  width: 62px;
+  padding-right: 26px;
+}
+
+.ribbon > .ribbon-collapse-btn {
+  border-radius: 5px;
+  color: var(--toolbar-label);
+}
+
+.ribbon > .ribbon-collapse-btn:hover {
+  background: var(--toolbar-hover);
+}
+
+/* ---- a band short of room (components/ribbon-fit.ts) ----
+ * Spacing gives first, one class on the band per step; then the groups take
+ * the shared Office steps (@jianjioffice/ui ribbon-group.css). Only horizontal
+ * values change here, so the band keeps its height and every row line. */
+
+/* step 1, tight: the band's inset, the big buttons' side padding, the gaps in
+   a group and the row gaps */
+.ribbon-body.ribbon-tight {
+  padding-inline: 6px;
+}
+
+.ribbon-body.ribbon-tight .rb-big,
+.ribbon-body.ribbon-tight .rb-ai-split {
+  padding-inline: 5px;
+}
+
+.ribbon-body.ribbon-tight .ribbon-group-items {
+  gap: 2px;
+}
+
+.ribbon-body.ribbon-tight .rb-font-group > .rb-row {
+  gap: 2px;
+}
+
+.ribbon-body.ribbon-tight > .rb-sep {
+  min-width: 8px;
+}
+
+/* step 2, snug: the cells between groups squeeze to 10px ink to ink, the last
+   room spacing can give before a group has to shrink. */
+.ribbon-body.ribbon-snug > .rb-sep {
+  min-width: 2px;
+}
+
+/* a group on its icons step: the small buttons stand as their glyphs alone */
+.ribbon-body .ribbon-group[data-fit='icons'] .rb-small {
+  position: relative;
+  padding-inline: 5px;
+}
+
+/* ---- compact density (⌥⌘K / Ctrl+Alt+K), as on the Docs ribbon ----
+ * Its own one-row layout on the 45px band, not a scaled-down band: big
+ * buttons stand as 22px glyphs on 24px plates with no caption, the format
+ * rows lie side by side, the stacks go icon-only in a row. Every command
+ * stays; the band scrolls sideways when the window is short of room. */
+.ribbon-compact .ribbon-body {
+  height: 45px;
+  padding-top: 5px;
+  padding-bottom: 1px;
+}
+
+.ribbon-compact .ribbon-group {
+  padding: 0 3px;
+}
+
+.ribbon-compact .ribbon-body .rb-big,
+.ribbon-compact .ribbon-body .rb-ai-split {
+  top: 0;
+  gap: 0;
+  padding: 2px 5px;
+}
+
+.ribbon-compact .ribbon-body .rb-big-icon {
+  min-height: 24px;
+  padding: 1px 3px;
+}
+
+.ribbon-compact .ribbon-body .rb-big-icon > :is(.fl-icon, .wd-icon)[data-fl-size='32'] {
+  width: 22px !important;
+  height: 22px !important;
+  stroke-width: 1.45 !important;
+}
+
+.ribbon-compact .ribbon-body .rb-ai-split {
+  grid-template-areas: 'glyph caret';
+  row-gap: 0;
+}
+
+.ribbon-compact .ribbon-body .rb-ai-split .rb-big-icon > svg {
+  width: 20px;
+  height: 20px;
+  margin: 1px;
+}
+
+.ribbon-compact .ribbon-body .rb-big > span:not(.rb-big-icon),
+.ribbon-compact .ribbon-body .rb-small > .rb-small-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ribbon-compact .ribbon-body .rb-font-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 3px;
+}
+
+.ribbon-compact .ribbon-body .rb-col {
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+}
+
+.ribbon-compact .ribbon-body .rb-small {
+  position: relative;
+  height: 24px;
+  padding: 0 4px;
+}
+
+.ribbon-compact .ribbon-body > .rb-sep {
+  margin: 4px 0;
+}
+
+/* ---- status bar: Word for Mac's metrics, as on Docs ----
+ * A 27px bar under a 1px hairline (28px box) on the same near-white band,
+ * 12px text, 25px side insets and ~22px between readouts; thin - / + either
+ * side of a 100px, 4px-thick uniform track with a white 18 x 14 pill knob. */
+.status-bar {
+  height: 28px;
+  padding: 0 23px 0 25px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--ribbon-frame-bg);
+  border-top-color: var(--md-status-rule);
+}
+
+.status-item {
+  margin-right: 22px;
+}
+
+.status-right {
+  gap: 0;
+}
+
+.status-save {
+  margin-right: 16px;
+}
+
+.zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 22px;
+  padding: 0;
+  border-radius: 4px;
+  color: var(--text-secondary);
+}
+
+.zoom-btn:hover:not(:disabled) {
+  background: var(--toolbar-hover);
+}
+
+.zoom-slider {
+  appearance: none;
+  width: 100px;
+  height: 22px;
+  margin: 0 2px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.zoom-slider:focus {
+  outline: none;
+}
+
+.zoom-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--md-zoom-track);
+}
+
+.zoom-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 7px;
+  background: var(--md-zoom-knob);
+  box-shadow: var(--md-zoom-knob-shadow);
+}
+
+.zoom-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.zoom-value {
+  min-width: 38px;
+  margin-left: 6px;
+  text-align: center;
+}
+
+/* ---- ribbon menus (Document theme, Paper size): Docs' menu ----
+ * Docs' drop-down frame (6px corners, the strong hairline, 4px inset) and
+ * rows (13px text on 4px plates, the --hover tint), the current item marked
+ * by Docs' check in a leading 28px slot, as in Docs' font name and size
+ * menus, not by a brand-coloured label. */
+.md-theme-menu {
+  padding: 4px;
+  border-color: var(--border-strong);
+  border-radius: 6px;
+  box-shadow: var(--md-pop-shadow);
+}
+
+.md-theme-item,
+.md-theme-action {
+  position: relative;
+  justify-content: flex-start;
+  padding: 6px 16px 6px 28px;
+  border-radius: 4px;
+}
+
+.md-theme-item:hover,
+.md-theme-action:hover {
+  background: var(--hover);
+}
+
+.md-theme-item.on {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.md-theme-check {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  display: flex;
+  translate: 0 -50%;
+  color: var(--text);
+}
+
+.md-theme-section {
+  padding: 8px 16px 3px 28px;
+}
+
+/* ---- AI pane edges, as on the Docs and Sheets chrome ----
+ * The pane is a white reading surface; its outer edge and the rule under
+ * its header are the chrome's hairline. */
+.copilot {
+  border-left-color: var(--toolbar-hairline);
+  border-right-color: var(--toolbar-hairline);
+}
+
+.copilot .ai-panel-header {
+  border-bottom-color: var(--toolbar-hairline);
+}
+
+/* ---- the JianjiOffice entry holds still across editors ----
+ * It leads the band in every editor, so switching tabs must not move it: a
+ * tight band keeps the entry's own inset, and compact density draws the mark
+ * at 20px on the same spot everywhere. Change these numbers in all six. */
+.ribbon:not(.ribbon-compact) .ribbon-body.ribbon-tight {
+  padding-inline-start: 12px;
+}
+
+.ribbon:not(.ribbon-compact) .ribbon-body.ribbon-tight .rb-ai-split {
+  padding-inline: 7px;
+}
+
+/* the other editors' bottom inset, so the compact row centres on one line */
+.ribbon-compact .ribbon-body {
+  padding-bottom: 6px;
+}
+
+.ribbon-compact .ribbon-body .rb-split-wrap.rb-ai-split {
+  top: 0;
+  row-gap: 0;
+  padding: 2px 5px;
+}
+
+.ribbon-compact .ribbon-body .rb-ai-split > .rb-big.ai-entry > .rb-big-icon {
+  min-height: 24px;
+  margin: 0;
+  padding: 1px 3px;
+}
+
+.ribbon-compact .ribbon-body .rb-ai-split > .rb-big.ai-entry > .rb-big-icon > svg {
+  width: 20px;
+  height: 20px;
+  margin: 0 2px;
+}
+
+.ribbon-compact .ribbon-body .rb-ai-split.rb-big-split > .rb-big-split-caret {
+  align-self: stretch;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}

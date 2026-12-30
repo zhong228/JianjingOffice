@@ -1,0 +1,49 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    // Pin resolution to this repo's workspace sources (avoids stale types when node_modules links point elsewhere)
+    "baseUrl": ".",
+    "paths": {
+      "@jianjioffice/pptx-engine": ["../../packages/pptx-engine/src/index.ts"],
+      "@jianjioffice/pptx-engine/table-grid": ["../../packages/pptx-engine/src/table-grid.ts"],
+      "@jianjioffice/pptx-engine/identity": ["../../packages/pptx-engine/src/identity.ts"],
+      "@jianjioffice/pptx-engine/named-action": ["../../packages/pptx-engine/src/named-action.ts"],
+      "@jianjioffice/pptx-engine/transition-kinds": [
+        "../../packages/pptx-engine/src/transition-kinds.ts"
+      ],
+      "@jianjioffice/pptx-engine/background-promote": [
+        "../../packages/pptx-engine/src/background-promote.ts"
+      ],
+      "@jianjioffice/pptx-engine/chart-subkind": ["../../packages/pptx-engine/src/chart-subkind.ts"],
+      "@jianjioffice/pptx-ops": ["../../packages/pptx-ops/src/index.ts"],
+      "@jianjioffice/pptx-ops/op-docs": ["../../packages/pptx-ops/src/op-docs.ts"],
+      "@jianjioffice/pptx-ops/font-size": ["../../packages/pptx-ops/src/font-size.ts"],
+      "@jianjioffice/pptx-render": ["../../packages/pptx-render/src/index.ts"],
+      "@jianjioffice/pipelines/slides": ["../../packages/pipelines/src/slides/index.ts"],
+      "@jianjioffice/pipelines/slides/layout-audit": [
+        "../../packages/pipelines/src/slides/layout-audit.ts"
+      ],
+      "@jianjioffice/pipelines/slides/design-parts": [
+        "../../packages/pipelines/src/slides/design-parts.ts"
+      ],
+      "@jianjioffice/pipelines/slides/prompts": ["../../packages/pipelines/src/slides/prompts.ts"],
+      "@jianjioffice/pipelines/slides/page-patch": [
+        "../../packages/pipelines/src/slides/page-patch.ts"
+      ],
+      "@jianjioffice/pipelines/slides/deck-style": [
+        "../../packages/pipelines/src/slides/deck-style.ts"
+      ],
+      "@jianjioffice/pipelines/slides/outline": ["../../packages/pipelines/src/slides/outline.ts"],
+      "@jianjioffice/pipelines/slides/font-resolve": [
+        "../../packages/pipelines/src/slides/font-resolve.ts"
+      ],
+      "@jianjioffice/docx-engine/metafile": ["../../packages/docx-engine/src/metafile.ts"],
+      "@jianjioffice/docx-engine/math": ["../../packages/docx-engine/src/math.ts"],
+      "@jianjioffice/electron-utils": ["../../packages/electron-utils/src/index.ts"]
+    }
+  },
+  "include": ["src", "tests", "electron.vite.config.ts", "vitest.config.ts"]
+}

@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "paths": {
+      "@jianjioffice/pptx-engine": ["../pptx-engine/src/index.ts"],
+      "@jianjioffice/pptx-engine/table-grid": ["../pptx-engine/src/table-grid.ts"],
+      "@jianjioffice/pptx-engine/identity": ["../pptx-engine/src/identity.ts"],
+      "@jianjioffice/pptx-engine/background-promote": ["../pptx-engine/src/background-promote.ts"],
+      "@jianjioffice/pptx-engine/chart-subkind": ["../pptx-engine/src/chart-subkind.ts"],
+      "@jianjioffice/pptx-render": ["../pptx-render/src/index.ts"]
+    }
+  },
+  "include": ["src", "tests", "vitest.config.ts", "../pptx-render/src/bidi-js.d.ts"]
+}

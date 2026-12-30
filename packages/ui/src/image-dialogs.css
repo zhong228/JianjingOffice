@@ -1,0 +1,224 @@
+/* Shared picture dialogs (crop / remove background), in the look of dialog.css but drawn here in
+   full, for apps that do not load it. Chrome only: the picture itself stays document data. */
+
+.gs-imgdlg-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gs-imgdlg {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 580px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 48px);
+  padding: 18px 24px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--dlg-shadow);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.gs-imgdlg-title {
+  flex: none;
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* a short window scrolls this part; the 4px leave room for a focus ring */
+.gs-imgdlg-body {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  margin: 0 -4px;
+  padding: 4px;
+  overflow-y: auto;
+}
+
+.gs-imgdlg-stage {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 160px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gs-imgdlg-cutout {
+  max-width: 100%;
+  max-height: max(80px, min(520px, 100vh - 288px));
+}
+
+.gs-imgdlg-stage.failed {
+  box-shadow: 0 0 0 1px var(--dlg-error);
+}
+
+.gs-imgdlg-dim {
+  position: absolute;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+/* one line, always there: 2px under the edge around the preview, 6px clear of the row below. The
+   margins take the gap of the body back. */
+.gs-imgdlg-error-slot {
+  flex: none;
+  height: 14px;
+  margin: -9px 0 -6px;
+}
+
+/* the hint has 2px of its own above its letters */
+.gs-imgdlg-error-slot:has(+ .gs-imgdlg-hint) {
+  margin-bottom: -9px;
+}
+
+.gs-imgdlg-error {
+  margin: 0;
+  color: var(--dlg-error);
+  font-size: 12px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+/* the same line about a result that can still be applied */
+.gs-imgdlg-note {
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.gs-imgdlg-dim,
+.gs-imgdlg-hint {
+  color: var(--text-dim);
+}
+
+.gs-imgdlg-hint {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.gs-imgdlg-slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -3px;
+}
+
+.gs-imgdlg-slider > span {
+  white-space: nowrap;
+}
+
+.gs-imgdlg-slider input {
+  flex: 1;
+  min-width: 0;
+}
+
+.gs-imgdlg-slider-value {
+  min-width: 24px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.gs-imgdlg-crop-view {
+  position: relative;
+  user-select: none;
+}
+
+.gs-imgdlg-crop-view img {
+  display: block;
+}
+
+.gs-imgdlg-shade {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.gs-imgdlg-crop-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1.5px solid var(--dlg-input-focus);
+  cursor: move;
+}
+
+.gs-imgdlg-handle {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--dlg-input-focus);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.gs-imgdlg-handle:focus-visible {
+  outline: 2px solid var(--dlg-input-focus);
+  outline-offset: 1px;
+}
+
+.gs-imgdlg-actions {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.gs-imgdlg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 8px;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gs-imgdlg-btn:hover:not(:disabled) {
+  background: var(--color-bg-subtle);
+}
+
+.gs-imgdlg-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--dlg-focus-ring);
+}
+
+.gs-imgdlg-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.gs-imgdlg-btn.primary {
+  min-width: 68px;
+  border-color: var(--color-btn-primary);
+  background: var(--color-btn-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.gs-imgdlg-btn.primary:hover:not(:disabled) {
+  border-color: var(--color-btn-primary-hover);
+  background: var(--color-btn-primary-hover);
+}

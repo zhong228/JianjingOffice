@@ -1,0 +1,129 @@
+<p align="center">
+  <picture>
+    <source srcset="docs/assets/readme/hero-dark.webp" media="(prefers-color-scheme: dark)">
+    <img src="docs/assets/readme/hero.webp" alt="简极Office — 极简、高效、本地优先的开源 AI 办公套件" width="100%">
+  </picture>
+</p>
+
+<h1 align="center">简极Office</h1>
+
+<p align="center"><b>以简驭繁，让文档创作回归纯粹。</b><br>
+一套完全开源、本地优先的桌面办公套件，面向文档、表格、演示、PDF、Markdown 与 HTML 的统一编辑体验。</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+  <a href="https://github.com/zhong228/Jianjioffice/releases/latest"><img src="https://img.shields.io/github/v/release/zhong228/Jianjioffice" alt="Latest release"></a>
+  <a href="https://github.com/zhong228/Jianjioffice/stargazers"><img src="https://img.shields.io/github/stars/zhong228/Jianjioffice?style=flat" alt="GitHub stars"></a>
+  <a href="README.en.md"><b>English</b></a> ·
+  <a href="#快速开始"><b>快速开始</b></a> ·
+  <a href="#功能特性"><b>功能特性</b></a> ·
+  <a href="#参与开发"><b>参与开发</b></a>
+</p>
+
+---
+
+## 关于简极Office
+
+**简极Office（JianjiOffice）** 是一个独立演进的开源办公软件项目，目标是提供一套轻量、克制、可自主掌控的桌面办公工具：
+
+- **本地优先**：文档在你的设备上打开、编辑与保存，不依赖云端账号，也不强制绑定任何在线服务。
+- **格式兼容**：直接读写 `.docx`、`.xlsx`、`.pptx`，并支持 PDF、Markdown、HTML 与白板；仅重写实际修改的部分，尽量保留原有格式与兼容性。
+- **自带 AI 能力**：可在设置中接入你自己的模型服务商（OpenAI、Anthropic、Gemini、DeepSeek、Kimi、GLM、Qwen、本地兼容端点等），不设置平台账号、不消耗平台积分。
+- **面向自动化**：提供 `jianjioffice` 命令行工具与 MCP 服务，便于脚本和 AI 助手批量创建、转换与编辑真实办公文件。
+- **开放可扩展**：基于 Apache-2.0 许可，代码、技能与国际化文案均可自由定制与二次开发。
+
+> 本项目为后续持续延展开发的基础版本。我们会在保持格式兼容性、本地优先与开源许可的前提下，逐步打磨更简洁的交互与更贴合中文办公场景的能力。
+
+## 功能特性
+
+| 模块 | 能力 |
+| --- | --- |
+| **文档 Docs** | 富文本排版、表格、脚注、样式与修订，原生 `.docx` 读写 |
+| **表格 Sheets** | 公式计算、单元格样式、图表与批量数据处理，原生 `.xlsx` 读写 |
+| **演示 Slides** | 幻灯片编排、母版与元素编辑，原生 `.pptx` 读写 |
+| **PDF** | 阅读、批注、表单与格式转换 |
+| **Markdown / HTML** | 所见即所得编辑、主题与导出 |
+| **白板 Whiteboard** | 自由画布与图形协作 |
+| **AI 助手** | 自带 API Key（BYOK），支持文档内容感知与可审阅的编辑 |
+| **命令行 / MCP** | `jianjioffice` CLI 与 MCP 工具，面向自动化与智能体工作流 |
+
+支持 macOS、Windows 与 Linux 桌面平台。
+
+## 快速开始
+
+### 安装发行版
+
+从 [Releases](https://github.com/zhong228/Jianjioffice/releases) 下载对应平台的安装包（macOS `.dmg`、Windows `.exe`、Linux `.AppImage` / `.deb`）。
+
+### 从源码构建
+
+需要 Node.js `>= 22.12.0` 与 npm `>= 10`：
+
+```bash
+git clone https://github.com/zhong228/Jianjioffice.git
+cd Jianjioffice
+npm install
+npm run dev          # 启动开发模式
+```
+
+构建桌面应用与全部工作区：
+
+```bash
+npm run build:all
+npm run shell        # 启动 Electron 桌面外壳
+```
+
+打包发行版：
+
+```bash
+npm run dist:mac
+npm run dist:win
+npm run dist:linux
+```
+
+### 命令行
+
+```bash
+jianjioffice --help
+jianjioffice --version
+```
+
+首次打开桌面应用后，在 **设置 → AI 模型** 中填写你自己的 API Key 即可启用 AI 功能；不填写也能正常使用全部本地编辑能力。
+
+## 目录结构
+
+```text
+apps/         桌面外壳（shell）与各编辑模块（docs / sheets / slides / pdf / markdown / html / whiteboard）
+packages/     文档引擎、AI provider、国际化、UI 组件、CLI 等共享工作区
+skills/       面向 AI 助手的技能定义
+packaging/    Flatpak、Docker、Nix 等打包配置
+tools/        构建、校验与质量检查脚本
+e2e/          端到端测试
+docs/         设计与开发文档
+```
+
+技术标识统一为 `jianjioffice`：npm 工作区 `@jianjioffice/*`、CLI 命令 `jianjioffice`、应用 ID `com.jianjioffice.app`。
+
+## 参与开发
+
+欢迎提交 Issue 与 Pull Request。开始之前请阅读：
+
+- [贡献指南 CONTRIBUTING.md](CONTRIBUTING.md)
+- [行为准则 CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- [安全说明 SECURITY.md](SECURITY.md)
+- [隐私说明 PRIVACY.md](PRIVACY.md)
+
+常用校验命令：
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run check:theme-colors
+```
+
+## 许可证
+
+本项目遵循 **[Apache License 2.0](LICENSE)** 开源许可发布。
+
+关于代码来源与第三方组件归属，请查看 [NOTICE](NOTICE)。简极Office 是独立的产品名称与视觉标识，不使用任何上游项目的商标。
