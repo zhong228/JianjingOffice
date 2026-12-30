@@ -200,8 +200,15 @@ export function CloudSyncPane() {
     setError(null)
     setNotice(null)
     try {
-      setStatus(await api.syncNow())
-      setNotice('同步完成')
+      const next = await api.syncNow()
+      setStatus(next)
+      if (next.error) setError(next.error)
+      else
+        setNotice(
+          next.syncedFiles > 0
+            ? `同步完成，本次处理 ${next.syncedFiles} 个文件`
+            : '同步完成，当前没有待上传或更新的文件',
+        )
     } catch (err) {
       setError(err instanceof Error ? err.message : '同步失败，请稍后重试')
     } finally {

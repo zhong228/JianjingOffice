@@ -64,6 +64,8 @@ interface StoredConfig {
   lastSyncAt: number
   syncedFiles: number
   lastLocalNames: string[]
+  /** Files opened outside the sync folder that the user expects to sync too */
+  trackedPaths: string[]
   lastSynced: Record<string, { localMtimeMs: number; remoteMtimeMs: number; sizeBytes: number }>
 }
 
@@ -90,6 +92,7 @@ function defaultConfig(): StoredConfig {
     lastSyncAt: 0,
     syncedFiles: 0,
     lastLocalNames: [],
+    trackedPaths: [],
     lastSynced: {},
   }
 }
@@ -146,6 +149,21 @@ function scanLocalFiles(dir: string): LocalFileInfo[] {
       result.push({ name, path, mtimeMs: st.mtimeMs, sizeBytes: st.size })
     } catch {
       // File is being written or vanished; skip this pass
+    }
+  }
+  return result
+}
+
+function scanTrackedFiles(paths: readonly string[]): LocalFileInfo[] {
+  const result: LocalFileInfo[] = []
+  for (const path of paths) {
+    if (!isAbsolutePath(path) || !isSyncableFile(basename(path))) continue
+    try {
+      const st = statSync(path)
+      if (!st.isFile()) continue
+      result.push({ name: basename(path), path, mtimeMs: st.mtimeMs, sizeBytes: st.size })
+    } catch {
+      // The file was moved or deleted; drop it from the next sync pass
     }
   }
   return result
@@ -267,12 +285,20 @@ export class CloudSyncService {
     }, SYNC_DEBOUNCE_MS)
   }
 
-  /** Called when a document opens: records open order and prioritizes those files on upload */
+  /** Called when a document opens: records open order and includes outside files in sync */
   notifyDocumentOpened(path: string): void {
-    const dir = this.localDir
-    if (!path.startsWith(dir + '\\') && !path.startsWith(dir + '/')) return
     const name = basename(path)
     if (!isSyncableFile(name)) return
+    const dir = this.localDir
+    const inside = path.startsWith(dir + '\\') || path.startsWith(dir + '/')
+    if (!inside) {
+      if (this.config.mode === 'local') return
+      this.config.trackedPaths = [
+        path,
+        ...this.config.trackedPaths.filter((p) => p !== path),
+      ].slice(0, 200)
+      saveConfig(this.config)
+    }
     this.openOrder = [name, ...this.openOrder.filter((n) => n !== name)].slice(0, 40)
     this.scheduleSync()
   }
@@ -280,7 +306,14 @@ export class CloudSyncService {
   /** Called after a local delete: the next sync restores the same file from the cloud */
   notifyDocumentDeleted(path: string): void {
     const dir = this.localDir
-    if (!path.startsWith(dir + '\\') && !path.startsWith(dir + '/')) return
+    const inside = path.startsWith(dir + '\\') || path.startsWith(dir + '/')
+    if (!inside) {
+      if (this.config.trackedPaths.includes(path)) {
+        this.config.trackedPaths = this.config.trackedPaths.filter((p) => p !== path)
+        saveConfig(this.config)
+      }
+      return
+    }
     const name = basename(path)
     if (!isSyncableFile(name)) return
     this.pendingPullNames = [...new Set([...this.pendingPullNames, name])]
@@ -577,6 +610,13 @@ export class CloudSyncService {
         remoteItems.filter((item) => !item.isDir).map((item) => [item.name, item]),
       )
       const localFiles = scanLocalFiles(this.localDir)
+      const localNames = new Set(localFiles.map((f) => f.name))
+      for (const extra of scanTrackedFiles(this.config.trackedPaths)) {
+        if (!localNames.has(extra.name)) {
+          localFiles.push(extra)
+          localNames.add(extra.name)
+        }
+      }
       const localMap = new Map(localFiles.map((f) => [f.name, f]))
       const replaceExisting = this.config.mode === 'guangya'
       let count = 0

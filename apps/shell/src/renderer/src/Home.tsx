@@ -35,7 +35,6 @@ import { ConfirmDialog } from './ConfirmDialog'
 import type { SettingsTarget } from './SettingsModal'
 import { skillUpdateDue } from './skill-update'
 import { onFilesChanged } from './file-events'
-import { PersonIcon } from './PersonIcon'
 
 const SettingsModal = lazy(() =>
   import('./SettingsModal').then((m) => ({ default: m.SettingsModal })),
@@ -777,15 +776,39 @@ const LOGIN_POLL_MS = 2500
 /** fallback deadline when the CLI does not report expires_in (device codes live ~300s) */
 const LOGIN_MAX_WAIT_MS = 300_000
 
+function CloudStatusIcon({ state }: { state: 'ok' | 'syncing' | 'error' | 'idle' }) {
+  return (
+    <svg className={`cloud-status-svg is-${state}`} width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M6.6 18.4h10.8a4.1 4.1 0 0 0 .5-8.17A6.1 6.1 0 0 0 6.9 9.1 4.65 4.65 0 0 0 6.6 18.4Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+      {state === 'ok' && (
+        <path d="m9.4 14.1 2 2 3.4-3.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+      {state === 'error' && (
+        <path d="M12 11.4v3.2M12 17.1h.01" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+      )}
+      {state === 'syncing' && (
+        <path d="M12 11.2a3.2 3.2 0 0 1 3.1 3.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      )}
+    </svg>
+  )
+}
+
 function AccountEntry({
   onStatusChange,
   onFileSearchSettingsChange,
   openRequest,
+  cloudStatus,
 }: {
   onStatusChange?: (status: AccountStatus | null) => void
   onFileSearchSettingsChange?: () => void
   /** a fresh object per request: the home list asks to open the modal on a given block */
   openRequest?: SettingsTarget | null
+  cloudStatus?: CloudSyncStatus | null
 }) {
   const { t } = useI18n()
   const [status, setStatus] = useState<AccountStatus | null>(null)
@@ -878,9 +901,6 @@ function AccountEntry({
     return () => clearInterval(timer)
   }, [waiting, loginNonce])
 
-  const loggedIn = status?.loggedIn ?? false
-  const email = status?.email ?? ''
-  const initial = email ? email[0].toUpperCase() : loggedIn ? 'G' : '?'
   const errorText = loginError
     ? {
         timeout: t('loginTimeout'),
@@ -942,6 +962,23 @@ function AccountEntry({
   useEffect(() => {
     if (openRequest) openSettings(openRequest)
   }, [openRequest, openSettings])
+
+  const cloudIconState: 'ok' | 'syncing' | 'error' | 'idle' =
+    cloudStatus?.error
+      ? 'error'
+      : cloudStatus?.syncing
+        ? 'syncing'
+        : cloudStatus && cloudStatus.mode !== 'local'
+          ? 'ok'
+          : 'idle'
+  const cloudTip =
+    cloudIconState === 'error'
+      ? '云同步异常 · 点击处理'
+      : cloudIconState === 'syncing'
+        ? '正在同步…'
+        : cloudIconState === 'ok'
+          ? '云同步正常 · 点击管理'
+          : '开启云同步 · 点击设置'
 
   return (
     <div className="account-entry">
@@ -1034,18 +1071,10 @@ function AccountEntry({
         onClick={handleClick}
         aria-haspopup="dialog"
         aria-expanded={settingsOpen}
-        data-tip={
-          loggedIn
-            ? email || t('loggedInJianjiOffice')
-            : waiting
-              ? t('waitingLogin')
-              : t('settings')
-        }
-        aria-label={t('settings')}
+        data-tip={cloudTip}
+        aria-label={cloudTip}
       >
-        <span
-          className={`account-avatar${loggedIn ? ' logged-in' : ''}${waiting ? ' waiting' : ''}`}
-        >
+        <span className={`account-avatar cloud-${cloudIconState}${waiting ? ' waiting' : ''}`}>
           {waiting ? (
             <svg
               className="account-spinner"
@@ -1066,10 +1095,8 @@ function AccountEntry({
                 strokeLinecap="round"
               />
             </svg>
-          ) : loggedIn ? (
-            initial
           ) : (
-            <PersonIcon className="account-avatar-person" />
+            <CloudStatusIcon state={cloudIconState} />
           )}
           {skillUpdate && (
             <span className="account-badge" role="img" aria-label={t('intgUpdateDue')} />
@@ -1077,17 +1104,15 @@ function AccountEntry({
         </span>
         <span className="account-text">
           <span className="account-name">
-            {loggedIn
-              ? email
-                ? email.split('@')[0]
-                : t('loggedIn')
-              : waiting
-                ? t('waitingShort')
-                : t('settings')}
+            {waiting ? t('waitingShort') : t('settings')}
           </span>
-          {!loggedIn && !waiting && errorText && (
-            <span className="account-sub error">{errorText}</span>
-          )}
+          {cloudIconState === 'error' ? (
+            <span className="account-sub error">云同步异常 · 点击处理</span>
+          ) : cloudIconState === 'ok' ? (
+            <span className="account-sub">云同步正常</span>
+          ) : cloudIconState === 'syncing' ? (
+            <span className="account-sub">正在同步…</span>
+          ) : null}
         </span>
         <svg
           className="account-chevron"
@@ -3580,16 +3605,22 @@ export function Home() {
                 : t('setSecCloudSync')}
             </strong>
             <small>
-              {cloudStatus?.mode === 'webdav' || cloudStatus?.mode === 'guangya'
-                ? cloudStatus.syncing
-                  ? '正在同步…'
-                  : '已连接 · 点击管理'
-                : '连接云盘，换电脑也能接着写'}
+              {cloudStatus?.error
+                ? '同步异常 · 点击处理'
+                : cloudStatus?.mode === 'webdav' || cloudStatus?.mode === 'guangya'
+                  ? cloudStatus.syncing
+                    ? '正在同步…'
+                    : '已连接 · 点击管理'
+                  : '连接云盘，换电脑也能接着写'}
             </small>
           </span>
           <span
             className={`sidebar-cloud-dot${
-              cloudStatus?.mode === 'webdav' || cloudStatus?.mode === 'guangya' ? ' on' : ''
+              cloudStatus?.error
+                ? ' err'
+                : cloudStatus?.mode === 'webdav' || cloudStatus?.mode === 'guangya'
+                  ? ' on'
+                  : ''
             }`}
           />
         </button>
@@ -3599,6 +3630,7 @@ export function Home() {
           onStatusChange={handleAccountStatus}
           onFileSearchSettingsChange={() => setRerankSettingsTick((n) => n + 1)}
           openRequest={settingsRequest}
+          cloudStatus={cloudStatus}
         />
       </aside>
       <div className="sidebar-resizer" onPointerDown={onSidebarResizeStart} />

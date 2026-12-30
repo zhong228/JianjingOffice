@@ -3450,3 +3450,43 @@ button.kb-ask-card-name:hover {
 .sidebar-cloud-dot.on {
   background: var(--status-success, var(--jj-blue));
 }
+
+/* Cloud status avatar: blue linked cloud when healthy, red when sync fails */
+.account-avatar.cloud-ok,
+.account-avatar.cloud-syncing {
+  background: var(--jj-blue-soft);
+  color: var(--jj-blue);
+}
+
+.account-avatar.cloud-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.account-avatar.cloud-idle {
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+}
+
+.cloud-status-svg {
+  display: block;
+}
+
+.cloud-status-svg.is-syncing {
+  animation: cloud-sync-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes cloud-sync-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.sidebar-cloud-dot.err {
+  background: var(--danger);
+}
