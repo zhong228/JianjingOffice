@@ -143,11 +143,11 @@ describe('Show Markup → Balloons', () => {
     expect([...balloonRevKinds('revisions')]).toEqual(['del', 'fmt'])
     expect([...balloonRevKinds('comments')]).toEqual(['fmt'])
     expect([...balloonRevKinds('inline')]).toEqual([])
-    expect(loadBalloonMode()).toBe('comments')
+    expect(loadBalloonMode()).toBe('revisions')
     localStorage.setItem('aidocs.balloonMode', 'inline')
     expect(loadBalloonMode()).toBe('inline')
     localStorage.setItem('aidocs.balloonMode', 'bogus')
-    expect(loadBalloonMode()).toBe('comments')
+    expect(loadBalloonMode()).toBe('revisions')
     const root = document.createElement('div')
     expect(currentBalloonMode(root)).toBeNull()
     root.dataset.balloons = 'revisions'

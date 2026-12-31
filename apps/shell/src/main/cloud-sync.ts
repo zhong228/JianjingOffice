@@ -2,7 +2,17 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 
 import { basename, dirname, join } from 'node:path'
-import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell, webContents } from 'electron'
+import {
+  app,
+  BrowserWindow,
+  dialog,
+  ipcMain,
+  safeStorage,
+  shell,
+  webContents,
+  WebContents,
+  WebContentsView,
+} from 'electron'
 import {
   configuredDefaultSaveDir,
   DEFAULT_SAVE_DIR_KEY,
@@ -241,6 +251,9 @@ export class CloudSyncService {
   private sessionTokens: GuangyaTokens | null = null
   private smsSession: { phone: string; session: GuangyaSmsSession; createdAt: number } | null = null
   private webWindow: BrowserWindow | null = null
+  /** opens the drive web app inside the main window (the cloud tab); the
+   *  popup below stays as the fallback when no tab manager is attached */
+  tabOpener: ((url: string) => void) | null = null
   /** Throttle automatic re-authentication after a network drop invalidates the token */
   private autoReauthAt = 0
 
@@ -571,22 +584,57 @@ export class CloudSyncService {
   }
 
   /** Keep the embedded web client on the exact same device identity as our API calls. */
-  private injectWebFingerprint(win: BrowserWindow): void {
+  private injectWebFingerprint(wc: WebContents): void {
     const deviceSign = decryptSecret(this.config.deviceSignEnc)
     const webDeviceId = this.config.webDeviceId
-    if (!deviceSign || !webDeviceId || win.webContents.isDestroyed()) return
+    if (!deviceSign || !webDeviceId || wc.isDestroyed()) return
     const script = `localStorage.setItem('deviceid', ${JSON.stringify(deviceSign)});localStorage.setItem('swangpan_web_device_id', ${JSON.stringify(webDeviceId)});`
     let injected = false
-    win.webContents.on('did-finish-load', () => {
-      if (injected || win.webContents.isDestroyed()) return
+    wc.on('did-finish-load', () => {
+      if (injected || wc.isDestroyed()) return
       injected = true
-      void win.webContents
+      void wc
         .executeJavaScript(script)
         .then(() => {
-          if (!win.isDestroyed()) win.webContents.reload()
+          if (!wc.isDestroyed()) wc.reload()
         })
         .catch(() => {})
     })
+  }
+
+  /** the web-app URL of the synced cloud folder, or the web root as a fallback */
+  private async cloudWebUrl(): Promise<string> {
+    if (this.config.mode !== 'guangya') return GUANGYA_WEB_URL
+    const guangyaClient =
+      this.client() instanceof GuangyaCloudClient ? (this.client() as GuangyaCloudClient) : null
+    if (!guangyaClient) return GUANGYA_WEB_URL
+    try {
+      const folderId = await guangyaClient.cloudFolderId(CLOUD_FOLDER_NAME)
+      return `${GUANGYA_WEB_URL.replace(/\/+$/, '')}/home/all/${folderId}-${encodeURIComponent(CLOUD_FOLDER_NAME)}`
+    } catch {
+      // token/network hiccup: the web root still opens, where the user can sign in
+      return GUANGYA_WEB_URL
+    }
+  }
+
+  /**
+   * A WebContentsView for the cloud-drive tab: the web app runs in the main
+   * window (no popup), shares the web session and device identity, and keeps
+   * capturing fresh sign-in tokens exactly like the popup used to.
+   */
+  createWebTabView(url: string): WebContentsView {
+    const view = new WebContentsView({
+      webPreferences: {
+        sandbox: true,
+        contextIsolation: true,
+        nodeIntegration: false,
+        partition: 'persist:jianjingoffice-guangya-web',
+      },
+    })
+    this.injectWebFingerprint(view.webContents)
+    this.watchWebLoginCapture(view.webContents)
+    void view.webContents.loadURL(url)
+    return view
   }
 
   async openWebPage(): Promise<void> {
@@ -594,23 +642,12 @@ export class CloudSyncService {
       this.webWindow.focus()
       return
     }
-    // deep-link straight into the synced cloud folder; the web app routes
-    // folders as /home/all/<folderId>-<name>. If the id lookup hiccups the
-    // web root still opens, where the user can sign in again if needed.
-    let url = GUANGYA_WEB_URL
-    const guangyaClient =
-      this.config.mode === 'guangya'
-        ? this.client() instanceof GuangyaCloudClient
-          ? (this.client() as GuangyaCloudClient)
-          : null
-        : null
-    if (guangyaClient) {
-      try {
-        const folderId = await guangyaClient.cloudFolderId(CLOUD_FOLDER_NAME)
-        url = `${GUANGYA_WEB_URL.replace(/\/+$/, '')}/home/all/${folderId}-${encodeURIComponent(CLOUD_FOLDER_NAME)}`
-      } catch {
-        // fall through with the web root
-      }
+    // The drive opens inside the main window as a tab; the popup below only
+    // remains as the fallback when no tab manager is attached (early startup).
+    const url = await this.cloudWebUrl()
+    if (this.tabOpener) {
+      this.tabOpener(url)
+      return
     }
     const win = new BrowserWindow({
       width: 1120,
@@ -630,14 +667,44 @@ export class CloudSyncService {
     win.on('closed', () => {
       this.webWindow = null
     })
-    this.injectWebFingerprint(win)
+    this.injectWebFingerprint(win.webContents)
     this.watchWebLogin(win)
     await win.loadURL(url)
   }
 
   /** Capture the sign-in token and real device fingerprints from the embedded web client. */
   private watchWebLogin(win: BrowserWindow, onCaptured?: () => void): void {
-    const wc = win.webContents
+    this.watchWebLoginCapture(win.webContents, {
+      onCaptured,
+      closeOnCapture: () => {
+        if (!win.isDestroyed()) win.close()
+      },
+      onGone: () => {
+        // The window may already be closing; nothing to detach by hand.
+      },
+    })
+    win.on('closed', () => {
+      try {
+        if (!win.webContents.isDestroyed() && win.webContents.debugger.isAttached()) {
+          win.webContents.debugger.detach()
+        }
+      } catch {
+        // The window may already be closing.
+      }
+    })
+  }
+
+  /** Debugger-based capture shared by the popup and the in-window cloud tab. */
+  private watchWebLoginCapture(
+    wc: WebContents,
+    opts?: {
+      onCaptured?: () => void
+      /** called after a token is captured; the popup closes itself, the tab stays */
+      closeOnCapture?: () => void
+      /** called when the host is gone (popup closed) */
+      onGone?: () => void
+    },
+  ): void {
     const requests = new Map<string, string>()
     let handling = false
     try {
@@ -649,7 +716,7 @@ export class CloudSyncService {
       try {
         if (wc.debugger.isAttached()) wc.debugger.detach()
       } catch {
-        // The window may already be closing.
+        // The host may already be gone.
       }
     }
     wc.debugger.on('message', (_event, method, params) => {
@@ -684,10 +751,10 @@ export class CloudSyncService {
               data.refresh_token ?? '',
               requests.get(res.requestId ?? '') ?? '',
               webFingerprint ?? undefined,
-              onCaptured,
+              opts?.onCaptured,
             )
             detach()
-            if (!win.isDestroyed()) win.close()
+            opts?.closeOnCapture?.()
           } catch {
             // Ignore capture failures so the embedded web page keeps working normally.
           } finally {
@@ -697,7 +764,7 @@ export class CloudSyncService {
       }
     })
     void wc.debugger.sendCommand('Network.enable').catch(() => detach())
-    win.on('closed', detach)
+    wc.once('destroyed', () => opts?.onGone?.())
   }
 
   private async applyWebTokens(
@@ -1129,6 +1196,15 @@ function maskPhone(phone: string): string {
 
 let service: CloudSyncService | null = null
 
+/** opens the drive web app as a tab in the main window; set from index.ts so
+ *  this module does not import the tab manager directly */
+let cloudTabOpener: ((url: string) => void) | null = null
+
+export function setCloudTabOpener(opener: ((url: string) => void) | null): void {
+  cloudTabOpener = opener
+  if (service) service.tabOpener = opener
+}
+
 /** Retargets the recents entry when a restored file lands on a new path; set
  *  from index.ts so this module does not import the recents store directly. */
 let replaceRecentsHook: ((oldPath: string, newPath: string) => void) | null = null
@@ -1173,6 +1249,7 @@ export function installCloudSync(): CloudSyncService {
     })),
   )
   service.start()
+  if (cloudTabOpener) service.tabOpener = cloudTabOpener
   return service
 }
 

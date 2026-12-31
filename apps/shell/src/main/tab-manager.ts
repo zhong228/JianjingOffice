@@ -54,6 +54,7 @@ import {
   slidesIsDirty,
 } from '../../../slides/src/main/slides-main'
 import { rendererUrl, safeExternalUrl } from '@jianjingoffice/electron-utils'
+import { cloudSyncService } from './cloud-sync'
 import type { DocumentTabKind, OpenDocumentTab, TabKind, TabSummary } from '../shared/tabs-api'
 import { isSettledRect, tabStripHeight } from '../shared/tab-drag-geometry'
 import { mostRecentlyActive } from './whiteboard-insert'
@@ -411,6 +412,32 @@ export class TabManager {
       kind: 'help',
       view,
       title: this.untitled('help', '简境Office 帮助'),
+      lastActiveAt: Date.now(),
+    })
+    this.activateTab(id)
+    return id
+  }
+
+  /** The cloud drive's web app inside the main window (no popup): one tab,
+   *  re-navigated to the requested folder when the card is clicked again. */
+  openCloudTab(url: string): string {
+    const existing = this.tabs.find((t) => t.kind === 'cloud')
+    if (existing) {
+      this.activateTab(existing.id)
+      const wc = existing.view?.webContents
+      if (wc && !wc.isDestroyed() && wc.getURL() !== url) void wc.loadURL(url)
+      return existing.id
+    }
+    const view = cloudSyncService()?.createWebTabView(url)
+    if (!view) return ''
+    const id = `t${this.nextId++}`
+    this.shellWindow.contentView.addChildView(view)
+    view.setVisible(false)
+    this.tabs.push({
+      id,
+      kind: 'cloud',
+      view,
+      title: '光鸭云盘',
       lastActiveAt: Date.now(),
     })
     this.activateTab(id)

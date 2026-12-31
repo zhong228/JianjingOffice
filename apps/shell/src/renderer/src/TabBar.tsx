@@ -95,6 +95,18 @@ function HelpIcon() {
   )
 }
 
+function CloudIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <rect width="240" height="240" rx="48" fill="#3B82F6" />
+      <path
+        d="M166 152H86c-19.9 0-36-16.1-36-36 0-17.5 12.5-32.1 29-35.3C86.4 63.6 103.5 52 123 52c24.4 0 44.7 17.6 48.9 40.8 14.9 2.9 26.1 16 26.1 31.7 0 17.7-14.3 27.5-32 27.5z"
+        fill="#fff"
+      />
+    </svg>
+  )
+}
+
 const IS_MAC = navigator.platform.toLowerCase().includes('mac')
 
 function HomeIcon() {
@@ -167,6 +179,7 @@ const KIND_ICON: Record<TabSummary['kind'], ReactElement> = {
   markdown: <MarkdownIcon />,
   html: <HtmlIcon />,
   whiteboard: <FileBadge ext="whiteboard" size={18} />,
+  cloud: <CloudIcon />,
   help: <HelpIcon />,
 }
 

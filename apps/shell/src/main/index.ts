@@ -161,7 +161,12 @@ import { controlHandler, gotoTabTarget, parseOpenPage } from './control-handlers
 import { installCliLinkBestEffort } from './cli-link'
 import { createDefaultAppService, execFileRunner } from './default-app'
 import { registerIntegrationsIpc } from './integrations-ipc'
-import { cloudSyncService, installCloudSync, setCloudSyncRecentsHook } from './cloud-sync'
+import {
+  cloudSyncService,
+  installCloudSync,
+  setCloudSyncRecentsHook,
+  setCloudTabOpener,
+} from './cloud-sync'
 import { makeUserCliRunner, registerUserSkillsIpc } from './user-cli'
 import {
   ANALYTICS_ENABLED_KEY,
@@ -6791,6 +6796,7 @@ const TAB_MENU_ICON: Record<TabKind, keyof MenuIconSet> = {
   markdown: 'md',
   html: 'html',
   whiteboard: 'whiteboard',
+  cloud: 'home',
   help: 'home',
 }
 
@@ -8378,6 +8384,12 @@ async function runHeadlessExportEntry(
 
 app.whenReady().then(async () => {
   installCloudSync()
+  // the drive's web app opens inside the main window as a tab, not a popup
+  setCloudTabOpener((url: string) => {
+    // the Home page itself lives in the tab strip, so the manager is always
+    // ready when the card is clickable; openExternal is only a dead-end guard
+    if (!tabManager || !tabManager.openCloudTab(url)) void shell.openExternal(url)
+  })
   // a restored record's file lands on a new path, so its recents row follows
   setCloudSyncRecentsHook(replaceRecentFile)
   configureWhiteboard({

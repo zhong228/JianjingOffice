@@ -22,7 +22,9 @@ export type RevisionDisplayMode = 'simple' | 'all' | 'none' | 'original'
  */
 export type BalloonMode = 'revisions' | 'inline' | 'comments'
 
-export const DEFAULT_BALLOON_MODE: BalloonMode = 'comments'
+// WPS-style clarity out of the box: deletions leave the flow into the margin
+// balloons, so the body shows the final text with insertions only
+export const DEFAULT_BALLOON_MODE: BalloonMode = 'revisions'
 export const BALLOON_MODE_KEY = 'aidocs.balloonMode'
 
 export function loadBalloonMode(): BalloonMode {

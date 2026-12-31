@@ -19,7 +19,10 @@ import { WHITEBOARD_NAME } from '../../../../../whiteboard/src/shared/name'
  */
 
 /** tab kind -> format family (the registry's vocabulary, for the type label) */
-const FAMILY_BY_KIND: Record<Exclude<TabKind, 'home' | 'help' | 'whiteboard'>, EditorFamily> = {
+const FAMILY_BY_KIND: Record<
+  Exclude<TabKind, 'home' | 'help' | 'whiteboard' | 'cloud'>,
+  EditorFamily
+> = {
   docs: 'docx',
   sheets: 'xlsx',
   slides: 'pptx',

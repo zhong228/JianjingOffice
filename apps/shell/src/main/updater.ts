@@ -4,6 +4,15 @@ import { app, dialog, shell } from 'electron'
 import type { BrowserWindow } from 'electron'
 import { autoUpdater, CancellationToken } from 'electron-updater'
 import { installResumeDownload } from './update-resume'
+import {
+  downloadGithubInstaller,
+  fetchLatestRelease,
+  githubDownloadPage,
+  installGithubInstaller,
+  isNewerVersion,
+  type GithubUpdate,
+  type UpdateChannel as GithubChannel,
+} from './github-updater'
 import type { UpdateInfo } from 'electron-updater'
 import { createI18n, getUiLang, htmlLang } from '@jianjingoffice/i18n'
 import type {
@@ -604,7 +613,12 @@ function initialState(version: string): UpdateUiState {
 }
 
 export function applyUpdateChannel(channel: UpdateChannel): void {
-  if (!updaterActive) return
+  currentChannel = channel
+  if (!updaterActive) {
+    // no baked feed: the GitHub fallback owes the same explicit feedback
+    void checkViaGithub(true)
+    return
+  }
   resetDownloadFlow?.()
   // the user asked for this channel: it gets the card, not a quiet download
   quietCheck = false
@@ -614,6 +628,96 @@ export function applyUpdateChannel(channel: UpdateChannel): void {
   autoUpdater.allowDowngrade = false
   log('channel switched:', channel)
   autoUpdater.checkForUpdates().catch((err) => log('check failed:', err?.message ?? err))
+}
+
+// ── GitHub-Releases fallback (installs without a baked app-update.yml) ──
+
+let currentChannel: UpdateChannel = 'stable'
+// module-level copy of the shell-window getter for the fallback flow's card
+let getWindowFn: () => BrowserWindow | null = () => null
+// module-level copy of the dismissed store so the fallback flow can snooze too
+let githubDismissedStore: DismissedUpdateStore | null = null
+
+/** Checks GitHub Releases for the current channel and, when a newer build
+ *  exists, opens the standard update card wired to an in-app download with
+ *  digest verification and a silent NSIS install on the restart click. */
+async function checkViaGithub(userAsked: boolean): Promise<void> {
+  const lang = getUiLang()
+  let update: GithubUpdate | null = null
+  try {
+    update = await fetchLatestRelease(currentChannel as GithubChannel)
+  } catch (err) {
+    log('github check failed:', (err as Error)?.message ?? err)
+  }
+  if (!update) {
+    if (userAsked) {
+      await dialog.showMessageBox({
+        type: 'warning',
+        title: tUpd(lang, 'updTitle'),
+        message: tUpd(lang, 'updCheckFailed'),
+        buttons: ['OK'],
+        defaultId: 0,
+        cancelId: 0,
+      })
+    }
+    return
+  }
+  if (update.version === dismissedVersion) {
+    if (userAsked) showGithubCard(update, userAsked)
+    return
+  }
+  if (!isNewerVersion(update.version, app.getVersion())) {
+    if (userAsked) {
+      await dialog.showMessageBox({
+        type: 'info',
+        title: tUpd(lang, 'updTitle'),
+        message: tUpd(lang, 'updUpToDate', { version: app.getVersion() }),
+        buttons: ['OK'],
+        defaultId: 0,
+        cancelId: 0,
+      })
+    }
+    return
+  }
+  showGithubCard(update, userAsked)
+}
+
+function showGithubCard(update: GithubUpdate, userAsked: boolean): void {
+  let failedAttempts = 0
+  let installerPath: string | null = null
+  const actions = {
+    onDownload: () => {
+      pushUpdateState({ phase: 'downloading', percent: 0 })
+      void downloadGithubInstaller(update, (percent) =>
+        pushUpdateState({ phase: 'downloading', percent }),
+      )
+        .then((file) => {
+          installerPath = file
+          pushUpdateState({ phase: 'downloaded', percent: 100 })
+        })
+        .catch((err) => {
+          log('github download failed:', (err as Error)?.message ?? err)
+          failedAttempts += 1
+          pushUpdateState({
+            phase: failedAttempts >= MANUAL_FALLBACK_AFTER ? 'manual' : 'error',
+          })
+        })
+    },
+    onInstall: () => {
+      closeUpdateWindow()
+      if (!installerPath) return
+      setImmediate(() => installGithubInstaller(installerPath!))
+    },
+    onLater: () => {
+      dismissedVersion = update.version
+      githubDismissedStore?.write({ version: update.version, at: Date.now() })
+      closeUpdateWindow()
+    },
+    onOpenDownload: () => {
+      void shell.openExternal(githubDownloadPage())
+    },
+  }
+  showUpdateWindow(getWindowFn(), { ...initialState(update.version) }, actions, { userAsked })
 }
 
 /** User-triggered check (Help > Check for Updates… / the About dialog button).
@@ -633,6 +737,12 @@ export async function checkForUpdatesNow(): Promise<void> {
       return
     }
     if (!updaterActive) {
+      // a packaged install without a baked feed still self-updates through
+      // GitHub Releases; only unpacked/dev runs get the manual-download hint
+      if (app.isPackaged) {
+        await checkViaGithub(true)
+        return
+      }
       const { response } = await dialog.showMessageBox({
         type: 'info',
         title: tUpd(lang, 'updTitle'),
@@ -691,6 +801,9 @@ export function initAutoUpdater(
 ): void {
   if (started) return
   started = true
+  currentChannel = initialChannel
+  githubDismissedStore = dismissedStore
+  getWindowFn = getWindow
   const saved = dismissedStore?.read() ?? null
   const savedAge = saved ? Date.now() - saved.at : 0
   // a clock set back must not snooze forever
