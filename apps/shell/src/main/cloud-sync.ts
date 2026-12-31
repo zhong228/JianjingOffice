@@ -594,6 +594,24 @@ export class CloudSyncService {
       this.webWindow.focus()
       return
     }
+    // deep-link straight into the synced cloud folder; the web app routes
+    // folders as /home/all/<folderId>-<name>. If the id lookup hiccups the
+    // web root still opens, where the user can sign in again if needed.
+    let url = GUANGYA_WEB_URL
+    const guangyaClient =
+      this.config.mode === 'guangya'
+        ? this.client() instanceof GuangyaCloudClient
+          ? (this.client() as GuangyaCloudClient)
+          : null
+        : null
+    if (guangyaClient) {
+      try {
+        const folderId = await guangyaClient.cloudFolderId(CLOUD_FOLDER_NAME)
+        url = `${GUANGYA_WEB_URL.replace(/\/+$/, '')}/home/all/${folderId}-${encodeURIComponent(CLOUD_FOLDER_NAME)}`
+      } catch {
+        // fall through with the web root
+      }
+    }
     const win = new BrowserWindow({
       width: 1120,
       height: 760,
@@ -614,7 +632,7 @@ export class CloudSyncService {
     })
     this.injectWebFingerprint(win)
     this.watchWebLogin(win)
-    await win.loadURL(GUANGYA_WEB_URL)
+    await win.loadURL(url)
   }
 
   /** Capture the sign-in token and real device fingerprints from the embedded web client. */

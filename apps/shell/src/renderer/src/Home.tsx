@@ -1685,11 +1685,7 @@ export function Home() {
     })
   }, [resetFolders])
 
-  // the tree reloads when the cloud drive connects or disconnects, so its
-  // synced folder joins (or leaves) the sidebar roots without an app restart
-  const cloudDriveDir =
-    cloudStatus?.connected && cloudStatus.mode !== 'local' ? cloudStatus.localDir : null
-  useEffect(loadRoot, [loadRoot, cloudDriveDir])
+  useEffect(loadRoot, [loadRoot])
 
   useEffect(() => {
     if (root?.usable) writeTreeState({ expanded: [...expanded], root: root.path })
@@ -2042,15 +2038,25 @@ export function Home() {
 
   // sidebar cloud card: a connected drive opens its synced folder view directly;
   // without a drive the card still leads to the cloud-sync settings section
+  // sidebar cloud card: a connected drive opens the provider's own web app
+  // straight in its synced folder; without a drive the card still leads to
+  // the cloud-sync settings section
   const openCloudDrive = () => {
-    const dir = cloudStatus?.connected && cloudStatus.mode !== 'local' ? cloudStatus.localDir : null
-    const driveRoot = dir ? roots.find((r) => r.path === dir) : null
-    if (driveRoot?.readable && dir) {
-      selectFolder(dir)
-      expandTo(dir)
-    } else {
-      setSettingsRequest({ section: 'cloudSync' })
+    if (cloudStatus?.connected && cloudStatus.mode === 'guangya') {
+      void window.aiOfficeCloudSync?.openWebPage()
+      return
     }
+    if (cloudStatus?.connected && cloudStatus.mode === 'webdav') {
+      // a self-hosted WebDAV has no web app: show the local synced folder
+      const dir = cloudStatus.localDir
+      const driveRoot = dir ? roots.find((r) => r.path === dir) : null
+      if (driveRoot?.readable && dir) {
+        selectFolder(dir)
+        expandTo(dir)
+        return
+      }
+    }
+    setSettingsRequest({ section: 'cloudSync' })
   }
 
   const toggleExpanded = (dir: string) => {

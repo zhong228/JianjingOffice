@@ -570,6 +570,11 @@ export class GuangyaCloudClient {
     if (name) await this.folderId(name)
   }
 
+  /** the cloud drive's web id of a named folder, for deep-linking the web app */
+  async cloudFolderId(name: string): Promise<string> {
+    return this.folderId(name)
+  }
+
   async list(segments: readonly string[] = []): Promise<WebDavItem[]> {
     const name = segments.find((s) => s && s !== '.' && s !== '..')
     if (!name) return []
