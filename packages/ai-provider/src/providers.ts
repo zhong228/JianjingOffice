@@ -792,7 +792,9 @@ export function resolveAiSettings(stored: unknown, defaults: AiSettings): AiSett
     }
     // legacy top-level settings carry the cloud-tools toggle too; dropping it
     // would force the toggle off for files written before providers existed
-    defaults.gskToolsEnabled = settings.gskToolsEnabled ?? defaults.gskToolsEnabled
+    if (typeof settings.gskToolsEnabled === 'boolean') {
+      defaults.gskToolsEnabled = settings.gskToolsEnabled
+    }
     return resolveCustomEndpoints(defaults)
   }
   return resolveCustomEndpoints({
