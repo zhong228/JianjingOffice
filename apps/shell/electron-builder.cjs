@@ -1042,7 +1042,7 @@ const config = {
     // file, and GitHub Releases keeps non-ASCII asset names only when the
     // client requests them encoded — a stable ASCII name makes the
     // latest/download/<file> feed resolve reliably on every platform.
-    artifactName: 'JianjingOffice-Setup-${version}-${arch}',
+    artifactName: 'JianjingOffice-Setup-${version}-${arch}.${ext}',
   },
   beforePack: async (context) => {
     ensurePlatformHelpers()
