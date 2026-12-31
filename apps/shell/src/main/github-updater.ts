@@ -66,14 +66,6 @@ export interface GithubUpdate {
 
 export type UpdateChannel = 'stable' | 'beta'
 
-interface ReleaseJson {
-  tag_name?: string
-  draft?: boolean
-  prerelease?: boolean
-  assets?: Array<{ name?: string; browser_download_url?: string; size?: number }>
-  body?: string
-}
-
 function log(...args: unknown[]): void {
   console.log('[github-updater]', ...args)
 }
