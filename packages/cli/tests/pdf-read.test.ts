@@ -84,14 +84,15 @@ describe('jianjingoffice pdf read', () => {
   })
 
   it('clips page text to --max-chars and marks the page truncated', async () => {
-    const pdf = writeMinimalPdf(join(tempDir(), 'one.pdf'), 'Hello jianjingoffice readers')
+    const text = 'Hello jianjingoffice readers'
+    const pdf = writeMinimalPdf(join(tempDir(), 'one.pdf'), text)
     const r = await run(['pdf', 'read', pdf, '--max-chars', '5', '--json'])
     expect(r.json().detail.pages_read[0]).toMatchObject({
-      text: 'Hello…(+18 chars)',
+      text: `Hello…(+${text.length - 5} chars)`,
       truncated: true,
     })
     const full = await run(['pdf', 'read', pdf, '--full', '--json'])
-    expect(full.json().detail.pages_read[0].text).toBe('Hello jianjingoffice readers')
+    expect(full.json().detail.pages_read[0].text).toBe(text)
   })
 
   it('needs the right password for an encrypted PDF and reports it as encrypted', async () => {

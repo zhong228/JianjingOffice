@@ -33,6 +33,7 @@ import {
 } from '@jianjingoffice/ai-provider'
 import { gskApiKey } from '@jianjingoffice/ai-search'
 import { getUiLang } from '@jianjingoffice/i18n'
+import { voiceUiStrings } from '../../renderer/src/voice/i18n/strings-voice-ui'
 import type { OpenDocumentTab } from '../../shared/tabs-api'
 import {
   VOICE_CHANNELS,
@@ -280,6 +281,7 @@ const JIANJINGOFFICE_FAST_MODEL = 'deep-seek-v4.1-flash-ultrafast'
 // same billing bucket as the rest of JianjingOffice's proxy traffic
 const JIANJINGOFFICE_HEADERS = { 'X-Agent-Type': 'jianjingoffice' }
 const SETTINGS_PLACE = 'Settings \u203a General \u203a Voice control models'
+const SETTINGS_PLACE_ZH = '设置 \u203a 通用 \u203a 语音控制模型'
 const LLM_TIMEOUT_MS = 60_000
 
 let deps: VoiceControlDeps | null = null
@@ -3908,25 +3910,56 @@ function modelsState(): VoiceModelsState {
   return { settings: voiceModels(), ...modelAccount() }
 }
 
-const BLOCK_NAMES: Record<VoiceModelBlock, string> = {
-  asr: 'Speech recognition',
-  tts: 'Spoken replies',
-  fast: 'Fast model',
+function blockName(block: VoiceModelBlock): string {
+  const s = voiceUiStrings(getUiLang())
+  return block === 'asr' ? s.asr : block === 'tts' ? s.tts : s.fast
 }
 
+/** Setup errors are shown directly in the voice window and settings page, so they follow the UI language. */
 function requireReady(settings: VoiceModelSettings, block: VoiceModelBlock): void {
   const account = modelAccount()
   const gap = voiceModelGaps(settings, account)[block]
   if (!gap) return
-  const reason =
-    gap === 'sign-in'
-      ? block === 'asr' && account.signedIn
-        ? `JianjingOffice did not accept this sign-in for speech recognition. Sign in again and retry in a minute, or choose another provider under ${SETTINGS_PLACE}.`
-        : `JianjingOffice is chosen and you are signed out. Sign in, or choose another provider under ${SETTINGS_PLACE}.`
-      : gap === 'main-model'
-        ? 'the main model is chosen, and none is set up under Settings \u203a AI Model.'
-        : `fill in the Base URL and the model under ${SETTINGS_PLACE}.`
-  throw new Error(`${BLOCK_NAMES[block]}: ${reason}`)
+  const lang = getUiLang()
+  const s = voiceUiStrings(lang)
+  const place = lang === 'zh' ? SETTINGS_PLACE_ZH : SETTINGS_PLACE
+  let reason: string
+  if (gap === 'sign-in') {
+    if (block === 'asr' && account.signedIn) {
+      reason =
+        lang === 'zh'
+          ? `简境Office 未接受本次登录用于语音识别，请重新登录并稍后重试，或在 ${place} 里换一个服务商。`
+          : lang === 'en'
+            ? `JianjingOffice did not accept this sign-in for speech recognition. Sign in again and retry in a minute, or choose another provider under ${place}.`
+            : s.asrNotReady
+    } else {
+      reason =
+        lang === 'zh'
+          ? `已选择 简境Office 但尚未登录，请登录，或在 ${place} 里换一个服务商。`
+          : lang === 'en'
+            ? `JianjingOffice is chosen and you are signed out. Sign in, or choose another provider under ${place}.`
+            : s.signedOut
+    }
+  } else if (gap === 'main-model') {
+    reason =
+      lang === 'zh'
+        ? '主模型已选为 简境Office，但「设置 \u203a AI 模型」里还没有可用模型。'
+        : lang === 'en'
+          ? 'the main model is chosen, and none is set up under Settings \u203a AI Model.'
+          : s.fastMainNone
+  } else {
+    reason =
+      lang === 'zh'
+        ? `请在 ${place} 里填写接口地址（Base URL）和模型。`
+        : lang === 'en'
+          ? `fill in the Base URL and the model under ${place}.`
+          : block === 'asr'
+            ? s.asrNotReady
+            : block === 'tts'
+              ? s.ttsNotReady
+              : s.fastNotReady
+  }
+  throw new Error(`${blockName(block)}: ${reason}`)
 }
 
 async function fastRound(
@@ -4738,7 +4771,7 @@ async function testVoiceModels(settings: VoiceModelSettings): Promise<VoiceModel
     } catch (error) {
       // the result is shown under the block's own heading
       const message = (error instanceof Error ? error.message : String(error)).replace(
-        `${BLOCK_NAMES[block]}: `,
+        `${blockName(block)}: `,
         '',
       )
       return {
