@@ -36,6 +36,7 @@ function writeSettings(mediaProvider: string): string {
   writeFileSync(
     path,
     JSON.stringify({
+      gskToolsEnabled: true,
       provider: mediaProvider,
       providers: { [mediaProvider]: { apiKey: 'k', model: 'test-model' } },
       media: {

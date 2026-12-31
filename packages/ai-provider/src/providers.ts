@@ -790,6 +790,9 @@ export function resolveAiSettings(stored: unknown, defaults: AiSettings): AiSett
         baseUrl: str(settings.baseUrl) || 'https://api.openai.com/v1',
       }
     }
+    // legacy top-level settings carry the cloud-tools toggle too; dropping it
+    // would force the toggle off for files written before providers existed
+    defaults.gskToolsEnabled = settings.gskToolsEnabled ?? defaults.gskToolsEnabled
     return resolveCustomEndpoints(defaults)
   }
   return resolveCustomEndpoints({

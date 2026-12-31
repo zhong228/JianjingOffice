@@ -16,7 +16,8 @@ import type { AiProviderId } from '../src/types'
 describe('defaultAiSettings', () => {
   it('gives every provider its default model and an empty key by default', () => {
     const settings = defaultAiSettings()
-    expect(settings.provider).toBe('jianjingoffice')
+    // v0.2.0: the free domestic glm models are the out-of-box default
+    expect(settings.provider).toBe('glm')
     for (const meta of AI_PROVIDERS) {
       expect(settings.providers[meta.id].apiKey).toBe('')
       expect(settings.providers[meta.id].model).toBe(meta.defaultModel)
@@ -36,21 +37,15 @@ describe('defaultAiSettings', () => {
 
 describe('provider model catalog', () => {
   it("offers the vendor's own DeepSeek ids, not the JianjingOffice pool spelling", () => {
-    const jianjingoffice = AI_PROVIDERS.find((provider) => provider.id === 'jianjingoffice')!
     const deepseek = AI_PROVIDERS.find((provider) => provider.id === 'deepseek')!
 
     expect(deepseek.models).toContain('deepseek-flash')
     expect(deepseek.models).not.toContain('deep-seek-v4.1-flash')
     expect(deepseek.models).not.toContain('deepseek-v4-flash')
     expect(deepseek.models).not.toContain('deepseek-v4-flash-vision-exp')
-    expect(jianjingoffice.models).not.toContain('deep-seek-v4-flash')
-    expect(jianjingoffice.models).not.toContain('deep-seek-v4-flash-vision-exp-openrouter')
-  })
-
-  it('serves DeepSeek V4.1 Flash through the JianjingOffice proxy under its hyphenated pool id', () => {
-    const jianjingoffice = AI_PROVIDERS.find((provider) => provider.id === 'jianjingoffice')!
-    expect(jianjingoffice.models).toContain('deep-seek-v4.1-flash')
-    expect(jianjingoffice.models).not.toContain('deep-seek-v4-pro')
+    // the proxy provider entry itself was removed in v1.0.0; the pool spelling
+    // survives only as a retired-id alias remapped to the vendor id
+    expect(AI_PROVIDERS.find((provider) => provider.id === 'jianjingoffice')).toBeUndefined()
   })
 
   it('keeps Responses-only models out of the OpenCode tiers (no such protocol yet)', () => {
@@ -121,6 +116,10 @@ describe('provider model catalog', () => {
   it('seeds SiliconFlow with lab-namespaced ids and the CN endpoint base', () => {
     const siliconflow = AI_PROVIDERS.find((provider) => provider.id === 'siliconflow')!
     expect(siliconflow.models).toEqual([
+      'Qwen/Qwen3-8B',
+      'THUDM/GLM-4-9B-0414',
+      'THUDM/GLM-Z1-9B-0414',
+      'Qwen/Qwen2.5-7B-Instruct-Free',
       'deepseek-ai/DeepSeek-V4.1-Flash',
       'deepseek-ai/DeepSeek-V4-Pro',
       'deepseek-ai/DeepSeek-V3.2',
@@ -129,7 +128,7 @@ describe('provider model catalog', () => {
       'moonshotai/Kimi-K2.7-Code',
       'Qwen/Qwen3.8-27B',
     ])
-    expect(siliconflow.defaultModel).toBe('deepseek-ai/DeepSeek-V4-Pro')
+    expect(siliconflow.defaultModel).toBe('Qwen/Qwen3-8B')
     expect(siliconflow.models).toContain(siliconflow.defaultModel)
     expect(siliconflow.needsBaseUrl).toBeUndefined()
     expect(siliconflow.keyPlaceholder).toBe('sk-...')
@@ -237,7 +236,7 @@ describe('resolveAiSettings', () => {
         defaults,
       )
       expect(resolved.providers.anthropic).toEqual(defaults.providers.anthropic)
-      expect(activeProvider(resolved)).toBe('jianjingoffice')
+      expect(activeProvider(resolved)).toBe('glm')
     }
   })
 
@@ -458,12 +457,12 @@ describe('clampMaxOutputTokens', () => {
 })
 
 describe('activeProvider', () => {
-  it('honors a configured BYOK provider and falls back to jianjingoffice otherwise', () => {
+  it('honors a configured BYOK provider and falls back to glm otherwise', () => {
     const settings = defaultAiSettings()
-    expect(activeProvider(settings)).toBe('jianjingoffice')
+    expect(activeProvider(settings)).toBe('glm') // the free domestic default
 
     settings.provider = 'kimi'
-    expect(activeProvider(settings)).toBe('jianjingoffice') // no key yet
+    expect(activeProvider(settings)).toBe('glm') // no key yet
     settings.providers.kimi.apiKey = 'sk-user'
     expect(activeProvider(settings)).toBe('kimi')
   })
@@ -472,9 +471,9 @@ describe('activeProvider', () => {
     const settings = defaultAiSettings()
     settings.provider = 'custom'
     settings.providers.custom.apiKey = 'k'
-    expect(activeProvider(settings)).toBe('jianjingoffice')
+    expect(activeProvider(settings)).toBe('glm')
     settings.providers.custom.baseUrl = 'http://localhost:1234/v1'
-    expect(activeProvider(settings)).toBe('jianjingoffice') // custom's default model is empty
+    expect(activeProvider(settings)).toBe('glm') // custom's default model is empty
     settings.providers.custom.model = 'my-model'
     expect(activeProvider(settings)).toBe('custom')
   })
@@ -507,10 +506,10 @@ describe('activeProvider', () => {
     const settings = defaultAiSettings()
     settings.provider = 'kimi'
     settings.providers.kimi.apiKey = '   '
-    expect(activeProvider(settings)).toBe('jianjingoffice')
+    expect(activeProvider(settings)).toBe('glm')
     settings.providers.kimi.apiKey = 'sk-user'
     settings.providers.kimi.model = '  '
-    expect(activeProvider(settings)).toBe('jianjingoffice')
+    expect(activeProvider(settings)).toBe('glm')
     settings.providers.kimi.model = 'kimi-k2'
     expect(activeProvider(settings)).toBe('kimi')
 
@@ -518,28 +517,32 @@ describe('activeProvider', () => {
     custom.provider = 'custom'
     custom.providers.custom.baseUrl = '   '
     custom.providers.custom.model = 'my-model'
-    expect(activeProvider(custom)).toBe('jianjingoffice')
+    expect(activeProvider(custom)).toBe('glm')
   })
 
-  it('falls back to jianjingoffice for unknown ids from a hand-edited settings file', () => {
+  it('falls back to glm for unknown ids from a hand-edited settings file', () => {
     const settings = defaultAiSettings()
     settings.provider = 'nonsense' as AiProviderId
-    expect(activeProvider(settings)).toBe('jianjingoffice')
+    expect(activeProvider(settings)).toBe('glm')
   })
 
-  it('jianjingoffice never requires a key (injected from the gsk login at request time)', () => {
+  it('a removed provider id falls back to glm', () => {
     const settings = defaultAiSettings()
     settings.provider = 'jianjingoffice'
-    expect(activeProvider(settings)).toBe('jianjingoffice')
+    expect(activeProvider(settings)).toBe('glm')
   })
 })
 
 describe('gskToolsEnabled', () => {
-  it('defaults on, survives resolveAiSettings, and only an explicit false turns it off', () => {
-    expect(cloudToolsEnabled(defaultAiSettings())).toBe(true)
-    // pre-toggle settings file (field absent) stays on
-    const legacy = resolveAiSettings({ providers: {} as never }, defaultAiSettings())
-    expect(cloudToolsEnabled(legacy)).toBe(true)
+  it('defaults off, survives resolveAiSettings, and an explicit true turns it on', () => {
+    // v0.2.0: the cloud tools ship switched off until the user enables them
+    expect(cloudToolsEnabled(defaultAiSettings())).toBe(false)
+    const on = resolveAiSettings(
+      { providers: {} as never, gskToolsEnabled: true },
+      defaultAiSettings(),
+    )
+    expect(on.gskToolsEnabled).toBe(true)
+    expect(cloudToolsEnabled(on)).toBe(true)
     const off = resolveAiSettings(
       { providers: {} as never, gskToolsEnabled: false },
       defaultAiSettings(),

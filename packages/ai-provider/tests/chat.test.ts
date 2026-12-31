@@ -150,13 +150,13 @@ describe('chatForProvider', () => {
       'hi',
     )
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://api.jianjingoffice.invalid/anthropic/v1/messages',
+      'https://jianjingoffice.invalid/api/anthropic/v1/messages',
       expect.anything(),
     )
     fetchMock.mockResolvedValue(jsonResponse({ choices: [{ message: { content: 'ok' } }] }))
     await chatForProvider('jianjingoffice', { apiKey: 'gsk-k', model: 'gpt-5.2' }, 'sys', 'hi')
     expect(fetchMock).toHaveBeenLastCalledWith(
-      'https://api.jianjingoffice.invalid/v1/chat/completions',
+      'https://jianjingoffice.invalid/api/llm_proxy/v1/chat/completions',
       expect.anything(),
     )
   })

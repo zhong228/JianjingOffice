@@ -87,7 +87,7 @@ describe('optional cookie admission', () => {
   })
 
   it('admitted hosts come from the configured base URL and the extra-hosts setting', async () => {
-    expect([...nativeWafHosts({})]).toEqual(['www.jianjingoffice.invalid'])
+    expect([...nativeWafHosts({})]).toEqual(['jianjingoffice.invalid'])
     expect([...nativeWafHosts({ GSK_BASE_URL: 'https://office.example.com/' })]).toEqual([
       'office.example.com',
     ])
@@ -95,7 +95,7 @@ describe('optional cookie admission', () => {
       ...nativeWafHosts({
         JIANJINGOFFICE_NATIVE_WAF_HOSTS: ' Tenant.Example.com, ,second.example.com',
       }),
-    ]).toEqual(['www.jianjingoffice.invalid', 'tenant.example.com', 'second.example.com'])
+    ]).toEqual(['jianjingoffice.invalid', 'tenant.example.com', 'second.example.com'])
 
     const admission = new NativeWaf()
     const token = pass()

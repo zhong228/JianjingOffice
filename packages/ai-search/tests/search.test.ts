@@ -550,10 +550,25 @@ describe('webSearch (Keenable)', () => {
 describe('search-tools', () => {
   it('maps the settings block onto SearchOptions', () => {
     const base = defaultAiSettings()
-    expect(searchOptionsFromSettings(base)).toEqual({ useGsk: true })
-    expect(searchOptionsFromSettings({ ...base, gskToolsEnabled: false })).toEqual({
-      useGsk: false,
-    })
+    // defaults keep cloud tools off: no serper key resolves to the
+    // JianjingOffice chain, which the toggle keeps off, so only the free
+    // backends run
+    expect(searchOptionsFromSettings(base)).toEqual({ useGsk: false })
+    // an explicit JianjingOffice search selection runs the cloud chain, gated
+    // by the cloud-tools toggle
+    expect(
+      searchOptionsFromSettings({
+        ...base,
+        search: { ...base.search!, provider: 'jianjingoffice' },
+      }),
+    ).toEqual({ useGsk: false })
+    expect(
+      searchOptionsFromSettings({
+        ...base,
+        gskToolsEnabled: true,
+        search: { ...base.search!, provider: 'jianjingoffice' },
+      }),
+    ).toEqual({ useGsk: true })
     const serper = {
       ...base,
       search: {
@@ -630,7 +645,8 @@ describe('search-tools', () => {
       firecrawlKey: 'fc-1',
       prefer: 'firecrawl',
     })
-    // no key → jianjingoffice chain
+    // no key: with cloud tools off by default the chain stays off and the
+    // keyed/free backends (env keys, free Parallel MCP, DuckDuckGo) take over
     const empty = {
       ...base,
       search: {
@@ -647,7 +663,7 @@ describe('search-tools', () => {
         },
       },
     }
-    expect(searchOptionsFromSettings(empty)).toEqual({ useGsk: true })
+    expect(searchOptionsFromSettings(empty)).toEqual({ useGsk: false })
     // keenable stays selected without a key (free endpoint)
     const keenable = {
       ...base,

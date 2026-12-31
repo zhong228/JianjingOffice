@@ -1435,7 +1435,7 @@ describe('streamForProvider: jianjingoffice', () => {
       cb,
     ).catch(() => {})
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://api.jianjingoffice.invalid/anthropic/v1/messages',
+      'https://jianjingoffice.invalid/api/anthropic/v1/messages',
       expect.objectContaining({ headers: expect.objectContaining({ 'x-api-key': 'gsk-k' }) }),
     )
   })
@@ -1454,7 +1454,7 @@ describe('streamForProvider: jianjingoffice', () => {
       cb,
     ).catch(() => {})
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://api.jianjingoffice.invalid/v1/chat/completions',
+      'https://jianjingoffice.invalid/api/llm_proxy/v1/chat/completions',
       expect.anything(),
     )
   })

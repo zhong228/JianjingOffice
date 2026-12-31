@@ -11,7 +11,7 @@ describe('isAllowedAuthUrl', () => {
   it('accepts sibling hosts on the endpoint registrable domain (review point 1)', () => {
     // the verify page may move between the auth service's own hosts
     expect(isAllowedAuthUrl('https://auth.jianjingoffice.invalid/device', BASE)).toBeTruthy()
-    expect(isAllowedAuthUrl('https://github.com/zhong228/JianjingOffice/device', BASE)).toBeTruthy()
+    expect(isAllowedAuthUrl('https://verify.jianjingoffice.invalid/device', BASE)).toBeTruthy()
   })
 
   it('accepts siblings of a non-www staging base', () => {

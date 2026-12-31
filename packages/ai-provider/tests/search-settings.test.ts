@@ -8,9 +8,11 @@ import {
 } from '../src/search-settings'
 
 describe('search settings', () => {
-  it('defaults to jianjingoffice with empty keys and rides along in defaultAiSettings', () => {
+  it('defaults to serper with empty keys and rides along in defaultAiSettings', () => {
+    // the stored default provider is serper; without a key it still resolves
+    // to the JianjingOffice chain (see the activeSearchProvider cases below)
     expect(defaultAiSearchSettings()).toEqual({
-      provider: 'jianjingoffice',
+      provider: 'serper',
       providers: {
         serper: { apiKey: '' },
         serply: { apiKey: '' },
@@ -22,7 +24,7 @@ describe('search settings', () => {
         keenable: { apiKey: '' },
       },
     })
-    expect(defaultAiSettings().search?.provider).toBe('jianjingoffice')
+    expect(defaultAiSettings().search?.provider).toBe('serper')
     const resolved = resolveAiSettings(
       { provider: 'jianjingoffice', providers: {} as never },
       defaultAiSettings(),
@@ -252,8 +254,8 @@ describe('Keenable search settings', () => {
     expect(activeSearchProvider({ search: settings })).toBe('keenable')
   })
 
-  it('leaves the default provider on JianjingOffice', () => {
-    expect(defaultAiSearchSettings().provider).toBe('jianjingoffice')
+  it('keeps the stored default on serper but resolves it to the JianjingOffice chain', () => {
+    expect(defaultAiSearchSettings().provider).toBe('serper')
     expect(activeSearchProvider({ search: defaultAiSearchSettings() })).toBe('jianjingoffice')
   })
 })

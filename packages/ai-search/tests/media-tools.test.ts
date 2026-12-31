@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 vi.mock('../src/gsk', () => ({
@@ -11,8 +14,14 @@ import { gskGenerateImage, gskAnalyzeMedia } from '../src/gsk'
 
 const gskGen = vi.mocked(gskGenerateImage)
 const gskAnalyze = vi.mocked(gskAnalyzeMedia)
-// nonexistent settings file → defaults: no BYOK media provider, cloud tools on → JianjingOffice route
-const SETTINGS = '/nonexistent/ai-settings.json'
+// an explicit settings file: no BYOK media provider, cloud tools on → JianjingOffice route
+// (defaults keep gskToolsEnabled off, so the flag must be written out)
+const SETTINGS = (() => {
+  const dir = mkdtempSync(join(tmpdir(), 'jianjingoffice-media-tools-'))
+  const path = join(dir, 'ai-settings.json')
+  writeFileSync(path, JSON.stringify({ gskToolsEnabled: true }))
+  return path
+})()
 
 beforeEach(() => {
   gskGen.mockReset()

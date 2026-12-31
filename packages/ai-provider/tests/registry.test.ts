@@ -19,7 +19,13 @@ describe('provider registry', () => {
     for (const meta of AI_PROVIDERS) {
       expect(AI_PROVIDER_ADAPTERS[meta.id].meta).toBe(meta)
     }
-    expect(Object.keys(AI_PROVIDER_ADAPTERS).sort()).toEqual(AI_PROVIDERS.map((m) => m.id).sort())
+    // the registry keeps the in-house proxy adapter even though it is not a
+    // selectable vendor entry any more
+    expect(
+      Object.keys(AI_PROVIDER_ADAPTERS)
+        .filter((k) => k !== 'jianjingoffice')
+        .sort(),
+    ).toEqual(AI_PROVIDERS.map((m) => m.id).sort())
   })
 
   it('routes jianjingoffice by model id prefix onto the two proxy endpoints', () => {

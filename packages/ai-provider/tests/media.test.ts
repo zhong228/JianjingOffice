@@ -230,12 +230,13 @@ describe('media settings', () => {
 
   it('gates the tools on gsk login + toggle without BYOK, and on the BYOK model with it', () => {
     const jianjingoffice = defaultAiSettings()
-    expect(imageGenerationAvailable(jianjingoffice, true)).toBe(true)
-    expect(imageGenerationAvailable(jianjingoffice, false)).toBe(false)
-    expect(imageGenerationAvailable({ ...jianjingoffice, gskToolsEnabled: false }, true)).toBe(
+    // the cloud tools ship switched off; enabling the toggle plus a login turns them on
+    expect(imageGenerationAvailable(jianjingoffice, true)).toBe(false)
+    expect(imageGenerationAvailable({ ...jianjingoffice, gskToolsEnabled: true }, true)).toBe(true)
+    expect(imageGenerationAvailable({ ...jianjingoffice, gskToolsEnabled: true }, false)).toBe(
       false,
     )
-    expect(mediaAnalysisAvailable({ ...jianjingoffice, gskToolsEnabled: false }, true)).toBe(false)
+    expect(mediaAnalysisAvailable({ ...jianjingoffice, gskToolsEnabled: true }, false)).toBe(false)
 
     const byok = openaiSettings()
     expect(imageGenerationAvailable(byok, false)).toBe(true)

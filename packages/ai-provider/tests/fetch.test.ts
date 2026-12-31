@@ -36,19 +36,19 @@ describe('aiFetch', () => {
     setGskAppId('gapp_test')
     const app = () => sentHeaders(fetchMock).get('x-jianjingoffice-app')
 
-    await aiFetch('https://api.jianjingoffice.invalid/v1/chat/completions', {
+    await aiFetch('https://jianjingoffice.invalid/api/llm_proxy/v1/chat/completions', {
       headers: { Authorization: 'Bearer gsk-abc' },
     })
     expect(app()).toBe('gapp_test')
 
     fetchMock.mockClear()
-    await aiFetch('https://api.jianjingoffice.invalid/anthropic/v1/messages', {
+    await aiFetch('https://jianjingoffice.invalid/api/anthropic/v1/messages', {
       headers: { 'x-api-key': 'gsk-abc' },
     })
     expect(app()).toBe('gapp_test')
 
     fetchMock.mockClear()
-    await aiFetch('https://api.jianjingoffice.invalid/v1/chat/completions', {
+    await aiFetch('https://jianjingoffice.invalid/api/llm_proxy/v1/chat/completions', {
       headers: { Authorization: 'Bearer sk-byok' },
     })
     expect(app()).toBeNull()
@@ -65,7 +65,7 @@ describe('aiFetch', () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('ok'))
     vi.stubGlobal('fetch', fetchMock)
     vi.stubEnv('JIANJINGOFFICE_NATIVE_WAF', '0')
-    await aiFetch('https://api.jianjingoffice.invalid/v1/chat/completions', {
+    await aiFetch('https://jianjingoffice.invalid/api/llm_proxy/v1/chat/completions', {
       headers: { Authorization: 'Bearer gsk-abc' },
     })
     expect(sentHeaders(fetchMock).get('x-jianjingoffice-app')).toBeNull()

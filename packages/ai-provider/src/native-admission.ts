@@ -16,7 +16,7 @@ const PASS_HEADER = 'X-JianjingOffice-Token-Pass'
  * extra deployment hosts; no hostlist lives in source.
  */
 export function nativeAdmissionHosts(env: NodeJS.ProcessEnv = process.env): Set<string> {
-  const hosts = new Set(['www.jianjingoffice.invalid'])
+  const hosts = new Set(['jianjingoffice.invalid'])
   try {
     if (env.GSK_BASE_URL) hosts.add(new URL(env.GSK_BASE_URL).hostname)
   } catch {

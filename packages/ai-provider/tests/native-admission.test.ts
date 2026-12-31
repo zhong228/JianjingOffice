@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aiFetch } from '../src/fetch'
 import { createNativeAdmission, nativeAdmissionHosts } from '../src/native-admission'
 
-const OPENAI = 'https://api.jianjingoffice.invalid/v1/chat/completions'
-const ANTHROPIC = 'https://api.jianjingoffice.invalid/anthropic/v1/messages'
+const OPENAI = 'https://jianjingoffice.invalid/api/llm_proxy/v1/chat/completions'
+const ANTHROPIC = 'https://jianjingoffice.invalid/api/anthropic/v1/messages'
 const pass = (seconds = Math.floor(Date.now() / 1000)) => `${seconds}-${'A'.repeat(43)}`
 const issued = (token: string, family = 'llm') => Response.json({ data: { token, family } })
 
@@ -103,7 +103,7 @@ describe('native admission for JianjingOffice provider requests', () => {
       [ANTHROPIC, { 'x-api-key': 'sk-ant-byok' }],
       [OPENAI.replace('https:', 'http:'), { Authorization: 'Bearer gsk-k' }],
       [
-        OPENAI.replace('www.jianjingoffice.invalid', 'www.jianjingoffice.invalid.evil.test'),
+        OPENAI.replace('jianjingoffice.invalid', 'jianjingoffice.invalid.evil.test'),
         { Authorization: 'Bearer gsk-k' },
       ],
       [OPENAI.replace('/api/llm_proxy/', '/api/tool_cli/'), { Authorization: 'Bearer gsk-k' }],
@@ -207,15 +207,15 @@ describe('native admission for JianjingOffice provider requests', () => {
 
 describe('nativeAdmissionHosts', () => {
   it('keeps the default proxy host and adds the configured ones', () => {
-    expect([...nativeAdmissionHosts({})]).toEqual(['www.jianjingoffice.invalid'])
+    expect([...nativeAdmissionHosts({})]).toEqual(['jianjingoffice.invalid'])
     expect([...nativeAdmissionHosts({ GSK_BASE_URL: 'https://office.example.com/x' })]).toEqual([
-      'www.jianjingoffice.invalid',
+      'jianjingoffice.invalid',
       'office.example.com',
     ])
     expect([
       ...nativeAdmissionHosts({
         JIANJINGOFFICE_NATIVE_WAF_HOSTS: ' Tenant.Example.com, ,second.example.com',
       }),
-    ]).toEqual(['www.jianjingoffice.invalid', 'tenant.example.com', 'second.example.com'])
+    ]).toEqual(['jianjingoffice.invalid', 'tenant.example.com', 'second.example.com'])
   })
 })

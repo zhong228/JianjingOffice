@@ -62,10 +62,14 @@ export function resolveAiSearchSettings(
  */
 export function activeSearchProvider(settings: Pick<AiSettings, 'search'>): AiSearchProviderId {
   const search = settings.search
-  if (!search || search.provider === 'jianjingoffice') return 'serper'
-  if (!AI_SEARCH_PROVIDERS.some((m) => m.id === search.provider)) return 'serper'
+  // no search settings, an explicit JianjingOffice choice, or a BYOK provider
+  // without a usable key all ride the JianjingOffice chain (gsk when signed in
+  // and cloud tools are on, then the free backends) instead of firing an empty
+  // key at a vendor
+  if (!search || search.provider === 'jianjingoffice') return 'jianjingoffice'
+  if (!AI_SEARCH_PROVIDERS.some((m) => m.id === search.provider)) return 'jianjingoffice'
   if (search.provider === 'parallel' || search.provider === 'keenable') return search.provider
   // Trim-aware: a whitespace-only key from in-memory settings falls back
   // instead of sending `Bearer    ` to the search backend.
-  return search.providers?.[search.provider]?.apiKey?.trim() ? search.provider : 'serper'
+  return search.providers?.[search.provider]?.apiKey?.trim() ? search.provider : 'jianjingoffice'
 }

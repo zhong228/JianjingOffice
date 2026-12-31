@@ -122,7 +122,9 @@ describe('jianjingoffice capabilities', () => {
     '%s does not advertise JianjingOffice image search when signed in',
     async (provider) => {
       vi.spyOn(aiSearch, 'hasGskAuth').mockReturnValue(true)
+      // the cloud tools ship off; signing in plus the toggle advertises them
       const settings = settingsFile(tempDir(), {
+        gskToolsEnabled: true,
         search: { provider, providers: { [provider]: { apiKey: 'test-key' } } },
       })
       const r = await run(['capabilities', '--json'], {
