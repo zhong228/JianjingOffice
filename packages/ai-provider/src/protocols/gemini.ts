@@ -1,6 +1,6 @@
 import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjingoffice/agent-core'
 import { aiFetch } from '../fetch'
-import { httpBodyDetail } from '../http-error'
+import { friendlyHttpError, httpBodyDetail } from '../http-error'
 import { jianjingofficeAttributionHeaders, opencodeSessionHeaders } from '../providers'
 import type { AiChatResponse, AiProviderConfig, AiTokenUsage } from '../types'
 import { createEndpointWatchdog, type StreamWatchdog } from '../watchdog'
@@ -261,7 +261,7 @@ async function geminiTurn(
   onBytes()
   if (!response.ok || !response.body) {
     throw new Error(
-      `Gemini HTTP ${response.status}: ${httpBodyDetail(await readCappedResponseText(response, onBytes))}`,
+      `Gemini HTTP ${response.status}: ${friendlyHttpError(response.status, httpBodyDetail(await readCappedResponseText(response, onBytes)))}`,
     )
   }
   const jsonBody = await jsonBodyInsteadOfSse(response, onBytes)
@@ -362,7 +362,7 @@ export async function chatGemini(
   if (!response.ok) {
     return {
       ok: false,
-      error: `Gemini HTTP ${response.status}: ${httpBodyDetail(await readCappedResponseText(response, () => wd.touch()))}`,
+      error: `Gemini HTTP ${response.status}: ${friendlyHttpError(response.status, httpBodyDetail(await readCappedResponseText(response, () => wd.touch())))}`,
     }
   }
   // A 200 with an HTML shell / empty / truncated body (gateway soft-failure)

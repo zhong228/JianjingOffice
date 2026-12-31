@@ -1,6 +1,6 @@
 import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjingoffice/agent-core'
 import { aiFetch } from '../fetch'
-import { httpBodyDetail } from '../http-error'
+import { friendlyHttpError, httpBodyDetail } from '../http-error'
 import type { AiChatResponse, AiProviderConfig, AiTokenUsage } from '../types'
 import { createEndpointWatchdog, type StreamWatchdog } from '../watchdog'
 import {
@@ -294,7 +294,7 @@ async function responsesTurn(
   onBytes()
   if (!response.ok || !response.body) {
     throw new Error(
-      `HTTP ${response.status}: ${httpBodyDetail(await readCappedResponseText(response, onBytes))}`,
+      `HTTP ${response.status}: ${friendlyHttpError(response.status, httpBodyDetail(await readCappedResponseText(response, onBytes)))}`,
     )
   }
   const jsonBody = await jsonBodyInsteadOfSse(response, onBytes)
@@ -414,7 +414,7 @@ export async function chatOpenAiResponses(
   if (!response.ok) {
     return {
       ok: false,
-      error: `HTTP ${response.status}: ${httpBodyDetail(await readCappedResponseText(response, () => wd.touch()))}`,
+      error: `HTTP ${response.status}: ${friendlyHttpError(response.status, httpBodyDetail(await readCappedResponseText(response, () => wd.touch())))}`,
     }
   }
   const bodyText = await readCappedResponseText(response, () => wd.touch())

@@ -1,6 +1,6 @@
 import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjingoffice/agent-core'
 import { aiFetch } from '../fetch'
-import { httpBodyDetail } from '../http-error'
+import { friendlyHttpError, httpBodyDetail } from '../http-error'
 import { jianjingofficeAttributionHeaders, opencodeSessionHeaders } from '../providers'
 import { modelEchoesReasoning } from '../registry'
 import type { AiChatResponse, AiProviderConfig } from '../types'
@@ -263,7 +263,7 @@ async function openAiCompatibleTurn(
   onBytes()
   if (!response.ok || !response.body) {
     throw new Error(
-      `HTTP ${response.status}: ${httpBodyDetail(await readCappedResponseText(response, onBytes))}`,
+      `HTTP ${response.status}: ${friendlyHttpError(response.status, httpBodyDetail(await readCappedResponseText(response, onBytes)))}`,
     )
   }
   const jsonBody = await jsonBodyInsteadOfSse(response, onBytes)
@@ -440,7 +440,7 @@ export async function chatOpenAiCompatible(
   if (!response.ok) {
     return {
       ok: false,
-      error: `HTTP ${response.status}: ${httpBodyDetail(await readCappedResponseText(response, () => wd.touch()))}`,
+      error: `HTTP ${response.status}: ${friendlyHttpError(response.status, httpBodyDetail(await readCappedResponseText(response, () => wd.touch())))}`,
     }
   }
   // A 200 with an HTML shell / empty / truncated body (gateway soft-failure)

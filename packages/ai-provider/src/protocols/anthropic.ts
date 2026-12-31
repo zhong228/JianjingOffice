@@ -1,6 +1,6 @@
 import type { AgentMessage, AgentToolCall, AgentToolDef } from '@jianjingoffice/agent-core'
 import { aiFetch } from '../fetch'
-import { httpBodyDetail } from '../http-error'
+import { friendlyHttpError, httpBodyDetail } from '../http-error'
 import {
   JIANJINGOFFICE_LLM_BASE_URLS,
   jianjingofficeAttributionHeaders,
@@ -318,7 +318,7 @@ async function anthropicTurn(
   onBytes()
   if (!response.ok || !response.body) {
     throw new Error(
-      `Claude HTTP ${response.status}: ${httpBodyDetail(await readCappedResponseText(response, onBytes))}`,
+      `Claude HTTP ${response.status}: ${friendlyHttpError(response.status, httpBodyDetail(await readCappedResponseText(response, onBytes)))}`,
     )
   }
   const jsonBody = await jsonBodyInsteadOfSse(response, onBytes)
@@ -472,7 +472,7 @@ export async function chatAnthropic(
   if (!response.ok) {
     return {
       ok: false,
-      error: `Claude HTTP ${response.status}: ${httpBodyDetail(await readCappedResponseText(response, () => wd.touch()))}`,
+      error: `Claude HTTP ${response.status}: ${friendlyHttpError(response.status, httpBodyDetail(await readCappedResponseText(response, () => wd.touch())))}`,
     }
   }
   // A 200 with an HTML shell / empty / truncated body (gateway soft-failure)

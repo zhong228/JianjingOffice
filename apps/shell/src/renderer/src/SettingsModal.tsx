@@ -56,7 +56,7 @@ import type {
   AiSettings,
 } from '@jianjingoffice/ai-provider'
 import { useI18n } from './locale'
-import { providerLabel } from './provider-labels'
+import { providerLabel, thinkingLabel } from './provider-labels'
 import type { StringKey, TFunc } from './locale'
 import type {
   AccountStatus,
@@ -924,7 +924,8 @@ function AiModelPane({ t }: { t: TFunc }) {
               { value: '', label: t('setAiThinkingDefault') },
               ...thinkingLevels.map((level) => ({
                 value: level as string,
-                label: level === 'none' ? t('setAiSwitchOff') : level,
+                label:
+                  level === 'none' ? t('setAiSwitchOff') : thinkingLabel(lang, level as string),
               })),
             ]}
             onPick={(level) => {

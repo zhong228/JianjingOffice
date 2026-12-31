@@ -58,3 +58,18 @@ export function providerLabel(lang: string, id: string, label: string): string {
   if (!lang.startsWith('zh')) return label
   return PROVIDER_ZH_LABELS[id] ?? label
 }
+
+/** Chinese labels for the thinking-effort ladder shown next to the model pick */
+const THINKING_ZH_LABELS: Record<string, string> = {
+  minimal: '极简',
+  low: '低',
+  medium: '中',
+  high: '高',
+  xhigh: '超高',
+  max: '最大',
+}
+
+export function thinkingLabel(lang: string, level: string): string {
+  if (!lang.startsWith('zh')) return level
+  return THINKING_ZH_LABELS[level] ?? level
+}
