@@ -925,8 +925,8 @@ const cloudSyncApi: CloudSyncApi = {
   async openLocalDir() {
     await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.openLocalDir)
   },
-  async syncNow() {
-    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.syncNow)) as CloudSyncStatus
+  async syncNow(force = false) {
+    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.syncNow, force)) as CloudSyncStatus
   },
   async restoreMissing(path) {
     return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.restoreMissing, path)) as {

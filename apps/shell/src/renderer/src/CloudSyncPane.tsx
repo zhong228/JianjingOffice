@@ -22,6 +22,7 @@ const FALLBACK_STATUS: CloudSyncStatus = {
   syncing: false,
   lastSyncAt: 0,
   syncedFiles: 0,
+  skippedFiles: 0,
   autoSync: true,
 }
 
@@ -194,21 +195,21 @@ export function CloudSyncPane() {
     }
   }
 
-  const syncNow = async () => {
+  const syncNow = async (force = false) => {
     if (!api || busy) return
     setBusy(true)
     setError(null)
     setNotice(null)
     try {
-      const next = await api.syncNow()
+      const next = await api.syncNow(force)
       setStatus(next)
       if (next.error) setError(next.error)
-      else
-        setNotice(
-          next.syncedFiles > 0
-            ? `同步完成，本次处理 ${next.syncedFiles} 个文件`
-            : '同步完成，当前没有待上传或更新的文件',
-        )
+      else {
+        const changed =
+          next.syncedFiles > 0 ? `本次更新 ${next.syncedFiles} 个文件` : '所有文件均为最新'
+        const skipped = next.skippedFiles > 0 ? `，跳过 ${next.skippedFiles} 个未变更文件` : ''
+        setNotice(`同步完成，${changed}${skipped}`)
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : '同步失败，请稍后重试')
     } finally {
@@ -258,13 +259,23 @@ export function CloudSyncPane() {
         <h3 className="set-pane-title">云同步</h3>
         <div className="set-pane-actions">
           {isCloud && (
-            <button
-              className="set-btn"
-              disabled={busy || status.syncing}
-              onClick={() => void syncNow()}
-            >
-              {status.syncing ? '同步中…' : '立即同步'}
-            </button>
+            <>
+              <button
+                className="set-btn"
+                disabled={busy || status.syncing}
+                onClick={() => void syncNow()}
+              >
+                {status.syncing ? '同步中…' : '立即同步'}
+              </button>
+              <button
+                className="set-btn"
+                disabled={busy || status.syncing}
+                title="重新比对本地与云端的全部文件，一般不需要"
+                onClick={() => void syncNow(true)}
+              >
+                全量同步
+              </button>
+            </>
           )}
         </div>
       </div>

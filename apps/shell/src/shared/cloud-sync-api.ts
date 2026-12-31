@@ -26,8 +26,10 @@ export interface CloudSyncStatus {
   syncing: boolean
   /** Last successful sync timestamp in ms (0 when never synced) */
   lastSyncAt: number
-  /** Number of files processed in the last sync */
+  /** Number of files updated (uploaded, downloaded or deleted) in the last sync */
   syncedFiles: number
+  /** Files left untouched by the last sync because neither side had changed */
+  skippedFiles: number
   /** Available remote space (only when the provider reports quota) */
   quotaAvailableBytes?: number
   /** Human-readable status or error message */
@@ -129,7 +131,8 @@ export interface CloudSyncApi {
   setLocalDir(dir: string): Promise<CloudSyncStatus>
   pickLocalDir(): Promise<string | null>
   openLocalDir(): Promise<void>
-  syncNow(): Promise<CloudSyncStatus>
+  /** Incremental sync; pass true to forget the bookkeeping and compare every file again */
+  syncNow(force?: boolean): Promise<CloudSyncStatus>
   /** Download a record's cloud copy back onto the disk; null when the cloud
    *  has no such file (the caller then offers the remove-from-list dialog). */
   restoreMissing(path: string): Promise<{ restoredPath: string | null }>

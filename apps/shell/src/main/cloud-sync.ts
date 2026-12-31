@@ -19,6 +19,7 @@ import {
   mkdirDirs,
 } from '@jianjingoffice/electron-utils/default-save-dir'
 import { writeAppSetting } from './app-settings'
+import { detectChanges, sha256File, type SyncEntry } from './cloud-sync-diff'
 import { CloudSyncError, WebDavClient, type CloudRemote } from './webdav-client'
 import {
   GuangyaCloudClient,
@@ -88,10 +89,12 @@ interface StoredConfig {
   autoSync: boolean
   lastSyncAt: number
   syncedFiles: number
+  /** Files left untouched by the last sync because neither side had changed */
+  skippedFiles: number
   lastLocalNames: string[]
   /** Files opened outside the sync folder that the user expects to sync too */
   trackedPaths: string[]
-  lastSynced: Record<string, { localMtimeMs: number; remoteMtimeMs: number; sizeBytes: number }>
+  lastSynced: Record<string, SyncEntry>
 }
 
 interface LocalFileInfo {
@@ -119,6 +122,7 @@ function defaultConfig(): StoredConfig {
     autoSync: true,
     lastSyncAt: 0,
     syncedFiles: 0,
+    skippedFiles: 0,
     lastLocalNames: [],
     trackedPaths: [],
     lastSynced: {},
@@ -340,6 +344,7 @@ export class CloudSyncService {
       syncing: this.syncing,
       lastSyncAt: this.config.lastSyncAt,
       syncedFiles: this.config.syncedFiles,
+      skippedFiles: this.config.skippedFiles,
       ...(isCloud && this.quotaAvailableBytes !== undefined
         ? { quotaAvailableBytes: this.quotaAvailableBytes }
         : {}),
@@ -509,6 +514,7 @@ export class CloudSyncService {
       autoSync: input.autoSync !== false,
       lastSyncAt: 0,
       syncedFiles: 0,
+      skippedFiles: 0,
       lastLocalNames: [],
       lastSynced: {},
     }
@@ -573,6 +579,7 @@ export class CloudSyncService {
       autoSync: true,
       lastSyncAt: 0,
       syncedFiles: 0,
+      skippedFiles: 0,
       lastLocalNames: [],
       lastSynced: {},
     }
@@ -811,22 +818,13 @@ export class CloudSyncService {
     this.lastError = undefined
     this.broadcast()
     onCaptured?.()
-    // Verify in the background. Only on a confirmed-good token do we reset the
-    // sync bookkeeping (forcing a clean reconciliation); on failure we keep the
-    // tokens and let the next sync surface the accurate problem instead of
-    // silently discarding the login the user just performed.
+    // Verify in the background, but keep the sync bookkeeping: refreshing a
+    // token does not mean the account or the folder changed. Wiping lastSynced
+    // here was what forced every file to be uploaded again after each refresh.
     try {
       const client = new GuangyaCloudClient(tokens)
       await client.probe()
       await client.ensureDir([CLOUD_FOLDER_NAME])
-      this.config = {
-        ...this.config,
-        lastSyncAt: 0,
-        syncedFiles: 0,
-        lastLocalNames: [],
-        lastSynced: {},
-      }
-      saveConfig(this.config)
     } catch {
       // Keep the captured tokens; the next sync reports the accurate error.
     }
@@ -898,6 +896,7 @@ export class CloudSyncService {
       smid: '',
       lastSyncAt: 0,
       syncedFiles: 0,
+      skippedFiles: 0,
       lastLocalNames: [],
       lastSynced: {},
     }
@@ -944,18 +943,23 @@ export class CloudSyncService {
     await shell.openPath(this.ensureLocalDir())
   }
 
-  async syncNow(): Promise<CloudSyncStatus> {
-    await this.syncOnce()
+  async syncNow(force = false): Promise<CloudSyncStatus> {
+    await this.syncOnce(force)
     return this.status()
   }
 
   /** One sync pass: restore deleted files, upload in open order, then reconcile by timestamp */
-  async syncOnce(): Promise<void> {
+  async syncOnce(force = false): Promise<void> {
     const client = this.client()
     if (!client || this.syncing) return
     this.syncing = true
     this.broadcast()
     try {
+      if (force) {
+        // Manual full sync: drop the bookkeeping so every file is compared again.
+        this.config.lastSynced = {}
+        this.config.lastLocalNames = []
+      }
       this.ensureLocalDir()
       await client.ensureDir([CLOUD_FOLDER_NAME])
       const probe = await client.probe().catch(() => undefined)
@@ -1059,6 +1063,8 @@ export class CloudSyncService {
 
       // 1) Pull cloud files this machine has never seen (saved on another device),
       //    so the local folder becomes a mirror of the cloud folder.
+      /** Files written on either side this pass; their content hash must be recomputed. */
+      const touched = new Set<string>()
       const pullCandidates = new Set(
         [...remoteFiles.keys()].filter(
           (name) => !localMap.has(name) && !previouslySynced.has(name),
@@ -1066,6 +1072,7 @@ export class CloudSyncService {
       )
       for (const name of pullCandidates) {
         await client.getFile([CLOUD_FOLDER_NAME, name], join(this.localDir, name))
+        touched.add(name)
         count++
       }
 
@@ -1082,42 +1089,37 @@ export class CloudSyncService {
       })
 
       const nextSynced: typeof this.config.lastSynced = {}
+      let skipped = 0
       for (const local of ordered) {
         const remote = remoteFiles.get(local.name)
         const prev = this.config.lastSynced[local.name]
         if (!remote) {
           await client.putFile([CLOUD_FOLDER_NAME, local.name], local.path, replaceExisting)
+          touched.add(local.name)
           count++
           continue
         }
-        const localChanged =
-          !prev ||
-          Math.abs(local.mtimeMs - prev.localMtimeMs) > MTIME_TOLERANCE_MS ||
-          local.sizeBytes !== prev.sizeBytes
-        const remoteChanged =
-          !prev ||
-          Math.abs(remote.mtimeMs - prev.remoteMtimeMs) > MTIME_TOLERANCE_MS ||
-          remote.sizeBytes !== prev.sizeBytes
-        if (!localChanged && !remoteChanged) {
-          nextSynced[local.name] = prev
+        const verdict = detectChanges(prev, local, remote)
+        if (!verdict.localChanged && !verdict.remoteChanged) {
+          skipped++
           continue
         }
-        if (localChanged && !remoteChanged) {
+        if (verdict.localChanged && !verdict.remoteChanged) {
           await client.putFile([CLOUD_FOLDER_NAME, local.name], local.path, replaceExisting)
-          count++
-        } else if (remoteChanged && !localChanged) {
+        } else if (verdict.remoteChanged && !verdict.localChanged) {
           await client.getFile([CLOUD_FOLDER_NAME, local.name], local.path)
-          count++
         } else if (local.mtimeMs >= remote.mtimeMs) {
           await client.putFile([CLOUD_FOLDER_NAME, local.name], local.path, replaceExisting)
-          count++
         } else {
           await client.getFile([CLOUD_FOLDER_NAME, local.name], local.path)
-          count++
         }
+        touched.add(local.name)
+        count++
       }
 
-      // Refresh remote timestamps so server clock skew does not cause repeated overwrites
+      // Refresh remote timestamps so server clock skew does not cause repeated overwrites.
+      // Re-stat the local files: a pull above replaced them, and the pre-sync snapshot
+      // would make the next pass think they had been edited locally.
       const refreshed = new Map(
         (await client.list([CLOUD_FOLDER_NAME]))
           .filter((item) => !item.isDir)
@@ -1125,18 +1127,40 @@ export class CloudSyncService {
       )
       for (const local of localFiles) {
         const remote = refreshed.get(local.name)
-        if (remote) {
-          nextSynced[local.name] = {
-            localMtimeMs: local.mtimeMs,
-            remoteMtimeMs: remote.mtimeMs,
-            sizeBytes: local.sizeBytes,
+        if (!remote) continue
+        let sizeBytes: number
+        let localMtimeMs: number
+        try {
+          const st = statSync(local.path)
+          sizeBytes = st.size
+          localMtimeMs = st.mtimeMs
+        } catch {
+          continue
+        }
+        // Keep the known hash only for files nobody wrote this pass; an upload or
+        // download changed the content, so it has to be hashed again.
+        let sha256 = touched.has(local.name)
+          ? undefined
+          : (this.config.lastSynced[local.name]?.sha256 ?? undefined)
+        if (!sha256) {
+          try {
+            sha256 = sha256File(local.path)
+          } catch {
+            sha256 = undefined
           }
+        }
+        nextSynced[local.name] = {
+          localMtimeMs,
+          remoteMtimeMs: remote.mtimeMs,
+          sizeBytes,
+          ...(sha256 ? { sha256 } : {}),
         }
       }
       this.config.lastSynced = nextSynced
       this.config.lastLocalNames = localFiles.map((f) => f.name)
       this.config.lastSyncAt = Date.now()
       this.config.syncedFiles = count
+      this.config.skippedFiles = skipped
       this.lastError = undefined
       this.autoReauthAt = 0
       saveConfig(this.config)
@@ -1242,7 +1266,9 @@ export function installCloudSync(): CloudSyncService {
   )
   ipcMain.handle(CLOUD_SYNC_CHANNELS.pickLocalDir, () => service?.pickLocalDir())
   ipcMain.handle(CLOUD_SYNC_CHANNELS.openLocalDir, () => service?.openLocalDir())
-  ipcMain.handle(CLOUD_SYNC_CHANNELS.syncNow, () => service?.syncNow())
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.syncNow, (_event, force?: unknown) =>
+    service?.syncNow(force === true),
+  )
   ipcMain.handle(CLOUD_SYNC_CHANNELS.restoreMissing, (_event, path: unknown) =>
     service?.restoreMissing(typeof path === 'string' ? path : '').then((restoredPath) => ({
       restoredPath,

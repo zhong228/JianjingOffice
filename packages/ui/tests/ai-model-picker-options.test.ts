@@ -9,29 +9,30 @@ import {
 const anthropicModels = AI_PROVIDERS.find((m) => m.id === 'anthropic')!.models
 
 describe('aiModelPickerGroups', () => {
-  it('lists nothing while signed out with no keys', () => {
-    expect(aiModelPickerGroups(defaultAiSettings(), false)).toEqual([])
+  it('lists the free GLM default while signed out with no keys', () => {
+    const ids = aiModelPickerGroups(defaultAiSettings(), false).map((g) => g.id)
+    expect(ids).toEqual(['glm'])
   })
 
-  it('lists JianjingOffice only when signed in', () => {
+  it('keeps the vendor list independent of sign-in now that the cloud vendor is gone', () => {
     const ids = aiModelPickerGroups(defaultAiSettings(), true).map((g) => g.id)
-    expect(ids).toEqual(['jianjingoffice'])
+    expect(ids).toEqual(['glm'])
   })
 
   it('adds a vendor once its key is set and puts an off-catalog model first', () => {
     const settings = defaultAiSettings()
     settings.providers.anthropic = { apiKey: 'k', model: 'claude-next' }
     const groups = aiModelPickerGroups(settings, false)
-    expect(groups.map((g) => g.id)).toEqual(['anthropic'])
+    expect(groups.map((g) => g.id)).toEqual(['anthropic', 'glm'])
     expect(groups[0]!.models).toEqual(['claude-next', ...anthropicModels])
   })
 
   it('needs a base URL for custom endpoints', () => {
     const settings = defaultAiSettings()
     settings.providers.custom = { apiKey: '', model: 'llama', baseUrl: '' }
-    expect(aiModelPickerGroups(settings, false)).toEqual([])
+    expect(aiModelPickerGroups(settings, false).map((g) => g.id)).toEqual(['glm'])
     settings.providers.custom = { apiKey: '', model: 'llama', baseUrl: 'http://localhost:11434/v1' }
-    expect(aiModelPickerGroups(settings, false).map((g) => g.id)).toEqual(['custom'])
+    expect(aiModelPickerGroups(settings, false).map((g) => g.id)).toEqual(['glm', 'custom'])
   })
 })
 
@@ -52,20 +53,25 @@ describe('selection round trip', () => {
     expect(settings.providers.anthropic.model).toBe(anthropicModels[0])
   })
 
-  it('falls back to JianjingOffice when the stored provider is unusable', () => {
+  it('falls back to GLM when the stored provider is unusable', () => {
     const settings = defaultAiSettings()
     settings.provider = 'anthropic'
-    expect(aiModelPickerSelection(settings).provider).toBe('jianjingoffice')
+    expect(aiModelPickerSelection(settings).provider).toBe('glm')
   })
 })
 
 describe('CLI vendors', () => {
   it('lists Codex only after the settings page stored a path or model', () => {
     const settings = defaultAiSettings()
-    expect(aiModelPickerGroups(settings, false)).toEqual([])
+    expect(aiModelPickerGroups(settings, false).map((g) => g.id)).toEqual(['glm'])
     settings.providers.codex = { apiKey: '', model: '', cliPath: '/usr/local/bin/codex' }
     expect(aiModelPickerGroups(settings, false)).toEqual([
       { id: 'codex', label: 'Codex CLI', models: [] },
+      {
+        id: 'glm',
+        label: '智谱 GLM（国内免费）',
+        models: AI_PROVIDERS.find((m) => m.id === 'glm')!.models,
+      },
     ])
   })
 })
@@ -97,6 +103,11 @@ describe('custom endpoints', () => {
   it('lists one group per configured endpoint with its cached models', () => {
     const groups = aiModelPickerGroups(settings(), false)
     expect(groups).toEqual([
+      {
+        id: 'glm',
+        label: '智谱 GLM（国内免费）',
+        models: AI_PROVIDERS.find((m) => m.id === 'glm')!.models,
+      },
       { id: 'custom', endpoint: 'a', label: 'Ollama', models: ['llama3'] },
       { id: 'custom', endpoint: 'b', label: 'gw.example.com', models: ['gpt-x', 'gpt-y'] },
     ])
