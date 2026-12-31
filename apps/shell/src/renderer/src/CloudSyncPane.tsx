@@ -303,7 +303,7 @@ export function CloudSyncPane() {
             <div>
               <div className="cs-card-title">我的云盘</div>
               <div className="cs-card-desc">
-                每次打开文档、保存后都会自动同步；本地重命名或删除的文件，云盘里也会跟着更新（误删可在光鸭回收站找回）
+                每次打开文档、保存后都会自动同步；在应用内删除的文件，云盘里也会跟着删除；在电脑上删掉的文件，云端保留副本，点「最近」里的灰色记录即可找回；在光鸭网页版删除的文件，本地也会跟着删除
               </div>
             </div>
             <span className="cs-tag">仅绑定一个</span>

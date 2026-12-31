@@ -928,6 +928,11 @@ const cloudSyncApi: CloudSyncApi = {
   async syncNow() {
     return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.syncNow)) as CloudSyncStatus
   },
+  async restoreMissing(path) {
+    return (await ipcRenderer.invoke(CLOUD_SYNC_CHANNELS.restoreMissing, path)) as {
+      restoredPath: string | null
+    }
+  },
   onChanged(handler) {
     const listener = (_event: IpcRendererEvent, status: CloudSyncStatus) => handler(status)
     ipcRenderer.on(CLOUD_SYNC_CHANNELS.changed, listener)

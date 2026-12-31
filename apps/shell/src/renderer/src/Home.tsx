@@ -2105,6 +2105,22 @@ export function Home() {
     void window.aiOffice.removeRecent(paths).then(refresh)
   }
 
+  /** A dimmed row whose file is gone locally: pull the cloud copy back (the
+   *  sync folder keeps it) and open it; fall back to the remove-from-list
+   *  dialog when the cloud has no such file either. */
+  const restoreMissingEntry = (entry: RecentEntry) => {
+    void window.aiOfficeCloudSync
+      ?.restoreMissing(entry.path)
+      .then((result) => {
+        if (result?.restoredPath) {
+          void window.aiOffice.openPath(result.restoredPath).then(refresh)
+        } else {
+          setConfirmMissing(entry)
+        }
+      })
+      .catch(() => setConfirmMissing(entry))
+  }
+
   /** the Starred view's bulk action: drop the stars, keep the recents entries */
   const unstarSelected = (paths: string[]) => {
     setRowMenu(null)
@@ -2737,12 +2753,12 @@ export function Home() {
           onDragStart={(e) => onRowDragStart(e, dragPathsFor(entry.path, context))}
           onClick={() => {
             if (isRenaming) return
-            if (entry.missing) setConfirmMissing(entry)
+            if (entry.missing) restoreMissingEntry(entry)
             else void window.aiOffice.openPath(entry.path)
           }}
           onKeyDown={(event) => {
             if (event.key === 'Enter' && event.target === event.currentTarget) {
-              if (entry.missing) setConfirmMissing(entry)
+              if (entry.missing) restoreMissingEntry(entry)
               else void window.aiOffice.openPath(entry.path)
             }
           }}

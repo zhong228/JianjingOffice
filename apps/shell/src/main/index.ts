@@ -161,7 +161,7 @@ import { controlHandler, gotoTabTarget, parseOpenPage } from './control-handlers
 import { installCliLinkBestEffort } from './cli-link'
 import { createDefaultAppService, execFileRunner } from './default-app'
 import { registerIntegrationsIpc } from './integrations-ipc'
-import { cloudSyncService, installCloudSync } from './cloud-sync'
+import { cloudSyncService, installCloudSync, setCloudSyncRecentsHook } from './cloud-sync'
 import { makeUserCliRunner, registerUserSkillsIpc } from './user-cli'
 import {
   ANALYTICS_ENABLED_KEY,
@@ -8378,6 +8378,8 @@ async function runHeadlessExportEntry(
 
 app.whenReady().then(async () => {
   installCloudSync()
+  // a restored record's file lands on a new path, so its recents row follows
+  setCloudSyncRecentsHook(replaceRecentFile)
   configureWhiteboard({
     preloadPath: join(WHITEBOARD_OUT, 'preload', 'index.js'),
     rendererUrl: process.env.WHITEBOARD_RENDERER_URL,

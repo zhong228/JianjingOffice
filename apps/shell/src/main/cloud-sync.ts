@@ -1,7 +1,7 @@
 import { randomBytes, randomUUID } from 'node:crypto'
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 
-import { basename, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell, webContents } from 'electron'
 import {
   configuredDefaultSaveDir,
@@ -424,6 +424,44 @@ export class CloudSyncService {
     this.scheduleSync()
   }
 
+  /**
+   * Restore a record whose file vanished from the disk: download the cloud
+   * copy back to the file's old folder (or the sync folder when that folder
+   * is gone), retarget the recents entry and return the restored path. Null
+   * means the cloud has no such file either — the caller then offers the
+   * remove-from-list dialog.
+   */
+  async restoreMissing(path: string): Promise<string | null> {
+    const client = this.client()
+    if (!client) return null
+    const name = basename(path)
+    if (!isSyncableFile(name)) return null
+    let remote: { name?: string } | undefined
+    try {
+      remote = (await client.list([CLOUD_FOLDER_NAME])).find(
+        (item) => !item.isDir && item.name === name,
+      )
+    } catch {
+      return null
+    }
+    if (!remote) return null
+    const dir = dirname(path)
+    const targetDir = existsSync(dir) ? dir : this.localDir
+    const target = join(targetDir, name)
+    await client.getFile([CLOUD_FOLDER_NAME, name], target)
+    if (targetDir !== this.localDir) {
+      this.config.trackedPaths = [
+        target,
+        ...this.config.trackedPaths.filter((p) => p !== target),
+      ].slice(0, 200)
+      saveConfig(this.config)
+    }
+    this.openOrder = [name, ...this.openOrder.filter((n) => n !== name)].slice(0, 40)
+    this.scheduleSync()
+    replaceRecentsHook?.(path, target)
+    return target
+  }
+
   async connect(input: CloudSyncConnectInput): Promise<CloudSyncStatus> {
     const preset: CloudConnectPreset =
       input.preset === 'jianguoyun' || input.preset === 'custom' ? input.preset : 'guangya'
@@ -843,15 +881,15 @@ export class CloudSyncService {
       const remoteFiles = new Map(
         remoteItems.filter((item) => !item.isDir).map((item) => [item.name, item]),
       )
-      const localFiles = scanLocalFiles(this.localDir)
-      const localNames = new Set(localFiles.map((f) => f.name))
+      let localFiles = scanLocalFiles(this.localDir)
+      let localNames = new Set(localFiles.map((f) => f.name))
       for (const extra of scanTrackedFiles(this.config.trackedPaths)) {
         if (!localNames.has(extra.name)) {
           localFiles.push(extra)
           localNames.add(extra.name)
         }
       }
-      const localMap = new Map(localFiles.map((f) => [f.name, f]))
+      let localMap = new Map(localFiles.map((f) => [f.name, f]))
       const replaceExisting = this.config.mode === 'guangya'
       let count = 0
 
@@ -866,18 +904,72 @@ export class CloudSyncService {
       }
       this.pendingDeleteNames = []
 
-      // 0.5) Local is the source of truth: a previously synced file that is gone
-      //    locally now (deleted or renamed, in the app or in Explorer) has its
-      //    cloud copy removed, instead of being downloaded back as a duplicate.
       const previouslySynced = new Set([
         ...this.config.lastLocalNames,
         ...Object.keys(this.config.lastSynced),
       ])
+
+      // 0.5) A previously synced file that is gone locally was deleted or renamed
+      //    outside the app. The cloud copy is KEPT so the dimmed record in the
+      //    home list can restore it on click (the file may just have moved);
+      //    an Explorer rename is detected by size+mtime and retires the old
+      //    cloud name so no duplicate appears.
       for (const [name] of remoteFiles) {
         if (localMap.has(name) || !previouslySynced.has(name)) continue
+        const prev = this.config.lastSynced[name]
+        const renamedTo = prev
+          ? [...localMap.values()].find(
+              (f) =>
+                !previouslySynced.has(f.name) &&
+                f.sizeBytes === prev.sizeBytes &&
+                Math.abs(f.mtimeMs - prev.localMtimeMs) <= MTIME_TOLERANCE_MS,
+            )
+          : undefined
+        if (!renamedTo) continue
         await client.delete([CLOUD_FOLDER_NAME, name])
         delete this.config.lastSynced[name]
         count++
+      }
+      // Files that vanished from both sides are history: drop their bookkeeping.
+      for (const name of previouslySynced) {
+        if (!localMap.has(name) && !remoteFiles.has(name)) delete this.config.lastSynced[name]
+      }
+
+      // 0.6) Cloud-side deletions propagate: a previously synced file missing
+      //    from the cloud was deleted in the provider's own app, so the local
+      //    copy goes too (inside the sync folder) or the file stops being
+      //    tracked (outside, where the user's original stays untouched). A
+      //    locally modified file wins instead: step 2 re-uploads it.
+      const cloudDeleted = new Set<string>()
+      for (const [name, local] of [...localMap]) {
+        if (remoteFiles.has(name) || !previouslySynced.has(name)) continue
+        const prev = this.config.lastSynced[name]
+        const changedLocally =
+          !!prev &&
+          (Math.abs(local.mtimeMs - prev.localMtimeMs) > MTIME_TOLERANCE_MS ||
+            local.sizeBytes !== prev.sizeBytes)
+        if (changedLocally) continue
+        const inside =
+          local.path.startsWith(this.localDir + '\\') || local.path.startsWith(this.localDir + '/')
+        if (inside) {
+          try {
+            unlinkSync(local.path)
+          } catch {
+            continue
+          }
+        } else {
+          this.config.trackedPaths = this.config.trackedPaths.filter((p) => p !== local.path)
+        }
+        delete this.config.lastSynced[name]
+        this.openOrder = this.openOrder.filter((n) => n !== name)
+        cloudDeleted.add(name)
+        count++
+      }
+      // the removed copies must not flow into the pull/upload steps below
+      if (cloudDeleted.size) {
+        localFiles = localFiles.filter((f) => !cloudDeleted.has(f.name))
+        localNames = new Set(localFiles.map((f) => f.name))
+        localMap = new Map(localFiles.map((f) => [f.name, f]))
       }
 
       // 1) Pull cloud files this machine has never seen (saved on another device),
@@ -1019,6 +1111,16 @@ function maskPhone(phone: string): string {
 
 let service: CloudSyncService | null = null
 
+/** Retargets the recents entry when a restored file lands on a new path; set
+ *  from index.ts so this module does not import the recents store directly. */
+let replaceRecentsHook: ((oldPath: string, newPath: string) => void) | null = null
+
+export function setCloudSyncRecentsHook(
+  hook: ((oldPath: string, newPath: string) => void) | null,
+): void {
+  replaceRecentsHook = hook
+}
+
 /** Install cloud sync IPC handlers and the timer at main-process startup */
 export function installCloudSync(): CloudSyncService {
   if (service) return service
@@ -1047,6 +1149,11 @@ export function installCloudSync(): CloudSyncService {
   ipcMain.handle(CLOUD_SYNC_CHANNELS.pickLocalDir, () => service?.pickLocalDir())
   ipcMain.handle(CLOUD_SYNC_CHANNELS.openLocalDir, () => service?.openLocalDir())
   ipcMain.handle(CLOUD_SYNC_CHANNELS.syncNow, () => service?.syncNow())
+  ipcMain.handle(CLOUD_SYNC_CHANNELS.restoreMissing, (_event, path: unknown) =>
+    service?.restoreMissing(typeof path === 'string' ? path : '').then((restoredPath) => ({
+      restoredPath,
+    })),
+  )
   service.start()
   return service
 }

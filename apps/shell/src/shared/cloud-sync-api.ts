@@ -114,6 +114,7 @@ export const CLOUD_SYNC_CHANNELS = {
   pickLocalDir: 'cloud-sync:pick-local-dir',
   openLocalDir: 'cloud-sync:open-local-dir',
   syncNow: 'cloud-sync:sync-now',
+  restoreMissing: 'cloud-sync:restore-missing',
   changed: 'cloud-sync:changed',
 } as const
 
@@ -129,5 +130,8 @@ export interface CloudSyncApi {
   pickLocalDir(): Promise<string | null>
   openLocalDir(): Promise<void>
   syncNow(): Promise<CloudSyncStatus>
+  /** Download a record's cloud copy back onto the disk; null when the cloud
+   *  has no such file (the caller then offers the remove-from-list dialog). */
+  restoreMissing(path: string): Promise<{ restoredPath: string | null }>
   onChanged(handler: (status: CloudSyncStatus) => void): () => void
 }
