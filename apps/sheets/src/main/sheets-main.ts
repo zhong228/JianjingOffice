@@ -2212,8 +2212,8 @@ async function saveFileDialog(event: IpcMainInvokeEvent, options: SaveDialogOpti
 
 /** Workbook file extensions the open pipeline accepts. Single source for the
  *  picker filters, the merge-source check, and the crash re-open check.
- *  .ods opens through the same import conversion as .xls. */
-const WORKBOOK_EXTS = new Set(['xlsx', 'xlsm', 'xls', 'csv', 'tsv', 'ods', 'ots'])
+ *  .ods/.xlsb open through the same import conversion as .xls. */
+const WORKBOOK_EXTS = new Set(['xlsx', 'xlsm', 'xlsb', 'xls', 'csv', 'tsv', 'ods', 'ots'])
 const WORKBOOK_FILTER_EXTENSIONS = [...WORKBOOK_EXTS]
 
 /** register a tab's webContents/client pair and wire up cleanup on teardown */
@@ -5775,7 +5775,13 @@ async function prepareWorkbookForOpen(
   if (odfImport && !options?.skipRecoveryPrompt && !(await promptOdsImport(parent, extension))) {
     return null
   }
-  if (!odfImport && extension !== 'csv' && extension !== 'tsv' && extension !== 'xls') {
+  if (
+    !odfImport &&
+    extension !== 'csv' &&
+    extension !== 'tsv' &&
+    extension !== 'xls' &&
+    extension !== 'xlsb'
+  ) {
     // Unsaved work from a lost session: offer the recovery copy. Restoring
     // opens it with restoreTarget pointing back at the original, so a plain
     // Save writes straight back over the file the user opened — the restore

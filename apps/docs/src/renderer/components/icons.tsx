@@ -2,6 +2,8 @@
 
 import type { ReactNode } from 'react'
 
+import appIcon from '../assets/app-icon.png'
+
 interface IconProps {
   size?: number
   /** painted stroke px override (see pinnedStroke); the status bar passes the
@@ -2249,9 +2251,11 @@ export function IconClose(props: IconProps) {
   )
 }
 
-/** JianjingOffice brand mark (rounded-square sparkle badge), inline so it renders
- * crisply at device resolution instead of going through <img> rasterization */
-export { JianjingOfficeMark } from '@jianjingoffice/ui'
+/** Brand mark: the same calligraphy icon as the app icon, rendered from the
+ * bundled app-icon.png so every surface shows one consistent brand image */
+export function JianjingOfficeMark({ size = 30 }: { size?: number }) {
+  return <img src={appIcon} width={size} height={size} alt="" />
+}
 
 export function IconReplace(props: IconProps) {
   return (

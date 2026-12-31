@@ -10,7 +10,7 @@ export const zhTW = {
   aiStarterFillTemplate: '找出並填寫文件裡的佔位符',
   aiGskLoginBtn: '登入 简境Office',
   aiGskLoginOk: '已登入 简境Office',
-  aiPanelTitle: 'JianjingOffice',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: '開啟 AI 助手',
   aiSummarizeBtn: 'AI 總結',
   aiSummarizePrompt: '總結這篇文件的主要內容和要點',

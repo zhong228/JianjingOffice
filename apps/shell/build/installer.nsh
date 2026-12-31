@@ -323,9 +323,6 @@ Var jianjingofficeOldUninstall2
 !macro JianjingOfficeOpenWithOnlyTypes
   !insertmacro JianjingOfficeOpenWithOnly "txt" "Text Document" "txtfile"
   !insertmacro JianjingOfficeOpenWithOnly "json" "JSON Document" ""
-  !insertmacro JianjingOfficeOpenWithOnly "doc" "Word 97-2003 Document" "Word.Document.8"
-  !insertmacro JianjingOfficeOpenWithOnly "dot" "Word 97-2003 Template" "Word.Template.8"
-  !insertmacro JianjingOfficeOpenWithOnly "ppt" "PowerPoint 97-2003 Presentation" "PowerPoint.Show.8"
   !insertmacro JianjingOfficeOpenWithOnly "vsdx" "Visio Drawing" "Visio.Drawing.15"
   !insertmacro JianjingOfficeOpenWithOnly "vsdm" "Visio Macro-Enabled Drawing" "Visio.DrawingMacroEnabled.15"
 !macroend

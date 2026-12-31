@@ -4,9 +4,9 @@
  * sidebar filters all derive from this table, so a format is added once.
  */
 export const OPENABLE_FAMILIES = {
-  docx: ['docx', 'doc', 'dot', 'odt', 'ott', 'hwpx', 'hwp'],
-  xlsx: ['xlsx', 'xlsm', 'xls', 'csv', 'tsv', 'ods', 'ots'],
-  pptx: ['pptx', 'ppt', 'odp', 'otp'],
+  docx: ['docx', 'docm', 'dotm', 'doc', 'dot', 'rtf', 'odt', 'ott', 'hwpx', 'hwp'],
+  xlsx: ['xlsx', 'xlsm', 'xlsb', 'xls', 'csv', 'tsv', 'ods', 'ots'],
+  pptx: ['pptx', 'pptm', 'ppsx', 'ppsm', 'potx', 'potm', 'ppt', 'pps', 'pot', 'odp', 'otp'],
   pdf: ['pdf'],
   md: ['md', 'markdown', 'txt', 'json'],
   html: ['html', 'htm'],
@@ -19,9 +19,9 @@ export const OPENABLE_EXTENSIONS: readonly string[] = Object.values(OPENABLE_FAM
 
 /** Recognized formats nothing opens: they get an explanation instead of silence. */
 export const KNOWN_UNSUPPORTED_EXTENSIONS: readonly string[] = [
-  'rtf',
-  'pps',
-  'xlsb',
+  'wps',
+  'et',
+  'dps',
   'pages',
   'key',
   'numbers',

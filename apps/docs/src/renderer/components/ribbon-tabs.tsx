@@ -1761,7 +1761,7 @@ export function ViewTab({
                     }}
                   >
                     {w.focused ? '✓ ' : ''}
-                    {w.title || 'JianjingOffice Docs'}
+                    {w.title || '简境Office'}
                   </button>
                 ))}
               </div>

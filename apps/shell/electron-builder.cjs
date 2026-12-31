@@ -422,9 +422,10 @@ function ensureThirdPartyNotices() {
 /** @type {import('electron-builder').Configuration} */
 // electron-builder appends a platform's fileAssociations to this list, so a
 // Windows-only subset cannot be declared here. NSIS makes every declared ProgId
-// the extension's default opener; build/installer.nsh hands plain text, JSON,
-// legacy .doc/.dot/.ppt and Visio back to the system right after
-// (JianjingOfficeOpenWithOnlyTypes), leaving JianjingOffice in their Open with list.
+// the extension's default opener; build/installer.nsh hands plain text, JSON and
+// Visio back to the system right after (JianjingOfficeOpenWithOnlyTypes), leaving
+// JianjingOffice in their Open with list. The legacy 97-2003 formats (.doc/.dot/
+// .ppt) stay fully associated: double-click opens the converted copy in-app.
 const FILE_ASSOCIATIONS = [
   {
     ext: 'docx',
@@ -451,6 +452,29 @@ const FILE_ASSOCIATIONS = [
     mimeType: 'application/msword',
   },
   {
+    // macro-enabled OOXML opens like .docx; macros are dropped on save
+    ext: 'docm',
+    name: 'Word Macro-Enabled Document',
+    role: 'Editor',
+    icon: 'docx',
+    mimeType: 'application/vnd.ms-word.document.macroEnabled.12',
+  },
+  {
+    ext: 'dotm',
+    name: 'Word Macro-Enabled Template',
+    role: 'Editor',
+    icon: 'docx',
+    mimeType: 'application/vnd.ms-word.template.macroEnabled.12',
+  },
+  {
+    // import-only: opens as a converted .docx copy
+    ext: 'rtf',
+    name: 'Rich Text Document',
+    role: 'Editor',
+    icon: 'docx',
+    mimeType: 'application/rtf',
+  },
+  {
     ext: 'xlsx',
     name: 'Excel Workbook',
     description: 'Excel Workbook',
@@ -464,6 +488,14 @@ const FILE_ASSOCIATIONS = [
     role: 'Editor',
     icon: 'xlsx',
     mimeType: 'application/vnd.ms-excel.sheet.macroEnabled.12',
+  },
+  {
+    // import-only: opens as a converted .xlsx copy, JianjingOffice never writes .xlsb
+    ext: 'xlsb',
+    name: 'Excel Binary Workbook',
+    role: 'Editor',
+    icon: 'xlsx',
+    mimeType: 'application/vnd.ms-excel.sheet.binary.macroEnabled.12',
   },
   {
     ext: 'pptx',
@@ -480,6 +512,58 @@ const FILE_ASSOCIATIONS = [
     role: 'Editor',
     icon: 'pptx',
     mimeType: 'application/vnd.ms-powerpoint',
+  },
+  {
+    // import-only: the show variant opens as a converted .pptx copy
+    ext: 'pps',
+    name: 'PowerPoint 97-2003 Show',
+    role: 'Editor',
+    icon: 'pptx',
+    mimeType: 'application/vnd.ms-powerpoint.slide.show.macroEnabled.12',
+  },
+  {
+    // import-only: the template variant opens as a converted .pptx copy
+    ext: 'pot',
+    name: 'PowerPoint 97-2003 Template',
+    role: 'Editor',
+    icon: 'pptx',
+    mimeType: 'application/vnd.ms-powerpoint.template.macroEnabled.12',
+  },
+  {
+    // macro-enabled OOXML opens like .pptx; macros are dropped on save
+    ext: 'pptm',
+    name: 'PowerPoint Macro-Enabled Presentation',
+    role: 'Editor',
+    icon: 'pptx',
+    mimeType: 'application/vnd.ms-powerpoint.presentation.macroEnabled.12',
+  },
+  {
+    ext: 'ppsx',
+    name: 'PowerPoint Show',
+    role: 'Editor',
+    icon: 'pptx',
+    mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.slideshow',
+  },
+  {
+    ext: 'ppsm',
+    name: 'PowerPoint Macro-Enabled Show',
+    role: 'Editor',
+    icon: 'pptx',
+    mimeType: 'application/vnd.ms-powerpoint.slideshow.macroEnabled.12',
+  },
+  {
+    ext: 'potx',
+    name: 'PowerPoint Template',
+    role: 'Editor',
+    icon: 'pptx',
+    mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.template',
+  },
+  {
+    ext: 'potm',
+    name: 'PowerPoint Macro-Enabled Template',
+    role: 'Editor',
+    icon: 'pptx',
+    mimeType: 'application/vnd.ms-powerpoint.template.macroEnabled.12',
   },
   {
     ext: 'xls',

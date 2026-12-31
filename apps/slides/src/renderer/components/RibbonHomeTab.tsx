@@ -14,7 +14,8 @@ import { useSystemFontFamilies } from '../system-fonts'
 import { useFontCatalog } from '../font-manager'
 import { parseLengthEmu } from '@jianjingoffice/ui/measurement'
 import { unitSuffixes, useMeasurementUnit } from '../measurement-unit'
-import { JianjingOfficeMark, IconAiBeautify, IconAiFactCheck, IconAiImage } from './icons'
+import { IconAiBeautify, IconAiFactCheck, IconAiImage } from './icons'
+import appIcon from '../assets/app-icon.png'
 import { Fl, Og, Sg, GLYPH_ROW, FL_SMALL } from './ribbon-glyphs'
 import { SmartArtPreview } from './gallery-previews'
 import { CONVERT_SMARTART } from '../insert-presets'
@@ -87,7 +88,7 @@ export function RibbonAiCard({ rb, locked }: { rb: RibbonTabCtx; locked: boolean
   } = rb
   return (
     <div className="ribbon-body ribbon-ai-card" inert={locked}>
-      <Group label="JianjingOffice" groupId="ai">
+      <Group label="简境Office" groupId="ai">
         <div className="rb-drop-wrap">
           <button
             className={`rb-big rb-split ai-entry${aiOpen ? ' active' : ''}`}
@@ -96,12 +97,12 @@ export function RibbonAiCard({ rb, locked }: { rb: RibbonTabCtx; locked: boolean
           >
             <span className="rb-big-icon">
               <span className="rb-split-main">
-                <JianjingOfficeMark size={26} />
+                <img src={appIcon} width={26} height={26} alt="" />
               </span>
               <span
                 className={`rb-caret-hit${homeDrop === 'aiActions' ? ' active' : ''}`}
                 role="button"
-                aria-label="JianjingOffice"
+                aria-label="简境Office"
                 aria-haspopup="menu"
                 aria-expanded={homeDrop === 'aiActions'}
                 onMouseDown={(e) => {
@@ -117,7 +118,7 @@ export function RibbonAiCard({ rb, locked }: { rb: RibbonTabCtx; locked: boolean
                 <RbCaret />
               </span>
             </span>
-            <span>JianjingOffice</span>
+            <span>简境Office</span>
           </button>
           {homeDrop === 'aiActions' && (
             <div

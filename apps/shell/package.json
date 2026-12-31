@@ -1,11 +1,11 @@
 {
   "name": "@jianjingoffice/shell",
   "productName": "简境Office",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "Apache-2.0",
   "homepage": "https://github.com/zhong228/JianjingOffice",
   "private": true,
-  "description": "Unified JianjingOffice shell: one app hosting the docs and sheets modules behind a home/launcher window",
+  "description": "简境Office：一个应用内集成文档、表格与演示模块",
   "main": "out/main/index.js",
   "desktopName": "jianjingoffice.desktop",
   "scripts": {
@@ -53,7 +53,7 @@
     "vite": "^7.3.8",
     "vitest": "^4.1.12"
   },
-  "author": "JianjingOffice",
+  "author": "简境Office",
   "dependencies": {
     "ali-oss": "^6.23.0"
   }

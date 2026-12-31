@@ -28,7 +28,9 @@ export function docImportKindForPath(path: string): DocImportKind | null {
     .toLowerCase()
     .match(/\.([a-z0-9]+)$/)?.[1]
   if (extension === 'odt' || extension === 'ott') return 'odf'
-  if (extension === 'doc' || extension === 'dot') return 'word97'
+  // .rtf converts through the same Word 97-2003 import: the converter sniffs the
+  // content, and an RTF payload reads straight into the RTF path
+  if (extension === 'doc' || extension === 'dot' || extension === 'rtf') return 'word97'
   if (extension === 'hwp' || extension === 'hwpx') return 'hwp'
   return null
 }

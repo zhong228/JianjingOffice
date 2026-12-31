@@ -285,7 +285,16 @@ export function CloudSyncPane() {
 
       {notice && <div className="cs-notice ok">{notice}</div>}
       {error && <div className="cs-notice err">{error}</div>}
-      {status.error && !error && <div className="cs-notice err">{status.error}</div>}
+      {status.error && !error && (
+        <div className="cs-notice err">
+          <span>{status.error}</span>
+          {status.mode === 'guangya' && (
+            <button className="set-btn cs-reconnect" disabled={busy} onClick={() => void openWeb()}>
+              重新连接光鸭
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Connected provider: status and common actions */}
       {isCloud ? (
@@ -294,7 +303,7 @@ export function CloudSyncPane() {
             <div>
               <div className="cs-card-title">我的云盘</div>
               <div className="cs-card-desc">
-                每次打开文档、保存后都会自动同步，本地删掉也能找回来
+                每次打开文档、保存后都会自动同步；本地重命名或删除的文件，云盘里也会跟着更新（误删可在光鸭回收站找回）
               </div>
             </div>
             <span className="cs-tag">仅绑定一个</span>

@@ -3,7 +3,8 @@ import { RibbonAiButton, type RibbonCollapse } from '@jianjingoffice/ui'
 import { useI18n } from '../i18n/locale'
 import { useRibbonCommand, useRunCommand } from './ribbon-command'
 import type { RibbonFormatState } from './ribbon-format-state'
-import { JianjingOfficeMark, IconCaret } from './icons'
+import { IconCaret } from './icons'
+import appIcon from '../assets/app-icon.png'
 
 /**
  * Home ▸ JianjingOffice AI as one split button, like Paste: the glyph half opens and
@@ -121,13 +122,13 @@ export function AiRibbonGroup({
             onClick={aiEntry.run}
           >
             <span className="rb-big-icon">
-              <JianjingOfficeMark size={26} />
+              <img src={appIcon} width={26} height={26} alt="" />
             </span>
-            <span>JianjingOffice</span>
+            <span>简境Office</span>
           </button>
           <button
             className={`rb-big-split-caret ${open ? 'active' : ''}`}
-            aria-label="JianjingOffice"
+            aria-label="简境Office"
             aria-haspopup="menu"
             aria-expanded={open}
             onClick={() => setDropdown((v) => (v === MENU ? null : MENU))}
@@ -154,7 +155,7 @@ export function AiRibbonGroup({
           )}
         </div>
       </div>
-      <div className="ribbon-group-label">JianjingOffice</div>
+      <div className="ribbon-group-label">简境Office</div>
     </div>
   )
 }

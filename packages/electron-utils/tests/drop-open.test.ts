@@ -146,9 +146,9 @@ describe('partitionDropPayload', () => {
   })
 
   it('collects known-unsupported extensions uniquely, first-seen order', () => {
-    const result = partitionDropPayload(['old.xlsb', 'x.pages', 'y.rtf', 'z.XLSB'])
+    const result = partitionDropPayload(['old.wps', 'x.pages', 'y.et', 'z.WPS'])
     expect(result.supported).toEqual([])
-    expect(result.unsupportedExts).toEqual(['xlsb', 'pages', 'rtf'])
+    expect(result.unsupportedExts).toEqual(['wps', 'pages', 'et'])
   })
 
   it('opens everything the open route takes, Visio drawings included', () => {
@@ -169,9 +169,9 @@ describe('partitionDropPayload', () => {
   })
 
   it('treats a dropped legacy .ppt as openable: Slides converts it', () => {
-    const result = partitionDropPayload(['/decks/legacy.ppt', 'show.pps'])
-    expect(result.supported).toEqual(['/decks/legacy.ppt'])
-    expect(result.unsupportedExts).toEqual(['pps'])
+    const result = partitionDropPayload(['/decks/legacy.ppt', 'show.pps', 'show.wps'])
+    expect(result.supported).toEqual(['/decks/legacy.ppt', 'show.pps'])
+    expect(result.unsupportedExts).toEqual(['wps'])
   })
 
   it('caps the number of openable files at 20', () => {

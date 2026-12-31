@@ -1040,10 +1040,13 @@ async function maybeRecoverBytes(
  */
 async function preparePresentationForOpen(filePath: string): Promise<string | null> {
   const extension = deckExtension(filePath)
-  if (extension !== 'odp' && extension !== 'otp' && extension !== 'ppt') return filePath
+  // the binary 97-2003 containers (.ppt plus its .pps show and .pot template
+  // variants) ride the same conversion flow as the ODF decks
+  const binaryLegacy = extension === 'ppt' || extension === 'pps' || extension === 'pot'
+  if (extension !== 'odp' && extension !== 'otp' && !binaryLegacy) return filePath
   // a legacy .ppt rides the same flow as the ODF decks: confirm the lossy
   // import, pick the destination, convert, write atomically and open the copy
-  const legacyPpt = extension === 'ppt'
+  const legacyPpt = binaryLegacy
   const detailKey = legacyPpt ? 'pptImportDetail' : 'odpImportDetail'
   const failedTitleKey = legacyPpt ? 'pptImportFailedTitle' : 'odpImportFailedTitle'
   const failedBodyKey = legacyPpt ? 'pptImportFailedBody' : 'odpImportFailedBody'

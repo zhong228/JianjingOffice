@@ -19,7 +19,8 @@ import {
   type StepDirection,
 } from '@jianjingoffice/ui'
 
-import { CaretIcon, JianjingOfficeMark, RedoIcon, SaveIcon, UndoIcon } from './ribbon-icons'
+import { CaretIcon, RedoIcon, SaveIcon, UndoIcon } from './ribbon-icons'
+import appIcon from './assets/app-icon.png'
 import { SheetIcon, type IconSlot, type SheetIconName } from './sheet-icons'
 import { threadPane } from './threaded-comments'
 import { FluentIcon } from '@jianjingoffice/ui/fluent-icon'
@@ -1184,10 +1185,10 @@ export function ExcelShell({
           <RibbonGroup id="appGroupAiAssistant" label={t('appGroupAiAssistant')}>
             <LargeSplit
               className="ai-entry ai-split"
-              label="JianjingOffice"
-              icon={<JianjingOfficeMark size={26} />}
+              label="简境Office"
+              icon={<img src={appIcon} width={26} height={26} alt="" />}
               tip={t('aiOpenAssistant')}
-              menuLabel="JianjingOffice"
+              menuLabel="简境Office"
               active={isCopilotOpen}
               options={[
                 {

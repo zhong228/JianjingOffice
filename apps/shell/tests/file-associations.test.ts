@@ -60,15 +60,15 @@ describe('packaged file associations', () => {
 
   // electron-builder appends win.fileAssociations to the shared list, so a filtered copy there
   // excludes nothing; the installer script gives these defaults back instead
-  it('hands plain text, JSON, legacy .doc/.dot/.ppt and Visio back to the system on Windows', () => {
+  it('hands plain text, JSON and Visio back to the system on Windows', () => {
     expect(config.win.fileAssociations).toBeUndefined()
     const nsh = readFileSync(resolve(import.meta.dirname, '../build/installer.nsh'), 'utf8')
     const released = [
       ...nsh.matchAll(/!insertmacro JianjingOfficeOpenWithOnly "(\w+)" "([^"]+)" "/g),
     ]
-    expect(released.map((m) => m[1]).sort()).toEqual(
-      ['doc', 'dot', 'json', 'ppt', 'txt', 'vsdm', 'vsdx'].sort(),
-    )
+    // the legacy 97-2003 formats (.doc/.dot/.ppt) stay fully associated so a
+    // double-click opens the converted copy in-app
+    expect(released.map((m) => m[1]).sort()).toEqual(['json', 'txt', 'vsdm', 'vsdx'].sort())
     for (const [, ext, progId] of released) {
       const association = config.fileAssociations.find(
         (entry: { ext: string }) => entry.ext === ext,

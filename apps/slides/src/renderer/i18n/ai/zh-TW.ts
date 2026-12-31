@@ -18,7 +18,7 @@ export const zhTW = {
   aiQcStopped: '版式檢查已停止',
   aiGskLoginBtn: '登入 简境Office',
   aiGskLoginOk: '已登入 简境Office',
-  aiPanelTitle: 'JianjingOffice',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: '開啟 AI 助手',
   aiFactCheckBtn: 'AI 事實核查',
   aiFactCheckPrompt: '核查這份簡報的內容:檢查數據、日期、名稱和論斷是否屬實,指出並糾正錯誤',

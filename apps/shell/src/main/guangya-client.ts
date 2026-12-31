@@ -142,11 +142,23 @@ function friendlyAccountError(body: AccountErrorBody, status: number): string {
   return raw ? `光鸭返回错误：${raw}` : '登录失败，请稍后重试'
 }
 
+function isAuthFailure(body: ApiBody, status: number): boolean {
+  if (status === 401 || status === 403 || body.code === 401 || body.code === 403) return true
+  const raw = `${body.error_description ?? ''} ${body.error ?? ''} ${body.msg ?? ''}`.toLowerCase()
+  return (
+    raw.includes('token') ||
+    raw.includes('unauthorized') ||
+    raw.includes('登录已过期') ||
+    raw.includes('未登录') ||
+    raw.includes('鉴权')
+  )
+}
+
 function friendlyApiError(body: CommonBody, status: number): string {
   const raw = `${body.error_description ?? ''} ${body.error ?? ''} ${body.msg ?? ''}`.trim()
   const lower = raw.toLowerCase()
-  if (status === 401 || status === 403 || lower.includes('token')) {
-    return '光鸭登录已过期，请重新用手机号登录一次'
+  if (isAuthFailure(body, status)) {
+    return '光鸭登录已过期，请点「打开光鸭网页版」重新连接'
   }
   if (lower.includes('space') || lower.includes('capacity') || lower.includes('quota')) {
     return '光鸭空间不足，无法保存文件'
@@ -219,12 +231,24 @@ export class GuangyaCloudClient {
   private refreshToken = ''
   private readonly deviceId: string
   private readonly phone: string
+  private readonly onTokenRefreshed?: (tokens: GuangyaTokens) => void
+  private refreshInFlight: Promise<void> | null = null
 
-  constructor(tokens: GuangyaTokens) {
+  constructor(tokens: GuangyaTokens, onTokenRefreshed?: (tokens: GuangyaTokens) => void) {
     this.accessToken = tokens.accessToken
     this.refreshToken = tokens.refreshToken
     this.deviceId = tokens.deviceId || randomUUID().replace(/-/g, '')
     this.phone = tokens.phone
+    this.onTokenRefreshed = onTokenRefreshed
+  }
+
+  private tokens(): GuangyaTokens {
+    return {
+      accessToken: this.accessToken,
+      refreshToken: this.refreshToken,
+      deviceId: this.deviceId,
+      phone: this.phone,
+    }
   }
 
   private async rateLimit(path: string): Promise<void> {
@@ -253,14 +277,18 @@ export class GuangyaCloudClient {
     body: Record<string, unknown>,
     retry = true,
   ): Promise<T> {
-    if (!this.accessToken) throw new CloudSyncError('光鸭登录已过期，请重新用手机号登录一次')
+    if (!this.accessToken)
+      throw new CloudSyncError('光鸭登录已过期，请点「打开光鸭网页版」重新连接')
     await this.rateLimit(path)
     const { status, data } = await requestJson<T>(`${API_BASE}${path}`, body, {
       Authorization: `Bearer ${this.accessToken}`,
       Did: this.deviceId,
       Dt: '4',
     })
-    if ((status === 401 || status === 403) && retry && this.refreshToken) {
+    // A network drop/reconnect can leave the cached access token stale. Guangya's
+    // API sometimes replies 200 with an auth-error code instead of HTTP 401, so
+    // inspect the body as well and refresh once before giving up.
+    if (retry && this.refreshToken && isAuthFailure(data, status)) {
       await this.refreshAccessToken()
       return this.apiRequest(path, body, false)
     }
@@ -269,16 +297,28 @@ export class GuangyaCloudClient {
   }
 
   private async refreshAccessToken(): Promise<void> {
-    const { status, data } = await this.accountRequest<AccountErrorBody>('/v1/auth/token', {
-      client_id: CLIENT_ID,
-      grant_type: 'refresh_token',
-      refresh_token: this.refreshToken,
+    if (this.refreshInFlight) return this.refreshInFlight
+    this.refreshInFlight = (async () => {
+      const { status, data } = await this.accountRequest<AccountErrorBody>('/v1/auth/token', {
+        client_id: CLIENT_ID,
+        grant_type: 'refresh_token',
+        refresh_token: this.refreshToken,
+      })
+      if (status >= 400 || !data.access_token) {
+        throw new CloudSyncError('光鸭登录已过期，请点「打开光鸭网页版」重新连接')
+      }
+      this.accessToken = data.access_token
+      if (data.refresh_token) this.refreshToken = data.refresh_token
+      this.onTokenRefreshed?.(this.tokens())
+    })().finally(() => {
+      this.refreshInFlight = null
     })
-    if (status >= 400 || !data.access_token) {
-      throw new CloudSyncError('光鸭登录已过期，请重新用手机号登录一次')
-    }
-    this.accessToken = data.access_token
-    if (data.refresh_token) this.refreshToken = data.refresh_token
+    return this.refreshInFlight
+  }
+
+  /** Force-refresh the access token when an endpoint returns 200 but no usable data. */
+  async forceRefreshToken(): Promise<void> {
+    await this.refreshAccessToken()
   }
 
   /** Send an SMS code to the phone number and return the one-time verification session. */
@@ -590,6 +630,36 @@ export class GuangyaCloudClient {
       }
       lastError = new CloudSyncError('光鸭上传凭证不完整，请打开光鸭网页版确认后重试')
     }
+    if (lastError?.message.includes('上传凭证不完整') && this.refreshToken) {
+      await this.forceRefreshToken()
+      const retry = await this.apiRequest<CommonBody>('/userres/v2/get_res_center_token', body)
+      const d = retry.data
+      const creds = d?.creds ?? {}
+      const accessKeyId =
+        d?.accessKeyID || d?.accessKeyId || creds.accessKeyID || creds.accessKeyId || ''
+      if (
+        d?.taskId &&
+        d.objectPath &&
+        d.bucketName &&
+        accessKeyId &&
+        d.secretAccessKey &&
+        d.sessionToken
+      ) {
+        return {
+          instant: false,
+          token: {
+            taskId: d.taskId,
+            objectPath: d.objectPath.replace(/^\/+/, ''),
+            bucketName: d.bucketName,
+            endPoint: (d.endPoint || d.fullEndPoint || '').trim(),
+            region: d.region,
+            accessKeyId,
+            secretAccessKey: d.secretAccessKey,
+            sessionToken: d.sessionToken,
+          },
+        }
+      }
+    }
     throw lastError ?? new CloudSyncError('获取光鸭上传凭证失败，请稍后重试')
   }
 
@@ -654,23 +724,53 @@ export class GuangyaCloudClient {
     const parentId = await this.folderId(folderName)
     const fileId = await this.fileIdByName(parentId, fileName)
     if (!fileId) throw new CloudSyncError(`云端找不到文件「${fileName}」`)
-    let signedUrl = ''
-    for (const path of [
-      '/userres/v1/get_res_download_url',
-      '/nd.bizuserres.s/v1/get_res_download_url',
-    ]) {
-      const data = await this.apiRequest<CommonBody>(path, { fileId })
-      signedUrl = data.data?.signedUrl || data.data?.downloadUrl || ''
-      if (signedUrl) break
+    const fetchSignedUrl = async (): Promise<string> => {
+      let signedUrl = ''
+      for (const path of [
+        '/userres/v1/get_res_download_url',
+        '/nd.bizuserres.s/v1/get_res_download_url',
+      ]) {
+        const data = await this.apiRequest<CommonBody>(path, { fileId })
+        signedUrl = data.data?.signedUrl || data.data?.downloadUrl || ''
+        if (signedUrl) break
+      }
+      return signedUrl
     }
-    if (!signedUrl) throw new CloudSyncError('获取光鸭下载链接失败，请稍后重试')
-    let response: Response
-    try {
-      response = await fetch(signedUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
-    } catch {
-      throw new CloudSyncError('从光鸭下载文件失败，请检查网络后重试')
+    let signedUrl = await fetchSignedUrl()
+    if (!signedUrl && this.refreshToken) {
+      // After a network drop, the download-url endpoint may return 200 with empty
+      // data instead of HTTP 401. Refresh the token and retry once before failing.
+      await this.forceRefreshToken()
+      signedUrl = await fetchSignedUrl()
     }
-    if (response.status >= 400) throw new CloudSyncError('从光鸭下载文件失败，请稍后重试')
+    if (!signedUrl) {
+      throw new CloudSyncError('光鸭登录已过期，请点「打开光鸭网页版」重新连接')
+    }
+    let response: Response | undefined
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        response = await fetch(signedUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
+      } catch {
+        if (attempt === 1) throw new CloudSyncError('从光鸭下载文件失败，请检查网络后重试')
+        await new Promise((resolve) => setTimeout(resolve, 500))
+        continue
+      }
+      if (response.status === 401 || response.status === 403) {
+        await this.forceRefreshToken()
+        const refreshed = await fetchSignedUrl()
+        if (!refreshed) throw new CloudSyncError('光鸭登录已过期，请点「打开光鸭网页版」重新连接')
+        signedUrl = refreshed
+        continue
+      }
+      if (response.status >= 500 && attempt === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 500))
+        continue
+      }
+      break
+    }
+    if (!response || response.status >= 400) {
+      throw new CloudSyncError('从光鸭下载文件失败，请稍后重试')
+    }
     const data = Buffer.from(await response.arrayBuffer())
     const temp = join(dirname(localPath), `.jj-sync-${randomUUID()}.tmp`)
     try {

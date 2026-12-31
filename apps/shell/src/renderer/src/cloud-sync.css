@@ -79,6 +79,15 @@
 
 .cs-notice.err {
   color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cs-reconnect {
+  flex: none;
+  white-space: nowrap;
 }
 
 .cs-intro-title {
@@ -112,7 +121,9 @@
   text-align: left;
   font: inherit;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
 }
 
 .cs-preset:hover {

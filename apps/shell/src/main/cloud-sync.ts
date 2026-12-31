@@ -29,7 +29,7 @@ import {
  *
  * Design goals (beginner-friendly):
  * - Default local sync folder works out of the box: documents live in <Documents>/JianjingOffice with no account needed
- * - Once a provider is bound, create the JianjingOffice folder automatically and handle upload, timestamp comparison and restore of locally deleted files
+ * - Once a provider is bound, create the JianjingOffice folder automatically and handle upload, timestamp comparison and deletion propagation (in-app deletes remove the cloud copy; the provider's trash keeps it recoverable)
  * - Encrypt the secret with OS safeStorage on this device; only one provider is bound at a time
  */
 
@@ -185,13 +185,15 @@ export class CloudSyncService {
   private quotaAvailableBytes: number | undefined
   /** Recent open order; earlier names upload first */
   private openOrder: string[] = []
-  /** File names awaiting restore from the cloud after local deletion */
-  private pendingPullNames: string[] = []
+  /** File names deleted inside the app; the next sync deletes them from the cloud too */
+  private pendingDeleteNames: string[] = []
   /** Fallback credentials when OS safeStorage is unavailable */
   private sessionSecret = ''
   private sessionTokens: GuangyaTokens | null = null
   private smsSession: { phone: string; session: GuangyaSmsSession; createdAt: number } | null = null
   private webWindow: BrowserWindow | null = null
+  /** Throttle automatic re-authentication after a network drop invalidates the token */
+  private autoReauthAt = 0
 
   constructor() {
     this.config = readConfig()
@@ -216,12 +218,29 @@ export class CloudSyncService {
       const accessToken =
         decryptSecret(this.config.accessTokenEnc) || this.sessionTokens?.accessToken || ''
       if (!accessToken) return null
-      return new GuangyaCloudClient({
+      const tokens: GuangyaTokens = {
         accessToken,
         refreshToken:
           decryptSecret(this.config.refreshTokenEnc) || this.sessionTokens?.refreshToken || '',
         deviceId: this.config.deviceId || this.sessionTokens?.deviceId || '',
         phone: this.config.phone || this.sessionTokens?.phone || '',
+      }
+      // Persist tokens refreshed mid-session, otherwise the next app restart would
+      // reuse the expired token and hit the same sync error again.
+      return new GuangyaCloudClient(tokens, (fresh) => {
+        const accessTokenEnc = encryptSecret(fresh.accessToken)
+        if (accessTokenEnc) {
+          this.config = {
+            ...this.config,
+            accessTokenEnc,
+            refreshTokenEnc: encryptSecret(fresh.refreshToken),
+            deviceId: fresh.deviceId || this.config.deviceId,
+            phone: fresh.phone || this.config.phone,
+          }
+          saveConfig(this.config)
+        } else {
+          this.sessionTokens = fresh
+        }
       })
     }
     if (this.config.mode === 'webdav' && this.config.baseUrl) {
@@ -313,7 +332,22 @@ export class CloudSyncService {
     this.scheduleSync()
   }
 
-  /** Called after a local delete: the next sync restores the same file from the cloud */
+  /** Called after a rename inside the app: the old cloud name is retired and the
+   *  renamed file uploads under its new name on the next pass */
+  notifyDocumentRenamed(oldPath: string, newPath: string): void {
+    const oldName = basename(oldPath)
+    const newName = basename(newPath)
+    if (this.config.mode === 'local' || oldName === newName || !isSyncableFile(oldName)) return
+    if (this.config.trackedPaths.includes(oldPath)) {
+      this.config.trackedPaths = this.config.trackedPaths.map((p) => (p === oldPath ? newPath : p))
+      saveConfig(this.config)
+    }
+    this.openOrder = this.openOrder.map((n) => (n === oldName ? newName : n))
+    this.pendingDeleteNames = [...new Set([...this.pendingDeleteNames, oldName])]
+    this.scheduleSync()
+  }
+
+  /** Called after a delete inside the app: the next sync deletes the cloud copy too */
   notifyDocumentDeleted(path: string): void {
     const dir = this.localDir
     const inside = path.startsWith(dir + '\\') || path.startsWith(dir + '/')
@@ -322,11 +356,15 @@ export class CloudSyncService {
         this.config.trackedPaths = this.config.trackedPaths.filter((p) => p !== path)
         saveConfig(this.config)
       }
+      const outsideName = basename(path)
+      if (this.config.mode === 'local' || !isSyncableFile(outsideName)) return
+      this.pendingDeleteNames = [...new Set([...this.pendingDeleteNames, outsideName])]
+      this.scheduleSync()
       return
     }
     const name = basename(path)
     if (!isSyncableFile(name)) return
-    this.pendingPullNames = [...new Set([...this.pendingPullNames, name])]
+    this.pendingDeleteNames = [...new Set([...this.pendingDeleteNames, name])]
     this.scheduleSync()
   }
 
@@ -643,16 +681,42 @@ export class CloudSyncService {
       const replaceExisting = this.config.mode === 'guangya'
       let count = 0
 
-      // 1) Restore locally deleted files from the pending list and the previous local snapshot
-      const pullCandidates = new Set([...this.pendingPullNames, ...this.config.lastLocalNames])
+      // 0) Files deleted inside the app are deleted from the cloud too (the cloud
+      //    provider's own trash keeps them recoverable). Skip names that reappeared
+      //    locally: the user recreated the file, so the cloud copy must survive.
+      for (const name of this.pendingDeleteNames) {
+        if (localMap.has(name) || !remoteFiles.has(name)) continue
+        await client.delete([CLOUD_FOLDER_NAME, name])
+        delete this.config.lastSynced[name]
+        count++
+      }
+      this.pendingDeleteNames = []
+
+      // 0.5) Local is the source of truth: a previously synced file that is gone
+      //    locally now (deleted or renamed, in the app or in Explorer) has its
+      //    cloud copy removed, instead of being downloaded back as a duplicate.
+      const previouslySynced = new Set([
+        ...this.config.lastLocalNames,
+        ...Object.keys(this.config.lastSynced),
+      ])
+      for (const [name] of remoteFiles) {
+        if (localMap.has(name) || !previouslySynced.has(name)) continue
+        await client.delete([CLOUD_FOLDER_NAME, name])
+        delete this.config.lastSynced[name]
+        count++
+      }
+
+      // 1) Pull cloud files this machine has never seen (saved on another device),
+      //    so the local folder becomes a mirror of the cloud folder.
+      const pullCandidates = new Set(
+        [...remoteFiles.keys()].filter(
+          (name) => !localMap.has(name) && !previouslySynced.has(name),
+        ),
+      )
       for (const name of pullCandidates) {
-        if (localMap.has(name)) continue
-        const remote = remoteFiles.get(name)
-        if (!remote) continue
         await client.getFile([CLOUD_FOLDER_NAME, name], join(this.localDir, name))
         count++
       }
-      this.pendingPullNames = []
 
       // 2) Upload in open order first, then remaining files newest first
       const ordered = [...localFiles.values()].sort((a, b) => {
@@ -723,10 +787,28 @@ export class CloudSyncService {
       this.config.lastSyncAt = Date.now()
       this.config.syncedFiles = count
       this.lastError = undefined
+      this.autoReauthAt = 0
       saveConfig(this.config)
     } catch (err) {
-      this.lastError = err instanceof CloudSyncError ? err.message : '同步失败，请稍后重试'
-      console.warn('[cloud-sync]', this.lastError, err)
+      const message = err instanceof CloudSyncError ? err.message : '同步失败，请稍后重试'
+      this.lastError = message.includes('下载链接')
+        ? '光鸭登录已过期，正在自动重新连接；如未恢复请点「打开光鸭网页版」'
+        : message
+      console.warn('[cloud-sync]', message, err)
+      // A network drop can leave the Guangya access token stale even when the API
+      // answers 200. Reopen the embedded web client once so it refreshes the token
+      // automatically and the following sync pass recovers without user action.
+      if (
+        this.config.mode === 'guangya' &&
+        Date.now() - this.autoReauthAt > 180_000 &&
+        (message.includes('下载链接') ||
+          message.includes('登录已过期') ||
+          message.includes('凭证') ||
+          message.includes('连不上光鸭'))
+      ) {
+        this.autoReauthAt = Date.now()
+        void this.openWebPage().catch(() => {})
+      }
     } finally {
       this.syncing = false
       this.broadcast()

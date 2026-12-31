@@ -12,7 +12,7 @@ describe('collectLaunchPaths', () => {
         undefined,
         () => true,
       ),
-    ).toEqual(['first.docx', 'second.xlsx'])
+    ).toEqual(['first.docx', 'notes.rtf', 'second.xlsx'])
   })
 
   it('accepts a .tsv from argv or the second-instance payload', () => {
@@ -137,17 +137,17 @@ describe('collectLaunchPaths', () => {
     // docs route instead of the fallback
     expect(
       collectLaunchPaths(
-        ['JianjingOffice.exe', 'legacy.doc', 'unsupported.rtf'],
+        ['JianjingOffice.exe', 'legacy.doc', 'unsupported.pages'],
         undefined,
-        (path) => path === 'legacy.doc' || path === 'unsupported.rtf',
+        (path) => path === 'legacy.doc' || path === 'unsupported.pages',
       ),
     ).toEqual(['legacy.doc'])
     // .ppt converts through the slides route since the legacy importer landed
     expect(
       collectLaunchPaths(
-        ['JianjingOffice.exe', 'legacy.ppt', 'unsupported.rtf'],
+        ['JianjingOffice.exe', 'legacy.ppt', 'unsupported.pages'],
         undefined,
-        (path) => path === 'legacy.ppt' || path === 'unsupported.rtf',
+        (path) => path === 'legacy.ppt' || path === 'unsupported.pages',
       ),
     ).toEqual(['legacy.ppt'])
   })
