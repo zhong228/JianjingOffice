@@ -6,6 +6,7 @@ export {
   JianjingOfficeLoginButton,
   JianjingOfficeRetryIcon,
   JianjingOfficeMark,
+  AiEntryMark,
   IconSidebarCollapse,
   IconNewChat,
 } from './JianjingOfficePanel'

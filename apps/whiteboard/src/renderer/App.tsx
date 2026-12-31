@@ -13,9 +13,9 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react'
 import {
+  AiEntryMark,
   Dropdown,
   IS_MAC_PLATFORM,
-  JianjingOfficeMark,
   NumberSpin,
   aiPanelInitiallyOpen,
   rememberAiPanelOpen,
@@ -3005,16 +3005,16 @@ export function App({ initial, api }: { initial: Snapshot; api: WhiteboardApi })
               <button
                 className="icon-button labeled jianjingoffice-toggle"
                 type="button"
-                data-tip="简境Office"
-                aria-label="简境Office"
+                data-tip="简境Office AI"
+                aria-label="简境Office AI"
                 aria-pressed={aiOpen}
                 onClick={() => {
                   setPanel(undefined)
                   setAiOpen((value) => !value)
                 }}
               >
-                <JianjingOfficeMark size={18} />
-                <span className="button-text">简境Office</span>
+                <AiEntryMark size={18} />
+                <span className="button-text">简境Office AI</span>
               </button>
               <span className="divider" />
             </>

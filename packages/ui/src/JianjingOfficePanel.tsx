@@ -101,6 +101,19 @@ export function JianjingOfficeMark({ size = 30 }: { size?: number }) {
   return <img src={markUrl} width={size} height={size} alt="" />
 }
 
+/** Ribbon AI entry mark: brand glyph plus a small "AI" badge, so the button
+ * reads as the AI assistant rather than just a product logo. */
+export function AiEntryMark({ size = 26 }: { size?: number }) {
+  return (
+    <span className="ai-entry-mark">
+      <img src={markUrl} width={size} height={size} alt="" />
+      <span className="ai-entry-mark-badge" aria-hidden="true">
+        AI
+      </span>
+    </span>
+  )
+}
+
 /** The design-supplied collapse glyph (24 grid, 1.5 line). The view box trims 2 units of
  *  its empty margin, so at 15px it draws 13px wide on a 1.13px line, level with the
  *  New chat glyph beside it. */

@@ -461,3 +461,38 @@
     --ai-shimmer-quiet: #8a8a8a;
   }
 }
+
+/* AI ribbon entry: brand glyph with a small AI badge so it reads as the AI
+ * assistant, not only as a product logo. */
+.ai-entry-mark {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+}
+
+.ai-entry-mark img {
+  display: block;
+}
+
+.ribbon-compact .rb-ai-split .ai-entry-mark img {
+  width: 20px;
+  height: 20px;
+  margin: 0 2px;
+}
+
+.ai-entry-mark-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  height: 12px;
+  padding: 0 3px;
+  border-radius: 6px;
+  background: var(--color-ai-action);
+  color: var(--color-ai-action-text);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 1px var(--chrome-bg);
+}

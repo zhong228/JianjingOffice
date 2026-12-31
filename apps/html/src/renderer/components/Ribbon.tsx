@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import {
+  AiEntryMark,
   RibbonAiButton,
   RibbonCollapseButton,
   RibbonEdgeScroll,
@@ -11,7 +12,6 @@ import { RibbonGroup } from '@jianjingoffice/ui/ribbon-group'
 import { RIBBON_GROUP_LABELS } from '@jianjingoffice/ui/ribbon-group-labels'
 import { useI18n } from '../i18n/locale'
 import type { StringKey } from '../i18n/locale'
-import { JianjingOfficeMark } from '../ai/AiPanel'
 import type { InsertKind, InsertOptions } from '../document/insert-presets'
 import { installRibbonFit } from './ribbon-fit'
 import {
@@ -274,14 +274,14 @@ export const Ribbon = memo(function Ribbon(p: Props) {
                 }}
               >
                 <span className="rb-big-icon">
-                  <JianjingOfficeMark size={26} />
+                  <AiEntryMark size={26} />
                 </span>
-                <span>简境Office</span>
+                <span>简境Office AI</span>
               </button>
               <button
                 type="button"
                 className={`rb-big-split-caret${pop === 'ai' || pop === 'theme' ? ' active' : ''}`}
-                aria-label="简境Office"
+                aria-label="简境Office AI"
                 aria-haspopup="menu"
                 aria-expanded={pop === 'ai' || pop === 'theme'}
                 disabled={off}

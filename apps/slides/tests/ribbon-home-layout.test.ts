@@ -81,7 +81,7 @@ describe('slides Home tab layout', () => {
 
   it('orders the groups as PowerPoint does, after the AI group', () => {
     const marks = [
-      'label="简境Office"',
+      'label="简境Office AI"',
       "label={t('ribbonGroupClipboard')}",
       "label={t('ribbonGroupSlides')}",
       "label={t('ribbonGroupFont')}",

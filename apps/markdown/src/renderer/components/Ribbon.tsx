@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { Editor } from '@tiptap/core'
 import { useEditorState } from '@tiptap/react'
 import {
+  AiEntryMark,
   Dropdown,
   RibbonAiButton,
   RibbonCollapseButton,
@@ -22,7 +23,6 @@ import {
 } from '../../shared/markdown-theme'
 import type { MarkdownPageSize } from '../../shared/markdown-page'
 import type { StringKey } from '../i18n/locale'
-import { JianjingOfficeMark } from '../ai/AiPanel'
 import { uiOp, type BlockType, type ListKind, type StylableMark } from '../editor/ops'
 import { installRibbonFit } from './ribbon-fit'
 import { IconCaret, IconCheck, IconRedo, IconSave, IconUndo } from './icons'
@@ -521,14 +521,14 @@ function AiSplit({
         }}
       >
         <span className="rb-big-icon">
-          <JianjingOfficeMark size={26} />
+          <AiEntryMark size={26} />
         </span>
-        <span>简境Office</span>
+        <span>简境Office AI</span>
       </button>
       <button
         type="button"
         className={`rb-big-split-caret${open ? ' active' : ''}`}
-        aria-label="简境Office"
+        aria-label="简境Office AI"
         aria-haspopup="menu"
         aria-expanded={open}
         disabled={disabled}
@@ -538,7 +538,7 @@ function AiSplit({
         <IconCaret />
       </button>
       {open && (
-        <div className="rb-drop-menu md-ai-menu" role="menu" aria-label="简境Office">
+        <div className="rb-drop-menu md-ai-menu" role="menu" aria-label="简境Office AI">
           {presets.map((p) => (
             <button
               key={p.kind}

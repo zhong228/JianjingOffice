@@ -2,6 +2,7 @@ import type { IFunctionInfo } from '@univerjs/engine-formula'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { platformShortcuts } from '@jianjingoffice/i18n'
 import {
+  AiEntryMark,
   Dropdown,
   SHAPE_GALLERY_GROUPS,
   ShapePreview,
@@ -20,7 +21,6 @@ import {
 } from '@jianjingoffice/ui'
 
 import { CaretIcon, RedoIcon, SaveIcon, UndoIcon } from './ribbon-icons'
-import appIcon from './assets/app-icon.png'
 import { SheetIcon, type IconSlot, type SheetIconName } from './sheet-icons'
 import { threadPane } from './threaded-comments'
 import { FluentIcon } from '@jianjingoffice/ui/fluent-icon'
@@ -1185,10 +1185,10 @@ export function ExcelShell({
           <RibbonGroup id="appGroupAiAssistant" label={t('appGroupAiAssistant')}>
             <LargeSplit
               className="ai-entry ai-split"
-              label="简境Office"
-              icon={<img src={appIcon} width={26} height={26} alt="" />}
+              label="简境Office AI"
+              icon={<AiEntryMark size={26} />}
               tip={t('aiOpenAssistant')}
-              menuLabel="简境Office"
+              menuLabel="简境Office AI"
               active={isCopilotOpen}
               options={[
                 {

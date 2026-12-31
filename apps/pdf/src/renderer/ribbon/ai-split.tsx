@@ -1,6 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { useDismissablePopover } from '@jianjingoffice/ui'
-import { JianjingOfficeMark } from '../ai/AiPanel'
+import { AiEntryMark, useDismissablePopover } from '@jianjingoffice/ui'
 import { RbCaret } from './caret'
 
 /**
@@ -49,13 +48,13 @@ export function AiSplit({
             }}
           >
             <span className="rb-big-icon">
-              <JianjingOfficeMark size={26} />
+              <AiEntryMark size={26} />
             </span>
-            <span>简境Office</span>
+            <span>简境Office AI</span>
           </button>
           <button
             className={`rb-big-split-caret${menu ? ' active' : ''}`}
-            aria-label="简境Office"
+            aria-label="简境Office AI"
             aria-haspopup="menu"
             aria-expanded={menu}
             onClick={() => setMenu((v) => !v)}
