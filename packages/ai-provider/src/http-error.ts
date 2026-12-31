@@ -25,7 +25,7 @@ export function httpStatusNote(status: number): string | null {
     case 401:
       return 'API Key 无效或未填写正确'
     case 402:
-      return '账户余额不足：该模型是付费模型，请先充值，或改用免费模型'
+      return '服务端判定额度不足：余额不足、免费额度用完，或该模型需要单独付费开通；请核对余额与模型是否收费，或改用免费模型'
     case 403:
       return '无权访问该模型或端点（可能是 Key 权限、地区限制或被网关拦截）'
     case 404:
