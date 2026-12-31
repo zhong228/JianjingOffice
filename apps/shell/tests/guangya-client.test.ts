@@ -146,4 +146,46 @@ describe('GuangyaCloudClient web-protocol auth', () => {
     const client = new GuangyaCloudClient(TOKENS)
     await expect(client.probe()).resolves.toEqual({})
   })
+
+  it('reads the web client’s signedURL field when downloading a file', async () => {
+    fetchMock.mockImplementation((url: string, init?: RequestInit) => {
+      const body = bodyOf(init)
+      if (String(url).includes('get_file_list')) {
+        return Promise.resolve(
+          jsonResponse(200, {
+            code: 0,
+            msg: 'success',
+            data: {
+              list:
+                body.parentId === ''
+                  ? [{ fileId: 'folder-1', fileName: '简境Office', resType: 2 }]
+                  : [{ fileId: 'file-1', fileName: 'a.docx', resType: 1 }],
+            },
+          }),
+        )
+      }
+      if (String(url).includes('get_res_download_url')) {
+        return Promise.resolve(
+          jsonResponse(200, {
+            code: 0,
+            msg: 'success',
+            data: { signedURL: 'https://oss.example.com/signed-file', requestId: 'req-1' },
+          }),
+        )
+      }
+      if (String(url).includes('oss.example.com')) {
+        return Promise.resolve({
+          status: 200,
+          arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,
+        } as Response)
+      }
+      throw new Error(`unexpected url: ${url}`)
+    })
+    const client = new GuangyaCloudClient(TOKENS)
+    const local = `/tmp/gy-download-${Date.now()}.docx`
+    await client.getFile(['简境Office', 'a.docx'], local)
+    const { readFileSync, unlinkSync } = await import('node:fs')
+    expect([...readFileSync(local)]).toEqual([1, 2, 3])
+    unlinkSync(local)
+  })
 })

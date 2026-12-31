@@ -79,8 +79,11 @@ interface ApiBody {
 
 interface CommonBody extends ApiBody {
   data?: {
+    /** Guangya web API returns `signedURL` (capital URL) for get_res_download_url. */
+    signedURL?: string
     signedUrl?: string
     downloadUrl?: string
+    requestId?: string
     taskId?: string
     fileId?: string
     status?: number
@@ -788,19 +791,23 @@ export class GuangyaCloudClient {
     const parentId = await this.folderId(folderName)
     const fileId = await this.fileIdByName(parentId, fileName)
     if (!fileId) throw new CloudSyncError(`云端找不到文件「${fileName}」`)
-    const fetchSignedUrl = async (): Promise<string> => {
+    const fetchSignedUrl = async (): Promise<{ url: string; message: string }> => {
       const data = await this.apiRequest<CommonBody>('/userres/v1/get_res_download_url', { fileId })
-      return data.data?.signedUrl || data.data?.downloadUrl || ''
+      const url = data.data?.signedURL || data.data?.signedUrl || data.data?.downloadUrl || ''
+      const message = `${data.msg ?? ''} ${data.error_description ?? ''} ${data.error ?? ''}`.trim()
+      return { url, message }
     }
-    let signedUrl = await fetchSignedUrl()
+    let { url: signedUrl, message: downloadError } = await fetchSignedUrl()
     if (!signedUrl && this.refreshToken) {
       // After a network drop, the download-url endpoint may return 200 with empty
       // data instead of HTTP 401. Refresh the token and retry once before failing.
       await this.forceRefreshToken()
-      signedUrl = await fetchSignedUrl()
+      ;({ url: signedUrl, message: downloadError } = await fetchSignedUrl())
     }
     if (!signedUrl) {
-      throw new CloudSyncError('获取光鸭下载链接失败，请稍后重试或点「重新连接光鸭」')
+      throw new CloudSyncError(
+        `获取光鸭下载链接失败${downloadError ? `：${downloadError}` : '，请稍后重试或点「重新连接光鸭」'}`,
+      )
     }
     let response: Response | undefined
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -814,10 +821,12 @@ export class GuangyaCloudClient {
       if (response.status === 401 || response.status === 403) {
         await this.forceRefreshToken()
         const refreshed = await fetchSignedUrl()
-        if (!refreshed) {
-          throw new CloudSyncError('获取光鸭下载链接失败，请稍后重试或点「重新连接光鸭」')
+        if (!refreshed.url) {
+          throw new CloudSyncError(
+            `获取光鸭下载链接失败${refreshed.message ? `：${refreshed.message}` : '，请稍后重试或点「重新连接光鸭」'}`,
+          )
         }
-        signedUrl = refreshed
+        signedUrl = refreshed.url
         continue
       }
       if (response.status >= 500 && attempt === 0) {
