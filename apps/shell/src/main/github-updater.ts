@@ -13,8 +13,8 @@ import { app, net } from 'electron'
  */
 
 const REPO = 'zhong228/JianjingOffice'
-const API_BASE = `https://api.github.com/repos/${REPO}/releases`
-const LATEST_DOWNLOAD_BASE = `https://github.com/${REPO}/releases/latest/download`
+const RELEASES_BASE = `https://github.com/${REPO}/releases`
+const LATEST_DOWNLOAD_BASE = `${RELEASES_BASE}/latest/download`
 const DOWNLOAD_PAGE_URL = 'https://github.com/zhong228/JianjingOffice/releases'
 const CHECK_TIMEOUT_MS = 8_000
 const DOWNLOAD_TIMEOUT_MS = 30 * 60_000
@@ -109,17 +109,6 @@ export function isNewerVersion(candidate: string, current: string): boolean {
   return false
 }
 
-async function fetchJson(url: string): Promise<unknown> {
-  const res = await httpFetch(url, {
-    headers: {
-      Accept: 'application/vnd.github+json',
-      'User-Agent': 'JianjingOffice-Updater',
-    },
-  })
-  if (!res.ok) throw new Error(`GitHub API ${res.status}`)
-  return res.json()
-}
-
 async function fetchText(url: string): Promise<string> {
   const res = await httpFetch(url, {
     headers: { 'User-Agent': 'JianjingOffice-Updater' },
@@ -128,77 +117,50 @@ async function fetchText(url: string): Promise<string> {
   return res.text()
 }
 
-/** Parses electron-builder's latest.yml into an update candidate. */
-function updateFromLatestYml(yml: string): GithubUpdate | null {
+/**
+ * Parses electron-builder's latest.yml into an update candidate. `path` may
+ * be a bare filename (resolved against the feed's download base) or an
+ * absolute URL (the beta feed points across tags), both are accepted.
+ */
+function updateFromLatestYml(yml: string, downloadBase: string): GithubUpdate | null {
   const version = /^version:\s*(\S+)/m.exec(yml)?.[1]
   const file = /^path:\s*(\S+)/m.exec(yml)?.[1]
   const sha512 = /^sha512:\s*(\S+)/m.exec(yml)?.[1]
   if (!version || !file || !file.endsWith('.exe')) return null
   return {
     version,
-    installerUrl: `${LATEST_DOWNLOAD_BASE}/${file}`,
-    installerName: file,
+    installerUrl: /^https?:\/\//i.test(file) ? file : `${downloadBase}/${file}`,
+    installerName: file.split('/').pop() ?? file,
     sha512,
     prerelease: false,
   }
 }
 
-/** the release matching the channel: stable = latest non-prerelease, beta = newest of any */
+/**
+ * Version discovery without the GitHub API — api.github.com is unreachable
+ * from many mainland networks and the release mirrors do not proxy it, while
+ * github.com download URLs work everywhere. Each channel reads a fixed feed
+ * file through the mirror chain:
+ * - beta: releases/download/beta-feed/latest.yml — republished on every beta
+ *   release, its `path` is an absolute URL into that beta's release assets;
+ * - stable: releases/latest/download/latest.yml — GitHub's own redirect to
+ *   the newest non-prerelease release.
+ */
 export async function fetchLatestRelease(channel: UpdateChannel): Promise<GithubUpdate | null> {
-  try {
-    return await fetchLatestReleaseViaApi(channel)
-  } catch (err) {
-    // the API host is often unreachable without a proxy; the github.com
-    // "latest" redirect survives it, so fall back to its latest.yml (stable)
-    log('releases API failed:', (err as Error).message)
-    const yml = await fetchText(`${LATEST_DOWNLOAD_BASE}/latest.yml`)
-    return updateFromLatestYml(yml)
-  }
-}
-
-async function fetchLatestReleaseViaApi(channel: UpdateChannel): Promise<GithubUpdate | null> {
-  const releases = (await fetchJson(`${API_BASE}?per_page=30`)) as ReleaseJson[]
-  const release = releases.find((r) => !r.draft && (channel === 'beta' || !r.prerelease))
-  if (!release?.tag_name) return null
-  const assets = (release.assets ?? []).filter((a) => a.name && a.browser_download_url)
-  const isArm = process.arch === 'arm64'
-  const installer =
-    process.platform === 'win32'
-      ? assets.find((a) => a.name!.endsWith(isArm ? '-arm64.exe' : '-x64.exe'))
-      : undefined
-  if (!installer) return null
-  const version = release.tag_name.replace(/^v/i, '')
-  const update: GithubUpdate = {
-    version,
-    installerUrl: installer.browser_download_url!,
-    installerName: installer.name!,
-    prerelease: release.prerelease === true,
-  }
-  // digests: prefer SHA256SUMS (our own release asset), then latest.yml sha512
-  const sums = assets.find((a) => a.name === 'SHA256SUMS.txt' || /^SHA256SUMS/.test(a.name!))
-  if (sums) {
+  if (channel === 'beta') {
+    // the beta feed is authoritative; a missing or broken one falls back to
+    // the stable feed so a beta user still hears about stable releases
     try {
-      const text = await fetchText(sums.browser_download_url!)
-      const line = text
-        .split('\n')
-        .find((l) => l.trimEnd().endsWith(`  ${installer.name}`) || l.includes(installer.name!))
-      const hex = line?.split(/\s+/)[0]
-      if (hex && /^[0-9a-f]{64}$/i.test(hex)) update.sha256 = hex.toLowerCase()
+      const yml = await fetchText(`${RELEASES_BASE}/download/beta-feed/latest.yml`)
+      const update = updateFromLatestYml(yml, `${RELEASES_BASE}/download/beta-feed`)
+      if (update) return update
+      log('beta feed did not parse; falling back to the stable feed')
     } catch (err) {
-      log('SHA256SUMS fetch failed:', (err as Error).message)
+      log('beta feed unavailable:', (err as Error).message)
     }
   }
-  const latestYml = assets.find((a) => a.name === 'latest.yml')
-  if (latestYml && !update.sha256) {
-    try {
-      const yml = await fetchText(latestYml.browser_download_url!)
-      const b64 = /^sha512:\s*(\S+)/m.exec(yml)?.[1]
-      if (b64) update.sha512 = b64
-    } catch (err) {
-      log('latest.yml fetch failed:', (err as Error).message)
-    }
-  }
-  return update
+  const yml = await fetchText(`${LATEST_DOWNLOAD_BASE}/latest.yml`)
+  return updateFromLatestYml(yml, LATEST_DOWNLOAD_BASE)
 }
 
 /** streams the installer into temp and verifies its digest when one is known */

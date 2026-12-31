@@ -846,27 +846,13 @@ describe('initAutoUpdater without a baked feed (win/darwin)', () => {
     vi.unstubAllGlobals()
   })
 
-  const RELEASES_JSON = [
-    {
-      tag_name: 'v9.9.9',
-      draft: false,
-      prerelease: false,
-      assets: [
-        {
-          name: 'JianjingOffice-Setup-9.9.9-x64.exe',
-          browser_download_url:
-            'https://github.com/zhong228/JianjingOffice/releases/download/v9.9.9/JianjingOffice-Setup-9.9.9-x64.exe',
-        },
-        {
-          name: 'SHA256SUMS.txt',
-          browser_download_url:
-            'https://github.com/zhong228/JianjingOffice/releases/download/v9.9.9/SHA256SUMS.txt',
-        },
-      ],
-    },
-  ]
+  const BETA_YML = [
+    'version: 9.9.9',
+    'path: https://github.com/zhong228/JianjingOffice/releases/download/v9.9.9/JianjingOffice-Setup-9.9.9-x64.exe',
+    'sha512: 9aVoIfd6w6Okm305Rj8u4ZHEM/aJDb9ZC+NzwF2AYFb61RlrO+4XdYxj5shP7ZdWSiPm0KADgRro4vbGsOtJCg==',
+  ].join('\n')
 
-  it('checks GitHub Releases when packaged without a feed and offers the update card', async () => {
+  it('reads the beta feed and offers the update card when packaged without a feed', async () => {
     platformSpy?.restore()
     setPlatform('win32')
     readFileSyncMock.mockReset()
@@ -874,18 +860,25 @@ describe('initAutoUpdater without a baked feed (win/darwin)', () => {
       throw new Error('no app-update.yml')
     })
     stubFetch((url) => {
-      if (url.includes('/releases?'))
-        return { ok: true, status: 200, json: async () => RELEASES_JSON }
-      if (url.includes('SHA256SUMS.txt'))
+      if (url.includes('/download/beta-feed/latest.yml'))
+        return { ok: true, status: 200, text: async () => BETA_YML }
+      if (url.endsWith('.exe'))
         return {
           ok: true,
           status: 200,
-          text: async () => `${'a'.repeat(64)}  JianjingOffice-Setup-9.9.9-x64.exe`,
+          headers: { get: () => '10' },
+          body: new ReadableStream({
+            start(controller) {
+              controller.enqueue(new Uint8Array([1, 2, 3, 4, 5]))
+              controller.enqueue(new Uint8Array([6, 7, 8, 9, 10]))
+              controller.close()
+            },
+          }),
         }
       return { ok: false, status: 404 }
     })
     const { initAutoUpdater, checkForUpdatesNow } = await loadUpdater()
-    initAutoUpdater(() => null)
+    initAutoUpdater(() => null, 'beta')
     vi.advanceTimersByTime(FIRST_CHECK_DELAY_MS)
     expect(updaterState.listeners.size).toBe(0)
     expect(checkForUpdates).not.toHaveBeenCalled()
@@ -896,7 +889,7 @@ describe('initAutoUpdater without a baked feed (win/darwin)', () => {
     expect(state.version).toBe('9.9.9')
   })
 
-  it('reports up-to-date through GitHub when the release is not newer', async () => {
+  it('falls back to the stable feed when the beta feed is missing', async () => {
     platformSpy?.restore()
     setPlatform('win32')
     readFileSyncMock.mockReset()
@@ -904,12 +897,33 @@ describe('initAutoUpdater without a baked feed (win/darwin)', () => {
       throw new Error('no app-update.yml')
     })
     stubFetch((url) => {
-      if (url.includes('/releases?'))
+      if (url.includes('/download/beta-feed/')) return { ok: false, status: 404 }
+      if (url.endsWith('/latest.yml'))
         return {
           ok: true,
           status: 200,
-          json: async () => [{ ...RELEASES_JSON[0], tag_name: 'v0.1.0' }],
+          text: async () => BETA_YML.replace('9.9.9', '8.8.8'),
         }
+      return { ok: false, status: 404 }
+    })
+    const { initAutoUpdater, checkForUpdatesNow } = await loadUpdater()
+    initAutoUpdater(() => null, 'beta')
+    await checkForUpdatesNow()
+    expect(showUpdateWindow).toHaveBeenCalledTimes(1)
+    const state = showUpdateWindow.mock.calls.at(-1)![1] as UpdateUiState
+    expect(state.version).toBe('8.8.8')
+  })
+
+  it('reports up-to-date when the feed version is not newer', async () => {
+    platformSpy?.restore()
+    setPlatform('win32')
+    readFileSyncMock.mockReset()
+    readFileSyncMock.mockImplementation(() => {
+      throw new Error('no app-update.yml')
+    })
+    stubFetch((url) => {
+      if (url.includes('/download/beta-feed/latest.yml'))
+        return { ok: true, status: 200, text: async () => BETA_YML.replace('9.9.9', '0.1.0') }
       return { ok: false, status: 404 }
     })
     const { initAutoUpdater, checkForUpdatesNow } = await loadUpdater()
@@ -921,7 +935,7 @@ describe('initAutoUpdater without a baked feed (win/darwin)', () => {
     expect(opts.buttons).toEqual(['OK'])
   })
 
-  it('shows the failure dialog when the GitHub check itself fails', async () => {
+  it('shows the failure dialog when every feed is unreachable', async () => {
     platformSpy?.restore()
     setPlatform('win32')
     readFileSyncMock.mockReset()
@@ -939,36 +953,6 @@ describe('initAutoUpdater without a baked feed (win/darwin)', () => {
     expect(opts.buttons).toEqual(['OK'])
   })
 
-  it('falls back to the github.com latest.yml redirect when the API is unreachable', async () => {
-    platformSpy?.restore()
-    setPlatform('win32')
-    readFileSyncMock.mockReset()
-    readFileSyncMock.mockImplementation(() => {
-      throw new Error('no app-update.yml')
-    })
-    stubFetch((url) => {
-      if (url.includes('api.github.com')) return { ok: false, status: 403 }
-      if (url.endsWith('/latest.yml'))
-        return {
-          ok: true,
-          status: 200,
-          text: async () =>
-            [
-              'version: 9.9.9',
-              'path: JianjingOffice-Setup-9.9.9-x64.exe',
-              'sha512: xxOH9nmwqLkajJ8kPvY1SHcKnUeLL0Wazw43VoELcIaUhMNlt6S35ukQ0qjBFBEG50glsv9LRqles47nANOqWQ==',
-            ].join('\n'),
-        }
-      return { ok: false, status: 404 }
-    })
-    const { initAutoUpdater, checkForUpdatesNow } = await loadUpdater()
-    initAutoUpdater(() => null)
-    await checkForUpdatesNow()
-    expect(showUpdateWindow).toHaveBeenCalledTimes(1)
-    const state = showUpdateWindow.mock.calls.at(-1)![1] as UpdateUiState
-    expect(state.version).toBe('9.9.9')
-  })
-
   it('downloads and verifies the installer through the GitHub card actions', async () => {
     platformSpy?.restore()
     setPlatform('win32')
@@ -976,16 +960,9 @@ describe('initAutoUpdater without a baked feed (win/darwin)', () => {
     readFileSyncMock.mockImplementation(() => {
       throw new Error('no app-update.yml')
     })
-    const sha = 'c848e1013f9f04a9d63fa43ce7fd4af035152c7c669a4a404b67107cee5f2e4e'
     stubFetch((url) => {
-      if (url.includes('/releases?'))
-        return { ok: true, status: 200, json: async () => RELEASES_JSON }
-      if (url.includes('SHA256SUMS.txt'))
-        return {
-          ok: true,
-          status: 200,
-          text: async () => `${sha}  JianjingOffice-Setup-9.9.9-x64.exe`,
-        }
+      if (url.includes('/download/beta-feed/latest.yml'))
+        return { ok: true, status: 200, text: async () => BETA_YML }
       if (url.endsWith('.exe'))
         return {
           ok: true,
@@ -1002,7 +979,7 @@ describe('initAutoUpdater without a baked feed (win/darwin)', () => {
       return { ok: false, status: 404 }
     })
     const { initAutoUpdater, checkForUpdatesNow } = await loadUpdater()
-    initAutoUpdater(() => null)
+    initAutoUpdater(() => null, 'beta')
     await checkForUpdatesNow()
     expect(showUpdateWindow).toHaveBeenCalledTimes(1)
     const actions = lastShownActions()
