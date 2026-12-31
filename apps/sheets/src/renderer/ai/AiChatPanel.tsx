@@ -459,7 +459,7 @@ export function AiChatPanel({
         onPointerDown={startResize}
         role="separator"
         aria-orientation="vertical"
-        aria-label={t('aiJianjingOfficeAccount')}
+        aria-label="简境Office"
       />
       <header className="ai-panel-header">
         <span className="ai-panel-title">
