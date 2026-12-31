@@ -73,8 +73,11 @@ export function remoteImageHeaders(rawUrl: string): Record<string, string> {
     Accept: 'image/png,image/jpeg,image/gif,image/*;q=0.8,*/*;q=0.5',
   }
   try {
-    const host = new URL(rawUrl).hostname.toLowerCase()
+    const url = new URL(rawUrl)
+    const host = url.hostname.toLowerCase()
     if (host === 'jianjingoffice.invalid' || host.endsWith('.jianjingoffice.invalid')) {
+      headers.Referer = 'https://jianjingoffice.invalid/'
+    } else if (host === 'github.com' && url.pathname.toLowerCase().startsWith('/zhong228/jianjingoffice/')) {
       headers.Referer = 'https://jianjingoffice.invalid/'
     }
   } catch {

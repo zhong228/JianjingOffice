@@ -59,7 +59,7 @@ describe('resolveDefaultSaveDir', () => {
   })
 
   it('creates and returns the fallback when nothing is configured', () => {
-    const fallback = join(root, 'Documents', 'JianjingOffice')
+    const fallback = join(root, 'Documents', '简境Office')
     expect(resolveDefaultSaveDir(null, fallback)).toBe(fallback)
     expect(existsSync(fallback)).toBe(true)
   })
@@ -113,7 +113,7 @@ describe('configuredDefaultSaveDir', () => {
     expect(existsSync(custom)).toBe(true)
   })
 
-  it('uses <home>/JianjingOffice when Electron cannot resolve Documents', () => {
+  it('uses <home>/简境Office when Electron cannot resolve Documents', () => {
     const home = join(root, 'home')
     const app = {
       getPath(name: string) {
@@ -122,12 +122,12 @@ describe('configuredDefaultSaveDir', () => {
       },
     }
 
-    const fallback = join(home, 'JianjingOffice')
+    const fallback = join(home, '简境Office')
     expect(configuredDefaultSaveDir(app)).toBe(fallback)
     expect(existsSync(fallback)).toBe(true)
   })
 
-  it('falls back to <Documents>/JianjingOffice without a setting', () => {
+  it('falls back to <Documents>/简境Office without a setting', () => {
     const userData = join(root, 'userData')
     const documents = join(root, 'Documents')
     mkdirSync(userData, { recursive: true })
@@ -135,7 +135,7 @@ describe('configuredDefaultSaveDir', () => {
       getPath: (name: 'userData' | 'documents' | 'home') =>
         name === 'userData' ? userData : documents,
     }
-    expect(configuredDefaultSaveDir(app)).toBe(join(documents, 'JianjingOffice'))
-    expect(existsSync(join(documents, 'JianjingOffice'))).toBe(true)
+    expect(configuredDefaultSaveDir(app)).toBe(join(documents, '简境Office'))
+    expect(existsSync(join(documents, '简境Office'))).toBe(true)
   })
 })
