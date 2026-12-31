@@ -16,9 +16,9 @@ export const id = {
   aiQcPageFailed: 'Halaman {n}: pemeriksaan gagal ({error})',
   aiQcPageSkipped: 'Halaman {n}: pemeriksaan tata letak otomatis dilewati',
   aiQcStopped: 'Pemeriksaan tata letak dihentikan',
-  aiGskLoginBtn: 'Masuk ke JianjingOffice',
-  aiGskLoginOk: 'Berhasil masuk ke JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Masuk ke 简境Office',
+  aiGskLoginOk: 'Berhasil masuk ke 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'Buka asisten AI',
   aiFactCheckBtn: 'Cek Fakta AI',
   aiFactCheckPrompt:

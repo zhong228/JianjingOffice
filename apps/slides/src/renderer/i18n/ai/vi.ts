@@ -16,9 +16,9 @@ export const vi = {
   aiQcPageFailed: 'Trang {n}: kiểm tra thất bại ({error})',
   aiQcPageSkipped: 'Trang {n}: đã bỏ qua kiểm tra bố cục tự động',
   aiQcStopped: 'Đã dừng kiểm tra bố cục',
-  aiGskLoginBtn: 'Đăng nhập JianjingOffice',
-  aiGskLoginOk: 'Đã đăng nhập JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Đăng nhập 简境Office',
+  aiGskLoginOk: 'Đã đăng nhập 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'Mở trợ lý AI',
   aiFactCheckBtn: 'Kiểm chứng thông tin AI',
   aiFactCheckPrompt:

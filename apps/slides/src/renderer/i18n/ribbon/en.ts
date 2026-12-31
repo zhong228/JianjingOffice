@@ -1430,7 +1430,7 @@ export const en = {
   ribbonPasteFormatHtml: 'HTML Format',
   ribbonPasteFormatText: 'Unformatted Text',
   ribbonPasteFormatPicture: 'Picture (PNG)',
-  ribbonPasteFormatObject: 'JianjingOffice Slides Object',
+  ribbonPasteFormatObject: '简境Office Slides Object',
   ribbonAnimPainter: 'Animation Painter',
   ribbonAnimTrigger: 'Trigger',
   ribbonAnimTriggerOnClickOf: 'On Click of',

@@ -1448,7 +1448,7 @@ export const ko = {
   ribbonPasteFormatHtml: 'HTML 형식',
   ribbonPasteFormatText: '서식 없는 유니코드 텍스트',
   ribbonPasteFormatPicture: '그림 (PNG)',
-  ribbonPasteFormatObject: 'JianjingOffice Slides 개체',
+  ribbonPasteFormatObject: '简境Office Slides 개체',
   ribbonAnimPainter: '애니메이션 복사',
   ribbonAnimTrigger: '트리거',
   ribbonAnimTriggerOnClickOf: '클릭할 때',

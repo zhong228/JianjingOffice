@@ -1437,7 +1437,7 @@ export const tr = {
   ribbonPasteFormatHtml: 'HTML Biçimi',
   ribbonPasteFormatText: 'Biçimlendirilmemiş Unicode Metin',
   ribbonPasteFormatPicture: 'Resim (PNG)',
-  ribbonPasteFormatObject: 'JianjingOffice Slides Nesnesi',
+  ribbonPasteFormatObject: '简境Office Slides Nesnesi',
   ribbonAnimPainter: 'Animasyon Boyacısı',
   ribbonAnimTrigger: 'Tetikleyici',
   ribbonAnimTriggerOnClickOf: 'Tıklandığında',

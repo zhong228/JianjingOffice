@@ -59,7 +59,7 @@ import { mayCarrySignature } from './pdf-signatures'
 const num = (v: number) => Math.round(v * 100) / 100
 const STATIC_FORM_FILLS_KEY = PDFName.of('JianjingOfficeStaticFormFills')
 /** /T of a new annotation when the request names no author */
-const DEFAULT_ANNOT_AUTHOR = 'JianjingOffice'
+const DEFAULT_ANNOT_AUTHOR = '简境Office'
 
 const rectsIntersect = (a: readonly number[], b: readonly number[]): boolean =>
   Math.min(a[0]!, a[2]!) < Math.max(b[0]!, b[2]!) &&

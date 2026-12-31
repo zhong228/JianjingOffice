@@ -421,14 +421,14 @@ Var jianjingofficeOldUninstall2
         Abort
       ${EndIf}
 
-      ${NSD_CreateLabel} 0 0 100% 62u "Privacy Notice / 隐私说明$\r$\nJianjingOffice runs locally by default. Cloud sync, AI providers, font downloads and anonymous usage statistics only send data after you explicitly enable them. No document content is sent without your action."
+      ${NSD_CreateLabel} 0 0 100% 62u "隐私说明$\r$\n简境Office 默认在本地运行。云同步、AI 服务、字体下载和匿名使用统计，只有在你主动开启后才会传输数据；未经你的操作，任何文档内容都不会上传。"
       Pop $0
 
-      ${NSD_CreateLink} 0 68u 100% 14u "Read the full privacy policy (PRIVACY.md)"
+      ${NSD_CreateLink} 0 68u 100% 14u "阅读完整隐私说明（PRIVACY.md）"
       Pop $0
       ${NSD_OnClick} $0 JianjingOfficeOpenPrivacyPolicy
 
-      ${NSD_CreateCheckbox} 0 94u 100% 28u "Send anonymous usage statistics (off by default; changeable in Settings)"
+      ${NSD_CreateCheckbox} 0 94u 100% 28u "发送匿名使用统计（默认关闭；可在设置中更改）"
       Pop $jianjingOfficeAnalyticsCheckbox
       nsDialogs::Show
     FunctionEnd

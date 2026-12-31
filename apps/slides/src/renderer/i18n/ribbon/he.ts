@@ -1416,7 +1416,7 @@ export const he = {
   ribbonPasteFormatHtml: 'תבנית HTML',
   ribbonPasteFormatText: 'טקסט Unicode לא מעוצב',
   ribbonPasteFormatPicture: 'תמונה (PNG)',
-  ribbonPasteFormatObject: 'אובייקט JianjingOffice Slides',
+  ribbonPasteFormatObject: 'אובייקט 简境Office Slides',
   ribbonAnimPainter: 'מברשת הנפשה',
   ribbonAnimTrigger: 'גורם מפעיל',
   ribbonAnimTriggerOnClickOf: 'בלחיצה על',

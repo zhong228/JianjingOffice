@@ -16,9 +16,9 @@ export const hi = {
   aiQcPageFailed: 'पेज {n}: जाँच विफल ({error})',
   aiQcPageSkipped: 'पेज {n}: स्वचालित लेआउट जाँच छोड़ दी गई',
   aiQcStopped: 'लेआउट जाँच रोक दी गई',
-  aiGskLoginBtn: 'JianjingOffice में साइन इन करें',
-  aiGskLoginOk: 'JianjingOffice में साइन इन हो गए',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: '简境Office में साइन इन करें',
+  aiGskLoginOk: '简境Office में साइन इन हो गए',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'AI सहायक खोलें',
   aiFactCheckBtn: 'AI तथ्य जाँच',
   aiFactCheckPrompt:

@@ -16,9 +16,9 @@ export const pt = {
   aiQcPageFailed: 'Página {n}: verificação falhou ({error})',
   aiQcPageSkipped: 'Página {n}: verificação automática de layout ignorada',
   aiQcStopped: 'Verificação de layout interrompida',
-  aiGskLoginBtn: 'Entrar no JianjingOffice',
-  aiGskLoginOk: 'Conectado ao JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Entrar no 简境Office',
+  aiGskLoginOk: 'Conectado ao 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'Abrir assistente de IA',
   aiFactCheckBtn: 'Checagem IA',
   aiFactCheckPrompt:

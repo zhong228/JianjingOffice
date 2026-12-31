@@ -16,9 +16,9 @@ export const it = {
   aiQcPageFailed: 'Pagina {n}: controllo non riuscito ({error})',
   aiQcPageSkipped: 'Pagina {n}: controllo automatico del layout saltato',
   aiQcStopped: 'Controllo del layout interrotto',
-  aiGskLoginBtn: 'Accedi a JianjingOffice',
-  aiGskLoginOk: 'Accesso a JianjingOffice effettuato',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Accedi a 简境Office',
+  aiGskLoginOk: 'Accesso a 简境Office effettuato',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: "Apri l'assistente IA",
   aiFactCheckBtn: 'Fact-check IA',
   aiFactCheckPrompt:

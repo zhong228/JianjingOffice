@@ -16,9 +16,9 @@ export const ar = {
   aiQcPageFailed: 'الصفحة {n}: فشل الفحص ({error})',
   aiQcPageSkipped: 'الصفحة {n}: تم تخطي فحص التخطيط التلقائي',
   aiQcStopped: 'تم إيقاف فحص التخطيط',
-  aiGskLoginBtn: 'تسجيل الدخول إلى JianjingOffice',
-  aiGskLoginOk: 'تم تسجيل الدخول إلى JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'تسجيل الدخول إلى 简境Office',
+  aiGskLoginOk: 'تم تسجيل الدخول إلى 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'فتح مساعد الذكاء الاصطناعي',
   aiFactCheckBtn: 'تدقيق حقائق AI',
   aiFactCheckPrompt:

@@ -16,9 +16,9 @@ export const tr = {
   aiQcPageFailed: 'Sayfa {n}: denetim başarısız ({error})',
   aiQcPageSkipped: 'Sayfa {n}: otomatik düzen denetimi atlandı',
   aiQcStopped: 'Düzen denetimi durduruldu',
-  aiGskLoginBtn: 'JianjingOffice’a giriş yap',
-  aiGskLoginOk: 'JianjingOffice’a giriş yapıldı',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: '简境Office’a giriş yap',
+  aiGskLoginOk: '简境Office’a giriş yapıldı',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'AI asistanı aç',
   aiFactCheckBtn: 'AI Doğruluk Denetimi',
   aiFactCheckPrompt:

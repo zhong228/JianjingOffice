@@ -16,9 +16,9 @@ export const hu = {
   aiQcPageFailed: '{n}. oldal: ellenőrzés sikertelen ({error})',
   aiQcPageSkipped: '{n}. oldal: az automatikus elrendezés-ellenőrzés kihagyva',
   aiQcStopped: 'Elrendezés-ellenőrzés leállítva',
-  aiGskLoginBtn: 'Bejelentkezés a JianjingOfficeba',
-  aiGskLoginOk: 'Bejelentkezve a JianjingOfficeba',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Bejelentkezés a 简境Officeba',
+  aiGskLoginOk: 'Bejelentkezve a 简境Officeba',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'AI-asszisztens megnyitása',
   aiFactCheckBtn: 'AI-tényellenőrzés',
   aiFactCheckPrompt:

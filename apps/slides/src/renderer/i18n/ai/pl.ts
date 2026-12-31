@@ -16,9 +16,9 @@ export const pl = {
   aiQcPageFailed: 'Strona {n}: sprawdzanie nie powiodło się ({error})',
   aiQcPageSkipped: 'Strona {n}: pominięto automatyczne sprawdzanie układu',
   aiQcStopped: 'Sprawdzanie układu zatrzymane',
-  aiGskLoginBtn: 'Zaloguj się do JianjingOffice',
-  aiGskLoginOk: 'Zalogowano do JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Zaloguj się do 简境Office',
+  aiGskLoginOk: 'Zalogowano do 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'Otwórz asystenta AI',
   aiFactCheckBtn: 'Weryfikacja AI',
   aiFactCheckPrompt:

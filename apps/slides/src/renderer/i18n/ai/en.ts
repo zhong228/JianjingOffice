@@ -16,9 +16,9 @@ export const en = {
   aiQcPageFailed: 'Page {n}: check failed ({error})',
   aiQcPageSkipped: 'Page {n}: automatic layout check skipped',
   aiQcStopped: 'Layout check stopped',
-  aiGskLoginBtn: 'Sign in to JianjingOffice',
-  aiGskLoginOk: 'Signed in to JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Sign in to 简境Office',
+  aiGskLoginOk: 'Signed in to 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'Open AI assistant',
   aiFactCheckBtn: 'AI Fact Check',
   aiFactCheckPrompt:

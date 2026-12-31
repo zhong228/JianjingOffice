@@ -523,12 +523,12 @@ function AiSplit({
         <span className="rb-big-icon">
           <JianjingOfficeMark size={26} />
         </span>
-        <span>JianjingOffice</span>
+        <span>简境Office</span>
       </button>
       <button
         type="button"
         className={`rb-big-split-caret${open ? ' active' : ''}`}
-        aria-label="JianjingOffice"
+        aria-label="简境Office"
         aria-haspopup="menu"
         aria-expanded={open}
         disabled={disabled}
@@ -538,7 +538,7 @@ function AiSplit({
         <IconCaret />
       </button>
       {open && (
-        <div className="rb-drop-menu md-ai-menu" role="menu" aria-label="JianjingOffice">
+        <div className="rb-drop-menu md-ai-menu" role="menu" aria-label="简境Office">
           {presets.map((p) => (
             <button
               key={p.kind}

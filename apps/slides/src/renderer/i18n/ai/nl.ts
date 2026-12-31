@@ -16,9 +16,9 @@ export const nl = {
   aiQcPageFailed: 'Pagina {n}: controle mislukt ({error})',
   aiQcPageSkipped: 'Pagina {n}: automatische lay-outcontrole overgeslagen',
   aiQcStopped: 'Lay-outcontrole gestopt',
-  aiGskLoginBtn: 'Aanmelden bij JianjingOffice',
-  aiGskLoginOk: 'Aangemeld bij JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Aanmelden bij 简境Office',
+  aiGskLoginOk: 'Aangemeld bij 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'AI-assistent openen',
   aiFactCheckBtn: 'AI-factcheck',
   aiFactCheckPrompt:

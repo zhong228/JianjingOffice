@@ -17,9 +17,9 @@ export const de = {
   aiQcPageFailed: 'Seite {n}: Prüfung fehlgeschlagen ({error})',
   aiQcPageSkipped: 'Seite {n}: automatische Layoutprüfung übersprungen',
   aiQcStopped: 'Layoutprüfung gestoppt',
-  aiGskLoginBtn: 'Bei JianjingOffice anmelden',
-  aiGskLoginOk: 'Bei JianjingOffice angemeldet',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Bei 简境Office anmelden',
+  aiGskLoginOk: 'Bei 简境Office angemeldet',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'KI-Assistenten öffnen',
   aiFactCheckBtn: 'KI-Faktencheck',
   aiFactCheckPrompt:

@@ -16,9 +16,9 @@ export const th = {
   aiQcPageFailed: 'หน้า {n}: ตรวจสอบไม่สำเร็จ ({error})',
   aiQcPageSkipped: 'หน้า {n}: ข้ามการตรวจสอบเลย์เอาต์อัตโนมัติ',
   aiQcStopped: 'หยุดการตรวจสอบเลย์เอาต์แล้ว',
-  aiGskLoginBtn: 'ลงชื่อเข้าใช้ JianjingOffice',
-  aiGskLoginOk: 'ลงชื่อเข้าใช้ JianjingOffice แล้ว',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'ลงชื่อเข้าใช้ 简境Office',
+  aiGskLoginOk: 'ลงชื่อเข้าใช้ 简境Office แล้ว',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'เปิดผู้ช่วย AI',
   aiFactCheckBtn: 'ตรวจสอบข้อเท็จจริง AI',
   aiFactCheckPrompt:

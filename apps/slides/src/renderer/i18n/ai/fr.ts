@@ -16,9 +16,9 @@ export const fr = {
   aiQcPageFailed: 'Page {n} : échec de la vérification ({error})',
   aiQcPageSkipped: 'Page {n} : vérification automatique de la mise en page ignorée',
   aiQcStopped: 'Vérification de la mise en page arrêtée',
-  aiGskLoginBtn: 'Se connecter à JianjingOffice',
-  aiGskLoginOk: 'Connecté à JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Se connecter à 简境Office',
+  aiGskLoginOk: 'Connecté à 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: "Ouvrir l'assistant IA",
   aiFactCheckBtn: 'Vérification IA',
   aiFactCheckPrompt:

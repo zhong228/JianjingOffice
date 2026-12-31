@@ -16,9 +16,9 @@ export const ru = {
   aiQcPageFailed: 'Страница {n}: проверка не удалась ({error})',
   aiQcPageSkipped: 'Страница {n}: автоматическая проверка макета пропущена',
   aiQcStopped: 'Проверка макета остановлена',
-  aiGskLoginBtn: 'Войти в JianjingOffice',
-  aiGskLoginOk: 'Выполнен вход в JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Войти в 简境Office',
+  aiGskLoginOk: 'Выполнен вход в 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'Открыть ИИ-помощника',
   aiFactCheckBtn: 'ИИ-фактчекинг',
   aiFactCheckPrompt:

@@ -1450,7 +1450,7 @@ export const nl = {
   ribbonPasteFormatHtml: 'HTML-indeling',
   ribbonPasteFormatText: 'Niet-opgemaakte Unicode-tekst',
   ribbonPasteFormatPicture: 'Afbeelding (PNG)',
-  ribbonPasteFormatObject: 'JianjingOffice Slides-object',
+  ribbonPasteFormatObject: '简境Office Slides-object',
   ribbonAnimPainter: 'Animatie kopiëren/plakken',
   ribbonAnimTrigger: 'Trigger',
   ribbonAnimTriggerOnClickOf: 'Bij klikken op',

@@ -158,7 +158,7 @@ function friendlyApiError(body: CommonBody, status: number): string {
   const raw = `${body.error_description ?? ''} ${body.error ?? ''} ${body.msg ?? ''}`.trim()
   const lower = raw.toLowerCase()
   if (isAuthFailure(body, status)) {
-    return '光鸭登录已过期，请点「打开光鸭网页版」重新连接'
+    return '光鸭登录已过期，请点「重新连接光鸭」重新登录一次'
   }
   if (lower.includes('space') || lower.includes('capacity') || lower.includes('quota')) {
     return '光鸭空间不足，无法保存文件'
@@ -278,7 +278,7 @@ export class GuangyaCloudClient {
     retry = true,
   ): Promise<T> {
     if (!this.accessToken)
-      throw new CloudSyncError('光鸭登录已过期，请点「打开光鸭网页版」重新连接')
+      throw new CloudSyncError('光鸭登录已过期，请点「重新连接光鸭」重新登录一次')
     await this.rateLimit(path)
     const { status, data } = await requestJson<T>(`${API_BASE}${path}`, body, {
       Authorization: `Bearer ${this.accessToken}`,
@@ -305,7 +305,7 @@ export class GuangyaCloudClient {
         refresh_token: this.refreshToken,
       })
       if (status >= 400 || !data.access_token) {
-        throw new CloudSyncError('光鸭登录已过期，请点「打开光鸭网页版」重新连接')
+        throw new CloudSyncError('光鸭登录已过期，请点「重新连接光鸭」重新登录一次')
       }
       this.accessToken = data.access_token
       if (data.refresh_token) this.refreshToken = data.refresh_token
@@ -449,7 +449,10 @@ export class GuangyaCloudClient {
       throw new CloudSyncError('连不上光鸭，请检查网络后重试')
     }
     const data = (await response.json().catch(() => ({}))) as AccountErrorBody
-    if (response.status >= 400 || !data.sub) {
+    // Only a real auth rejection counts as "expired". Shape quirks (a 200
+    // without the expected fields) must not discard a freshly captured login —
+    // the sync itself surfaces whatever is actually wrong.
+    if (isAuthFailure(data, response.status)) {
       throw new CloudSyncError('光鸭登录已过期，请重新用手机号登录一次')
     }
     return {}
@@ -744,7 +747,7 @@ export class GuangyaCloudClient {
       signedUrl = await fetchSignedUrl()
     }
     if (!signedUrl) {
-      throw new CloudSyncError('光鸭登录已过期，请点「打开光鸭网页版」重新连接')
+      throw new CloudSyncError('光鸭登录已过期，请点「重新连接光鸭」重新登录一次')
     }
     let response: Response | undefined
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -758,7 +761,7 @@ export class GuangyaCloudClient {
       if (response.status === 401 || response.status === 403) {
         await this.forceRefreshToken()
         const refreshed = await fetchSignedUrl()
-        if (!refreshed) throw new CloudSyncError('光鸭登录已过期，请点「打开光鸭网页版」重新连接')
+        if (!refreshed) throw new CloudSyncError('光鸭登录已过期，请点「重新连接光鸭」重新登录一次')
         signedUrl = refreshed
         continue
       }

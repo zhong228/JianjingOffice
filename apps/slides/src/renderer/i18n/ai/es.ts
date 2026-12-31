@@ -16,9 +16,9 @@ export const es = {
   aiQcPageFailed: 'Página {n}: comprobación fallida ({error})',
   aiQcPageSkipped: 'Página {n}: comprobación automática de diseño omitida',
   aiQcStopped: 'Comprobación de diseño detenida',
-  aiGskLoginBtn: 'Iniciar sesión en JianjingOffice',
-  aiGskLoginOk: 'Sesión iniciada en JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Iniciar sesión en 简境Office',
+  aiGskLoginOk: 'Sesión iniciada en 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'Abrir el asistente de IA',
   aiFactCheckBtn: 'Verificación IA',
   aiFactCheckPrompt:

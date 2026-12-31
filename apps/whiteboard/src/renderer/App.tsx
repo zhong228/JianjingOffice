@@ -3005,8 +3005,8 @@ export function App({ initial, api }: { initial: Snapshot; api: WhiteboardApi })
               <button
                 className="icon-button labeled jianjingoffice-toggle"
                 type="button"
-                data-tip="JianjingOffice"
-                aria-label="JianjingOffice"
+                data-tip="简境Office"
+                aria-label="简境Office"
                 aria-pressed={aiOpen}
                 onClick={() => {
                   setPanel(undefined)
@@ -3014,7 +3014,7 @@ export function App({ initial, api }: { initial: Snapshot; api: WhiteboardApi })
                 }}
               >
                 <JianjingOfficeMark size={18} />
-                <span className="button-text">JianjingOffice</span>
+                <span className="button-text">简境Office</span>
               </button>
               <span className="divider" />
             </>

@@ -1426,7 +1426,7 @@ export const ar = {
   ribbonPasteFormatHtml: 'تنسيق HTML',
   ribbonPasteFormatText: 'نص Unicode غير منسق',
   ribbonPasteFormatPicture: 'صورة (PNG)',
-  ribbonPasteFormatObject: 'كائن JianjingOffice Slides',
+  ribbonPasteFormatObject: 'كائن 简境Office Slides',
   ribbonAnimPainter: 'ناسخ الحركة',
   ribbonAnimTrigger: 'المشغّل',
   ribbonAnimTriggerOnClickOf: 'عند النقر على',

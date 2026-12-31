@@ -724,6 +724,19 @@ export function initAutoUpdater(
   )
     return
 
+  // win/darwin builds only self-update when electron-builder baked an update
+  // feed (resources/app-update.yml) at packaging time. Without it the check
+  // would always throw and a manual check would show a misleading "network"
+  // error — stay inactive so the manual check offers the download page instead
+  // (the same guidance as an unpacked run).
+  if (process.platform === 'win32' || process.platform === 'darwin') {
+    try {
+      readFileSync(path.join(process.resourcesPath, 'app-update.yml'), 'utf8')
+    } catch {
+      return
+    }
+  }
+
   updaterActive = true
   autoUpdater.channel = CHANNEL_FEED[initialChannel]
   // the channel setter unconditionally flips allowDowngrade to true; force it

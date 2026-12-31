@@ -1038,6 +1038,11 @@ const config = {
   nsis: {
     oneClick: false,
     allowToChangeInstallationDirectory: true,
+    // ASCII artifact name: the auto-update feed (latest.yml) references this
+    // file, and GitHub Releases keeps non-ASCII asset names only when the
+    // client requests them encoded — a stable ASCII name makes the
+    // latest/download/<file> feed resolve reliably on every platform.
+    artifactName: 'JianjingOffice-Setup-${version}-${arch}',
   },
   beforePack: async (context) => {
     ensurePlatformHelpers()

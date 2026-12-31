@@ -170,7 +170,7 @@ export const ja = {
   aiGenerating: '生成中',
   aiConnecting: '接続中',
   aiWaitingSignIn: 'サインインを待っています…',
-  aiSignIn: 'JianjingOffice にサインイン',
+  aiSignIn: '简境Office にサインイン',
   aiRetry: '再試行',
   aiPlaceholder: '作りたいものを説明するか、質問してください',
   aiAsk: '简境Office に質問',

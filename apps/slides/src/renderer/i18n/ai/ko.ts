@@ -16,9 +16,9 @@ export const ko = {
   aiQcPageFailed: '{n}페이지: 검사 실패({error})',
   aiQcPageSkipped: '{n}페이지: 자동 레이아웃 검사 건너뜀',
   aiQcStopped: '레이아웃 검사를 중지했습니다',
-  aiGskLoginBtn: 'JianjingOffice 로그인',
-  aiGskLoginOk: 'JianjingOffice에 로그인했습니다',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: '简境Office 로그인',
+  aiGskLoginOk: '简境Office에 로그인했습니다',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'AI 도우미 열기',
   aiFactCheckBtn: 'AI 팩트체크',
   aiFactCheckPrompt:

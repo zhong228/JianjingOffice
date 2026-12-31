@@ -330,8 +330,8 @@ export function AiPanel({
       className="whiteboard-ai"
       data-side={side}
       hidden={!open}
-      title="JianjingOffice"
-      aria-label="JianjingOffice"
+      title="简境Office"
+      aria-label="简境Office"
       actions={
         <>
           {(history.length > 0 || failed) && (

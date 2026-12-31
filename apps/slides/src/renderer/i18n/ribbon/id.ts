@@ -1442,7 +1442,7 @@ export const id = {
   ribbonPasteFormatHtml: 'Format HTML',
   ribbonPasteFormatText: 'Teks Unicode Tanpa Format',
   ribbonPasteFormatPicture: 'Gambar (PNG)',
-  ribbonPasteFormatObject: 'Objek JianjingOffice Slides',
+  ribbonPasteFormatObject: 'Objek 简境Office Slides',
   ribbonAnimPainter: 'Pewarna Animasi',
   ribbonAnimTrigger: 'Pemicu',
   ribbonAnimTriggerOnClickOf: 'Saat Mengklik',

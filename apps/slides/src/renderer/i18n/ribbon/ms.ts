@@ -1446,7 +1446,7 @@ export const ms = {
   ribbonPasteFormatHtml: 'Format HTML',
   ribbonPasteFormatText: 'Teks Unicode Tanpa Format',
   ribbonPasteFormatPicture: 'Gambar (PNG)',
-  ribbonPasteFormatObject: 'Objek JianjingOffice Slides',
+  ribbonPasteFormatObject: 'Objek 简境Office Slides',
   ribbonAnimPainter: 'Pelukis Animasi',
   ribbonAnimTrigger: 'Pencetus',
   ribbonAnimTriggerOnClickOf: 'Apabila Diklik',

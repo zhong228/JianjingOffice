@@ -17,9 +17,9 @@ export const cs = {
   aiQcPageFailed: 'Stránka {n}: kontrola se nezdařila ({error})',
   aiQcPageSkipped: 'Stránka {n}: automatická kontrola rozložení přeskočena',
   aiQcStopped: 'Kontrola rozložení zastavena',
-  aiGskLoginBtn: 'Přihlásit se ke JianjingOffice',
-  aiGskLoginOk: 'Přihlášeno ke JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Přihlásit se ke 简境Office',
+  aiGskLoginOk: 'Přihlášeno ke 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'Otevřít asistenta AI',
   aiFactCheckBtn: 'Ověření faktů AI',
   aiFactCheckPrompt:

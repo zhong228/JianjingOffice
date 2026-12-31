@@ -1435,7 +1435,7 @@ export const cs = {
   ribbonPasteFormatHtml: 'Formát HTML',
   ribbonPasteFormatText: 'Neformátovaný text Unicode',
   ribbonPasteFormatPicture: 'Obrázek (PNG)',
-  ribbonPasteFormatObject: 'Objekt JianjingOffice Slides',
+  ribbonPasteFormatObject: 'Objekt 简境Office Slides',
   ribbonAnimPainter: 'Kopírovat animaci',
   ribbonAnimTrigger: 'Aktivační událost',
   ribbonAnimTriggerOnClickOf: 'Při kliknutí na',

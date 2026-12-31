@@ -1444,7 +1444,7 @@ export const pl = {
   ribbonPasteFormatHtml: 'Format HTML',
   ribbonPasteFormatText: 'Tekst Unicode bez formatowania',
   ribbonPasteFormatPicture: 'Obraz (PNG)',
-  ribbonPasteFormatObject: 'Obiekt JianjingOffice Slides',
+  ribbonPasteFormatObject: 'Obiekt 简境Office Slides',
   ribbonAnimPainter: 'Malarz animacji',
   ribbonAnimTrigger: 'Wyzwalacz',
   ribbonAnimTriggerOnClickOf: 'Po kliknięciu',

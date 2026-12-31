@@ -16,9 +16,9 @@ export const ms = {
   aiQcPageFailed: 'Halaman {n}: semakan gagal ({error})',
   aiQcPageSkipped: 'Halaman {n}: semakan susun atur automatik dilangkau',
   aiQcStopped: 'Semakan susun atur dihentikan',
-  aiGskLoginBtn: 'Log masuk ke JianjingOffice',
-  aiGskLoginOk: 'Berjaya log masuk ke JianjingOffice',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: 'Log masuk ke 简境Office',
+  aiGskLoginOk: 'Berjaya log masuk ke 简境Office',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'Buka pembantu AI',
   aiFactCheckBtn: 'Semak Fakta AI',
   aiFactCheckPrompt:

@@ -1442,7 +1442,7 @@ export const ru = {
   ribbonPasteFormatHtml: 'Формат HTML',
   ribbonPasteFormatText: 'Неформатированный текст Юникод',
   ribbonPasteFormatPicture: 'Рисунок (PNG)',
-  ribbonPasteFormatObject: 'Объект JianjingOffice Slides',
+  ribbonPasteFormatObject: 'Объект 简境Office Slides',
   ribbonAnimPainter: 'Анимация по образцу',
   ribbonAnimTrigger: 'Триггер',
   ribbonAnimTriggerOnClickOf: 'По щелчку',

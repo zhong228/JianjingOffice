@@ -16,9 +16,9 @@ export const ja = {
   aiQcPageFailed: 'ページ {n}:チェック失敗({error})',
   aiQcPageSkipped: 'ページ {n}:自動レイアウトチェックをスキップ',
   aiQcStopped: 'レイアウトチェックを停止しました',
-  aiGskLoginBtn: 'JianjingOffice にサインイン',
-  aiGskLoginOk: 'JianjingOffice にサインインしました',
-  aiPanelTitle: 'JianjingOffice',
+  aiGskLoginBtn: '简境Office にサインイン',
+  aiGskLoginOk: '简境Office にサインインしました',
+  aiPanelTitle: '简境Office',
   aiOpenAssistant: 'AI アシスタントを開く',
   aiFactCheckBtn: 'AI ファクトチェック',
   aiFactCheckPrompt:

@@ -52,6 +52,8 @@ const SYNC_EXTENSIONS = new Set([
 const AUTO_SYNC_INTERVAL_MS = 60_000
 const SYNC_DEBOUNCE_MS = 1_200
 const MTIME_TOLERANCE_MS = 1_500
+/** How long the hidden self-healing web client waits for a token capture */
+const HIDDEN_REAUTH_TIMEOUT_MS = 30_000
 
 interface StoredConfig {
   mode: 'local' | 'webdav' | 'guangya'
@@ -553,14 +555,6 @@ export class CloudSyncService {
     refreshToken: string,
     deviceId: string,
   ): Promise<void> {
-    const client = new GuangyaCloudClient({
-      accessToken,
-      refreshToken,
-      deviceId,
-      phone: '',
-    })
-    await client.probe()
-    await client.ensureDir([CLOUD_FOLDER_NAME])
     const accessTokenEnc = encryptSecret(accessToken)
     const refreshTokenEnc = encryptSecret(refreshToken)
     this.sessionTokens = accessTokenEnc ? null : { accessToken, refreshToken, deviceId, phone: '' }
@@ -577,15 +571,83 @@ export class CloudSyncService {
       refreshTokenEnc,
       deviceId,
       autoSync: true,
-      lastSyncAt: 0,
-      syncedFiles: 0,
-      lastLocalNames: [],
-      lastSynced: {},
     }
+    // Save FIRST: a capture must never be thrown away because a check request
+    // hiccuped, otherwise the user re-logs in forever and the error stays.
     if (accessTokenEnc) saveConfig(this.config)
     this.lastError = undefined
     this.broadcast()
+    // Verify in the background. Only on a confirmed-good token do we reset the
+    // sync bookkeeping (forcing a clean reconciliation); on failure we keep the
+    // tokens and let the next sync surface the accurate problem instead of
+    // silently discarding the login the user just performed.
+    try {
+      const client = new GuangyaCloudClient({
+        accessToken,
+        refreshToken,
+        deviceId,
+        phone: this.config.phone || '',
+      })
+      await client.probe()
+      await client.ensureDir([CLOUD_FOLDER_NAME])
+      this.config = {
+        ...this.config,
+        lastSyncAt: 0,
+        syncedFiles: 0,
+        lastLocalNames: [],
+        lastSynced: {},
+      }
+      saveConfig(this.config)
+    } catch {
+      // Keep the captured tokens; the next sync reports the accurate error.
+    }
     void this.syncOnce()
+  }
+
+  /**
+   * Silently refresh the Guangya token with an off-screen web client. The
+   * embedded web session's cookies usually still hold a valid login even when
+   * our stored token expired, so a hidden pass over the web app captures a
+   * fresh token with no popup — the WPS-style self-healing path. Resolves
+   * true only when the capture succeeded (the hidden window closes on capture).
+   */
+  private async reauthViaHiddenWeb(): Promise<boolean> {
+    let win: BrowserWindow | null = null
+    try {
+      win = new BrowserWindow({
+        show: false,
+        width: 900,
+        height: 640,
+        webPreferences: {
+          sandbox: true,
+          contextIsolation: true,
+          nodeIntegration: false,
+          partition: 'persist:jianjingoffice-guangya-web',
+        },
+      })
+      let settled = false
+      const outcome = new Promise<boolean>((resolve) => {
+        win?.on('closed', () => {
+          if (!settled) {
+            settled = true
+            resolve(true)
+          }
+        })
+        setTimeout(() => {
+          if (!settled) {
+            settled = true
+            if (win && !win.isDestroyed()) win.destroy()
+            resolve(false)
+          }
+        }, HIDDEN_REAUTH_TIMEOUT_MS)
+      })
+      this.watchWebLogin(win)
+      await win.loadURL(GUANGYA_WEB_URL)
+      return await outcome
+    } catch {
+      if (win && !win.isDestroyed()) win.destroy()
+      return false
+    }
   }
 
   async disconnect(): Promise<CloudSyncStatus> {
@@ -791,23 +853,26 @@ export class CloudSyncService {
       saveConfig(this.config)
     } catch (err) {
       const message = err instanceof CloudSyncError ? err.message : '同步失败，请稍后重试'
-      this.lastError = message.includes('下载链接')
-        ? '光鸭登录已过期，正在自动重新连接；如未恢复请点「打开光鸭网页版」'
-        : message
       console.warn('[cloud-sync]', message, err)
-      // A network drop can leave the Guangya access token stale even when the API
-      // answers 200. Reopen the embedded web client once so it refreshes the token
-      // automatically and the following sync pass recovers without user action.
-      if (
-        this.config.mode === 'guangya' &&
-        Date.now() - this.autoReauthAt > 180_000 &&
-        (message.includes('下载链接') ||
-          message.includes('登录已过期') ||
-          message.includes('凭证') ||
-          message.includes('连不上光鸭'))
-      ) {
+      // Auth-shaped failures (expired token, dead signed URL, dead credentials)
+      // get one WPS-style self-healing attempt: refresh the token with a hidden
+      // web client and run one more pass. No popup, no error label unless the
+      // silent recovery also fails — then the user sees exactly what broke.
+      const looksAuth =
+        message.includes('登录已过期') ||
+        message.includes('下载链接') ||
+        message.includes('凭证') ||
+        message.includes('连不上光鸭')
+      if (this.config.mode === 'guangya' && looksAuth && Date.now() - this.autoReauthAt > 180_000) {
         this.autoReauthAt = Date.now()
-        void this.openWebPage().catch(() => {})
+        const recovered = await this.reauthViaHiddenWeb()
+        if (recovered) {
+          this.syncing = false
+          return this.syncOnce()
+        }
+        this.lastError = '光鸭登录已过期，请点「重新连接光鸭」重新登录一次'
+      } else {
+        this.lastError = message
       }
     } finally {
       this.syncing = false

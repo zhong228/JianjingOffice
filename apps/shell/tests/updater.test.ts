@@ -165,9 +165,9 @@ beforeEach(() => {
   showMessageBox.mockReset()
   showMessageBox.mockImplementation(() => Promise.resolve({ response: 0 }))
   readFileSyncMock.mockReset()
-  readFileSyncMock.mockImplementation(() => {
-    throw new Error('no app-update.yml')
-  })
+  // win/darwin inits require a baked app-update.yml; default to a valid feed
+  readFileSyncMock.mockReturnValue('provider: generic\nurl: https://feed.example/base\n')
+  Object.defineProperty(process, 'resourcesPath', { value: '/res', configurable: true })
   setPlatform('darwin')
 })
 
@@ -176,6 +176,7 @@ afterEach(() => {
   platformSpy?.restore()
   platformSpy = null
   delete process.env.JIANJINGOFFICE_FAKE_UPDATE
+  delete (process as { resourcesPath?: string }).resourcesPath
 })
 
 describe('initAutoUpdater', () => {
@@ -768,7 +769,12 @@ describe('manual download fallback', () => {
   })
 
   it('falls back to the generic download page when the feed base cannot be read', async () => {
-    // readFileSyncMock throws by default (no app-update.yml)
+    // the init-time existence read succeeds, then the base-URL read fails
+    readFileSyncMock.mockReset()
+    readFileSyncMock.mockReturnValueOnce('provider: generic\nurl: https://cdn.example.com/mac\n')
+    readFileSyncMock.mockImplementation(() => {
+      throw new Error('no app-update.yml')
+    })
     const actions = await failTwiceIntoManual([
       { url: 'https://attacker.example/JianjingOffice-0.2.0-arm64.dmg' },
     ])
@@ -813,6 +819,33 @@ describe('initAutoUpdater (fake update preview)', () => {
     lastShownActions().onInstall()
     expect(closeUpdateWindow).toHaveBeenCalledTimes(2)
     expect(quitAndInstall).not.toHaveBeenCalled()
+  })
+})
+
+describe('initAutoUpdater without a baked feed (win/darwin)', () => {
+  it('stays inactive so a manual check points at the download page, not a network error', async () => {
+    platformSpy?.restore()
+    setPlatform('win32')
+    readFileSyncMock.mockReset()
+    readFileSyncMock.mockImplementation(() => {
+      throw new Error('no app-update.yml')
+    })
+    const { initAutoUpdater, checkForUpdatesNow } = await loadUpdater()
+    initAutoUpdater(() => null)
+    vi.advanceTimersByTime(FIRST_CHECK_DELAY_MS)
+    expect(updaterState.listeners.size).toBe(0)
+    expect(checkForUpdates).not.toHaveBeenCalled()
+
+    await checkForUpdatesNow()
+    expect(showMessageBox).toHaveBeenCalledTimes(1)
+    const opts = showMessageBox.mock.calls.at(-1)![0] as { buttons: string[] }
+    expect(opts.buttons.length).toBe(2)
+    openExternal.mockClear()
+    showMessageBox.mockImplementation(() => Promise.resolve({ response: 1 }))
+    await checkForUpdatesNow()
+    expect(openExternal).toHaveBeenCalledWith(
+      'https://github.com/zhong228/JianjingOffice/releases/latest',
+    )
   })
 })
 

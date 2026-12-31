@@ -538,13 +538,13 @@ export const ja = {
   appTabClear: 'クリア',
   // AI settings
   appAiSettings: 'AI 設定',
-  appJianjingOfficeAccount: 'JianjingOffice アカウント',
+  app简境OfficeAccount: '简境Office アカウント',
   appChecking: '確認中…',
   appLoggedIn: 'サインイン済み',
   appLoggedInEmail: 'サインイン済み:{email}',
   appNotLoggedIn: '未サインイン(AI 機能には 简境Office アカウントが必要です)',
   appWaitingBrowserLogin: 'ブラウザーでのサインインを待っています…',
-  appLoginJianjingOffice: 'JianjingOffice にサインイン',
+  appLogin简境Office: '简境Office にサインイン',
   appModel: 'モデル',
   // Context menu
   appCut: '切り取り',
