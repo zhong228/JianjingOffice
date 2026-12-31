@@ -19,6 +19,21 @@ export interface GuangyaTokens {
   refreshToken: string
   deviceId: string
   phone: string
+  /** Real device signature from the web client's localStorage ('deviceid') */
+  deviceSign?: string
+  /** Web API device id from localStorage ('swangpan_web_device_id'), sent as 'did' */
+  webDeviceId?: string
+  /** Risk-control device id from localStorage ('shumei_id:v1'), sent as 'smid' */
+  smid?: string
+}
+
+/** Device fingerprints captured from the Guangya web client so our API calls
+ *  look identical to the browser's own requests (same did/smid/deviceSign). */
+export interface GuangyaWebFingerprint {
+  deviceId: string
+  deviceSign: string
+  webDeviceId: string
+  smid: string
 }
 
 export interface GuangyaSmsSession {
@@ -56,6 +71,7 @@ interface FileListBody extends ApiBody {
 
 interface ApiBody {
   code?: number
+  error_code?: number
   msg?: string
   error?: string
   error_description?: string
@@ -142,15 +158,23 @@ function friendlyAccountError(body: AccountErrorBody, status: number): string {
   return raw ? `光鸭返回错误：${raw}` : '登录失败，请稍后重试'
 }
 
+/**
+ * Only an explicit auth rejection is "expired". Guangsya's API uses "token" in
+ * ordinary business messages (e.g. get_res_center_token, sts token), so a loose
+ * substring check used to mislabel quota/format/business errors as an expired
+ * login and send the user into an endless re-login loop.
+ */
 function isAuthFailure(body: ApiBody, status: number): boolean {
-  if (status === 401 || status === 403 || body.code === 401 || body.code === 403) return true
+  if (status === 401 || status === 403) return true
+  if (body.code === 117 || body.code === 401 || body.code === 403) return true
+  if (body.error_code === 16 || body.error === 'unauthenticated') return true
   const raw = `${body.error_description ?? ''} ${body.error ?? ''} ${body.msg ?? ''}`.toLowerCase()
   return (
-    raw.includes('token') ||
     raw.includes('unauthorized') ||
+    raw.includes('unauthenticated') ||
     raw.includes('登录已过期') ||
     raw.includes('未登录') ||
-    raw.includes('鉴权')
+    raw.includes('无效token')
   )
 }
 
@@ -202,17 +226,21 @@ async function requestJson<T extends object>(
   return { status: response.status, data }
 }
 
-function accountHeaders(deviceId: string, captchaToken?: string): Record<string, string> {
+function accountHeaders(
+  deviceId: string,
+  captchaToken?: string,
+  deviceSign?: string,
+): Record<string, string> {
   return {
     'X-Device-Model': 'chrome%2F147.0.0.0',
     'X-Device-Name': 'PC-Chrome',
-    'X-Device-Sign': `wdi10.${deviceId}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`,
+    'X-Device-Sign': deviceSign || `wdi10.${deviceId}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`,
     'X-Net-Work-Type': 'NONE',
     'X-OS-Version': 'Win32',
     'X-Platform-Version': '1',
     'X-Protocol-Version': '301',
     'X-Provider-Name': 'NONE',
-    'X-SDK-Version': '9.0.2',
+    'X-SDK-Version': '9.1.3',
     'X-Client-Id': CLIENT_ID,
     'X-Client-Version': '0.0.1',
     'X-Device-Id': deviceId,
@@ -230,6 +258,9 @@ export class GuangyaCloudClient {
   private accessToken = ''
   private refreshToken = ''
   private readonly deviceId: string
+  private readonly deviceSign: string
+  private readonly webDeviceId: string
+  private readonly smid: string
   private readonly phone: string
   private readonly onTokenRefreshed?: (tokens: GuangyaTokens) => void
   private refreshInFlight: Promise<void> | null = null
@@ -238,6 +269,9 @@ export class GuangyaCloudClient {
     this.accessToken = tokens.accessToken
     this.refreshToken = tokens.refreshToken
     this.deviceId = tokens.deviceId || randomUUID().replace(/-/g, '')
+    this.deviceSign = tokens.deviceSign || `wdi10.${this.deviceId}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
+    this.webDeviceId = tokens.webDeviceId || this.deviceId
+    this.smid = tokens.smid || ''
     this.phone = tokens.phone
     this.onTokenRefreshed = onTokenRefreshed
   }
@@ -247,7 +281,20 @@ export class GuangyaCloudClient {
       accessToken: this.accessToken,
       refreshToken: this.refreshToken,
       deviceId: this.deviceId,
+      deviceSign: this.deviceSign,
+      webDeviceId: this.webDeviceId,
+      smid: this.smid,
       phone: this.phone,
+    }
+  }
+
+  /** Exact header set the Guangya web app sends to api.guangyapan.com. */
+  private apiHeaders(): Record<string, string> {
+    return {
+      Authorization: `Bearer ${this.accessToken}`,
+      did: this.webDeviceId,
+      dt: '4',
+      ...(this.smid ? { smid: this.smid } : {}),
     }
   }
 
@@ -267,7 +314,7 @@ export class GuangyaCloudClient {
     const result = await requestJson<T>(
       `${ACCOUNT_BASE}${path}`,
       body,
-      accountHeaders(this.deviceId, headers['X-Captcha-Token']),
+      accountHeaders(this.deviceId, headers['X-Captcha-Token'], this.deviceSign),
     )
     return result
   }
@@ -280,16 +327,23 @@ export class GuangyaCloudClient {
     if (!this.accessToken)
       throw new CloudSyncError('光鸭登录已过期，请点「重新连接光鸭」重新登录一次')
     await this.rateLimit(path)
-    const { status, data } = await requestJson<T>(`${API_BASE}${path}`, body, {
-      Authorization: `Bearer ${this.accessToken}`,
-      Did: this.deviceId,
-      Dt: '4',
-    })
+    const { status, data } = await requestJson<T>(`${API_BASE}${path}`, body, this.apiHeaders())
     // A network drop/reconnect can leave the cached access token stale. Guangya's
-    // API sometimes replies 200 with an auth-error code instead of HTTP 401, so
-    // inspect the body as well and refresh once before giving up.
+    // API replies HTTP 401 with code 117 ("invalid token"); refresh once and
+    // retry. If the refresh itself fails, surface the original API error instead
+    // of replacing it with a misleading "login expired" that re-login can't fix.
     if (retry && this.refreshToken && isAuthFailure(data, status)) {
-      await this.refreshAccessToken()
+      try {
+        await this.refreshAccessToken()
+      } catch (refreshErr) {
+        if (status >= 400) {
+          const raw = `${data.msg ?? ''} ${data.error_description ?? ''} ${data.error ?? ''}`.trim()
+          throw new CloudSyncError(
+            raw ? `光鸭返回错误：${raw}` : `同步失败（${status}），请稍后重试`,
+          )
+        }
+        throw refreshErr
+      }
       return this.apiRequest(path, body, false)
     }
     if (status >= 400) throw new CloudSyncError(friendlyApiError(data, status))
@@ -299,13 +353,24 @@ export class GuangyaCloudClient {
   private async refreshAccessToken(): Promise<void> {
     if (this.refreshInFlight) return this.refreshInFlight
     this.refreshInFlight = (async () => {
-      const { status, data } = await this.accountRequest<AccountErrorBody>('/v1/auth/token', {
-        client_id: CLIENT_ID,
-        grant_type: 'refresh_token',
-        refresh_token: this.refreshToken,
-      })
+      const { status, data } = await requestJson<AccountErrorBody>(
+        `${ACCOUNT_BASE}/v1/auth/token`,
+        {
+          client_id: CLIENT_ID,
+          grant_type: 'refresh_token',
+          refresh_token: this.refreshToken,
+        },
+        {
+          ...accountHeaders(this.deviceId, undefined, this.deviceSign),
+          'x-action': 'AUTO_REFRESH',
+        },
+      )
       if (status >= 400 || !data.access_token) {
-        throw new CloudSyncError('光鸭登录已过期，请点「重新连接光鸭」重新登录一次')
+        const raw = `${data.error ?? ''} ${data.error_description ?? ''}`.toLowerCase()
+        if (raw.includes('invalid_grant') || raw.includes('unauthenticated')) {
+          throw new CloudSyncError('光鸭登录已过期，请点「重新连接光鸭」重新登录一次')
+        }
+        throw new CloudSyncError('刷新光鸭登录状态失败，请稍后重试')
       }
       this.accessToken = data.access_token
       if (data.refresh_token) this.refreshToken = data.refresh_token
@@ -441,7 +506,8 @@ export class GuangyaCloudClient {
         method: 'GET',
         headers: {
           Authorization: `Bearer ${this.accessToken}`,
-          ...accountHeaders(this.deviceId),
+          ...this.apiHeaders(),
+          ...accountHeaders(this.deviceId, undefined, this.deviceSign),
         },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       })
@@ -461,7 +527,7 @@ export class GuangyaCloudClient {
   private async findFolder(parentId: string, name: string): Promise<CloudFile | undefined> {
     const pageSize = 100
     for (let page = 0; ; page++) {
-      const data = await this.apiRequest<FileListBody>('/nd.bizuserres.s/v1/file/get_file_list', {
+      const data = await this.apiRequest<FileListBody>('/userres/v1/file/get_file_list', {
         parentId,
         page,
         pageSize,
@@ -484,11 +550,11 @@ export class GuangyaCloudClient {
   private async folderId(name: string): Promise<string> {
     const existing = await this.findFolder('', name)
     if (existing?.fileId) return existing.fileId
-    const created = await this.apiRequest<CommonBody>('/nd.bizuserres.s/v1/file/create_dir', {
+    const created = await this.apiRequest<CommonBody>('/userres/v1/file/create_dir', {
       parentId: '',
       dirName: name,
     })
-    if (created.msg && created.msg.toLowerCase() !== 'success') {
+    if (created.code !== undefined && created.code !== 0) {
       throw new CloudSyncError(friendlyApiError(created, 400))
     }
     const after = await this.findFolder('', name)
@@ -539,7 +605,7 @@ export class GuangyaCloudClient {
 
   private async waitTaskDone(taskId: string): Promise<void> {
     for (let i = 0; i < 30; i++) {
-      const data = await this.apiRequest<CommonBody>('/nd.bizuserres.s/v1/get_task_status', {
+      const data = await this.apiRequest<CommonBody>('/userres/v1/get_task_status', {
         taskId,
       })
       if (data.data?.status === 2) return
@@ -553,10 +619,9 @@ export class GuangyaCloudClient {
 
   private async waitUploadTask(taskId: string): Promise<void> {
     for (let i = 0; i < 120; i++) {
-      const data = await this.apiRequest<CommonBody>(
-        '/nd.bizuserres.s/v1/file/get_info_by_task_id',
-        { taskId },
-      )
+      const data = await this.apiRequest<CommonBody>('/userres/v1/file/get_info_by_task_id', {
+        taskId,
+      })
       if (data.data?.fileId) return
       const code = data.code ?? 0
       if (![0, 145, 146, 147, 155, 163].includes(code)) {
@@ -578,11 +643,7 @@ export class GuangyaCloudClient {
     // (capital ID); capacity 2 selects Aliyun OSS, the backend this client signs for.
     const body = { capacity: 2, name, parentId, res: { fileSize: size } }
     let lastError: CloudSyncError | undefined
-    for (const path of [
-      '/userres/v2/get_res_center_token',
-      '/userres/v1/get_res_center_token',
-      '/nd.bizuserres.s/v1/get_res_center_token',
-    ]) {
+    for (const path of ['/userres/v2/get_res_center_token', '/userres/v1/get_res_center_token']) {
       let data: CommonBody
       try {
         data = await this.apiRequest<CommonBody>(path, body)
@@ -728,16 +789,8 @@ export class GuangyaCloudClient {
     const fileId = await this.fileIdByName(parentId, fileName)
     if (!fileId) throw new CloudSyncError(`云端找不到文件「${fileName}」`)
     const fetchSignedUrl = async (): Promise<string> => {
-      let signedUrl = ''
-      for (const path of [
-        '/userres/v1/get_res_download_url',
-        '/nd.bizuserres.s/v1/get_res_download_url',
-      ]) {
-        const data = await this.apiRequest<CommonBody>(path, { fileId })
-        signedUrl = data.data?.signedUrl || data.data?.downloadUrl || ''
-        if (signedUrl) break
-      }
-      return signedUrl
+      const data = await this.apiRequest<CommonBody>('/userres/v1/get_res_download_url', { fileId })
+      return data.data?.signedUrl || data.data?.downloadUrl || ''
     }
     let signedUrl = await fetchSignedUrl()
     if (!signedUrl && this.refreshToken) {
@@ -747,7 +800,7 @@ export class GuangyaCloudClient {
       signedUrl = await fetchSignedUrl()
     }
     if (!signedUrl) {
-      throw new CloudSyncError('光鸭登录已过期，请点「重新连接光鸭」重新登录一次')
+      throw new CloudSyncError('获取光鸭下载链接失败，请稍后重试或点「重新连接光鸭」')
     }
     let response: Response | undefined
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -761,7 +814,9 @@ export class GuangyaCloudClient {
       if (response.status === 401 || response.status === 403) {
         await this.forceRefreshToken()
         const refreshed = await fetchSignedUrl()
-        if (!refreshed) throw new CloudSyncError('光鸭登录已过期，请点「重新连接光鸭」重新登录一次')
+        if (!refreshed) {
+          throw new CloudSyncError('获取光鸭下载链接失败，请稍后重试或点「重新连接光鸭」')
+        }
         signedUrl = refreshed
         continue
       }
@@ -815,10 +870,10 @@ export class GuangyaCloudClient {
     const parentId = await this.folderId(folderName)
     const fileId = await this.fileIdByName(parentId, fileName)
     if (!fileId) return
-    const data = await this.apiRequest<CommonBody>('/nd.bizuserres.s/v1/file/delete_file', {
+    const data = await this.apiRequest<CommonBody>('/userres/v1/file/delete_file', {
       fileIds: [fileId],
     })
-    if (data.msg && data.msg.toLowerCase() !== 'success') {
+    if (data.code !== undefined && data.code !== 0) {
       throw new CloudSyncError(friendlyApiError(data, 400))
     }
     if (data.data?.taskId) await this.waitTaskDone(data.data.taskId)

@@ -1,3 +1,4 @@
+import { randomBytes, randomUUID } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 
 import { basename, join } from 'node:path'
@@ -14,6 +15,7 @@ import {
   GUANGYA_WEB_URL,
   type GuangyaSmsSession,
   type GuangyaTokens,
+  type GuangyaWebFingerprint,
 } from './guangya-client'
 import {
   CLOUD_FOLDER_NAME,
@@ -66,6 +68,12 @@ interface StoredConfig {
   accessTokenEnc: string
   refreshTokenEnc: string
   deviceId: string
+  /** Encrypted web device signature ('deviceid' in web localStorage) */
+  deviceSignEnc: string
+  /** 'did' sent by the web client ('swangpan_web_device_id') */
+  webDeviceId: string
+  /** 'smid' sent by the web client ('shumei_id:v1') */
+  smid: string
   localDir: string
   autoSync: boolean
   lastSyncAt: number
@@ -94,6 +102,9 @@ function defaultConfig(): StoredConfig {
     accessTokenEnc: '',
     refreshTokenEnc: '',
     deviceId: '',
+    deviceSignEnc: '',
+    webDeviceId: '',
+    smid: '',
     localDir: '',
     autoSync: true,
     lastSyncAt: 0,
@@ -137,6 +148,42 @@ function decryptSecret(enc: string): string {
     return safeStorage.decryptString(Buffer.from(enc, 'base64'))
   } catch {
     return ''
+  }
+}
+
+/** Read the real device fingerprints the Guangya web app stores in localStorage. */
+const WEB_FINGERPRINT_SCRIPT = `JSON.stringify({
+  deviceSign: localStorage.getItem('deviceid') || '',
+  webDeviceId: localStorage.getItem('swangpan_web_device_id') || '',
+  smid: localStorage.getItem('shumei_id:v1') || ''
+})`
+
+function createWebFingerprint(deviceId = randomUUID().replace(/-/g, '')): GuangyaWebFingerprint {
+  return {
+    deviceId,
+    deviceSign: `wdi10.${deviceId}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`,
+    webDeviceId: randomBytes(16).toString('hex'),
+    smid: '',
+  }
+}
+
+function parseWebFingerprint(raw: unknown): GuangyaWebFingerprint | null {
+  try {
+    const value = (typeof raw === 'string' ? JSON.parse(raw) : raw) as Record<
+      string,
+      unknown
+    > | null
+    if (!value || typeof value !== 'object') return null
+    const deviceSign = typeof value.deviceSign === 'string' ? value.deviceSign : ''
+    const match = deviceSign.match(/^wdi10\.([0-9a-f]{32})/i)
+    return {
+      deviceId: match?.[1] ?? '',
+      deviceSign,
+      webDeviceId: typeof value.webDeviceId === 'string' ? value.webDeviceId : '',
+      smid: typeof value.smid === 'string' ? value.smid : '',
+    }
+  } catch {
+    return null
   }
 }
 
@@ -225,6 +272,10 @@ export class CloudSyncService {
         refreshToken:
           decryptSecret(this.config.refreshTokenEnc) || this.sessionTokens?.refreshToken || '',
         deviceId: this.config.deviceId || this.sessionTokens?.deviceId || '',
+        deviceSign:
+          decryptSecret(this.config.deviceSignEnc) || this.sessionTokens?.deviceSign || '',
+        webDeviceId: this.config.webDeviceId || this.sessionTokens?.webDeviceId || '',
+        smid: this.config.smid || this.sessionTokens?.smid || '',
         phone: this.config.phone || this.sessionTokens?.phone || '',
       }
       // Persist tokens refreshed mid-session, otherwise the next app restart would
@@ -237,6 +288,9 @@ export class CloudSyncService {
             accessTokenEnc,
             refreshTokenEnc: encryptSecret(fresh.refreshToken),
             deviceId: fresh.deviceId || this.config.deviceId,
+            deviceSignEnc: encryptSecret(fresh.deviceSign || '') || this.config.deviceSignEnc,
+            webDeviceId: fresh.webDeviceId || this.config.webDeviceId,
+            smid: fresh.smid || this.config.smid,
             phone: fresh.phone || this.config.phone,
           }
           saveConfig(this.config)
@@ -398,6 +452,9 @@ export class CloudSyncService {
       accessTokenEnc: '',
       refreshTokenEnc: '',
       deviceId: '',
+      deviceSignEnc: '',
+      webDeviceId: '',
+      smid: '',
       autoSync: input.autoSync !== false,
       lastSyncAt: 0,
       syncedFiles: 0,
@@ -430,13 +487,23 @@ export class CloudSyncService {
       throw new CloudSyncError('验证码已过期，请重新获取验证码')
     }
     const tokens = await GuangyaCloudClient.loginWithSms(phone, pending.session, code)
-    const client = new GuangyaCloudClient(tokens)
+    // Use the same device fingerprint family as the web client: did, smid and
+    // deviceSign must stay consistent across SMS login and the embedded web app.
+    const fp = createWebFingerprint(tokens.deviceId)
+    const fullTokens: GuangyaTokens = {
+      ...tokens,
+      deviceId: fp.deviceId,
+      deviceSign: fp.deviceSign,
+      webDeviceId: fp.webDeviceId,
+      smid: fp.smid,
+    }
+    const client = new GuangyaCloudClient(fullTokens)
     await client.probe()
     await client.ensureDir([CLOUD_FOLDER_NAME])
     this.smsSession = null
     const accessTokenEnc = encryptSecret(tokens.accessToken)
     const refreshTokenEnc = encryptSecret(tokens.refreshToken)
-    this.sessionTokens = accessTokenEnc ? null : tokens
+    this.sessionTokens = accessTokenEnc ? null : fullTokens
     this.sessionSecret = ''
     this.config = {
       ...this.config,
@@ -448,7 +515,10 @@ export class CloudSyncService {
       phone: tokens.phone,
       accessTokenEnc,
       refreshTokenEnc,
-      deviceId: tokens.deviceId,
+      deviceId: fp.deviceId,
+      deviceSignEnc: encryptSecret(fp.deviceSign),
+      webDeviceId: fp.webDeviceId,
+      smid: fp.smid,
       autoSync: true,
       lastSyncAt: 0,
       syncedFiles: 0,
@@ -460,6 +530,25 @@ export class CloudSyncService {
     this.broadcast()
     await this.syncOnce()
     return this.status()
+  }
+
+  /** Keep the embedded web client on the exact same device identity as our API calls. */
+  private injectWebFingerprint(win: BrowserWindow): void {
+    const deviceSign = decryptSecret(this.config.deviceSignEnc)
+    const webDeviceId = this.config.webDeviceId
+    if (!deviceSign || !webDeviceId || win.webContents.isDestroyed()) return
+    const script = `localStorage.setItem('deviceid', ${JSON.stringify(deviceSign)});localStorage.setItem('swangpan_web_device_id', ${JSON.stringify(webDeviceId)});`
+    let injected = false
+    win.webContents.on('did-finish-load', () => {
+      if (injected || win.webContents.isDestroyed()) return
+      injected = true
+      void win.webContents
+        .executeJavaScript(script)
+        .then(() => {
+          if (!win.isDestroyed()) win.webContents.reload()
+        })
+        .catch(() => {})
+    })
   }
 
   async openWebPage(): Promise<void> {
@@ -485,12 +574,13 @@ export class CloudSyncService {
     win.on('closed', () => {
       this.webWindow = null
     })
+    this.injectWebFingerprint(win)
     this.watchWebLogin(win)
     await win.loadURL(GUANGYA_WEB_URL)
   }
 
-  /** Capture the sign-in token from the embedded web client so the user only logs in once. */
-  private watchWebLogin(win: BrowserWindow): void {
+  /** Capture the sign-in token and real device fingerprints from the embedded web client. */
+  private watchWebLogin(win: BrowserWindow, onCaptured?: () => void): void {
     const wc = win.webContents
     const requests = new Map<string, string>()
     let handling = false
@@ -531,10 +621,14 @@ export class CloudSyncService {
             })
             const data = JSON.parse(body) as { access_token?: string; refresh_token?: string }
             if (!data.access_token) return
+            const rawFingerprint = await wc.executeJavaScript(WEB_FINGERPRINT_SCRIPT)
+            const webFingerprint = parseWebFingerprint(rawFingerprint)
             await this.applyWebTokens(
               data.access_token,
               data.refresh_token ?? '',
               requests.get(res.requestId ?? '') ?? '',
+              webFingerprint ?? undefined,
+              onCaptured,
             )
             detach()
             if (!win.isDestroyed()) win.close()
@@ -554,10 +648,23 @@ export class CloudSyncService {
     accessToken: string,
     refreshToken: string,
     deviceId: string,
+    webFingerprint?: GuangyaWebFingerprint,
+    onCaptured?: () => void,
   ): Promise<void> {
+    const fp = webFingerprint ?? createWebFingerprint(deviceId)
+    const effectiveDeviceId = fp.deviceId || deviceId
+    const tokens: GuangyaTokens = {
+      accessToken,
+      refreshToken,
+      deviceId: effectiveDeviceId,
+      deviceSign: fp.deviceSign || decryptSecret(this.config.deviceSignEnc),
+      webDeviceId: fp.webDeviceId || this.config.webDeviceId,
+      smid: fp.smid || this.config.smid,
+      phone: this.config.phone || '',
+    }
     const accessTokenEnc = encryptSecret(accessToken)
     const refreshTokenEnc = encryptSecret(refreshToken)
-    this.sessionTokens = accessTokenEnc ? null : { accessToken, refreshToken, deviceId, phone: '' }
+    this.sessionTokens = accessTokenEnc ? null : tokens
     this.sessionSecret = ''
     this.config = {
       ...this.config,
@@ -569,7 +676,10 @@ export class CloudSyncService {
       phone: this.config.phone || '',
       accessTokenEnc,
       refreshTokenEnc,
-      deviceId,
+      deviceId: effectiveDeviceId,
+      deviceSignEnc: encryptSecret(tokens.deviceSign || ''),
+      webDeviceId: tokens.webDeviceId || '',
+      smid: tokens.smid || '',
       autoSync: true,
     }
     // Save FIRST: a capture must never be thrown away because a check request
@@ -577,17 +687,13 @@ export class CloudSyncService {
     if (accessTokenEnc) saveConfig(this.config)
     this.lastError = undefined
     this.broadcast()
+    onCaptured?.()
     // Verify in the background. Only on a confirmed-good token do we reset the
     // sync bookkeeping (forcing a clean reconciliation); on failure we keep the
     // tokens and let the next sync surface the accurate problem instead of
     // silently discarding the login the user just performed.
     try {
-      const client = new GuangyaCloudClient({
-        accessToken,
-        refreshToken,
-        deviceId,
-        phone: this.config.phone || '',
-      })
+      const client = new GuangyaCloudClient(tokens)
       await client.probe()
       await client.ensureDir([CLOUD_FOLDER_NAME])
       this.config = {
@@ -609,7 +715,7 @@ export class CloudSyncService {
    * embedded web session's cookies usually still hold a valid login even when
    * our stored token expired, so a hidden pass over the web app captures a
    * fresh token with no popup — the WPS-style self-healing path. Resolves
-   * true only when the capture succeeded (the hidden window closes on capture).
+   * true only when a token was actually captured.
    */
   private async reauthViaHiddenWeb(): Promise<boolean> {
     let win: BrowserWindow | null = null
@@ -626,11 +732,12 @@ export class CloudSyncService {
         },
       })
       let settled = false
+      let captured = false
       const outcome = new Promise<boolean>((resolve) => {
         win?.on('closed', () => {
           if (!settled) {
             settled = true
-            resolve(true)
+            resolve(captured)
           }
         })
         setTimeout(() => {
@@ -641,7 +748,9 @@ export class CloudSyncService {
           }
         }, HIDDEN_REAUTH_TIMEOUT_MS)
       })
-      this.watchWebLogin(win)
+      this.watchWebLogin(win, () => {
+        captured = true
+      })
       await win.loadURL(GUANGYA_WEB_URL)
       return await outcome
     } catch {
@@ -661,6 +770,9 @@ export class CloudSyncService {
       accessTokenEnc: '',
       refreshTokenEnc: '',
       deviceId: '',
+      deviceSignEnc: '',
+      webDeviceId: '',
+      smid: '',
       lastSyncAt: 0,
       syncedFiles: 0,
       lastLocalNames: [],
@@ -860,9 +972,9 @@ export class CloudSyncService {
       // silent recovery also fails — then the user sees exactly what broke.
       const looksAuth =
         message.includes('登录已过期') ||
-        message.includes('下载链接') ||
-        message.includes('凭证') ||
-        message.includes('连不上光鸭')
+        message.includes('无效token') ||
+        message.includes('刷新光鸭登录状态失败') ||
+        message.includes('凭证')
       if (this.config.mode === 'guangya' && looksAuth && Date.now() - this.autoReauthAt > 180_000) {
         this.autoReauthAt = Date.now()
         const recovered = await this.reauthViaHiddenWeb()
@@ -870,10 +982,11 @@ export class CloudSyncService {
           this.syncing = false
           return this.syncOnce()
         }
-        this.lastError = '光鸭登录已过期，请点「重新连接光鸭」重新登录一次'
-      } else {
-        this.lastError = message
       }
+      // Never overwrite the real failure with a generic "login expired": that
+      // made quota/business/network errors look like an auth loop no amount of
+      // re-logging in could fix.
+      this.lastError = message
     } finally {
       this.syncing = false
       this.broadcast()
