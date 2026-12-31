@@ -40,6 +40,8 @@ const EXCEPTIONS = {
 /** Minimal SPDX expression check: OR passes if any branch is allowed,
  * AND requires every branch, WITH falls back to the base license. */
 function isAllowed(expr) {
+  // npm 7+ may publish the license field as an array: the choices are ORed
+  if (Array.isArray(expr)) return expr.some(isAllowed)
   let s = expr.trim()
   while (s.startsWith('(') && s.endsWith(')')) {
     const inner = s.slice(1, -1)
