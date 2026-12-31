@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { createWriteStream, mkdirSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import path from 'node:path'
-import { app } from 'electron'
+import { app, net } from 'electron'
 
 /**
  * GitHub-Releases fallback updater for installs without a baked update feed
@@ -14,9 +14,21 @@ import { app } from 'electron'
 
 const REPO = 'zhong228/JianjingOffice'
 const API_BASE = `https://api.github.com/repos/${REPO}/releases`
+const LATEST_DOWNLOAD_BASE = `https://github.com/${REPO}/releases/latest/download`
 const DOWNLOAD_PAGE_URL = 'https://github.com/zhong228/JianjingOffice/releases'
 const REQUEST_TIMEOUT_MS = 20_000
 const DOWNLOAD_TIMEOUT_MS = 30 * 60_000
+
+/**
+ * Requests ride the Chromium network stack (net.fetch): it follows the
+ * system proxy, which Node's own fetch ignores — the difference between
+ * "works" and "cannot check for updates" on networks where GitHub is only
+ * reachable through a proxy.
+ */
+async function httpFetch(url: string, init?: RequestInit): Promise<Response> {
+  const signal = init?.signal ?? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+  return net.fetch(url, { ...init, signal })
+}
 
 export interface GithubUpdate {
   version: string
@@ -75,28 +87,53 @@ export function isNewerVersion(candidate: string, current: string): boolean {
 }
 
 async function fetchJson(url: string): Promise<unknown> {
-  const res = await fetch(url, {
+  const res = await httpFetch(url, {
     headers: {
       Accept: 'application/vnd.github+json',
       'User-Agent': 'JianjingOffice-Updater',
     },
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
   if (!res.ok) throw new Error(`GitHub API ${res.status}`)
   return res.json()
 }
 
 async function fetchText(url: string): Promise<string> {
-  const res = await fetch(url, {
+  const res = await httpFetch(url, {
     headers: { 'User-Agent': 'JianjingOffice-Updater' },
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
   if (!res.ok) throw new Error(`download ${res.status}`)
   return res.text()
 }
 
+/** Parses electron-builder's latest.yml into an update candidate. */
+function updateFromLatestYml(yml: string): GithubUpdate | null {
+  const version = /^version:\s*(\S+)/m.exec(yml)?.[1]
+  const file = /^path:\s*(\S+)/m.exec(yml)?.[1]
+  const sha512 = /^sha512:\s*(\S+)/m.exec(yml)?.[1]
+  if (!version || !file || !file.endsWith('.exe')) return null
+  return {
+    version,
+    installerUrl: `${LATEST_DOWNLOAD_BASE}/${file}`,
+    installerName: file,
+    sha512,
+    prerelease: false,
+  }
+}
+
 /** the release matching the channel: stable = latest non-prerelease, beta = newest of any */
 export async function fetchLatestRelease(channel: UpdateChannel): Promise<GithubUpdate | null> {
+  try {
+    return await fetchLatestReleaseViaApi(channel)
+  } catch (err) {
+    // the API host is often unreachable without a proxy; the github.com
+    // "latest" redirect survives it, so fall back to its latest.yml (stable)
+    log('releases API failed:', (err as Error).message)
+    const yml = await fetchText(`${LATEST_DOWNLOAD_BASE}/latest.yml`)
+    return updateFromLatestYml(yml)
+  }
+}
+
+async function fetchLatestReleaseViaApi(channel: UpdateChannel): Promise<GithubUpdate | null> {
   const releases = (await fetchJson(`${API_BASE}?per_page=30`)) as ReleaseJson[]
   const release = releases.find((r) => !r.draft && (channel === 'beta' || !r.prerelease))
   if (!release?.tag_name) return null
@@ -146,9 +183,8 @@ export async function downloadGithubInstaller(
   update: GithubUpdate,
   onPercent: (percent: number) => void,
 ): Promise<string> {
-  const res = await fetch(update.installerUrl, {
+  const res = await httpFetch(update.installerUrl, {
     headers: { 'User-Agent': 'JianjingOffice-Updater' },
-    redirect: 'follow',
     signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
   })
   if (!res.ok || !res.body) throw new Error(`installer download ${res.status}`)

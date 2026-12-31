@@ -23,6 +23,11 @@ vi.mock('electron', () => ({
     getVersion: () => '0.1.0',
     getPath: () => '/tmp/jianjingoffice-update-test',
   },
+  // the updater rides Chromium's network stack (system proxy); tests forward
+  // it to the globally stubbed fetch so per-case URL handlers still apply
+  net: {
+    fetch: (url: string, init?: RequestInit) => globalThis.fetch(url, init),
+  },
   shell: {
     openExternal: (url: string) => openExternal(url),
   },
@@ -932,6 +937,36 @@ describe('initAutoUpdater without a baked feed (win/darwin)', () => {
     const opts = showMessageBox.mock.calls.at(-1)![0] as { type: string; buttons: string[] }
     expect(opts.type).toBe('warning')
     expect(opts.buttons).toEqual(['OK'])
+  })
+
+  it('falls back to the github.com latest.yml redirect when the API is unreachable', async () => {
+    platformSpy?.restore()
+    setPlatform('win32')
+    readFileSyncMock.mockReset()
+    readFileSyncMock.mockImplementation(() => {
+      throw new Error('no app-update.yml')
+    })
+    stubFetch((url) => {
+      if (url.includes('api.github.com')) return { ok: false, status: 403 }
+      if (url.endsWith('/latest.yml'))
+        return {
+          ok: true,
+          status: 200,
+          text: async () =>
+            [
+              'version: 9.9.9',
+              'path: JianjingOffice-Setup-9.9.9-x64.exe',
+              'sha512: xxOH9nmwqLkajJ8kPvY1SHcKnUeLL0Wazw43VoELcIaUhMNlt6S35ukQ0qjBFBEG50glsv9LRqles47nANOqWQ==',
+            ].join('\n'),
+        }
+      return { ok: false, status: 404 }
+    })
+    const { initAutoUpdater, checkForUpdatesNow } = await loadUpdater()
+    initAutoUpdater(() => null)
+    await checkForUpdatesNow()
+    expect(showUpdateWindow).toHaveBeenCalledTimes(1)
+    const state = showUpdateWindow.mock.calls.at(-1)![1] as UpdateUiState
+    expect(state.version).toBe('9.9.9')
   })
 
   it('downloads and verifies the installer through the GitHub card actions', async () => {
