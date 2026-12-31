@@ -56,6 +56,7 @@ import type {
   AiSettings,
 } from '@jianjingoffice/ai-provider'
 import { useI18n } from './locale'
+import { providerLabel } from './provider-labels'
 import type { StringKey, TFunc } from './locale'
 import type {
   AccountStatus,
@@ -433,6 +434,7 @@ function foldModels(providerId: string, models: string[], defaultModel = '') {
 
 /** AI model pane: provider / model / key / base URL, saved to userData/ai-settings.json */
 function AiModelPane({ t }: { t: TFunc }) {
+  const { lang } = useI18n()
   const [catalog, setCatalog] = useState<AiCatalogEntry[]>(
     () => window.aiOffice.getAiProviders?.() ?? [],
   )
@@ -807,11 +809,11 @@ function AiModelPane({ t }: { t: TFunc }) {
           ariaLabel={t('setAiProvider')}
           options={catalog.map((c) => ({
             value: c.id,
-            label: c.label,
+            label: providerLabel(lang, c.id, c.label),
             render: (
               <>
                 <ProviderLogo id={c.id} />
-                {c.label}
+                {providerLabel(lang, c.id, c.label)}
               </>
             ),
           }))}
@@ -1279,6 +1281,7 @@ function AiMediaPane({
   onFileSearchChange?: () => void
   focusBlock?: TestedBlock
 }) {
+  const { lang } = useI18n()
   const [mediaCatalog] = useState<AiMediaProviderMeta[]>(
     () => window.aiOffice.getAiMediaProviders?.() ?? [],
   )
@@ -1454,14 +1457,21 @@ function AiMediaPane({
     if (block === 'rerank')
       return DECISION_ENDPOINTS.find((e) => e.value === fileSearch?.endpoint)?.label ?? ''
     if (block === 'search')
-      return searchCatalog.find((m) => m.id === search.provider)?.label ?? search.provider
+      return searchCatalog.find((m) => m.id === search.provider)
+        ? providerLabel(
+            lang,
+            search.provider,
+            searchCatalog.find((m) => m.id === search.provider)?.label ?? '',
+          )
+        : search.provider
     const id =
       block === 'image'
         ? media.imageProvider
         : block === 'video'
           ? media.videoAnalysisProvider
           : media.analysisProvider
-    return mediaCatalog.find((m) => m.id === id)?.label ?? id
+    const found = mediaCatalog.find((m) => m.id === id)
+    return found ? providerLabel(lang, found.id, found.label) : id
   }
   const blockStatus = (block: TestedBlock): AiStatus | null => {
     if (testing) return { kind: 'testing', text: t('setAiTesting') }
@@ -1509,11 +1519,11 @@ function AiMediaPane({
         ariaLabel={label}
         options={options.map((c) => ({
           value: c.id,
-          label: c.label,
+          label: providerLabel(lang, c.id, c.label),
           render: (
             <>
               <ProviderLogo id={c.id} />
-              {c.label}
+              {providerLabel(lang, c.id, c.label)}
             </>
           ),
         }))}
