@@ -16,18 +16,41 @@ const REPO = 'zhong228/JianjingOffice'
 const API_BASE = `https://api.github.com/repos/${REPO}/releases`
 const LATEST_DOWNLOAD_BASE = `https://github.com/${REPO}/releases/latest/download`
 const DOWNLOAD_PAGE_URL = 'https://github.com/zhong228/JianjingOffice/releases'
-const REQUEST_TIMEOUT_MS = 20_000
+const CHECK_TIMEOUT_MS = 8_000
 const DOWNLOAD_TIMEOUT_MS = 30 * 60_000
 
 /**
- * Requests ride the Chromium network stack (net.fetch): it follows the
- * system proxy, which Node's own fetch ignores — the difference between
- * "works" and "cannot check for updates" on networks where GitHub is only
- * reachable through a proxy.
+ * GitHub access from mainland China is unreliable, so requests go mirror
+ * first and fall back to the direct URL. Installer integrity is guarded by
+ * the sha256/sha512 digest check, which a tampering mirror cannot pass.
  */
-async function httpFetch(url: string, init?: RequestInit): Promise<Response> {
-  const signal = init?.signal ?? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
-  return net.fetch(url, { ...init, signal })
+const MIRROR_PREFIXES = ['https://gh-proxy.com/', 'https://ghfast.top/']
+
+/**
+ * Requests ride the Chromium network stack (net.fetch): it follows the
+ * system proxy, which Node's own fetch ignores. Each candidate URL — the
+ * mirrors, then GitHub itself — gets one short attempt in order.
+ */
+async function httpFetch(
+  url: string,
+  init?: RequestInit,
+  timeoutMs = CHECK_TIMEOUT_MS,
+): Promise<Response> {
+  const candidates = [...MIRROR_PREFIXES.map((m) => `${m}${url}`), url]
+  let lastError: unknown = new Error('no fetch attempt')
+  for (const candidate of candidates) {
+    try {
+      const res = await net.fetch(candidate, { ...init, signal: AbortSignal.timeout(timeoutMs) })
+      if (res.ok) {
+        log('fetched via', new URL(candidate).host)
+        return res
+      }
+      lastError = new Error(`HTTP ${res.status}`)
+    } catch (err) {
+      lastError = err
+    }
+  }
+  throw lastError
 }
 
 export interface GithubUpdate {
@@ -183,10 +206,11 @@ export async function downloadGithubInstaller(
   update: GithubUpdate,
   onPercent: (percent: number) => void,
 ): Promise<string> {
-  const res = await httpFetch(update.installerUrl, {
-    headers: { 'User-Agent': 'JianjingOffice-Updater' },
-    signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
-  })
+  const res = await httpFetch(
+    update.installerUrl,
+    { headers: { 'User-Agent': 'JianjingOffice-Updater' } },
+    DOWNLOAD_TIMEOUT_MS,
+  )
   if (!res.ok || !res.body) throw new Error(`installer download ${res.status}`)
   const total = Number(res.headers.get('content-length')) || 0
   const target = path.join(app.getPath('temp'), update.installerName)
