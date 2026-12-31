@@ -993,14 +993,6 @@ function AccountEntry({
       : cloudStatus && cloudStatus.mode !== 'local'
         ? 'ok'
         : 'idle'
-  const cloudTip =
-    cloudIconState === 'error'
-      ? '云同步异常 · 点击处理'
-      : cloudIconState === 'syncing'
-        ? '正在同步…'
-        : cloudIconState === 'ok'
-          ? '云同步正常 · 点击管理'
-          : '开启云同步 · 点击设置'
 
   return (
     <div className="account-entry">
@@ -1093,8 +1085,6 @@ function AccountEntry({
         onClick={handleClick}
         aria-haspopup="dialog"
         aria-expanded={settingsOpen}
-        data-tip={cloudTip}
-        aria-label={cloudTip}
       >
         <span className={`account-avatar cloud-${cloudIconState}${waiting ? ' waiting' : ''}`}>
           {waiting ? (
@@ -1126,13 +1116,6 @@ function AccountEntry({
         </span>
         <span className="account-text">
           <span className="account-name">{waiting ? t('waitingShort') : t('settings')}</span>
-          {cloudIconState === 'error' ? (
-            <span className="account-sub error">云同步异常 · 点击处理</span>
-          ) : cloudIconState === 'ok' ? (
-            <span className="account-sub">云同步正常</span>
-          ) : cloudIconState === 'syncing' ? (
-            <span className="account-sub">正在同步…</span>
-          ) : null}
         </span>
         <svg
           className="account-chevron"
@@ -1702,7 +1685,11 @@ export function Home() {
     })
   }, [resetFolders])
 
-  useEffect(loadRoot, [loadRoot])
+  // the tree reloads when the cloud drive connects or disconnects, so its
+  // synced folder joins (or leaves) the sidebar roots without an app restart
+  const cloudDriveDir =
+    cloudStatus?.connected && cloudStatus.mode !== 'local' ? cloudStatus.localDir : null
+  useEffect(loadRoot, [loadRoot, cloudDriveDir])
 
   useEffect(() => {
     if (root?.usable) writeTreeState({ expanded: [...expanded], root: root.path })
@@ -2051,6 +2038,19 @@ export function Home() {
     setSelected(new Set())
     setRowMenu(null)
     setFolderMenu(null)
+  }
+
+  // sidebar cloud card: a connected drive opens its synced folder view directly;
+  // without a drive the card still leads to the cloud-sync settings section
+  const openCloudDrive = () => {
+    const dir = cloudStatus?.connected && cloudStatus.mode !== 'local' ? cloudStatus.localDir : null
+    const driveRoot = dir ? roots.find((r) => r.path === dir) : null
+    if (driveRoot?.readable && dir) {
+      selectFolder(dir)
+      expandTo(dir)
+    } else {
+      setSettingsRequest({ section: 'cloudSync' })
+    }
   }
 
   const toggleExpanded = (dir: string) => {
@@ -3626,7 +3626,7 @@ export function Home() {
         </nav>
         <button
           className="sidebar-cloud-card"
-          onClick={() => setSettingsRequest({ section: 'cloudSync' })}
+          onClick={openCloudDrive}
           title={t('setSecCloudSync')}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -3644,13 +3644,13 @@ export function Home() {
                 : t('setSecCloudSync')}
             </strong>
             <small>
-              {cloudStatus?.error
-                ? '同步异常 · 点击处理'
-                : cloudStatus?.mode === 'webdav' || cloudStatus?.mode === 'guangya'
-                  ? cloudStatus.syncing
+              {cloudStatus?.mode === 'webdav' || cloudStatus?.mode === 'guangya'
+                ? cloudStatus.error
+                  ? '同步异常 · 点击处理'
+                  : cloudStatus.syncing
                     ? '正在同步…'
-                    : '已连接 · 点击管理'
-                  : '连接云盘，换电脑也能接着写'}
+                    : '已连接'
+                : '连接云盘，换电脑也能接着写'}
             </small>
           </span>
           <span

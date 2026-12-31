@@ -4363,8 +4363,24 @@ function extraFolderRoots(): string[] {
   return readExtraRoots(readAppSettings(APP_SETTINGS_PATH()), defaultSaveDir())
 }
 
+/** the synced folder of a connected cloud drive, exposed as its own tree root
+ *  so clicking the sidebar cloud card lands straight in the drive's folder */
+function cloudDriveRoot(): { path: string; label: string } | null {
+  const status = cloudSyncService()?.status()
+  if (!status || status.mode === 'local' || !status.connected) return null
+  const dir = status.localDir
+  if (!dir || !existsSync(dir) || resolve(dir) === resolve(defaultSaveDir())) return null
+  return { path: dir, label: status.label }
+}
+
 function folderRootPaths(): string[] {
-  return [defaultSaveDir(), ...extraFolderRoots()]
+  const drive = cloudDriveRoot()
+  const drivePath = drive ? resolve(drive.path) : null
+  return [
+    defaultSaveDir(),
+    ...extraFolderRoots().filter((p) => !drivePath || resolve(p) !== drivePath),
+    ...(drive ? [drive.path] : []),
+  ]
 }
 
 function insideAnyRoot(path: string): boolean {
@@ -6495,6 +6511,18 @@ function registerHomeIpc(): void {
   ipcMain.handle(HOME_CHANNELS.folderRoots, (): FolderRoot[] => {
     // describeRoot creates a missing save folder, so its watcher has something to attach to
     const roots = [describeRoot(defaultSaveDir()), ...extraFolderRoots().map(describeExtraRoot)]
+    // the connected cloud drive's synced folder joins the tree under its own
+    // display name and cannot be removed from the list like an added folder
+    const drive = cloudDriveRoot()
+    if (drive && !roots.some((r) => resolve(r.path) === resolve(drive.path))) {
+      roots.push({
+        path: drive.path,
+        name: drive.label,
+        usable: true,
+        readable: true,
+        removable: false,
+      })
+    }
     ensureFolderWatchers()
     return roots
   })
