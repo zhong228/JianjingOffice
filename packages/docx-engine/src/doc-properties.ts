@@ -275,7 +275,7 @@ export const NEW_DOCUMENT_TEMPLATE = 'Normal.dotm'
  * right-padding the minor to four digits; the patch component is omitted.
  * A blank-template test pins this stamp to the package major/minor.
  */
-export const NEW_DOCUMENT_APP_VERSION = '0.1000'
+export const NEW_DOCUMENT_APP_VERSION = '1.0000'
 
 /** the W3CDTF stamp Word writes into core properties (seconds, Z) */
 export function w3cdtfStamp(date: Date): string {
