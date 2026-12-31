@@ -37,6 +37,8 @@ export interface AgentRunResult {
 export interface AgentLoopEvents<TSnapshot> {
   /** cumulative assistant text of the current turn (call per delta) */
   onText?(text: string): void
+  /** cumulative model reasoning (thinking) of the current model call; absent when the model reports none */
+  onReasoning?(text: string): void
   /** a tool is about to execute (UI shows a live "running" indicator; onToolExecuted always follows) */
   onToolStart?(call: AgentToolCall): void
   onToolExecuted?(event: ToolExecutedEvent<TSnapshot>): void
@@ -1118,6 +1120,13 @@ export class AgentLoop<TSnapshot = unknown> {
             if (this.turnReasoning.length > TURN_STREAM_MAX_CHARS) {
               settled = true
               this.failRun(turnBudgetError('reasoning'))
+              return
+            }
+            try {
+              this.options.events?.onReasoning?.(this.turnReasoning)
+            } catch (err) {
+              settled = true
+              this.failRun(err instanceof Error ? err.message : String(err))
             }
           },
           onToolCall: (call) => {

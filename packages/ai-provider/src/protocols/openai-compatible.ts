@@ -5,6 +5,7 @@ import { jianjingofficeAttributionHeaders, opencodeSessionHeaders } from '../pro
 import { modelEchoesReasoning } from '../registry'
 import type { AiChatResponse, AiProviderConfig } from '../types'
 import { createEndpointWatchdog, type StreamWatchdog } from '../watchdog'
+import { splitThinkTags, ThinkTagFilter } from './think-tags'
 import {
   endpointUrl,
   jsonBodyInsteadOfSse,
@@ -118,8 +119,16 @@ function emitOpenAiJsonMessage(bodyText: string, cb: StreamCallbacks): void {
     // reaches the loop as "[object Object]", so flatten it first.
     const text = openAiContentText(choice.message.content)
     if (text) {
-      emitted = true
-      cb.onDelta(text)
+      // some in `content`
+      const parts = splitThinkTags(text)
+      if (parts.reasoning) {
+        emitted = true
+        cb.onReasoningDelta?.(parts.reasoning)
+      }
+      if (parts.text) {
+        emitted = true
+        cb.onDelta(parts.text)
+      }
     }
   }
   const toolCalls: AgentToolCall[] = []
@@ -279,6 +288,8 @@ async function openAiCompatibleTurn(
   let sawDone = false
   let emitted = false
   let turnUsage: AiTokenUsage | undefined
+  // splits inline <think> blocks that arrive inside content deltas
+  const thinkFilter = new ThinkTagFilter()
   const flushTools = () => {
     const entries = [...pendingTools.entries()].sort(([a], [b]) => a - b)
     const lastIndex = entries.at(-1)?.[0]
@@ -340,8 +351,15 @@ async function openAiCompatibleTurn(
       // Same array-of-parts shape as the JSON body path above.
       const text = openAiContentText(choice.delta.content)
       if (text) {
-        emitted = true
-        cb.onDelta(text)
+        const parts = thinkFilter.push(text)
+        if (parts.reasoning) {
+          emitted = true
+          cb.onReasoningDelta?.(parts.reasoning)
+        }
+        if (parts.text) {
+          emitted = true
+          cb.onDelta(parts.text)
+        }
       }
     }
     for (const tc of choice.delta?.tool_calls ?? []) {
@@ -378,6 +396,16 @@ async function openAiCompatibleTurn(
       }
       flushTools()
     }
+  }
+  // release whatever the think-tag filter held back for a possible tag boundary
+  const tail = thinkFilter.flush()
+  if (tail.reasoning) {
+    emitted = true
+    cb.onReasoningDelta?.(tail.reasoning)
+  }
+  if (tail.text) {
+    emitted = true
+    cb.onDelta(tail.text)
   }
   // No finish and no [DONE] with half-received arguments: the connection dropped
   if (!sawFinish && !sawDone) {

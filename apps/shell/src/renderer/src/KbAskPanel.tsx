@@ -38,7 +38,7 @@ import {
 import type { AiSettings } from '@jianjingoffice/ai-provider'
 import { activeProvider } from '@jianjingoffice/ai-provider/browser'
 import type { ChatMessage, ChatMeta, ProjectApi } from '@jianjingoffice/project-store'
-import { useI18n } from './locale'
+import { aiLangDirective, useI18n } from './locale'
 import type { AttachmentAddResult } from '../../shared/home-api'
 import { AskAttachments } from './AskAttachments'
 import { FileBadge } from './file-badge'
@@ -88,6 +88,8 @@ interface AskMessage {
   artifacts: Artifact[]
   streaming?: boolean
   isError?: boolean
+  /** the model's reasoning (thinking) for this answer; shown in a collapsed block above it */
+  reasoning?: string
   /** tokens the provider billed for this answer, summed across its turns (absent when unreported) */
   usage?: AiTokenUsageView
   /** skills the user attached to this question from the composer menu */
@@ -195,6 +197,9 @@ export function KbAskPanel({
   onOpenModelSettings: () => void
 }): React.JSX.Element {
   const { t, lang } = useI18n()
+  // the loop is built once on mount, so the system suffix reads the live UI language through a ref
+  const langRef = useRef(lang)
+  langRef.current = lang
   const [messages, setMessages] = useState<AskMessage[]>([])
   const [draft, setDraft] = useState('')
   /** highlighted row in the @ mention list */
@@ -475,7 +480,7 @@ export function KbAskPanel({
         getSettings: () => settingsRef.current as AiSettings,
         unknownErrorText: () => t('askUnknownError'),
       }),
-      systemSuffix: () => aiReplyStyleSuffix(),
+      systemSuffix: () => aiReplyStyleSuffix(() => aiLangDirective(langRef.current)),
       skill: composeSkills('home-ask', '', [
         createKnowledgeBaseSkill({
           listFiles: () => corpusRef.current,
@@ -493,6 +498,7 @@ export function KbAskPanel({
       ]),
       events: {
         onText: (text) => patchLast({ text }),
+        onReasoning: (text) => patchLast({ reasoning: text }),
         onToolExecuted: ({ call, execution }) =>
           patchLast((last) => ({ artifacts: settleArtifact(last.artifacts, call, execution) })),
         onToolStart: (call) =>
@@ -1004,6 +1010,15 @@ export function KbAskPanel({
                   </div>
                 ))}
               </div>
+            )}
+            {m.role === 'assistant' && m.reasoning && (
+              <details className="kb-ask-think">
+                <summary>
+                  {t('askThinking')}
+                  {m.streaming ? '…' : ''}
+                </summary>
+                <div className="kb-ask-think-body">{m.reasoning}</div>
+              </details>
             )}
             {m.text ? (
               m.role === 'assistant' ? (
