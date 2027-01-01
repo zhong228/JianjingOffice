@@ -2,24 +2,16 @@ import { describe, expect, it } from 'vitest'
 import { resolveNamingProvider } from '../src/main/ai-naming-provider'
 
 /**
- * The naming service used to resolve its provider on its own: a hardcoded list
- * of three ids, and the key read out of the settings file. That list did not
- * know every provider the build can talk to, and it never saw the JianjingOffice
- * key — which lives in the login state, not in the file — so for the default
- * account the call failed and the feature quietly did nothing.
- *
- * These assertions are the evidence that the provider is now resolved the way
- * the rest of the app resolves it.
+ * The naming service resolves its provider the same way the rest of the app
+ * does: shared `resolveAiSettings` + `activeProvider` from
+ * `@jianjingoffice/ai-provider`, with custom endpoint credentials resolved from
+ * the environment. With glm as the BYOK default, an unconfigured settings file
+ * declines the request instead of silently borrowing a login key.
  */
 
 describe('resolveNamingProvider', () => {
-  it('takes the JianjingOffice key from the login state, not from the settings file', () => {
-    const resolved = resolveNamingProvider({}, 'gsk-live-key')
-    expect(resolved?.provider).toBe('jianjingoffice')
-    expect(resolved?.config.apiKey).toBe('gsk-live-key')
-  })
-
-  it('declines when JianjingOffice is selected and nobody is signed in', () => {
+  it('declines when no provider is configured, even with a login key', () => {
+    expect(resolveNamingProvider({}, 'gsk-live-key')).toBeNull()
     expect(resolveNamingProvider({}, '')).toBeNull()
   })
 
@@ -40,24 +32,30 @@ describe('resolveNamingProvider', () => {
     expect(resolved?.config.model).toBe('claude-sonnet-4-6')
   })
 
-  it('falls back to JianjingOffice when the configured provider is half-filled', () => {
+  it('falls back to glm when the configured provider is half-filled', () => {
     const resolved = resolveNamingProvider(
       {
         provider: 'anthropic',
-        providers: { anthropic: { apiKey: 'sk-ant', model: '' } },
+        providers: {
+          anthropic: { apiKey: 'sk-ant', model: '' },
+          glm: { apiKey: 'glm-key', model: 'glm-4.7-flash' },
+        },
       },
       'gsk-live-key',
     )
-    expect(resolved?.provider).toBe('jianjingoffice')
-    expect(resolved?.config.apiKey).toBe('gsk-live-key')
+    expect(resolved?.provider).toBe('glm')
+    expect(resolved?.config.apiKey).toBe('glm-key')
   })
 
-  it('falls back to JianjingOffice for a provider this build does not have', () => {
+  it('falls back to glm for a provider this build does not have', () => {
     const resolved = resolveNamingProvider(
-      { provider: 'not-a-provider', providers: {} },
+      {
+        provider: 'not-a-provider',
+        providers: { glm: { apiKey: 'glm-key', model: 'glm-4.7-flash' } },
+      },
       'gsk-live-key',
     )
-    expect(resolved?.provider).toBe('jianjingoffice')
+    expect(resolved?.provider).toBe('glm')
   })
 
   it('does not need a key for codex', () => {

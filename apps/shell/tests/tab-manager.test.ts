@@ -247,7 +247,7 @@ beforeEach(() => {
 describe('initial state', () => {
   it('starts with only the non-closable, active Home tab', () => {
     expect(manager.list()).toEqual([
-      { id: 'home', kind: 'home', title: 'JianjingOffice', closable: false, active: true },
+      { id: 'home', kind: 'home', title: '简境Office', closable: false, active: true },
     ])
   })
 })
@@ -300,7 +300,7 @@ describe('opening tabs', () => {
     expect(tabs[1]).toMatchObject({
       id,
       kind: 'docs',
-      title: 'JianjingOffice Docs',
+      title: '简境Office 文档',
       closable: true,
       active: true,
     })
@@ -316,7 +316,7 @@ describe('opening tabs', () => {
     manager.openSlidesTab('/tmp/deck.pptx')
     manager.openPdfTab('/tmp/scan.pdf')
     expect(manager.list().map((t) => t.title)).toEqual([
-      'JianjingOffice',
+      '简境Office',
       'report.docx',
       'budget.xlsx',
       'deck.pptx',
@@ -349,7 +349,7 @@ describe('opening tabs', () => {
   it('uses module default titles for pathless tabs', () => {
     manager.openSheetsTab()
     manager.openSlidesTab()
-    expect(manager.list().map((t) => t.title)).toEqual(['JianjingOffice', 'AI Sheets', 'AI Slides'])
+    expect(manager.list().map((t) => t.title)).toEqual(['简境Office', 'AI Sheets', 'AI Slides'])
   })
 
   it('assigns unique, monotonic tab ids', () => {
@@ -380,9 +380,9 @@ describe('new documents that have no file yet', () => {
     manager.openDocsTab()
     manager.openDocsTab()
     expect(titles()).toEqual([
-      'JianjingOffice Docs',
-      'JianjingOffice Docs 2',
-      'JianjingOffice Docs 3',
+      '简境Office 文档',
+      '简境Office 文档 2',
+      '简境Office 文档 3',
     ])
   })
 
@@ -392,9 +392,9 @@ describe('new documents that have no file yet', () => {
     manager.openDocsTab()
     manager.openSlidesTab()
     expect(titles()).toEqual([
-      'JianjingOffice Docs',
+      '简境Office 文档',
       'AI Slides',
-      'JianjingOffice Docs 2',
+      '简境Office 文档 2',
       'AI Slides 2',
     ])
   })
@@ -406,19 +406,19 @@ describe('new documents that have no file yet', () => {
     manager.closeTabWithoutPrompt(second)
     manager.openDocsTab()
     expect(titles()).toEqual([
-      'JianjingOffice Docs',
-      'JianjingOffice Docs 3',
-      'JianjingOffice Docs 2',
+      '简境Office 文档',
+      '简境Office 文档 3',
+      '简境Office 文档 2',
     ])
     manager.openDocsTab()
-    expect(titles().at(-1)).toBe('JianjingOffice Docs 4')
+    expect(titles().at(-1)).toBe('简境Office 文档 4')
   })
 
   it('leaves a document opened from a file with the file’s name', () => {
     manager.openDocsTab()
     manager.openDocsTab('/tmp/report.docx')
     manager.openDocsTab()
-    expect(titles()).toEqual(['JianjingOffice Docs', 'report.docx', 'JianjingOffice Docs 2'])
+    expect(titles()).toEqual(['简境Office 文档', 'report.docx', '简境Office 文档 2'])
   })
 
   it('uses the name in the interface language when the shell supplies one', () => {
@@ -431,7 +431,7 @@ describe('new documents that have no file yet', () => {
     localized.openDocsTab()
     localized.openDocsTab()
     expect(localized.list().map((tab) => tab.title)).toEqual([
-      'JianjingOffice',
+      '简境Office',
       'Unbenanntes Dokument',
       'Unbenanntes Dokument 2',
     ])
@@ -1193,7 +1193,7 @@ describe('detach / attach (Open in New Window, tear-off, dock)', () => {
       height: WINDOW_HEIGHT - TAB_STRIP_HEIGHT,
     })
     expect(manager.list().map((t) => [t.id, t.title, t.active])).toEqual([
-      ['home', 'JianjingOffice', false],
+      ['home', '简境Office', false],
       [newId, 'deck.pptx', true],
       ['t1', 'a.docx', false],
       ['t2', 'b.docx', false],
@@ -1208,17 +1208,17 @@ describe('detach / attach (Open in New Window, tear-off, dock)', () => {
     const second = manager.detachTab(manager.openSheetsTab('/tmp/y.xlsx'))!
     const third = manager.detachTab(manager.openSheetsTab('/tmp/z.xlsx'))!
     manager.attachTab(first, 0)
-    expect(manager.list().map((t) => t.title)).toEqual(['JianjingOffice', 'x.xlsx', 'a.docx'])
+    expect(manager.list().map((t) => t.title)).toEqual(['简境Office', 'x.xlsx', 'a.docx'])
     manager.attachTab(second, -4)
     expect(manager.list().map((t) => t.title)).toEqual([
-      'JianjingOffice',
+      '简境Office',
       'y.xlsx',
       'x.xlsx',
       'a.docx',
     ])
     manager.attachTab(third, 99)
     expect(manager.list().map((t) => t.title)).toEqual([
-      'JianjingOffice',
+      '简境Office',
       'y.xlsx',
       'x.xlsx',
       'a.docx',
@@ -1232,7 +1232,7 @@ describe('detach / attach (Open in New Window, tear-off, dock)', () => {
     manager.openDocsTab('/tmp/b.docx')
     manager.attachTab(record)
     expect(manager.list().map((t) => t.title)).toEqual([
-      'JianjingOffice',
+      '简境Office',
       'a.docx',
       'b.docx',
       'scan.pdf',

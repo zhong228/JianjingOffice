@@ -65,14 +65,14 @@ describe('extractAnalyticsKeys', () => {
 })
 
 describe('analyticsEnabledFrom', () => {
-  it('defaults to on when the key is absent or malformed', () => {
-    expect(analyticsEnabledFrom({})).toBe(true)
-    expect(analyticsEnabledFrom({ [ANALYTICS_ENABLED_KEY]: 'no' })).toBe(true)
-    expect(analyticsEnabledFrom({ [ANALYTICS_ENABLED_KEY]: 1 })).toBe(true)
+  it('defaults to off unless the user explicitly opted in', () => {
+    expect(analyticsEnabledFrom({})).toBe(false)
+    expect(analyticsEnabledFrom({ [ANALYTICS_ENABLED_KEY]: 'no' })).toBe(false)
+    expect(analyticsEnabledFrom({ [ANALYTICS_ENABLED_KEY]: 1 })).toBe(false)
+    expect(analyticsEnabledFrom({ [ANALYTICS_ENABLED_KEY]: false })).toBe(false)
   })
 
-  it('disables only an explicit boolean opt-out', () => {
-    expect(analyticsEnabledFrom({ [ANALYTICS_ENABLED_KEY]: false })).toBe(false)
+  it('enables only an explicit boolean opt-in', () => {
     expect(analyticsEnabledFrom({ [ANALYTICS_ENABLED_KEY]: true })).toBe(true)
   })
 })

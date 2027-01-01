@@ -41,15 +41,14 @@ describe('the text-file dialog filter', () => {
 })
 
 /**
- * The app is still called AI Markdown. A rename of the app's name was started in
- * this branch and then dropped — the name is the maintainers' call, and README
- * and the docs still say Markdown — so no locale of the File > New menu may say
- * otherwise.
+ * The File > New menu uses the localized label in zh ('新建 Markdown') and keeps
+ * 'AI Markdown' in the other locales. Pin the exact set so no stray locale
+ * introduces a third name.
  */
 describe('the File > New menu label', () => {
-  it('reads AI Markdown in every locale', () => {
+  it('uses the localized zh label and AI Markdown everywhere else', () => {
     const labels = [...source.matchAll(/menuNewMarkdown: '([^']*)'/g)].map((match) => match[1])
     expect(labels.length).toBeGreaterThanOrEqual(19)
-    expect(new Set(labels)).toEqual(new Set(['AI Markdown']))
+    expect(new Set(labels)).toEqual(new Set(['新建 Markdown', 'AI Markdown']))
   })
 })

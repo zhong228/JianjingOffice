@@ -59,14 +59,12 @@ describe('home-screen locale tables', () => {
   })
 
   /**
-   * The app is still called AI Markdown. A rename of the app's name was started
-   * in this branch and then dropped: the naming is the maintainers' call, not
-   * this PR's, and README and the docs still say Markdown. Pinned so a stray
-   * locale cannot quietly reintroduce a second name — the quick-create card,
-   * the File > New menu and a new tab's title all have to agree.
+   * The quick-create card uses the localized label in zh ('新建 Markdown') and
+   * keeps 'AI Markdown' in the other locales, matching the File > New menu and
+   * a new tab's title. Pinned so a stray locale cannot introduce a third name.
    */
-  it.each(locales)('locale %s calls the app AI Markdown on the quick-create card', (locale) => {
-    expect(strings[locale].newMarkdown).toBe('AI Markdown')
+  it.each(locales)('locale %s uses the expected name on the quick-create card', (locale) => {
+    expect(strings[locale].newMarkdown).toBe(locale === 'zh' ? '新建 Markdown' : 'AI Markdown')
   })
 
   /**

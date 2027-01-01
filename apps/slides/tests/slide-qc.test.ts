@@ -128,10 +128,10 @@ describe('vision capability fallback', () => {
   })
 
   it('does not send screenshots to text-only models under a vision-capable provider', () => {
-    const settings = defaultAiSettings()
-    settings.providers.jianjingoffice.model = 'deep-seek-v4-flash'
+    const settings = { ...defaultAiSettings(), provider: 'anthropic' as const }
+    settings.providers.anthropic.model = 'deep-seek-v4-flash'
     expect(settingsSupportVision(settings)).toBe(false)
-    settings.providers.jianjingoffice.model = 'claude-opus-4-7'
+    settings.providers.anthropic.model = 'claude-opus-4-7'
     expect(settingsSupportVision(settings)).toBe(true)
   })
 

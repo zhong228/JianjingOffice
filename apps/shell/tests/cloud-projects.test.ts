@@ -30,12 +30,19 @@ const PROJECTS = [
 describe('cloud projects store account binding', () => {
   let dir: string
   let storePath: string
-  const envBefore = { key: process.env.GSK_API_KEY, disable: process.env.AI_SEARCH_DISABLE_GSK }
+  const envBefore = {
+    key: process.env.GSK_API_KEY,
+    disable: process.env.AI_SEARCH_DISABLE_GSK,
+    cliPath: process.env.GSK_CLI_PATH,
+  }
 
   beforeEach(() => {
     dir = mkdtempSync(join(tmpdir(), 'cloud-store-'))
     storePath = join(dir, 'cloud-projects.json')
     delete process.env.AI_SEARCH_DISABLE_GSK
+    // hasGskAuth() needs a CLI entry; gskListPastProjects is mocked, so a
+    // placeholder path is enough to keep the auth gate open.
+    process.env.GSK_CLI_PATH = '/fake/gsk.js'
     process.env.GSK_API_KEY = 'test-key-account-a'
   })
 
@@ -45,6 +52,8 @@ describe('cloud projects store account binding', () => {
     else process.env.GSK_API_KEY = envBefore.key
     if (envBefore.disable === undefined) delete process.env.AI_SEARCH_DISABLE_GSK
     else process.env.AI_SEARCH_DISABLE_GSK = envBefore.disable
+    if (envBefore.cliPath === undefined) delete process.env.GSK_CLI_PATH
+    else process.env.GSK_CLI_PATH = envBefore.cliPath
   })
 
   const writeStore = (owner: string) => {
@@ -92,7 +101,11 @@ describe('cloud projects store account binding', () => {
 describe('cloud projects sync account isolation', () => {
   let dir: string
   let storePath: string
-  const envBefore = { key: process.env.GSK_API_KEY, disable: process.env.AI_SEARCH_DISABLE_GSK }
+  const envBefore = {
+    key: process.env.GSK_API_KEY,
+    disable: process.env.AI_SEARCH_DISABLE_GSK,
+    cliPath: process.env.GSK_CLI_PATH,
+  }
 
   const pageFor = (title: string): GskPastProjectsPage => ({
     projects: [
@@ -112,6 +125,7 @@ describe('cloud projects sync account isolation', () => {
     dir = mkdtempSync(join(tmpdir(), 'cloud-sync-'))
     storePath = join(dir, 'cloud-projects.json')
     delete process.env.AI_SEARCH_DISABLE_GSK
+    process.env.GSK_CLI_PATH = '/fake/gsk.js'
     process.env.GSK_API_KEY = 'test-key-account-a'
     listMock.mockReset()
   })
@@ -122,6 +136,8 @@ describe('cloud projects sync account isolation', () => {
     else process.env.GSK_API_KEY = envBefore.key
     if (envBefore.disable === undefined) delete process.env.AI_SEARCH_DISABLE_GSK
     else process.env.AI_SEARCH_DISABLE_GSK = envBefore.disable
+    if (envBefore.cliPath === undefined) delete process.env.GSK_CLI_PATH
+    else process.env.GSK_CLI_PATH = envBefore.cliPath
   })
 
   it('writes the store bound to the account that synced', async () => {
