@@ -14,9 +14,11 @@ describe('agentConfigured', () => {
     expect(agentConfigured(undefined)).toBe(false)
   })
 
-  it('accepts jianjingoffice without a stored key (main injects the gsk key)', () => {
+  it('defaults to the free glm provider, which needs its own key', () => {
     const settings = defaultAiSettings()
-    expect(settings.provider).toBe('jianjingoffice')
+    expect(settings.provider).toBe('glm')
+    expect(agentConfigured(settings)).toBe(false)
+    settings.providers.glm.apiKey = 'glm-test'
     expect(agentConfigured(settings)).toBe(true)
   })
 
