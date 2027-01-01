@@ -1,8 +1,8 @@
-import { createHash } from 'node:crypto'
-import { createWriteStream, mkdirSync } from 'node:fs'
+import { mkdirSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import path from 'node:path'
 import { app, net } from 'electron'
+import { downloadInstaller } from './installer-download'
 
 /**
  * GitHub-Releases fallback updater for installs without a baked update feed
@@ -17,40 +17,46 @@ const RELEASES_BASE = `https://github.com/${REPO}/releases`
 const LATEST_DOWNLOAD_BASE = `${RELEASES_BASE}/latest/download`
 const DOWNLOAD_PAGE_URL = 'https://github.com/zhong228/JianjingOffice/releases'
 const CHECK_TIMEOUT_MS = 8_000
-const DOWNLOAD_TIMEOUT_MS = 30 * 60_000
 
 /**
- * GitHub access from mainland China is unreliable, so requests go mirror
- * first and fall back to the direct URL. Installer integrity is guarded by
- * the sha256/sha512 digest check, which a tampering mirror cannot pass.
+ * GitHub access from mainland China is unreliable, so every request races
+ * the mirrors and the direct URL at once; whichever answers first with valid
+ * content wins. Mirror health comes and goes, so dead hosts cost nothing but
+ * their own failed probe. Installer integrity is guarded by the sha256/sha512
+ * digest check, which a tampering mirror cannot pass.
  */
-const MIRROR_PREFIXES = ['https://gh-proxy.com/', 'https://ghfast.top/']
+const MIRROR_PREFIXES = [
+  'https://gh-proxy.com/',
+  'https://ghproxy.net/',
+  'https://ghfast.top/',
+  'https://ghproxy.cc/',
+  'https://github.moeyy.xyz/',
+]
 
 /**
  * Requests ride the Chromium network stack (net.fetch): it follows the
- * system proxy, which Node's own fetch ignores. Each candidate URL — the
- * mirrors, then GitHub itself — gets one short attempt in order.
+ * system proxy, which Node's own fetch ignores.
  */
-async function httpFetch(
-  url: string,
-  init?: RequestInit,
-  timeoutMs = CHECK_TIMEOUT_MS,
-): Promise<Response> {
+async function fetchText(url: string, accept?: (text: string) => boolean): Promise<string> {
   const candidates = [...MIRROR_PREFIXES.map((m) => `${m}${url}`), url]
-  let lastError: unknown = new Error('no fetch attempt')
-  for (const candidate of candidates) {
-    try {
-      const res = await net.fetch(candidate, { ...init, signal: AbortSignal.timeout(timeoutMs) })
-      if (res.ok) {
-        log('fetched via', new URL(candidate).host)
-        return res
-      }
-      lastError = new Error(`HTTP ${res.status}`)
-    } catch (err) {
-      lastError = err
-    }
+  const attempts = candidates.map(async (candidate) => {
+    const res = await net.fetch(candidate, {
+      headers: { 'User-Agent': 'JianjingOffice-Updater' },
+      signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
+    })
+    if (!res.ok) throw new Error(`download ${res.status}`)
+    const text = await res.text()
+    if (accept && !accept(text)) throw new Error('unexpected feed content')
+    log('fetched via', new URL(candidate).host)
+    return text
+  })
+  try {
+    return await Promise.any(attempts)
+  } catch (error) {
+    const errors = (error as { errors?: unknown[] }).errors ?? []
+    const first = errors[0]
+    throw first instanceof Error ? first : new Error('all update sources failed')
   }
-  throw lastError
 }
 
 export interface GithubUpdate {
@@ -101,14 +107,6 @@ export function isNewerVersion(candidate: string, current: string): boolean {
   return false
 }
 
-async function fetchText(url: string): Promise<string> {
-  const res = await httpFetch(url, {
-    headers: { 'User-Agent': 'JianjingOffice-Updater' },
-  })
-  if (!res.ok) throw new Error(`download ${res.status}`)
-  return res.text()
-}
-
 /**
  * Parses electron-builder's latest.yml into an update candidate. `path` may
  * be a bare filename (resolved against the feed's download base) or an
@@ -143,7 +141,10 @@ export async function fetchLatestRelease(channel: UpdateChannel): Promise<Github
     // the beta feed is authoritative; a missing or broken one falls back to
     // the stable feed so a beta user still hears about stable releases
     try {
-      const yml = await fetchText(`${RELEASES_BASE}/download/beta-feed/latest.yml`)
+      const yml = await fetchText(
+        `${RELEASES_BASE}/download/beta-feed/latest.yml`,
+        (text) => updateFromLatestYml(text, `${RELEASES_BASE}/download/beta-feed`) !== null,
+      )
       const update = updateFromLatestYml(yml, `${RELEASES_BASE}/download/beta-feed`)
       if (update) return update
       log('beta feed did not parse; falling back to the stable feed')
@@ -151,61 +152,37 @@ export async function fetchLatestRelease(channel: UpdateChannel): Promise<Github
       log('beta feed unavailable:', (err as Error).message)
     }
   }
-  const yml = await fetchText(`${LATEST_DOWNLOAD_BASE}/latest.yml`)
+  const yml = await fetchText(
+    `${LATEST_DOWNLOAD_BASE}/latest.yml`,
+    (text) => updateFromLatestYml(text, LATEST_DOWNLOAD_BASE) !== null,
+  )
   return updateFromLatestYml(yml, LATEST_DOWNLOAD_BASE)
 }
 
-/** streams the installer into temp and verifies its digest when one is known */
+/**
+ * Downloads the installer through the mirror pool (parallel Range chunks over
+ * the fastest sources) and verifies its digest before resolving the path.
+ */
 export async function downloadGithubInstaller(
   update: GithubUpdate,
   onPercent: (percent: number) => void,
 ): Promise<string> {
-  const res = await httpFetch(
-    update.installerUrl,
-    { headers: { 'User-Agent': 'JianjingOffice-Updater' } },
-    DOWNLOAD_TIMEOUT_MS,
-  )
-  if (!res.ok || !res.body) throw new Error(`installer download ${res.status}`)
-  const total = Number(res.headers.get('content-length')) || 0
   const target = path.join(app.getPath('temp'), update.installerName)
   mkdirSync(path.dirname(target), { recursive: true })
-  const hash = update.sha512 ? createHash('sha512') : update.sha256 ? createHash('sha256') : null
-  let received = 0
-  let lastReport = -1
-  const sink = createWriteStream(target)
-  const reader = res.body.getReader()
-  const chunks: Buffer[] = []
-  // feed both the hash and the file without double-buffering the whole package
-  for (;;) {
-    const { done, value } = await reader.read()
-    if (done) break
-    const buf = Buffer.from(value.buffer, value.byteOffset, value.byteLength)
-    chunks.push(buf)
-    hash?.update(buf)
-    received += value.byteLength
-    if (total > 0) {
-      const percent = Math.min(99, Math.round((received / total) * 100))
-      if (percent !== lastReport) {
-        lastReport = percent
-        onPercent(percent)
-      }
-    }
-  }
-  await new Promise<void>((resolve, reject) => {
-    sink.on('error', reject)
-    sink.on('close', () => resolve())
-    for (const chunk of chunks) sink.write(Buffer.from(chunk))
-    sink.end()
+  return downloadInstaller({
+    sources: [
+      ...MIRROR_PREFIXES.map((prefix) => ({
+        url: `${prefix}${update.installerUrl}`,
+        label: new URL(prefix).host,
+      })),
+      { url: update.installerUrl, label: 'github.com' },
+    ],
+    destination: target,
+    ...(update.sha512 ? { sha512: update.sha512 } : {}),
+    ...(update.sha256 ? { sha256: update.sha256 } : {}),
+    onPercent,
+    fetchImpl: (url, init) => net.fetch(url, init),
   })
-  if (hash) {
-    const actual = hash.digest(update.sha512 ? 'base64' : 'hex')
-    const expected = update.sha512 ?? update.sha256
-    if (expected && actual !== expected) {
-      throw new Error('installer digest mismatch')
-    }
-  }
-  onPercent(100)
-  return target
 }
 
 /** runs the NSIS installer silently and lets the app quit so it can replace files */
