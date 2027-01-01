@@ -295,6 +295,11 @@ export function CloudSyncPane() {
       </div>
 
       {notice && <div className="cs-notice ok">{notice}</div>}
+      {status.mergeNote && !error && !status.error && (
+        <div className="cs-notice ok" role="status">
+          {status.mergeNote}
+        </div>
+      )}
       {error && <div className="cs-notice err">{error}</div>}
       {status.error && !error && (
         <div className="cs-notice err">
@@ -535,7 +540,7 @@ export function CloudSyncPane() {
       <div className="cs-field-row">
         <div>
           <div className="cs-field-title">自动同步</div>
-          <div className="cs-field-desc">打开文档后自动上传，不需要手动点保存同步</div>
+          <div className="cs-field-desc">保存文档后自动上传，两端同时修改时自动融合内容</div>
         </div>
         <button
           type="button"

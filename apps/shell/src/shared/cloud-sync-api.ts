@@ -34,6 +34,8 @@ export interface CloudSyncStatus {
   quotaAvailableBytes?: number
   /** Human-readable status or error message */
   error?: string
+  /** Last automatic content merge notice, when both sides edited the same file */
+  mergeNote?: string
   /** Automatic sync toggle */
   autoSync: boolean
 }

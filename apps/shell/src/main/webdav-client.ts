@@ -21,6 +21,8 @@ export interface WebDavItem {
   isDir: boolean
   mtimeMs: number
   sizeBytes: number
+  /** Provider-side file identity (Guangya fileId, WebDAV ETag) for version checks */
+  id?: string
 }
 
 export interface WebDavProbeResult {

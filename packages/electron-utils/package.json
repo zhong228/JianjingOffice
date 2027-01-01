@@ -10,6 +10,7 @@
     "./atomic-write": "./src/atomic-write.ts",
     "./copy-file": "./src/copy-file.ts",
     "./default-save-dir": "./src/default-save-dir.ts",
+    "./document-write-hook": "./src/document-write-hook.ts",
     "./disk-watch": "./src/disk-watch.ts",
     "./drop-open": "./src/drop-open.ts",
     "./excluded-folders": "./src/excluded-folders.ts",

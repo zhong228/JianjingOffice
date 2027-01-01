@@ -7,6 +7,7 @@ import {
   detectChanges,
   REMOTE_MTIME_TOLERANCE_MS,
   sha256File,
+  uploadLanded,
   type SyncEntry,
 } from '../src/main/cloud-sync-diff'
 
@@ -45,14 +46,28 @@ describe('detectChanges', () => {
     ).toEqual({ localChanged: true, remoteChanged: true })
   })
 
-  it('skips a file whose size and mtime are unchanged', () => {
+  it('skips a file whose size, content hash and remote timestamp are unchanged', () => {
+    const sha = sha256File(file)
     expect(
       detectChanges(
-        PREV,
+        { ...PREV, sha256: sha },
         { path: file, mtimeMs: T0 + 200, sizeBytes: 5 },
         { mtimeMs: T0, sizeBytes: 5 },
       ),
-    ).toEqual({ localChanged: false, remoteChanged: false })
+    ).toEqual({ localChanged: false, remoteChanged: false, sha256: sha })
+  })
+
+  it('notices a same-size save that lands within the mtime tolerance window', () => {
+    const sha = sha256File(file)
+    writeFileSync(file, 'world')
+    const verdict = detectChanges(
+      { ...PREV, sizeBytes: 5, sha256: sha },
+      { path: file, mtimeMs: T0 + 200, sizeBytes: 5 },
+      { mtimeMs: T0, sizeBytes: 5 },
+    )
+    expect(verdict.localChanged).toBe(true)
+    expect(verdict.remoteChanged).toBe(false)
+    writeFileSync(file, 'hello')
   })
 
   it('uploads when the local size differs', () => {
@@ -123,5 +138,29 @@ describe('detectChanges', () => {
       },
     )
     expect(verdict.remoteChanged).toBe(true)
+  })
+})
+
+describe('uploadLanded', () => {
+  const item = { expectedSize: 12, prevId: 'old-id', prevMtimeMs: T0 }
+
+  it('rejects a missing or differently sized remote file', () => {
+    expect(uploadLanded(item, undefined)).toBe(false)
+    expect(uploadLanded(item, { mtimeMs: T0 + 60_000, sizeBytes: 11, id: 'new-id' })).toBe(false)
+  })
+
+  it('rejects an instant-upload that kept the old record and timestamp', () => {
+    expect(uploadLanded(item, { mtimeMs: T0, sizeBytes: 12, id: 'old-id' })).toBe(false)
+  })
+
+  it('accepts an advanced update time or a replaced provider record', () => {
+    expect(uploadLanded(item, { mtimeMs: T0 + 1_000, sizeBytes: 12, id: 'old-id' })).toBe(true)
+    expect(uploadLanded(item, { mtimeMs: T0, sizeBytes: 12, id: 'new-id' })).toBe(true)
+  })
+
+  it('accepts a new file without a previous version', () => {
+    expect(uploadLanded({ expectedSize: 12 }, { mtimeMs: T0, sizeBytes: 12, id: 'new-id' })).toBe(
+      true,
+    )
   })
 })

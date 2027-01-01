@@ -1,7 +1,16 @@
-import { randomBytes, randomUUID } from 'node:crypto'
-import { existsSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  statSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs'
 
-import { basename, dirname, join } from 'node:path'
+import { tmpdir } from 'node:os'
+import { basename, dirname, extname, join } from 'node:path'
 import {
   app,
   BrowserWindow,
@@ -18,8 +27,18 @@ import {
   DEFAULT_SAVE_DIR_KEY,
   mkdirDirs,
 } from '@jianjingoffice/electron-utils/default-save-dir'
+import { isHiddenExportPath } from '@jianjingoffice/electron-utils'
+import { onDocumentWrite } from '@jianjingoffice/electron-utils/document-write-hook'
 import { writeAppSetting } from './app-settings'
-import { detectChanges, sha256File, type SyncEntry } from './cloud-sync-diff'
+import { SyncBaseStore } from './cloud-sync-base'
+import {
+  detectChanges,
+  sha256File,
+  uploadLanded,
+  type PendingUpload,
+  type SyncEntry,
+} from './cloud-sync-diff'
+import { mergeDocument } from './cloud-sync-merge'
 import { CloudSyncError, WebDavClient, type CloudRemote } from './webdav-client'
 import {
   GuangyaCloudClient,
@@ -62,8 +81,8 @@ const SYNC_EXTENSIONS = new Set([
   '.webp',
 ])
 
-const AUTO_SYNC_INTERVAL_MS = 60_000
-const SYNC_DEBOUNCE_MS = 1_200
+const AUTO_SYNC_INTERVAL_MS = 15_000
+const SYNC_DEBOUNCE_MS = 800
 const MTIME_TOLERANCE_MS = 1_500
 /** How long the hidden self-healing web client waits for a token capture */
 const HIDDEN_REAUTH_TIMEOUT_MS = 30_000
@@ -242,9 +261,13 @@ function scanTrackedFiles(paths: readonly string[]): LocalFileInfo[] {
 export class CloudSyncService {
   private config: StoredConfig
   private syncing = false
+  /** A save landed while a sync pass was already running; run one more pass after it. */
+  private syncPending = false
   private timer: ReturnType<typeof setInterval> | null = null
   private debounceTimer: ReturnType<typeof setTimeout> | null = null
   private lastError: string | undefined
+  private mergeNote: string | undefined
+  private readonly baseStore: SyncBaseStore
   private quotaAvailableBytes: number | undefined
   /** Recent open order; earlier names upload first */
   private openOrder: string[] = []
@@ -263,6 +286,7 @@ export class CloudSyncService {
 
   constructor() {
     this.config = readConfig()
+    this.baseStore = new SyncBaseStore(join(app.getPath('userData'), 'cloud-sync-base'))
   }
 
   private get localDir(): string {
@@ -349,6 +373,7 @@ export class CloudSyncService {
         ? { quotaAvailableBytes: this.quotaAvailableBytes }
         : {}),
       ...(this.lastError ? { error: this.lastError } : {}),
+      ...(this.mergeNote ? { mergeNote: this.mergeNote } : {}),
       autoSync: this.config.autoSync,
     }
   }
@@ -360,7 +385,7 @@ export class CloudSyncService {
     }
   }
 
-  /** Start the periodic sync timer (every 60 seconds when auto sync is on) */
+  /** Start the periodic sync timer (every 15 seconds when auto sync is on) */
   start(): void {
     this.ensureLocalDir()
     if (this.timer) clearInterval(this.timer)
@@ -378,14 +403,35 @@ export class CloudSyncService {
     this.debounceTimer = null
   }
 
-  /** Debounce sync requests so opening several files in a row does not spam the provider */
+  /** Debounce sync requests so opening or saving several files in a row does not spam the provider */
   scheduleSync(): void {
     if (!this.config.autoSync || this.config.mode === 'local') return
+    this.syncPending = true
+    if (this.syncing) return
     if (this.debounceTimer) clearTimeout(this.debounceTimer)
     this.debounceTimer = setTimeout(() => {
       this.debounceTimer = null
       void this.syncOnce()
     }, SYNC_DEBOUNCE_MS)
+  }
+
+  /** Called after any editor writes a syncable document to disk (manual save or autosave). */
+  notifyDocumentSaved(path: string): void {
+    if (typeof path !== 'string' || !isAbsolutePath(path)) return
+    const name = basename(path)
+    if (!isSyncableFile(name) || isHiddenExportPath(path)) return
+    const dir = this.localDir
+    const inside = path.startsWith(dir + '\\') || path.startsWith(dir + '/')
+    if (!inside) {
+      if (this.config.mode === 'local') return
+      this.config.trackedPaths = [
+        path,
+        ...this.config.trackedPaths.filter((p) => p !== path),
+      ].slice(0, 200)
+      saveConfig(this.config)
+    }
+    this.openOrder = [name, ...this.openOrder.filter((n) => n !== name)].slice(0, 40)
+    this.scheduleSync()
   }
 
   /** Called when a document opens: records open order and includes outside files in sync */
@@ -948,11 +994,50 @@ export class CloudSyncService {
     return this.status()
   }
 
-  /** One sync pass: restore deleted files, upload in open order, then reconcile by timestamp */
+  /** Replace a local file without going through the editor's atomic writer
+   *  (a sync-driven write must not look like a user save and retrigger sync). */
+  private writeSyncedLocal(path: string, data: Buffer): void {
+    const temp = join(dirname(path), `.jj-sync-${randomUUID()}.tmp`)
+    try {
+      writeFileSync(temp, data)
+      renameSync(temp, path)
+    } catch (err) {
+      try {
+        unlinkSync(temp)
+      } catch {
+        /* temp never created */
+      }
+      throw err
+    }
+  }
+
+  /** Upload an in-memory merged buffer through the same provider path as a file save. */
+  private async uploadData(
+    client: CloudRemote,
+    name: string,
+    data: Buffer,
+    replaceExisting: boolean,
+  ): Promise<void> {
+    const temp = join(tmpdir(), `jj-sync-up-${randomUUID()}.tmp`)
+    try {
+      writeFileSync(temp, data)
+      await client.putFile([CLOUD_FOLDER_NAME, name], temp, replaceExisting)
+    } finally {
+      try {
+        unlinkSync(temp)
+      } catch {
+        /* temp already removed */
+      }
+    }
+  }
+
+  /** One sync pass: restore deleted files, upload in open order, then reconcile by content */
   async syncOnce(force = false): Promise<void> {
     const client = this.client()
     if (!client || this.syncing) return
     this.syncing = true
+    this.syncPending = false
+    this.mergeNote = undefined
     this.broadcast()
     try {
       if (force) {
@@ -1033,10 +1118,19 @@ export class CloudSyncService {
       for (const [name, local] of [...localMap]) {
         if (remoteFiles.has(name) || !previouslySynced.has(name)) continue
         const prev = this.config.lastSynced[name]
-        const changedLocally =
-          !!prev &&
-          (Math.abs(local.mtimeMs - prev.localMtimeMs) > MTIME_TOLERANCE_MS ||
-            local.sizeBytes !== prev.sizeBytes)
+        let changedLocally = false
+        if (prev) {
+          if (local.sizeBytes !== prev.sizeBytes) changedLocally = true
+          else if (prev.sha256) {
+            try {
+              changedLocally = sha256File(local.path) !== prev.sha256
+            } catch {
+              changedLocally = true
+            }
+          } else {
+            changedLocally = Math.abs(local.mtimeMs - prev.localMtimeMs) > MTIME_TOLERANCE_MS
+          }
+        }
         if (changedLocally) continue
         const inside =
           local.path.startsWith(this.localDir + '\\') || local.path.startsWith(this.localDir + '/')
@@ -1089,12 +1183,27 @@ export class CloudSyncService {
       })
 
       const nextSynced: typeof this.config.lastSynced = {}
+      /** Uploads whose cloud landing must be verified after the loop. */
+      const uploads = new Map<string, PendingUpload>()
       let skipped = 0
+      let mergeMessage: string | undefined
+      const listRemote = async () =>
+        new Map(
+          (await client.list([CLOUD_FOLDER_NAME]))
+            .filter((item) => !item.isDir)
+            .map((item) => [item.name, item]),
+        )
+
       for (const local of ordered) {
         const remote = remoteFiles.get(local.name)
         const prev = this.config.lastSynced[local.name]
         if (!remote) {
           await client.putFile([CLOUD_FOLDER_NAME, local.name], local.path, replaceExisting)
+          uploads.set(local.name, {
+            path: local.path,
+            expectedSize: local.sizeBytes,
+            prevId: undefined,
+          })
           touched.add(local.name)
           count++
           continue
@@ -1106,12 +1215,60 @@ export class CloudSyncService {
         }
         if (verdict.localChanged && !verdict.remoteChanged) {
           await client.putFile([CLOUD_FOLDER_NAME, local.name], local.path, replaceExisting)
+          uploads.set(local.name, {
+            path: local.path,
+            expectedSize: local.sizeBytes,
+            prevId: prev?.remoteId ?? remote.id,
+            prevMtimeMs: remote.mtimeMs,
+          })
         } else if (verdict.remoteChanged && !verdict.localChanged) {
           await client.getFile([CLOUD_FOLDER_NAME, local.name], local.path)
-        } else if (local.mtimeMs >= remote.mtimeMs) {
-          await client.putFile([CLOUD_FOLDER_NAME, local.name], local.path, replaceExisting)
         } else {
-          await client.getFile([CLOUD_FOLDER_NAME, local.name], local.path)
+          // Both sides changed: fuse their content from the last synced ancestor.
+          const remoteTemp = join(tmpdir(), `jj-sync-down-${randomUUID()}.tmp`)
+          try {
+            await client.getFile([CLOUD_FOLDER_NAME, local.name], remoteTemp)
+            const remoteBytes = readFileSync(remoteTemp)
+            const localBytes = readFileSync(local.path)
+            const base = this.baseStore.get(prev?.sha256)
+            const merged = base
+              ? await mergeDocument(base, localBytes, remoteBytes, local.name)
+              : ({
+                  status: 'conflict-copy',
+                  data: localBytes,
+                  hasConflicts: true,
+                  note: '两端同时修改且缺少共同基线，已保留云端版本副本',
+                } as const)
+            if (merged.status === 'conflict-copy') {
+              // Preserve the remote edit under a fresh name instead of overwriting it.
+              const ext = extname(local.name)
+              const stamp = new Date().toTimeString().slice(0, 5).replace(':', '')
+              const copyName = `${basename(local.name, ext)} (云端版本 ${stamp})${ext}`
+              await this.uploadData(client, copyName, remoteBytes, replaceExisting)
+              uploads.set(copyName, {
+                data: remoteBytes,
+                expectedSize: remoteBytes.length,
+              })
+              mergeMessage = merged.note
+              count++
+            } else {
+              this.writeSyncedLocal(local.path, merged.data)
+              await this.uploadData(client, local.name, merged.data, replaceExisting)
+              uploads.set(local.name, {
+                path: local.path,
+                expectedSize: merged.data.length,
+                prevId: prev?.remoteId ?? remote.id,
+                prevMtimeMs: remote.mtimeMs,
+              })
+              mergeMessage = merged.note ?? '两端修改已自动融合'
+            }
+          } finally {
+            try {
+              unlinkSync(remoteTemp)
+            } catch {
+              /* temp already removed */
+            }
+          }
         }
         touched.add(local.name)
         count++
@@ -1120,13 +1277,34 @@ export class CloudSyncService {
       // Refresh remote timestamps so server clock skew does not cause repeated overwrites.
       // Re-stat the local files: a pull above replaced them, and the pre-sync snapshot
       // would make the next pass think they had been edited locally.
-      const refreshed = new Map(
-        (await client.list([CLOUD_FOLDER_NAME]))
-          .filter((item) => !item.isDir)
-          .map((item) => [item.name, item]),
-      )
-      for (const local of localFiles) {
-        const remote = refreshed.get(local.name)
+      let refreshed = await listRemote()
+      // Verify every upload actually landed with the new content and a new provider
+      // version. Guangya's instant-upload path can otherwise leave the old file
+      // record (and its old update time) in place while the app reports success.
+      const retryUploads: typeof uploads = new Map()
+      for (const [name, item] of uploads) {
+        if (!uploadLanded(item, refreshed.get(name))) retryUploads.set(name, item)
+      }
+      if (retryUploads.size) {
+        for (const [name, item] of retryUploads) {
+          if (item.path) {
+            await client.putFile([CLOUD_FOLDER_NAME, name], item.path, replaceExisting)
+          } else if (item.data) {
+            await this.uploadData(client, name, item.data, replaceExisting)
+          }
+        }
+        refreshed = await listRemote()
+        for (const [name, item] of retryUploads) {
+          if (!uploadLanded(item, refreshed.get(name))) {
+            throw new CloudSyncError(
+              `云端「${name}」未能确认更新（大小或更新时间未刷新），请点「全量同步」重试`,
+            )
+          }
+        }
+      }
+
+      for (const [name, local] of localMap) {
+        const remote = refreshed.get(name)
         if (!remote) continue
         let sizeBytes: number
         let localMtimeMs: number
@@ -1139,9 +1317,9 @@ export class CloudSyncService {
         }
         // Keep the known hash only for files nobody wrote this pass; an upload or
         // download changed the content, so it has to be hashed again.
-        let sha256 = touched.has(local.name)
+        let sha256 = touched.has(name)
           ? undefined
-          : (this.config.lastSynced[local.name]?.sha256 ?? undefined)
+          : (this.config.lastSynced[name]?.sha256 ?? undefined)
         if (!sha256) {
           try {
             sha256 = sha256File(local.path)
@@ -1149,11 +1327,12 @@ export class CloudSyncService {
             sha256 = undefined
           }
         }
-        nextSynced[local.name] = {
+        nextSynced[name] = {
           localMtimeMs,
           remoteMtimeMs: remote.mtimeMs,
           sizeBytes,
           ...(sha256 ? { sha256 } : {}),
+          ...(remote.id ? { remoteId: remote.id } : {}),
         }
       }
       this.config.lastSynced = nextSynced
@@ -1161,9 +1340,24 @@ export class CloudSyncService {
       this.config.lastSyncAt = Date.now()
       this.config.syncedFiles = count
       this.config.skippedFiles = skipped
+      this.mergeNote = mergeMessage
       this.lastError = undefined
       this.autoReauthAt = 0
       saveConfig(this.config)
+      // Record the exact synced bytes as the ancestor for future three-way merges.
+      for (const [name, entry] of Object.entries(nextSynced)) {
+        if (!entry.sha256 || entry.sha256.length !== 64) continue
+        const local = localMap.get(name)
+        if (!local || local.sizeBytes > 50 * 1024 * 1024) continue
+        try {
+          const bytes = readFileSync(local.path)
+          if (createHash('sha256').update(bytes).digest('hex') === entry.sha256) {
+            this.baseStore.put(bytes)
+          }
+        } catch {
+          /* best effort: merge falls back to keeping both copies without a base */
+        }
+      }
     } catch (err) {
       const message = err instanceof CloudSyncError ? err.message : '同步失败，请稍后重试'
       console.warn('[cloud-sync]', message, err)
@@ -1191,6 +1385,10 @@ export class CloudSyncService {
     } finally {
       this.syncing = false
       this.broadcast()
+      // A save that landed during this pass must not wait for the next timer tick.
+      if (this.syncPending && this.config.autoSync && this.config.mode !== 'local') {
+        this.scheduleSync()
+      }
     }
   }
 }
@@ -1243,6 +1441,9 @@ export function setCloudSyncRecentsHook(
 export function installCloudSync(): CloudSyncService {
   if (service) return service
   service = new CloudSyncService()
+  // Any editor's successful save lands through the shared atomic writer: wire
+  // it once so saving (manual or autosave) triggers an upload right away.
+  onDocumentWrite((path) => service?.notifyDocumentSaved(path))
   ipcMain.handle(CLOUD_SYNC_CHANNELS.getStatus, () => service?.status())
   ipcMain.handle(CLOUD_SYNC_CHANNELS.connect, (_event, input: unknown) =>
     service?.connect(input as CloudSyncConnectInput),

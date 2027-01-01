@@ -13,6 +13,7 @@ import {
 import { open, rename, unlink, writeFile } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import { copyFileExclusive, copyFileFresh, copyFileInPlace } from './copy-file'
+import { emitDocumentWrite } from './document-write-hook'
 
 /** Transient Windows codes: antivirus/indexer briefly locks the rename target. */
 const RETRYABLE_RENAME_CODES = new Set(['EPERM', 'EACCES', 'EBUSY'])
@@ -129,6 +130,7 @@ export async function atomicWriteFile(filePath: string, data: Buffer): Promise<v
   try {
     await renameWithRetry(tmp, filePath)
     await clearRescueCopy(filePath)
+    emitDocumentWrite(filePath)
     return
   } catch {
     // fall through to the in-place write
@@ -146,6 +148,7 @@ export async function atomicWriteFile(filePath: string, data: Buffer): Promise<v
   }
   await unlink(tmp).catch(() => {})
   await clearRescueCopy(filePath)
+  emitDocumentWrite(filePath)
 }
 
 async function renameWithRetry(tmp: string, filePath: string): Promise<void> {
@@ -173,6 +176,7 @@ export async function atomicCopyFile(source: string, filePath: string): Promise<
   try {
     await renameWithRetry(tmp, filePath)
     await clearRescueCopy(filePath)
+    emitDocumentWrite(filePath)
     return
   } catch {
     // fall through to the in-place write
@@ -188,6 +192,7 @@ export async function atomicCopyFile(source: string, filePath: string): Promise<
   }
   await unlink(tmp).catch(() => {})
   await clearRescueCopy(filePath)
+  emitDocumentWrite(filePath)
 }
 
 /**
@@ -214,6 +219,7 @@ export async function atomicWriteVia(
   try {
     await renameWithRetry(tmp, filePath)
     await clearRescueCopy(filePath)
+    emitDocumentWrite(filePath)
     return
   } catch {
     // fall through to the in-place copy
@@ -227,6 +233,7 @@ export async function atomicWriteVia(
   }
   await unlink(tmp).catch(() => {})
   await clearRescueCopy(filePath)
+  emitDocumentWrite(filePath)
 }
 
 /**

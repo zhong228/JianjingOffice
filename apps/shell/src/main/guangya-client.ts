@@ -599,6 +599,7 @@ export class GuangyaCloudClient {
           isDir: item.resType === 2,
           mtimeMs: unixMs(item.uTime ?? item.cTime),
           sizeBytes: item.fileSize ?? 0,
+          id: item.fileId,
         })
       }
       if (
