@@ -91,16 +91,14 @@ test.describe('docs Simple Markup view', () => {
       const page = await waitForPageWithUrl(app, '://docs/')
       await page.locator('.doc-page p', { hasText: 'Alpha opens' }).first().waitFor()
 
-      // default view: All Markup; Word's default balloon mode keeps the deletion
-      // inline, "Show Revisions in Balloons" moves it to an authored balloon
+      // default view: All Markup with revisions in margin balloons (WPS-style default),
+      // so the deletion is an authored balloon and leaves the flow
       const root = page.locator('.app')
       await expect(root).not.toHaveClass(/rev-display-/)
-      await expect(page.locator('.doc-del', { hasText: 'removed words' })).toBeVisible()
+      await expect(root).toHaveAttribute('data-balloons', 'revisions')
       await page.locator('.ribbon-tab', { hasText: /^Review$/ }).click()
       const markup = page.getByRole('button', { name: 'Markup Options', exact: true })
       const display = page.getByRole('button', { name: 'Display for Review', exact: true })
-      await markup.click()
-      await page.locator('.layout-menu button', { hasText: 'Show Revisions in Balloons' }).click()
       const delBubble = page.locator('.rev-bubble-del', { hasText: 'removed words' })
       await expect(delBubble).toBeVisible({ timeout: 20_000 })
       await expect(delBubble.locator('.rev-bubble-author')).toHaveText('Ann')

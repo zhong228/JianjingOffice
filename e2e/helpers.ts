@@ -264,6 +264,27 @@ export async function closeAndSaveVideo(
   }
 }
 
+/**
+ * Switch Review → Markup Options → Balloons. The app ships showing revisions in
+ * balloons (WPS-style default); specs asserting inline deletions select the
+ * comments/formatting mode first.
+ */
+export async function setBalloonMode(
+  page: Page,
+  mode: 'revisions' | 'inline' | 'comments',
+): Promise<void> {
+  const labels = {
+    revisions: 'Show Revisions in Balloons',
+    inline: 'Show All Revisions Inline',
+    comments: 'Show Only Comments and Formatting in Balloons',
+  } as const
+  const tab = page.locator('.ribbon-tab', { hasText: /^Review$/ })
+  if (!(await tab.evaluate((el) => el.classList.contains('active')))) await tab.click()
+  await page.getByRole('button', { name: 'Markup Options', exact: true }).click()
+  await page.locator('.layout-menu button[role="menuitemradio"]', { hasText: labels[mode] }).click()
+  await expect(page.locator('.layout-menu')).toHaveCount(0)
+}
+
 export function screenshotPath(name: string): string {
   return join(ARTIFACTS_DIR, 'screenshots', `${name}.png`)
 }

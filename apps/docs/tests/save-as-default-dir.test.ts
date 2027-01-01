@@ -62,7 +62,7 @@ beforeEach(async () => {
 
 afterEach(() => rmSync(state.root, { recursive: true, force: true }))
 
-const blocker = () => join(state.root, 'documents', 'JianjingOffice')
+const blocker = () => join(state.root, 'documents', '简境Office')
 const selected = () => join(state.root, 'picked', 'saved.docx')
 const documentBytes = () => buildDocx({ bodyXml: '<w:p><w:r><w:t>Save fixture</w:t></w:r></w:p>' })
 

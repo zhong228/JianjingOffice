@@ -938,7 +938,7 @@ describe('cssFontFamily', () => {
 
   it('Japanese fonts → same-script fallback chain, never falls back to Simplified Chinese', () => {
     expect(cssFontFamily('游ゴシック')).toBe(
-      "'游ゴシック','Yu Gothic GO','Yu Gothic Sans GO','Yu Gothic','简境Office Hiragino Sans','Meiryo','Noto Sans JP','简境Office Sans KR',sans-serif",
+      "'游ゴシック','Yu Gothic GO','Yu Gothic Sans GO','Yu Gothic','JianjingOffice Hiragino Sans','Meiryo','Noto Sans JP','JianjingOffice Sans KR',sans-serif",
     )
     expect(cssFontFamily('ＭＳ Ｐ明朝')).toBe(
       "'\uff2d\uff33 \uff30\u660e\u671d','MS PMincho GO','MS PMincho JA GO','Yu Mincho','JianjingOffice Hiragino Mincho','JianjingOffice MS Mincho','Noto Serif JP','JianjingOffice Batang','JianjingOffice Serif KR',serif",
@@ -1152,7 +1152,7 @@ describe('cssFontFamily', () => {
       "'Batang','JianjingOffice Batang','JianjingOffice Serif KR','JianjingOffice Myungjo','Noto Serif KR',serif",
     )
     expect(cssFontFamily('微軟正黑體')).toBe(
-      "'微軟正黑體','Microsoft JhengHei','PingFang TC','简境Office Heiti TC','Noto Sans TC',sans-serif",
+      "'微軟正黑體','Microsoft JhengHei','PingFang TC','JianjingOffice Heiti TC','Noto Sans TC',sans-serif",
     )
     expect(cssFontFamily('新細明體')).toBe(
       "'\u65b0\u7d30\u660e\u9ad4','PMingLiU GO','JianjingOffice MingLiU','JianjingOffice Fullwidth TC','JianjingOffice Songti TC','Songti TC','Noto Serif TC',serif",

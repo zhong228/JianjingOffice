@@ -761,13 +761,13 @@ for (const layout of LAYOUTS) {
       const editor = page.locator('.slide-text-editor')
       await expect(editor).toBeFocused()
 
-      // JianjingOffice AI is one split button on the band; its ⌄ lists the one-click AI actions
+      // 简境Office AI is one split button on the band; its ⌄ lists the one-click AI actions
       const entry = aiGroup.locator('button.rb-big.rb-split.ai-entry')
       await expect(entry).toHaveCount(1)
-      await expect(entry).toContainText('JianjingOffice')
+      await expect(entry).toContainText('简境Office')
       await entry.scrollIntoViewIfNeeded()
       await expect(entry).toBeInViewport()
-      const caret = aiGroup.locator('.rb-caret-hit[aria-label="JianjingOffice"]')
+      const caret = aiGroup.locator('.rb-caret-hit[aria-label="简境Office AI"]')
       await caret.click()
       const menu = aiGroup.locator('.rb-drop.rb-menu.rb-ai-menu')
       await expect(menu).toBeVisible()

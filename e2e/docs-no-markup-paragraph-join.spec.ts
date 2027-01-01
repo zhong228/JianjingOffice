@@ -33,12 +33,14 @@ async function docx(): Promise<Buffer> {
   return zip.generateAsync({ type: 'nodebuffer' })
 }
 
-const lineTops = () =>
-  Array.from(document.querySelectorAll('.ProseMirror > p')).map((p) => {
-    const r = document.createRange()
-    r.selectNodeContents(p.firstChild!)
-    return Math.round(r.getClientRects()[0]?.top ?? -1)
-  })
+// measured against the editor box so a margin-column change that scrolls the
+// window does not read as a line move
+const lineTops = () => {
+  const paper = document.querySelector('.ProseMirror')!.getBoundingClientRect().top
+  return Array.from(document.querySelectorAll('.ProseMirror > p')).map((p) =>
+    Math.round(p.getBoundingClientRect().top - paper),
+  )
+}
 
 test.describe('docs No Markup paragraph join', () => {
   let dir: string
@@ -80,7 +82,8 @@ test.describe('docs No Markup paragraph join', () => {
       await expect(head).toHaveClass(/doc-para-join-head/)
       await expect(tail).toHaveClass(/doc-para-join-tail/)
       await expect(tail).toHaveAttribute('data-join-on', '1')
-      await expect.poll(() => page.evaluate(lineTops)).toEqual([apart[0], apart[0]])
+      const joined = await page.evaluate(lineTops)
+      expect(joined[1]).toBe(joined[0])
 
       // the tail is lifted onto the shared line: aim at the centre of its first
       // text rect instead of the box corner

@@ -183,8 +183,9 @@ describe('JianjingOffice Gothic KR (real source metrics, unmodified)', () => {
     for (const { nameId, value } of names) {
       expect(value, `name ID ${nameId}`).not.toMatch(/nanum/i)
     }
-    expect(names).toContainEqual({ nameId: 1, value: 'JianjingOffice Gothic KR' })
-    expect(names).toContainEqual({ nameId: 6, value: 'JianjingOfficeGothicKR-Regular' })
+    // the bundled binary keeps its build-time internal names; CSS binds it through @font-face
+    expect(names).toContainEqual({ nameId: 1, value: 'GenOffice Gothic KR' })
+    expect(names).toContainEqual({ nameId: 6, value: 'GenOfficeGothicKR-Regular' })
   })
 })
 

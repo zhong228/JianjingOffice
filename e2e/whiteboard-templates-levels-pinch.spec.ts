@@ -28,7 +28,7 @@ test('plan and flowchart templates, topic levels and a two-finger pinch', async 
   })
   try {
     const board = await waitForPageWithUrl(launched.app, '://whiteboard/')
-    const ai = board.locator('button[aria-label="JianjingOffice"]')
+    const ai = board.locator('button[aria-label="简境Office AI"]')
     if ((await ai.getAttribute('aria-pressed')) !== 'true') await ai.click()
     await expect(board.getByRole('button', { name: 'Extract action items' })).toBeVisible()
     const shot = async (name: string) => {

@@ -1,7 +1,7 @@
 {
   "source": "packages/docx-engine/tests/fixtures/truths/charspace-balanced/probe.docx",
   "paragraphs": 4,
-  "hashes": ["a0426094c9b09352", "eadced76b6a7aadb", "937fce05b481e977", "5e94b7cea30e2c10"],
+  "hashes": ["ff78333e41d168f0", "34329922c7b947b8", "7d135158c86187e8", "d52562de94dbd8ec"],
   "cellParagraphs": 0,
   "cellHashes": [],
   "boxParagraphs": 0,

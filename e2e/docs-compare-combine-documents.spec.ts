@@ -491,7 +491,8 @@ test.describe('docs Compare Documents and Combine Documents', () => {
       await expect(inserted.filter({ hasText: 'twelve' })).toHaveCount(1)
       await expect(deleted.filter({ hasText: 'ten' })).toHaveCount(1)
       await expect(inserted.filter({ hasText: 'Final' }).first()).toBeVisible()
-      await expect(deleted.filter({ hasText: 'Draft' }).first()).toBeVisible()
+      // deletions sit in margin balloons under the default mode; the element is still in the page
+      await expect(deleted.filter({ hasText: 'Draft' }).first()).toBeAttached()
       // the note area of a page shows a note as it reads with its changes accepted;
       // the changes themselves are listed in the Reviewing pane
       await expect(result.locator('.page-note-text')).toHaveText('See the second edition.')

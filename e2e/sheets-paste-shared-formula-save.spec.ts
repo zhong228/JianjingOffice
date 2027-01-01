@@ -28,7 +28,7 @@ test.describe('sheets: tiled paste of formulas survives save', () => {
       await app.evaluate(({ app: electronApp }, dir) => {
         electronApp.setPath('documents', dir)
       }, scratch)
-      const saveDir = join(scratch, 'JianjingOffice')
+      const saveDir = join(scratch, '简境Office')
       // the workbook has no file yet: Save answers the Save As picker (jianjingoffice#1036)
       await app.evaluate(
         ({ dialog }, target) => {

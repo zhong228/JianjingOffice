@@ -10,7 +10,7 @@ import JSZip from 'jszip'
 import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
+import { launchShell, closeAndSaveVideo, setBalloonMode, waitForPageWithUrl } from './helpers'
 import { docxWith, para, saveFromMenu } from './docs-objects-fixture'
 
 const VIDEO_DIR = 'docs-track-moves'
@@ -98,15 +98,19 @@ async function openDoc(docPath: string) {
   await expect(page.locator('.doc-page p', { hasText: 'Alpha stays put.' })).toBeVisible({
     timeout: 30_000,
   })
+  // the specs assert inline deletions/moves; the default puts deletions in margin balloons
+  await setBalloonMode(page, 'comments')
   return { launched, page }
 }
 
 async function openReviewingPane(page: Page) {
-  await page.locator('.ribbon-tab', { hasText: /^Review$/ }).click()
-  await page
+  const toggle = page
     .locator('[data-ribbon-body]')
     .getByRole('button', { name: 'Reviewing', exact: true })
-    .click()
+  // openDoc leaves the Review tab showing; clicking the active tab folds the ribbon away
+  if (!(await toggle.isVisible()))
+    await page.locator('.ribbon-tab', { hasText: /^Review$/ }).click()
+  await toggle.click()
   const pane = page.locator('.review-pane')
   await expect(pane).toBeVisible()
   return pane

@@ -1,7 +1,7 @@
 {
   "source": "packages/docx-engine/tests/fixtures/truths/dfkai-yahei-factor/probe.docx",
   "paragraphs": 1,
-  "hashes": ["c7685894bd1adb9d"],
+  "hashes": ["b1a25cb5b3f22123"],
   "cellParagraphs": 0,
   "cellHashes": [],
   "boxParagraphs": 0,

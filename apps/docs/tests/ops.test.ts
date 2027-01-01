@@ -395,7 +395,7 @@ describe('findReplace', () => {
       para([text('GEN', [{ type: 'bold' }]), text('spark')], { docxIndex: 0 }),
     ])
     const outcome = executeOps(editor, [
-      { op: 'findReplace', find: 'jianjingoffice', replace: 'X', matchCase: false },
+      { op: 'findReplace', find: 'genspark', replace: 'X', matchCase: false },
     ])
     expect(outcome.ok).toBe(true)
     expect(editor.state.doc.child(0).textContent).toBe('X')
@@ -865,8 +865,8 @@ describe('partial selection (character-precise scope)', () => {
 
   it('updateTextStyle with scope selection styles only the selected characters', () => {
     const editor = createEditor(fixtureDoc())
-    // 'is great' = offsets 24..32 of the block text
-    editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 24, to: BLOCK1_CONTENT + 32 })
+    // 'is great' = offsets 36..44 of the block text
+    editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 36, to: BLOCK1_CONTENT + 44 })
     const outcome = executeOps(editor, [
       { op: 'setFont', target: { scope: 'selection' }, color: 'FF0000' },
     ])
@@ -886,8 +886,8 @@ describe('partial selection (character-precise scope)', () => {
 
   it('boolean marks on a partial selection split the run at the selection edges', () => {
     const editor = createEditor(fixtureDoc())
-    // 'intro' = offsets 9..14
-    editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 9, to: BLOCK1_CONTENT + 14 })
+    // 'intro' = offsets 15..20
+    editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 15, to: BLOCK1_CONTENT + 20 })
     executeOps(editor, [{ op: 'setFont', target: { scope: 'selection' }, bold: true }])
     const block = editor.state.doc.child(1)
     expect(block.childCount).toBe(4)
@@ -899,7 +899,7 @@ describe('partial selection (character-precise scope)', () => {
 
   it('a caret (no range) keeps the whole-block behaviour', () => {
     const editor = createEditor(fixtureDoc())
-    editor.commands.setTextSelection(BLOCK1_CONTENT + 9)
+    editor.commands.setTextSelection(BLOCK1_CONTENT + 15)
     executeOps(editor, [{ op: 'setFont', target: { scope: 'selection' }, color: 'FF0000' }])
     const block = editor.state.doc.child(1)
     expect(block.childCount).toBe(2)
@@ -912,7 +912,7 @@ describe('partial selection (character-precise scope)', () => {
 
   it('paragraph-level commands ignore the character clip and format the whole block', () => {
     const editor = createEditor(fixtureDoc())
-    editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 24, to: BLOCK1_CONTENT + 32 })
+    editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 36, to: BLOCK1_CONTENT + 44 })
     const outcome = executeOps(editor, [
       { op: 'setParagraphFormat', target: { scope: 'selection' }, align: 'right' },
     ])
@@ -934,8 +934,8 @@ describe('partial selection (character-precise scope)', () => {
       selection: {
         startIndex: 1,
         endIndex: 1,
-        from: BLOCK1_CONTENT + 24,
-        to: BLOCK1_CONTENT + 32,
+        from: BLOCK1_CONTENT + 36,
+        to: BLOCK1_CONTENT + 44,
       },
     })
     expect(styleOfText(editor, 1, 'is great')).toMatchObject({ color: 'FF0000' })
@@ -954,8 +954,8 @@ describe('partial selection (character-precise scope)', () => {
 
   it('replaceAllText scoped to a partial selection skips matches outside the selected span', () => {
     const editor = createEditor(fixtureDoc())
-    // select the second run 'JianjingOffice is great' (offsets 15..32)
-    editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 15, to: BLOCK1_CONTENT + 32 })
+    // select the second run 'JianjingOffice is great' (offsets 21..44)
+    editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 21, to: BLOCK1_CONTENT + 44 })
     const outcome = executeOps(editor, [
       {
         op: 'findReplace',
@@ -970,7 +970,7 @@ describe('partial selection (character-precise scope)', () => {
 
   it('updateMatchedTextStyle scoped to a partial selection styles only matches inside the span', () => {
     const editor = createEditor(fixtureDoc())
-    editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 15, to: BLOCK1_CONTENT + 32 })
+    editor.commands.setTextSelection({ from: BLOCK1_CONTENT + 21, to: BLOCK1_CONTENT + 44 })
     executeOps(editor, [
       {
         op: 'setMatchedFont',

@@ -9,7 +9,7 @@ import JSZip from 'jszip'
 import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
+import { launchShell, closeAndSaveVideo, setBalloonMode, waitForPageWithUrl } from './helpers'
 import { docxWith, para, saveFromMenu } from './docs-objects-fixture'
 
 const VIDEO_DIR = 'docs-ribbon-remaining-controls'
@@ -46,6 +46,7 @@ test('Mark Entry, Insert Index, Display for Review and the spacing boxes change 
 
     // Review: the view is named on the control and picked from its list
     await tab('Review')
+    await setBalloonMode(page, 'comments')
     const root = page.locator('.app')
     const display = page.getByRole('button', { name: 'Display for Review', exact: true })
     const removed = page.locator('.doc-del', { hasText: 'removed words' })

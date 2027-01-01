@@ -9,7 +9,7 @@ import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from '
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import JSZip from 'jszip'
-import { launchShell, closeAndSaveVideo, waitForPageWithUrl } from './helpers'
+import { launchShell, closeAndSaveVideo, setBalloonMode, waitForPageWithUrl } from './helpers'
 
 type AidocsWindow = Window & { __aidocs?: { save?: () => Promise<unknown> } }
 
@@ -66,6 +66,7 @@ test.describe('docs Track Changes Options', () => {
     try {
       const page = await waitForPageWithUrl(app, '://docs/')
       await page.locator('.doc-page p', { hasText: 'Alpha opens' }).first().waitFor()
+      await setBalloonMode(page, 'comments')
       const del = page.locator('.doc-del', { hasText: 'removed words' })
       await expect(del).toBeVisible()
       const before = await del.evaluate((el) => getComputedStyle(el).color)
@@ -80,7 +81,6 @@ test.describe('docs Track Changes Options', () => {
       const baseline = await documentXml(docPath)
       expect(baseline).toContain('<w:delText>removed words</w:delText>')
 
-      await page.locator('.ribbon-tab', { hasText: /^Review$/ }).click()
       await page.getByRole('button', { name: 'Markup Options', exact: true }).click()
       await page.getByTestId('tc-options').click()
       const dialog = page.locator('.modal.tco-dialog')

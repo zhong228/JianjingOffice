@@ -1,8 +1,8 @@
 /**
- * Review → Show Markup → Balloons (Word's three modes). The default, "Show
- * Only Comments and Formatting in Balloons", keeps deletions inline and
- * balloons comments / format changes; "Show Revisions in Balloons" moves the
- * deletion to a Deleted: balloon and leaves a marker in the text; "Show All
+ * Review → Show Markup → Balloons (Word's three modes). The shipped default,
+ * "Show Revisions in Balloons", moves the deletion to a Deleted: balloon and
+ * leaves a marker in the text; "Show Only Comments and Formatting in Balloons"
+ * keeps deletions inline and balloons comments / format changes; "Show All
  * Revisions Inline" drops the markup column and tags comments [initials N].
  * The choice is an application preference that persists.
  */
@@ -85,45 +85,48 @@ test.describe('docs Show Markup balloons', () => {
       const delBubble = page.locator('.rev-bubble-del')
       const fmtBubble = page.locator('.rev-bubble-fmt')
 
-      // default (Word): comments + formatting in balloons, deletion struck inline
-      await expect(root).toHaveAttribute('data-balloons', 'comments')
+      // default (WPS-style): revisions in balloons — the deletion leaves the flow for a
+      // Deleted: balloon, a marker stays at its spot and right-clicking it offers its menu
+      await expect(root).toHaveAttribute('data-balloons', 'revisions')
+      await expect(root).toHaveClass(/rev-balloon/)
       await expect(commentBubble).toHaveCount(1, { timeout: 20_000 })
       await expect(fmtBubble).toHaveCount(1)
-      await expect(delBubble).toHaveCount(0)
-      await expect(del).toBeVisible()
-      await expect(del).toHaveCSS('text-decoration-line', 'line-through')
+      await expect(delBubble).toHaveCount(1, { timeout: 20_000 })
+      await expect(delBubble).toContainText('removed words')
+      await expect(del).toBeHidden()
+      const marker = page.locator('.doc-del-marker')
+      await expect(marker).toHaveCount(1)
+      await expect(marker).toBeVisible()
       await expect(wrap).toHaveClass(/has-markup-area/)
       // markup strip (200) + Word's separate comment column (260)
       expect(await wrap.evaluate((el) => el.style.getPropertyValue('--markup-w'))).toBe('460px')
+      await marker.click({ button: 'right' })
+      await expect(page.locator('.ctx-menu')).toBeVisible()
+      await expect(page.locator('.ctx-menu')).toContainText(/Accept/)
+      await page.keyboard.press('Escape')
 
       await page.locator('.ribbon-tab', { hasText: /^Review$/ }).click()
       const markup = page.getByRole('button', { name: 'Markup Options', exact: true })
       await markup.click()
       const items = page.locator('.layout-menu button[role="menuitemradio"]')
       await expect(items).toHaveText([
-        'Show Revisions in Balloons',
+        'Show Revisions in Balloons ✓',
         'Show All Revisions Inline',
-        'Show Only Comments and Formatting in Balloons ✓',
+        'Show Only Comments and Formatting in Balloons',
       ])
-      await expect(items.nth(2)).toHaveAttribute('aria-checked', 'true')
+      await expect(items.nth(0)).toHaveAttribute('aria-checked', 'true')
 
-      // Show Revisions in Balloons: deletion leaves the flow for a Deleted: balloon,
-      // a marker stays at its spot and right-clicking it offers the change's menu
-      await items.nth(0).click()
-      await expect(root).toHaveAttribute('data-balloons', 'revisions')
-      await expect(root).toHaveClass(/rev-balloon/)
-      await expect(delBubble).toHaveCount(1, { timeout: 20_000 })
-      await expect(delBubble).toContainText('removed words')
-      await expect(fmtBubble).toHaveCount(1)
+      // Show Only Comments and Formatting in Balloons (Word's default): deletion
+      // is struck inline again, comments and format changes keep their balloons
+      await items.nth(2).click()
+      await expect(root).toHaveAttribute('data-balloons', 'comments')
+      await expect(root).not.toHaveClass(/rev-balloon/)
+      await expect(delBubble).toHaveCount(0)
       await expect(commentBubble).toHaveCount(1)
-      await expect(del).toBeHidden()
-      const marker = page.locator('.doc-del-marker')
-      await expect(marker).toHaveCount(1)
-      await expect(marker).toBeVisible()
-      await marker.click({ button: 'right' })
-      await expect(page.locator('.ctx-menu')).toBeVisible()
-      await expect(page.locator('.ctx-menu')).toContainText(/Accept/)
-      await page.keyboard.press('Escape')
+      await expect(fmtBubble).toHaveCount(1)
+      await expect(del).toBeVisible()
+      await expect(del).toHaveCSS('text-decoration-line', 'line-through')
+      await expect(marker).toHaveCount(0)
 
       // Show All Revisions Inline: no balloons, no markup column, [AL1] comment tag
       await markup.click()
@@ -145,18 +148,18 @@ test.describe('docs Show Markup balloons', () => {
       // the pane replaces the margin cards while open (Word): close it so they can come back
       await page.locator('.comments-pane-close').click()
 
-      // back to the default: tag gone, bubbles back, deletion still inline
+      // back to the shipped default: tag gone, balloons back, deletion in the margin
       await markup.click()
       await page
         .locator('.layout-menu button', {
-          hasText: 'Show Only Comments and Formatting in Balloons',
+          hasText: 'Show Revisions in Balloons',
         })
         .click()
-      await expect(root).toHaveAttribute('data-balloons', 'comments')
+      await expect(root).toHaveAttribute('data-balloons', 'revisions')
       await expect(tag).toHaveCount(0)
       await expect(commentBubble).toHaveCount(1, { timeout: 20_000 })
-      await expect(delBubble).toHaveCount(0)
-      await expect(del).toBeVisible()
+      await expect(delBubble).toHaveCount(1)
+      await expect(del).toBeHidden()
     } finally {
       await closeAndSaveVideo(launched, 'docs-balloon-modes')
     }
