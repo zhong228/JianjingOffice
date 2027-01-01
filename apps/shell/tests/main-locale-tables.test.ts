@@ -41,7 +41,7 @@ describe('the text-file dialog filter', () => {
 })
 
 /**
- * The File > New menu uses the localized label in zh ('新建 Markdown') and keeps
+ * The File > New menu uses a localized label in zh and keeps
  * 'AI Markdown' in the other locales. Pin the exact set so no stray locale
  * introduces a third name.
  */

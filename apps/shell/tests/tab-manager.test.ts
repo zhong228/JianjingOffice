@@ -379,11 +379,7 @@ describe('new documents that have no file yet', () => {
     manager.openDocsTab()
     manager.openDocsTab()
     manager.openDocsTab()
-    expect(titles()).toEqual([
-      '简境Office 文档',
-      '简境Office 文档 2',
-      '简境Office 文档 3',
-    ])
+    expect(titles()).toEqual(['简境Office 文档', '简境Office 文档 2', '简境Office 文档 3'])
   })
 
   it('counts each kind on its own', () => {
@@ -391,12 +387,7 @@ describe('new documents that have no file yet', () => {
     manager.openSlidesTab()
     manager.openDocsTab()
     manager.openSlidesTab()
-    expect(titles()).toEqual([
-      '简境Office 文档',
-      'AI Slides',
-      '简境Office 文档 2',
-      'AI Slides 2',
-    ])
+    expect(titles()).toEqual(['简境Office 文档', 'AI Slides', '简境Office 文档 2', 'AI Slides 2'])
   })
 
   it('gives a closed tab’s number to the next new document, and never one in use', () => {
@@ -405,11 +396,7 @@ describe('new documents that have no file yet', () => {
     manager.openDocsTab()
     manager.closeTabWithoutPrompt(second)
     manager.openDocsTab()
-    expect(titles()).toEqual([
-      '简境Office 文档',
-      '简境Office 文档 3',
-      '简境Office 文档 2',
-    ])
+    expect(titles()).toEqual(['简境Office 文档', '简境Office 文档 3', '简境Office 文档 2'])
     manager.openDocsTab()
     expect(titles().at(-1)).toBe('简境Office 文档 4')
   })
@@ -1210,12 +1197,7 @@ describe('detach / attach (Open in New Window, tear-off, dock)', () => {
     manager.attachTab(first, 0)
     expect(manager.list().map((t) => t.title)).toEqual(['简境Office', 'x.xlsx', 'a.docx'])
     manager.attachTab(second, -4)
-    expect(manager.list().map((t) => t.title)).toEqual([
-      '简境Office',
-      'y.xlsx',
-      'x.xlsx',
-      'a.docx',
-    ])
+    expect(manager.list().map((t) => t.title)).toEqual(['简境Office', 'y.xlsx', 'x.xlsx', 'a.docx'])
     manager.attachTab(third, 99)
     expect(manager.list().map((t) => t.title)).toEqual([
       '简境Office',

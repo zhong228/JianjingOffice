@@ -761,7 +761,7 @@ for (const layout of LAYOUTS) {
       const editor = page.locator('.slide-text-editor')
       await expect(editor).toBeFocused()
 
-      // 简境Office AI is one split button on the band; its ⌄ lists the one-click AI actions
+      // the branded AI entry is one split button on the band; its caret lists the one-click AI actions
       const entry = aiGroup.locator('button.rb-big.rb-split.ai-entry')
       await expect(entry).toHaveCount(1)
       await expect(entry).toContainText('简境Office')

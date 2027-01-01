@@ -59,7 +59,7 @@ describe('home-screen locale tables', () => {
   })
 
   /**
-   * The quick-create card uses the localized label in zh ('新建 Markdown') and
+   * The quick-create card uses a localized label in zh and
    * keeps 'AI Markdown' in the other locales, matching the File > New menu and
    * a new tab's title. Pinned so a stray locale cannot introduce a third name.
    */
