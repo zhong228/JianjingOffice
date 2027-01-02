@@ -21,6 +21,13 @@ const later = el('later') as HTMLButtonElement
 
 let phase: UpdateUiState['phase'] = 'available'
 
+/** download rate for the progress line, language-neutral so no locale needs a key */
+function formatSpeed(bytesPerSecond: number): string {
+  if (!Number.isFinite(bytesPerSecond) || bytesPerSecond <= 0) return ''
+  if (bytesPerSecond >= 1024 * 1024) return `${(bytesPerSecond / (1024 * 1024)).toFixed(1)} MB/s`
+  return `${Math.max(1, Math.round(bytesPerSecond / 1024))} KB/s`
+}
+
 function render(state: UpdateUiState): void {
   phase = state.phase
   const s = state.strings
@@ -59,7 +66,8 @@ function render(state: UpdateUiState): void {
       action.style.display = 'none'
       const pct = Math.max(0, Math.min(100, Math.round(state.percent)))
       bar.style.width = `${pct}%`
-      progressText.textContent = s.downloading
+      const speed = formatSpeed(state.speed ?? 0)
+      progressText.textContent = speed ? `${s.downloading} · ${speed}` : s.downloading
       percentText.textContent = `${pct}%`
       break
     }

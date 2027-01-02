@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import path from 'node:path'
-import { app, net } from 'electron'
+import { app, net, session } from 'electron'
 import { downloadInstaller } from './installer-download'
 import { releaseNotesFromYml } from './release-notes'
 
@@ -188,30 +188,66 @@ export async function fetchReleaseNotes(version: string): Promise<string | null>
   return null
 }
 
+/** true when Electron would route the request through a configured proxy */
+async function proxyInUse(url: string): Promise<boolean> {
+  try {
+    const resolved = await session?.defaultSession?.resolveProxy?.(url)
+    if (!resolved) return false
+    return /\b(PROXY|SOCKS)\b/i.test(resolved)
+  } catch {
+    return false
+  }
+}
+
 /**
  * Downloads the installer through the mirror pool (parallel Range chunks over
  * the fastest sources) and verifies its digest before resolving the path.
+ *
+ * Without a proxy the chunks ride fresh Node connections (one per chunk),
+ * because net.fetch channels every request for a host through a single
+ * HTTP/2 connection. With a proxy configured the download stays on net.fetch
+ * so it keeps following the system proxy, which is fast where direct GitHub
+ * access is not. Should the direct stack be unusable (a TLS-intercepting
+ * antivirus or proxy whose certificate only Chromium trusts), the download
+ * falls back to net.fetch as well.
  */
 export async function downloadGithubInstaller(
   update: GithubUpdate,
-  onPercent: (percent: number) => void,
+  onPercent: (percent: number, bytesPerSecond?: number) => void,
 ): Promise<string> {
   const target = path.join(app.getPath('temp'), update.installerName)
   mkdirSync(path.dirname(target), { recursive: true })
-  return downloadInstaller({
-    sources: [
-      ...MIRROR_PREFIXES.map((prefix) => ({
-        url: `${prefix}${update.installerUrl}`,
-        label: new URL(prefix).host,
-      })),
-      { url: update.installerUrl, label: 'github.com' },
-    ],
-    destination: target,
-    ...(update.sha512 ? { sha512: update.sha512 } : {}),
-    ...(update.sha256 ? { sha256: update.sha256 } : {}),
-    onPercent,
-    fetchImpl: (url, init) => net.fetch(url, init),
-  })
+  const sources = [
+    ...MIRROR_PREFIXES.map((prefix) => ({
+      url: `${prefix}${update.installerUrl}`,
+      label: new URL(prefix).host,
+    })),
+    { url: update.installerUrl, label: 'github.com' },
+  ]
+  const viaNet = (): Promise<string> =>
+    downloadInstaller({
+      sources,
+      destination: target,
+      ...(update.sha512 ? { sha512: update.sha512 } : {}),
+      ...(update.sha256 ? { sha256: update.sha256 } : {}),
+      onPercent,
+      fetchImpl: (url, init) => net.fetch(url, init),
+    })
+  if (await proxyInUse(update.installerUrl)) return viaNet()
+  try {
+    return await downloadInstaller({
+      sources,
+      destination: target,
+      ...(update.sha512 ? { sha512: update.sha512 } : {}),
+      ...(update.sha256 ? { sha256: update.sha256 } : {}),
+      onPercent,
+    })
+  } catch (error) {
+    const message = (error as Error)?.message ?? ''
+    if (!message.includes('no reachable download source')) throw error
+    log('direct transport unreachable, retrying through the Chromium stack')
+    return viaNet()
+  }
 }
 
 /** runs the NSIS installer silently and lets the app quit so it can replace files */

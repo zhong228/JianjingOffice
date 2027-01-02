@@ -731,9 +731,13 @@ function showGithubCard(update: GithubUpdate, userAsked: boolean): void {
   let installerPath: string | null = null
   const actions = {
     onDownload: () => {
-      pushUpdateState({ phase: 'downloading', percent: 0 })
-      void downloadGithubInstaller(update, (percent) =>
-        pushUpdateState({ phase: 'downloading', percent }),
+      pushUpdateState({ phase: 'downloading', percent: 0, speed: 0 })
+      void downloadGithubInstaller(update, (percent, bytesPerSecond) =>
+        pushUpdateState({
+          phase: 'downloading',
+          percent,
+          ...(bytesPerSecond ? { speed: bytesPerSecond } : {}),
+        }),
       )
         .then((file) => {
           installerPath = file
@@ -944,7 +948,7 @@ export function initAutoUpdater(
   let downloadToken: CancellationToken | null = null
   let downloadGen = 0
 
-  const setPhase = (patch: { phase: UpdatePhase; percent?: number }): void => {
+  const setPhase = (patch: { phase: UpdatePhase; percent?: number; speed?: number }): void => {
     phase = patch.phase
     if (patch.percent !== undefined) percent = patch.percent
     pushUpdateState(patch)
@@ -1075,7 +1079,7 @@ export function initAutoUpdater(
 
   autoUpdater.on('download-progress', (progress) => {
     if (!downloadInFlight) return
-    setPhase({ phase: 'downloading', percent: progress.percent })
+    setPhase({ phase: 'downloading', percent: progress.percent, speed: progress.bytesPerSecond })
   })
 
   autoUpdater.on('update-downloaded', (info: UpdateInfo) => {

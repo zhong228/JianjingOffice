@@ -34,6 +34,13 @@ vi.mock('electron', () => ({
   dialog: {
     showMessageBox: (opts: unknown) => showMessageBox(opts),
   },
+  // the GitHub fallback picks its transport from the system proxy; a proxy is
+  // configured here so the download rides net.fetch (stubbed per case below)
+  session: {
+    defaultSession: {
+      resolveProxy: () => Promise.resolve('PROXY 127.0.0.1:7890'),
+    },
+  },
 }))
 
 vi.mock('node:fs', async (importOriginal) => {

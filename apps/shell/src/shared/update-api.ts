@@ -43,6 +43,8 @@ export interface UpdateUiState {
   currentVersion: string
   /** 0-100, meaningful while downloading */
   percent: number
+  /** current download rate in bytes per second, 0 when unknown */
+  speed?: number
   /** plain-text release notes for this version; null when the feed has none */
   notes?: string | null
   /** BCP-47 tag for documentElement.lang (drives CJK font selection) */

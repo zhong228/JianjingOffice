@@ -7,8 +7,9 @@ import { useI18n } from './locale'
 /**
  * Help › About, drawn in the app's own dialog instead of the platform message
  * box: the native box spelled the product name in English and turned its extra
- * buttons into TaskDialog command links. Escape, overlay click and 关闭 all
- * dismiss it; 复制版本信息 copies name + version for bug reports.
+ * buttons into TaskDialog command links. Escape, an overlay click and the Close
+ * button all dismiss it; the copy action puts name + version on the clipboard
+ * for bug reports.
  */
 export function AboutDialog({ onClose }: { onClose: () => void }) {
   const { t, lang } = useI18n()

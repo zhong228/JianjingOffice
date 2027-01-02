@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto'
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, stat } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -166,5 +168,174 @@ describe('multi-source installer download', () => {
         probeTimeoutMs: 100,
       }),
     ).rejects.toThrow('no reachable download source')
+  })
+})
+
+describe('Node transport (no fetchImpl)', () => {
+  it('opens one connection per Range request and follows redirects', async () => {
+    let connections = 0
+    let active = 0
+    let peak = 0
+    const server = createServer((req, res) => {
+      if (req.url === '/redirect.exe') {
+        res.writeHead(302, { location: '/file.exe' }).end()
+        return
+      }
+      const match = /^bytes=(\d+)-(\d+)$/.exec(req.headers.range ?? '')
+      if (!match) {
+        res.writeHead(200, { 'content-length': String(PAYLOAD.length) }).end(PAYLOAD)
+        return
+      }
+      const start = Number(match[1])
+      const end = Math.min(Number(match[2]), PAYLOAD.length - 1)
+      const slice = PAYLOAD.subarray(start, end + 1)
+      res.writeHead(206, {
+        'content-range': `bytes ${start}-${end}/${PAYLOAD.length}`,
+        'content-length': String(slice.length),
+      })
+      res.end(slice)
+    })
+    server.on('connection', (socket) => {
+      connections += 1
+      active += 1
+      peak = Math.max(peak, active)
+      socket.on('close', () => {
+        active -= 1
+      })
+    })
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+    const port = (server.address() as AddressInfo).port
+    try {
+      const result = await downloadInstaller({
+        sources: [{ url: `http://127.0.0.1:${port}/redirect.exe`, label: 'local' }],
+        destination: destination('node.exe'),
+        sha512: SHA512,
+        concurrency: 4,
+        chunkSize: 256 * 1024,
+        probeBytes: 4096,
+        resume: false,
+      })
+      expect((await readFile(result)).equals(PAYLOAD)).toBe(true)
+      // the probe, the redirect hop and several chunks each open their own
+      // TCP connection; a pooled transport would reuse one socket
+      expect(connections).toBeGreaterThanOrEqual(4)
+      expect(peak).toBeGreaterThanOrEqual(2)
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()))
+    }
+  })
+})
+
+describe('resume and progress', () => {
+  it('resumes from the chunks already on disk after a failed attempt', async () => {
+    const chunkSize = 256 * 1024
+    const failingStart = 4 * chunkSize
+    const failing = source('failing', { failRange: (start) => start === failingStart })
+    await expect(
+      downloadInstaller({
+        sources: [failing.entry],
+        destination: destination('resume.exe'),
+        sha512: SHA512,
+        fetchImpl: failing.fetchImpl,
+        concurrency: 2,
+        chunkSize,
+        probeBytes: 4096,
+        idleTimeoutMs: 300,
+      }),
+    ).rejects.toThrow('installer download failed')
+
+    const stateFile = join(dir, 'resume.exe.state.json')
+    const saved = JSON.parse(await readFile(stateFile, 'utf8')) as { done: number[] }
+    expect(saved.done.length).toBeGreaterThan(0)
+    expect(saved.done).not.toContain(4)
+
+    const healthy = source('healthy')
+    const result = await downloadInstaller({
+      sources: [healthy.entry],
+      destination: destination('resume.exe'),
+      sha512: SHA512,
+      fetchImpl: healthy.fetchImpl,
+      concurrency: 2,
+      chunkSize,
+      probeBytes: 4096,
+      idleTimeoutMs: 300,
+    })
+    expect((await readFile(result)).equals(PAYLOAD)).toBe(true)
+    // finished chunks are not fetched again: probe plus the missing chunk only
+    expect(healthy.calls).toEqual([
+      `bytes=0-${4096 - 1}`,
+      `bytes=${failingStart}-${failingStart + chunkSize - 1}`,
+    ])
+    await expect(stat(stateFile)).rejects.toThrow()
+  })
+
+  it('reports the transfer rate alongside the percent', async () => {
+    const target = source('slow')
+    const delayed = async (url: string, init?: RequestInit): Promise<Response> => {
+      await new Promise((resolve) => setTimeout(resolve, 120))
+      return target.fetchImpl(url, init)
+    }
+    const samples: Array<number | undefined> = []
+    const result = await downloadInstaller({
+      sources: [target.entry],
+      destination: destination('slow.exe'),
+      sha512: SHA512,
+      fetchImpl: delayed,
+      concurrency: 1,
+      chunkSize: 256 * 1024,
+      probeBytes: 4096,
+      resume: false,
+      onPercent: (_percent, bytesPerSecond) => samples.push(bytesPerSecond),
+    })
+    expect((await readFile(result)).equals(PAYLOAD)).toBe(true)
+    expect(samples.some((value) => typeof value === 'number' && value > 0)).toBe(true)
+  })
+
+  it('keeps a chunk alive while bytes keep trickling in', async () => {
+    // each body arrives in small pieces with pauses shorter than the stall
+    // window, so only a per-chunk total deadline would wrongly kill it
+    const pieces = 8
+    const pieceSize = 8 * 1024
+    const body = PAYLOAD.subarray(0, pieces * pieceSize)
+    const digest = createHash('sha512').update(body).digest('base64')
+    const fetchImpl = async (_url: string, init?: RequestInit): Promise<Response> => {
+      const headers = (init?.headers ?? {}) as Record<string, string>
+      const match = headers.Range ? /bytes=(\d+)-(\d+)/.exec(headers.Range) : null
+      const slice = match ? body.subarray(Number(match[1]), Number(match[2]) + 1) : body
+      const stream = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          for (let offset = 0; offset < slice.length; offset += pieceSize) {
+            await new Promise((resolve) => setTimeout(resolve, 20))
+            controller.enqueue(new Uint8Array(slice.subarray(offset, offset + pieceSize)))
+          }
+          controller.close()
+        },
+      })
+      return match
+        ? new Response(stream, {
+            status: 206,
+            headers: {
+              'content-range': `bytes ${match[1]}-${match[2]}/${body.length}`,
+              'content-length': String(slice.length),
+            },
+          })
+        : new Response(stream, {
+            status: 200,
+            headers: { 'content-length': String(body.length) },
+          })
+    }
+    const result = await downloadInstaller({
+      sources: [{ url: 'https://trickle.test/file.exe', label: 'trickle' }],
+      destination: destination('trickle.exe'),
+      sha512: digest,
+      fetchImpl,
+      concurrency: 1,
+      chunkSize: pieceSize * 4,
+      probeBytes: 2048,
+      responseTimeoutMs: 80,
+      stallTimeoutMs: 80,
+      resume: false,
+    })
+    expect((await readFile(result)).equals(body)).toBe(true)
   })
 })
