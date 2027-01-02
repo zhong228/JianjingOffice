@@ -355,11 +355,20 @@ jobs:
 
       # Electron needs a display server on Linux runners. DEBUG=pw:browser
       # forwards the Electron process stdout/stderr into the CI log so launch
-      # failures are diagnosable.
+      # failures are diagnosable. Runner images may export an unparseable
+      # DBUS_SESSION_BUS_ADDRESS (e.g. "disabled:"); Chromium retries that bus
+      # on every IPC call and floods the log, so provide a real session bus or
+      # clear the invalid address before launching Electron.
       - name: E2E (Electron shell)
         env:
           DEBUG: 'pw:browser'
-        run: xvfb-run --auto-servernum -- npm run test:e2e -- --shard=${{ matrix.shard }}/2
+        run: |
+          if command -v dbus-run-session >/dev/null 2>&1; then
+            dbus-run-session -- xvfb-run --auto-servernum -- npm run test:e2e -- --shard=${{ matrix.shard }}/2
+          else
+            unset DBUS_SESSION_BUS_ADDRESS
+            xvfb-run --auto-servernum -- npm run test:e2e -- --shard=${{ matrix.shard }}/2
+          fi
 
       - name: Upload E2E artifacts on failure
         if: failure()
