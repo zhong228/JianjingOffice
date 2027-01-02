@@ -33,6 +33,8 @@ export interface UpdateUiStrings {
   retry: string
   manualDesc: string
   openDownload: string
+  /** accessible label for the card's close button */
+  close: string
 }
 
 export interface UpdateUiState {
@@ -41,6 +43,8 @@ export interface UpdateUiState {
   currentVersion: string
   /** 0-100, meaningful while downloading */
   percent: number
+  /** plain-text release notes for this version; null when the feed has none */
+  notes?: string | null
   /** BCP-47 tag for documentElement.lang (drives CJK font selection) */
   lang: string
   strings: UpdateUiStrings

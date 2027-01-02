@@ -417,6 +417,8 @@ export interface HomeApi {
   onAccountLogin(handler: (ev: AccountLoginEvent) => void): () => void
   /** a tab asked for the settings modal (composer model chip → AI Model section) */
   onOpenSettings(handler: (target: { section: string }) => void): () => void
+  /** Help › About from the menu: the shell's own About dialog on the Home tab */
+  onOpenAbout?(handler: () => void): () => void
   /** the tray/menu asked to open the AI Ask panel on the Home tab */
   onOpenAiAsk(handler: () => void): () => void
   /** re-open the pending login auth URL in the default browser (rescue when auto-open failed) */
@@ -746,6 +748,7 @@ export const HOME_CHANNELS = {
   accountLogin: 'home:account-login',
   accountLoginEvent: 'home:account-login-event',
   openSettings: 'home:open-settings',
+  openAbout: 'home:open-about',
   openAiAsk: 'home:open-ai-ask',
   accountLoginOpenUrl: 'home:account-login-open-url',
   accountLogout: 'home:account-logout',

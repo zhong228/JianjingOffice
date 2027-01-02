@@ -1106,6 +1106,32 @@ body.vib .home {
   margin-top: 24px;
 }
 
+/* Help › About: the logo carries the brand, the line below it the version */
+.about-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: min(320px, 90vw);
+  text-align: center;
+}
+
+.about-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  margin-bottom: 6px;
+}
+
+.about-version {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.about-modal .modal-buttons {
+  justify-content: center;
+  margin-top: 20px;
+}
+
 /* ── Folders sidebar ─────────────────────────────────── */
 
 .sidebar-divider {

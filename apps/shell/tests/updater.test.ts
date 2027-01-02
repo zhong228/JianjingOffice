@@ -953,6 +953,84 @@ describe('initAutoUpdater without a baked feed (win/darwin)', () => {
     expect(opts.buttons).toEqual(['OK'])
   })
 
+  it('never re-offers the running version even when it was dismissed before', async () => {
+    platformSpy?.restore()
+    setPlatform('win32')
+    readFileSyncMock.mockReset()
+    readFileSyncMock.mockImplementation(() => {
+      throw new Error('no app-update.yml')
+    })
+    stubFetch((url) => {
+      if (url.endsWith('/latest.yml'))
+        return { ok: true, status: 200, text: async () => BETA_YML.replace('9.9.9', '0.1.0') }
+      return { ok: false, status: 404 }
+    })
+    const store = {
+      read: () => ({ version: '0.1.0', at: Date.now() }),
+      write: vi.fn(),
+    }
+    const { initAutoUpdater, checkForUpdatesNow } = await loadUpdater()
+    initAutoUpdater(
+      () => null,
+      'stable',
+      () => true,
+      () => false,
+      store,
+    )
+    await checkForUpdatesNow()
+    expect(showUpdateWindow).not.toHaveBeenCalled()
+    expect(showMessageBox).toHaveBeenCalledTimes(1)
+    const opts = showMessageBox.mock.calls.at(-1)![0] as { type: string }
+    expect(opts.type).toBe('info')
+  })
+
+  it('shows the release changelog from the release notes asset', async () => {
+    platformSpy?.restore()
+    setPlatform('win32')
+    readFileSyncMock.mockReset()
+    readFileSyncMock.mockImplementation(() => {
+      throw new Error('no app-update.yml')
+    })
+    stubFetch((url) => {
+      if (url.endsWith('/latest.yml')) return { ok: true, status: 200, text: async () => BETA_YML }
+      if (url.endsWith('/RELEASE-NOTES-9.9.9.md'))
+        return {
+          ok: true,
+          status: 200,
+          text: async () => '# 9.9.9\n\n- 同步修复\n- 下载提速',
+        }
+      return { ok: false, status: 404 }
+    })
+    const { initAutoUpdater, checkForUpdatesNow } = await loadUpdater()
+    initAutoUpdater(() => null)
+    await checkForUpdatesNow()
+    expect(showUpdateWindow).toHaveBeenCalledTimes(1)
+    const state = showUpdateWindow.mock.calls.at(-1)![1] as UpdateUiState
+    expect(state.notes).toContain('9.9.9')
+    expect(state.notes).toContain('同步修复')
+    expect(state.notes).not.toContain('#')
+  })
+
+  it('prefers release notes embedded in the feed over the asset', async () => {
+    platformSpy?.restore()
+    setPlatform('win32')
+    readFileSyncMock.mockReset()
+    readFileSyncMock.mockImplementation(() => {
+      throw new Error('no app-update.yml')
+    })
+    const yml = `${BETA_YML}\nreleaseNotes: |-\n  ## 来自 Feed\n  修复内容`
+    stubFetch((url) => {
+      if (url.endsWith('/latest.yml')) return { ok: true, status: 200, text: async () => yml }
+      return { ok: false, status: 404 }
+    })
+    const { initAutoUpdater, checkForUpdatesNow } = await loadUpdater()
+    initAutoUpdater(() => null)
+    await checkForUpdatesNow()
+    const state = showUpdateWindow.mock.calls.at(-1)![1] as UpdateUiState
+    expect(state.notes).toContain('来自 Feed')
+    expect(state.notes).toContain('修复内容')
+  })
+
   it('downloads and verifies the installer through the GitHub card actions', async () => {
     platformSpy?.restore()
     setPlatform('win32')

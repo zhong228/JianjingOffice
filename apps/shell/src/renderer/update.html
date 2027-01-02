@@ -59,6 +59,7 @@
       }
       #card {
         -webkit-app-region: drag;
+        position: relative;
         flex: none;
         display: flex;
         flex-direction: column;
@@ -66,6 +67,35 @@
         border-radius: 12px;
         border: 1px solid var(--color-border-default);
         overflow: hidden;
+      }
+      /* Close: puts the card away and snoozes this version, same as 最小化 */
+      #close {
+        -webkit-app-region: no-drag;
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 1;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      #close:hover {
+        background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+        color: var(--text-primary);
+      }
+      #close:focus-visible {
+        outline: 2px solid var(--text-primary);
+        outline-offset: 1px;
       }
       #hero {
         background: var(--upd-hero);
@@ -127,6 +157,26 @@
       }
       #desc.error {
         color: var(--danger);
+      }
+      /* Release notes sit where the generic one-liner would, scroll on overflow
+         so a long changelog never grows the fixed-size window. */
+      #notes {
+        display: none;
+        width: 100%;
+        max-height: 132px;
+        overflow-y: auto;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+        color: var(--text-secondary);
+        font-size: 12px;
+        line-height: 1.65;
+        text-align: left;
+        white-space: pre-wrap;
+        word-break: break-word;
+        user-select: text;
+        -webkit-app-region: no-drag;
+        scrollbar-width: thin;
       }
       #action {
         -webkit-app-region: no-drag;
@@ -204,6 +254,16 @@
   </head>
   <body>
     <div id="card">
+      <button id="close" type="button">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path
+            d="M1.5 1.5 L10.5 10.5 M10.5 1.5 L1.5 10.5"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
       <div id="hero">
         <img src="./src/assets/app-icon.png" alt="JianjingOffice" />
         <div id="headline"></div>
@@ -215,6 +275,7 @@
       </div>
       <div id="body">
         <div id="desc"></div>
+        <div id="notes"></div>
         <div id="progress">
           <div class="track"><div class="bar" id="bar"></div></div>
           <div class="label"><span id="progress-text"></span><span id="percent"></span></div>

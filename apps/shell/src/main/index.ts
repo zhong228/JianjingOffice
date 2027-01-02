@@ -121,6 +121,7 @@ import {
   windowMenuTemplate,
   aboutMenuItem,
   checkUpdatesMenuItem,
+  setAboutInvoker,
   setSettingsInvoker,
   setUpdateCheckInvoker,
   settingsMenuItem,
@@ -4669,7 +4670,10 @@ function applyMenuFor(kind: TabKind): void {
       buildHomeMenu()
   }
   withUserGuide()
-  withViewMenu()
+  // Interface scale belongs to the editor tabs whose chrome it resizes. Home
+  // (and the shell's own help/cloud tabs) has no editor surface, so offering
+  // the items there only restyles the launcher around the user.
+  if (kind !== 'home' && kind !== 'cloud' && kind !== 'help') withViewMenu()
 }
 
 /**
@@ -7276,7 +7280,9 @@ function buildHomeMenu(whiteboard = false): void {
         settingsMenuItem(labels),
       ],
     },
-    viewMenuTemplate(),
+    // Home itself has no editor chrome to scale, so its View menu is omitted;
+    // the whiteboard (which shares this builder) is an editor and keeps one.
+    ...(whiteboard ? [viewMenuTemplate()] : []),
     editMenuTemplate(process.platform, appMenuLabels(currentLang())),
     windowMenuTemplate(process.platform, appMenuLabels(currentLang())),
     {
@@ -8112,6 +8118,19 @@ function openSettingsView(): void {
   win.webContents.send(HOME_CHANNELS.openSettings, { section: 'general' })
 }
 
+/** Help > About: the shell's own dialog, drawn by the Home tab. The renderer
+ * owns the layout (brand, version, copy) instead of the platform message box,
+ * which rendered the brand in English and its extra buttons as command links. */
+function openAboutDialog(): void {
+  const win = shellWindow ?? BrowserWindow.getFocusedWindow()
+  if (!win || win.isDestroyed()) return
+  if (win.isMinimized()) win.restore()
+  win.show()
+  win.focus()
+  tabManager?.openHomeTab()
+  win.webContents.send(HOME_CHANNELS.openAbout)
+}
+
 function installDockMenu(): void {
   if (process.platform !== 'darwin') return
   app.dock?.setMenu(
@@ -8724,6 +8743,8 @@ app.whenReady().then(async () => {
   setUpdateCheckInvoker(() => void checkForUpdatesNow())
   // every app's Settings entry (⌘, / Ctrl+,) lands on the shell's Settings view
   setSettingsInvoker(() => openSettingsView())
+  // Help › About opens the shell's About dialog instead of a native message box
+  setAboutInvoker(() => openAboutDialog())
   initAutoUpdater(
     () => shellWindow,
     currentUpdateChannel(),

@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process'
 import path from 'node:path'
 import { app, net } from 'electron'
 import { downloadInstaller } from './installer-download'
+import { releaseNotesFromYml } from './release-notes'
 
 /**
  * GitHub-Releases fallback updater for installs without a baked update feed
@@ -67,6 +68,8 @@ export interface GithubUpdate {
   sha256?: string
   /** base64 sha512 from latest.yml when the release publishes one */
   sha512?: string
+  /** markdown release notes, from latest.yml or the release's RELEASE-NOTES asset */
+  releaseNotes?: string
   prerelease: boolean
 }
 
@@ -116,12 +119,14 @@ function updateFromLatestYml(yml: string, downloadBase: string): GithubUpdate | 
   const version = /^version:\s*(\S+)/m.exec(yml)?.[1]
   const file = /^path:\s*(\S+)/m.exec(yml)?.[1]
   const sha512 = /^sha512:\s*(\S+)/m.exec(yml)?.[1]
+  const releaseNotes = releaseNotesFromYml(yml)
   if (!version || !file || !file.endsWith('.exe')) return null
   return {
     version,
     installerUrl: /^https?:\/\//i.test(file) ? file : `${downloadBase}/${file}`,
     installerName: file.split('/').pop() ?? file,
     sha512,
+    ...(releaseNotes ? { releaseNotes } : {}),
     prerelease: false,
   }
 }
@@ -157,6 +162,30 @@ export async function fetchLatestRelease(channel: UpdateChannel): Promise<Github
     (text) => updateFromLatestYml(text, LATEST_DOWNLOAD_BASE) !== null,
   )
   return updateFromLatestYml(yml, LATEST_DOWNLOAD_BASE)
+}
+
+/**
+ * Release notes for `version`, read from the markdown asset attached to the
+ * GitHub release (RELEASE-NOTES-<version>.md, then the older release-notes.md
+ * name). Fetched through the same mirror race as the feed, so it works
+ * wherever the update check itself works. Resolves null when no notes asset
+ * exists; a missing asset must never break the update offer.
+ */
+export async function fetchReleaseNotes(version: string): Promise<string | null> {
+  const tag = `v${version}`
+  const candidates = [
+    `${RELEASES_BASE}/download/${tag}/RELEASE-NOTES-${version}.md`,
+    `${RELEASES_BASE}/download/${tag}/release-notes.md`,
+  ]
+  for (const url of candidates) {
+    try {
+      const text = await fetchText(url)
+      if (text.trim()) return text
+    } catch (err) {
+      log('release notes unavailable:', (err as Error).message)
+    }
+  }
+  return null
 }
 
 /**

@@ -133,6 +133,11 @@ const pendingOpenAiAsk: unknown[] = []
 ipcRenderer.on(HOME_CHANNELS.openAiAsk, () => {
   if (ipcRenderer.listenerCount(HOME_CHANNELS.openAiAsk) === 1) pendingOpenAiAsk.push(true)
 })
+// Help > About clicked before Home mounted
+const pendingOpenAbout: unknown[] = []
+ipcRenderer.on(HOME_CHANNELS.openAbout, () => {
+  if (ipcRenderer.listenerCount(HOME_CHANNELS.openAbout) === 1) pendingOpenAbout.push(true)
+})
 
 const homeApi: HomeApi = {
   async recents(query) {
@@ -405,6 +410,12 @@ const homeApi: HomeApi = {
     ipcRenderer.on(HOME_CHANNELS.openSettings, listener)
     for (const target of pendingOpenSettings.splice(0)) handler(target)
     return () => ipcRenderer.removeListener(HOME_CHANNELS.openSettings, listener)
+  },
+  onOpenAbout(handler) {
+    const listener = () => handler()
+    ipcRenderer.on(HOME_CHANNELS.openAbout, listener)
+    for (const _ of pendingOpenAbout.splice(0)) handler()
+    return () => ipcRenderer.removeListener(HOME_CHANNELS.openAbout, listener)
   },
   onOpenAiAsk(handler) {
     const listener = () => handler()

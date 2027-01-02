@@ -92,6 +92,7 @@ const state = (phase: UpdateUiState['phase']): UpdateUiState =>
       retry: 'r',
       manualDesc: 'm',
       openDownload: 'o',
+      close: 'c',
     },
   }) as UpdateUiState
 

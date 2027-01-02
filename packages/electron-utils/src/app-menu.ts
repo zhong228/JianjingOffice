@@ -701,26 +701,45 @@ export function checkUpdatesMenuItem(labels: AppMenuLabels): MenuItemConstructor
   }
 }
 
-/** Help > About: a native dialog with the app version — every window's menu
- * gets one, so users can report the exact build they run. */
+/** About lives in the shell's own dialog (localized brand, version, copy
+ * button). Apps that run without the shell (a standalone editor) fall back to
+ * the native message box below. Read lazily for the same reason as above. */
+let aboutInvoker: (() => void) | null = null
+
+export function setAboutInvoker(invoke: (() => void) | null): void {
+  aboutInvoker = invoke
+}
+
+/** The product name as the menus spell it: Chinese locales use the Chinese
+ * brand, every other locale the Latin one. */
+function aboutBrand(labels: AppMenuLabels): string {
+  return labels.about.includes('简境Office') ? '简境Office' : 'JianjingOffice'
+}
+
+/** Help > About: the shell's dialog when one is registered, otherwise a native
+ * message box carrying the same localized brand and version, so users can
+ * still report the exact build they run. */
 export function aboutMenuItem(labels: AppMenuLabels): MenuItemConstructorOptions {
   return {
     label: labels.about,
     click: async () => {
+      if (aboutInvoker) {
+        aboutInvoker()
+        return
+      }
       const { app, dialog, clipboard } = await import('electron')
       const version = app.getVersion()
-      const canCheck = updateCheckInvoker !== null
+      const brand = aboutBrand(labels)
       const { response } = await dialog.showMessageBox({
         type: 'info',
-        title: 'JianjingOffice',
-        message: 'JianjingOffice',
+        title: brand,
+        message: brand,
         detail: `${labels.version} ${version}`,
-        buttons: ['OK', labels.copy, ...(canCheck ? [labels.checkUpdates] : [])],
+        buttons: ['OK', labels.copy],
         defaultId: 0,
         cancelId: 0,
       })
-      if (response === 1) clipboard.writeText(`JianjingOffice ${version}`)
-      if (response === 2) updateCheckInvoker?.()
+      if (response === 1) clipboard.writeText(`${brand} ${version}`)
     },
   }
 }

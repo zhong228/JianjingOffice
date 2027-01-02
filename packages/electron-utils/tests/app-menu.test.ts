@@ -28,6 +28,7 @@ import {
   checkUpdatesMenuItem,
   editMenuTemplate,
   helpMenuTemplate,
+  setAboutInvoker,
   setSettingsInvoker,
   setUpdateCheckInvoker,
   settingsMenuItem,
@@ -70,6 +71,7 @@ const submenuOf = (tpl: { submenu?: unknown }): Item[] => tpl.submenu as Item[]
 beforeEach(() => {
   vi.clearAllMocks()
   setUpdateCheckInvoker(null)
+  setAboutInvoker(null)
   setSettingsInvoker(null)
 })
 
@@ -224,32 +226,34 @@ describe('checkUpdatesMenuItem / manual update check wiring', () => {
     expect(invoke).toHaveBeenCalledOnce()
   })
 
-  it('About dialog offers the check button only when a check is registered', async () => {
+  it('About opens the shell dialog when one is registered', async () => {
+    const invoke = vi.fn()
+    setAboutInvoker(invoke)
+    await (aboutMenuItem(en) as { click: () => Promise<void> }).click()
+    expect(invoke).toHaveBeenCalledOnce()
+    expect(electronMock.showMessageBox).not.toHaveBeenCalled()
+  })
+
+  it('About falls back to a native dialog with the localized brand and version', async () => {
     electronMock.showMessageBox.mockResolvedValue({ response: 0 })
     const about = aboutMenuItem(en) as { click: () => Promise<void> }
 
     await about.click()
-    expect(electronMock.showMessageBox.mock.calls.at(-1)![0].buttons).toEqual(['OK', en.copy])
+    const enCall = electronMock.showMessageBox.mock.calls.at(-1)![0]
+    expect(enCall.title).toBe('JianjingOffice')
+    expect(enCall.message).toBe('JianjingOffice')
+    expect(enCall.detail).toBe(`${en.version} 1.2.3`)
+    expect(enCall.buttons).toEqual(['OK', en.copy])
 
-    setUpdateCheckInvoker(() => {})
-    await about.click()
-    expect(electronMock.showMessageBox.mock.calls.at(-1)![0].buttons).toEqual([
-      'OK',
-      en.copy,
-      en.checkUpdates,
-    ])
+    const zh = appMenuLabels('zh')
+    await (aboutMenuItem(zh) as { click: () => Promise<void> }).click()
+    const zhCall = electronMock.showMessageBox.mock.calls.at(-1)![0]
+    expect(zhCall.title).toBe('简境Office')
+    expect(zhCall.message).toBe('简境Office')
+    expect(zhCall.detail).toBe(`${zh.version} 1.2.3`)
   })
 
-  it('About dialog third button triggers the registered check', async () => {
-    const invoke = vi.fn()
-    setUpdateCheckInvoker(invoke)
-    electronMock.showMessageBox.mockResolvedValue({ response: 2 })
-    await (aboutMenuItem(en) as { click: () => Promise<void> }).click()
-    expect(invoke).toHaveBeenCalledOnce()
-    expect(electronMock.writeText).not.toHaveBeenCalled()
-  })
-
-  it('About dialog copy button still copies name + version', async () => {
+  it('About dialog copy button copies name + version', async () => {
     electronMock.showMessageBox.mockResolvedValue({ response: 1 })
     await (aboutMenuItem(en) as { click: () => Promise<void> }).click()
     expect(electronMock.writeText).toHaveBeenCalledWith('JianjingOffice 1.2.3')

@@ -32,6 +32,7 @@ import { visiblePageCount } from './counts'
 import { useI18n } from './locale'
 import type { I18n, StringKey } from './locale'
 import { ConfirmDialog } from './ConfirmDialog'
+import { AboutDialog } from './AboutDialog'
 import type { SettingsTarget } from './SettingsModal'
 import { skillUpdateDue } from './skill-update'
 import { onFilesChanged } from './file-events'
@@ -1559,6 +1560,7 @@ export function Home() {
   // bumped when the Jev settings change so the current results are judged again (or the order dropped)
   const [rerankSettingsTick, setRerankSettingsTick] = useState(0)
   const [settingsRequest, setSettingsRequest] = useState<SettingsTarget | null>(null)
+  const [aboutOpen, setAboutOpen] = useState(false)
   const [cloudStatus, setCloudStatus] = useState<CloudSyncStatus | null>(null)
   useEffect(() => {
     const api = window.aiOfficeCloudSync
@@ -1576,6 +1578,7 @@ export function Home() {
       ),
     [],
   )
+  useEffect(() => window.aiOffice.onOpenAbout?.(() => setAboutOpen(true)), [])
   const searchInputRef = useRef<HTMLInputElement>(null)
   // IME composition: wait for the committed text instead of searching each keystroke
   const composingRef = useRef(false)
@@ -3827,6 +3830,8 @@ export function Home() {
           }}
         />
       )}
+
+      {aboutOpen && <AboutDialog onClose={() => setAboutOpen(false)} />}
 
       <DropToOpenOverlay />
     </div>
