@@ -1,14 +1,13 @@
 name: Build Windows Installer
 
-# Anyone with a fresh checkout can produce a usable Windows installer either by
-# running this workflow manually or by pushing a v* tag. When SignPath
-# Foundation credentials are configured, the installer is Authenticode signed
-# before being attached to the release.
+# Produces a Windows installer from a fresh checkout on manual dispatch. It
+# never runs on tag pushes and never attaches files to releases: releases are
+# published from the verified local build, and a CI-built installer differs
+# byte-wise from it, which used to break the update feed's digest check
+# (v1.1.4/v1.1.5). When SignPath Foundation credentials are configured, the
+# manually produced installer is Authenticode signed as an artifact.
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - 'v*'
 
 permissions:
   contents: write
