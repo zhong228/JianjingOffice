@@ -1132,6 +1132,13 @@ if (updateUrl) {
       channel: 'latest',
     },
   ]
+} else {
+  // No update feed is baked for these builds (updates go through the GitHub
+  // Releases fallback). Publishing must also stay off: a stray GH_TOKEN /
+  // GITHUB_TOKEN in the environment otherwise makes electron-builder
+  // auto-detect a GitHub publisher, which resolves to null here (no
+  // package.json repository) and crashes update-info generation.
+  config.publish = null
 }
 
 // CI's "-c.extraMetadata.version=..." CLI override deep-merges with this block,
